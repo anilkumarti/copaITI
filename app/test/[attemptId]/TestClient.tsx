@@ -359,7 +359,7 @@ export default function TestClient(props: Props) {
                 <div className="group">
                   <button
                     className="cbt-btn purple"
-                    onClick={() => { update(q.vid, { marked: true }); goTo(index + 1); }}
+                    onClick={() => { update(q.vid, { marked: true }); if (index >= questions.length - 1) setShowSubmit(true); else goTo(index + 1); }}
                   >
                     Mark for Review &amp; Next
                   </button>
@@ -372,9 +372,9 @@ export default function TestClient(props: Props) {
                   </button>
                   <button
                     className="cbt-btn primary"
-                    onClick={() => goTo(index + 1)}
+                    onClick={() => (index >= questions.length - 1 ? setShowSubmit(true) : goTo(index + 1))}
                   >
-                    Save &amp; Next →
+                    {index >= questions.length - 1 ? 'Save & Submit →' : 'Save & Next →'}
                   </button>
                 </div>
               </div>
