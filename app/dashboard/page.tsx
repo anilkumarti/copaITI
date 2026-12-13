@@ -41,7 +41,8 @@ export default async function DashboardPage() {
     .filter((s) => s.attempted >= 10 && s.correct / s.attempted < 0.6)
     .slice(0, 5);
 
-  const name = profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
+  const isGuest = !!user?.is_anonymous;
+  const name = isGuest ? 'Guest' : profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
   const greeting = greetingNow();
 
   return (
@@ -53,6 +54,13 @@ export default async function DashboardPage() {
         </div>
         <Link href="/practice" className="btn">Start practising</Link>
       </div>
+
+      {isGuest && (
+        <div className="notice info">
+          You are using a guest session. Your results are saved on this browser only and are lost if you sign out.{' '}
+          <Link href="/login">Sign in with email</Link> to keep them across devices.
+        </div>
+      )}
 
       <div className="grid">
         <div className="card stat">

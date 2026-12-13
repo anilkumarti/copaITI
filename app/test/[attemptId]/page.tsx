@@ -67,7 +67,7 @@ export default async function TestPage({ params }: { params: { attemptId: string
       serverNow={new Date().toISOString()}
       questions={questions}
       initial={initial}
-      candidateName={profile?.display_name ?? user?.email ?? 'Candidate'}
+      candidateName={user?.is_anonymous ? 'Guest' : profile?.display_name ?? user?.email ?? 'Candidate'}
       examLabel="MP ITI Training Officer · COPA"
       negativeOn={attempt.negative_marks}
     />

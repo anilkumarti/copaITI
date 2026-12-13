@@ -1,5 +1,5 @@
 import SubmitButton from '@/components/SubmitButton';
-import { sendMagicLink } from '../actions';
+import { sendMagicLink, signInAsGuest } from '../actions';
 
 export default function LoginPage({ searchParams }: { searchParams: { error?: string; sent?: string } }) {
   return (
@@ -22,6 +22,14 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
             <SubmitButton className="btn block" pendingText="Sending…">Send sign-in link</SubmitButton>
           </form>
         )}
+
+        <div className="divider"><span>or</span></div>
+        <form action={signInAsGuest}>
+          <SubmitButton className="btn secondary block" pendingText="Opening…">Continue as guest</SubmitButton>
+        </form>
+        <p className="muted" style={{ fontSize: '0.82rem', margin: '10px 0 0', textAlign: 'center' }}>
+          No email needed. Guest progress stays on this browser and is lost if you sign out or clear data.
+        </p>
 
         {searchParams.error && <div className="notice error" style={{ marginTop: 14, marginBottom: 0 }}>{searchParams.error}</div>}
       </div>

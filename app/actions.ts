@@ -23,6 +23,20 @@ export async function sendMagicLink(formData: FormData) {
   redirect('/login?sent=1');
 }
 
+// Guest access: a Supabase anonymous user. It has the same row-level rules as a signed-in user
+// (own rows only), but its data lives with this browser session and is lost on sign out.
+export async function signInAsGuest() {
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) {
+    const msg = /anonymous/i.test(error.message)
+      ? 'Guest access is not enabled yet. Turn on "Allow anonymous sign-ins" in Supabase Authentication settings.'
+      : error.message;
+    redirect(`/login?error=${encodeURIComponent(msg)}`);
+  }
+  redirect('/dashboard');
+}
+
 export async function startAttempt(formData: FormData) {
   const track = String(formData.get('track'));
   const subjectId = String(formData.get('subject_id'));

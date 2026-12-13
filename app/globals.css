@@ -284,3 +284,6 @@ img, svg, video { max-width: 100%; }
   .brand-text { font-size: 0.9rem; }
   .grid { gap: 8px; }
 }
+
+.divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 0.82rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
