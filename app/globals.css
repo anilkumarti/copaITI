@@ -318,3 +318,6 @@ img, svg, video { max-width: 100%; }
 }
 .name-list { max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; background: var(--surface); }
 .name-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 3px 0; font-size: 0.85rem; }
+.prompt-box { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface-2); }
+.prompt-box h3 { margin: 0 0 6px; font-size: 1rem; }
+.json-box::placeholder { color: #94a3b8; }

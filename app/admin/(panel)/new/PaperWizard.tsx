@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { PAPER_FORMAT, SAMPLE_PAPER, autoSelect, parsePaper, resolvePaper, type Catalog } from '@/lib/questionPaper';
+import {
+  MAX_QUESTIONS, PAPER_FORMAT, SAMPLE_PAPER, autoSelect, buildPrompt, parsePaper, resolvePaper,
+  type Catalog, type PromptInput,
+} from '@/lib/questionPaper';
 import { importPaper } from '../../actions';
 
 type Subject = Catalog['subjects'][number];
@@ -9,12 +12,42 @@ type Topic = Catalog['topics'][number];
 
 const TRACK_LABEL: Record<string, string> = { trade: 'Trade (COPA)', non_trade: 'Non-trade' };
 
+// Shown inside the empty textarea so the format is always in front of the admin.
+const PLACEHOLDER = `Paste the question paper JSON here, in this format:
+
+{
+  "format": "${PAPER_FORMAT}",
+  "title": "Paper title",
+  "questions": [
+    {
+      "subject": "python",       (optional: name of the subject)
+      "topic": "control-flow",   (optional: name of the topic)
+      "stem_en": "Question text",
+      "options": [
+        { "key": "A", "en": "Option A" },
+        { "key": "B", "en": "Option B" },
+        { "key": "C", "en": "Option C" },
+        { "key": "D", "en": "Option D" }
+      ],
+      "correct": "B",
+      "explanation_en": "Why B is correct",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}`;
+
 export default function PaperWizard({ subjects, topics }: { subjects: Subject[]; topics: Topic[] }) {
   const catalog = useMemo<Catalog>(() => ({ subjects, topics }), [subjects, topics]);
   const [track, setTrack] = useState('');
   const [subjectId, setSubjectId] = useState('');
   const [topicId, setTopicId] = useState('');
   const [autoNote, setAutoNote] = useState('');
+  const [count, setCount] = useState(20);
+  const [level, setLevel] = useState<PromptInput['level']>('mixed');
+  const [showPrompt, setShowPrompt] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [json, setJson] = useState('');
   const [previewedJson, setPreviewedJson] = useState<string | null>(null);
   const [showFormat, setShowFormat] = useState(false);
@@ -62,6 +95,25 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
     return [...m.values()];
   }, [placed]);
 
+  const subjectRow = subjects.find((s) => s.id === subjectId);
+  const topicRow = topics.find((t) => t.id === topicId);
+  const promptText = useMemo(
+    () => subjectRow && topicRow
+      ? buildPrompt({ count, level, track: subjectRow.track, subjectSlug: subjectRow.slug, subjectName: subjectRow.name_en, topicSlug: topicRow.slug, topicName: topicRow.name_en })
+      : '',
+    [count, level, subjectRow, topicRow],
+  );
+
+  async function copyPrompt() {
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setShowPrompt(true); // clipboard blocked: show the text so it can be copied by hand
+    }
+  }
+
   function pretty() {
     try {
       setJson(JSON.stringify(JSON.parse(json), null, 2));
@@ -80,9 +132,87 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
 
   return (
     <div className="wizard">
+      {/* 2. Category, subject, topic */}
+      <section className="card step">
+        <h2><span className="step-n">1</span> Topic and AI prompt</h2>
+        {autoNote && <div className="notice info" style={{ marginBottom: 12 }}>{autoNote}</div>}
+        {!autoNote && groups.length > 1 && (
+          <div className="notice info" style={{ marginBottom: 12 }}>
+            Each question is placed using the subject and topic written in the JSON: {groups.length} subject and topic groups.
+          </div>
+        )}
+        <p className="muted" style={{ marginTop: 0 }}>
+          Pick where the questions go. Questions that name their own subject and topic in the JSON use those instead.
+        </p>
+        <div className="choice-row" style={{ marginBottom: 14 }}>
+          {(['trade', 'non_trade'] as const).map((v) => (
+            <label key={v} className={`choice${track === v ? ' on' : ''}`}>
+              <input
+                type="radio"
+                name="track"
+                checked={track === v}
+                onChange={() => { setTrack(v); setSubjectId(''); setTopicId(''); }}
+              />
+              {TRACK_LABEL[v]}
+            </label>
+          ))}
+        </div>
+        <div className="subject-form">
+          <label className="field">
+            Subject
+            <select value={subjectId} disabled={!track} onChange={(e) => { setSubjectId(e.target.value); setTopicId(''); }}>
+              <option value="">{track ? 'Choose a subject' : 'Choose a category first'}</option>
+              {subjectOptions.map((s) => <option key={s.id} value={s.id}>{s.name_en}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            Topic
+            <select value={topicId} disabled={!subjectId} onChange={(e) => setTopicId(e.target.value)}>
+              <option value="">{subjectId ? 'Choose a topic' : 'Choose a subject first'}</option>
+              {topicOptions.map((t) => <option key={t.id} value={t.id}>{t.name_en}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <div className="prompt-box">
+          <h3>AI prompt</h3>
+          <p className="muted" style={{ margin: '0 0 10px' }}>
+            Ask ChatGPT, Claude or Gemini for the questions with this prompt. It already contains the exact format, your subject and topic names and the question count.
+          </p>
+          <div className="subject-form">
+            <label className="field">
+              Number of questions
+              <input type="number" min={1} max={MAX_QUESTIONS} value={count} onChange={(e) => setCount(Number(e.target.value))} />
+            </label>
+            <label className="field">
+              Level
+              <select value={level} onChange={(e) => setLevel(e.target.value as PromptInput['level'])}>
+                <option value="mixed">Mixed</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+          </div>
+          <div className="save-row" style={{ marginTop: 12 }}>
+            <button type="button" className="btn" disabled={!promptText} onClick={copyPrompt}>
+              {copied ? 'Copied ✓' : 'Copy prompt'}
+            </button>
+            <button type="button" className="btn ghost" disabled={!promptText} onClick={() => setShowPrompt((v) => !v)}>
+              {showPrompt ? 'Hide' : 'Show'} prompt
+            </button>
+          </div>
+          {!promptText && <p className="muted" style={{ margin: '10px 0 0', fontSize: '0.88rem' }}>Choose a category, subject and topic to build the prompt.</p>}
+          {promptText && showPrompt && <textarea className="json-box" style={{ minHeight: 200, marginTop: 12 }} readOnly value={promptText} aria-label="AI prompt" />}
+          <p className="muted" style={{ margin: '10px 0 0', fontSize: '0.85rem' }}>
+            AI can get answers wrong. Always read the preview and check every correct answer before publishing.
+          </p>
+        </div>
+      </section>
+
       {/* 1. JSON */}
       <section className="card step">
-        <h2><span className="step-n">1</span> Question paper JSON</h2>
+        <h2><span className="step-n">2</span> Question paper JSON</h2>
         <div className="json-tools">
           <button type="button" className="btn secondary" onClick={() => setJson(SAMPLE_PAPER)}>Insert sample</button>
           <button type="button" className="btn secondary" onClick={pretty} disabled={!json.trim()}>Format JSON</button>
@@ -124,10 +254,11 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
 
         <textarea
           className="json-box"
+          style={json ? undefined : { minHeight: 460 }}
           spellCheck={false}
           value={json}
           onChange={(e) => setJson(e.target.value)}
-          placeholder={`Paste the question paper JSON here, or press "Insert sample".`}
+          placeholder={PLACEHOLDER}
           aria-label="Question paper JSON"
         />
 
@@ -152,51 +283,9 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
             )}
           </div>
         )}
-      </section>
 
-      {/* 2. Category, subject, topic */}
-      <section className="card step">
-        <h2><span className="step-n">2</span> Category, subject and topic</h2>
-        {autoNote && <div className="notice info" style={{ marginBottom: 12 }}>{autoNote}</div>}
-        {!autoNote && groups.length > 1 && (
-          <div className="notice info" style={{ marginBottom: 12 }}>
-            Each question is placed using the subject and topic written in the JSON: {groups.length} subject and topic groups.
-          </div>
-        )}
-        <p className="muted" style={{ marginTop: 0 }}>
-          Used for any question that does not name its own subject and topic. Names written in the JSON always take priority.
-        </p>
-        <div className="choice-row" style={{ marginBottom: 14 }}>
-          {(['trade', 'non_trade'] as const).map((v) => (
-            <label key={v} className={`choice${track === v ? ' on' : ''}`}>
-              <input
-                type="radio"
-                name="track"
-                checked={track === v}
-                onChange={() => { setTrack(v); setSubjectId(''); setTopicId(''); }}
-              />
-              {TRACK_LABEL[v]}
-            </label>
-          ))}
-        </div>
-        <div className="subject-form">
-          <label className="field">
-            Subject
-            <select value={subjectId} disabled={!track} onChange={(e) => { setSubjectId(e.target.value); setTopicId(''); }}>
-              <option value="">{track ? 'Choose a subject' : 'Choose a category first'}</option>
-              {subjectOptions.map((s) => <option key={s.id} value={s.id}>{s.name_en}</option>)}
-            </select>
-          </label>
-          <label className="field">
-            Topic
-            <select value={topicId} disabled={!subjectId} onChange={(e) => setTopicId(e.target.value)}>
-              <option value="">{subjectId ? 'Choose a topic' : 'Choose a subject first'}</option>
-              {topicOptions.map((t) => <option key={t.id} value={t.id}>{t.name_en}</option>)}
-            </select>
-          </label>
-        </div>
         {placed?.ok === false && (
-          <div className="notice error" role="alert" style={{ marginTop: 14, marginBottom: 0 }}>
+          <div className="notice error" role="alert" style={{ marginTop: 12, marginBottom: 0 }}>
             <b>{placed.errors.length} question{placed.errors.length === 1 ? '' : 's'} cannot be placed:</b>
             <ul className="issues">
               {placed.errors.slice(0, 10).map((e, i) => <li key={i}>{e.message}</li>)}

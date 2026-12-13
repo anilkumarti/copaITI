@@ -240,3 +240,69 @@ export function autoSelect(paper: PaperJson, catalog: Catalog): { track: string;
   const topic = subject && topicSlug ? catalog.topics.find((t) => t.subject_id === subject.id && t.slug === topicSlug) : undefined;
   return { track: subject?.track ?? track ?? '', subjectId: subject?.id ?? '', topicId: topic?.id ?? '' };
 }
+
+// ---------------------------------------------------------------- AI prompt
+
+export type PromptInput = {
+  count: number;
+  level: 'mixed' | 'easy' | 'medium' | 'hard';
+  track: string;
+  subjectSlug: string;
+  subjectName: string;
+  topicSlug: string;
+  topicName: string;
+};
+
+const LEVEL_TEXT = {
+  mixed: 'a mix of easy, medium and hard (difficulty 1, 2 and 3)',
+  easy: 'easy (difficulty 1)',
+  medium: 'medium (difficulty 2)',
+  hard: 'hard (difficulty 3)',
+} as const;
+
+// One-question example of the exact structure, with the real track, subject and topic filled in.
+export function promptExample(i: Pick<PromptInput, 'track' | 'subjectSlug' | 'topicSlug'>): string {
+  return `{
+  "format": "${PAPER_FORMAT}",
+  "title": "<short paper title>",
+  "track": "${i.track}",
+  "subject": "${i.subjectSlug}",
+  "topic": "${i.topicSlug}",
+  "questions": [
+    {
+      "stem_en": "<question text>",
+      "options": [
+        { "key": "A", "en": "<option>" },
+        { "key": "B", "en": "<option>" },
+        { "key": "C", "en": "<option>" },
+        { "key": "D", "en": "<option>" }
+      ],
+      "correct": "B",
+      "explanation_en": "<one or two sentences>",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}`;
+}
+
+export function buildPrompt(i: PromptInput): string {
+  const n = Math.max(1, Math.min(MAX_QUESTIONS, Math.floor(i.count) || 1));
+  return `Write ${n} multiple-choice question${n === 1 ? '' : 's'} for the MP ITI Training Officer (COPA) exam.
+Subject: ${i.subjectName}
+Topic: ${i.topicName}
+Level: ${LEVEL_TEXT[i.level]}
+
+Reply with ONLY valid JSON: no markdown fences, no text before or after. Use exactly this structure and keep the track, subject and topic values exactly as shown:
+
+${promptExample(i)}
+
+Rules:
+- The "questions" array must contain exactly ${n} question${n === 1 ? '' : 's'}, each different from the others.
+- Each question has exactly 4 options with keys A, B, C, D, and exactly one correct answer. "correct" is a single letter.
+- Questions must be factual, unambiguous and suited to the ${i.topicName} topic. Do not repeat the answer in the question.
+- Write a short, accurate explanation for every question.
+- Do not add any field that is not in the structure above.
+- Before replying, check every answer key and make sure the JSON is valid.`;
+}
