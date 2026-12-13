@@ -213,3 +213,112 @@ export function Badges({ list }: { list: Badge[] }) {
     </div>
   );
 }
+
+export type WeakTopic = {
+  topic_id: string;
+  name: string;
+  subject_id: string;
+  subject: string;
+  attempted: number;
+  correct: number;
+  paper_id: string | null;
+  mistakes: number;
+  missed: string[];
+  levels: { level: number; answered: number; correct: number }[];
+};
+
+export const WEAK_BELOW = 80;
+export const WEAK_MIN = 10;
+
+const clip = (t: string, n = 150) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
+
+// How many more questions, all answered correctly, lift a topic to the target accuracy.
+function toTarget(correct: number, attempted: number): number {
+  return Math.max(0, Math.ceil((WEAK_BELOW / 100 * attempted - correct) / (1 - WEAK_BELOW / 100)));
+}
+
+export function WeakTopics({ list, anyPractised }: { list: WeakTopic[]; anyPractised: boolean }) {
+  const worst = list[0];
+  return (
+    <div className="card">
+      <div className="card-head">
+        <h2>Weak topics</h2>
+        <span className="hint">Flagged after {WEAK_MIN} answered questions below {WEAK_BELOW}% accuracy</span>
+      </div>
+
+      {list.length === 0 ? (
+        <div className="empty">
+          {anyPractised
+            ? `No weak topics. Every topic with ${WEAK_MIN}+ answers is at ${WEAK_BELOW}% or better. Keep it up.`
+            : `Answer at least ${WEAK_MIN} questions in a topic and it is checked here.`}
+        </div>
+      ) : (
+        <>
+          <div className="weak-plan">
+            <b>Your plan:</b> start with <b>{worst.name}</b>
+            {worst.mistakes > 0 ? <>. Retry its {worst.mistakes} missed {worst.mistakes === 1 ? 'question' : 'questions'}, then read the notes.</> : <>. Practise its paper, then read the notes.</>}
+            {list.length > 1 && <> {list.length - 1} more {list.length === 2 ? 'topic needs' : 'topics need'} attention after that.</>}
+          </div>
+
+          <div className="weak-list">
+            {list.map((w) => {
+              const p = Math.round((100 * w.correct) / w.attempted);
+              const wrong = w.attempted - w.correct;
+              const sev = p < 50 ? { cls: 'bad', label: 'Critical' } : p < 65 ? { cls: 'bad', label: 'Weak' } : { cls: 'open', label: 'Almost there' };
+              const levels = w.levels.filter((l) => l.answered >= 3).map((l) => ({ ...l, pct: Math.round((100 * l.correct) / l.answered) }));
+              const lowest = levels.length > 1 ? levels.reduce((a, b) => (b.pct < a.pct ? b : a)) : null;
+              return (
+                <div key={w.topic_id} className="weak-item">
+                  <div className="weak-head">
+                    <div>
+                      <b>{w.name}</b>
+                      <div className="muted" style={{ fontSize: '0.84rem' }}>{w.subject}</div>
+                    </div>
+                    <span className={`badge ${sev.cls}`}>{sev.label} · {p}%</span>
+                  </div>
+
+                  <div className="weak-bar" title={`Target ${WEAK_BELOW}%`}>
+                    <div className={`bar ${p < 60 ? 'bad' : 'warn'}`}><span style={{ width: `${p}%` }} /></div>
+                    <i className="weak-target" style={{ left: `${WEAK_BELOW}%` }} aria-hidden="true" />
+                  </div>
+                  <div className="muted weak-line">
+                    {w.correct} correct, {wrong} wrong of {w.attempted}. About <b>{toTarget(w.correct, w.attempted)}</b> more right answers in a row reach {WEAK_BELOW}%.
+                  </div>
+
+                  {levels.length > 0 && (
+                    <div className="weak-levels">
+                      {levels.map((l) => (
+                        <span key={l.level} className={`chip ${l.pct < 60 ? 'bad' : l.pct < WEAK_BELOW ? 'warn' : 'good'}`}>
+                          {levelName(l.level)} {l.pct}% <small>({l.answered})</small>
+                        </span>
+                      ))}
+                      {lowest && lowest.pct < WEAK_BELOW && <span className="muted" style={{ fontSize: '0.84rem' }}>Weakest at {levelName(lowest.level)}.</span>}
+                    </div>
+                  )}
+
+                  {w.missed.length > 0 && (
+                    <details className="weak-missed">
+                      <summary>Questions you missed ({w.mistakes})</summary>
+                      <ul>{w.missed.map((q, i) => <li key={i}>{clip(q)}</li>)}</ul>
+                    </details>
+                  )}
+
+                  <div className="weak-actions">
+                    {w.mistakes > 0 && (
+                      <form action={startMistakesAttempt}>
+                        <input type="hidden" name="topic" value={w.topic_id} />
+                        <SubmitButton pendingText="Starting…">Retry {Math.min(w.mistakes, 20)} {w.mistakes === 1 ? 'mistake' : 'mistakes'}</SubmitButton>
+                      </form>
+                    )}
+                    {w.paper_id && <Link href={`/practice/paper/${w.paper_id}`} className="btn secondary">Practise paper</Link>}
+                    <Link href={`/notes/topic/${w.topic_id}`} className="btn secondary">Read notes</Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

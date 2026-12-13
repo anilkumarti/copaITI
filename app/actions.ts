@@ -180,8 +180,9 @@ export async function startAttempt(formData: FormData) {
 }
 
 // Starts a practice test made of questions the user last got wrong.
-export async function startMistakesAttempt() {
-  const { data, error } = await createClient().rpc('start_mistakes_attempt', { p_count: 20 });
+export async function startMistakesAttempt(formData?: FormData) {
+  const topic = String(formData?.get('topic') ?? '') || null;
+  const { data, error } = await createClient().rpc('start_mistakes_attempt', { p_count: 20, p_topic: topic });
   if (error || !data) redirect(`/dashboard?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
   redirect(`/test/${data}`);
 }

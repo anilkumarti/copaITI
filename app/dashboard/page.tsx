@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, ResumeCard, WeekChart, type Badge, type More } from './widgets';
+import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, ResumeCard, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
 type Attempt = {
   id: string;
@@ -26,11 +26,10 @@ type Insights = {
 type Subject = { id: string; track: string; name_en: string; sort_order: number };
 
 const COMMUNITY_FROM = 500; // a small number looks worse than none
-const WEAK_BELOW = 60;
-const MIN_FOR_FLAG = 10; // questions answered before a topic is called weak or strong
+const MIN_FOR_FLAG = WEAK_MIN; // questions answered before a topic is called weak or strong
 
 const pct = (correct: number, attempted: number) => (attempted > 0 ? Math.round((100 * correct) / attempted) : null);
-const barClass = (p: number | null) => (p === null ? '' : p < WEAK_BELOW ? 'bad' : p >= 80 ? 'good' : '');
+const barClass = (p: number | null) => (p === null ? '' : p < 60 ? 'bad' : p < WEAK_BELOW ? 'warn' : 'good');
 
 function formatTime(sec: number): string {
   if (sec < 60) return sec > 0 ? '<1 min' : '–';
@@ -45,7 +44,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }] = await Promise.all([
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
@@ -59,6 +58,7 @@ export default async function DashboardPage() {
     supabase.rpc('my_dashboard_more'),
     supabase.rpc('subject_community'),
     supabase.from('announcements').select('id, message').eq('active', true).order('created_at', { ascending: false }).limit(3),
+    supabase.rpc('my_weak_topics', { p_below: WEAK_BELOW, p_min: WEAK_MIN }),
   ]);
 
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
@@ -94,7 +94,7 @@ export default async function DashboardPage() {
     .filter((g) => g.topics.length > 0);
 
   const flagged = ins.topics.filter((t) => t.attempted >= MIN_FOR_FLAG);
-  const weak = flagged.filter((t) => t.correct / t.attempted < WEAK_BELOW / 100).sort((a, b) => a.correct / a.attempted - b.correct / b.attempted).slice(0, 5);
+  const weakList = (weakData ?? []) as WeakTopic[];
   const strongest = flagged.length ? flagged.reduce((a, b) => (b.correct / b.attempted > a.correct / a.attempted ? b : a)) : null;
   const weakest = flagged.length > 1 ? flagged.reduce((a, b) => (b.correct / b.attempted < a.correct / a.attempted ? b : a)) : null;
 
@@ -163,9 +163,9 @@ export default async function DashboardPage() {
           <div className="label">Current streak</div>
           <div className="value">{more?.streak?.current ?? 0}<span className="muted" style={{ fontSize: '1rem' }}> {(more?.streak?.current ?? 0) === 1 ? 'day' : 'days'}</span></div>
         </div>
-        <div className={`card stat ${weak.length ? 'danger' : ''}`}>
+        <div className={`card stat ${weakList.length ? 'danger' : ''}`}>
           <div className="label">Weak topics</div>
-          <div className="value">{weak.length}</div>
+          <div className="value">{weakList.length}</div>
         </div>
       </div>
 
@@ -252,30 +252,7 @@ export default async function DashboardPage() {
 
       <Badges list={badges} />
 
-      <div className="card">
-        <div className="card-head">
-          <h2>Weak topics</h2>
-          <span className="hint">Flagged after {MIN_FOR_FLAG} answered questions below {WEAK_BELOW}% accuracy</span>
-        </div>
-        {weak.length === 0 ? (
-          <div className="empty">Nothing flagged yet. Keep practising to build your profile.</div>
-        ) : (
-          <div style={{ display: 'grid', gap: 14 }}>
-            {weak.map((w) => {
-              const p = Math.round((100 * w.correct) / w.attempted);
-              return (
-                <div key={w.topic_id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginBottom: 6, fontSize: '0.92rem', flexWrap: 'wrap' }}>
-                    <span><b>{w.name}</b></span>
-                    <span className="muted">{p}% over {w.attempted} questions · <Link href={`/practice/${w.subject_id}`}>Practise this →</Link></span>
-                  </div>
-                  <div className="bar bad"><span style={{ width: `${p}%` }} /></div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      <WeakTopics list={weakList} anyPractised={flagged.length > 0} />
 
       <div className="card">
         <div className="card-head">
