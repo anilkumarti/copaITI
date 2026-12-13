@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { signInAdminWithPassword } from '../actions';
 
@@ -24,6 +25,7 @@ export default function AdminLoginPage({ searchParams }: { searchParams: { error
           </div>
         </form>
 
+        <p className="muted" style={{ textAlign: 'center', margin: '14px 0 0', fontSize: '0.9rem' }}><Link href="/forgot-password">Forgot password?</Link></p>
         {searchParams.error && <div className="notice error" style={{ marginTop: 14, marginBottom: 0 }}>{searchParams.error}</div>}
         <p className="muted" style={{ fontSize: '0.82rem', margin: '14px 0 0', textAlign: 'center' }}>
           Student? <a href="/login">Go to the student sign in</a>

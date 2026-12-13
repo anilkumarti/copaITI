@@ -1,8 +1,15 @@
+import { redirect } from 'next/navigation';
 import SubmitButton from '@/components/SubmitButton';
+import { createClient } from '@/lib/supabase/server';
 import { resetPassword } from '../actions';
 
 // Reached from the emailed link, which opens a short recovery session first.
-export default function ResetPasswordPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function ResetPasswordPage({ searchParams }: { searchParams: { error?: string } }) {
+  // Only someone who followed a reset link (a real, non-guest session) may set a new password here.
+  const {
+    data: { user },
+  } = await createClient().auth.getUser();
+  if (!user || user.is_anonymous) redirect('/forgot-password');
   return (
     <div className="auth-wrap" style={{ marginTop: -28 }}>
       <div className="auth-card">

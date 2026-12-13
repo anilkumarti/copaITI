@@ -12,5 +12,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${origin}${safeNext}`);
   }
+  // A dead reset link should lead straight to asking for a new one.
+  if (safeNext.startsWith('/reset-password')) return NextResponse.redirect(`${origin}/forgot-password?error=That+reset+link+has+expired+or+was+already+used.+Request+a+new+one.`);
   return NextResponse.redirect(`${origin}/login?error=That+link+was+invalid+or+expired`);
 }
