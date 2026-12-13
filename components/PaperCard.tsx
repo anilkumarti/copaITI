@@ -8,12 +8,15 @@ export default function PaperCard({ paper }: { paper: PaperOverview }) {
   const levels = paper.batches.filter((b) => b.level !== 0);
   const pctDone = paper.totalBatches ? Math.round((100 * paper.doneBatches) / paper.totalBatches) : 0;
   return (
-    <Link href={`/practice/paper/${paper.id}`} className="paper-card">
+    <Link href={`/practice/paper/${paper.id}`} className={`paper-card${paper.status === 'attempted' ? ' done' : paper.status === 'in_progress' ? ' going' : ''}`}>
       <div className="paper-top">
         <span className="paper-title">{paper.title}</span>
         <span className={`badge ${st.cls}`}>{st.label}</span>
       </div>
 
+      {paper.status === 'attempted' && (
+        <div className="paper-done-strip">✓ Completed{paper.bestPct !== null ? ` · best ${paper.bestPct}%` : ''}{paper.lastAt ? ` · ${formatDate(paper.lastAt)}` : ''}</div>
+      )}
       <div className="paper-count">{paper.total} {paper.total === 1 ? 'question' : 'questions'}</div>
       <div className="lv-row">
         {levels.map((b) => (

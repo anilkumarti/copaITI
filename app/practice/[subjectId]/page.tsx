@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { startAttempt } from '@/app/actions';
 import PaperCard from '@/components/PaperCard';
 import SubmitButton from '@/components/SubmitButton';
-import { loadPapers } from '@/lib/papers';
+import { isArchived, loadPapers } from '@/lib/papers';
 import { createClient } from '@/lib/supabase/server';
 
 export default async function SubjectPage({
@@ -36,6 +36,9 @@ export default async function SubjectPage({
   }
   const withQuestions = (topics ?? []).filter((t) => perTopic.get(t.id));
   const attempted = papers.filter((p) => p.status === 'attempted').length;
+  const now = Date.now();
+  const visible = papers.filter((p) => !isArchived(p, now));
+  const archivedCount = papers.length - visible.length;
 
   return (
     <>
@@ -55,15 +58,25 @@ export default async function SubjectPage({
 
       <div className="card-head" style={{ marginBottom: 12 }}>
         <h2>Question papers</h2>
-        <span className="hint">{papers.length === 0 ? 'None yet' : `${papers.length} ${papers.length === 1 ? 'paper' : 'papers'} · ${attempted} fully attempted`}</span>
+        <span className="hint">{papers.length === 0 ? 'None yet' : `${papers.length} ${papers.length === 1 ? 'paper' : 'papers'} · ${attempted} completed`}</span>
       </div>
 
       {papers.length === 0 ? (
         <div className="card"><div className="empty">No question papers have been published for this subject yet.</div></div>
       ) : (
-        <div className="paper-grid">
-          {papers.map((p) => <PaperCard key={p.id} paper={p} />)}
-        </div>
+        <>
+          {visible.length > 0 && (
+            <div className="paper-grid">
+              {visible.map((p) => <PaperCard key={p.id} paper={p} />)}
+            </div>
+          )}
+          {archivedCount > 0 && (
+            <div className="notice info" style={{ marginTop: visible.length ? 16 : 0 }}>
+              {visible.length === 0 ? 'You have completed every paper here. ' : ''}
+              {archivedCount} completed {archivedCount === 1 ? 'paper has' : 'papers have'} moved to your <Link href="/archive#papers">Archive</Link>, where you can review or practise {archivedCount === 1 ? 'it' : 'them'} again.
+            </div>
+          )}
+        </>
       )}
 
       {total > 0 && (

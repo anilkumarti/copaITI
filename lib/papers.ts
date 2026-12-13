@@ -29,6 +29,7 @@ export type Batch = {
 
 export type PaperOverview = {
   id: string;
+  subjectId: string;
   title: string;
   addedAt: string;
   total: number;
@@ -113,7 +114,7 @@ export async function loadPapers(
     const best = all.map((b) => b.bestPct).filter((x): x is number => x !== null);
 
     return {
-      id: p.id, title: p.title, addedAt: p.created_at, total,
+      id: p.id, subjectId: counts.find((c) => c.paper_id === p.id)?.subject_id ?? '', title: p.title, addedAt: p.created_at, total,
       batches: all, status, doneBatches, totalBatches: levelBatches.length,
       bestPct: best.length ? Math.max(...best) : null,
       lastAt: all.map((b) => b.lastAt).filter(Boolean).sort().at(-1) ?? null,
@@ -124,5 +125,12 @@ export async function loadPapers(
 export const STATUS_LABEL: Record<BatchStatus, { label: string; cls: string }> = {
   none: { label: 'Not attempted', cls: 'neutral' },
   in_progress: { label: 'In progress', cls: 'open' },
-  attempted: { label: 'Attempted', cls: 'ok' },
+  attempted: { label: 'Completed', cls: 'ok' },
 };
+
+// A finished paper stays on the practice list for this many days, then moves to the Archive.
+export const ARCHIVE_AFTER_DAYS = 2;
+
+export function isArchived(p: Pick<PaperOverview, 'status' | 'lastAt'>, now = Date.now()): boolean {
+  return p.status === 'attempted' && !!p.lastAt && now - Date.parse(p.lastAt) >= ARCHIVE_AFTER_DAYS * 86400000;
+}
