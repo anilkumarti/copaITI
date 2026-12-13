@@ -37,6 +37,7 @@ export default function SiteHeader({
                 {link('/admin/new', 'New paper', pathname.startsWith('/admin/new'))}
                 {link('/admin/notes', 'Notes', pathname.startsWith('/admin/notes'))}
                 {link('/admin/announcements', 'Announcements', pathname.startsWith('/admin/announcements'))}
+                {link('/admin/users', 'Users', pathname.startsWith('/admin/users'))}
               </nav>
               <form action={signOutAdminAction}>
                 <button type="submit" className="signout">Sign out</button>

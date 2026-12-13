@@ -126,3 +126,17 @@ export async function deleteAnnouncement(formData: FormData) {
   revalidatePath('/admin/announcements');
   redirect('/admin/announcements');
 }
+
+// Sets a new password for any user. The database checks the caller is an admin and hashes the password.
+export async function setUserPassword(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  const password = String(formData.get('password') ?? '');
+  const confirm = String(formData.get('confirm') ?? '');
+  const fail = (m: string): never => redirect(`/admin/users?error=${encodeURIComponent(m)}`);
+  if (!email) fail('Enter the user\'s email');
+  if (password !== confirm) fail('The two passwords do not match');
+  const { data, error } = await createClient().rpc('admin_set_user_password', { p_email: email, p_password: password });
+  if (error) fail(error.message.replace(/^.*?:\s*/, '') || 'Could not change the password');
+  revalidatePath('/admin/users');
+  redirect(`/admin/users?ok=${encodeURIComponent(`Password changed for ${data}. They were signed out everywhere.`)}`);
+}
