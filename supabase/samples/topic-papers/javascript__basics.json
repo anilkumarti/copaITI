@@ -29,7 +29,7 @@
       "explanation_en": "let is block scoped and reassignable. const cannot be reassigned.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which symbol is used for single-line comments in JavaScript?",
@@ -55,7 +55,7 @@
       "explanation_en": "// starts a single-line comment.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does typeof null return?",
@@ -81,7 +81,7 @@
       "explanation_en": "typeof null returns \"object\", a long-standing quirk.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which operator checks both value and type equality?",
@@ -107,7 +107,7 @@
       "explanation_en": "=== is strict equality.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method adds an element to the end of an array?",
@@ -133,7 +133,7 @@
       "explanation_en": "push adds to the end and pop removes from the end.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the result of \"5\" + 3 in JavaScript?",
@@ -159,7 +159,7 @@
       "explanation_en": "The plus operator concatenates when one operand is a string.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function prints to the browser console?",
@@ -185,7 +185,7 @@
       "explanation_en": "console.log writes to the console.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which keyword defines a function?",
@@ -211,7 +211,7 @@
       "explanation_en": "JavaScript functions use the function keyword, or arrow syntax.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does NaN stand for?",
@@ -237,7 +237,7 @@
       "explanation_en": "NaN is the result of an invalid numeric operation.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method converts a JSON string into an object?",
@@ -263,7 +263,7 @@
       "explanation_en": "JSON.parse converts text into an object, and stringify does the reverse.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

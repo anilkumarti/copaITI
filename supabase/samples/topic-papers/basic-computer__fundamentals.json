@@ -29,7 +29,7 @@
       "explanation_en": "The CPU carries out instructions.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How many bits make one byte?",
@@ -55,7 +55,7 @@
       "explanation_en": "One byte equals eight bits.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is system software?",
@@ -81,7 +81,7 @@
       "explanation_en": "An operating system manages hardware and runs applications.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is an output device?",
@@ -107,7 +107,7 @@
       "explanation_en": "A printer produces output from the computer.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the base of the binary number system?",
@@ -133,7 +133,7 @@
       "explanation_en": "The binary system uses the digits 0 and 1, so its base is 2.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut copies the selected item?",
@@ -159,7 +159,7 @@
       "explanation_en": "Ctrl + C copies, Ctrl + V pastes and Ctrl + X cuts.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "MS Excel is an example of which type of software?",
@@ -185,7 +185,7 @@
       "explanation_en": "Excel is a spreadsheet application.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which translator converts a whole program into machine code at once?",
@@ -211,7 +211,7 @@
       "explanation_en": "A compiler translates the entire source program, while an interpreter works line by line.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "First generation computers used which main electronic component?",
@@ -237,7 +237,7 @@
       "explanation_en": "First generation machines used vacuum tubes.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a high-level programming language?",
@@ -263,7 +263,7 @@
       "explanation_en": "Python is a high-level language.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

@@ -29,7 +29,7 @@
       "explanation_en": "A URL is the address of a resource on the web.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which protocol is used to send email?",
@@ -55,7 +55,7 @@
       "explanation_en": "SMTP sends mail. POP3 and IMAP receive it.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does HTTPS add to HTTP?",
@@ -81,7 +81,7 @@
       "explanation_en": "HTTPS secures HTTP with TLS encryption.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which protocol is used to transfer files between computers?",
@@ -107,7 +107,7 @@
       "explanation_en": "FTP transfers files.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a web browser?",
@@ -133,7 +133,7 @@
       "explanation_en": "A browser such as Chrome or Firefox displays web pages.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does ISP stand for?",
@@ -159,7 +159,7 @@
       "explanation_en": "An ISP provides internet access.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does WWW stand for?",
@@ -185,7 +185,7 @@
       "explanation_en": "The World Wide Web is a system of linked pages on the internet.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which symbol in an email address separates the user name from the domain?",
@@ -211,7 +211,7 @@
       "explanation_en": "The @ symbol separates user from domain.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command tests whether a remote host is reachable?",
@@ -237,7 +237,7 @@
       "explanation_en": "ping sends ICMP echo requests.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a search engine?",
@@ -263,7 +263,7 @@
       "explanation_en": "Google is a search engine. The others are browsers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

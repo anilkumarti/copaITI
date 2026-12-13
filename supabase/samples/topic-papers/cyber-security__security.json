@@ -29,7 +29,7 @@
       "explanation_en": "Phishing impersonates trusted sources to steal data.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which malware demands payment to unlock files?",
@@ -55,7 +55,7 @@
       "explanation_en": "Ransomware encrypts data and demands a ransom.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does a firewall protect against?",
@@ -81,7 +81,7 @@
       "explanation_en": "Firewalls filter traffic to block unauthorised access.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is two-factor authentication?",
@@ -107,7 +107,7 @@
       "explanation_en": "2FA combines something you know with something you have or are.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these makes the strongest password?",
@@ -133,7 +133,7 @@
       "explanation_en": "Long, unique and complex passwords are hardest to guess.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a DDoS attack?",
@@ -159,7 +159,7 @@
       "explanation_en": "Distributed Denial of Service overwhelms a target with traffic.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does encryption do?",
@@ -185,7 +185,7 @@
       "explanation_en": "Encryption protects confidentiality.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a computer virus?",
@@ -211,7 +211,7 @@
       "explanation_en": "Viruses replicate by attaching to other programs or files.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is social engineering?",
@@ -237,7 +237,7 @@
       "explanation_en": "It exploits human trust instead of technical flaws.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which practice best protects data from loss?",
@@ -263,7 +263,7 @@
       "explanation_en": "Regular backups allow recovery after loss or ransomware.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

@@ -29,7 +29,7 @@
       "explanation_en": "PowerPoint 2007 and later use .pptx.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which key starts a slide show from the beginning in PowerPoint?",
@@ -55,7 +55,7 @@
       "explanation_en": "F5 starts the slide show from the first slide.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What are the effects used when moving from one slide to the next called?",
@@ -81,7 +81,7 @@
       "explanation_en": "Transitions control how one slide changes to the next.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which feature controls how objects such as text and pictures appear on a slide?",
@@ -107,7 +107,7 @@
       "explanation_en": "Animations apply entrance, emphasis and exit effects to objects.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Where do you apply a design to all slides at once?",
@@ -133,7 +133,7 @@
       "explanation_en": "Themes and the Slide Master apply formatting across the deck.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which PowerPoint view is best for rearranging slides?",
@@ -159,7 +159,7 @@
       "explanation_en": "Slide Sorter shows thumbnails that can be dragged into a new order.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the Notes pane hold?",
@@ -185,7 +185,7 @@
       "explanation_en": "Speaker notes are for the presenter and are not shown on the slide.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut duplicates the selected slide?",
@@ -211,7 +211,7 @@
       "explanation_en": "Ctrl + D duplicates a selected slide or object.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which key ends a running slide show?",
@@ -237,7 +237,7 @@
       "explanation_en": "Esc exits the slide show.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "A slide layout is best described as what?",
@@ -263,7 +263,7 @@
       "explanation_en": "Layouts define where titles, text and pictures sit.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

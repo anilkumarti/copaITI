@@ -29,7 +29,7 @@
       "explanation_en": "The CPU executes instructions and controls the computer.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which memory is volatile?",
@@ -55,7 +55,7 @@
       "explanation_en": "RAM loses its contents when power is off.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device is an input device?",
@@ -81,7 +81,7 @@
       "explanation_en": "A scanner sends data into the computer.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does SSD stand for?",
@@ -107,7 +107,7 @@
       "explanation_en": "SSD stores data on flash memory with no moving parts.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which port is commonly used to connect a monitor and carries both video and audio digitally?",
@@ -133,7 +133,7 @@
       "explanation_en": "HDMI carries digital video and audio.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which part of the motherboard stores the BIOS?",
@@ -159,7 +159,7 @@
       "explanation_en": "The BIOS or UEFI firmware is stored on a flash ROM chip.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which unit equals 1024 kilobytes?",
@@ -185,7 +185,7 @@
       "explanation_en": "1 MB = 1024 KB in binary measurement.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device converts digital signals to analog for telephone lines?",
@@ -211,7 +211,7 @@
       "explanation_en": "A modem modulates and demodulates signals.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the purpose of a heat sink on a processor?",
@@ -237,7 +237,7 @@
       "explanation_en": "A heat sink draws heat away from the CPU, often with a fan.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which printer uses toner and a laser beam?",
@@ -263,7 +263,7 @@
       "explanation_en": "Laser printers use toner fused onto paper with heat.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

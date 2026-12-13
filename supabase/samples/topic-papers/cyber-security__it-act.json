@@ -29,7 +29,7 @@
       "explanation_en": "The IT Act 2000 is the primary law for electronic commerce and cybercrime in India.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section of the IT Act deals with punishment for identity theft?",
@@ -55,7 +55,7 @@
       "explanation_en": "Section 66C covers identity theft.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section of the IT Act deals with cheating by personation using a computer resource?",
@@ -81,7 +81,7 @@
       "explanation_en": "Section 66D punishes cheating by personation using a computer resource.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section deals with publishing obscene material in electronic form?",
@@ -107,7 +107,7 @@
       "explanation_en": "Section 67 covers obscene electronic content.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section of the IT Act deals with cyber terrorism?",
@@ -133,7 +133,7 @@
       "explanation_en": "Section 66F punishes cyber terrorism.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the IT Act give legal recognition to?",
@@ -159,7 +159,7 @@
       "explanation_en": "The Act recognises electronic records and digital signatures.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section makes tampering with computer source documents an offence?",
@@ -185,7 +185,7 @@
       "explanation_en": "Section 65 covers tampering with source documents.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Who is the Controller of Certifying Authorities under the IT Act responsible for?",
@@ -211,7 +211,7 @@
       "explanation_en": "The CCA regulates certifying authorities that issue digital signature certificates.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which section was struck down by the Supreme Court in 2015 for violating free speech?",
@@ -237,7 +237,7 @@
       "explanation_en": "The Supreme Court struck down Section 66A in Shreya Singhal v. Union of India.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the national helpline number to report cyber financial fraud in India?",
@@ -263,7 +263,7 @@
       "explanation_en": "1930 is the cyber crime helpline for financial fraud, with reporting at cybercrime.gov.in.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

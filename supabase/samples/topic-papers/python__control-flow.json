@@ -29,7 +29,7 @@
       "explanation_en": "if starts a condition, followed by elif and else.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which loop runs a fixed number of times over a sequence?",
@@ -55,7 +55,7 @@
       "explanation_en": "The for loop iterates over a sequence.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does range(3) produce?",
@@ -81,7 +81,7 @@
       "explanation_en": "range(3) yields 0, 1 and 2.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which keyword exits a loop immediately?",
@@ -107,7 +107,7 @@
       "explanation_en": "break leaves the loop.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which keyword skips to the next iteration of a loop?",
@@ -133,7 +133,7 @@
       "explanation_en": "continue jumps to the next iteration.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "In Python, which keyword begins a function definition?",
@@ -159,7 +159,7 @@
       "explanation_en": "def defines a function.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which keyword returns a value from a function?",
@@ -185,7 +185,7 @@
       "explanation_en": "return sends a value back to the caller.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the output of: for i in range(2): print(i)",
@@ -211,7 +211,7 @@
       "explanation_en": "range(2) gives 0 and 1.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which statement does nothing and is used as a placeholder?",
@@ -237,7 +237,7 @@
       "explanation_en": "pass is a null statement.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the result of the expression 7 % 3?",
@@ -263,7 +263,7 @@
       "explanation_en": "The remainder of 7 divided by 3 is 1.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

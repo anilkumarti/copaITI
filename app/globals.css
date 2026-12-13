@@ -351,3 +351,35 @@ img, svg, video { max-width: 100%; }
   .streak-badge.pop, .streak-toast, .site-footer .dot { animation: none; }
 }
 @media (max-width: 640px) { .streak-badge { padding: 3px 8px; font-size: 0.82rem; } .streak-toast { top: 64px; } }
+
+/* ---- question papers and difficulty batches */
+.paper-grid, .batch-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.paper-card, .batch-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: var(--surface, #fff);
+  border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none;
+}
+.paper-card:hover { border-color: var(--brand-600); box-shadow: var(--shadow); text-decoration: none; }
+.paper-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.paper-title { font-weight: 700; line-height: 1.3; }
+.paper-count, .batch-count { font-size: 1.05rem; font-weight: 650; }
+.lv-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.lv { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 650; border: 1px solid transparent; white-space: nowrap; }
+.lv-1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.lv-2 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.lv-3 { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.lv-4 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.lv-0 { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+.paper-progress { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.paper-progress span { display: block; height: 100%; background: var(--success, #16a34a); border-radius: 999px; }
+.paper-foot { display: flex; flex-direction: column; gap: 2px; color: var(--muted); font-size: 0.84rem; }
+.batch-card { border-top-width: 4px; }
+.lv-border-1 { border-top-color: #34d399; } .lv-border-2 { border-top-color: #60a5fa; }
+.lv-border-3 { border-top-color: #fb923c; } .lv-border-4 { border-top-color: #f87171; } .lv-border-0 { border-top-color: #a78bfa; }
+.batch-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 4px 0; }
+.batch-facts dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.batch-facts dd { margin: 2px 0 0; font-weight: 650; }
+.batch-facts .wide { grid-column: 1 / -1; }
+.batch-form { display: grid; gap: 10px; margin-top: auto; }
+.batch-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.custom-test summary { cursor: pointer; }
+@media (max-width: 640px) { .paper-grid, .batch-grid { grid-template-columns: 1fr; } .batch-buttons { grid-template-columns: 1fr; } }

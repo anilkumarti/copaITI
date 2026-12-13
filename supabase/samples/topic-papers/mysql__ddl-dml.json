@@ -29,7 +29,7 @@
       "explanation_en": "CREATE TABLE defines a table.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which statement adds new rows to a table?",
@@ -55,7 +55,7 @@
       "explanation_en": "INSERT INTO table adds rows.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which statement modifies existing rows?",
@@ -81,7 +81,7 @@
       "explanation_en": "UPDATE changes values in existing rows.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which statement removes rows from a table but keeps the table?",
@@ -107,7 +107,7 @@
       "explanation_en": "DELETE removes rows. DROP removes the whole table.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command removes a table completely, including its structure?",
@@ -133,7 +133,7 @@
       "explanation_en": "DROP TABLE deletes the table and its data.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command changes the structure of a table, such as adding a column?",
@@ -159,7 +159,7 @@
       "explanation_en": "ALTER TABLE adds, changes or removes columns.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which category does CREATE, ALTER and DROP belong to?",
@@ -185,7 +185,7 @@
       "explanation_en": "These commands define structure, so they are DDL.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which constraint uniquely identifies each row in a table?",
@@ -211,7 +211,7 @@
       "explanation_en": "A primary key is unique and not NULL.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command removes all rows quickly and resets the table?",
@@ -237,7 +237,7 @@
       "explanation_en": "TRUNCATE TABLE empties a table.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command gives a user permission on a table?",
@@ -263,7 +263,7 @@
       "explanation_en": "GRANT assigns privileges and is part of DCL.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

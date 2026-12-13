@@ -29,7 +29,7 @@
       "explanation_en": "print() displays output.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a valid variable name in Python?",
@@ -55,7 +55,7 @@
       "explanation_en": "Names may use letters, digits and underscores but cannot start with a digit or be a keyword.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which data type is the result of 3 / 2 in Python 3?",
@@ -81,7 +81,7 @@
       "explanation_en": "The / operator always returns a float, so 3 / 2 is 1.5.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does len(\"python\") return?",
@@ -107,7 +107,7 @@
       "explanation_en": "The string has 6 characters.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which symbol starts a comment in Python?",
@@ -133,7 +133,7 @@
       "explanation_en": "A hash starts a single-line comment.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a mutable data type?",
@@ -159,7 +159,7 @@
       "explanation_en": "Lists can be changed after creation.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the output of 2 ** 3?",
@@ -185,7 +185,7 @@
       "explanation_en": "** is the exponent operator, so 2 ** 3 is 8.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method adds an item to the end of a list?",
@@ -211,7 +211,7 @@
       "explanation_en": "list.append(x) adds x at the end.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does type(5.0) return?",
@@ -237,7 +237,7 @@
       "explanation_en": "5.0 is a float.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function reads input from the user?",
@@ -263,7 +263,7 @@
       "explanation_en": "input() reads a line of text as a string.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

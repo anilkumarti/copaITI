@@ -29,7 +29,7 @@
       "explanation_en": "Dr B. R. Ambedkar chaired the Drafting Committee.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "On which date did the Constitution of India come into force?",
@@ -55,7 +55,7 @@
       "explanation_en": "It came into effect on 26 January 1950, celebrated as Republic Day.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How many elected members are there in the Lok Sabha at present, apart from any nominated?",
@@ -81,7 +81,7 @@
       "explanation_en": "The Lok Sabha has 543 elected seats.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Who presides over the Rajya Sabha?",
@@ -107,7 +107,7 @@
       "explanation_en": "The Vice President is the ex officio Chairman of the Rajya Sabha.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which article of the Constitution guarantees the Right to Life and Personal Liberty?",
@@ -133,7 +133,7 @@
       "explanation_en": "Article 21 protects life and personal liberty.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which body replaced the Planning Commission in 2015?",
@@ -159,7 +159,7 @@
       "explanation_en": "NITI Aayog replaced the Planning Commission on 1 January 2015.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which institution is the central bank of India?",
@@ -185,7 +185,7 @@
       "explanation_en": "The RBI was established in 1935 and nationalised in 1949.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "When was GST rolled out in India?",
@@ -211,7 +211,7 @@
       "explanation_en": "GST was introduced on 1 July 2017.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Amendment added the Fundamental Duties to the Constitution?",
@@ -237,7 +237,7 @@
       "explanation_en": "The 42nd Amendment of 1976 added Fundamental Duties.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which mission landed a spacecraft near the Moon's south pole region in August 2023?",
@@ -263,7 +263,7 @@
       "explanation_en": "Chandrayaan-3 made a soft landing on 23 August 2023.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

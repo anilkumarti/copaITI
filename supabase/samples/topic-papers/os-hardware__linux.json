@@ -29,7 +29,7 @@
       "explanation_en": "ls lists directory contents.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command prints the current working directory?",
@@ -55,7 +55,7 @@
       "explanation_en": "pwd stands for print working directory.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command changes file permissions?",
@@ -81,7 +81,7 @@
       "explanation_en": "chmod changes the permission bits of a file.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command shows the manual page of another command?",
@@ -107,7 +107,7 @@
       "explanation_en": "man command opens its manual page.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command removes a file?",
@@ -133,7 +133,7 @@
       "explanation_en": "rm removes files; rm -r removes directories recursively.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which symbol represents the root directory in Linux?",
@@ -159,7 +159,7 @@
       "explanation_en": "The single forward slash / is the root of the filesystem.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command displays the first lines of a file?",
@@ -185,7 +185,7 @@
       "explanation_en": "head shows the first 10 lines by default.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command searches for a pattern in text?",
@@ -211,7 +211,7 @@
       "explanation_en": "grep searches for matching lines in files or input.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command shows running processes in real time?",
@@ -237,7 +237,7 @@
       "explanation_en": "top shows a live view of processes and resource use.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Who is the superuser account in Linux?",
@@ -263,7 +263,7 @@
       "explanation_en": "The root account has full administrative rights.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

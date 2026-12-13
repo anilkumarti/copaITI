@@ -29,7 +29,7 @@
       "explanation_en": "The OSI model has seven layers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which OSI layer is responsible for routing packets using IP addresses?",
@@ -55,7 +55,7 @@
       "explanation_en": "The Network layer handles logical addressing and routing.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which protocol provides reliable, connection-oriented delivery?",
@@ -81,7 +81,7 @@
       "explanation_en": "TCP establishes a connection and ensures reliable delivery.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How many bits are in an IPv4 address?",
@@ -107,7 +107,7 @@
       "explanation_en": "IPv4 addresses are 32 bits long.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How many bits are in an IPv6 address?",
@@ -133,7 +133,7 @@
       "explanation_en": "IPv6 addresses are 128 bits long.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which layer of the OSI model deals with MAC addresses?",
@@ -159,7 +159,7 @@
       "explanation_en": "The Data Link layer uses MAC addresses.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which protocol translates domain names to IP addresses?",
@@ -185,7 +185,7 @@
       "explanation_en": "DNS resolves names to IP addresses.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which protocol assigns IP addresses automatically?",
@@ -211,7 +211,7 @@
       "explanation_en": "DHCP leases IP addresses to hosts.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the default port of HTTP?",
@@ -237,7 +237,7 @@
       "explanation_en": "HTTP uses port 80 and HTTPS uses 443.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which TCP/IP layer corresponds to the OSI Physical and Data Link layers together?",
@@ -263,7 +263,7 @@
       "explanation_en": "The Network Access layer covers the physical and data link functions.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

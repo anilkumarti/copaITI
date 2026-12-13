@@ -193,10 +193,10 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
             <label className="field">
               Level
               <select value={level} onChange={(e) => setLevel(e.target.value as PromptInput['level'])}>
-                <option value="mixed">Mixed</option>
+                <option value="mixed">Mixed (all four levels)</option>
                 <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
+                <option value="medium">Tough</option>
+                <option value="hard">More tough</option>
               </select>
             </label>
           </div>
@@ -237,7 +237,7 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
                 <b>Where it goes</b> (all optional): <code>track</code> (<code>trade</code> or <code>non_trade</code>), <code>subject</code> and <code>topic</code> names from the list below.
                 Put them on the paper to apply to every question, or on a question to override. Anything missing uses the dropdowns in step 2.
               </li>
-              <li>Optional: <code>explanation_en</code> (recommended), <code>marks</code> (default 1), <code>negative_marks</code> (default 0.25), <code>difficulty</code> 1 to 3, <code>source_year</code>, and Hindi text in <code>stem_hi</code>, <code>explanation_hi</code>, option <code>hi</code></li>
+              <li>Optional: <code>explanation_en</code> (recommended), <code>marks</code> (default 1), <code>negative_marks</code> (default 0.25), <code>difficulty</code> 1 to 4 (1 more easy, 2 easy, 3 tough, 4 more tough; students get one batch per level), <code>source_year</code>, and Hindi text in <code>stem_hi</code>, <code>explanation_hi</code>, option <code>hi</code></li>
               <li>Any other field is rejected, so typos such as <code>answer</code> are caught.</li>
             </ul>
             <pre>{SAMPLE_PAPER}</pre>

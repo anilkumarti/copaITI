@@ -29,7 +29,7 @@
       "explanation_en": "Power Query imports and shapes data before loading it.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "In Excel, where do you find Get and Transform Data commands?",
@@ -55,7 +55,7 @@
       "explanation_en": "The Data tab holds Get Data and Power Query tools.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What language is used behind Power Query transformations?",
@@ -81,7 +81,7 @@
       "explanation_en": "Power Query steps are recorded in the M language.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is DAX used for in Power BI?",
@@ -107,7 +107,7 @@
       "explanation_en": "DAX is the formula language for calculations in Power BI.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which company created Power BI?",
@@ -133,7 +133,7 @@
       "explanation_en": "Power BI is a Microsoft business analytics service.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Power BI component is used to publish and share reports online?",
@@ -159,7 +159,7 @@
       "explanation_en": "The Power BI Service shares reports and dashboards.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the Power Query step Remove Duplicates do?",
@@ -185,7 +185,7 @@
       "explanation_en": "It removes repeated rows based on selected columns.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Power BI view shows tables and the relationships between them?",
@@ -211,7 +211,7 @@
       "explanation_en": "Model view displays tables and relationships.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which visual shows parts of a whole as slices?",
@@ -237,7 +237,7 @@
       "explanation_en": "A pie chart shows proportions as slices.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which file type does Power BI Desktop use to save a report?",
@@ -263,7 +263,7 @@
       "explanation_en": "Power BI Desktop saves reports as .pbix.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

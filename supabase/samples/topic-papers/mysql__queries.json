@@ -29,7 +29,7 @@
       "explanation_en": "SELECT queries data.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which clause filters rows in a SELECT statement?",
@@ -55,7 +55,7 @@
       "explanation_en": "WHERE filters rows before grouping.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which clause sorts the result set?",
@@ -81,7 +81,7 @@
       "explanation_en": "ORDER BY sorts ascending by default.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which join returns only the matching rows from both tables?",
@@ -107,7 +107,7 @@
       "explanation_en": "INNER JOIN returns rows with matches in both tables.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function counts rows?",
@@ -133,7 +133,7 @@
       "explanation_en": "COUNT(*) counts rows.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which clause groups rows that share a value so aggregates can be applied?",
@@ -159,7 +159,7 @@
       "explanation_en": "GROUP BY groups rows for aggregate functions.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which clause filters groups after GROUP BY?",
@@ -185,7 +185,7 @@
       "explanation_en": "HAVING filters grouped results.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which keyword removes duplicate rows from a result?",
@@ -211,7 +211,7 @@
       "explanation_en": "SELECT DISTINCT returns unique rows.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which operator matches a pattern such as names starting with A?",
@@ -237,7 +237,7 @@
       "explanation_en": "LIKE 'A%' matches values starting with A.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which clause limits the number of rows returned in MySQL?",
@@ -263,7 +263,7 @@
       "explanation_en": "LIMIT n returns at most n rows in MySQL.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

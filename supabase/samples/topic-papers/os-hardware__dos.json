@@ -29,7 +29,7 @@
       "explanation_en": "dir displays the contents of a directory.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command creates a new directory in DOS?",
@@ -55,7 +55,7 @@
       "explanation_en": "md or mkdir makes a directory.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command removes an empty directory?",
@@ -81,7 +81,7 @@
       "explanation_en": "rd or rmdir removes an empty directory.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command displays the contents of a text file on screen?",
@@ -107,7 +107,7 @@
       "explanation_en": "type file.txt displays the file contents.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command clears the command prompt screen?",
@@ -133,7 +133,7 @@
       "explanation_en": "cls clears the screen.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command changes the current directory?",
@@ -159,7 +159,7 @@
       "explanation_en": "cd (or chdir) changes the current directory.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command is used to copy files?",
@@ -185,7 +185,7 @@
       "explanation_en": "copy source destination copies files.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command shows the IP configuration of a computer?",
@@ -211,7 +211,7 @@
       "explanation_en": "ipconfig displays IP address, subnet mask and gateway.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command renames a file?",
@@ -237,7 +237,7 @@
       "explanation_en": "ren oldname newname renames a file.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command shows the version of the operating system?",
@@ -263,7 +263,7 @@
       "explanation_en": "ver displays the Windows version in the command prompt.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

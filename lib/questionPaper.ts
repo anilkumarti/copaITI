@@ -17,7 +17,7 @@ export type PaperQuestion = {
   explanation_hi?: string;
   marks?: number;
   negative_marks?: number;
-  difficulty?: 1 | 2 | 3;
+  difficulty?: 1 | 2 | 3 | 4; // 1 more easy, 2 easy, 3 tough, 4 more tough
   source_year?: number;
 };
 export type PaperJson = {
@@ -208,7 +208,7 @@ export function parsePaper(raw: string): ParseResult {
 
       if (q.marks !== undefined && !(typeof q.marks === 'number' && q.marks > 0 && q.marks <= 10)) err(at('marks'), `Question ${n}: "marks" must be a number above 0 and up to 10.`);
       if (q.negative_marks !== undefined && !(typeof q.negative_marks === 'number' && q.negative_marks >= 0 && q.negative_marks <= 10)) err(at('negative_marks'), `Question ${n}: "negative_marks" must be a number from 0 to 10.`);
-      if (q.difficulty !== undefined && ![1, 2, 3].includes(q.difficulty as number)) err(at('difficulty'), `Question ${n}: "difficulty" must be 1, 2 or 3.`);
+      if (q.difficulty !== undefined && ![1, 2, 3, 4].includes(q.difficulty as number)) err(at('difficulty'), `Question ${n}: "difficulty" must be 1, 2, 3 or 4 (1 more easy, 2 easy, 3 tough, 4 more tough).`);
       if (q.source_year !== undefined && !(Number.isInteger(q.source_year) && (q.source_year as number) >= 1990 && (q.source_year as number) <= 2100)) err(at('source_year'), `Question ${n}: "source_year" must be a year such as 2023.`);
     });
   }
@@ -297,10 +297,10 @@ export type PromptInput = {
 };
 
 const LEVEL_TEXT = {
-  mixed: 'a mix of easy, medium and hard (difficulty 1, 2 and 3)',
-  easy: 'easy (difficulty 1)',
-  medium: 'medium (difficulty 2)',
-  hard: 'hard (difficulty 3)',
+  mixed: 'spread over four levels, with some questions at each (difficulty 1 = more easy, 2 = easy, 3 = tough, 4 = more tough)',
+  easy: 'easy (difficulty 2)',
+  medium: 'tough (difficulty 3)',
+  hard: 'more tough (difficulty 4)',
 } as const;
 
 // One-question example of the exact structure, with the real track, subject and topic filled in.

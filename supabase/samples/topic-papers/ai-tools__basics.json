@@ -29,7 +29,7 @@
       "explanation_en": "AI is the ability of machines to perform tasks that usually need human intelligence.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a prompt in generative AI?",
@@ -55,7 +55,7 @@
       "explanation_en": "A prompt is the text you give an AI model.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a generative AI chatbot?",
@@ -81,7 +81,7 @@
       "explanation_en": "ChatGPT, Gemini and Claude are generative AI assistants.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does machine learning mean?",
@@ -107,7 +107,7 @@
       "explanation_en": "Machine learning builds models from data instead of fixed rules.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a known risk of AI chatbots?",
@@ -133,7 +133,7 @@
       "explanation_en": "Models can produce incorrect output, so answers should be checked.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does NLP stand for in AI?",
@@ -159,7 +159,7 @@
       "explanation_en": "NLP helps computers understand human language.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is an AI image generator used for?",
@@ -185,7 +185,7 @@
       "explanation_en": "Text-to-image tools create pictures from prompts.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a deepfake?",
@@ -211,7 +211,7 @@
       "explanation_en": "Deepfakes use AI to imitate faces or voices.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is bias in AI systems?",
@@ -237,7 +237,7 @@
       "explanation_en": "Biased training data can lead to unfair outputs.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Why should private data not be pasted into public AI tools?",
@@ -263,7 +263,7 @@
       "explanation_en": "Inputs to public tools may be retained, so sensitive data should be kept out.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

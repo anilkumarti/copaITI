@@ -60,6 +60,24 @@ export async function signInAsGuest() {
   redirect('/dashboard');
 }
 
+// Starts a test on one difficulty batch of a paper (batch 0 is the whole paper).
+export async function startBatchAttempt(formData: FormData) {
+  const paper = String(formData.get('paper') ?? '');
+  const batch = Number(formData.get('batch') ?? 0);
+  const mode = String(formData.get('mode') ?? 'practice');
+  const negative = formData.get('negative') === 'on';
+
+  const supabase = createClient();
+  const { data, error } = await supabase.rpc('start_batch_attempt', {
+    p_paper: paper,
+    p_batch: batch,
+    p_mode: mode,
+    p_negative: negative,
+  });
+  if (error || !data) redirect(`/practice/paper/${paper}?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
+  redirect(`/test/${data}`);
+}
+
 export async function startAttempt(formData: FormData) {
   const track = String(formData.get('track'));
   const subjectId = String(formData.get('subject_id'));

@@ -29,7 +29,7 @@
       "explanation_en": "HTML is the standard markup language for web pages.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag creates the largest heading?",
@@ -55,7 +55,7 @@
       "explanation_en": "<h1> is the highest-level heading.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag creates a hyperlink?",
@@ -81,7 +81,7 @@
       "explanation_en": "The anchor tag <a href=\"...\"> creates links.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag inserts an image?",
@@ -107,7 +107,7 @@
       "explanation_en": "<img src=\"...\"> embeds an image.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag creates an unordered list?",
@@ -133,7 +133,7 @@
       "explanation_en": "<ul> makes a bulleted list and <li> makes each item.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag defines a table row?",
@@ -159,7 +159,7 @@
       "explanation_en": "<tr> is a table row.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which attribute gives alternative text for an image?",
@@ -185,7 +185,7 @@
       "explanation_en": "The alt attribute describes the image for accessibility.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag adds a line break?",
@@ -211,7 +211,7 @@
       "explanation_en": "<br> inserts a line break.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which element holds metadata such as the page title?",
@@ -237,7 +237,7 @@
       "explanation_en": "The <head> element contains metadata and the <title>.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tag is used to create a form input field?",
@@ -263,7 +263,7 @@
       "explanation_en": "<input> creates form controls such as text boxes.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

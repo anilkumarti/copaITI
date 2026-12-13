@@ -29,7 +29,7 @@
       "explanation_en": "The DOM represents a page as a tree of objects.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method selects an element by its id?",
@@ -55,7 +55,7 @@
       "explanation_en": "document.getElementById returns the element with that id.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method finds the first element matching a CSS selector?",
@@ -81,7 +81,7 @@
       "explanation_en": "querySelector accepts any CSS selector.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method attaches an event handler to an element?",
@@ -107,7 +107,7 @@
       "explanation_en": "addEventListener is the standard way to attach handlers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which event fires when an element is clicked?",
@@ -133,7 +133,7 @@
       "explanation_en": "The click event fires on mouse click.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property changes the text inside an element?",
@@ -159,7 +159,7 @@
       "explanation_en": "textContent sets or reads the text of an element.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property reads the value typed into an input box?",
@@ -185,7 +185,7 @@
       "explanation_en": "input.value returns the current text.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method creates a new HTML element?",
@@ -211,7 +211,7 @@
       "explanation_en": "createElement creates an element that can then be appended.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which method stops a form from submitting by default?",
@@ -237,7 +237,7 @@
       "explanation_en": "preventDefault cancels the default action of an event.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which event fires when the page has finished loading?",
@@ -263,7 +263,7 @@
       "explanation_en": "The window load event fires after the page and resources load.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

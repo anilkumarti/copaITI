@@ -29,7 +29,7 @@
       "explanation_en": "A router forwards packets between networks.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device forwards frames using MAC addresses within a LAN?",
@@ -55,7 +55,7 @@
       "explanation_en": "A switch learns MAC addresses and forwards frames to the right port.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device broadcasts incoming data to all ports?",
@@ -81,7 +81,7 @@
       "explanation_en": "A hub repeats data to every port.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does a firewall do?",
@@ -107,7 +107,7 @@
       "explanation_en": "A firewall allows or blocks traffic according to security rules.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device regenerates a weak signal so it can travel farther?",
@@ -133,7 +133,7 @@
       "explanation_en": "A repeater amplifies or regenerates signals.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does NIC stand for?",
@@ -159,7 +159,7 @@
       "explanation_en": "A NIC connects a computer to a network.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which cable is most commonly used in Ethernet LANs?",
@@ -185,7 +185,7 @@
       "explanation_en": "Twisted pair cables such as Cat5e and Cat6 are common.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which device is used to connect to a wireless LAN?",
@@ -211,7 +211,7 @@
       "explanation_en": "An access point provides Wi-Fi access to a network.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the maximum length of a standard Cat5e Ethernet segment?",
@@ -237,7 +237,7 @@
       "explanation_en": "Ethernet over twisted pair is limited to about 100 metres per segment.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which topology connects all devices to a central device?",
@@ -263,7 +263,7 @@
       "explanation_en": "In a star topology every node connects to a central hub or switch.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

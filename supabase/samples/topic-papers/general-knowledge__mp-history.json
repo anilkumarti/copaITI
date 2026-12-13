@@ -29,7 +29,7 @@
       "explanation_en": "Bhopal is the state capital.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "On which date was the present state of Madhya Pradesh formed?",
@@ -55,7 +55,7 @@
       "explanation_en": "Madhya Pradesh was formed on 1 November 1956 under the States Reorganisation Act.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which river originates at Amarkantak in Madhya Pradesh?",
@@ -81,7 +81,7 @@
       "explanation_en": "The Narmada rises at Amarkantak and flows west into the Arabian Sea.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "The Sanchi Stupa is associated with which emperor?",
@@ -107,7 +107,7 @@
       "explanation_en": "The Great Stupa at Sanchi was commissioned by Emperor Ashoka.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which city of Madhya Pradesh is known as the City of Lakes?",
@@ -133,7 +133,7 @@
       "explanation_en": "Bhopal is known for its lakes.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "The Khajuraho temples were built by which dynasty?",
@@ -159,7 +159,7 @@
       "explanation_en": "The Chandela rulers built the Khajuraho group of monuments.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Jyotirlinga is located at Ujjain?",
@@ -185,7 +185,7 @@
       "explanation_en": "Mahakaleshwar is a Jyotirlinga on the Shipra river at Ujjain.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which city is the most populous in Madhya Pradesh?",
@@ -211,7 +211,7 @@
       "explanation_en": "Indore is the largest city of the state and is known for its cleanliness rankings.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Where is the Madhya Pradesh High Court's principal seat?",
@@ -237,7 +237,7 @@
       "explanation_en": "The principal seat is at Jabalpur, with benches at Indore and Gwalior.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which is the only hill station of Madhya Pradesh, located in the Satpura range?",
@@ -263,7 +263,7 @@
       "explanation_en": "Pachmarhi in the Satpura range is known as the Queen of Satpura and is the state's only hill station.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

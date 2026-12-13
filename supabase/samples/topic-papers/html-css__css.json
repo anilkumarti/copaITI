@@ -29,7 +29,7 @@
       "explanation_en": "CSS styles the presentation of HTML.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property changes the text colour?",
@@ -55,7 +55,7 @@
       "explanation_en": "The color property sets text colour.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property sets the background colour?",
@@ -81,7 +81,7 @@
       "explanation_en": "background-color sets the background.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How do you select an element with id \"main\" in CSS?",
@@ -107,7 +107,7 @@
       "explanation_en": "The hash symbol selects an id.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "How do you select all elements with class \"box\"?",
@@ -133,7 +133,7 @@
       "explanation_en": "A dot selects a class.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property controls the space outside an element's border?",
@@ -159,7 +159,7 @@
       "explanation_en": "Margin is outside the border and padding is inside.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which property changes the font size?",
@@ -185,7 +185,7 @@
       "explanation_en": "font-size sets the size of text.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which value of display hides an element and removes it from the layout?",
@@ -211,7 +211,7 @@
       "explanation_en": "display: none removes the element from the layout.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which layout model arranges items in a row or column and distributes space?",
@@ -237,7 +237,7 @@
       "explanation_en": "Flexbox (display: flex) is designed for one-dimensional layouts.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Where is the best place to link an external stylesheet?",
@@ -263,7 +263,7 @@
       "explanation_en": "Use <link rel=\"stylesheet\" href=\"...\"> inside <head>.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

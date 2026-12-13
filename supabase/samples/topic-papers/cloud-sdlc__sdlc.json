@@ -29,7 +29,7 @@
       "explanation_en": "SDLC is the process of planning, building, testing and maintaining software.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which SDLC phase comes first?",
@@ -55,7 +55,7 @@
       "explanation_en": "Gathering and analysing requirements starts the cycle.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which model follows sequential phases where each is completed before the next?",
@@ -81,7 +81,7 @@
       "explanation_en": "Waterfall is a linear sequential model.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which approach delivers software in short iterations with frequent feedback?",
@@ -107,7 +107,7 @@
       "explanation_en": "Agile develops in short iterations (sprints).",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the purpose of the testing phase?",
@@ -133,7 +133,7 @@
       "explanation_en": "Testing verifies the software works as required.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which document describes what the software must do?",
@@ -159,7 +159,7 @@
       "explanation_en": "The Software Requirement Specification lists requirements.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is maintenance in SDLC?",
@@ -185,7 +185,7 @@
       "explanation_en": "Maintenance covers bug fixes and updates after deployment.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which testing is done by the end users to accept the system?",
@@ -211,7 +211,7 @@
       "explanation_en": "User Acceptance Testing checks the system meets business needs.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a prototype?",
@@ -237,7 +237,7 @@
       "explanation_en": "A prototype helps gather feedback early.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which phase converts requirements into architecture and detailed design?",
@@ -263,7 +263,7 @@
       "explanation_en": "The design phase plans how the system will be built.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

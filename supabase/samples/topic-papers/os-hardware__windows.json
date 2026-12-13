@@ -29,7 +29,7 @@
       "explanation_en": "Ctrl + Shift + Esc opens Task Manager directly. Ctrl + Alt + Del opens a security screen that also offers it.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Windows feature lets you switch quickly between open windows using the keyboard?",
@@ -55,7 +55,7 @@
       "explanation_en": "Alt + Tab cycles through open windows.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the default file system used by modern Windows for its system drive?",
@@ -81,7 +81,7 @@
       "explanation_en": "Modern Windows installs on NTFS, which supports permissions, journaling and large files.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tool in Windows is used to view and manage disk partitions?",
@@ -107,7 +107,7 @@
       "explanation_en": "Disk Management (diskmgmt.msc) creates, formats and resizes partitions.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the Recycle Bin do?",
@@ -133,7 +133,7 @@
       "explanation_en": "Deleted files go to the Recycle Bin and can be restored until it is emptied.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut permanently deletes a selected file, skipping the Recycle Bin?",
@@ -159,7 +159,7 @@
       "explanation_en": "Shift + Delete removes the file permanently after confirmation.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Windows tool shows logs of system errors and warnings?",
@@ -185,7 +185,7 @@
       "explanation_en": "Event Viewer records application, security and system events.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which command opens the Registry Editor from the Run box?",
@@ -211,7 +211,7 @@
       "explanation_en": "regedit opens the Registry Editor.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Windows feature creates a snapshot of system settings so you can roll back after a bad change?",
@@ -237,7 +237,7 @@
       "explanation_en": "System Restore uses restore points to return the system to an earlier state.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Windows tool encrypts an entire drive?",
@@ -263,7 +263,7 @@
       "explanation_en": "BitLocker provides full-volume encryption.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

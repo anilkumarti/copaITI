@@ -29,7 +29,7 @@
       "explanation_en": "A LAN covers a small area such as an office or building.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which network covers a large geographical area such as a country?",
@@ -55,7 +55,7 @@
       "explanation_en": "A WAN spans cities, countries or continents.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a web browser?",
@@ -81,7 +81,7 @@
       "explanation_en": "Chrome, Firefox, Edge and Safari are web browsers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which technology provides short-range wireless connection between phones and headphones?",
@@ -107,7 +107,7 @@
       "explanation_en": "Bluetooth works over short distances.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the unit of internet bandwidth or speed?",
@@ -133,7 +133,7 @@
       "explanation_en": "Speed is measured in bits per second, such as Mbps.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does an IP address identify?",
@@ -159,7 +159,7 @@
       "explanation_en": "An IP address identifies a device on a network.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which domain ending is used by Indian government websites?",
@@ -185,7 +185,7 @@
       "explanation_en": "Government of India sites use gov.in or nic.in.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Sending a file from your computer to a server is called what?",
@@ -211,7 +211,7 @@
       "explanation_en": "Uploading sends data from your device to a server.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a web search engine?",
@@ -237,7 +237,7 @@
       "explanation_en": "Google is a search engine and Chrome is a browser.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the first page of a website usually called?",
@@ -263,7 +263,7 @@
       "explanation_en": "The home page is the main entry page of a site.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

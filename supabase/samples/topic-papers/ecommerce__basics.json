@@ -29,7 +29,7 @@
       "explanation_en": "B2C is a business selling directly to consumers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is an example of C2C e-commerce?",
@@ -55,7 +55,7 @@
       "explanation_en": "OLX lets consumers sell to other consumers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a payment gateway?",
@@ -81,7 +81,7 @@
       "explanation_en": "A payment gateway securely passes payment details between customer, merchant and bank.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which Indian payment system allows instant bank-to-bank transfer using a mobile app?",
@@ -107,7 +107,7 @@
       "explanation_en": "UPI, developed by NPCI, enables instant mobile payments.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does COD stand for?",
@@ -133,7 +133,7 @@
       "explanation_en": "The customer pays when the goods are delivered.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a shopping cart in an online store?",
@@ -159,7 +159,7 @@
       "explanation_en": "The cart holds items before checkout.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which security feature on a website shows the connection is encrypted?",
@@ -185,7 +185,7 @@
       "explanation_en": "HTTPS and the padlock show an encrypted connection.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which is an example of B2B e-commerce?",
@@ -211,7 +211,7 @@
       "explanation_en": "IndiaMART connects businesses with suppliers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which government portal is used for public procurement of goods and services in India?",
@@ -237,7 +237,7 @@
       "explanation_en": "GeM is the national online public procurement portal.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the term \"digital signature\" help with?",
@@ -263,7 +263,7 @@
       "explanation_en": "A digital signature verifies who signed and that the data is unchanged.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

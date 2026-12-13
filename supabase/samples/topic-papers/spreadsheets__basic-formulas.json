@@ -29,7 +29,7 @@
       "explanation_en": "Formulas start with an equals sign.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function adds a range of numbers?",
@@ -55,7 +55,7 @@
       "explanation_en": "=SUM(A1:A5) adds the values.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function returns the average of a range?",
@@ -81,7 +81,7 @@
       "explanation_en": "AVERAGE returns the arithmetic mean.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is the intersection of a row and a column called?",
@@ -107,7 +107,7 @@
       "explanation_en": "A cell is where a row and column meet, such as B3.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function counts only cells that contain numbers?",
@@ -133,7 +133,7 @@
       "explanation_en": "COUNT counts numeric cells, while COUNTA counts non-empty cells.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the reference $A$1 mean?",
@@ -159,7 +159,7 @@
       "explanation_en": "Dollar signs lock both column and row.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which function returns the largest value in a range?",
@@ -185,7 +185,7 @@
       "explanation_en": "MAX returns the largest number.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does =A1&B1 do?",
@@ -211,7 +211,7 @@
       "explanation_en": "The ampersand concatenates text.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut fills the cell below with the content of the cell above?",
@@ -237,7 +237,7 @@
       "explanation_en": "Ctrl + D fills down.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the error #DIV/0! mean?",
@@ -263,7 +263,7 @@
       "explanation_en": "It appears when a formula divides by zero.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

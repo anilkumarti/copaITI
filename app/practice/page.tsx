@@ -12,11 +12,14 @@ export default async function PracticePage() {
     .order('sort_order');
   const subjects = (data ?? []) as Subject[];
 
-  const { data: counts } = await supabase.rpc('practice_counts');
-  const perSubject = new Map<string, number>();
-  for (const c of (counts ?? []) as { subject_id: string; n: number }[]) {
-    perSubject.set(c.subject_id, (perSubject.get(c.subject_id) ?? 0) + c.n);
+  // Papers per subject. A mixed paper counts under every subject it has questions in.
+  const { data: counts } = await supabase.rpc('paper_batch_counts');
+  const papersIn = new Map<string, Set<string>>();
+  for (const c of (counts ?? []) as { paper_id: string; subject_id: string }[]) {
+    if (!papersIn.has(c.subject_id)) papersIn.set(c.subject_id, new Set());
+    papersIn.get(c.subject_id)!.add(c.paper_id);
   }
+  const perSubject = new Map(Array.from(papersIn, ([k, v]) => [k, v.size] as const));
 
   const groups = [
     {
@@ -48,7 +51,7 @@ export default async function PracticePage() {
         <section key={g.track} style={{ marginBottom: 28 }}>
           <div className="card-head" style={{ marginBottom: 12 }}>
             <h2>{g.title}</h2>
-            <span className="hint">{g.caption} · {g.items.filter((s) => perSubject.get(s.id)).length} of {g.items.length} subjects have questions</span>
+            <span className="hint">{g.caption} · {g.items.filter((s) => perSubject.get(s.id)).length} of {g.items.length} subjects have papers</span>
           </div>
           <div className="tiles">
             {g.items.map((s) => {
@@ -60,7 +63,7 @@ export default async function PracticePage() {
                 </span>
                 <span className="name">{s.name_en}</span>
                 <span className="arrow meta" style={{ marginTop: 'auto' }}>
-                  {n === 0 ? 'No questions yet' : `${n} ${n === 1 ? 'question' : 'questions'} →`}
+                  {n === 0 ? 'No papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'} →`}
                 </span>
               </Link>
               );

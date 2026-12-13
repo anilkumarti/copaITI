@@ -29,7 +29,7 @@
       "explanation_en": "SaaS delivers applications, for example webmail.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which model gives virtual servers, storage and networks on demand?",
@@ -55,7 +55,7 @@
       "explanation_en": "IaaS provides infrastructure such as virtual machines.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which cloud deployment model is shared by the general public?",
@@ -81,7 +81,7 @@
       "explanation_en": "A public cloud is owned by a provider and used by many customers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a key benefit of cloud computing?",
@@ -107,7 +107,7 @@
       "explanation_en": "Cloud offers pay-as-you-go and scalability.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a cloud storage service?",
@@ -133,7 +133,7 @@
       "explanation_en": "Google Drive stores files in the cloud.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which is an example of a PaaS offering?",
@@ -159,7 +159,7 @@
       "explanation_en": "App Engine provides a platform to build and run applications.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What does the term \"scalability\" mean in cloud?",
@@ -185,7 +185,7 @@
       "explanation_en": "Scalability adjusts capacity to demand.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "A cloud that combines public and private clouds is called what?",
@@ -211,7 +211,7 @@
       "explanation_en": "A hybrid cloud mixes public and private resources.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is virtualisation?",
@@ -237,7 +237,7 @@
       "explanation_en": "Virtualisation lets one server host many virtual machines.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which of these is a major public cloud provider?",
@@ -263,7 +263,7 @@
       "explanation_en": "AWS, Microsoft Azure and Google Cloud are leading providers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

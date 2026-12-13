@@ -29,7 +29,7 @@
       "explanation_en": "Each term is double the previous one.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series 3, 6, 9, 12, ?",
@@ -55,7 +55,7 @@
       "explanation_en": "The series adds 3 each time.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series 1, 4, 9, 16, ?",
@@ -81,7 +81,7 @@
       "explanation_en": "These are square numbers, so the next is 5 squared, 25.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series 100, 90, 80, 70, ?",
@@ -107,7 +107,7 @@
       "explanation_en": "Each term decreases by 10.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series A, C, E, G, ?",
@@ -133,7 +133,7 @@
       "explanation_en": "Alternate letters: A, C, E, G, I.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series 2, 6, 12, 20, 30, ?",
@@ -159,7 +159,7 @@
       "explanation_en": "The differences are 4, 6, 8, 10 and then 12, so the next term is 42.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series 1, 1, 2, 3, 5, 8, ?",
@@ -185,7 +185,7 @@
       "explanation_en": "This is the Fibonacci series. Each term is the sum of the previous two: 5 + 8 = 13.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What comes next in the series Z, X, V, T, ?",
@@ -211,7 +211,7 @@
       "explanation_en": "Letters move back by two each time: Z, X, V, T, R.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "In a certain code CAT is written as DBU. How is DOG written in that code?",
@@ -237,7 +237,7 @@
       "explanation_en": "Each letter moves one step forward: D to E, O to P, G to H.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "If A=1, B=2, C=3 and so on, what is the value of the word CAB?",
@@ -263,7 +263,7 @@
       "explanation_en": "C + A + B = 3 + 1 + 2 = 6.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }

@@ -29,7 +29,7 @@
       "explanation_en": "Word 2007 and later save documents as .docx.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut makes selected text bold in Word?",
@@ -55,7 +55,7 @@
       "explanation_en": "Ctrl + B toggles bold.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which feature combines a document with a list of names and addresses to make personalised letters?",
@@ -81,7 +81,7 @@
       "explanation_en": "Mail Merge links a main document with a data source.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which tab contains the Page Layout options such as margins and orientation in older Word versions and Layout in newer ones?",
@@ -107,7 +107,7 @@
       "explanation_en": "Margins, orientation and size are under Layout (Page Layout).",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut saves a document?",
@@ -133,7 +133,7 @@
       "explanation_en": "Ctrl + S saves the file.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "What is a header in Word?",
@@ -159,7 +159,7 @@
       "explanation_en": "A header appears at the top of every page.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which feature lets you see edits made by different reviewers?",
@@ -185,7 +185,7 @@
       "explanation_en": "Track Changes records insertions, deletions and formatting changes.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which shortcut selects the entire document?",
@@ -211,7 +211,7 @@
       "explanation_en": "Ctrl + A selects all content.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which option is used to create a table of contents automatically?",
@@ -237,7 +237,7 @@
       "explanation_en": "Apply heading styles, then insert a Table of Contents from the References tab.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "stem_en": "Which view shows a document as it will look when printed?",
@@ -263,7 +263,7 @@
       "explanation_en": "Print Layout shows pages with margins, headers and footers.",
       "marks": 1,
       "negative_marks": 0.25,
-      "difficulty": 1
+      "difficulty": 2
     }
   ]
 }
