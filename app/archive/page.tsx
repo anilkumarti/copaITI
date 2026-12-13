@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 
-// Every attempt is kept as its own row. Open tests are resumable; submitted ones are read-only.
+// Every attempt is kept as its own row. Open tests can be resumed; submitted ones are read-only.
 export default async function ArchivePage() {
   const supabase = createClient();
   const { data } = await supabase
@@ -9,36 +9,49 @@ export default async function ArchivePage() {
     .select('id, mode, track, status, score, max_score, accuracy, started_at, submitted_at')
     .order('started_at', { ascending: false })
     .limit(200);
+  const rows = data ?? [];
 
   return (
     <>
-      <h1>Archive</h1>
-      <div className="card">
-        {(data ?? []).length === 0 ? (
-          <p className="muted">No attempts yet.</p>
+      <div className="page-head">
+        <div>
+          <h1>Archive</h1>
+          <div className="sub">Every attempt you have made. Submitted tests are kept unchanged.</div>
+        </div>
+      </div>
+
+      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+        {rows.length === 0 ? (
+          <div className="empty">No attempts yet. <Link href="/practice">Start a practice test</Link>.</div>
         ) : (
           <table>
-            <thead><tr><th>Started</th><th>Mode</th><th>Status</th><th>Score</th><th>Accuracy</th><th /></tr></thead>
+            <thead>
+              <tr><th>Started</th><th>Mode</th><th>Status</th><th>Score</th><th>Accuracy</th><th /></tr>
+            </thead>
             <tbody>
-              {(data ?? []).map((a) => (
+              {rows.map((a) => (
                 <tr key={a.id}>
                   <td>{new Date(a.started_at).toLocaleString()}</td>
-                  <td>{a.mode}</td>
-                  <td>{a.status === 'submitted' ? 'Submitted' : 'Open'}</td>
-                  <td>{a.status === 'submitted' ? `${a.score} / ${a.max_score}` : '–'}</td>
-                  <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
+                  <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
                   <td>
                     {a.status === 'submitted'
-                      ? <Link href={`/result/${a.id}`}>Review</Link>
-                      : <Link href={`/test/${a.id}`}>Resume</Link>}
+                      ? <span className="badge ok">Submitted</span>
+                      : <span className="badge open">In progress</span>}
+                  </td>
+                  <td>{a.status === 'submitted' ? <><b>{a.score}</b> / {a.max_score}</> : '–'}</td>
+                  <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
+                  <td style={{ textAlign: 'right' }}>
+                    {a.status === 'submitted'
+                      ? <Link href={`/result/${a.id}`}>Review →</Link>
+                      : <Link href={`/test/${a.id}`}>Resume →</Link>}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-        <p className="muted">Wrong-answer notebook and bookmarks are not built yet.</p>
       </div>
+      <p className="muted" style={{ fontSize: '0.88rem' }}>The wrong-answer notebook and bookmarks are not built yet.</p>
     </>
   );
 }

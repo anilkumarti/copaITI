@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
@@ -29,39 +30,81 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
   if (error) throw new Error(error.message);
   const items = (rows ?? []) as Row[];
 
+  const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
+  const minutes = attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–';
+
   return (
     <>
-      <h1>Result</h1>
-      <div className="grid">
-        <div className="card stat"><div className="value">{attempt.score} / {attempt.max_score}</div><div className="label">Score</div></div>
-        <div className="card stat"><div className="value">{attempt.correct}</div><div className="label">Correct</div></div>
-        <div className="card stat"><div className="value">{attempt.incorrect}</div><div className="label">Incorrect</div></div>
-        <div className="card stat"><div className="value">{attempt.unattempted}</div><div className="label">Unattempted</div></div>
-        <div className="card stat"><div className="value">{attempt.accuracy ?? '–'}{attempt.accuracy !== null ? '%' : ''}</div><div className="label">Accuracy</div></div>
-        <div className="card stat"><div className="value">{attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–'}</div><div className="label">Time taken</div></div>
+      <div className="page-head">
+        <div>
+          <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
+            <Link href="/archive">Archive</Link> / Result
+          </div>
+          <h1>Test result</h1>
+          <div className="sub">
+            <span className={`badge ${attempt.mode === 'exam' ? 'exam' : 'practice'}`}>{attempt.mode === 'exam' ? 'Exam' : 'Practice'}</span>
+          </div>
+        </div>
+        <Link href="/practice" className="btn secondary">Practise again</Link>
       </div>
 
-      {items.map((r) => (
-        <div className="card" key={r.question_no}>
-          <p className="muted" style={{ margin: 0 }}>
-            Q{r.question_no} ·{r.topic_name_en} ·{' '}
-            <span style={{ color: r.is_correct ? 'var(--good)' : r.selected_key ? 'var(--bad)' : 'var(--muted)' }}>
-              {r.is_correct ? 'Correct' : r.selected_key ? 'Incorrect' : 'Not answered'}
-            </span>
-          </p>
-          <p>{r.stem_en}</p>
-          <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
-            {r.options.map((o) => (
-              <li key={o.key} style={{ fontWeight: o.key === r.correct_key ? 700 : 400 }}>
-                {o.key}. {o.en}
-                {o.key === r.correct_key && ' ✓'}
-                {o.key === r.selected_key && o.key !== r.correct_key && ' (your answer)'}
-              </li>
-            ))}
-          </ul>
-          {r.explanation_en && <p className="muted">{r.explanation_en}</p>}
+      <div className="grid">
+        <div className="card stat">
+          <div className="label">Score</div>
+          <div className="value">{attempt.score} <span className="muted" style={{ fontSize: '1rem' }}>/ {attempt.max_score}</span></div>
         </div>
-      ))}
+        <div className="card stat success">
+          <div className="label">Correct</div>
+          <div className="value">{attempt.correct}</div>
+        </div>
+        <div className="card stat danger">
+          <div className="label">Incorrect</div>
+          <div className="value">{attempt.incorrect}</div>
+        </div>
+        <div className="card stat warn">
+          <div className="label">Unattempted</div>
+          <div className="value">{attempt.unattempted}</div>
+        </div>
+        <div className="card stat">
+          <div className="label">Accuracy</div>
+          <div className="value">{accuracy}</div>
+        </div>
+        <div className="card stat">
+          <div className="label">Time taken</div>
+          <div className="value">{minutes}</div>
+        </div>
+      </div>
+
+      <h2 style={{ margin: '8px 0 14px' }}>Question review</h2>
+      {items.map((r) => {
+        const state = r.selected_key === null ? 'none' : r.is_correct ? 'right' : 'wrong';
+        const label = state === 'right' ? 'Correct' : state === 'wrong' ? 'Incorrect' : 'Not answered';
+        const badge = state === 'right' ? 'ok' : state === 'wrong' ? 'bad' : 'neutral';
+        return (
+          <div className={`review ${state}`} key={r.question_no}>
+            <div className="meta">
+              <span>Question {r.question_no} · {r.topic_name_en}</span>
+              <span className={`badge ${badge}`}>{label}</span>
+            </div>
+            <p style={{ fontSize: '1rem', color: 'var(--text)' }}>{r.stem_en}</p>
+            <ul>
+              {r.options.map((o) => {
+                const isCorrect = o.key === r.correct_key;
+                const isPicked = o.key === r.selected_key;
+                const cls = isCorrect ? 'correct' : isPicked ? 'picked wrong-pick' : '';
+                return (
+                  <li key={o.key} className={cls}>
+                    <b>{o.key}.</b> {o.en}
+                    {isCorrect && <span style={{ float: 'right' }}>✓ Correct</span>}
+                    {isPicked && !isCorrect && <span style={{ float: 'right' }}>Your answer</span>}
+                  </li>
+                );
+              })}
+            </ul>
+            {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
+          </div>
+        );
+      })}
     </>
   );
 }

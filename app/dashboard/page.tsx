@@ -19,7 +19,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user!.id).single();
+  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle();
   const { data: attempts } = await supabase
     .from('attempts')
     .select('id, mode, track, score, max_score, accuracy, submitted_at')
@@ -33,54 +33,89 @@ export default async function DashboardPage() {
 
   const list = (attempts ?? []) as Attempt[];
   const accuracies = list.map((a) => a.accuracy).filter((x): x is number => x !== null);
-  const avgAccuracy = accuracies.length ? (accuracies.reduce((s, x) => s + x, 0) / accuracies.length).toFixed(1) : '–';
+  const avgAccuracy = accuracies.length ? (accuracies.reduce((s, x) => s + x, 0) / accuracies.length).toFixed(1) : null;
 
   // Weak topic rule from the plan: at least 10 attempted and under 60% accuracy.
   const weak = ((stats ?? []) as unknown as TopicStat[])
     .filter((s) => s.attempted >= 10 && s.correct / s.attempted < 0.6)
     .slice(0, 5);
 
+  const name = profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
   return (
     <>
-      <h1>Hello{profile?.display_name ? `, ${profile.display_name}` : ''}</h1>
+      <div className="page-head">
+        <div>
+          <h1>{greeting}, {name}</h1>
+          <div className="sub">Keep your streak going. Here is where you stand today.</div>
+        </div>
+        <Link href="/practice" className="btn">Start practising</Link>
+      </div>
 
       <div className="grid">
-        <div className="card stat"><div className="value">{list.length}</div><div className="label">Recent tests</div></div>
-        <div className="card stat"><div className="value">{avgAccuracy}{avgAccuracy === '–' ? '' : '%'}</div><div className="label">Average accuracy</div></div>
-        <div className="card stat"><div className="value">{weak.length}</div><div className="label">Weak topics</div></div>
+        <div className="card stat">
+          <div className="label">Tests submitted</div>
+          <div className="value">{list.length}</div>
+        </div>
+        <div className="card stat success">
+          <div className="label">Average accuracy</div>
+          <div className="value">{avgAccuracy ? `${avgAccuracy}%` : '–'}</div>
+        </div>
+        <div className={`card stat ${weak.length ? 'danger' : ''}`}>
+          <div className="label">Weak topics</div>
+          <div className="value">{weak.length}</div>
+        </div>
       </div>
 
       <div className="card">
-        <h2>Weak topics</h2>
+        <div className="card-head">
+          <h2>Weak topics</h2>
+          <span className="hint">Flagged after 10 attempted questions below 60% accuracy</span>
+        </div>
         {weak.length === 0 ? (
-          <p className="muted">Nothing flagged yet. A topic is flagged after 10 attempted questions with under 60% accuracy.</p>
+          <div className="empty">Nothing flagged yet. Keep practising to build your profile.</div>
         ) : (
-          <ul>
-            {weak.map((w) => (
-              <li key={w.topics?.name_en}>
-                {w.topics?.name_en}: {Math.round((100 * w.correct) / w.attempted)}% over {w.attempted} questions
-              </li>
-            ))}
-          </ul>
+          <div style={{ display: 'grid', gap: 14 }}>
+            {weak.map((w) => {
+              const pct = Math.round((100 * w.correct) / w.attempted);
+              return (
+                <div key={w.topics?.name_en}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: '0.92rem' }}>
+                    <span><b>{w.topics?.name_en}</b></span>
+                    <span className="muted">{pct}% over {w.attempted} questions</span>
+                  </div>
+                  <div className="bar bad"><span style={{ width: `${pct}%` }} /></div>
+                </div>
+              );
+            })}
+          </div>
         )}
-        <p><Link href="/practice">Choose a subject to practise →</Link></p>
       </div>
 
       <div className="card">
-        <h2>Recent tests</h2>
+        <div className="card-head">
+          <h2>Recent tests</h2>
+          <Link href="/archive" className="hint">View archive</Link>
+        </div>
         {list.length === 0 ? (
-          <p className="muted">No submitted tests yet. <Link href="/practice">Start with a topic test.</Link></p>
+          <div className="empty">
+            No submitted tests yet. <Link href="/practice">Start with a topic test</Link>.
+          </div>
         ) : (
           <table>
-            <thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Accuracy</th><th /></tr></thead>
+            <thead>
+              <tr><th>Date</th><th>Mode</th><th>Score</th><th>Accuracy</th><th /></tr>
+            </thead>
             <tbody>
               {list.map((a) => (
                 <tr key={a.id}>
                   <td>{a.submitted_at ? new Date(a.submitted_at).toLocaleString() : '–'}</td>
-                  <td>{a.mode}</td>
-                  <td>{a.score} / {a.max_score}</td>
-                  <td>{a.accuracy ?? '–'}{a.accuracy !== null ? '%' : ''}</td>
-                  <td><Link href={`/result/${a.id}`}>Review</Link></td>
+                  <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
+                  <td><b>{a.score}</b> / {a.max_score}</td>
+                  <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
+                  <td style={{ textAlign: 'right' }}><Link href={`/result/${a.id}`}>Review →</Link></td>
                 </tr>
               ))}
             </tbody>

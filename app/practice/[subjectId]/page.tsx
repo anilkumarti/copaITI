@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { startAttempt } from '@/app/actions';
 import { createClient } from '@/lib/supabase/server';
@@ -14,7 +15,7 @@ export default async function SubjectPage({
     .from('subjects')
     .select('id, track, name_en')
     .eq('id', params.subjectId)
-    .single();
+    .maybeSingle();
   if (!subject) notFound();
 
   const { data: topics } = await supabase
@@ -25,12 +26,30 @@ export default async function SubjectPage({
 
   return (
     <>
-      <h1>{subject.name_en}</h1>
+      <div className="subject-head">
+        <div>
+          <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
+            <Link href="/practice">Practice</Link> / {subject.track === 'trade' ? 'Trade' : 'Non-trade'}
+          </div>
+          <h1>{subject.name_en}</h1>
+        </div>
+        <span className={`badge ${subject.track === 'trade' ? 'trade' : 'nontrade'}`}>
+          {subject.track === 'trade' ? 'Trade' : 'Non-trade'}
+        </span>
+      </div>
+
       <div className="card">
-        <h2>Start a test</h2>
-        <form action={startAttempt} className="form-row">
+        <div className="card-head">
+          <h2>Start a test</h2>
+          <span className="hint">Questions come only from published items</span>
+        </div>
+
+        {searchParams.error && <div className="notice error">{searchParams.error}</div>}
+
+        <form action={startAttempt} className="subject-form">
           <input type="hidden" name="track" value={subject.track} />
           <input type="hidden" name="subject_id" value={subject.id} />
+
           <label className="field">
             Topic
             <select name="topic_id" defaultValue="">
@@ -40,31 +59,41 @@ export default async function SubjectPage({
               ))}
             </select>
           </label>
+
           <label className="field">
             Mode
             <select name="mode" defaultValue="practice">
-              <option value="practice">Practice (untimed, feedback on demand)</option>
-              <option value="exam">Exam (timed, 72 s per question)</option>
+              <option value="practice">Practice — untimed, feedback on demand</option>
+              <option value="exam">Exam — timed, 72 seconds per question</option>
             </select>
           </label>
+
           <label className="field">
-            Questions
-            <input type="number" name="count" min={1} max={100} defaultValue={25} style={{ width: 90 }} />
+            Number of questions
+            <input type="number" name="count" min={1} max={100} defaultValue={25} />
           </label>
-          <label className="field">
-            <span><input type="checkbox" name="negative" /> Negative marking (unconfirmed rule)</span>
-          </label>
-          <button className="btn" type="submit">Start</button>
+
+          <div className="actions">
+            <label className="check">
+              <input type="checkbox" name="negative" /> Apply negative marking
+            </label>
+            <button className="btn" type="submit">Start test</button>
+          </div>
         </form>
-        {searchParams.error && <p className="error">{searchParams.error}</p>}
-        <p className="muted">Questions are picked from published questions only. Each attempt keeps its own copy.</p>
       </div>
 
       <div className="card">
-        <h2>Topics</h2>
-        <ul>
-          {(topics ?? []).map((t) => <li key={t.id}>{t.name_en}</li>)}
-        </ul>
+        <div className="card-head">
+          <h2>Topics</h2>
+          <span className="hint">{(topics ?? []).length} topics</span>
+        </div>
+        {(topics ?? []).length === 0 ? (
+          <div className="empty">No topics have been added to this subject yet.</div>
+        ) : (
+          <div className="chips">
+            {(topics ?? []).map((t) => <span key={t.id} className="chip">{t.name_en}</span>)}
+          </div>
+        )}
       </div>
     </>
   );
