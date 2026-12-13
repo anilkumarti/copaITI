@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { generateCoach, loadCoach, type CoachPayload } from '@/app/coach/actions';
+import { LoaderBlock } from '../Loader';
 import Modal from '../Modal';
 import CoachReport from './CoachReport';
 
@@ -118,7 +119,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           footer={<button type="button" className="btn secondary" onClick={close}>Close</button>}
         >
           {loading || (!data && !failed) ? (
-            <div className="coach-skeleton" aria-busy="true"><span style={{ width: '90%' }} /><span style={{ width: '75%' }} /><span style={{ width: '82%' }} /><span style={{ width: '60%' }} /></div>
+            <LoaderBlock text="Reading your practice…" minHeight={200} />
           ) : failed || !data ? (
             <div>
               <p className="muted" style={{ marginTop: 0 }}>Could not load your coach right now.</p>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, ResumeCard, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
+import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
 type Attempt = {
   id: string;
@@ -102,6 +102,49 @@ export default async function DashboardPage() {
 
   const name = isGuest ? 'Guest' : profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
 
+  const renderSubject = (g: (typeof bySubject)[number]) => {
+    const p = pct(g.correct, g.attempted);
+    return (
+      <details key={g.subject.id} className="subj">
+                  <summary>
+                    <span className="subj-name">{g.subject.name_en}</span>
+                    <span className="subj-stats">
+                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'}{comm.has(g.subject.id) && <> · everyone {comm.get(g.subject.id)}%</>} · seen {g.seen} of {g.available}
+                    </span>
+                    <span className={`bar ${barClass(p)}`}><span style={{ width: `${p ?? 0}%` }} /></span>
+                  </summary>
+                  <div className="topic-list">
+                    {g.topics.map((t) => {
+                      const tp = pct(t.correct, t.attempted);
+                      return (
+                        <div key={t.topic_id} className="topic-row">
+                          <span className="topic-name">
+                            {t.name}
+                            {strongest?.topic_id === t.topic_id && <span className="badge ok" style={{ marginLeft: 8 }}>Strongest</span>}
+                            {weakest?.topic_id === t.topic_id && <span className="badge bad" style={{ marginLeft: 8 }}>Needs work</span>}
+                          </span>
+                          <span className="muted topic-stats">
+                            {t.attempted > 0 ? `${tp}% · ${t.attempted} answered` : 'Not started'} · seen {t.seen}/{t.available}
+                          </span>
+                          <span className={`bar ${barClass(tp)}`}><span style={{ width: `${tp ?? 0}%` }} /></span>
+                        </div>
+                      );
+                    })}
+                    <Link href={`/practice/${g.subject.id}`} className="topic-link">Practise {g.subject.name_en} →</Link>
+                  </div>
+                </details>
+    );
+  };
+  const started = bySubject.filter((g) => g.attempted > 0);
+  const groups = [
+    { key: 'trade', title: 'Trade subjects' },
+    { key: 'non_trade', title: 'Non-trade subjects' },
+  ].map((grp) => ({
+    ...grp,
+    started: started.filter((g) => g.subject.track === grp.key),
+    idle: bySubject.filter((g) => g.attempted === 0 && g.subject.track === grp.key),
+  }));
+
   return (
     <>
       <div className="page-head">
@@ -123,14 +166,14 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {more?.open_attempt && <ResumeCard a={more.open_attempt} />}
+      {more && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
 
       {more && (
         <div className="grid grid-wide">
           <GoalCard done={more.today_answered} goal={more.daily_goal ?? 20} />
           <CountdownCard target={more.target_date} papersLeft={Math.max(ins.papers_total - ins.papers_done, 0)} />
-          <MistakesCard n={more.mistakes} />
-          {more.next_paper && <NextPaperCard p={more.next_paper} />}
+          {!more.open_attempt && !weakList[0] && more.mistakes > 0 ? null : <MistakesCard n={more.mistakes} />}
+          {more.next_paper && (more.open_attempt || weakList[0] || more.mistakes > 0) && <NextPaperCard p={more.next_paper} />}
         </div>
       )}
 
@@ -166,7 +209,8 @@ export default async function DashboardPage() {
         </div>
         <div className={`card stat ${weakList.length ? 'danger' : ''}`}>
           <div className="label">Weak topics</div>
-          <div className="value">{weakList.length}</div>
+          <div className="value">{weakList.length || (flagged.length ? 0 : '–')}</div>
+          <div className="stat-sub">{weakList.length ? `below ${WEAK_BELOW}%` : flagged.length ? `all topics ${WEAK_BELOW}%+` : `needs ${WEAK_MIN} answers in a topic`}</div>
         </div>
       </div>
 
@@ -185,14 +229,7 @@ export default async function DashboardPage() {
             <h2>Score trend</h2>
             <span className="hint">Your last {ins.trend.length} {ins.trend.length === 1 ? 'test' : 'tests'}, oldest to newest</span>
           </div>
-          <div className="trend" role="img" aria-label={`Scores: ${ins.trend.join('%, ')}%`}>
-            {ins.trend.map((p, i) => (
-              <div key={i} className="trend-col" title={`${p}%`}>
-                <span className="trend-val">{p}%</span>
-                <span className={`trend-bar ${barClass(p)}`} style={{ height: `${Math.max(p, 4)}%` }} />
-              </div>
-            ))}
-          </div>
+          <TrendChart values={ins.trend} />
         </div>
       )}
 
@@ -211,41 +248,33 @@ export default async function DashboardPage() {
         {bySubject.length === 0 ? (
           <div className="empty">Nothing to show yet. <Link href="/practice">Start a paper</Link> and your progress will appear here.</div>
         ) : (
-          <div className="subj-list">
-            {bySubject.map((g) => {
-              const p = pct(g.correct, g.attempted);
-              return (
-                <details key={g.subject.id} className="subj">
-                  <summary>
-                    <span className="subj-name">{g.subject.name_en}</span>
-                    <span className="subj-stats">
-                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'}{comm.has(g.subject.id) && <> · everyone {comm.get(g.subject.id)}%</>} · seen {g.seen} of {g.available}
-                    </span>
-                    <span className={`bar ${barClass(p)}`}><span style={{ width: `${p ?? 0}%` }} /></span>
-                  </summary>
-                  <div className="topic-list">
-                    {g.topics.map((t) => {
-                      const tp = pct(t.correct, t.attempted);
-                      return (
-                        <div key={t.topic_id} className="topic-row">
-                          <span className="topic-name">
-                            {t.name}
-                            {strongest?.topic_id === t.topic_id && <span className="badge ok" style={{ marginLeft: 8 }}>Strongest</span>}
-                            {weakest?.topic_id === t.topic_id && <span className="badge bad" style={{ marginLeft: 8 }}>Needs work</span>}
-                          </span>
-                          <span className="muted topic-stats">
-                            {t.attempted > 0 ? `${tp}% · ${t.attempted} answered` : 'Not started'} · seen {t.seen}/{t.available}
-                          </span>
-                          <span className={`bar ${barClass(tp)}`}><span style={{ width: `${tp ?? 0}%` }} /></span>
-                        </div>
-                      );
-                    })}
-                    <Link href={`/practice/${g.subject.id}`} className="topic-link">Practise {g.subject.name_en} →</Link>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
+          <>
+            <div className="subj-summary">
+              <b>{started.length}</b> of {bySubject.length} subjects started
+              <span className={`bar ${started.length === bySubject.length ? 'good' : ''}`}><span style={{ width: `${Math.max(2, Math.round((100 * started.length) / bySubject.length))}%` }} /></span>
+            </div>
+            {groups.map((grp) =>
+              grp.started.length + grp.idle.length === 0 ? null : (
+                <div key={grp.key} className="subj-group">
+                  <h3 className="subj-group-title">{grp.title}</h3>
+                  {grp.started.length > 0 && <div className="subj-list">{grp.started.map(renderSubject)}</div>}
+                  {grp.idle.length > 0 && (
+                    <details className="subj-idle">
+                      <summary>{grp.idle.length} not started{grp.started.length === 0 ? '' : ' yet'}</summary>
+                      <div className="idle-list">
+                        {grp.idle.map((g) => (
+                          <Link key={g.subject.id} href={`/practice/${g.subject.id}`} className="idle-item">
+                            <span>{g.subject.name_en}</span>
+                            <small>{g.available} questions · Start →</small>
+                          </Link>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </div>
+              ),
+            )}
+          </>
         )}
       </div>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type React from 'react';
 import SubmitButton from '@/components/SubmitButton';
 import { levelName } from '@/lib/papers';
 import { setDailyGoal, startMistakesAttempt } from '../actions';
@@ -145,9 +146,11 @@ export function Calendar({ days }: { days: string[] }) {
 
 export function WeekChart({ week }: { week: More['week'] }) {
   const max = Math.max(...week.map((w) => w.sec), 60);
+  const totalMin = Math.round(week.reduce((a, w) => a + w.sec, 0) / 60);
+  const active = week.filter((w) => w.sec > 0).length;
   return (
     <div className="card">
-      <div className="card-head"><h2>This week</h2><span className="hint">Minutes practised each day</span></div>
+      <div className="card-head"><h2>This week</h2><span className="hint">{totalMin} min · {active} of 7 days</span></div>
       <div className="trend" style={{ height: 120 }}>
         {week.map((w) => {
           const min = Math.round(w.sec / 60);
@@ -320,5 +323,93 @@ export function WeakTopics({ list, anyPractised }: { list: WeakTopic[]; anyPract
         </>
       )}
     </div>
+  );
+}
+
+// The one thing to do now. Picks the most useful action from what the student has open, missed or not yet tried.
+export function NextStepCard({ open, mistakes, weak, next }: { open: More['open_attempt']; mistakes: number; weak: WeakTopic | undefined; next: More['next_paper'] }) {
+  let eyebrow = 'Today';
+  let title = 'Start your first practice';
+  let body = 'Pick a subject and answer a few questions. Your coach unlocks after 10 answers.';
+  let primary: React.ReactNode = <Link href="/practice" className="btn light">Start practising</Link>;
+  let extra: React.ReactNode = null;
+
+  if (open) {
+    eyebrow = 'Pick up where you left off';
+    title = open.title;
+    body = `${open.mode === 'exam' ? 'Timed exam' : 'Practice'} · ${open.answered} of ${open.total} answered`;
+    primary = <Link href={`/test/${open.id}`} className="btn light">Resume</Link>;
+  } else if (weak) {
+    const p = Math.round((100 * weak.correct) / weak.attempted);
+    eyebrow = 'Your biggest chance to gain marks';
+    title = `Fix ${weak.name}`;
+    body = `You are at ${p}% over ${weak.attempted} questions in ${weak.subject}.`;
+    primary =
+      weak.mistakes > 0 ? (
+        <form action={startMistakesAttempt}>
+          <input type="hidden" name="topic" value={weak.topic_id} />
+          <SubmitButton className="btn light" pendingText="Starting…">Retry {Math.min(weak.mistakes, 20)} {weak.mistakes === 1 ? 'mistake' : 'mistakes'}</SubmitButton>
+        </form>
+      ) : weak.paper_id ? (
+        <Link href={`/practice/paper/${weak.paper_id}`} className="btn light">Practise this topic</Link>
+      ) : (
+        <Link href={`/notes/topic/${weak.topic_id}`} className="btn light">Read the notes</Link>
+      );
+    extra = <Link href={`/notes/topic/${weak.topic_id}`} className="btn outline-light">Read notes</Link>;
+  } else if (mistakes > 0) {
+    eyebrow = 'Quick win';
+    title = `Retry ${mistakes} ${mistakes === 1 ? 'question' : 'questions'} you missed`;
+    body = 'Wrong answers you fix now are the ones you will not repeat in the exam.';
+    primary = (
+      <form action={startMistakesAttempt}><SubmitButton className="btn light" pendingText="Starting…">Retry my mistakes</SubmitButton></form>
+    );
+  } else if (next) {
+    eyebrow = 'Suggested next';
+    title = next.title;
+    body = next.reason;
+    primary = <Link href={`/practice/paper/${next.id}`} className="btn light">Open paper</Link>;
+  }
+
+  return (
+    <div className="next-step">
+      <div>
+        <div className="next-eyebrow">{eyebrow}</div>
+        <div className="next-title">{title}</div>
+        <div className="next-body">{body}</div>
+      </div>
+      <div className="next-actions">{primary}{extra}</div>
+    </div>
+  );
+}
+
+// Scores over the last tests as a line, with the 80% target marked.
+export function TrendChart({ values }: { values: number[] }) {
+  const W = 640;
+  const H = 170;
+  const padX = 34;
+  const top = 22;
+  const bottom = 26;
+  const y = (v: number) => top + ((100 - v) / 100) * (H - top - bottom);
+  const x = (i: number) => (values.length === 1 ? W / 2 : padX + (i * (W - 2 * padX)) / (values.length - 1));
+  const pts = values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  const color = (v: number) => (v < 60 ? 'var(--danger)' : v < WEAK_BELOW ? 'var(--warning)' : 'var(--success)');
+  return (
+    <svg className="trend-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Scores, oldest to newest: ${values.join('%, ')}%`}>
+      {[0, 50, 100].map((g) => (
+        <g key={g}>
+          <line x1="0" x2={W} y1={y(g)} y2={y(g)} stroke="var(--border)" strokeWidth="1" />
+          <text x="0" y={y(g) - 4} fontSize="10" fill="var(--muted)">{g}%</text>
+        </g>
+      ))}
+      <line x1="0" x2={W} y1={y(WEAK_BELOW)} y2={y(WEAK_BELOW)} stroke="var(--success)" strokeWidth="1.2" strokeDasharray="5 4" />
+      <text x={W} y={y(WEAK_BELOW) - 4} fontSize="10" fill="var(--success)" textAnchor="end">Target {WEAK_BELOW}%</text>
+      {values.length > 1 && <polyline points={pts} fill="none" stroke="var(--brand-600)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />}
+      {values.map((v, i) => (
+        <g key={i}>
+          <circle cx={x(i)} cy={y(v)} r="5.5" fill={color(v)} stroke="#fff" strokeWidth="2" />
+          <text x={x(i)} y={Math.max(y(v) - 11, 11)} fontSize="12" fontWeight="700" textAnchor="middle" fill="var(--text)">{v}%</text>
+        </g>
+      ))}
+    </svg>
   );
 }

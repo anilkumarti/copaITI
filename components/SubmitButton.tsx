@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
+import Loader from './Loader';
 
 // Disables itself while its form is being sent, so a double click cannot submit twice.
 export default function SubmitButton({
@@ -24,7 +25,7 @@ export default function SubmitButton({
   const { pending } = useFormStatus();
   return (
     <button className={className} type="submit" disabled={pending} aria-disabled={pending} formAction={formAction} formNoValidate={formNoValidate} name={name} value={value}>
-      {pending ? pendingText : children}
+      {pending ? <span className="btn-pending"><Loader size={16} label="" />{pendingText}</span> : children}
     </button>
   );
 }
