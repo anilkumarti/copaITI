@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <CoachProvider enabled={!!account}>
           <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
           <main className="container">{children}</main>
-          <SiteFooter />
+          <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} />
         </CoachProvider>
       </body>
     </html>
