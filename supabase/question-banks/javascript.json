@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "JavaScript - PYQ-inspired practice set 1 (original)",
+ "track": "trade",
+ "subject": "javascript",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which keyword declares a constant in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "static"
+    },
+    {
+     "key": "B",
+     "en": "fixed"
+    },
+    {
+     "key": "C",
+     "en": "const"
+    },
+    {
+     "key": "D",
+     "en": "final"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "const creates a binding that cannot be reassigned.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "JavaScript was originally created at which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Netscape"
+    },
+    {
+     "key": "B",
+     "en": "Adobe"
+    },
+    {
+     "key": "C",
+     "en": "Oracle"
+    },
+    {
+     "key": "D",
+     "en": "Microsoft"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Brendan Eich created it at Netscape in 1995.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which function shows a pop-up message box in the browser?",
+   "options": [
+    {
+     "key": "A",
+     "en": "show()"
+    },
+    {
+     "key": "B",
+     "en": "print()"
+    },
+    {
+     "key": "C",
+     "en": "message()"
+    },
+    {
+     "key": "D",
+     "en": "alert()"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "alert(\"text\") displays a dialog.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which HTML tag is used to include JavaScript code in a web page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<js>"
+    },
+    {
+     "key": "B",
+     "en": "<script>"
+    },
+    {
+     "key": "C",
+     "en": "<code>"
+    },
+    {
+     "key": "D",
+     "en": "<javascript>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "JavaScript is placed inside <script> tags or loaded with <script src=\"...\">.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which operator is the logical AND in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "!"
+    },
+    {
+     "key": "B",
+     "en": "||"
+    },
+    {
+     "key": "C",
+     "en": "&|"
+    },
+    {
+     "key": "D",
+     "en": "&&"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "&& is true only when both operands are true.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does typeof 42 return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"int\""
+    },
+    {
+     "key": "B",
+     "en": "\"integer\""
+    },
+    {
+     "key": "C",
+     "en": "\"number\""
+    },
+    {
+     "key": "D",
+     "en": "\"digit\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "JavaScript has one number type.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which property returns the number of elements in an array?",
+   "options": [
+    {
+     "key": "A",
+     "en": "count"
+    },
+    {
+     "key": "B",
+     "en": "total"
+    },
+    {
+     "key": "C",
+     "en": "size"
+    },
+    {
+     "key": "D",
+     "en": "length"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "arr.length gives the number of elements.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which array method joins all elements into a single string?",
+   "options": [
+    {
+     "key": "A",
+     "en": "join()"
+    },
+    {
+     "key": "B",
+     "en": "concat()"
+    },
+    {
+     "key": "C",
+     "en": "merge()"
+    },
+    {
+     "key": "D",
+     "en": "combine()"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "[1,2,3].join(\"-\") returns \"1-2-3\".",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which loop always executes its body at least once?",
+   "options": [
+    {
+     "key": "A",
+     "en": "while"
+    },
+    {
+     "key": "B",
+     "en": "for...in"
+    },
+    {
+     "key": "C",
+     "en": "for"
+    },
+    {
+     "key": "D",
+     "en": "do...while"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "do...while checks the condition after running the body.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which statement is used to make a decision in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "if...else"
+    },
+    {
+     "key": "B",
+     "en": "switch-loop"
+    },
+    {
+     "key": "C",
+     "en": "for"
+    },
+    {
+     "key": "D",
+     "en": "while"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "if...else runs code depending on a condition.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "What does document.getElementById(\"x\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "All elements with class x"
+    },
+    {
+     "key": "B",
+     "en": "The first <div>"
+    },
+    {
+     "key": "C",
+     "en": "The element with id \"x\""
+    },
+    {
+     "key": "D",
+     "en": "The text of the page"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It returns a single element or null.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which event occurs when the user clicks an element?",
+   "options": [
+    {
+     "key": "A",
+     "en": "hover"
+    },
+    {
+     "key": "B",
+     "en": "click"
+    },
+    {
+     "key": "C",
+     "en": "touchend only"
+    },
+    {
+     "key": "D",
+     "en": "press"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The click event is triggered by a mouse click or tap.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What is the index of the first element of a JavaScript array?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1"
+    },
+    {
+     "key": "B",
+     "en": "0"
+    },
+    {
+     "key": "C",
+     "en": "-1"
+    },
+    {
+     "key": "D",
+     "en": "Depends on the array"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Array indexing starts at 0.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which operator returns the remainder of a division?",
+   "options": [
+    {
+     "key": "A",
+     "en": "//"
+    },
+    {
+     "key": "B",
+     "en": "\\"
+    },
+    {
+     "key": "C",
+     "en": "%"
+    },
+    {
+     "key": "D",
+     "en": "/"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "7 % 3 gives 1.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "JSON stands for",
+   "options": [
+    {
+     "key": "A",
+     "en": "JavaScript Online Network"
+    },
+    {
+     "key": "B",
+     "en": "Java Standard Object Name"
+    },
+    {
+     "key": "C",
+     "en": "JavaScript Object Notation"
+    },
+    {
+     "key": "D",
+     "en": "Joined Source Object Node"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "JSON is a lightweight text format for data.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does \"5\" - 2 evaluate to in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"3\""
+    },
+    {
+     "key": "B",
+     "en": "NaN"
+    },
+    {
+     "key": "C",
+     "en": "3"
+    },
+    {
+     "key": "D",
+     "en": "\"52\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The - operator converts the string to a number, so 5 - 2 = 3.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which of these values is falsy in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[]"
+    },
+    {
+     "key": "B",
+     "en": "{}"
+    },
+    {
+     "key": "C",
+     "en": "0"
+    },
+    {
+     "key": "D",
+     "en": "\"0\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "0 is falsy; non-empty strings, arrays and objects are truthy.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does arr.pop() do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adds an element at the end"
+    },
+    {
+     "key": "B",
+     "en": "Sorts the array"
+    },
+    {
+     "key": "C",
+     "en": "Removes the first element"
+    },
+    {
+     "key": "D",
+     "en": "Removes and returns the last element"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "pop mutates the array and returns the removed element.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which is a valid arrow function that adds two numbers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "(a, b) -> a + b"
+    },
+    {
+     "key": "B",
+     "en": "function => (a, b) a + b"
+    },
+    {
+     "key": "C",
+     "en": "=> (a, b) { a + b }"
+    },
+    {
+     "key": "D",
+     "en": "(a, b) => a + b"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Arrow functions use => after the parameters.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "What does document.querySelector(\".box\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "All matching elements"
+    },
+    {
+     "key": "B",
+     "en": "The parent element"
+    },
+    {
+     "key": "C",
+     "en": "A list of classes"
+    },
+    {
+     "key": "D",
+     "en": "The first element matching the selector"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "querySelectorAll returns all matches; querySelector returns the first.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Why is addEventListener preferred over assigning onclick directly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It prevents all errors"
+    },
+    {
+     "key": "B",
+     "en": "It makes the page faster"
+    },
+    {
+     "key": "C",
+     "en": "It allows several handlers on the same event without overwriting"
+    },
+    {
+     "key": "D",
+     "en": "It works only in old browsers"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Multiple listeners can be attached to one element for one event.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "What is the difference between innerHTML and textContent when setting a value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "innerHTML parses HTML tags; textContent inserts plain text"
+    },
+    {
+     "key": "B",
+     "en": "innerHTML only reads values"
+    },
+    {
+     "key": "C",
+     "en": "textContent parses HTML tags"
+    },
+    {
+     "key": "D",
+     "en": "They are identical"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "textContent treats the value as text, which is safer for user input.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "How does let differ from var?",
+   "options": [
+    {
+     "key": "A",
+     "en": "let cannot be reassigned"
+    },
+    {
+     "key": "B",
+     "en": "let is block-scoped; var is function-scoped"
+    },
+    {
+     "key": "C",
+     "en": "var is block-scoped; let is global"
+    },
+    {
+     "key": "D",
+     "en": "They are identical in every way"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A let variable is only visible inside its block.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which method converts a JavaScript object into a JSON string?",
+   "options": [
+    {
+     "key": "A",
+     "en": "toJSON.all()"
+    },
+    {
+     "key": "B",
+     "en": "JSON.parse()"
+    },
+    {
+     "key": "C",
+     "en": "JSON.text()"
+    },
+    {
+     "key": "D",
+     "en": "JSON.stringify()"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "JSON.stringify serialises an object.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "What does event.preventDefault() do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Stops the default action of the event, for example form submission"
+    },
+    {
+     "key": "B",
+     "en": "Stops the event from reaching parents"
+    },
+    {
+     "key": "C",
+     "en": "Deletes the element"
+    },
+    {
+     "key": "D",
+     "en": "Reloads the page"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "stopPropagation() is the one that stops bubbling.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does console.log(typeof undefined) display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "string"
+    },
+    {
+     "key": "B",
+     "en": "undefined"
+    },
+    {
+     "key": "C",
+     "en": "null"
+    },
+    {
+     "key": "D",
+     "en": "object"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The type of an undefined value is \"undefined\".",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What is the result of 0.1 + 0.2 === 0.3 in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "false"
+    },
+    {
+     "key": "B",
+     "en": "undefined"
+    },
+    {
+     "key": "C",
+     "en": "true"
+    },
+    {
+     "key": "D",
+     "en": "Error"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Floating-point rounding makes 0.1 + 0.2 equal 0.30000000000000004.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which statement about const is correct?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A const variable can be reassigned once"
+    },
+    {
+     "key": "B",
+     "en": "const works only with numbers"
+    },
+    {
+     "key": "C",
+     "en": "A const object can still have its properties changed"
+    },
+    {
+     "key": "D",
+     "en": "const objects are frozen automatically"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "const prevents reassignment of the binding, not mutation of the object.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Event bubbling means that an event",
+   "options": [
+    {
+     "key": "A",
+     "en": "Is cancelled automatically"
+    },
+    {
+     "key": "B",
+     "en": "Travels from the target element up through its ancestors"
+    },
+    {
+     "key": "C",
+     "en": "Travels from the document down to the target"
+    },
+    {
+     "key": "D",
+     "en": "Fires only once on the target"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "After running handlers on the target, the event bubbles to the parent elements.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does typeof NaN return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"object\""
+    },
+    {
+     "key": "B",
+     "en": "\"undefined\""
+    },
+    {
+     "key": "C",
+     "en": "\"NaN\""
+    },
+    {
+     "key": "D",
+     "en": "\"number\""
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "NaN is a special numeric value, so its type is number.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

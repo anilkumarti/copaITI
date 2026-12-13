@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Word processing and presentations - PYQ-inspired practice set 1 (original)",
+ "track": "trade",
+ "subject": "word-ppt",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut makes the selected text italic in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + U"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + B"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + I"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + T"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + I toggles italics.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut saves the current Word document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + O"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + S"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + N"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + P"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl + S saves; Ctrl + P prints and Ctrl + O opens.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "In PowerPoint, the boxes on a slide layout that hold text, pictures or charts are called",
+   "options": [
+    {
+     "key": "A",
+     "en": "Macros"
+    },
+    {
+     "key": "B",
+     "en": "Fields"
+    },
+    {
+     "key": "C",
+     "en": "Bookmarks"
+    },
+    {
+     "key": "D",
+     "en": "Placeholders"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Layouts contain placeholders for content.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which function key starts the spelling and grammar check in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "F12"
+    },
+    {
+     "key": "B",
+     "en": "F1"
+    },
+    {
+     "key": "C",
+     "en": "F5"
+    },
+    {
+     "key": "D",
+     "en": "F7"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "F7 runs Spelling and Grammar.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint view is the default for creating and editing slides?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Normal view"
+    },
+    {
+     "key": "B",
+     "en": "Notes Master"
+    },
+    {
+     "key": "C",
+     "en": "Slide Sorter view"
+    },
+    {
+     "key": "D",
+     "en": "Reading view"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Normal view shows thumbnails, the slide and the notes pane.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "What is the default file extension of a Word 2007 or later document?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".dot"
+    },
+    {
+     "key": "B",
+     "en": ".txt"
+    },
+    {
+     "key": "C",
+     "en": ".doc"
+    },
+    {
+     "key": "D",
+     "en": ".docx"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": ".docx replaced .doc from Word 2007.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut centres the selected paragraph?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + L"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + E"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + R"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + J"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl+E centre, L left, R right, J justify.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Text that repeats at the top of every page of a document is called",
+   "options": [
+    {
+     "key": "A",
+     "en": "Footer"
+    },
+    {
+     "key": "B",
+     "en": "Margin"
+    },
+    {
+     "key": "C",
+     "en": "Header"
+    },
+    {
+     "key": "D",
+     "en": "Footnote"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A header appears at the top margin of each page.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut undoes the last action in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + Z"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + U"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + Y"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + X"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + Z undoes; Ctrl + Y redoes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Mail Merge is mainly used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Create personalised letters from a data list"
+    },
+    {
+     "key": "B",
+     "en": "Compress a document"
+    },
+    {
+     "key": "C",
+     "en": "Merge two Word files into one page"
+    },
+    {
+     "key": "D",
+     "en": "Translate a document"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Mail Merge combines a template with a data source such as a list of names.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "The two page orientations available in Word are",
+   "options": [
+    {
+     "key": "A",
+     "en": "Top and Bottom"
+    },
+    {
+     "key": "B",
+     "en": "Vertical and Horizontal margin"
+    },
+    {
+     "key": "C",
+     "en": "Portrait and Landscape"
+    },
+    {
+     "key": "D",
+     "en": "Normal and Wide"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Page Layout > Orientation offers Portrait and Landscape.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "In PowerPoint, which view or feature controls the common layout and formatting of all slides?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Outline view"
+    },
+    {
+     "key": "B",
+     "en": "Slide Master"
+    },
+    {
+     "key": "C",
+     "en": "Notes Page"
+    },
+    {
+     "key": "D",
+     "en": "Slide Sorter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Slide Master holds the theme, fonts and placeholders applied to all slides.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "The visual effect that plays when you move from one slide to the next is a",
+   "options": [
+    {
+     "key": "A",
+     "en": "Animation"
+    },
+    {
+     "key": "B",
+     "en": "Template"
+    },
+    {
+     "key": "C",
+     "en": "Placeholder"
+    },
+    {
+     "key": "D",
+     "en": "Transition"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Transitions apply between slides; animations apply to objects on a slide.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint feature lets you insert slides from another presentation?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rehearse Timings"
+    },
+    {
+     "key": "B",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "C",
+     "en": "Handout Master"
+    },
+    {
+     "key": "D",
+     "en": "Reuse Slides"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Reuse Slides imports slides from another file while keeping or changing the design.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tab of the Word ribbon contains the Header and Footer commands?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Home"
+    },
+    {
+     "key": "B",
+     "en": "Review"
+    },
+    {
+     "key": "C",
+     "en": "Insert"
+    },
+    {
+     "key": "D",
+     "en": "View"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Header, Footer and Page Number are in the Insert tab.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut moves the cursor to the beginning of the document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + Home"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + PgUp"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + End"
+    },
+    {
+     "key": "D",
+     "en": "Home"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + Home goes to the start; Home goes to the start of the line only.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "How can you apply the Format Painter to several places one after another?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Right-click the button"
+    },
+    {
+     "key": "B",
+     "en": "Hold Shift while clicking"
+    },
+    {
+     "key": "C",
+     "en": "Double-click the Format Painter button"
+    },
+    {
+     "key": "D",
+     "en": "Press Ctrl + F"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Double-clicking keeps Format Painter active until you press Esc.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "In Mail Merge, placeholders such as «Name» in the main document are called",
+   "options": [
+    {
+     "key": "A",
+     "en": "Macros"
+    },
+    {
+     "key": "B",
+     "en": "Hyperlinks"
+    },
+    {
+     "key": "C",
+     "en": "Bookmarks"
+    },
+    {
+     "key": "D",
+     "en": "Merge fields"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Merge fields pull values from the data source for each record.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which Word view shows the document as it will appear when printed, with margins and page edges?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Print Layout"
+    },
+    {
+     "key": "B",
+     "en": "Draft"
+    },
+    {
+     "key": "C",
+     "en": "Outline"
+    },
+    {
+     "key": "D",
+     "en": "Web Layout"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Print Layout is WYSIWYG for pages.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which Word feature automatically fixes common typing mistakes while you type?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Track Changes"
+    },
+    {
+     "key": "B",
+     "en": "AutoCorrect"
+    },
+    {
+     "key": "C",
+     "en": "Mail Merge"
+    },
+    {
+     "key": "D",
+     "en": "Format Painter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "AutoCorrect replaces known misspellings and symbols as you type.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Track Changes in Word is found on which tab?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Layout"
+    },
+    {
+     "key": "B",
+     "en": "Insert"
+    },
+    {
+     "key": "C",
+     "en": "References"
+    },
+    {
+     "key": "D",
+     "en": "Review"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Review tab has Track Changes, Comments and Compare.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint feature applies movement to an individual object (such as text or a picture) within a slide?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slide Master"
+    },
+    {
+     "key": "B",
+     "en": "Transition"
+    },
+    {
+     "key": "C",
+     "en": "Animation"
+    },
+    {
+     "key": "D",
+     "en": "Hyperlink"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Animations act on objects; transitions act on whole slides.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Slide Sorter view is mainly used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Edit slide text only"
+    },
+    {
+     "key": "B",
+     "en": "Print notes"
+    },
+    {
+     "key": "C",
+     "en": "Rearrange and delete slides"
+    },
+    {
+     "key": "D",
+     "en": "Record narration"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Slide Sorter shows thumbnails so slides can be reordered easily.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which master is used to design the layout for printed handouts of slides?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Notes Master"
+    },
+    {
+     "key": "B",
+     "en": "Title Master"
+    },
+    {
+     "key": "C",
+     "en": "Handout Master"
+    },
+    {
+     "key": "D",
+     "en": "Slide Master"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Handout Master controls how multiple slides appear per printed page.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which shortcut inserts a new slide in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + N"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + D"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + M"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + S"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + M inserts a new slide; Ctrl + N creates a new presentation.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Widow/Orphan control in Word prevents",
+   "options": [
+    {
+     "key": "A",
+     "en": "Page numbers overlapping text"
+    },
+    {
+     "key": "B",
+     "en": "Pictures moving off the page"
+    },
+    {
+     "key": "C",
+     "en": "Spelling errors in headings"
+    },
+    {
+     "key": "D",
+     "en": "A single line of a paragraph being left alone at the top or bottom of a page"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It keeps at least two lines of a paragraph together across page breaks.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "An automatic Table of Contents in Word is generated mainly from",
+   "options": [
+    {
+     "key": "A",
+     "en": "Text colour"
+    },
+    {
+     "key": "B",
+     "en": "Page numbers"
+    },
+    {
+     "key": "C",
+     "en": "Heading styles"
+    },
+    {
+     "key": "D",
+     "en": "Footnotes"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Applying Heading 1, 2, 3 styles lets Word build the TOC.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut pastes copied formatting (not the text) onto the selected text?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + Shift + C"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Shift + P"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + Alt + V"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + Shift + V"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ctrl + Shift + C copies formatting and Ctrl + Shift + V pastes it.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "The default slide aspect ratio of a new presentation in modern PowerPoint versions is",
+   "options": [
+    {
+     "key": "A",
+     "en": "3:2"
+    },
+    {
+     "key": "B",
+     "en": "4:3"
+    },
+    {
+     "key": "C",
+     "en": "1:1"
+    },
+    {
+     "key": "D",
+     "en": "16:9"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Since PowerPoint 2013 the default is widescreen 16:9.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Presenter View in PowerPoint is useful because it",
+   "options": [
+    {
+     "key": "A",
+     "en": "Shows speaker notes and the next slide to the presenter only"
+    },
+    {
+     "key": "B",
+     "en": "Shows the slides on two screens identically"
+    },
+    {
+     "key": "C",
+     "en": "Prints notes automatically"
+    },
+    {
+     "key": "D",
+     "en": "Turns off animations"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The audience sees the slide while the presenter sees notes, a timer and the next slide.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

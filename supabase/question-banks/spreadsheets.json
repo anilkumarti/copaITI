@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Spreadsheets (basic, advanced, Power Query, Power BI) - PYQ-inspired practice set 1 (original)",
+ "track": "trade",
+ "subject": "spreadsheets",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Every formula in Excel must begin with",
+   "options": [
+    {
+     "key": "A",
+     "en": "= sign"
+    },
+    {
+     "key": "B",
+     "en": "# sign"
+    },
+    {
+     "key": "C",
+     "en": "@ sign"
+    },
+    {
+     "key": "D",
+     "en": "$ sign"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A formula starts with = so Excel treats it as a calculation.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function adds the numbers in a range of cells?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PLUS"
+    },
+    {
+     "key": "B",
+     "en": "TOTAL"
+    },
+    {
+     "key": "C",
+     "en": "ADD"
+    },
+    {
+     "key": "D",
+     "en": "SUM"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "SUM(A1:A5) adds the range.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "The cell at the intersection of column B and row 3 is called",
+   "options": [
+    {
+     "key": "A",
+     "en": "B-3"
+    },
+    {
+     "key": "B",
+     "en": "B3"
+    },
+    {
+     "key": "C",
+     "en": "C2"
+    },
+    {
+     "key": "D",
+     "en": "3B"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Excel cell addresses are column letter followed by row number.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function finds the mean of a set of numbers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AVERAGE"
+    },
+    {
+     "key": "B",
+     "en": "MEAN"
+    },
+    {
+     "key": "C",
+     "en": "MODE"
+    },
+    {
+     "key": "D",
+     "en": "MEDIAN"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "AVERAGE returns the arithmetic mean.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function returns the smallest value in a range?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MIN"
+    },
+    {
+     "key": "B",
+     "en": "SMALL1"
+    },
+    {
+     "key": "C",
+     "en": "LEAST"
+    },
+    {
+     "key": "D",
+     "en": "LOW"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "MIN(A1:A10) returns the lowest number.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =MAX(5,9,2) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5"
+    },
+    {
+     "key": "B",
+     "en": "9"
+    },
+    {
+     "key": "C",
+     "en": "2"
+    },
+    {
+     "key": "D",
+     "en": "16"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "MAX returns the largest value.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which operator joins text from two cells?",
+   "options": [
+    {
+     "key": "A",
+     "en": "@"
+    },
+    {
+     "key": "B",
+     "en": "&"
+    },
+    {
+     "key": "C",
+     "en": "+"
+    },
+    {
+     "key": "D",
+     "en": "#"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "=A1&B1 concatenates the contents.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which symbol makes a cell reference absolute?",
+   "options": [
+    {
+     "key": "A",
+     "en": "%"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": "&"
+    },
+    {
+     "key": "D",
+     "en": "$"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "$A$1 stays fixed when copied.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =IF(5>3,\"Yes\",\"No\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "No"
+    },
+    {
+     "key": "B",
+     "en": "Yes"
+    },
+    {
+     "key": "C",
+     "en": "5"
+    },
+    {
+     "key": "D",
+     "en": "TRUE"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The condition is true, so the first value is returned.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function returns the current date?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CURDATE()"
+    },
+    {
+     "key": "B",
+     "en": "DATE()"
+    },
+    {
+     "key": "C",
+     "en": "TODAY()"
+    },
+    {
+     "key": "D",
+     "en": "NOW(1)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "TODAY() returns today's date and updates daily.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =LEN(\"COPA\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "0"
+    },
+    {
+     "key": "C",
+     "en": "5"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "LEN counts characters.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =ROUND(3.678,1) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "3.6"
+    },
+    {
+     "key": "C",
+     "en": "3.68"
+    },
+    {
+     "key": "D",
+     "en": "3.7"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Rounded to one decimal place gives 3.7.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel feature keeps the top row visible while you scroll down?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Freeze Panes"
+    },
+    {
+     "key": "B",
+     "en": "Protect Sheet"
+    },
+    {
+     "key": "C",
+     "en": "Hide Rows"
+    },
+    {
+     "key": "D",
+     "en": "Split Text"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Freeze Panes locks rows or columns in place.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which feature restricts what can be typed into a cell, for example to a drop-down list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Conditional Formatting"
+    },
+    {
+     "key": "B",
+     "en": "Find and Replace"
+    },
+    {
+     "key": "C",
+     "en": "Sort"
+    },
+    {
+     "key": "D",
+     "en": "Data Validation"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Data > Data Validation can limit entries to a list, range or type.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In Excel, Power Query commands (Get & Transform) are found on which tab?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Review"
+    },
+    {
+     "key": "B",
+     "en": "View"
+    },
+    {
+     "key": "C",
+     "en": "Data"
+    },
+    {
+     "key": "D",
+     "en": "Insert"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The Data tab hosts Get Data and Power Query.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "If A1 = 10 and A2 = 20, what does =SUM(A1:A2)/COUNT(A1:A2) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "15"
+    },
+    {
+     "key": "B",
+     "en": "30"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "20"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Sum 30 divided by 2 numbers = 15.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =RIGHT(\"Computer\",3) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "mpu"
+    },
+    {
+     "key": "B",
+     "en": "ter"
+    },
+    {
+     "key": "C",
+     "en": "puter"
+    },
+    {
+     "key": "D",
+     "en": "Com"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "RIGHT returns the last three characters.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =LEFT(\"Training\",3) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ing"
+    },
+    {
+     "key": "B",
+     "en": "Tr"
+    },
+    {
+     "key": "C",
+     "en": "Tra"
+    },
+    {
+     "key": "D",
+     "en": "Trai"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "LEFT returns the first three characters.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "If A1 = 75, what does =IF(AND(A1>50,A1<100),\"Pass\",\"Fail\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fail"
+    },
+    {
+     "key": "B",
+     "en": "Error"
+    },
+    {
+     "key": "C",
+     "en": "Pass"
+    },
+    {
+     "key": "D",
+     "en": "TRUE"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Both conditions are true so AND is true.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "In VLOOKUP, a fourth argument of FALSE (or 0) means",
+   "options": [
+    {
+     "key": "A",
+     "en": "Exact match"
+    },
+    {
+     "key": "B",
+     "en": "Approximate match"
+    },
+    {
+     "key": "C",
+     "en": "Ignore blanks"
+    },
+    {
+     "key": "D",
+     "en": "Sorted ascending"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "FALSE forces an exact match on the lookup value.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which function searches the top row of a table and returns a value from a row below it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "OFFSET"
+    },
+    {
+     "key": "B",
+     "en": "INDEX only"
+    },
+    {
+     "key": "C",
+     "en": "HLOOKUP"
+    },
+    {
+     "key": "D",
+     "en": "VLOOKUP"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "HLOOKUP looks horizontally; VLOOKUP looks vertically.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "If A1:A4 hold 5, 15, 20 and 8, what does =SUMIF(A1:A4,\">10\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "35"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "20"
+    },
+    {
+     "key": "D",
+     "en": "48"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Only 15 and 20 exceed 10: 15 + 20 = 35.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In Power Query, which operation stacks rows of one table below another table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pivot"
+    },
+    {
+     "key": "B",
+     "en": "Transpose"
+    },
+    {
+     "key": "C",
+     "en": "Merge"
+    },
+    {
+     "key": "D",
+     "en": "Append"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Append adds rows; Merge joins tables by matching columns.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In Power BI Desktop, which view is used to build charts and visuals?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Report view"
+    },
+    {
+     "key": "B",
+     "en": "Model view"
+    },
+    {
+     "key": "C",
+     "en": "Query view only"
+    },
+    {
+     "key": "D",
+     "en": "Data view"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Report view is the canvas for visuals; Model view manages relationships.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "A benefit of INDEX with MATCH compared with VLOOKUP is that it can",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only work on text"
+    },
+    {
+     "key": "B",
+     "en": "Look up values to the left of the key column"
+    },
+    {
+     "key": "C",
+     "en": "Sort data automatically"
+    },
+    {
+     "key": "D",
+     "en": "Avoid using ranges"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "VLOOKUP can only return columns to the right of the lookup column; INDEX-MATCH has no such limit.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Using VLOOKUP with approximate match (TRUE) on unsorted data can",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sort the data"
+    },
+    {
+     "key": "B",
+     "en": "Return wrong results"
+    },
+    {
+     "key": "C",
+     "en": "Return the largest value"
+    },
+    {
+     "key": "D",
+     "en": "Always return #N/A"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Approximate match assumes the first column is sorted ascending; otherwise results are unreliable.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "What does =COUNTIFS(A1:A10,\">5\",B1:B10,\"<3\") count?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rows where either condition is met"
+    },
+    {
+     "key": "B",
+     "en": "Only rows where A is greater than B"
+    },
+    {
+     "key": "C",
+     "en": "Rows where both conditions are met"
+    },
+    {
+     "key": "D",
+     "en": "All cells in A1:B10"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "COUNTIFS counts rows that satisfy all criteria.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "What is the default match mode of the XLOOKUP function?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Wildcard match"
+    },
+    {
+     "key": "B",
+     "en": "Exact match"
+    },
+    {
+     "key": "C",
+     "en": "Next larger item"
+    },
+    {
+     "key": "D",
+     "en": "Next smaller item"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Unless match_mode is changed, XLOOKUP performs an exact match.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In Power BI, what is a \"measure\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A data source file"
+    },
+    {
+     "key": "B",
+     "en": "A column imported unchanged from the source"
+    },
+    {
+     "key": "C",
+     "en": "A type of chart"
+    },
+    {
+     "key": "D",
+     "en": "A DAX calculation evaluated when the report is used, such as Total Sales"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Measures are dynamic DAX calculations that respond to filters in the report.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In Power BI, DAX stands for",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data Aggregation XML"
+    },
+    {
+     "key": "B",
+     "en": "Digital Analysis Exchange"
+    },
+    {
+     "key": "C",
+     "en": "Dynamic Array Extensions"
+    },
+    {
+     "key": "D",
+     "en": "Data Analysis Expressions"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DAX is the formula language used for measures and calculated columns.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

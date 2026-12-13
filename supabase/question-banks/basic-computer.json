@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Basic computer - PYQ-inspired practice set 1 (original)",
+ "track": "non_trade",
+ "subject": "basic-computer",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "CPU stands for",
+   "options": [
+    {
+     "key": "A",
+     "en": "Control Power Unit"
+    },
+    {
+     "key": "B",
+     "en": "Central Processing Unit"
+    },
+    {
+     "key": "C",
+     "en": "Central Program Unit"
+    },
+    {
+     "key": "D",
+     "en": "Computer Primary Unit"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The CPU executes instructions.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of these is an input device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Speaker"
+    },
+    {
+     "key": "B",
+     "en": "Keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Printer"
+    },
+    {
+     "key": "D",
+     "en": "Monitor"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A keyboard sends data to the computer.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which device shows the computer's output on a screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Monitor"
+    },
+    {
+     "key": "B",
+     "en": "Keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Mouse"
+    },
+    {
+     "key": "D",
+     "en": "Scanner"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A monitor displays visual output.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which key deletes the character to the left of the cursor?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Enter"
+    },
+    {
+     "key": "B",
+     "en": "Delete"
+    },
+    {
+     "key": "C",
+     "en": "Backspace"
+    },
+    {
+     "key": "D",
+     "en": "Tab"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Backspace erases the previous character; Delete erases the next.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "Which of the following is a web browser?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Microsoft Excel"
+    },
+    {
+     "key": "B",
+     "en": "Windows Media Player"
+    },
+    {
+     "key": "C",
+     "en": "WinZip"
+    },
+    {
+     "key": "D",
+     "en": "Google Chrome"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A browser displays web pages.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "RAM stands for",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read Access Memory"
+    },
+    {
+     "key": "B",
+     "en": "Run Application Memory"
+    },
+    {
+     "key": "C",
+     "en": "Random Access Memory"
+    },
+    {
+     "key": "D",
+     "en": "Rapid Action Memory"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RAM is the computer's main working memory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of the following is a type of printer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Trackball"
+    },
+    {
+     "key": "B",
+     "en": "Webcam"
+    },
+    {
+     "key": "C",
+     "en": "Inkjet printer"
+    },
+    {
+     "key": "D",
+     "en": "Joystick"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Inkjet and laser printers are common output devices.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What is the smallest unit of data in a computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Nibble"
+    },
+    {
+     "key": "B",
+     "en": "Bit"
+    },
+    {
+     "key": "C",
+     "en": "Byte"
+    },
+    {
+     "key": "D",
+     "en": "Word"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A bit is a single binary digit.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of the following is a utility program?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tally"
+    },
+    {
+     "key": "B",
+     "en": "PowerPoint"
+    },
+    {
+     "key": "C",
+     "en": "Antivirus / disk cleanup tool"
+    },
+    {
+     "key": "D",
+     "en": "MS Word"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Utility programs help maintain and protect the computer.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "How many bytes are there in 1 kilobyte (KB) in the binary convention?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1000"
+    },
+    {
+     "key": "B",
+     "en": "2048"
+    },
+    {
+     "key": "C",
+     "en": "1024"
+    },
+    {
+     "key": "D",
+     "en": "512"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "1 KB = 2^10 = 1024 bytes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of the following is application software?",
+   "options": [
+    {
+     "key": "A",
+     "en": "BIOS"
+    },
+    {
+     "key": "B",
+     "en": "Windows"
+    },
+    {
+     "key": "C",
+     "en": "MS Word"
+    },
+    {
+     "key": "D",
+     "en": "Linux"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Application software helps users do tasks such as writing documents.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "Which symbol is always present in an email address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "@"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": "&"
+    },
+    {
+     "key": "D",
+     "en": "$"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An email address has the form user@domain.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "What does a hyperlink do when clicked?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Prints the page"
+    },
+    {
+     "key": "B",
+     "en": "Locks the page"
+    },
+    {
+     "key": "C",
+     "en": "Opens another page or resource"
+    },
+    {
+     "key": "D",
+     "en": "Deletes the page"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Hyperlinks connect one web resource to another.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "The \"brain\" of the computer is the",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mouse"
+    },
+    {
+     "key": "B",
+     "en": "CPU"
+    },
+    {
+     "key": "C",
+     "en": "Monitor"
+    },
+    {
+     "key": "D",
+     "en": "Printer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The CPU processes all instructions and controls the computer.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "First-generation computers used",
+   "options": [
+    {
+     "key": "A",
+     "en": "Microprocessors"
+    },
+    {
+     "key": "B",
+     "en": "Vacuum tubes"
+    },
+    {
+     "key": "C",
+     "en": "Transistors"
+    },
+    {
+     "key": "D",
+     "en": "Integrated circuits"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Vacuum tubes were used from about 1940 to 1956.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Second-generation computers used",
+   "options": [
+    {
+     "key": "A",
+     "en": "Transistors"
+    },
+    {
+     "key": "B",
+     "en": "Vacuum tubes"
+    },
+    {
+     "key": "C",
+     "en": "VLSI chips"
+    },
+    {
+     "key": "D",
+     "en": "Integrated circuits"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Transistors replaced vacuum tubes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Third-generation computers were based on",
+   "options": [
+    {
+     "key": "A",
+     "en": "Transistors only"
+    },
+    {
+     "key": "B",
+     "en": "Artificial intelligence"
+    },
+    {
+     "key": "C",
+     "en": "Vacuum tubes"
+    },
+    {
+     "key": "D",
+     "en": "Integrated circuits"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ICs allowed smaller, faster and cheaper machines.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What is the decimal number 10 in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1001"
+    },
+    {
+     "key": "B",
+     "en": "1110"
+    },
+    {
+     "key": "C",
+     "en": "1100"
+    },
+    {
+     "key": "D",
+     "en": "1010"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "8 + 2 = 10, so binary 1010.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "The hexadecimal number system has the base",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "16"
+    },
+    {
+     "key": "D",
+     "en": "10"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Hexadecimal uses digits 0-9 and letters A-F.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of these is the fastest memory in a computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cache memory"
+    },
+    {
+     "key": "B",
+     "en": "CPU registers"
+    },
+    {
+     "key": "C",
+     "en": "Hard disk"
+    },
+    {
+     "key": "D",
+     "en": "RAM"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Registers sit inside the CPU and are faster than cache.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which of the following is secondary storage?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ROM chip"
+    },
+    {
+     "key": "B",
+     "en": "Cache"
+    },
+    {
+     "key": "C",
+     "en": "Hard disk"
+    },
+    {
+     "key": "D",
+     "en": "Register"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Secondary storage holds data permanently, such as hard disks and SSDs.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "What is the main difference between HTTP and HTTPS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP is used only for email"
+    },
+    {
+     "key": "B",
+     "en": "HTTPS encrypts the data in transit"
+    },
+    {
+     "key": "C",
+     "en": "HTTPS is only for images"
+    },
+    {
+     "key": "D",
+     "en": "HTTPS is slower always"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "HTTPS uses TLS to secure the connection.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "In an email, the Bcc field is used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reply to all"
+    },
+    {
+     "key": "B",
+     "en": "Send a copy without other recipients seeing the address"
+    },
+    {
+     "key": "C",
+     "en": "Attach a file"
+    },
+    {
+     "key": "D",
+     "en": "Encrypt the message"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Blind carbon copy hides recipients from each other.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "The main function of an operating system is to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Manage hardware and software resources"
+    },
+    {
+     "key": "B",
+     "en": "Design web pages"
+    },
+    {
+     "key": "C",
+     "en": "Browse the Internet"
+    },
+    {
+     "key": "D",
+     "en": "Create spreadsheets"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The OS schedules processes, manages memory and files and handles devices.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "A compiler",
+   "options": [
+    {
+     "key": "A",
+     "en": "Executes a program line by line"
+    },
+    {
+     "key": "B",
+     "en": "Formats the disk"
+    },
+    {
+     "key": "C",
+     "en": "Translates the whole program into machine code at once"
+    },
+    {
+     "key": "D",
+     "en": "Edits source code"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An interpreter works line by line.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What is the binary number 1101 in decimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "11"
+    },
+    {
+     "key": "B",
+     "en": "13"
+    },
+    {
+     "key": "C",
+     "en": "12"
+    },
+    {
+     "key": "D",
+     "en": "15"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "8 + 4 + 0 + 1 = 13.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What is the decimal number 45 in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "101101"
+    },
+    {
+     "key": "B",
+     "en": "101011"
+    },
+    {
+     "key": "C",
+     "en": "110101"
+    },
+    {
+     "key": "D",
+     "en": "100111"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "32 + 8 + 4 + 1 = 45, so 101101.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What is the decimal number 255 in hexadecimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AF"
+    },
+    {
+     "key": "B",
+     "en": "FF"
+    },
+    {
+     "key": "C",
+     "en": "EE"
+    },
+    {
+     "key": "D",
+     "en": "F0"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "255 = 15 x 16 + 15, so FF.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which logic gate gives output 0 only when all its inputs are 1?",
+   "options": [
+    {
+     "key": "A",
+     "en": "XNOR"
+    },
+    {
+     "key": "B",
+     "en": "NAND"
+    },
+    {
+     "key": "C",
+     "en": "OR"
+    },
+    {
+     "key": "D",
+     "en": "NOR"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "NAND is the inverse of AND.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "networks-web",
+   "stem_en": "Which language is used to create the structure of web pages?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SQL"
+    },
+    {
+     "key": "B",
+     "en": "C"
+    },
+    {
+     "key": "C",
+     "en": "Assembly"
+    },
+    {
+     "key": "D",
+     "en": "HTML"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "HTML describes the structure and content of a web page.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

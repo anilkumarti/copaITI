@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Maths and science - PYQ-inspired practice set 1 (original)",
+ "track": "non_trade",
+ "subject": "maths-science",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is 25% of 200?",
+   "options": [
+    {
+     "key": "A",
+     "en": "40"
+    },
+    {
+     "key": "B",
+     "en": "50"
+    },
+    {
+     "key": "C",
+     "en": "75"
+    },
+    {
+     "key": "D",
+     "en": "25"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "25% = 1/4 and 200 / 4 = 50.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is 12 x 12?",
+   "options": [
+    {
+     "key": "A",
+     "en": "144"
+    },
+    {
+     "key": "B",
+     "en": "124"
+    },
+    {
+     "key": "C",
+     "en": "122"
+    },
+    {
+     "key": "D",
+     "en": "142"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "12 squared is 144.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "What is the chemical formula of water?",
+   "options": [
+    {
+     "key": "A",
+     "en": "H2O"
+    },
+    {
+     "key": "B",
+     "en": "NaCl"
+    },
+    {
+     "key": "C",
+     "en": "O2"
+    },
+    {
+     "key": "D",
+     "en": "CO2"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Water has two hydrogen atoms and one oxygen atom.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which planet is known as the Red Planet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Saturn"
+    },
+    {
+     "key": "B",
+     "en": "Jupiter"
+    },
+    {
+     "key": "C",
+     "en": "Mars"
+    },
+    {
+     "key": "D",
+     "en": "Venus"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Iron oxide on its surface gives Mars its red colour.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the LCM of 4 and 6?",
+   "options": [
+    {
+     "key": "A",
+     "en": "12"
+    },
+    {
+     "key": "B",
+     "en": "10"
+    },
+    {
+     "key": "C",
+     "en": "2"
+    },
+    {
+     "key": "D",
+     "en": "24"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The smallest number divisible by both 4 and 6 is 12.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the HCF of 12 and 18?",
+   "options": [
+    {
+     "key": "A",
+     "en": "9"
+    },
+    {
+     "key": "B",
+     "en": "36"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The greatest common factor of 12 and 18 is 6.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the simple interest on Rs 1000 at 10% per annum for 2 years?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rs 100"
+    },
+    {
+     "key": "B",
+     "en": "Rs 210"
+    },
+    {
+     "key": "C",
+     "en": "Rs 200"
+    },
+    {
+     "key": "D",
+     "en": "Rs 20"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SI = 1000 x 10 x 2 / 100 = 200.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "A train runs at 60 km/h. How long will it take to travel 150 km?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3 hours"
+    },
+    {
+     "key": "B",
+     "en": "2.5 hours"
+    },
+    {
+     "key": "C",
+     "en": "2 hours"
+    },
+    {
+     "key": "D",
+     "en": "1.5 hours"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Time = distance / speed = 150 / 60 = 2.5 hours.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the average of 5, 15 and 25?",
+   "options": [
+    {
+     "key": "A",
+     "en": "45"
+    },
+    {
+     "key": "B",
+     "en": "20"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "15"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "(5 + 15 + 25) / 3 = 15.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "Two numbers are in the ratio 3:5. If the first is 15, what is the second?",
+   "options": [
+    {
+     "key": "A",
+     "en": "30"
+    },
+    {
+     "key": "B",
+     "en": "20"
+    },
+    {
+     "key": "C",
+     "en": "45"
+    },
+    {
+     "key": "D",
+     "en": "25"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "15 is 5 times 3, so the second is 5 x 5 = 25.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which unit is used to measure electric current?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ohm"
+    },
+    {
+     "key": "B",
+     "en": "Ampere"
+    },
+    {
+     "key": "C",
+     "en": "Volt"
+    },
+    {
+     "key": "D",
+     "en": "Watt"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Current is measured in amperes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which organ pumps blood around the human body?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Liver"
+    },
+    {
+     "key": "B",
+     "en": "Lungs"
+    },
+    {
+     "key": "C",
+     "en": "Kidney"
+    },
+    {
+     "key": "D",
+     "en": "Heart"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The heart is a muscular pump.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Deficiency of which vitamin causes scurvy?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Vitamin D"
+    },
+    {
+     "key": "B",
+     "en": "Vitamin K"
+    },
+    {
+     "key": "C",
+     "en": "Vitamin A"
+    },
+    {
+     "key": "D",
+     "en": "Vitamin C"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Scurvy results from a lack of vitamin C.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which is the lightest chemical element?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Oxygen"
+    },
+    {
+     "key": "B",
+     "en": "Helium"
+    },
+    {
+     "key": "C",
+     "en": "Lithium"
+    },
+    {
+     "key": "D",
+     "en": "Hydrogen"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Hydrogen has atomic number 1.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "How many chambers does the human heart have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "4"
+    },
+    {
+     "key": "D",
+     "en": "5"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Two atria and two ventricles.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "A shopkeeper buys an article for Rs 400 and sells it for Rs 500. What is the profit percentage?",
+   "options": [
+    {
+     "key": "A",
+     "en": "25%"
+    },
+    {
+     "key": "B",
+     "en": "15%"
+    },
+    {
+     "key": "C",
+     "en": "10%"
+    },
+    {
+     "key": "D",
+     "en": "20%"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Profit 100 on cost 400 = 25%.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "A can complete a work in 10 days and B in 15 days. Working together, how many days do they need?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5 days"
+    },
+    {
+     "key": "B",
+     "en": "12 days"
+    },
+    {
+     "key": "C",
+     "en": "6 days"
+    },
+    {
+     "key": "D",
+     "en": "7.5 days"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "1/10 + 1/15 = 1/6, so 6 days.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the compound interest on Rs 1000 at 10% per annum for 2 years?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rs 200"
+    },
+    {
+     "key": "B",
+     "en": "Rs 110"
+    },
+    {
+     "key": "C",
+     "en": "Rs 210"
+    },
+    {
+     "key": "D",
+     "en": "Rs 220"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Amount = 1000 x 1.1 x 1.1 = 1210, so CI = 210.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "What is the selling price of an article marked Rs 500 after a 20% discount?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rs 400"
+    },
+    {
+     "key": "B",
+     "en": "Rs 380"
+    },
+    {
+     "key": "C",
+     "en": "Rs 420"
+    },
+    {
+     "key": "D",
+     "en": "Rs 450"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Discount = 100, so price = 400.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "Convert 72 km/h into m/s.",
+   "options": [
+    {
+     "key": "A",
+     "en": "72 m/s"
+    },
+    {
+     "key": "B",
+     "en": "20 m/s"
+    },
+    {
+     "key": "C",
+     "en": "18 m/s"
+    },
+    {
+     "key": "D",
+     "en": "25 m/s"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "72 x 1000 / 3600 = 20.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which instrument is used to measure atmospheric pressure?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Thermometer"
+    },
+    {
+     "key": "B",
+     "en": "Barometer"
+    },
+    {
+     "key": "C",
+     "en": "Anemometer"
+    },
+    {
+     "key": "D",
+     "en": "Hygrometer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A barometer measures air pressure.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Newton's first law of motion is also called the law of",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gravitation"
+    },
+    {
+     "key": "B",
+     "en": "Inertia"
+    },
+    {
+     "key": "C",
+     "en": "Action-reaction"
+    },
+    {
+     "key": "D",
+     "en": "Acceleration"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A body stays at rest or in uniform motion unless acted on by an external force.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "What is the SI unit of electrical resistance?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Farad"
+    },
+    {
+     "key": "B",
+     "en": "Volt"
+    },
+    {
+     "key": "C",
+     "en": "Ohm"
+    },
+    {
+     "key": "D",
+     "en": "Ampere"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Resistance is measured in ohms.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Which blood group is called the universal donor?",
+   "options": [
+    {
+     "key": "A",
+     "en": "O negative"
+    },
+    {
+     "key": "B",
+     "en": "B negative"
+    },
+    {
+     "key": "C",
+     "en": "AB positive"
+    },
+    {
+     "key": "D",
+     "en": "A positive"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "O negative red cells can be given to almost any recipient.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "The speed of light in vacuum is approximately",
+   "options": [
+    {
+     "key": "A",
+     "en": "3 x 10^8 m/s"
+    },
+    {
+     "key": "B",
+     "en": "3 x 10^6 m/s"
+    },
+    {
+     "key": "C",
+     "en": "3 x 10^10 m/s"
+    },
+    {
+     "key": "D",
+     "en": "3 x 10^5 m/s"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Light travels about 300,000 km each second.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "Two numbers are in the ratio 2:3 and their sum is 50. What is the larger number?",
+   "options": [
+    {
+     "key": "A",
+     "en": "35"
+    },
+    {
+     "key": "B",
+     "en": "25"
+    },
+    {
+     "key": "C",
+     "en": "20"
+    },
+    {
+     "key": "D",
+     "en": "30"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Parts total 5, so one part is 10 and the larger number is 30.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "The average of five numbers is 20. If one of the numbers, 10, is removed, what is the average of the remaining four?",
+   "options": [
+    {
+     "key": "A",
+     "en": "22.5"
+    },
+    {
+     "key": "B",
+     "en": "25"
+    },
+    {
+     "key": "C",
+     "en": "15"
+    },
+    {
+     "key": "D",
+     "en": "20"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Total = 100; after removing 10 the total is 90, and 90 / 4 = 22.5.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "A car travels 120 km in 2 hours and then 180 km in 3 hours. What is its average speed for the whole journey?",
+   "options": [
+    {
+     "key": "A",
+     "en": "55 km/h"
+    },
+    {
+     "key": "B",
+     "en": "60 km/h"
+    },
+    {
+     "key": "C",
+     "en": "65 km/h"
+    },
+    {
+     "key": "D",
+     "en": "62.5 km/h"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Total distance 300 km divided by total time 5 hours = 60 km/h.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "Successive discounts of 10% and 20% are equivalent to a single discount of",
+   "options": [
+    {
+     "key": "A",
+     "en": "30%"
+    },
+    {
+     "key": "B",
+     "en": "25%"
+    },
+    {
+     "key": "C",
+     "en": "27%"
+    },
+    {
+     "key": "D",
+     "en": "28%"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "1000 x 0.9 x 0.8 = 720, which is a 28% reduction.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "A 12 V battery is connected across a 4 ohm resistor. What current flows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "0.33 A"
+    },
+    {
+     "key": "B",
+     "en": "8 A"
+    },
+    {
+     "key": "C",
+     "en": "48 A"
+    },
+    {
+     "key": "D",
+     "en": "3 A"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "By Ohm's law I = V / R = 12 / 4 = 3 A.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

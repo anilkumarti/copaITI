@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "MySQL - PYQ-inspired practice set 1 (original)",
+ "track": "trade",
+ "subject": "mysql",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which symbol is used in SELECT to choose all columns?",
+   "options": [
+    {
+     "key": "A",
+     "en": "%"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": "&"
+    },
+    {
+     "key": "D",
+     "en": "*"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "SELECT * FROM table returns every column.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement creates a new database in MySQL?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CREATE DATABASE"
+    },
+    {
+     "key": "B",
+     "en": "MAKE DATABASE"
+    },
+    {
+     "key": "C",
+     "en": "ADD DATABASE"
+    },
+    {
+     "key": "D",
+     "en": "NEW DATABASE"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CREATE DATABASE name; creates a database.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement lists all databases on a MySQL server?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SHOW DATABASES"
+    },
+    {
+     "key": "B",
+     "en": "LIST DATABASES"
+    },
+    {
+     "key": "C",
+     "en": "VIEW DATABASES"
+    },
+    {
+     "key": "D",
+     "en": "GET DATABASES"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "SHOW DATABASES; displays them.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause is used to filter rows in a query?",
+   "options": [
+    {
+     "key": "A",
+     "en": "WHERE"
+    },
+    {
+     "key": "B",
+     "en": "HAVING ROW"
+    },
+    {
+     "key": "C",
+     "en": "LIMIT BY"
+    },
+    {
+     "key": "D",
+     "en": "FILTER"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "WHERE keeps only rows that satisfy a condition.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause names the table from which rows are read in a SELECT query?",
+   "options": [
+    {
+     "key": "A",
+     "en": "IN TABLE"
+    },
+    {
+     "key": "B",
+     "en": "FROM"
+    },
+    {
+     "key": "C",
+     "en": "SOURCE"
+    },
+    {
+     "key": "D",
+     "en": "TABLE"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "SELECT columns FROM table.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which keyword sorts the result in descending order?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DESC"
+    },
+    {
+     "key": "B",
+     "en": "HIGH"
+    },
+    {
+     "key": "C",
+     "en": "DOWN"
+    },
+    {
+     "key": "D",
+     "en": "REVERSE"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ORDER BY column DESC sorts from highest to lowest.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which aggregate function returns the highest value in a column?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TOP"
+    },
+    {
+     "key": "B",
+     "en": "LARGE"
+    },
+    {
+     "key": "C",
+     "en": "MAX"
+    },
+    {
+     "key": "D",
+     "en": "HIGH"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "MAX(column) gives the largest value.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "What does WHERE name LIKE 'A%' match?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Names with exactly one letter"
+    },
+    {
+     "key": "B",
+     "en": "Names starting with A"
+    },
+    {
+     "key": "C",
+     "en": "Names containing only A"
+    },
+    {
+     "key": "D",
+     "en": "Names ending with A"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "% matches any number of characters after the A.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "What does COUNT(*) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Largest value"
+    },
+    {
+     "key": "B",
+     "en": "Sum of values"
+    },
+    {
+     "key": "C",
+     "en": "Number of rows"
+    },
+    {
+     "key": "D",
+     "en": "Number of columns"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "COUNT(*) counts all rows, including those with NULLs.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "A primary key",
+   "options": [
+    {
+     "key": "A",
+     "en": "Can have duplicate values"
+    },
+    {
+     "key": "B",
+     "en": "Uniquely identifies each row and cannot be NULL"
+    },
+    {
+     "key": "C",
+     "en": "Is optional in every table"
+    },
+    {
+     "key": "D",
+     "en": "Always has text data"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Primary keys are unique and not null.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which data type is most suitable for storing a student name?",
+   "options": [
+    {
+     "key": "A",
+     "en": "VARCHAR"
+    },
+    {
+     "key": "B",
+     "en": "DATE"
+    },
+    {
+     "key": "C",
+     "en": "INT"
+    },
+    {
+     "key": "D",
+     "en": "FLOAT"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "VARCHAR stores variable-length text.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which constraint ensures that a column cannot contain NULL values?",
+   "options": [
+    {
+     "key": "A",
+     "en": "UNIQUE"
+    },
+    {
+     "key": "B",
+     "en": "DEFAULT"
+    },
+    {
+     "key": "C",
+     "en": "CHECK DATE"
+    },
+    {
+     "key": "D",
+     "en": "NOT NULL"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "NOT NULL forces a value to be supplied.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "What does LIMIT 5 do in a SELECT query?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Skips the first 5 rows"
+    },
+    {
+     "key": "B",
+     "en": "Stops after 5 seconds"
+    },
+    {
+     "key": "C",
+     "en": "Returns at most 5 rows"
+    },
+    {
+     "key": "D",
+     "en": "Returns 5 columns"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "LIMIT restricts the number of rows returned.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Is the condition salary BETWEEN 10 AND 20 inclusive of 10 and 20?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only 20 is included"
+    },
+    {
+     "key": "B",
+     "en": "Yes, both ends are included"
+    },
+    {
+     "key": "C",
+     "en": "Only 10 is included"
+    },
+    {
+     "key": "D",
+     "en": "No, both ends are excluded"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "BETWEEN includes both boundary values.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "DROP TABLE student; will",
+   "options": [
+    {
+     "key": "A",
+     "en": "Delete the table structure and all its data"
+    },
+    {
+     "key": "B",
+     "en": "Back up the table"
+    },
+    {
+     "key": "C",
+     "en": "Rename the table"
+    },
+    {
+     "key": "D",
+     "en": "Delete only the data"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "DROP removes the table completely.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause is used with aggregate functions to group rows with the same values?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ORDER BY"
+    },
+    {
+     "key": "B",
+     "en": "WHERE"
+    },
+    {
+     "key": "C",
+     "en": "GROUP BY"
+    },
+    {
+     "key": "D",
+     "en": "LIMIT"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "GROUP BY forms groups on which aggregates are computed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "The HAVING clause is used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Filter groups after aggregation"
+    },
+    {
+     "key": "B",
+     "en": "Sort results"
+    },
+    {
+     "key": "C",
+     "en": "Filter rows before grouping"
+    },
+    {
+     "key": "D",
+     "en": "Join tables"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "WHERE filters rows before grouping; HAVING filters groups afterwards.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "An INNER JOIN returns",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rows with no match"
+    },
+    {
+     "key": "B",
+     "en": "All rows of both tables"
+    },
+    {
+     "key": "C",
+     "en": "All rows of the left table only"
+    },
+    {
+     "key": "D",
+     "en": "Only rows with matching values in both tables"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Unmatched rows are excluded in an inner join.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "A LEFT JOIN returns",
+   "options": [
+    {
+     "key": "A",
+     "en": "All rows of the right table"
+    },
+    {
+     "key": "B",
+     "en": "Only matching rows"
+    },
+    {
+     "key": "C",
+     "en": "Only unmatched rows"
+    },
+    {
+     "key": "D",
+     "en": "All rows of the left table plus matching rows of the right"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Unmatched right-side columns appear as NULL.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "What does SELECT COUNT(DISTINCT dept) FROM emp; give?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Number of employees"
+    },
+    {
+     "key": "B",
+     "en": "Number of different departments"
+    },
+    {
+     "key": "C",
+     "en": "Total of all department ids"
+    },
+    {
+     "key": "D",
+     "en": "Rows with NULL dept"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "DISTINCT inside COUNT counts unique non-null values.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which is true about TRUNCATE TABLE compared with DELETE?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It can delete selected rows"
+    },
+    {
+     "key": "B",
+     "en": "It can be rolled back always"
+    },
+    {
+     "key": "C",
+     "en": "It removes the table structure too"
+    },
+    {
+     "key": "D",
+     "en": "It removes all rows at once and cannot use a WHERE clause"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "TRUNCATE empties the table quickly; DELETE can filter with WHERE.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "A FOREIGN KEY is used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Speed up all queries"
+    },
+    {
+     "key": "B",
+     "en": "Store duplicate rows"
+    },
+    {
+     "key": "C",
+     "en": "Encrypt a column"
+    },
+    {
+     "key": "D",
+     "en": "Link two tables and maintain referential integrity"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It makes values in one table match a key in another.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which expression correctly tests for a missing value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "column == NULL"
+    },
+    {
+     "key": "B",
+     "en": "column = NULL"
+    },
+    {
+     "key": "C",
+     "en": "column EQUALS NULL"
+    },
+    {
+     "key": "D",
+     "en": "column IS NULL"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Comparisons with = never match NULL; use IS NULL.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "AUTO_INCREMENT in MySQL is used to",
+   "options": [
+    {
+     "key": "A",
+     "en": "Convert text to numbers"
+    },
+    {
+     "key": "B",
+     "en": "Back up a table every day"
+    },
+    {
+     "key": "C",
+     "en": "Increase table size"
+    },
+    {
+     "key": "D",
+     "en": "Generate sequential numbers automatically for a column"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It supplies the next integer for each new row.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which is the correct order of clauses in a SELECT statement?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY"
+    },
+    {
+     "key": "B",
+     "en": "SELECT, WHERE, FROM, ORDER BY, GROUP BY"
+    },
+    {
+     "key": "C",
+     "en": "FROM, SELECT, WHERE, HAVING, GROUP BY"
+    },
+    {
+     "key": "D",
+     "en": "SELECT, FROM, GROUP BY, WHERE, ORDER BY"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "This is the required syntactic order.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Table A has 4 rows and table B has 3 rows. How many rows does A CROSS JOIN B return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "12"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "1"
+    },
+    {
+     "key": "D",
+     "en": "7"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A cross join returns every combination: 4 x 3 = 12.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "How does AVG(salary) treat NULL salaries?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It treats them as 0"
+    },
+    {
+     "key": "B",
+     "en": "It ignores them"
+    },
+    {
+     "key": "C",
+     "en": "It raises an error"
+    },
+    {
+     "key": "D",
+     "en": "It returns NULL always"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Aggregate functions other than COUNT(*) skip NULLs.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which operator should be used when a subquery can return more than one value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "IS"
+    },
+    {
+     "key": "B",
+     "en": "="
+    },
+    {
+     "key": "C",
+     "en": "LIKE"
+    },
+    {
+     "key": "D",
+     "en": "IN"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "= expects one value; IN accepts a set.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In SQL, TRUNCATE is classified as a",
+   "options": [
+    {
+     "key": "A",
+     "en": "DDL command"
+    },
+    {
+     "key": "B",
+     "en": "DML command"
+    },
+    {
+     "key": "C",
+     "en": "DCL command"
+    },
+    {
+     "key": "D",
+     "en": "TCL command"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "TRUNCATE is treated as data definition (it resets the table), unlike DELETE (DML).",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement is true about keys?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A table can have many primary keys"
+    },
+    {
+     "key": "B",
+     "en": "A foreign key must be unique"
+    },
+    {
+     "key": "C",
+     "en": "A table can have many UNIQUE constraints but only one PRIMARY KEY"
+    },
+    {
+     "key": "D",
+     "en": "UNIQUE columns cannot hold NULL"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Only one primary key per table; several UNIQUE constraints are allowed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}

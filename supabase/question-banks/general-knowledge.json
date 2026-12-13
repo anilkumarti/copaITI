@@ -1,0 +1,849 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "General knowledge - PYQ-inspired practice set 1 (original)",
+ "track": "non_trade",
+ "subject": "general-knowledge",
+ "source_note": "Original questions written for this app, inspired by the pattern and topics of past MPESB ITI Training Officer (COPA) papers. These are NOT actual previous-year questions.",
+ "questions": [
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Which river is regarded as the holiest river in India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narmada"
+    },
+    {
+     "key": "B",
+     "en": "Godavari"
+    },
+    {
+     "key": "C",
+     "en": "Krishna"
+    },
+    {
+     "key": "D",
+     "en": "Ganga"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Ganga is considered sacred by Hindus.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which state is known as the \"Heart of India\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Madhya Pradesh"
+    },
+    {
+     "key": "B",
+     "en": "Rajasthan"
+    },
+    {
+     "key": "C",
+     "en": "Uttar Pradesh"
+    },
+    {
+     "key": "D",
+     "en": "Maharashtra"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Madhya Pradesh lies in the centre of the country.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Who was the first President of India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dr S. Radhakrishnan"
+    },
+    {
+     "key": "B",
+     "en": "V. V. Giri"
+    },
+    {
+     "key": "C",
+     "en": "Dr Zakir Husain"
+    },
+    {
+     "key": "D",
+     "en": "Dr Rajendra Prasad"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Dr Rajendra Prasad served from 1950 to 1962.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "What is the national animal of India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Lion"
+    },
+    {
+     "key": "B",
+     "en": "Elephant"
+    },
+    {
+     "key": "C",
+     "en": "Leopard"
+    },
+    {
+     "key": "D",
+     "en": "Tiger"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Bengal tiger is the national animal.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "What is the capital of India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mumbai"
+    },
+    {
+     "key": "B",
+     "en": "New Delhi"
+    },
+    {
+     "key": "C",
+     "en": "Kolkata"
+    },
+    {
+     "key": "D",
+     "en": "Chennai"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "New Delhi is the seat of the Government of India.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Madhya Pradesh in its present form was created on",
+   "options": [
+    {
+     "key": "A",
+     "en": "15 August 1947"
+    },
+    {
+     "key": "B",
+     "en": "1 November 1956"
+    },
+    {
+     "key": "C",
+     "en": "26 January 1950"
+    },
+    {
+     "key": "D",
+     "en": "1 November 2000"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The States Reorganisation Act created MP on 1 November 1956; Chhattisgarh separated in 2000.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which river originates at Amarkantak and flows westward into the Arabian Sea?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Chambal"
+    },
+    {
+     "key": "B",
+     "en": "Narmada"
+    },
+    {
+     "key": "C",
+     "en": "Son"
+    },
+    {
+     "key": "D",
+     "en": "Betwa"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Narmada flows west through rift valleys to the Gulf of Khambhat.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Great Stupa at Sanchi was originally commissioned by",
+   "options": [
+    {
+     "key": "A",
+     "en": "Harshavardhana"
+    },
+    {
+     "key": "B",
+     "en": "Chandragupta Maurya"
+    },
+    {
+     "key": "C",
+     "en": "Kanishka"
+    },
+    {
+     "key": "D",
+     "en": "Emperor Ashoka"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ashoka built the original stupa in the 3rd century BCE.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The famous Khajuraho temples were built by the",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gupta rulers"
+    },
+    {
+     "key": "B",
+     "en": "Maratha rulers"
+    },
+    {
+     "key": "C",
+     "en": "Mughal rulers"
+    },
+    {
+     "key": "D",
+     "en": "Chandela rulers"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Chandelas built them between about 950 and 1050 CE.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Mahakaleshwar Jyotirlinga temple is located in which city of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Indore"
+    },
+    {
+     "key": "B",
+     "en": "Ujjain"
+    },
+    {
+     "key": "C",
+     "en": "Gwalior"
+    },
+    {
+     "key": "D",
+     "en": "Bhopal"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Mahakaleshwar is one of the twelve Jyotirlingas and stands in Ujjain.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "The Constitution of India came into force on",
+   "options": [
+    {
+     "key": "A",
+     "en": "26 November 1949"
+    },
+    {
+     "key": "B",
+     "en": "2 October 1950"
+    },
+    {
+     "key": "C",
+     "en": "26 January 1950"
+    },
+    {
+     "key": "D",
+     "en": "15 August 1947"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It was adopted on 26 November 1949 and came into force on 26 January 1950.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Which Article of the Indian Constitution abolishes untouchability?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Article 21"
+    },
+    {
+     "key": "B",
+     "en": "Article 17"
+    },
+    {
+     "key": "C",
+     "en": "Article 15"
+    },
+    {
+     "key": "D",
+     "en": "Article 32"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Article 17 abolishes untouchability and forbids its practice.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "The Vice-President of India is the ex-officio Chairman of the",
+   "options": [
+    {
+     "key": "A",
+     "en": "Planning body NITI Aayog"
+    },
+    {
+     "key": "B",
+     "en": "Lok Sabha"
+    },
+    {
+     "key": "C",
+     "en": "Supreme Court"
+    },
+    {
+     "key": "D",
+     "en": "Rajya Sabha"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Vice-President presides over the Rajya Sabha.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Fundamental Rights are contained in which Part of the Constitution?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Part I"
+    },
+    {
+     "key": "B",
+     "en": "Part V"
+    },
+    {
+     "key": "C",
+     "en": "Part III"
+    },
+    {
+     "key": "D",
+     "en": "Part IV"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Part III (Articles 12 to 35) lists the Fundamental Rights.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "The headquarters of the Reserve Bank of India is in",
+   "options": [
+    {
+     "key": "A",
+     "en": "Chennai"
+    },
+    {
+     "key": "B",
+     "en": "Kolkata"
+    },
+    {
+     "key": "C",
+     "en": "New Delhi"
+    },
+    {
+     "key": "D",
+     "en": "Mumbai"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "RBI is headquartered in Mumbai.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The state animal of Madhya Pradesh is the",
+   "options": [
+    {
+     "key": "A",
+     "en": "Elephant"
+    },
+    {
+     "key": "B",
+     "en": "Barasingha (swamp deer)"
+    },
+    {
+     "key": "C",
+     "en": "Tiger"
+    },
+    {
+     "key": "D",
+     "en": "Blackbuck"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Barasingha is protected in Kanha National Park.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which place in Madhya Pradesh is well known for diamond mining?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Satna"
+    },
+    {
+     "key": "B",
+     "en": "Sagar"
+    },
+    {
+     "key": "C",
+     "en": "Rewa"
+    },
+    {
+     "key": "D",
+     "en": "Panna"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Panna has India's main diamond deposits.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Simhastha (Kumbh) fair of Madhya Pradesh is held at which city on the Shipra river?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ujjain"
+    },
+    {
+     "key": "B",
+     "en": "Gwalior"
+    },
+    {
+     "key": "C",
+     "en": "Sagar"
+    },
+    {
+     "key": "D",
+     "en": "Rewa"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ujjain hosts the Simhastha every 12 years.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Bhimbetka rock shelters, famous for prehistoric paintings, are near which city?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Indore"
+    },
+    {
+     "key": "B",
+     "en": "Bhopal"
+    },
+    {
+     "key": "C",
+     "en": "Jabalpur"
+    },
+    {
+     "key": "D",
+     "en": "Gwalior"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "They are in Raisen district near Bhopal and are a UNESCO World Heritage Site.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Ladli Laxmi Yojana of Madhya Pradesh is mainly meant for the welfare of",
+   "options": [
+    {
+     "key": "A",
+     "en": "Girl children"
+    },
+    {
+     "key": "B",
+     "en": "Students of engineering"
+    },
+    {
+     "key": "C",
+     "en": "Farmers"
+    },
+    {
+     "key": "D",
+     "en": "Senior citizens"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It supports the education and welfare of girls.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Rani Durgavati, who fought the Mughal army in 1564, ruled which kingdom?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bundelkhand"
+    },
+    {
+     "key": "B",
+     "en": "Malwa"
+    },
+    {
+     "key": "C",
+     "en": "Mewar"
+    },
+    {
+     "key": "D",
+     "en": "Gondwana (Garha-Mandla)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "She was the queen of the Gond kingdom of Garha-Mandla.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Indira Sagar Dam in Madhya Pradesh is built on which river?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tapti"
+    },
+    {
+     "key": "B",
+     "en": "Chambal"
+    },
+    {
+     "key": "C",
+     "en": "Betwa"
+    },
+    {
+     "key": "D",
+     "en": "Narmada"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The dam is at Punasa in Khandwa district.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Article 21 of the Constitution guarantees",
+   "options": [
+    {
+     "key": "A",
+     "en": "Protection of life and personal liberty"
+    },
+    {
+     "key": "B",
+     "en": "Right to vote"
+    },
+    {
+     "key": "C",
+     "en": "Right to property"
+    },
+    {
+     "key": "D",
+     "en": "Freedom of religion"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Article 21 is a key Fundamental Right.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Who presides over a joint sitting of both Houses of the Indian Parliament?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Prime Minister"
+    },
+    {
+     "key": "B",
+     "en": "Vice-President of India"
+    },
+    {
+     "key": "C",
+     "en": "President of India"
+    },
+    {
+     "key": "D",
+     "en": "Speaker of the Lok Sabha"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Speaker of the Lok Sabha presides over joint sittings.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "The Goods and Services Tax (GST) was introduced in India on",
+   "options": [
+    {
+     "key": "A",
+     "en": "1 April 2015"
+    },
+    {
+     "key": "B",
+     "en": "1 July 2017"
+    },
+    {
+     "key": "C",
+     "en": "1 January 2018"
+    },
+    {
+     "key": "D",
+     "en": "26 January 2016"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "GST came into effect on 1 July 2017 through the 101st Constitutional Amendment.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which imaginary line passes through the state of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tropic of Capricorn"
+    },
+    {
+     "key": "B",
+     "en": "Arctic Circle"
+    },
+    {
+     "key": "C",
+     "en": "Equator"
+    },
+    {
+     "key": "D",
+     "en": "Tropic of Cancer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Tropic of Cancer crosses the central part of Madhya Pradesh.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Rani Avantibai Lodhi, who fought the British in 1857, was the ruler of which region of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ramgarh (Mandla region)"
+    },
+    {
+     "key": "B",
+     "en": "Bhopal"
+    },
+    {
+     "key": "C",
+     "en": "Gwalior"
+    },
+    {
+     "key": "D",
+     "en": "Indore"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "She ruled the Ramgarh state and died fighting the British in 1858.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Fundamental Duties were added to the Constitution by which Amendment?",
+   "options": [
+    {
+     "key": "A",
+     "en": "73rd Amendment"
+    },
+    {
+     "key": "B",
+     "en": "44th Amendment"
+    },
+    {
+     "key": "C",
+     "en": "42nd Amendment"
+    },
+    {
+     "key": "D",
+     "en": "86th Amendment"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The 42nd Amendment (1976) inserted Part IVA.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "NITI Aayog replaced which body in 2015?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Finance Commission"
+    },
+    {
+     "key": "B",
+     "en": "Election Commission"
+    },
+    {
+     "key": "C",
+     "en": "Planning Commission"
+    },
+    {
+     "key": "D",
+     "en": "Law Commission"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "NITI Aayog was set up on 1 January 2015.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "The Right to Constitutional Remedies is provided under which Article?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Article 19"
+    },
+    {
+     "key": "B",
+     "en": "Article 226 only"
+    },
+    {
+     "key": "C",
+     "en": "Article 32"
+    },
+    {
+     "key": "D",
+     "en": "Article 14"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Dr Ambedkar called Article 32 the heart and soul of the Constitution.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 4
+  }
+ ]
+}
