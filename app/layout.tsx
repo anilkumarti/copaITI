@@ -1,7 +1,6 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import Nav from '@/components/Nav';
+import SiteHeader from '@/components/SiteHeader';
 import { signOut } from './actions';
 import './globals.css';
 
@@ -10,24 +9,17 @@ export const metadata: Metadata = {
   description: 'Practice and mock tests for MP ITI Training Officer (COPA).',
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#1d3a72',
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <header className="topbar">
-          <div className="topbar-inner">
-            <Link href="/dashboard" className="brand">
-              <span className="brand-mark">CI</span>
-              <span>COPA ITI Prep</span>
-            </Link>
-            <div className="topbar-right">
-              <Nav />
-              <form action={signOut}>
-                <button type="submit" className="signout">Sign out</button>
-              </form>
-            </div>
-          </div>
-        </header>
+        <SiteHeader signOutAction={signOut} />
         <main className="container">{children}</main>
       </body>
     </html>

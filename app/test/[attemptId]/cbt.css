@@ -93,3 +93,51 @@
 .cbt-modal td, .cbt-modal th { padding: 6px 4px; }
 .cbt-modal .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .cbt-warn-text { color: #7a4a00; font-size: 0.85rem; margin-top: 8px; }
+
+/* ---------- Responsive ---------- */
+body:has(.cbt) .container { max-width: 1200px; }
+
+/* Tablet portrait: keep the palette beside the question but narrower. */
+@media (max-width: 1024px) {
+  .cbt-body { grid-template-columns: minmax(0, 1fr) 230px; }
+  .cbt-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Phone: full-width, sticky timer, sticky action bar, palette below the question. */
+@media (max-width: 760px) {
+  body:has(.cbt) .container { margin: 0; padding: 0; max-width: none; }
+  .cbt-head { position: sticky; top: 0; z-index: 30; border-radius: 0; padding: 8px 12px; flex-wrap: nowrap; }
+  .cbt-head .title { font-size: 0.9rem; line-height: 1.25; }
+  .cbt-head .sub { display: none; }
+  .cbt-timer { min-width: 0; padding: 4px 10px; flex-shrink: 0; }
+  .cbt-timer .lbl { font-size: 0.62rem; }
+  .cbt-timer .val { font-size: 1.1rem; }
+  .cbt-practice-tag { font-size: 0.72rem; padding: 5px 8px; flex-shrink: 0; }
+
+  .cbt-body { grid-template-columns: minmax(0, 1fr); border-left: 0; border-right: 0; border-radius: 0; min-height: 0; }
+  .cbt-main { padding: 12px 12px 0; }
+  .cbt-stem { font-size: 1rem; }
+  .cbt-opt { padding: 12px; min-height: 48px; }
+  .cbt-opt input { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .cbt-actions {
+    position: sticky; bottom: 0; z-index: 20; margin: 14px -12px 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: #fff; box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.1);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .cbt-actions .group { display: contents; }
+  .cbt-actions .cbt-btn { padding: 10px 6px; min-height: 44px; font-size: 0.82rem; line-height: 1.2; }
+  .cbt-actions .cbt-btn.primary { grid-column: span 2; }
+  .cbt-actions .cbt-btn.ghost { border-color: var(--cbt-line); }
+
+  .cbt-side { border-left: 0; border-top: 1px solid var(--cbt-line); padding: 14px 12px 24px; }
+  .cbt-grid { grid-template-columns: repeat(7, 1fr); gap: 7px; }
+  .cbt-q { height: 42px; }
+  .cbt-submit .cbt-btn { min-height: 48px; }
+  .cbt-instr { border-radius: 0; padding: 16px 14px; border-left: 0; border-right: 0; }
+  .cbt-modal { padding: 16px; }
+  .cbt-modal .row .cbt-btn { flex: 1; min-height: 44px; }
+}
+
+/* No hint about keyboard keys on touch screens. */
+@media (hover: none) { .cbt-kbd { display: none; } }

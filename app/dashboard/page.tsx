@@ -111,10 +111,10 @@ export default async function DashboardPage() {
             <tbody>
               {list.map((a) => (
                 <tr key={a.id}>
-                  <td>{a.submitted_at ? formatDateTime(a.submitted_at) : '–'}</td>
-                  <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
-                  <td><b>{a.score}</b> / {a.max_score}</td>
-                  <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
+                  <td data-label="Date">{a.submitted_at ? formatDateTime(a.submitted_at) : '–'}</td>
+                  <td data-label="Mode"><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
+                  <td data-label="Score"><span><b>{a.score}</b> / {a.max_score}</span></td>
+                  <td data-label="Accuracy">{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
                   <td style={{ textAlign: 'right' }}><Link href={`/result/${a.id}`}>Review →</Link></td>
                 </tr>
               ))}

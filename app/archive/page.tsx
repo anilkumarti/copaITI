@@ -32,15 +32,15 @@ export default async function ArchivePage() {
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
-                  <td>{formatDateTime(a.started_at)}</td>
-                  <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
-                  <td>
+                  <td data-label="Started">{formatDateTime(a.started_at)}</td>
+                  <td data-label="Mode"><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
+                  <td data-label="Status">
                     {a.status === 'submitted'
                       ? <span className="badge ok">Submitted</span>
                       : <span className="badge open">In progress</span>}
                   </td>
-                  <td>{a.status === 'submitted' ? <><b>{a.score}</b> / {a.max_score}</> : '–'}</td>
-                  <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
+                  <td data-label="Score">{a.status === 'submitted' ? <span><b>{a.score}</b> / {a.max_score}</span> : '–'}</td>
+                  <td data-label="Accuracy">{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>
                   <td style={{ textAlign: 'right' }}>
                     {a.status === 'submitted'
                       ? <Link href={`/result/${a.id}`}>Review →</Link>

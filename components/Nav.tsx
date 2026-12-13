@@ -1,27 +1,68 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const items = [
-  { href: '/dashboard', label: 'Dashboard' },
-  { href: '/practice', label: 'Practice' },
-  { href: '/archive', label: 'Archive' },
+const items: { href: string; label: string; icon: ReactNode }[] = [
+  {
+    href: '/dashboard',
+    label: 'Dashboard',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" />
+      </svg>
+    ),
+  },
+  {
+    href: '/practice',
+    label: 'Practice',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" /><path d="M4 19V5" />
+      </svg>
+    ),
+  },
+  {
+    href: '/archive',
+    label: 'Archive',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+      </svg>
+    ),
+  },
 ];
 
-// Top navigation with the current section highlighted.
-export default function Nav() {
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+// Links in the top bar (tablet and laptop).
+export function Nav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main">
-      {items.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-        return (
-          <Link key={item.href} href={item.href} className={`nav-link${active ? ' active' : ''}`}>
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav aria-label="Main" className="nav-top">
+      {items.map((item) => (
+        <Link key={item.href} href={item.href} className={`nav-link${isActive(pathname, item.href) ? ' active' : ''}`}>
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+// Tab bar fixed to the bottom of the screen on phones.
+export function BottomNav() {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Main" className="bottom-nav">
+      {items.map((item) => (
+        <Link key={item.href} href={item.href} className={isActive(pathname, item.href) ? 'active' : ''}>
+          {item.icon}
+          <span>{item.label}</span>
+        </Link>
+      ))}
     </nav>
   );
 }
