@@ -1,5 +1,5 @@
 import SubmitButton from '@/components/SubmitButton';
-import { sendAdminLink } from '../actions';
+import { sendAdminLink, signInAdminWithPassword } from '../actions';
 
 export default function AdminLoginPage({ searchParams }: { searchParams: { error?: string; sent?: string } }) {
   return (
@@ -8,7 +8,23 @@ export default function AdminLoginPage({ searchParams }: { searchParams: { error
         <span className="brand-mark">CI</span>
         <span className="badge exam" style={{ marginBottom: 10 }}>Admin</span>
         <h1>Admin sign in</h1>
-        <p className="lead">For question-bank managers only. Enter your admin email and we will send a secure sign-in link.</p>
+        <p className="lead">For question-bank managers only.</p>
+
+        <form action={signInAdminWithPassword}>
+          <label className="field">
+            Admin email
+            <input type="email" name="email" required autoComplete="username" placeholder="admin@example.com" />
+          </label>
+          <label className="field" style={{ marginTop: 12 }}>
+            Password
+            <input type="password" name="password" required autoComplete="current-password" />
+          </label>
+          <div style={{ marginTop: 14 }}>
+            <SubmitButton className="btn block" pendingText="Signing in…">Sign in</SubmitButton>
+          </div>
+        </form>
+
+        <div className="divider"><span>or use an email link</span></div>
 
         {searchParams.sent ? (
           <div className="notice ok">Link sent. Open the email in this browser and click the button in it.</div>
@@ -18,7 +34,9 @@ export default function AdminLoginPage({ searchParams }: { searchParams: { error
               Admin email
               <input type="email" name="email" required autoComplete="email" placeholder="admin@example.com" />
             </label>
-            <SubmitButton className="btn block" pendingText="Sending…">Send admin sign-in link</SubmitButton>
+            <div style={{ marginTop: 12 }}>
+              <SubmitButton className="btn secondary block" pendingText="Sending…">Send admin sign-in link</SubmitButton>
+            </div>
           </form>
         )}
 

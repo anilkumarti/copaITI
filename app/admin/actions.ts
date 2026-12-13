@@ -23,6 +23,18 @@ export async function sendAdminLink(formData: FormData) {
   redirect('/admin/login?sent=1');
 }
 
+// Password sign-in for admins. The error text is the same for a wrong email and a wrong password.
+export async function signInAdminWithPassword(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  const password = String(formData.get('password') ?? '');
+  if (!email || !password) redirect('/admin/login?error=Enter+your+email+and+password');
+
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) redirect('/admin/login?error=Wrong+email+or+password');
+  redirect('/admin');
+}
+
 export async function signOutAdmin() {
   const supabase = createClient();
   await supabase.auth.signOut();
