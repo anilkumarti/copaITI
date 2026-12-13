@@ -159,6 +159,10 @@ export default async function DashboardPage() {
           <div className="value">{more?.best_pct != null ? `${more.best_pct}%` : '–'}</div>
           {more?.best_pct != null && lastPct === more.best_pct && <span className="badge ok">Personal best</span>}
         </div>
+        <div className="card stat warn">
+          <div className="label">Current streak</div>
+          <div className="value">{more?.streak?.current ?? 0}<span className="muted" style={{ fontSize: '1rem' }}> {(more?.streak?.current ?? 0) === 1 ? 'day' : 'days'}</span></div>
+        </div>
         <div className={`card stat ${weak.length ? 'danger' : ''}`}>
           <div className="label">Weak topics</div>
           <div className="value">{weak.length}</div>

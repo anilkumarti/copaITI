@@ -465,3 +465,6 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
 .topic-link-row:hover { background: var(--surface-2); text-decoration: none; }
 textarea { width: 100%; font: inherit; }
 @media (max-width: 860px) { .notes-filter { grid-template-columns: 1fr 1fr; } .notes-filter input[type=search] { grid-column: 1 / -1; } }
+
+.note-body code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 0.88em; }
+@media (min-width: 900px) { .grid:not(.grid-wide) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

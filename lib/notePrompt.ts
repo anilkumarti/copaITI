@@ -48,10 +48,10 @@ ${profile.join('\n')}
 The 6 to 10 most important definitions and ideas. One line each, at most 25 words, with the key term in **bold**.
 
 ## 2. Facts, figures and formulas
-A compact table or bullets of the facts the exam actually asks: numbers, full forms, commands, shortcuts, syntax, standards, dates, limits or formulas, as they apply to this topic.
+Bullets of the facts the exam actually asks: numbers, full forms, commands, shortcuts, syntax, standards, dates, limits or formulas, as they apply to this topic. Write each as "**Item** – detail".
 
 ## 3. Differences and look-alikes
-A table of pairs that are easy to confuse (X vs Y), with the one deciding difference for each.
+Bullets for pairs that are easy to confuse. Write each as "**X vs Y** – the one deciding difference".
 
 ## 4. Memory aids
 Up to 5 short mnemonics or patterns for the hardest-to-remember items.
@@ -66,9 +66,9 @@ Write 10 multiple-choice questions in the style of the exam: 3 easy, 4 moderate,
 
 ## Rules
 - Be brief and exact. No introduction, no conclusion, no filler, and no content outside this topic.
-- Prefer bullets and small tables over paragraphs. Keep every bullet to one line where you can.
+- Use bullets, not paragraphs and not tables. Keep every bullet to one line where you can.
 - Only state facts you are confident are correct. If something varies by version or source, say so in a few words, and put "(verify)" after anything you are unsure of. Never invent numbers, section numbers or dates.
 - Use simple language. Keep English technical terms as they are.${i.language === 'hi' ? '\n- After each section heading, add a Hindi line summarising that section in one sentence.' : ''}
-- Format as Markdown that can be pasted straight into a notes editor: "##" headings, "-" bullets, **bold**, and simple "|" tables only. No images, no HTML.
+- Format as Markdown that can be pasted straight into a notes editor: "##" headings, "-" bullets and **bold** only. Do not use tables, images, HTML or code fences, because they do not survive copy and paste.
 - Target length: about 450 to 650 words for sections 1 to 5 and 7, plus the 10 questions.`;
 }

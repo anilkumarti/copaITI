@@ -31,6 +31,8 @@ export const noteLevel = (n: number) => NOTE_LEVELS.find((l) => l.value === n)?.
 
 export type TopicInfo = { id: string; name: string; syllabus: string | null; subjectId: string; subject: string; exam: string };
 
+export const withCopa = (name?: string | null) => (name && /copa/i.test(name) ? name : `${name ?? 'MP ITI Training Officer'} (COPA)`);
+
 export async function loadTopic(supabase: SupabaseClient, topicId: string): Promise<TopicInfo | null> {
   const { data } = await supabase
     .from('topics')
@@ -39,7 +41,7 @@ export async function loadTopic(supabase: SupabaseClient, topicId: string): Prom
     .maybeSingle();
   if (!data) return null;
   const subj = data.subjects as unknown as { id: string; name_en: string; exams: { name: string } | null } | null;
-  return { id: data.id, name: data.name_en, syllabus: data.syllabus_ref, subjectId: subj?.id ?? '', subject: subj?.name_en ?? '', exam: subj?.exams?.name ?? 'MP ITI Training Officer (COPA)' };
+  return { id: data.id, name: data.name_en, syllabus: data.syllabus_ref, subjectId: subj?.id ?? '', subject: subj?.name_en ?? '', exam: withCopa(subj?.exams?.name) };
 }
 
 // The prompt for one topic, personalised with the student's accuracy and recent wrong questions.

@@ -52,7 +52,7 @@ export default async function ArchivePage() {
           </table>
         )}
       </div>
-      <p className="muted" style={{ fontSize: '0.88rem' }}>The wrong-answer notebook and bookmarks are not built yet.</p>
+      <p className="muted" style={{ fontSize: '0.88rem' }}>Questions you got wrong are collected on the dashboard under Review mistakes.</p>
     </>
   );
 }

@@ -4,16 +4,44 @@ import type { ReactNode } from 'react';
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
 
 function inline(text: string, key: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? <strong key={`${key}-${i}`}>{part.slice(2, -2)}</strong> : part,
-  );
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
+    return part;
+  });
 }
+
+// Text copied out of chat apps often has Markdown characters escaped with a backslash.
+// A table pasted with its line breaks lost arrives as one long line. Rebuild its rows from the divider.
+function repairCollapsedTables(lines: string[]): string[] {
+  const out: string[] = [];
+  lines.forEach((line, idx) => {
+    const inlineDivider = /\|\s*:?-{3,}:?\s*\|/.test(line);
+    const nextIsDivider = idx + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[idx + 1]);
+    const thisIsDivider = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(line);
+    if (!inlineDivider || nextIsDivider || thisIsDivider) { out.push(line); return; }
+    const first = line.indexOf('|');
+    if (first > 0 && line.slice(0, first).trim()) out.push(line.slice(0, first).trim());
+    const tokens = line.slice(Math.max(first, 0)).split('|').map((t) => t.trim()).filter(Boolean);
+    const d = tokens.findIndex((t) => /^:?-{3,}:?$/.test(t));
+    let c = 0;
+    while (d + c < tokens.length && /^:?-{3,}:?$/.test(tokens[d + c])) c++;
+    if (d < c || c < 1) { out.push(line); return; }
+    const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
+    out.push(row(tokens.slice(d - c, d)), row(Array(c).fill('---')));
+    const body = tokens.slice(d + c);
+    for (let i = 0; i < body.length; i += c) out.push(row(body.slice(i, i + c).concat(Array(Math.max(0, c - body.slice(i, i + c).length)).fill(''))));
+  });
+  return out;
+}
+
+const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1');
 
 const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
 export function NoteBody({ text }: { text: string }) {
-  const lines = text.replace(/\r/g, '').split('\n');
+  const lines = repairCollapsedTables(unescape(text.replace(/\r/g, '')).split('\n'));
   const out: ReactNode[] = [];
   let i = 0;
   let k = 0;

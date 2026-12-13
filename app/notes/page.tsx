@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { NOTE_LEVELS, type NoteRow } from '@/lib/notes';
+import { NOTE_LEVELS, withCopa, type NoteRow } from '@/lib/notes';
 import NoteCard from './NoteCard';
 
 type Search = { q?: string; subject?: string; difficulty?: string; kind?: string };
@@ -42,7 +42,7 @@ export default async function NotesPage({ searchParams }: { searchParams: Search
       <div className="page-head">
         <div>
           <h1>Exam notes</h1>
-          <div className="sub">Short revision notes by topic, from admins and other learners. {everything.length} notes so far.</div>
+          <div className="sub">Short revision notes by topic, from admins and other learners. {everything.length} {everything.length === 1 ? 'note' : 'notes'} so far.</div>
         </div>
         {isGuest ? <Link href="/signup" className="btn">Sign up to write notes</Link> : <Link href="/notes/new" className="btn">Write a note</Link>}
       </div>
@@ -74,7 +74,7 @@ export default async function NotesPage({ searchParams }: { searchParams: Search
         )
       ) : (
         <div className="card">
-          <div className="card-head"><h2>{exam?.name ?? 'MP ITI Training Officer (COPA)'}</h2><span className="hint">Choose a topic</span></div>
+          <div className="card-head"><h2>{withCopa(exam?.name)}</h2><span className="hint">Choose a topic</span></div>
           <div className="subj-list">
             {subjects.map((s) => {
               const total = s.topics.reduce((a, t) => a + (counts.get(t.id)?.admin ?? 0) + (counts.get(t.id)?.community ?? 0), 0);
