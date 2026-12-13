@@ -88,8 +88,9 @@ export function validateCoach(raw: unknown, input: CoachInput): CoachOutput | nu
 export function buildFallbackCoach(i: CoachInput): CoachOutput {
   const findings: CoachOutput['findings'] = [];
   const acc = i.accuracy ?? 0;
-  const worst = i.weak[0];
-  const best = i.strong[0];
+  // Only a topic under 80% counts as a weak spot; otherwise the student is doing well everywhere.
+  const worst = i.weak[0] && pct(i.weak[0].c, i.weak[0].n) < 80 ? i.weak[0] : undefined;
+  const best = i.strong[0] ?? (i.weak[0] && !worst ? i.weak[0] : undefined);
 
   if (worst) {
     const lv = (worst.levels ?? []).filter((l) => l.n >= 3).map((l) => ({ ...l, p: pct(l.c, l.n) }));
@@ -129,13 +130,15 @@ export function buildFallbackCoach(i: CoachInput): CoachOutput {
     actions.push({ action: 'read_notes', topic_id: worst.topic_id, reason: `Read the ${worst.name} notes.` });
     actions.push({ action: 'practise_topic', topic_id: worst.topic_id, reason: `Practise the ${worst.name} paper again.` });
   } else {
-    actions.push({ action: 'full_test', topic_id: null, reason: 'Take a mixed paper to find your next weak spot.' });
+    actions.push({ action: 'full_test', topic_id: null, reason: acc >= 80 ? 'Take a Tough or mixed paper to keep raising the bar.' : 'Take a mixed paper to find your next weak spot.' });
   }
 
   return {
     headline: worst
       ? `You are at ${acc}% overall. ${worst.name} is the best place to gain marks.`
-      : `You are at ${acc}% overall across ${i.answered_total} questions. Keep practising to uncover weak spots.`,
+      : acc >= 80
+        ? `You are at ${acc}% overall across ${i.answered_total} questions, with no weak topics. Try Tough and mixed papers next.`
+        : `You are at ${acc}% overall across ${i.answered_total} questions. Keep practising to uncover weak spots.`,
     findings: findings.slice(0, 4),
     focus_today: actions.slice(0, 3),
     tip: i.fast_wrong > 3 ? 'Before answering, cover the options and say the answer in your head first.' : 'Review every wrong answer after a test. That is where the marks are.',
