@@ -83,18 +83,61 @@ const OPT_FIELDS = new Set(['key', 'en', 'hi']);
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
+const ENTITIES: Record<string, string> = { nbsp: ' ', quot: '"', apos: "'", lt: '<', gt: '>' };
+
+function decodeEntities(t: string): string {
+  return t
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&(nbsp|quot|apos|lt|gt);/g, (_, n) => ENTITIES[n])
+    .replace(/&amp;/g, '&');
+}
+
+// Repairs common damage from copying JSON out of a chat window. Only used when the text is not
+// valid JSON as it stands. Returns the repaired text and what was fixed, or null if it still fails.
+export function repairJson(raw: string): { text: string; note: string } | null {
+  const base = raw
+    .replace(/^\uFEFF/, '')
+    .replace(/^\s*```[a-zA-Z]*\s*$/gm, '') // code fences
+    .replace(/\u00a0/g, ' ');
+  const steps: [string, (t: string) => string][] = [
+    ['stray backslashes at line ends', (t) => t.replace(/\\[ \t]*$/gm, '')],
+    ['HTML codes such as &#x20;', decodeEntities],
+    ['curly quotes and trailing commas', (t) =>
+      t.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/,(\s*[}\]])/g, '$1')],
+  ];
+  let text = base;
+  const done: string[] = base !== raw ? ['code fences or odd spaces'] : [];
+  for (const [label, fn] of steps) {
+    const next = fn(text);
+    if (next !== text) { text = next; done.push(label); }
+    try {
+      JSON.parse(text);
+      return { text, note: `The pasted text was cleaned up automatically (fixed ${done.join(', ')}). Check the preview.` };
+    } catch {
+      /* try the next repair */
+    }
+  }
+  return null;
+}
+
 export function parsePaper(raw: string): ParseResult {
   if (!raw.trim()) return { ok: false, errors: [{ path: '', message: 'Paste the question paper JSON first.' }] };
 
   let data: unknown;
+  let repairNote = '';
   try {
     data = JSON.parse(raw);
   } catch (e) {
-    return { ok: false, errors: [{ path: '', message: `Not valid JSON: ${(e as Error).message}` }] };
+    // Text copied from a chat window is often damaged. Try to repair it before giving up.
+    const fixed = repairJson(raw);
+    if (!fixed) return { ok: false, errors: [{ path: '', message: `Not valid JSON: ${(e as Error).message}` }] };
+    data = JSON.parse(fixed.text);
+    repairNote = fixed.note;
   }
 
   const errors: Issue[] = [];
-  const warnings: Issue[] = [];
+  const warnings: Issue[] = repairNote ? [{ path: '', message: repairNote }] : [];
   const err = (path: string, message: string) => errors.push({ path, message });
 
   if (!isObj(data)) return { ok: false, errors: [{ path: '', message: 'The top level must be a JSON object.' }] };

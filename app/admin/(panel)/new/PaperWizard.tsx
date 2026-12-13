@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import {
-  MAX_QUESTIONS, PAPER_FORMAT, SAMPLE_PAPER, autoSelect, buildPrompt, parsePaper, resolvePaper,
+  MAX_QUESTIONS, PAPER_FORMAT, SAMPLE_PAPER, autoSelect, buildPrompt, parsePaper, repairJson, resolvePaper,
   type Catalog, type PromptInput,
 } from '@/lib/questionPaper';
 import { importPaper } from '../../actions';
@@ -116,7 +116,7 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
 
   function pretty() {
     try {
-      setJson(JSON.stringify(JSON.parse(json), null, 2));
+      setJson(JSON.stringify(JSON.parse(repairJson(json)?.text ?? json), null, 2));
     } catch {
       /* the error list already explains what is wrong */
     }
