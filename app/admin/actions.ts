@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { parsePaper } from '@/lib/questionPaper';
+import { parsePaper, resolvePaper } from '@/lib/questionPaper';
 
 // Password sign-in for admins. The error text is the same for a wrong email and a wrong password.
 export async function signInAdminWithPassword(formData: FormData) {
@@ -31,22 +31,34 @@ export type ImportInput = {
   publish: boolean;
 };
 
-// Validates the JSON again on the server, then stores the whole paper in one database call.
+// Validates the JSON again on the server, works out each question's subject and topic,
+// then stores the whole paper in one database call.
 export async function importPaper(input: ImportInput): Promise<{ error: string }> {
-  if (input.track !== 'trade' && input.track !== 'non_trade') return { error: 'Choose a category.' };
-  if (!input.subjectId || !input.topicId) return { error: 'Choose a subject and a topic.' };
-
   const parsed = parsePaper(input.json);
   if (!parsed.ok) return { error: `The JSON is not valid: ${parsed.errors[0].message}` };
 
   const supabase = createClient();
+  const [{ data: subjects }, { data: topics }] = await Promise.all([
+    supabase.from('subjects').select('id, track, slug, name_en'),
+    supabase.from('topics').select('id, subject_id, slug, name_en'),
+  ]);
+  const catalog = { subjects: subjects ?? [], topics: topics ?? [] };
+  const placed = resolvePaper(
+    parsed.paper,
+    { track: input.track, subjectId: input.subjectId, topicId: input.topicId },
+    catalog,
+  );
+  if (!placed.ok) return { error: placed.errors[0].message };
+
+  const items = parsed.paper.questions.map((q, i) => {
+    const { track: _t, subject: _s, topic: _p, ...rest } = q;
+    return { ...rest, topic_id: placed.placements[i].topicId };
+  });
+
   const { error } = await supabase.rpc('admin_import_paper', {
-    p_track: input.track,
-    p_subject_id: input.subjectId,
-    p_topic_id: input.topicId,
     p_title: parsed.paper.title,
     p_publish: input.publish,
-    p_items: parsed.paper.questions,
+    p_items: items,
   });
   if (error) {
     return { error: error.message === 'admin only' ? 'This account is not an admin.' : error.message };

@@ -1,0 +1,286 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "MP ITI Training Officer COPA - Sample Paper 1",
+  "questions": [
+    {
+      "subject": "python",
+      "topic": "control-flow",
+      "stem_en": "Which keyword is used to define a function in Python?",
+      "options": [
+        {
+          "key": "A",
+          "en": "func"
+        },
+        {
+          "key": "B",
+          "en": "def"
+        },
+        {
+          "key": "C",
+          "en": "function"
+        },
+        {
+          "key": "D",
+          "en": "define"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The def keyword is used to define a function in Python.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "os-hardware",
+      "topic": "hardware",
+      "stem_en": "Which of the following is a volatile memory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ROM"
+        },
+        {
+          "key": "B",
+          "en": "Hard Disk"
+        },
+        {
+          "key": "C",
+          "en": "RAM"
+        },
+        {
+          "key": "D",
+          "en": "SSD"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "RAM is volatile memory because its stored data is lost when the power supply is switched off.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "html-css",
+      "topic": "html",
+      "stem_en": "Which HTML tag is used to create a hyperlink?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<link>"
+        },
+        {
+          "key": "B",
+          "en": "<a>"
+        },
+        {
+          "key": "C",
+          "en": "<href>"
+        },
+        {
+          "key": "D",
+          "en": "<url>"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The HTML anchor tag <a> is used to create hyperlinks. The href attribute specifies the destination URL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "mysql",
+      "topic": "queries",
+      "stem_en": "Which SQL command is used to retrieve data from a database?",
+      "options": [
+        {
+          "key": "A",
+          "en": "INSERT"
+        },
+        {
+          "key": "B",
+          "en": "UPDATE"
+        },
+        {
+          "key": "C",
+          "en": "SELECT"
+        },
+        {
+          "key": "D",
+          "en": "DELETE"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The SELECT statement retrieves records from one or more database tables.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "networking",
+      "topic": "internet",
+      "stem_en": "Which protocol is primarily used to transfer web pages over the internet?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FTP"
+        },
+        {
+          "key": "B",
+          "en": "HTTP"
+        },
+        {
+          "key": "C",
+          "en": "SMTP"
+        },
+        {
+          "key": "D",
+          "en": "POP3"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "HTTP (Hypertext Transfer Protocol) is used for communication between web browsers and web servers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 2
+    },
+    {
+      "subject": "basic-computer",
+      "topic": "fundamentals",
+      "stem_en": "What is the full form of CPU?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Central Processing Unit"
+        },
+        {
+          "key": "B",
+          "en": "Computer Processing Utility"
+        },
+        {
+          "key": "C",
+          "en": "Central Program Unit"
+        },
+        {
+          "key": "D",
+          "en": "Control Processing Unit"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "CPU stands for Central Processing Unit. It executes instructions and performs processing operations.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "html-css",
+      "topic": "css",
+      "stem_en": "Which CSS property is used to change the text color?",
+      "options": [
+        {
+          "key": "A",
+          "en": "background-color"
+        },
+        {
+          "key": "B",
+          "en": "font-style"
+        },
+        {
+          "key": "C",
+          "en": "color"
+        },
+        {
+          "key": "D",
+          "en": "text-decoration"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The color property in CSS specifies the foreground color of text.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "os-hardware",
+      "topic": "linux",
+      "stem_en": "Which of the following is an operating system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MySQL"
+        },
+        {
+          "key": "B",
+          "en": "Linux"
+        },
+        {
+          "key": "C",
+          "en": "Python"
+        },
+        {
+          "key": "D",
+          "en": "HTML"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Linux is an open-source operating system that manages computer hardware and software resources.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "subject": "basic-computer",
+      "topic": "fundamentals",
+      "stem_en": "What is the binary equivalent of decimal number 10?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1001"
+        },
+        {
+          "key": "B",
+          "en": "1010"
+        },
+        {
+          "key": "C",
+          "en": "1100"
+        },
+        {
+          "key": "D",
+          "en": "1110"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Decimal 10 is represented as 1010 in binary because 8 + 2 = 10.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 2
+    },
+    {
+      "subject": "networking",
+      "topic": "devices",
+      "stem_en": "Which device is used to connect multiple computers within a Local Area Network (LAN)?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Scanner"
+        },
+        {
+          "key": "B",
+          "en": "Printer"
+        },
+        {
+          "key": "C",
+          "en": "Network Switch"
+        },
+        {
+          "key": "D",
+          "en": "Plotter"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A network switch connects multiple devices within a LAN and forwards data to the appropriate destination device.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 2
+    }
+  ]
+}

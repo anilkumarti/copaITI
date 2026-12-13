@@ -7,7 +7,7 @@ import { setPaperStatus } from '../actions';
 type Paper = {
   id: string;
   title: string;
-  track: string;
+  track: string | null;
   status: 'draft' | 'published' | 'retired';
   question_count: number;
   created_at: string;
@@ -60,8 +60,14 @@ export default async function AdminPapersPage({ searchParams }: { searchParams: 
               {papers.map((p) => (
                 <tr key={p.id}>
                   <td data-label="Paper"><b>{p.title}</b></td>
-                  <td data-label="Category"><span className={`badge ${p.track === 'trade' ? 'trade' : 'nontrade'}`}>{p.track === 'trade' ? 'Trade' : 'Non-trade'}</span></td>
-                  <td data-label="Subject">{p.subjects?.name_en} <span className="muted">/ {p.topics?.name_en}</span></td>
+                  <td data-label="Category">
+                    {p.track
+                      ? <span className={`badge ${p.track === 'trade' ? 'trade' : 'nontrade'}`}>{p.track === 'trade' ? 'Trade' : 'Non-trade'}</span>
+                      : <span className="badge neutral">Mixed</span>}
+                  </td>
+                  <td data-label="Subject">
+                    {p.subjects ? <>{p.subjects.name_en}{p.topics && <span className="muted"> / {p.topics.name_en}</span>}</> : <span className="muted">Several subjects</span>}
+                  </td>
                   <td data-label="Questions">{p.question_count}</td>
                   <td data-label="Status"><span className={`badge ${STATUS[p.status].cls}`}>{STATUS[p.status].label}</span></td>
                   <td data-label="Added">{formatDateTime(p.created_at)}</td>

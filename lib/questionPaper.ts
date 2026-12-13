@@ -6,6 +6,9 @@ export const MAX_QUESTIONS = 200;
 
 export type PaperOption = { key: string; en: string; hi?: string };
 export type PaperQuestion = {
+  track?: 'trade' | 'non_trade';
+  subject?: string;
+  topic?: string;
   stem_en: string;
   stem_hi?: string;
   options: PaperOption[];
@@ -17,7 +20,14 @@ export type PaperQuestion = {
   difficulty?: 1 | 2 | 3;
   source_year?: number;
 };
-export type PaperJson = { format: typeof PAPER_FORMAT; title: string; questions: PaperQuestion[] };
+export type PaperJson = {
+  format: typeof PAPER_FORMAT;
+  title: string;
+  track?: 'trade' | 'non_trade';
+  subject?: string;
+  topic?: string;
+  questions: PaperQuestion[];
+};
 
 export type Issue = { path: string; message: string };
 export type ParseResult =
@@ -26,29 +36,46 @@ export type ParseResult =
 
 export const SAMPLE_PAPER = `{
   "format": "${PAPER_FORMAT}",
-  "title": "Python basics - Paper 1",
+  "title": "Mixed basics - Paper 1",
   "questions": [
     {
+      "subject": "python",
+      "topic": "control-flow",
       "stem_en": "Which keyword defines a function in Python?",
       "options": [
         { "key": "A", "en": "func" },
         { "key": "B", "en": "def" },
         { "key": "C", "en": "function" },
-        { "key": "D", "en": "fun" }
+        { "key": "D", "en": "define" }
       ],
       "correct": "B",
       "explanation_en": "Python uses the def keyword to define a function.",
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 1
+    },
+    {
+      "subject": "html-css",
+      "topic": "html",
+      "stem_en": "Which HTML tag creates a hyperlink?",
+      "options": [
+        { "key": "A", "en": "<link>" },
+        { "key": "B", "en": "<a>" },
+        { "key": "C", "en": "<href>" },
+        { "key": "D", "en": "<url>" }
+      ],
+      "correct": "B",
+      "explanation_en": "The anchor tag <a> creates a hyperlink; href holds the address."
     }
   ]
 }`;
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
-const TOP_FIELDS = new Set(['format', 'title', 'questions']);
+const TOP_FIELDS = new Set(['format', 'title', 'track', 'subject', 'topic', 'questions']);
+const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+const TRACKS = ['trade', 'non_trade'];
 const Q_FIELDS = new Set([
-  'stem_en', 'stem_hi', 'options', 'correct', 'explanation_en', 'explanation_hi',
+  'track', 'subject', 'topic', 'stem_en', 'stem_hi', 'options', 'correct', 'explanation_en', 'explanation_hi',
   'marks', 'negative_marks', 'difficulty', 'source_year',
 ]);
 const OPT_FIELDS = new Set(['key', 'en', 'hi']);
@@ -78,6 +105,16 @@ export function parsePaper(raw: string): ParseResult {
   if (!title) err('title', '"title" is required.');
   else if (title.length > 160) err('title', '"title" must be 160 characters or fewer.');
 
+  const place = (o: Record<string, unknown>, where: string, path: (f: string) => string) => {
+    if (o.track !== undefined && !TRACKS.includes(o.track as string)) err(path('track'), `${where}: "track" must be "trade" or "non_trade".`);
+    for (const f of ['subject', 'topic'] as const) {
+      if (o[f] !== undefined && !(typeof o[f] === 'string' && SLUG.test(o[f] as string))) {
+        err(path(f), `${where}: "${f}" must be a name such as "python" (lower case letters, digits, hyphens).`);
+      }
+    }
+  };
+  place(data, 'Paper', (f) => f);
+
   const qs = data.questions;
   if (!Array.isArray(qs)) {
     err('questions', '"questions" must be an array.');
@@ -91,6 +128,8 @@ export function parsePaper(raw: string): ParseResult {
       const n = i + 1;
       if (!isObj(q)) return err(`questions[${i}]`, `Question ${n} must be an object.`);
       for (const k of Object.keys(q)) if (!Q_FIELDS.has(k)) err(at(k), `Question ${n}: unknown field "${k}".`);
+
+      place(q, `Question ${n}`, at);
 
       const stem = text(q.stem_en);
       if (!stem) err(at('stem_en'), `Question ${n}: "stem_en" is required.`);
@@ -133,4 +172,71 @@ export function parsePaper(raw: string): ParseResult {
 
   if (errors.length) return { ok: false, errors };
   return { ok: true, paper: data as unknown as PaperJson, warnings };
+}
+
+// ---------------------------------------------------------------- where each question goes
+
+export type Catalog = {
+  subjects: { id: string; track: string; slug: string; name_en: string }[];
+  topics: { id: string; subject_id: string; slug: string; name_en: string }[];
+};
+export type Defaults = { track: string; subjectId: string; topicId: string };
+export type Placement = { track: string; subjectId: string; topicId: string; subjectName: string; topicName: string };
+
+// Priority for each question: its own fields, then the paper-level fields, then the dropdown choices.
+export function resolvePaper(
+  paper: PaperJson,
+  defaults: Defaults,
+  catalog: Catalog,
+): { ok: true; placements: Placement[] } | { ok: false; errors: Issue[] } {
+  const errors: Issue[] = [];
+  const placements: Placement[] = [];
+  const defSubject = catalog.subjects.find((s) => s.id === defaults.subjectId);
+  const defTopic = catalog.topics.find((t) => t.id === defaults.topicId);
+
+  paper.questions.forEach((q, i) => {
+    const n = i + 1;
+    const fail = (message: string) => errors.push({ path: `questions[${i}]`, message: `Question ${n}: ${message}` });
+
+    const track = q.track ?? paper.track ?? (defaults.track || undefined);
+    const subjectSlug = q.subject ?? paper.subject ?? defSubject?.slug;
+    if (!subjectSlug) return fail('no subject. Add "subject" in the JSON or choose one in step 2.');
+
+    const candidates = catalog.subjects.filter((s) => s.slug === subjectSlug && (!track || s.track === track));
+    if (candidates.length === 0) {
+      const exists = catalog.subjects.some((s) => s.slug === subjectSlug);
+      return fail(exists ? `subject "${subjectSlug}" is not in the "${track}" category.` : `unknown subject "${subjectSlug}". See the name list in the format guide.`);
+    }
+    if (candidates.length > 1) return fail(`subject "${subjectSlug}" exists in both categories. Add "track".`);
+    const subject = candidates[0];
+
+    // A paper-level or dropdown topic only applies to questions in that same subject.
+    const inheritsPaper = q.subject === undefined || q.subject === paper.subject;
+    let topicSlug = q.topic ?? (inheritsPaper ? paper.topic : undefined);
+    if (!topicSlug && defTopic && defTopic.subject_id === subject.id) topicSlug = defTopic.slug;
+    if (!topicSlug) return fail(`no topic for ${subject.name_en}. Add "topic" in the JSON or choose one in step 2.`);
+
+    const topic = catalog.topics.find((t) => t.subject_id === subject.id && t.slug === topicSlug);
+    if (!topic) {
+      const names = catalog.topics.filter((t) => t.subject_id === subject.id).map((t) => t.slug).join(', ');
+      return fail(`unknown topic "${topicSlug}" for ${subject.name_en}. Available: ${names}.`);
+    }
+    placements.push({ track: subject.track, subjectId: subject.id, topicId: topic.id, subjectName: subject.name_en, topicName: topic.name_en });
+  });
+
+  return errors.length ? { ok: false, errors } : { ok: true, placements };
+}
+
+// Values the wizard can fill into its dropdowns from the JSON. Only what the JSON states clearly.
+export function autoSelect(paper: PaperJson, catalog: Catalog): { track: string; subjectId: string; topicId: string } {
+  const slugs = (pick: (q: PaperQuestion) => string | undefined, top: string | undefined) => {
+    const set = new Set(paper.questions.map((q) => pick(q) ?? top));
+    return set.size === 1 ? [...set][0] : undefined;
+  };
+  const track = paper.track ?? slugs((q) => q.track, undefined);
+  const subjectSlug = slugs((q) => q.subject, paper.subject);
+  const subject = subjectSlug ? catalog.subjects.find((s) => s.slug === subjectSlug && (!track || s.track === track)) : undefined;
+  const topicSlug = subject ? slugs((q) => q.topic, paper.topic) : undefined;
+  const topic = subject && topicSlug ? catalog.topics.find((t) => t.subject_id === subject.id && t.slug === topicSlug) : undefined;
+  return { track: subject?.track ?? track ?? '', subjectId: subject?.id ?? '', topicId: topic?.id ?? '' };
 }

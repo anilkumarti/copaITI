@@ -5,8 +5,8 @@ import PaperWizard from './PaperWizard';
 export default async function NewPaperPage() {
   const supabase = createClient();
   const [{ data: subjects }, { data: topics }] = await Promise.all([
-    supabase.from('subjects').select('id, track, name_en').order('track').order('sort_order'),
-    supabase.from('topics').select('id, subject_id, name_en').order('sort_order'),
+    supabase.from('subjects').select('id, track, slug, name_en').order('track').order('sort_order'),
+    supabase.from('topics').select('id, subject_id, slug, name_en').order('sort_order'),
   ]);
 
   return (
@@ -17,7 +17,7 @@ export default async function NewPaperPage() {
             <Link href="/admin">Papers</Link> / New
           </div>
           <h1>New question paper</h1>
-          <div className="sub">Five steps: category, subject and topic, JSON, preview, publish.</div>
+          <div className="sub">Paste the JSON, check the preview, then publish. Category, subject and topic can come from the JSON.</div>
         </div>
       </div>
       <PaperWizard subjects={subjects ?? []} topics={topics ?? []} />
