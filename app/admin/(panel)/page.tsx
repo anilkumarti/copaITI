@@ -2,7 +2,7 @@ import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { setPaperStatus } from '../actions';
+import { deletePaper, setPaperStatus } from '../actions';
 
 type Paper = {
   id: string;
@@ -32,6 +32,7 @@ export default async function AdminPapersPage({ searchParams }: { searchParams: 
   const done =
     searchParams.done === 'published' ? `Paper saved and published${searchParams.n ? ` (${searchParams.n} questions)` : ''}. Students can practise it now.`
     : searchParams.done === 'draft' ? `Paper saved as a draft${searchParams.n ? ` (${searchParams.n} questions)` : ''}. Students cannot see it yet.`
+    : searchParams.done === 'deleted' ? 'Paper deleted.'
     : searchParams.done === 'retired' ? 'Paper unpublished. Students no longer see its questions.'
     : null;
 
@@ -59,7 +60,7 @@ export default async function AdminPapersPage({ searchParams }: { searchParams: 
             <tbody>
               {papers.map((p) => (
                 <tr key={p.id}>
-                  <td data-label="Paper"><b>{p.title}</b></td>
+                  <td data-label="Paper"><Link href={`/admin/papers/${p.id}`}><b>{p.title}</b></Link></td>
                   <td data-label="Category">
                     {p.track
                       ? <span className={`badge ${p.track === 'trade' ? 'trade' : 'nontrade'}`}>{p.track === 'trade' ? 'Trade' : 'Non-trade'}</span>
@@ -72,6 +73,7 @@ export default async function AdminPapersPage({ searchParams }: { searchParams: 
                   <td data-label="Status"><span className={`badge ${STATUS[p.status].cls}`}>{STATUS[p.status].label}</span></td>
                   <td data-label="Added">{formatDateTime(p.created_at)}</td>
                   <td style={{ textAlign: 'right' }}>
+                    <div style={{ display: 'inline-flex', gap: 8 }}>
                     <form action={setPaperStatus}>
                       <input type="hidden" name="paper" value={p.id} />
                       <input type="hidden" name="status" value={p.status === 'published' ? 'retired' : 'published'} />
@@ -79,6 +81,13 @@ export default async function AdminPapersPage({ searchParams }: { searchParams: 
                         {p.status === 'published' ? 'Unpublish' : 'Publish'}
                       </SubmitButton>
                     </form>
+                    {p.status !== 'published' && (
+                      <form action={deletePaper}>
+                        <input type="hidden" name="paper" value={p.id} />
+                        <SubmitButton className="btn ghost" pendingText="Deleting…">Delete</SubmitButton>
+                      </form>
+                    )}
+                    </div>
                   </td>
                 </tr>
               ))}

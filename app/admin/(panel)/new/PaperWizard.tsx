@@ -122,11 +122,17 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
     }
   }
 
-  function save(publish: boolean) {
+  const [dupes, setDupes] = useState(false);
+
+  function save(publish: boolean, allowDuplicates = false) {
     setError('');
+    setDupes(false);
     start(async () => {
-      const res = await importPaper({ track, subjectId, topicId, json, publish });
-      if (res?.error) setError(res.error);
+      const res = await importPaper({ track, subjectId, topicId, json, publish, allowDuplicates });
+      if (res?.error) {
+        setError(res.error);
+        setDupes(!!res.duplicates);
+      }
     });
   }
 
@@ -352,6 +358,12 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
         {!ready && <p className="muted">The JSON must be valid and every question needs a subject and topic.</p>}
         {ready && !previewing && <p className="muted">Open the preview to enable publishing. You can save a draft without it.</p>}
         {error && <div className="notice error" role="alert">{error}</div>}
+        {dupes && (
+          <div className="save-row" style={{ marginBottom: 10 }}>
+            <button type="button" className="btn secondary" disabled={pending} onClick={() => save(false, true)}>Import anyway as draft</button>
+            <button type="button" className="btn secondary" disabled={pending || !previewing} onClick={() => save(true, true)}>Import anyway and publish</button>
+          </div>
+        )}
         <div className="save-row">
           <button type="button" className="btn secondary" disabled={!ready || pending} onClick={() => save(false)}>
             {pending ? 'Saving…' : 'Save as draft'}

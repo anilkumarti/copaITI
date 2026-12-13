@@ -1,0 +1,67 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { formatDateTime } from '@/lib/format';
+import { createClient } from '@/lib/supabase/server';
+
+type Q = { id: string; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
+type V = { id: string; stem_en: string; options: { key: string; en: string }[] };
+type K = { question_version_id: string; correct_key: string; explanation_en: string | null };
+
+// Read-only view of a saved paper: every question with its correct answer and explanation.
+export default async function PaperDetail({ params }: { params: { id: string } }) {
+  const supabase = createClient();
+  const { data: paper } = await supabase
+    .from('papers')
+    .select('id, title, status, question_count, created_at')
+    .eq('id', params.id)
+    .maybeSingle();
+  if (!paper) notFound();
+
+  const { data: qs } = await supabase
+    .from('questions')
+    .select('id, current_version_id, topics(name_en, subjects(name_en))')
+    .eq('paper_id', paper.id)
+    .order('created_at');
+  const rows = (qs ?? []) as unknown as Q[];
+  const vids = rows.map((r) => r.current_version_id).filter(Boolean) as string[];
+
+  const [{ data: vs }, { data: ks }] = await Promise.all([
+    supabase.from('question_versions').select('id, stem_en, options').in('id', vids),
+    supabase.from('question_keys').select('question_version_id, correct_key, explanation_en').in('question_version_id', vids),
+  ]);
+  const versionOf = new Map(((vs ?? []) as V[]).map((v) => [v.id, v]));
+  const keyOf = new Map(((ks ?? []) as K[]).map((k) => [k.question_version_id, k]));
+
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <h1>{paper.title}</h1>
+          <div className="sub">
+            {paper.status === 'published' ? 'Published' : paper.status === 'draft' ? 'Draft' : 'Unpublished'} · {paper.question_count} questions · added {formatDateTime(paper.created_at)}
+          </div>
+        </div>
+        <Link href="/admin" className="btn secondary">Back to papers</Link>
+      </div>
+
+      {rows.map((r, i) => {
+        const v = r.current_version_id ? versionOf.get(r.current_version_id) : undefined;
+        const k = r.current_version_id ? keyOf.get(r.current_version_id) : undefined;
+        return (
+          <div key={r.id} className="card" style={{ marginBottom: 12 }}>
+            <div className="muted" style={{ fontSize: '0.85rem' }}>
+              Question {i + 1}{r.topics ? ` · ${r.topics.subjects?.name_en ?? ''} / ${r.topics.name_en}` : ''}
+            </div>
+            <p style={{ fontWeight: 600 }}>{v?.stem_en}</p>
+            {v?.options.map((o) => (
+              <div key={o.key} style={{ color: k?.correct_key === o.key ? 'var(--ok, #15803d)' : undefined, fontWeight: k?.correct_key === o.key ? 700 : 400 }}>
+                {o.key}. {o.en}{k?.correct_key === o.key ? '  ✓' : ''}
+              </div>
+            ))}
+            {k?.explanation_en && <p className="muted" style={{ marginBottom: 0 }}>{k.explanation_en}</p>}
+          </div>
+        );
+      })}
+    </>
+  );
+}

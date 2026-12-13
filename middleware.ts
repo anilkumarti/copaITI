@@ -39,7 +39,7 @@ export async function middleware(request: NextRequest) {
     url.pathname = '/admin';
     return NextResponse.redirect(url);
   }
-  if (user && path.startsWith('/login')) {
+  if (user && !user.is_anonymous && path.startsWith('/login')) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
     return NextResponse.redirect(url);

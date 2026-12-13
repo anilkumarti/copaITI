@@ -29,11 +29,12 @@ export type ImportInput = {
   topicId: string;
   json: string;
   publish: boolean;
+  allowDuplicates?: boolean;
 };
 
 // Validates the JSON again on the server, works out each question's subject and topic,
 // then stores the whole paper in one database call.
-export async function importPaper(input: ImportInput): Promise<{ error: string }> {
+export async function importPaper(input: ImportInput): Promise<{ error: string; duplicates?: boolean }> {
   const parsed = parsePaper(input.json);
   if (!parsed.ok) return { error: `The JSON is not valid: ${parsed.errors[0].message}` };
 
@@ -54,6 +55,21 @@ export async function importPaper(input: ImportInput): Promise<{ error: string }
     const { track: _t, subject: _s, topic: _p, ...rest } = q;
     return { ...rest, topic_id: placed.placements[i].topicId };
   });
+
+  // Warn before storing a question whose text already exists in the same topic.
+  if (!input.allowDuplicates) {
+    const { data: dupes } = await supabase.rpc('admin_find_duplicates', { p_items: items });
+    const rows = (dupes ?? []) as { item_no: number; paper_title: string }[];
+    if (rows.length > 0) {
+      const nos = Array.from(new Set(rows.map((r) => r.item_no))).sort((a, b) => a - b);
+      const shown = nos.slice(0, 15).join(', ') + (nos.length > 15 ? ` and ${nos.length - 15} more` : '');
+      const from = Array.from(new Set(rows.map((r) => r.paper_title))).slice(0, 3).join(', ');
+      return {
+        error: `${nos.length} ${nos.length === 1 ? 'question already exists' : 'questions already exist'} in the same topic (question ${shown}; already in: ${from}). Remove them from the JSON, or import anyway.`,
+        duplicates: true,
+      };
+    }
+  }
 
   const { error } = await supabase.rpc('admin_import_paper', {
     p_title: parsed.paper.title,
@@ -76,4 +92,13 @@ export async function setPaperStatus(formData: FormData) {
   if (error) redirect(`/admin?error=${encodeURIComponent(error.message)}`);
   revalidatePath('/admin');
   redirect(`/admin?done=${status}`);
+}
+
+export async function deletePaper(formData: FormData) {
+  const paper = String(formData.get('paper') ?? '');
+  const supabase = createClient();
+  const { error } = await supabase.rpc('admin_delete_paper', { p_paper: paper });
+  if (error) redirect(`/admin?error=${encodeURIComponent(error.message)}`);
+  revalidatePath('/admin');
+  redirect('/admin?done=deleted');
 }

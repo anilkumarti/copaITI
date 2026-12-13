@@ -27,6 +27,17 @@ export async function sendMagicLink(formData: FormData) {
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const supabase = createClient();
+
+  // A guest who adds an email keeps the same account and all their results.
+  // If that email already has an account, fall through to a normal sign-in link.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user?.is_anonymous) {
+    const { error: upgradeError } = await supabase.auth.updateUser({ email }, { emailRedirectTo: `${siteUrl}/auth/callback` });
+    if (!upgradeError) redirect('/login?sent=1');
+  }
+
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: { emailRedirectTo: `${siteUrl}/auth/callback` },

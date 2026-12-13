@@ -33,11 +33,14 @@ type Props = {
 type Status = 'notVisited' | 'notAnswered' | 'answered' | 'marked' | 'answeredMarked';
 
 export default function TestClient(props: Props) {
-  const { attemptId, userId, mode, deadline, durationSec, serverNow, questions, initial, candidateName, examLabel, negativeOn } = props;
+  const { attemptId, userId, mode, durationSec, serverNow, questions, initial, candidateName, examLabel, negativeOn } = props;
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
 
-  const [started, setStarted] = useState(mode === 'practice' || Object.keys(initial).length > 0);
+  // An exam is under way once its deadline exists. The clock starts when the candidate presses "I am ready".
+  const [deadline, setDeadline] = useState<string | null>(props.deadline);
+  const [started, setStarted] = useState(mode === 'practice' || props.deadline !== null);
+  const [starting, setStarting] = useState(false);
   const [answers, setAnswers] = useState<Record<string, Ans>>(initial);
   const [index, setIndex] = useState(0);
   const [visited, setVisited] = useState<Set<string>>(() => new Set([...Object.keys(initial), questions[0]?.vid].filter(Boolean) as string[]));
@@ -193,6 +196,23 @@ export default function TestClient(props: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [started, showSubmit, index, questions, goTo]);
 
+  async function beginExam() {
+    setStarting(true);
+    setError(null);
+    const { data, error: beginError } = await supabase.rpc('begin_exam', { p_attempt: attemptId });
+    const row = Array.isArray(data) ? data[0] : data;
+    if (beginError || !row) {
+      setStarting(false);
+      setError(beginError?.message ?? 'Could not start the exam. Try again.');
+      return;
+    }
+    offsetRef.current = Date.parse(row.out_now) - Date.now();
+    setDeadline(row.out_deadline);
+    setNow(Date.now());
+    setStarted(true);
+    setStarting(false);
+  }
+
   async function check(vid: string) {
     const { data, error: revealError } = await supabase.rpc('reveal_answer', {
       p_attempt: attemptId,
@@ -234,7 +254,7 @@ export default function TestClient(props: Props) {
           <h2>Read the instructions carefully</h2>
           <ol>
             <li>The test has {questions.length} {questions.length === 1 ? 'question' : 'questions'}. Duration: {minutes ?? '–'} minutes.</li>
-            <li>The countdown timer at the top right shows the time left. The test submits automatically when it reaches zero.</li>
+            <li>The timer starts when you press <b>I am ready to begin</b>. It shows the time left at the top right, and the test submits automatically when it reaches zero.</li>
             <li>Each question has four options. Select one and press <b>Save &amp; Next</b>.</li>
             <li>Use <b>Mark for Review &amp; Next</b> to come back to a question later.</li>
             <li>Marks: each correct answer gives the question&apos;s marks.{negativeOn ? ' Wrong answers lose the negative marks shown on each question.' : ' There is no negative marking in this test.'}</li>
@@ -249,8 +269,11 @@ export default function TestClient(props: Props) {
           </div>
           <p>Candidate: <b>{candidateName}</b></p>
           <div className="form-row">
-            <button className="cbt-btn primary" onClick={() => setStarted(true)}>I am ready to begin</button>
+            <button className="cbt-btn primary" disabled={starting} onClick={() => void beginExam()}>
+              {starting ? 'Starting…' : 'I am ready to begin'}
+            </button>
           </div>
+          {error && <p className="error" style={{ marginTop: 10 }}>{error}</p>}
         </div>
       </div>
     );
