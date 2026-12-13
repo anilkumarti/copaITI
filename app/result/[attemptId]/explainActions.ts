@@ -1,7 +1,7 @@
 'use server';
 
 import { createHash } from 'node:crypto';
-import { FAST_MODEL, GroqUnavailable, groqConfigured, groqJson } from '@/lib/groq';
+import { FAST_CHAIN, GroqUnavailable, groqConfigured, groqJsonAny } from '@/lib/groq';
 import { createClient } from '@/lib/supabase/server';
 
 type Opt = { key: string; en: string };
@@ -59,7 +59,7 @@ export async function explainMistake(attemptId: string, questionNo: number): Pro
   });
 
   try {
-    const raw = (await groqJson(FAST_MODEL, SYSTEM, user_msg, 260)) as Record<string, unknown>;
+    const raw = (await groqJsonAny(FAST_CHAIN, SYSTEM, user_msg, 260)) as Record<string, unknown>;
     const explanation: Explanation = { why: clip(raw?.why, 420), remember: clip(raw?.remember, 200) };
     if (!explanation.why) {
       await supabase.rpc('ai_refund_call', { p_kind: 'explain' });

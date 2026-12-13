@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { COACH_MODEL, GroqUnavailable, groqConfigured, groqJson } from '@/lib/groq';
+import { COACH_CHAIN, groqConfigured, groqJsonAny } from '@/lib/groq';
 import { buildCoachView, buildFallbackCoach, COACH_SYSTEM, MIN_ANSWERS_FOR_COACH, validateCoach, type CoachInput, type CoachOutput, type CoachView } from '@/lib/coach';
 import { createClient } from '@/lib/supabase/server';
 
@@ -35,7 +35,7 @@ export async function generateCoach(): Promise<CoachResult> {
   if (!ok) return { status: 'unavailable' };
 
   try {
-    const raw = await groqJson(COACH_MODEL, COACH_SYSTEM, JSON.stringify(input), 1200);
+    const raw = await groqJsonAny(COACH_CHAIN, COACH_SYSTEM, JSON.stringify(input), 1200);
     const out = validateCoach(raw, input);
     if (!out) {
       console.error('[coach] AI reply did not match the expected shape');
