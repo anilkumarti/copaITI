@@ -36,7 +36,8 @@ function repairCollapsedTables(lines: string[]): string[] {
   return out;
 }
 
-const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1');
+// A backslash at the end of a line is a Markdown hard-break marker that chat apps add; it is not content.
+const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1').replace(/[ \t]*\\$/gm, '');
 
 // Pipes inside `code` belong to the code, not to the table, so hide them while splitting.
 const hidePipes = (t: string) => t.replace(/`[^`]*`/g, (m) => m.replace(/\|/g, '\u0001'));
