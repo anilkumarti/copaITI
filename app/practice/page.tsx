@@ -12,6 +12,12 @@ export default async function PracticePage() {
     .order('sort_order');
   const subjects = (data ?? []) as Subject[];
 
+  const { data: counts } = await supabase.rpc('practice_counts');
+  const perSubject = new Map<string, number>();
+  for (const c of (counts ?? []) as { subject_id: string; n: number }[]) {
+    perSubject.set(c.subject_id, (perSubject.get(c.subject_id) ?? 0) + c.n);
+  }
+
   const groups = [
     {
       title: 'Trade subjects',
@@ -42,18 +48,23 @@ export default async function PracticePage() {
         <section key={g.track} style={{ marginBottom: 28 }}>
           <div className="card-head" style={{ marginBottom: 12 }}>
             <h2>{g.title}</h2>
-            <span className="hint">{g.caption} · {g.items.length} subjects</span>
+            <span className="hint">{g.caption} · {g.items.filter((s) => perSubject.get(s.id)).length} of {g.items.length} subjects have questions</span>
           </div>
           <div className="tiles">
-            {g.items.map((s) => (
-              <Link key={s.id} href={`/practice/${s.id}`} className="tile">
+            {g.items.map((s) => {
+              const n = perSubject.get(s.id) ?? 0;
+              return (
+              <Link key={s.id} href={`/practice/${s.id}`} className="tile" style={n === 0 ? { opacity: 0.6 } : undefined}>
                 <span className={`badge ${g.badge}`} style={{ alignSelf: 'flex-start' }}>
                   {g.track === 'trade' ? 'Trade' : 'Non-trade'}
                 </span>
                 <span className="name">{s.name_en}</span>
-                <span className="arrow meta" style={{ marginTop: 'auto' }}>Open →</span>
+                <span className="arrow meta" style={{ marginTop: 'auto' }}>
+                  {n === 0 ? 'No questions yet' : `${n} ${n === 1 ? 'question' : 'questions'} →`}
+                </span>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
       ))}
