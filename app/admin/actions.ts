@@ -140,3 +140,15 @@ export async function setUserPassword(formData: FormData) {
   revalidatePath('/admin/users');
   redirect(`/admin/users?ok=${encodeURIComponent(`Password changed for ${data}. They were signed out everywhere.`)}`);
 }
+
+// Makes an account an admin, or turns it back into a normal user. The database checks the caller is an admin.
+export async function setUserRole(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  const role = formData.get('role') === 'admin' ? 'admin' : 'user';
+  const fail = (m: string): never => redirect(`/admin/users?error=${encodeURIComponent(m)}`);
+  if (!email) fail('Enter the user\'s email');
+  const { data, error } = await createClient().rpc('admin_set_user_role', { p_email: email, p_role: role });
+  if (error) fail(error.message.replace(/^.*?:\s*/, '') || 'Could not change the role');
+  revalidatePath('/admin/users');
+  redirect(`/admin/users?ok=${encodeURIComponent(role === 'admin' ? `${data} is now an admin.` : `${data} is now a normal user.`)}`);
+}

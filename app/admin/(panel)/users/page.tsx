@@ -2,16 +2,18 @@ import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { setUserPassword } from '../../actions';
+import { setUserPassword, setUserRole } from '../../actions';
 
 export default async function UsersPage({ searchParams }: { searchParams: { error?: string; ok?: string } }) {
   const { data } = await createClient().from('admin_password_changes').select('id, target_email, changed_at').order('changed_at', { ascending: false }).limit(15);
   const log = data ?? [];
+  const { data: adminData } = await createClient().rpc('admin_list_admins');
+  const admins = (adminData ?? []) as { id: string; email: string; name: string | null }[];
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>Reset a user&apos;s password</h1>
+          <h1>Users</h1>
           <div className="sub">Use this when a student cannot recover their account by email. They are signed out everywhere and can sign in with the new password.</div>
         </div>
       </div>
@@ -36,7 +38,36 @@ export default async function UsersPage({ searchParams }: { searchParams: { erro
         </form>
       </div>
       <div className="card">
-        <div className="card-head"><h2>Recent changes</h2></div>
+        <div className="card-head"><h2>Admins</h2></div>
+        <form action={setUserRole} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end', maxWidth: 640, marginBottom: 16 }}>
+          <label className="field" style={{ flex: '1 1 240px' }}>
+            Email of an existing account
+            <input type="email" name="email" required autoComplete="off" placeholder="person@example.com" />
+          </label>
+          <input type="hidden" name="role" value="admin" />
+          <SubmitButton pendingText="Saving…">Make admin</SubmitButton>
+        </form>
+        <table>
+          <thead><tr><th>Admin</th><th /></tr></thead>
+          <tbody>
+            {admins.map((a) => (
+              <tr key={a.id}>
+                <td data-label="Admin">{a.email}{a.name ? ` · ${a.name}` : ''}</td>
+                <td style={{ textAlign: 'right' }}>
+                  <form action={setUserRole}>
+                    <input type="hidden" name="email" value={a.email} />
+                    <input type="hidden" name="role" value="user" />
+                    <SubmitButton className="btn secondary" pendingText="…">Remove admin</SubmitButton>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="muted" style={{ fontSize: '0.82rem', marginTop: 10 }}>The person must already have signed up. Admins use the same email and password they use as a student. You cannot remove your own admin access.</div>
+      </div>
+      <div className="card">
+        <div className="card-head"><h2>Recent password changes</h2></div>
         {log.length === 0 ? (
           <div className="empty">No passwords changed yet.</div>
         ) : (
