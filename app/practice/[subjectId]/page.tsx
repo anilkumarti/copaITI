@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { startAttempt } from '@/app/actions';
+import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 
 export default async function SubjectPage({
@@ -77,7 +78,7 @@ export default async function SubjectPage({
             <label className="check">
               <input type="checkbox" name="negative" /> Apply negative marking
             </label>
-            <button className="btn" type="submit">Start test</button>
+            <SubmitButton pendingText="Starting…">Start test</SubmitButton>
           </div>
         </form>
       </div>

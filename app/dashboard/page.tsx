@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 
 type Attempt = {
@@ -41,8 +42,7 @@ export default async function DashboardPage() {
     .slice(0, 5);
 
   const name = profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const greeting = greetingNow();
 
   return (
     <>
@@ -111,7 +111,7 @@ export default async function DashboardPage() {
             <tbody>
               {list.map((a) => (
                 <tr key={a.id}>
-                  <td>{a.submitted_at ? new Date(a.submitted_at).toLocaleString() : '–'}</td>
+                  <td>{a.submitted_at ? formatDateTime(a.submitted_at) : '–'}</td>
                   <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
                   <td><b>{a.score}</b> / {a.max_score}</td>
                   <td>{a.accuracy !== null ? `${a.accuracy}%` : '–'}</td>

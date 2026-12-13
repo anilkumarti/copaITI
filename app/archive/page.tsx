@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 
 // Every attempt is kept as its own row. Open tests can be resumed; submitted ones are read-only.
@@ -31,7 +32,7 @@ export default async function ArchivePage() {
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
-                  <td>{new Date(a.started_at).toLocaleString()}</td>
+                  <td>{formatDateTime(a.started_at)}</td>
                   <td><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
                   <td>
                     {a.status === 'submitted'

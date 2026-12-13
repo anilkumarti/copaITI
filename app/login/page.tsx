@@ -1,3 +1,4 @@
+import SubmitButton from '@/components/SubmitButton';
 import { sendMagicLink } from '../actions';
 
 export default function LoginPage({ searchParams }: { searchParams: { error?: string; sent?: string } }) {
@@ -18,7 +19,7 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
               Email address
               <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
             </label>
-            <button className="btn block" type="submit">Send sign-in link</button>
+            <SubmitButton className="btn block" pendingText="Sending…">Send sign-in link</SubmitButton>
           </form>
         )}
 

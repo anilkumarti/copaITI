@@ -105,6 +105,25 @@ export default function TestClient(props: Props) {
     if (vid) setVisited((prev) => (prev.has(vid) ? prev : new Set(prev).add(vid)));
   }, [questions]);
 
+  // Resume on the question the candidate was last on. The position is kept in this browser only.
+  const indexKey = `copa:idx:${attemptId}`;
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(indexKey));
+      if (Number.isInteger(saved) && saved > 0 && saved < questions.length) goTo(saved);
+    } catch {
+      // Storage may be blocked; resuming at question 1 is fine.
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(indexKey, String(index));
+    } catch {
+      // ignore
+    }
+  }, [index, indexKey]);
+
   const submit = useCallback(async (auto: boolean) => {
     if (submittingRef.current) return;
     submittingRef.current = true;
@@ -155,6 +174,8 @@ export default function TestClient(props: Props) {
   useEffect(() => {
     if (!started || showSubmit || submittingRef.current) return;
     const onKey = (e: KeyboardEvent) => {
+      // Leave browser shortcuts alone (Cmd+C, Ctrl+A, Alt+Left and so on).
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const q = questions[index];
       if (!q) return;
       const k = e.key.toUpperCase();
