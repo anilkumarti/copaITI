@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
+import StreakBadge from './StreakBadge';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
@@ -55,6 +56,7 @@ export default function SiteHeader({
           </Link>
           {!onLogin && (
             <div className="topbar-right">
+              <StreakBadge />
               <Nav />
               <form action={signOutAction}>
                 <button type="submit" className="signout">Sign out</button>

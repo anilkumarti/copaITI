@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import { signOut } from './actions';
 import { signOutAdmin } from './admin/actions';
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SiteHeader signOutAction={signOut} signOutAdminAction={signOutAdmin} />
         <main className="container">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
