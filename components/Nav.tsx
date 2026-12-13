@@ -24,6 +24,15 @@ const items: { href: string; label: string; icon: ReactNode }[] = [
     ),
   },
   {
+    href: '/syllabus',
+    label: 'Syllabus',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />
+      </svg>
+    ),
+  },
+  {
     href: '/notes',
     label: 'Notes',
     icon: (

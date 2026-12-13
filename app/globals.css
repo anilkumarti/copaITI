@@ -669,3 +669,59 @@ select {
   background-size: 14px;
 }
 select:hover { border-color: #b6c2d2; }
+
+/* Syllabus */
+.syl-summary { margin-bottom: 16px; }
+.syl-tracks { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+.syl-track-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.syl-focus { margin-bottom: 16px; }
+.syl-next-name { font-size: 1.1rem; font-weight: 700; margin: 4px 0; }
+.syl-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.syl-controls { display: grid; grid-template-columns: auto 1fr 220px; gap: 10px; margin: 8px 0 14px; align-items: center; }
+.syl-tabs { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.syl-tabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.syl-tabs button.on { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.syl-subject { margin-bottom: 12px; padding: 14px 16px; }
+.syl-subject-head { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 0 0 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; flex-wrap: wrap; }
+.syl-subject-name { font-weight: 700; font-size: 1.05rem; flex: 1 1 200px; }
+.syl-subject-meta { font-size: 0.85rem; }
+.syl-pct { font-weight: 700; min-width: 42px; text-align: right; }
+.syl-caret { width: 16px; color: var(--muted); }
+.syl-topics { margin-top: 12px; display: grid; gap: 8px; }
+.syl-topic { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.syl-topic.done { background: #f0fdf4; border-color: #86efac; }
+.syl-topic.in_progress { border-left: 4px solid var(--warning); }
+.syl-topic-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.syl-expand { display: flex; gap: 8px; align-items: center; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; flex: 1 1 200px; padding: 4px 0; }
+.syl-topic-name { font-weight: 600; }
+.syl-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.syl-status { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; min-height: 32px; }
+.syl-status.in_progress { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.syl-status.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+.syl-status:disabled { cursor: default; opacity: .7; }
+.syl-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: grid; gap: 12px; }
+.syl-subs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.syl-subs li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.syl-sub-name { flex: 1 1 200px; }
+.syl-subs li.done .syl-sub-name { color: var(--muted); text-decoration: line-through; }
+.syl-check { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--border); background: #fff; cursor: pointer; font-weight: 800; color: #fff; line-height: 1; flex: none; }
+.syl-check.done { background: var(--success); border-color: var(--success); }
+.syl-check.in_progress { border-color: var(--warning); color: var(--warning); }
+.syl-check:disabled { cursor: default; }
+.syl-tools { display: grid; gap: 10px; }
+.syl-time { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.syl-time .btn { padding: 6px 12px; min-height: 34px; }
+.syl-note textarea { width: 100%; }
+.syl-revise { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px; }
+.syl-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.syl-reset { margin-top: 18px; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+@media (max-width: 720px) {
+  .syl-tracks { grid-template-columns: 1fr; }
+  .syl-controls { grid-template-columns: 1fr; }
+  .syl-tabs { width: 100%; } .syl-tabs button { flex: 1; }
+}
+.adm-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: grid; gap: 8px; background: #fff; }
+.adm-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.adm-move { display: inline-flex; gap: 6px; }
+.adm-topic { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--surface-2); }
