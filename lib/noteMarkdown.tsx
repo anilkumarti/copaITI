@@ -22,7 +22,8 @@ function repairCollapsedTables(lines: string[]): string[] {
     if (!inlineDivider || nextIsDivider || thisIsDivider) { out.push(line); return; }
     const first = line.indexOf('|');
     if (first > 0 && line.slice(0, first).trim()) out.push(line.slice(0, first).trim());
-    const tokens = line.slice(Math.max(first, 0)).split('|').map((t) => t.trim()).filter(Boolean);
+    // A lone backslash is what a lost line break turned into.
+    const tokens = hidePipes(line.slice(Math.max(first, 0))).split('|').map((t) => showPipes(t.trim())).filter((t) => t && t !== '\\');
     const d = tokens.findIndex((t) => /^:?-{3,}:?$/.test(t));
     let c = 0;
     while (d + c < tokens.length && /^:?-{3,}:?$/.test(tokens[d + c])) c++;
@@ -37,7 +38,10 @@ function repairCollapsedTables(lines: string[]): string[] {
 
 const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1');
 
-const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+// Pipes inside `code` belong to the code, not to the table, so hide them while splitting.
+const hidePipes = (t: string) => t.replace(/`[^`]*`/g, (m) => m.replace(/\|/g, '\u0001'));
+const showPipes = (t: string) => t.replace(/\u0001/g, '|');
+const cells = (line: string) => hidePipes(line.trim()).replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => showPipes(c.trim()));
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
 export function NoteBody({ text }: { text: string }) {
