@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
@@ -22,7 +23,13 @@ export async function signInWithPassword(formData: FormData) {
   redirect('/dashboard');
 }
 
-const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+// The address the student is using right now, so emailed links always return to the same site.
+const siteUrl = () => {
+  const h = headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  if (host) return `${host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https'}://${host}`;
+  return process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+};
 const back = (path: string, key: 'error' | 'ok', msg: string): never => redirect(`${path}?${key}=${encodeURIComponent(msg)}`);
 const validPassword = (pw: string) => pw.length >= 8 && /[A-Za-z]/.test(pw) && /[0-9]/.test(pw);
 const PASSWORD_RULE = 'Password needs at least 8 characters, with a letter and a number';
