@@ -36,9 +36,9 @@ function cleanItems(raw: unknown): Item[] {
     const stem = clip(r.stem_en, 700);
     const opts = Array.isArray(r.options) ? r.options : [];
     if (stem.length < 10 || opts.length !== 4) continue;
-    const options = opts.map((o, i) => ({ key: KEYS[i], en: clip((o as { en?: unknown }).en, 300) }));
+    const options = opts.map((o, i) => ({ key: KEYS[i], en: clip(typeof o === 'string' ? o : (o as { en?: unknown; text?: unknown }).en ?? (o as { text?: unknown }).text, 300).replace(/^[A-Da-d][.)]\s+/, '') }));
     if (options.some((o) => !o.en) || new Set(options.map((o) => norm(o.en))).size !== 4) continue;
-    const correct = String(r.correct ?? '').toUpperCase();
+    const correct = String(r.correct ?? '').trim().toUpperCase().slice(0, 1);
     if (!KEYS.includes(correct)) continue;
     out.push({ stem_en: stem, options, correct, explanation_en: clip(r.explanation_en, 500) });
   }
@@ -105,6 +105,7 @@ export async function generateChallenge(input: { subjectId: string; topicId: str
       fresh.push(it);
     }
     if (fresh.length < 3) {
+      console.error('[challenge] too few usable questions; written:', written.length, 'raw keys sample');
       await refund();
       return { ok: false, error: 'The AI could not write enough good questions this time. Please try again.' };
     }
