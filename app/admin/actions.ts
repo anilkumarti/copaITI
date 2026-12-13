@@ -1,27 +1,9 @@
 'use server';
 
-import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { parsePaper } from '@/lib/questionPaper';
-
-export async function sendAdminLink(formData: FormData) {
-  const email = String(formData.get('email') ?? '').trim();
-  if (!email) redirect('/admin/login?error=Enter+your+email');
-
-  // Tells /auth/callback to land this sign-in in /admin.
-  cookies().set('login_intent', 'admin', { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 15 * 60 });
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-  const supabase = createClient();
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${siteUrl}/auth/callback` },
-  });
-  if (error) redirect(`/admin/login?error=${encodeURIComponent(error.message)}`);
-  redirect('/admin/login?sent=1');
-}
 
 // Password sign-in for admins. The error text is the same for a wrong email and a wrong password.
 export async function signInAdminWithPassword(formData: FormData) {

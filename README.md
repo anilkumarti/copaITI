@@ -80,7 +80,7 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
    where id = (select id from auth.users where email = 'you@example.com');
    ```
 
-3. Sign in at `/admin/login`. Pick a category, subject and topic, paste a paper in the
+3. Sign in at `/admin/login` with email and password (set the password in the SQL editor: `update auth.users set encrypted_password = crypt('...', gen_salt('bf')), email_confirmed_at = coalesce(email_confirmed_at, now()) where email = '...';`). Pick a category, subject and topic, paste a paper in the
    `copa-iti-questions/v1` JSON format, preview it, then save as a draft or publish.
    The sample button in the editor shows the format. Unpublish a paper from the papers list.
 
