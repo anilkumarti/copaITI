@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { buildFallbackCoach, MIN_ANSWERS_FOR_COACH, type CoachInput, type CoachOutput } from '@/lib/coach';
-import { groqConfigured } from '@/lib/groq';
-import CoachCard from './CoachCard';
 import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, ResumeCard, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
 type Attempt = {
@@ -47,7 +44,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }, { data: coachInputData }, { data: coachRow }] = await Promise.all([
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
@@ -62,8 +59,6 @@ export default async function DashboardPage() {
     supabase.rpc('subject_community'),
     supabase.from('announcements').select('id, message').eq('active', true).order('created_at', { ascending: false }).limit(3),
     supabase.rpc('my_weak_topics', { p_below: WEAK_BELOW, p_min: WEAK_MIN }),
-    supabase.rpc('my_coach_input'),
-    supabase.from('ai_insights').select('output, answered_at, created_at').eq('user_id', user!.id).eq('kind', 'coach').maybeSingle(),
   ]);
 
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
@@ -105,24 +100,6 @@ export default async function DashboardPage() {
 
   const isGuest = !!user?.is_anonymous;
 
-  // Coach: show the saved AI report if there is one, otherwise a rule-based report. Refresh in the background when stale.
-  const coachInput = (coachInputData as CoachInput | null) ?? null;
-  const coachReady = !!coachInput && coachInput.answered_total >= MIN_ANSWERS_FOR_COACH;
-  const savedCoach = coachRow ? (coachRow.output as CoachOutput) : null;
-  const coachReport = coachReady ? savedCoach ?? buildFallbackCoach(coachInput!) : null;
-  const coachSource: 'ai' | 'rules' = coachReady && savedCoach ? 'ai' : 'rules';
-  const coachAgeH = coachRow ? (Date.now() - new Date(coachRow.created_at).getTime()) / 3600000 : null;
-  const coachShouldRefresh =
-    coachReady && !isGuest && groqConfigured() && (!coachRow || (coachInput!.answered_total - coachRow.answered_at >= 10 && (coachAgeH ?? 0) >= 6));
-  const coachTopicIds = coachReport ? coachReport.focus_today.map((a) => a.topic_id).filter((t): t is string => !!t) : [];
-  const { data: coachPapers } = coachTopicIds.length
-    ? await supabase.from('papers').select('id, topic_id').eq('status', 'published').in('topic_id', coachTopicIds)
-    : { data: [] as { id: string; topic_id: string }[] };
-  const paperByTopic: Record<string, string> = {};
-  for (const p of coachPapers ?? []) if (!paperByTopic[p.topic_id]) paperByTopic[p.topic_id] = p.id;
-  const topicName: Record<string, string> = {};
-  for (const t of [...(coachInput?.weak ?? []), ...(coachInput?.strong ?? [])]) topicName[t.topic_id] = t.name;
-  const coachUpdated = coachRow ? (coachAgeH! < 1 ? 'just now' : coachAgeH! < 24 ? `${Math.round(coachAgeH!)} h ago` : `${Math.round(coachAgeH! / 24)} d ago`) : null;
   const name = isGuest ? 'Guest' : profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
 
   return (
@@ -144,10 +121,6 @@ export default async function DashboardPage() {
           You are using a guest session. Your results are saved on this browser only and are lost if you sign out.{' '}
           <Link href="/login">Sign in with email</Link> to keep them across devices.
         </div>
-      )}
-
-      {coachReport && (
-        <CoachCard report={coachReport} source={coachSource} updatedLabel={coachUpdated} shouldRefresh={coachShouldRefresh} guest={isGuest} paperByTopic={paperByTopic} topicName={topicName} />
       )}
 
       {more?.open_attempt && <ResumeCard a={more.open_attempt} />}

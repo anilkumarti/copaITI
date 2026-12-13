@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import SiteFooter from '@/components/SiteFooter';
+import { CoachProvider } from '@/components/coach/CoachProvider';
 import SiteHeader from '@/components/SiteHeader';
 import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from './admin/actions';
@@ -30,9 +31,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
-        <main className="container">{children}</main>
-        <SiteFooter />
+        <CoachProvider enabled={!!account}>
+          <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
+          <main className="container">{children}</main>
+          <SiteFooter />
+        </CoachProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
+import { CoachButton } from './coach/CoachProvider';
 import StreakBadge from './StreakBadge';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
@@ -59,6 +60,7 @@ export default function SiteHeader({
           {!onLogin && (
             <div className="topbar-right">
               <StreakBadge />
+              {account && <CoachButton />}
               <Nav />
               {account?.guest ? (
                 <>
