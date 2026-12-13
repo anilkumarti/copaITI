@@ -439,3 +439,29 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
 .badge-tile.on { opacity: 1; border-style: solid; border-color: #fde68a; background: var(--warning-bg); }
 .badge-icon { font-size: 1.3rem; color: var(--warning); }
 @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ---- exam notes */
+.notes-filter { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto auto; gap: 10px; margin-bottom: 18px; align-items: center; }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.note-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); }
+.note-card:hover { text-decoration: none; border-color: var(--brand-600); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08); }
+.note-card.official { border-left: 4px solid var(--warning); background: var(--warning-bg); }
+.note-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.note-title { margin: 2px 0 0; font-size: 1.02rem; }
+.note-snippet { margin: 0; color: var(--muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.note-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; color: var(--muted); font-size: 0.8rem; flex-wrap: wrap; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.inline-confirm summary { list-style: none; cursor: pointer; }
+.inline-confirm summary::-webkit-details-marker { display: none; }
+.note-body { line-height: 1.65; overflow-wrap: anywhere; }
+.note-body h3.nb-h { font-size: 1.1rem; margin: 18px 0 6px; color: var(--brand); }
+.note-body h4.nb-h { font-size: 1rem; margin: 14px 0 4px; }
+.note-body ul, .note-body ol { margin: 6px 0 10px; padding-left: 22px; }
+.note-body p { margin: 8px 0; }
+.nb-table { overflow-x: auto; margin: 10px 0; }
+.nb-table table { min-width: 320px; }
+.prompt-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 0.82rem; max-height: 420px; overflow: auto; margin: 12px 0 0; }
+.topic-link-row { color: var(--text); padding: 8px 4px; border-radius: 8px; }
+.topic-link-row:hover { background: var(--surface-2); text-decoration: none; }
+textarea { width: 100%; font: inherit; }
+@media (max-width: 860px) { .notes-filter { grid-template-columns: 1fr 1fr; } .notes-filter input[type=search] { grid-column: 1 / -1; } }
