@@ -11,19 +11,21 @@ export const FAST_MODEL = process.env.GROQ_MODEL_FAST || 'llama-3.1-8b-instant';
 
 export const groqConfigured = () => !!process.env.GROQ_API_KEY;
 
-export async function groqJson(model: string, system: string, user: string, maxTokens = 600): Promise<unknown> {
+export type GroqOpts = { timeoutMs?: number; temperature?: number };
+
+export async function groqJson(model: string, system: string, user: string, maxTokens = 600, opts: GroqOpts = {}): Promise<unknown> {
   const key = process.env.GROQ_API_KEY;
   if (!key) throw new GroqUnavailable('GROQ_API_KEY is not set');
 
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 12000);
+  const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 12000);
   try {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model,
-        temperature: 0.3,
+        temperature: opts.temperature ?? 0.3,
         max_tokens: maxTokens,
         ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
         response_format: { type: 'json_object' },
@@ -62,12 +64,12 @@ export const FAST_CHAIN = uniq([FAST_MODEL, 'llama-3.1-8b-instant', 'openai/gpt-
 
 // Tries each model in turn when Groq says the model is not available to this account (404/403).
 // Any other failure (bad key, rate limit, timeout) stops at once.
-export async function groqJsonAny(models: string[], system: string, user: string, maxTokens = 600): Promise<unknown> {
+export async function groqJsonAny(models: string[], system: string, user: string, maxTokens = 600, opts: GroqOpts = {}): Promise<unknown> {
   let last: unknown = new GroqUnavailable('no model');
   for (const m of models) {
     try {
       // Reasoning models spend part of the budget thinking, so give them more room.
-      return await groqJson(m, system, user, m.startsWith('openai/gpt-oss') ? maxTokens + 1000 : maxTokens);
+      return await groqJson(m, system, user, m.startsWith('openai/gpt-oss') ? maxTokens + 1000 : maxTokens, opts);
     } catch (e) {
       last = e;
       if (e instanceof GroqUnavailable && (e.status === 404 || e.status === 403)) continue;

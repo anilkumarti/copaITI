@@ -3,8 +3,12 @@ import { notFound } from 'next/navigation';
 import { startAttempt } from '@/app/actions';
 import PaperCard from '@/components/PaperCard';
 import SubmitButton from '@/components/SubmitButton';
+import ChallengeTest from './ChallengeTest';
 import { isArchived, loadPapers } from '@/lib/papers';
 import { createClient } from '@/lib/supabase/server';
+
+// The AI test writes and checks questions, which can take longer than the default limit.
+export const maxDuration = 60;
 
 export default async function SubjectPage({
   params,
@@ -14,6 +18,9 @@ export default async function SubjectPage({
   searchParams: { error?: string };
 }) {
   const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const { data: subject } = await supabase
     .from('subjects')
     .select('id, track, name_en')
@@ -118,6 +125,8 @@ export default async function SubjectPage({
           </form>
         </details>
       )}
+    
+      <ChallengeTest subjectId={subject.id} topics={(topics ?? []).map((t) => ({ id: t.id, name: t.name_en }))} signedIn={!!user && !user.is_anonymous} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import ReportAi from './ReportAi';
 import ExplainMistake from './ExplainMistake';
 
 type Opt = { key: string; en: string };
@@ -34,6 +35,8 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
   const { data: rows, error } = await supabase.rpc('get_result', { p_attempt: attempt.id });
   if (error) throw new Error(error.message);
   const items = (rows ?? []) as Row[];
+  const { data: aiPos } = await supabase.rpc('ai_attempt_positions', { p_attempt: attempt.id });
+  const aiSet = new Set((aiPos ?? []) as number[]);
 
   const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
   const minutes = attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–';
@@ -91,7 +94,7 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
         return (
           <div className={`review ${state}`} key={r.question_no}>
             <div className="meta">
-              <span>Question {r.question_no} · {r.topic_name_en}</span>
+              <span>Question {r.question_no} · {r.topic_name_en}{aiSet.has(r.question_no) && <> <span className="badge neutral">AI-written</span></>}</span>
               <span className={`badge ${badge}`}>{label}</span>
             </div>
             <p style={{ fontSize: '1rem', color: 'var(--text)' }}>{r.stem_en}</p>
@@ -110,6 +113,7 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
               })}
             </ul>
             {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
+            {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
             {state === 'wrong' && !isGuest && <ExplainMistake attemptId={attempt.id} questionNo={r.question_no} />}
           </div>
         );
