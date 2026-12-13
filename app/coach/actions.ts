@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { COACH_MODEL, GroqUnavailable, groqConfigured, groqJson } from '@/lib/groq';
-import { buildFallbackCoach, COACH_SYSTEM, MIN_ANSWERS_FOR_COACH, validateCoach, type CoachInput, type CoachOutput } from '@/lib/coach';
+import { buildCoachView, buildFallbackCoach, COACH_SYSTEM, MIN_ANSWERS_FOR_COACH, validateCoach, type CoachInput, type CoachOutput, type CoachView } from '@/lib/coach';
 import { createClient } from '@/lib/supabase/server';
 
 const FRESH_HOURS = 6;
@@ -51,6 +51,7 @@ export type CoachPayload = {
   status: 'ready' | 'locked';
   answered: number;
   report: CoachOutput | null;
+  view: CoachView | null;
   source: 'ai' | 'rules';
   updatedLabel: string | null;
   shouldRefresh: boolean;
@@ -76,7 +77,7 @@ export async function loadCoach(): Promise<CoachPayload | null> {
   const input = inputData as CoachInput | null;
   const answered = input?.answered_total ?? 0;
   if (!input || answered < MIN_ANSWERS_FOR_COACH) {
-    return { status: 'locked', answered, report: null, source: 'rules', updatedLabel: null, shouldRefresh: false, guest, paperByTopic: {}, topicName: {} };
+    return { status: 'locked', answered, report: null, view: null, source: 'rules', updatedLabel: null, shouldRefresh: false, guest, paperByTopic: {}, topicName: {} };
   }
 
   const saved = row ? (row.output as CoachOutput) : null;
@@ -91,8 +92,8 @@ export async function loadCoach(): Promise<CoachPayload | null> {
   const paperByTopic: Record<string, string> = {};
   for (const p of papers ?? []) if (!paperByTopic[p.topic_id]) paperByTopic[p.topic_id] = p.id;
   const topicName: Record<string, string> = {};
-  for (const t of [...input.weak, ...input.strong]) topicName[t.topic_id] = t.name;
+  for (const t of [...input.weak, ...input.strong, ...(input.untouched ?? [])]) topicName[t.topic_id] = t.name;
 
   const updatedLabel = ageH === null ? null : ageH < 1 ? 'just now' : ageH < 24 ? `${Math.round(ageH)} h ago` : `${Math.round(ageH / 24)} d ago`;
-  return { status: 'ready', answered, report, source: saved ? 'ai' : 'rules', updatedLabel, shouldRefresh, guest, paperByTopic, topicName };
+  return { status: 'ready', answered, report, view: buildCoachView(input), source: saved ? 'ai' : 'rules', updatedLabel, shouldRefresh, guest, paperByTopic, topicName };
 }

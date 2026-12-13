@@ -536,3 +536,19 @@ textarea { width: 100%; font: inherit; }
   .topbar-inner { gap: 6px; }
   .brand-text { font-size: 0.92rem; }
 }
+
+/* coach scorecard */
+.coach-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 12px 0; }
+.coach-tile { border: 1px solid var(--border); border-left-width: 4px; border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.coach-tile.tone-good { border-left-color: #16a34a; } .coach-tile.tone-watch { border-left-color: #d97706; } .coach-tile.tone-risk { border-left-color: #dc2626; } .coach-tile.tone-neutral { border-left-color: var(--brand); }
+.coach-tile-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 650; }
+.coach-tile-value { font-size: 1.45rem; font-weight: 750; line-height: 1.2; }
+.coach-tile-sub { font-size: 0.78rem; color: var(--muted); }
+.coach-cover { margin: 4px 0 14px; }
+.coach-cover-top, .coach-subject-top { display: flex; justify-content: space-between; gap: 10px; font-size: 0.88rem; margin-bottom: 4px; }
+.coach-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.coach-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
+.coach-bar.ok > span { background: #16a34a; } .coach-bar.mid > span { background: #d97706; } .coach-bar.low > span { background: #dc2626; }
+.coach-plan { margin-top: 6px; font-size: 0.86rem; }
+.coach-subjects { display: grid; gap: 8px; margin-bottom: 6px; }
+.coach-subject-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

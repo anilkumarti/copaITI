@@ -110,7 +110,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
         <Modal
           open={isOpen}
           onClose={close}
-          size="md"
+          size="lg"
           title={<>{data?.source === 'ai' ? '✨ AI coach' : 'Your coach'}{data?.updatedLabel && <span className="coach-updated"> · updated {data.updatedLabel}</span>}</>}
           footer={<button type="button" className="btn secondary" onClick={close}>Close</button>}
         >
@@ -130,7 +130,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           ) : (
             <>
               {updating && <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 10 }}>Updating your report…</div>}
-              {data.report && <CoachReport report={data.report} guest={data.guest} paperByTopic={data.paperByTopic} topicName={data.topicName} onNavigate={close} />}
+              {data.report && <CoachReport report={data.report} view={data.view} guest={data.guest} paperByTopic={data.paperByTopic} topicName={data.topicName} onNavigate={close} />}
             </>
           )}
         </Modal>
