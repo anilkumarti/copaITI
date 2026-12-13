@@ -8,14 +8,18 @@ export default function SubmitButton({
   children,
   pendingText = 'Please wait…',
   className = 'btn',
+  formAction,
+  formNoValidate,
 }: {
   children: ReactNode;
   pendingText?: string;
   className?: string;
+  formAction?: (formData: FormData) => void | Promise<void>;
+  formNoValidate?: boolean;
 }) {
   const { pending } = useFormStatus();
   return (
-    <button className={className} type="submit" disabled={pending} aria-disabled={pending}>
+    <button className={className} type="submit" disabled={pending} aria-disabled={pending} formAction={formAction} formNoValidate={formNoValidate}>
       {pending ? pendingText : children}
     </button>
   );

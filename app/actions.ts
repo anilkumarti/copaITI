@@ -9,6 +9,18 @@ export async function signOut() {
   redirect('/login');
 }
 
+// Email and password sign-in for students. The message is the same for a wrong email or password.
+export async function signInWithPassword(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  const password = String(formData.get('password') ?? '');
+  if (!email || !password) redirect('/login?error=Enter+your+email+and+password');
+
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) redirect('/login?error=Wrong+email+or+password');
+  redirect('/dashboard');
+}
+
 export async function sendMagicLink(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   if (!email) redirect('/login?error=Enter+your+email');

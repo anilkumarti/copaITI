@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
-import { sendMagicLink, signInAsGuest } from '../actions';
+import { sendMagicLink, signInAsGuest, signInWithPassword } from '../actions';
 
 export default function LoginPage({ searchParams }: { searchParams: { error?: string; sent?: string } }) {
   return (
@@ -7,19 +8,28 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
       <div className="auth-card">
         <span className="brand-mark">CI</span>
         <h1>Sign in to continue</h1>
-        <p className="lead">Enter your email and we will send you a secure sign-in link. No password needed.</p>
+        <p className="lead">Use your email and password, or get a one-time sign-in link by email.</p>
 
         {searchParams.sent ? (
           <div className="notice ok">
             Link sent. Open the email on this device and click the button in it.
           </div>
         ) : (
-          <form action={sendMagicLink}>
+          <form action={signInWithPassword}>
             <label className="field">
               Email address
-              <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
+              <input type="email" name="email" required autoComplete="username" placeholder="you@example.com" />
             </label>
-            <SubmitButton className="btn block" pendingText="Sending…">Send sign-in link</SubmitButton>
+            <label className="field" style={{ marginTop: 12 }}>
+              Password
+              <input type="password" name="password" autoComplete="current-password" />
+            </label>
+            <div style={{ marginTop: 14, display: 'grid', gap: 10 }}>
+              <SubmitButton className="btn block" pendingText="Please wait…">Sign in</SubmitButton>
+              <SubmitButton className="btn secondary block" pendingText="Please wait…" formAction={sendMagicLink} formNoValidate>
+                Email me a sign-in link instead
+              </SubmitButton>
+            </div>
           </form>
         )}
 
@@ -32,6 +42,9 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
         </p>
 
         {searchParams.error && <div className="notice error" style={{ marginTop: 14, marginBottom: 0 }}>{searchParams.error}</div>}
+
+        <div className="divider"><span>staff</span></div>
+        <Link href="/admin/login" className="btn ghost block">Admin login</Link>
       </div>
     </div>
   );
