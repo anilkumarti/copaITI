@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 import { resetPassword } from '../actions';
@@ -18,12 +19,12 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
         <form action={resetPassword}>
           <label className="field">
             New password
-            <input type="password" name="password" required minLength={8} autoComplete="new-password" />
+            <PasswordInput name="password" required minLength={8} autoComplete="new-password" />
           </label>
           <div className="muted" style={{ fontSize: '0.82rem', marginTop: 4 }}>At least 8 characters, with a letter and a number.</div>
           <label className="field" style={{ marginTop: 12 }}>
             Confirm new password
-            <input type="password" name="confirm" required minLength={8} autoComplete="new-password" />
+            <PasswordInput name="confirm" required minLength={8} autoComplete="new-password" />
           </label>
           <div style={{ marginTop: 14 }}>
             <SubmitButton className="btn block" pendingText="Saving…">Save password</SubmitButton>

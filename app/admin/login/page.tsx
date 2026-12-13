@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { signInAdminWithPassword } from '../actions';
 
@@ -18,7 +19,7 @@ export default function AdminLoginPage({ searchParams }: { searchParams: { error
           </label>
           <label className="field" style={{ marginTop: 12 }}>
             Password
-            <input type="password" name="password" required autoComplete="current-password" />
+            <PasswordInput name="password" required autoComplete="current-password" />
           </label>
           <div style={{ marginTop: 14 }}>
             <SubmitButton className="btn block" pendingText="Signing in…">Sign in</SubmitButton>

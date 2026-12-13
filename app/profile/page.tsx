@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
@@ -77,15 +78,15 @@ export default async function ProfilePage({ searchParams }: { searchParams: { er
           <form action={changePassword} style={{ display: 'grid', gap: 12, maxWidth: 460 }}>
             <label className="field">
               Current password
-              <input type="password" name="current" required autoComplete="current-password" />
+              <PasswordInput name="current" required autoComplete="current-password" />
             </label>
             <label className="field">
               New password
-              <input type="password" name="password" required minLength={8} autoComplete="new-password" />
+              <PasswordInput name="password" required minLength={8} autoComplete="new-password" />
             </label>
             <label className="field">
               Confirm new password
-              <input type="password" name="confirm" required minLength={8} autoComplete="new-password" />
+              <PasswordInput name="confirm" required minLength={8} autoComplete="new-password" />
             </label>
             <div><SubmitButton className="btn secondary" pendingText="Saving…">Change password</SubmitButton></div>
           </form>

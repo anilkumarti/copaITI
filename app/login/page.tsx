@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 import { signInAsGuest, signInWithPassword } from '../actions';
@@ -30,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { erro
           </label>
           <label className="field" style={{ marginTop: 12 }}>
             Password
-            <input type="password" name="password" required autoComplete="current-password" />
+            <PasswordInput name="password" required autoComplete="current-password" />
           </label>
           <div style={{ marginTop: 14, display: 'grid', gap: 10 }}>
             <SubmitButton className="btn block" pendingText="Please wait…">Sign in</SubmitButton>
