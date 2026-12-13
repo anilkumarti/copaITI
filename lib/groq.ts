@@ -72,7 +72,7 @@ export async function groqJsonAny(models: string[], system: string, user: string
       return await groqJson(m, system, user, m.startsWith('openai/gpt-oss') ? maxTokens + 1000 : maxTokens, opts);
     } catch (e) {
       last = e;
-      if (e instanceof GroqUnavailable && (e.status === 404 || e.status === 403)) continue;
+      if (e instanceof GroqUnavailable && (e.status === 404 || e.status === 403 || e.status === 400)) continue;
       throw e;
     }
   }

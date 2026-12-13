@@ -96,7 +96,7 @@ export async function generateChallenge(input: { subjectId: string; topicId: str
 
     const want = Math.min(15, count - ((have as number) ?? 0) + 4);
     const writerUser = JSON.stringify({ subject: topic.subjects?.name_en, topic: topic.name_en, difficulty: level, how_many: want, sample_questions_for_style: styleExamples });
-    const written = cleanItems(await groqJsonAny(COACH_CHAIN, WRITER, writerUser, 400 * want, { ...TIMEOUT, temperature: 0.7 }));
+    const written = cleanItems(await groqJsonAny(COACH_CHAIN, WRITER, writerUser, 400 * want, { ...TIMEOUT, temperature: 0.5 }));
     const fresh: Item[] = [];
     for (const it of written) {
       const k = norm(it.stem_en);
