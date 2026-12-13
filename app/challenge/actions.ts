@@ -127,9 +127,10 @@ export async function generateChallenge(input: { subjectId: string; topicId: str
     if (!res.ok && /not enough/i.test(res.error)) return { ok: false, error: 'Only a few reliable questions were ready. Tap Generate again to add more.' };
     return res;
   } catch (e) {
-    console.error('[challenge] failed:', e instanceof Error ? e.message : e);
+    const reason = e instanceof Error ? e.message : 'request failed';
+    console.error('[challenge] failed:', reason);
     await refund();
-    return { ok: false, error: 'The AI is busy right now. Please try again in a minute.' };
+    return { ok: false, error: `The AI is busy right now. Please try again in a minute. (${reason.slice(0, 120)})` };
   }
 }
 
