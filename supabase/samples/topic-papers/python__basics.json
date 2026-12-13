@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Python basics - Practice Paper 1",
+  "track": "trade",
+  "subject": "python",
+  "topic": "basics",
+  "questions": [
+    {
+      "stem_en": "Which function prints output in Python?",
+      "options": [
+        {
+          "key": "A",
+          "en": "echo()"
+        },
+        {
+          "key": "B",
+          "en": "print()"
+        },
+        {
+          "key": "C",
+          "en": "write()"
+        },
+        {
+          "key": "D",
+          "en": "show()"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "print() displays output.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a valid variable name in Python?",
+      "options": [
+        {
+          "key": "A",
+          "en": "2name"
+        },
+        {
+          "key": "B",
+          "en": "my-name"
+        },
+        {
+          "key": "C",
+          "en": "my_name"
+        },
+        {
+          "key": "D",
+          "en": "class"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Names may use letters, digits and underscores but cannot start with a digit or be a keyword.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which data type is the result of 3 / 2 in Python 3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "int"
+        },
+        {
+          "key": "B",
+          "en": "str"
+        },
+        {
+          "key": "C",
+          "en": "bool"
+        },
+        {
+          "key": "D",
+          "en": "float"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The / operator always returns a float, so 3 / 2 is 1.5.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does len(\"python\") return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6"
+        },
+        {
+          "key": "B",
+          "en": "5"
+        },
+        {
+          "key": "C",
+          "en": "7"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The string has 6 characters.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which symbol starts a comment in Python?",
+      "options": [
+        {
+          "key": "A",
+          "en": "//"
+        },
+        {
+          "key": "B",
+          "en": "#"
+        },
+        {
+          "key": "C",
+          "en": "/*"
+        },
+        {
+          "key": "D",
+          "en": "--"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A hash starts a single-line comment.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a mutable data type?",
+      "options": [
+        {
+          "key": "A",
+          "en": "tuple"
+        },
+        {
+          "key": "B",
+          "en": "str"
+        },
+        {
+          "key": "C",
+          "en": "list"
+        },
+        {
+          "key": "D",
+          "en": "int"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Lists can be changed after creation.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the output of 2 ** 3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6"
+        },
+        {
+          "key": "B",
+          "en": "9"
+        },
+        {
+          "key": "C",
+          "en": "5"
+        },
+        {
+          "key": "D",
+          "en": "8"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "** is the exponent operator, so 2 ** 3 is 8.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method adds an item to the end of a list?",
+      "options": [
+        {
+          "key": "A",
+          "en": "append()"
+        },
+        {
+          "key": "B",
+          "en": "add()"
+        },
+        {
+          "key": "C",
+          "en": "push()"
+        },
+        {
+          "key": "D",
+          "en": "insert_end()"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "list.append(x) adds x at the end.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does type(5.0) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<class 'int'>"
+        },
+        {
+          "key": "B",
+          "en": "<class 'float'>"
+        },
+        {
+          "key": "C",
+          "en": "<class 'str'>"
+        },
+        {
+          "key": "D",
+          "en": "<class 'double'>"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "5.0 is a float.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function reads input from the user?",
+      "options": [
+        {
+          "key": "A",
+          "en": "get()"
+        },
+        {
+          "key": "B",
+          "en": "read()"
+        },
+        {
+          "key": "C",
+          "en": "input()"
+        },
+        {
+          "key": "D",
+          "en": "scan()"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "input() reads a line of text as a string.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

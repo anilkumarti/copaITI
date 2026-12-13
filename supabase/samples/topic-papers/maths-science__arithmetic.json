@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Arithmetic - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "maths-science",
+  "topic": "arithmetic",
+  "questions": [
+    {
+      "stem_en": "What is 25% of 480?",
+      "options": [
+        {
+          "key": "A",
+          "en": "100"
+        },
+        {
+          "key": "B",
+          "en": "140"
+        },
+        {
+          "key": "C",
+          "en": "150"
+        },
+        {
+          "key": "D",
+          "en": "120"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "480 x 25 / 100 = 120.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the simple interest on Rs 1000 at 5% per year for 2 years?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rs 100"
+        },
+        {
+          "key": "B",
+          "en": "Rs 50"
+        },
+        {
+          "key": "C",
+          "en": "Rs 150"
+        },
+        {
+          "key": "D",
+          "en": "Rs 200"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "SI = P x R x T / 100 = 1000 x 5 x 2 / 100 = 100.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the average of 10, 20 and 30?",
+      "options": [
+        {
+          "key": "A",
+          "en": "15"
+        },
+        {
+          "key": "B",
+          "en": "20"
+        },
+        {
+          "key": "C",
+          "en": "25"
+        },
+        {
+          "key": "D",
+          "en": "30"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The sum is 60, and 60 divided by 3 is 20.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A car travels at 60 km/h for 2.5 hours. What distance does it cover?",
+      "options": [
+        {
+          "key": "A",
+          "en": "120 km"
+        },
+        {
+          "key": "B",
+          "en": "160 km"
+        },
+        {
+          "key": "C",
+          "en": "150 km"
+        },
+        {
+          "key": "D",
+          "en": "180 km"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Distance = speed x time = 60 x 2.5 = 150 km.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the LCM of 12 and 18?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6"
+        },
+        {
+          "key": "B",
+          "en": "72"
+        },
+        {
+          "key": "C",
+          "en": "216"
+        },
+        {
+          "key": "D",
+          "en": "36"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "12 = 2^2 x 3 and 18 = 2 x 3^2, so the LCM is 2^2 x 3^2 = 36.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the HCF of 36 and 48?",
+      "options": [
+        {
+          "key": "A",
+          "en": "12"
+        },
+        {
+          "key": "B",
+          "en": "6"
+        },
+        {
+          "key": "C",
+          "en": "18"
+        },
+        {
+          "key": "D",
+          "en": "24"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The common factors of 36 and 48 include 12 as the largest.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A can finish a job in 10 days and B in 15 days. How many days will they take working together?",
+      "options": [
+        {
+          "key": "A",
+          "en": "5"
+        },
+        {
+          "key": "B",
+          "en": "6"
+        },
+        {
+          "key": "C",
+          "en": "8"
+        },
+        {
+          "key": "D",
+          "en": "12"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Their combined rate is 1/10 + 1/15 = 1/6 of the job per day.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "An article bought for Rs 200 is sold for Rs 250. What is the profit percentage?",
+      "options": [
+        {
+          "key": "A",
+          "en": "20%"
+        },
+        {
+          "key": "B",
+          "en": "30%"
+        },
+        {
+          "key": "C",
+          "en": "25%"
+        },
+        {
+          "key": "D",
+          "en": "50%"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Profit is 50 on a cost of 200, which is 25%.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Rs 50 is divided in the ratio 2 : 3. What is the larger share?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rs 20"
+        },
+        {
+          "key": "B",
+          "en": "Rs 25"
+        },
+        {
+          "key": "C",
+          "en": "Rs 35"
+        },
+        {
+          "key": "D",
+          "en": "Rs 30"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The total is 5 parts, so each part is Rs 10 and the larger share is 3 x 10 = Rs 30.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the square root of 729?",
+      "options": [
+        {
+          "key": "A",
+          "en": "27"
+        },
+        {
+          "key": "B",
+          "en": "23"
+        },
+        {
+          "key": "C",
+          "en": "29"
+        },
+        {
+          "key": "D",
+          "en": "31"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "27 x 27 = 729.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

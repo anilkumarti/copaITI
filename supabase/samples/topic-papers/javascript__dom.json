@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "DOM and events - Practice Paper 1",
+  "track": "trade",
+  "subject": "javascript",
+  "topic": "dom",
+  "questions": [
+    {
+      "stem_en": "What does DOM stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Data Object Method"
+        },
+        {
+          "key": "B",
+          "en": "Display Order Mode"
+        },
+        {
+          "key": "C",
+          "en": "Document Object Model"
+        },
+        {
+          "key": "D",
+          "en": "Document Oriented Markup"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The DOM represents a page as a tree of objects.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method selects an element by its id?",
+      "options": [
+        {
+          "key": "A",
+          "en": "getElement()"
+        },
+        {
+          "key": "B",
+          "en": "selectId()"
+        },
+        {
+          "key": "C",
+          "en": "findById()"
+        },
+        {
+          "key": "D",
+          "en": "getElementById()"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "document.getElementById returns the element with that id.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method finds the first element matching a CSS selector?",
+      "options": [
+        {
+          "key": "A",
+          "en": "querySelector()"
+        },
+        {
+          "key": "B",
+          "en": "getSelector()"
+        },
+        {
+          "key": "C",
+          "en": "findFirst()"
+        },
+        {
+          "key": "D",
+          "en": "selectOne()"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "querySelector accepts any CSS selector.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method attaches an event handler to an element?",
+      "options": [
+        {
+          "key": "A",
+          "en": "attachEvent only"
+        },
+        {
+          "key": "B",
+          "en": "addEventListener()"
+        },
+        {
+          "key": "C",
+          "en": "onEvent()"
+        },
+        {
+          "key": "D",
+          "en": "bindEvent()"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "addEventListener is the standard way to attach handlers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which event fires when an element is clicked?",
+      "options": [
+        {
+          "key": "A",
+          "en": "onhover"
+        },
+        {
+          "key": "B",
+          "en": "press"
+        },
+        {
+          "key": "C",
+          "en": "click"
+        },
+        {
+          "key": "D",
+          "en": "tap"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The click event fires on mouse click.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which property changes the text inside an element?",
+      "options": [
+        {
+          "key": "A",
+          "en": "innerText only"
+        },
+        {
+          "key": "B",
+          "en": "value"
+        },
+        {
+          "key": "C",
+          "en": "text"
+        },
+        {
+          "key": "D",
+          "en": "textContent"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "textContent sets or reads the text of an element.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which property reads the value typed into an input box?",
+      "options": [
+        {
+          "key": "A",
+          "en": "value"
+        },
+        {
+          "key": "B",
+          "en": "text"
+        },
+        {
+          "key": "C",
+          "en": "content"
+        },
+        {
+          "key": "D",
+          "en": "data"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "input.value returns the current text.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method creates a new HTML element?",
+      "options": [
+        {
+          "key": "A",
+          "en": "document.newElement()"
+        },
+        {
+          "key": "B",
+          "en": "document.createElement()"
+        },
+        {
+          "key": "C",
+          "en": "document.make()"
+        },
+        {
+          "key": "D",
+          "en": "document.add()"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "createElement creates an element that can then be appended.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method stops a form from submitting by default?",
+      "options": [
+        {
+          "key": "A",
+          "en": "event.stop()"
+        },
+        {
+          "key": "B",
+          "en": "event.cancel()"
+        },
+        {
+          "key": "C",
+          "en": "event.preventDefault()"
+        },
+        {
+          "key": "D",
+          "en": "event.halt()"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "preventDefault cancels the default action of an event.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which event fires when the page has finished loading?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ready"
+        },
+        {
+          "key": "B",
+          "en": "start"
+        },
+        {
+          "key": "C",
+          "en": "finish"
+        },
+        {
+          "key": "D",
+          "en": "load"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The window load event fires after the page and resources load.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

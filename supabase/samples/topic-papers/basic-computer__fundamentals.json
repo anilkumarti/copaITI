@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Computer fundamentals - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "basic-computer",
+  "topic": "fundamentals",
+  "questions": [
+    {
+      "stem_en": "What does CPU stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Computer Personal Unit"
+        },
+        {
+          "key": "B",
+          "en": "Central Processing Unit"
+        },
+        {
+          "key": "C",
+          "en": "Central Program Utility"
+        },
+        {
+          "key": "D",
+          "en": "Control Processing Unit"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The CPU carries out instructions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "How many bits make one byte?",
+      "options": [
+        {
+          "key": "A",
+          "en": "4"
+        },
+        {
+          "key": "B",
+          "en": "16"
+        },
+        {
+          "key": "C",
+          "en": "8"
+        },
+        {
+          "key": "D",
+          "en": "32"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "One byte equals eight bits.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is system software?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MS Word"
+        },
+        {
+          "key": "B",
+          "en": "Photoshop"
+        },
+        {
+          "key": "C",
+          "en": "Tally"
+        },
+        {
+          "key": "D",
+          "en": "Operating system"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "An operating system manages hardware and runs applications.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is an output device?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Printer"
+        },
+        {
+          "key": "B",
+          "en": "Keyboard"
+        },
+        {
+          "key": "C",
+          "en": "Mouse"
+        },
+        {
+          "key": "D",
+          "en": "Scanner"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A printer produces output from the computer.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the base of the binary number system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "8"
+        },
+        {
+          "key": "B",
+          "en": "2"
+        },
+        {
+          "key": "C",
+          "en": "10"
+        },
+        {
+          "key": "D",
+          "en": "16"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The binary system uses the digits 0 and 1, so its base is 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which shortcut copies the selected item?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + V"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + X"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + C"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + Z"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Ctrl + C copies, Ctrl + V pastes and Ctrl + X cuts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "MS Excel is an example of which type of software?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Operating system"
+        },
+        {
+          "key": "B",
+          "en": "Compiler"
+        },
+        {
+          "key": "C",
+          "en": "Browser"
+        },
+        {
+          "key": "D",
+          "en": "Spreadsheet"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Excel is a spreadsheet application.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which translator converts a whole program into machine code at once?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Compiler"
+        },
+        {
+          "key": "B",
+          "en": "Interpreter"
+        },
+        {
+          "key": "C",
+          "en": "Assembler only"
+        },
+        {
+          "key": "D",
+          "en": "Editor"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A compiler translates the entire source program, while an interpreter works line by line.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "First generation computers used which main electronic component?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Transistors"
+        },
+        {
+          "key": "B",
+          "en": "Vacuum tubes"
+        },
+        {
+          "key": "C",
+          "en": "Integrated circuits"
+        },
+        {
+          "key": "D",
+          "en": "Microprocessors"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "First generation machines used vacuum tubes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a high-level programming language?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Machine code"
+        },
+        {
+          "key": "B",
+          "en": "Binary"
+        },
+        {
+          "key": "C",
+          "en": "Python"
+        },
+        {
+          "key": "D",
+          "en": "Assembly"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Python is a high-level language.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

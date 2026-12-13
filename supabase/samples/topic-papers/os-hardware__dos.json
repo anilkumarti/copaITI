@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "DOS commands - Practice Paper 1",
+  "track": "trade",
+  "subject": "os-hardware",
+  "topic": "dos",
+  "questions": [
+    {
+      "stem_en": "Which DOS command lists the files and folders in the current directory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "list"
+        },
+        {
+          "key": "B",
+          "en": "dir"
+        },
+        {
+          "key": "C",
+          "en": "ls"
+        },
+        {
+          "key": "D",
+          "en": "show"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "dir displays the contents of a directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command creates a new directory in DOS?",
+      "options": [
+        {
+          "key": "A",
+          "en": "cd"
+        },
+        {
+          "key": "B",
+          "en": "rd"
+        },
+        {
+          "key": "C",
+          "en": "md"
+        },
+        {
+          "key": "D",
+          "en": "mk"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "md or mkdir makes a directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command removes an empty directory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "del"
+        },
+        {
+          "key": "B",
+          "en": "erase"
+        },
+        {
+          "key": "C",
+          "en": "cut"
+        },
+        {
+          "key": "D",
+          "en": "rd"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "rd or rmdir removes an empty directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command displays the contents of a text file on screen?",
+      "options": [
+        {
+          "key": "A",
+          "en": "type"
+        },
+        {
+          "key": "B",
+          "en": "copy"
+        },
+        {
+          "key": "C",
+          "en": "print"
+        },
+        {
+          "key": "D",
+          "en": "show"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "type file.txt displays the file contents.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command clears the command prompt screen?",
+      "options": [
+        {
+          "key": "A",
+          "en": "clear"
+        },
+        {
+          "key": "B",
+          "en": "cls"
+        },
+        {
+          "key": "C",
+          "en": "clr"
+        },
+        {
+          "key": "D",
+          "en": "wipe"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "cls clears the screen.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command changes the current directory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chdir only"
+        },
+        {
+          "key": "B",
+          "en": "dir"
+        },
+        {
+          "key": "C",
+          "en": "cd"
+        },
+        {
+          "key": "D",
+          "en": "path"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "cd (or chdir) changes the current directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command is used to copy files?",
+      "options": [
+        {
+          "key": "A",
+          "en": "paste"
+        },
+        {
+          "key": "B",
+          "en": "dup"
+        },
+        {
+          "key": "C",
+          "en": "clone"
+        },
+        {
+          "key": "D",
+          "en": "copy"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "copy source destination copies files.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command shows the IP configuration of a computer?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ipconfig"
+        },
+        {
+          "key": "B",
+          "en": "ping"
+        },
+        {
+          "key": "C",
+          "en": "netstat"
+        },
+        {
+          "key": "D",
+          "en": "tracert"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ipconfig displays IP address, subnet mask and gateway.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command renames a file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "move only"
+        },
+        {
+          "key": "B",
+          "en": "rename (ren)"
+        },
+        {
+          "key": "C",
+          "en": "chname"
+        },
+        {
+          "key": "D",
+          "en": "edit"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "ren oldname newname renames a file.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command shows the version of the operating system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "version"
+        },
+        {
+          "key": "B",
+          "en": "os"
+        },
+        {
+          "key": "C",
+          "en": "ver"
+        },
+        {
+          "key": "D",
+          "en": "sys"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "ver displays the Windows version in the command prompt.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

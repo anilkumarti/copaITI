@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "India polity, economy and science - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "general-knowledge",
+  "topic": "india",
+  "questions": [
+    {
+      "stem_en": "Who was the chairman of the Drafting Committee of the Indian Constitution?",
+      "options": [
+        {
+          "key": "A",
+          "en": "B. R. Ambedkar"
+        },
+        {
+          "key": "B",
+          "en": "Jawaharlal Nehru"
+        },
+        {
+          "key": "C",
+          "en": "Rajendra Prasad"
+        },
+        {
+          "key": "D",
+          "en": "Sardar Patel"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Dr B. R. Ambedkar chaired the Drafting Committee.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "On which date did the Constitution of India come into force?",
+      "options": [
+        {
+          "key": "A",
+          "en": "15 August 1947"
+        },
+        {
+          "key": "B",
+          "en": "26 January 1950"
+        },
+        {
+          "key": "C",
+          "en": "26 November 1949"
+        },
+        {
+          "key": "D",
+          "en": "2 October 1950"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "It came into effect on 26 January 1950, celebrated as Republic Day.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "How many elected members are there in the Lok Sabha at present, apart from any nominated?",
+      "options": [
+        {
+          "key": "A",
+          "en": "245"
+        },
+        {
+          "key": "B",
+          "en": "552"
+        },
+        {
+          "key": "C",
+          "en": "543"
+        },
+        {
+          "key": "D",
+          "en": "250"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The Lok Sabha has 543 elected seats.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Who presides over the Rajya Sabha?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The President"
+        },
+        {
+          "key": "B",
+          "en": "The Prime Minister"
+        },
+        {
+          "key": "C",
+          "en": "The Speaker"
+        },
+        {
+          "key": "D",
+          "en": "The Vice President"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Vice President is the ex officio Chairman of the Rajya Sabha.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which article of the Constitution guarantees the Right to Life and Personal Liberty?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Article 21"
+        },
+        {
+          "key": "B",
+          "en": "Article 14"
+        },
+        {
+          "key": "C",
+          "en": "Article 19"
+        },
+        {
+          "key": "D",
+          "en": "Article 32"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Article 21 protects life and personal liberty.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which body replaced the Planning Commission in 2015?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Finance Commission"
+        },
+        {
+          "key": "B",
+          "en": "NITI Aayog"
+        },
+        {
+          "key": "C",
+          "en": "RBI"
+        },
+        {
+          "key": "D",
+          "en": "SEBI"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "NITI Aayog replaced the Planning Commission on 1 January 2015.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which institution is the central bank of India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SBI"
+        },
+        {
+          "key": "B",
+          "en": "NABARD"
+        },
+        {
+          "key": "C",
+          "en": "Reserve Bank of India"
+        },
+        {
+          "key": "D",
+          "en": "SEBI"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The RBI was established in 1935 and nationalised in 1949.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "When was GST rolled out in India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1 April 2016"
+        },
+        {
+          "key": "B",
+          "en": "1 January 2018"
+        },
+        {
+          "key": "C",
+          "en": "1 April 2019"
+        },
+        {
+          "key": "D",
+          "en": "1 July 2017"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "GST was introduced on 1 July 2017.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Amendment added the Fundamental Duties to the Constitution?",
+      "options": [
+        {
+          "key": "A",
+          "en": "42nd"
+        },
+        {
+          "key": "B",
+          "en": "44th"
+        },
+        {
+          "key": "C",
+          "en": "52nd"
+        },
+        {
+          "key": "D",
+          "en": "73rd"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The 42nd Amendment of 1976 added Fundamental Duties.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which mission landed a spacecraft near the Moon's south pole region in August 2023?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Chandrayaan-2"
+        },
+        {
+          "key": "B",
+          "en": "Chandrayaan-3"
+        },
+        {
+          "key": "C",
+          "en": "Mangalyaan"
+        },
+        {
+          "key": "D",
+          "en": "Aditya-L1"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Chandrayaan-3 made a soft landing on 23 August 2023.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

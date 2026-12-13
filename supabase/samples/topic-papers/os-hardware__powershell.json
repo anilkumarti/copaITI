@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "PowerShell - Practice Paper 1",
+  "track": "trade",
+  "subject": "os-hardware",
+  "topic": "powershell",
+  "questions": [
+    {
+      "stem_en": "PowerShell commands are called what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Scripts"
+        },
+        {
+          "key": "B",
+          "en": "Macros"
+        },
+        {
+          "key": "C",
+          "en": "Cmdlets"
+        },
+        {
+          "key": "D",
+          "en": "Batches"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "PowerShell commands are cmdlets, named in Verb-Noun form.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet lists files and folders in PowerShell?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Show-Folder"
+        },
+        {
+          "key": "B",
+          "en": "List-Item"
+        },
+        {
+          "key": "C",
+          "en": "Get-Dir"
+        },
+        {
+          "key": "D",
+          "en": "Get-ChildItem"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Get-ChildItem lists items in a location. dir and ls are aliases.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet shows help for another cmdlet?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Get-Help"
+        },
+        {
+          "key": "B",
+          "en": "Show-Help"
+        },
+        {
+          "key": "C",
+          "en": "Help-Me"
+        },
+        {
+          "key": "D",
+          "en": "Get-Info"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Get-Help displays help about cmdlets and concepts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet lists running processes?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Show-Task"
+        },
+        {
+          "key": "B",
+          "en": "Get-Process"
+        },
+        {
+          "key": "C",
+          "en": "List-Run"
+        },
+        {
+          "key": "D",
+          "en": "Get-Run"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Get-Process returns running processes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which symbol passes the output of one cmdlet to another?",
+      "options": [
+        {
+          "key": "A",
+          "en": "&"
+        },
+        {
+          "key": "B",
+          "en": ">"
+        },
+        {
+          "key": "C",
+          "en": "|"
+        },
+        {
+          "key": "D",
+          "en": ";"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The pipe symbol | sends output of one command as input to the next.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the file extension of a PowerShell script?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".bat"
+        },
+        {
+          "key": "B",
+          "en": ".psh"
+        },
+        {
+          "key": "C",
+          "en": ".sh"
+        },
+        {
+          "key": "D",
+          "en": ".ps1"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "PowerShell scripts use the .ps1 extension.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet creates a new file or folder?",
+      "options": [
+        {
+          "key": "A",
+          "en": "New-Item"
+        },
+        {
+          "key": "B",
+          "en": "Make-Item"
+        },
+        {
+          "key": "C",
+          "en": "Create-File"
+        },
+        {
+          "key": "D",
+          "en": "Add-Item"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "New-Item creates files and directories.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet stops a running service?",
+      "options": [
+        {
+          "key": "A",
+          "en": "End-Service"
+        },
+        {
+          "key": "B",
+          "en": "Stop-Service"
+        },
+        {
+          "key": "C",
+          "en": "Kill-Service"
+        },
+        {
+          "key": "D",
+          "en": "Halt-Service"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Stop-Service stops a Windows service.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet filters objects in a pipeline based on a condition?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Filter-Item"
+        },
+        {
+          "key": "B",
+          "en": "Select-Only"
+        },
+        {
+          "key": "C",
+          "en": "Where-Object"
+        },
+        {
+          "key": "D",
+          "en": "Find-Object"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Where-Object filters pipeline objects.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cmdlet shows the properties of the current location path?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Show-Path"
+        },
+        {
+          "key": "B",
+          "en": "Pwd-Item"
+        },
+        {
+          "key": "C",
+          "en": "Get-Folder"
+        },
+        {
+          "key": "D",
+          "en": "Get-Location"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Get-Location (alias pwd) returns the current directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

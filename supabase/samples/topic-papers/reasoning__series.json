@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Series and coding-decoding - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "reasoning",
+  "topic": "series",
+  "questions": [
+    {
+      "stem_en": "What comes next in the series 2, 4, 8, 16, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "24"
+        },
+        {
+          "key": "B",
+          "en": "32"
+        },
+        {
+          "key": "C",
+          "en": "30"
+        },
+        {
+          "key": "D",
+          "en": "64"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Each term is double the previous one.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series 3, 6, 9, 12, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "14"
+        },
+        {
+          "key": "B",
+          "en": "16"
+        },
+        {
+          "key": "C",
+          "en": "15"
+        },
+        {
+          "key": "D",
+          "en": "18"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The series adds 3 each time.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series 1, 4, 9, 16, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "20"
+        },
+        {
+          "key": "B",
+          "en": "24"
+        },
+        {
+          "key": "C",
+          "en": "36"
+        },
+        {
+          "key": "D",
+          "en": "25"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "These are square numbers, so the next is 5 squared, 25.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series 100, 90, 80, 70, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "60"
+        },
+        {
+          "key": "B",
+          "en": "50"
+        },
+        {
+          "key": "C",
+          "en": "65"
+        },
+        {
+          "key": "D",
+          "en": "75"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Each term decreases by 10.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series A, C, E, G, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "H"
+        },
+        {
+          "key": "B",
+          "en": "I"
+        },
+        {
+          "key": "C",
+          "en": "J"
+        },
+        {
+          "key": "D",
+          "en": "K"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Alternate letters: A, C, E, G, I.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series 2, 6, 12, 20, 30, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "40"
+        },
+        {
+          "key": "B",
+          "en": "44"
+        },
+        {
+          "key": "C",
+          "en": "42"
+        },
+        {
+          "key": "D",
+          "en": "48"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The differences are 4, 6, 8, 10 and then 12, so the next term is 42.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series 1, 1, 2, 3, 5, 8, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "11"
+        },
+        {
+          "key": "B",
+          "en": "12"
+        },
+        {
+          "key": "C",
+          "en": "15"
+        },
+        {
+          "key": "D",
+          "en": "13"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "This is the Fibonacci series. Each term is the sum of the previous two: 5 + 8 = 13.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What comes next in the series Z, X, V, T, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "R"
+        },
+        {
+          "key": "B",
+          "en": "S"
+        },
+        {
+          "key": "C",
+          "en": "Q"
+        },
+        {
+          "key": "D",
+          "en": "P"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Letters move back by two each time: Z, X, V, T, R.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "In a certain code CAT is written as DBU. How is DOG written in that code?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ENH"
+        },
+        {
+          "key": "B",
+          "en": "EPH"
+        },
+        {
+          "key": "C",
+          "en": "DPH"
+        },
+        {
+          "key": "D",
+          "en": "EOH"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Each letter moves one step forward: D to E, O to P, G to H.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "If A=1, B=2, C=3 and so on, what is the value of the word CAB?",
+      "options": [
+        {
+          "key": "A",
+          "en": "5"
+        },
+        {
+          "key": "B",
+          "en": "7"
+        },
+        {
+          "key": "C",
+          "en": "6"
+        },
+        {
+          "key": "D",
+          "en": "8"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "C + A + B = 3 + 1 + 2 = 6.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

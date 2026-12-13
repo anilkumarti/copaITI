@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "DDL and DML - Practice Paper 1",
+  "track": "trade",
+  "subject": "mysql",
+  "topic": "ddl-dml",
+  "questions": [
+    {
+      "stem_en": "Which command creates a new table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MAKE TABLE"
+        },
+        {
+          "key": "B",
+          "en": "NEW TABLE"
+        },
+        {
+          "key": "C",
+          "en": "ADD TABLE"
+        },
+        {
+          "key": "D",
+          "en": "CREATE TABLE"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "CREATE TABLE defines a table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which statement adds new rows to a table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "INSERT"
+        },
+        {
+          "key": "B",
+          "en": "ADD"
+        },
+        {
+          "key": "C",
+          "en": "PUT"
+        },
+        {
+          "key": "D",
+          "en": "APPEND"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "INSERT INTO table adds rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which statement modifies existing rows?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CHANGE"
+        },
+        {
+          "key": "B",
+          "en": "UPDATE"
+        },
+        {
+          "key": "C",
+          "en": "MODIFY"
+        },
+        {
+          "key": "D",
+          "en": "ALTER ROW"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "UPDATE changes values in existing rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which statement removes rows from a table but keeps the table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DROP"
+        },
+        {
+          "key": "B",
+          "en": "REMOVE TABLE"
+        },
+        {
+          "key": "C",
+          "en": "DELETE"
+        },
+        {
+          "key": "D",
+          "en": "CUT"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "DELETE removes rows. DROP removes the whole table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command removes a table completely, including its structure?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DELETE"
+        },
+        {
+          "key": "B",
+          "en": "TRUNCATE"
+        },
+        {
+          "key": "C",
+          "en": "CLEAR"
+        },
+        {
+          "key": "D",
+          "en": "DROP TABLE"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "DROP TABLE deletes the table and its data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command changes the structure of a table, such as adding a column?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ALTER TABLE"
+        },
+        {
+          "key": "B",
+          "en": "UPDATE TABLE"
+        },
+        {
+          "key": "C",
+          "en": "CHANGE TABLE"
+        },
+        {
+          "key": "D",
+          "en": "MODIFY ONLY"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ALTER TABLE adds, changes or removes columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which category does CREATE, ALTER and DROP belong to?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DML"
+        },
+        {
+          "key": "B",
+          "en": "DDL"
+        },
+        {
+          "key": "C",
+          "en": "DCL"
+        },
+        {
+          "key": "D",
+          "en": "TCL"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "These commands define structure, so they are DDL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which constraint uniquely identifies each row in a table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FOREIGN KEY"
+        },
+        {
+          "key": "B",
+          "en": "CHECK"
+        },
+        {
+          "key": "C",
+          "en": "PRIMARY KEY"
+        },
+        {
+          "key": "D",
+          "en": "DEFAULT"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A primary key is unique and not NULL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command removes all rows quickly and resets the table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "REMOVE ALL"
+        },
+        {
+          "key": "B",
+          "en": "CLEAR"
+        },
+        {
+          "key": "C",
+          "en": "PURGE"
+        },
+        {
+          "key": "D",
+          "en": "TRUNCATE"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "TRUNCATE TABLE empties a table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command gives a user permission on a table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "GRANT"
+        },
+        {
+          "key": "B",
+          "en": "ALLOW"
+        },
+        {
+          "key": "C",
+          "en": "PERMIT"
+        },
+        {
+          "key": "D",
+          "en": "SHARE"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "GRANT assigns privileges and is part of DCL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

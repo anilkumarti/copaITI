@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "SELECT and joins - Practice Paper 1",
+  "track": "trade",
+  "subject": "mysql",
+  "topic": "queries",
+  "questions": [
+    {
+      "stem_en": "Which SQL statement retrieves data from a table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "GET"
+        },
+        {
+          "key": "B",
+          "en": "FETCH"
+        },
+        {
+          "key": "C",
+          "en": "SELECT"
+        },
+        {
+          "key": "D",
+          "en": "OPEN"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "SELECT queries data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which clause filters rows in a SELECT statement?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ORDER BY"
+        },
+        {
+          "key": "B",
+          "en": "GROUP BY"
+        },
+        {
+          "key": "C",
+          "en": "LIMIT"
+        },
+        {
+          "key": "D",
+          "en": "WHERE"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "WHERE filters rows before grouping.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which clause sorts the result set?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ORDER BY"
+        },
+        {
+          "key": "B",
+          "en": "SORT BY"
+        },
+        {
+          "key": "C",
+          "en": "ARRANGE"
+        },
+        {
+          "key": "D",
+          "en": "GROUP BY"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ORDER BY sorts ascending by default.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which join returns only the matching rows from both tables?",
+      "options": [
+        {
+          "key": "A",
+          "en": "LEFT JOIN"
+        },
+        {
+          "key": "B",
+          "en": "INNER JOIN"
+        },
+        {
+          "key": "C",
+          "en": "FULL JOIN"
+        },
+        {
+          "key": "D",
+          "en": "CROSS JOIN"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "INNER JOIN returns rows with matches in both tables.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function counts rows?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SUM()"
+        },
+        {
+          "key": "B",
+          "en": "TOTAL()"
+        },
+        {
+          "key": "C",
+          "en": "COUNT()"
+        },
+        {
+          "key": "D",
+          "en": "ROWS()"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "COUNT(*) counts rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which clause groups rows that share a value so aggregates can be applied?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ORDER BY"
+        },
+        {
+          "key": "B",
+          "en": "HAVING only"
+        },
+        {
+          "key": "C",
+          "en": "UNION"
+        },
+        {
+          "key": "D",
+          "en": "GROUP BY"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "GROUP BY groups rows for aggregate functions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which clause filters groups after GROUP BY?",
+      "options": [
+        {
+          "key": "A",
+          "en": "HAVING"
+        },
+        {
+          "key": "B",
+          "en": "WHERE"
+        },
+        {
+          "key": "C",
+          "en": "LIMIT"
+        },
+        {
+          "key": "D",
+          "en": "DISTINCT"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "HAVING filters grouped results.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which keyword removes duplicate rows from a result?",
+      "options": [
+        {
+          "key": "A",
+          "en": "UNIQUE"
+        },
+        {
+          "key": "B",
+          "en": "DISTINCT"
+        },
+        {
+          "key": "C",
+          "en": "SINGLE"
+        },
+        {
+          "key": "D",
+          "en": "ONLY"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "SELECT DISTINCT returns unique rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which operator matches a pattern such as names starting with A?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MATCH"
+        },
+        {
+          "key": "B",
+          "en": "IN"
+        },
+        {
+          "key": "C",
+          "en": "LIKE"
+        },
+        {
+          "key": "D",
+          "en": "BETWEEN"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "LIKE 'A%' matches values starting with A.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which clause limits the number of rows returned in MySQL?",
+      "options": [
+        {
+          "key": "A",
+          "en": "TOP"
+        },
+        {
+          "key": "B",
+          "en": "ROWNUM"
+        },
+        {
+          "key": "C",
+          "en": "FIRST"
+        },
+        {
+          "key": "D",
+          "en": "LIMIT"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "LIMIT n returns at most n rows in MySQL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

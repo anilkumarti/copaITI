@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Linux - Practice Paper 1",
+  "track": "trade",
+  "subject": "os-hardware",
+  "topic": "linux",
+  "questions": [
+    {
+      "stem_en": "Which Linux command lists files in a directory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "dir only"
+        },
+        {
+          "key": "B",
+          "en": "show"
+        },
+        {
+          "key": "C",
+          "en": "list"
+        },
+        {
+          "key": "D",
+          "en": "ls"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "ls lists directory contents.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command prints the current working directory?",
+      "options": [
+        {
+          "key": "A",
+          "en": "pwd"
+        },
+        {
+          "key": "B",
+          "en": "cwd"
+        },
+        {
+          "key": "C",
+          "en": "where"
+        },
+        {
+          "key": "D",
+          "en": "path"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "pwd stands for print working directory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command changes file permissions?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chown"
+        },
+        {
+          "key": "B",
+          "en": "chmod"
+        },
+        {
+          "key": "C",
+          "en": "chgrp"
+        },
+        {
+          "key": "D",
+          "en": "perm"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "chmod changes the permission bits of a file.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command shows the manual page of another command?",
+      "options": [
+        {
+          "key": "A",
+          "en": "help"
+        },
+        {
+          "key": "B",
+          "en": "guide"
+        },
+        {
+          "key": "C",
+          "en": "man"
+        },
+        {
+          "key": "D",
+          "en": "info only"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "man command opens its manual page.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command removes a file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "del"
+        },
+        {
+          "key": "B",
+          "en": "erase"
+        },
+        {
+          "key": "C",
+          "en": "unlink only"
+        },
+        {
+          "key": "D",
+          "en": "rm"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "rm removes files; rm -r removes directories recursively.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which symbol represents the root directory in Linux?",
+      "options": [
+        {
+          "key": "A",
+          "en": "/"
+        },
+        {
+          "key": "B",
+          "en": "~"
+        },
+        {
+          "key": "C",
+          "en": "\\"
+        },
+        {
+          "key": "D",
+          "en": "."
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The single forward slash / is the root of the filesystem.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command displays the first lines of a file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "top"
+        },
+        {
+          "key": "B",
+          "en": "head"
+        },
+        {
+          "key": "C",
+          "en": "first"
+        },
+        {
+          "key": "D",
+          "en": "begin"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "head shows the first 10 lines by default.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command searches for a pattern in text?",
+      "options": [
+        {
+          "key": "A",
+          "en": "find-text"
+        },
+        {
+          "key": "B",
+          "en": "seek"
+        },
+        {
+          "key": "C",
+          "en": "grep"
+        },
+        {
+          "key": "D",
+          "en": "lookup"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "grep searches for matching lines in files or input.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command shows running processes in real time?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ps only"
+        },
+        {
+          "key": "B",
+          "en": "list"
+        },
+        {
+          "key": "C",
+          "en": "proc"
+        },
+        {
+          "key": "D",
+          "en": "top"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "top shows a live view of processes and resource use.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Who is the superuser account in Linux?",
+      "options": [
+        {
+          "key": "A",
+          "en": "root"
+        },
+        {
+          "key": "B",
+          "en": "admin"
+        },
+        {
+          "key": "C",
+          "en": "super"
+        },
+        {
+          "key": "D",
+          "en": "master"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The root account has full administrative rights.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

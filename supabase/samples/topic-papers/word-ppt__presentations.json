@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Presentations - Practice Paper 1",
+  "track": "trade",
+  "subject": "word-ppt",
+  "topic": "presentations",
+  "questions": [
+    {
+      "stem_en": "What is the default file extension of a modern PowerPoint presentation?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".ppt only"
+        },
+        {
+          "key": "B",
+          "en": ".pps"
+        },
+        {
+          "key": "C",
+          "en": ".pptx"
+        },
+        {
+          "key": "D",
+          "en": ".pot"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "PowerPoint 2007 and later use .pptx.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which key starts a slide show from the beginning in PowerPoint?",
+      "options": [
+        {
+          "key": "A",
+          "en": "F1"
+        },
+        {
+          "key": "B",
+          "en": "F7"
+        },
+        {
+          "key": "C",
+          "en": "F12"
+        },
+        {
+          "key": "D",
+          "en": "F5"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "F5 starts the slide show from the first slide.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What are the effects used when moving from one slide to the next called?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Transitions"
+        },
+        {
+          "key": "B",
+          "en": "Animations"
+        },
+        {
+          "key": "C",
+          "en": "Themes"
+        },
+        {
+          "key": "D",
+          "en": "Layouts"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Transitions control how one slide changes to the next.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which feature controls how objects such as text and pictures appear on a slide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Transitions"
+        },
+        {
+          "key": "B",
+          "en": "Animations"
+        },
+        {
+          "key": "C",
+          "en": "Master"
+        },
+        {
+          "key": "D",
+          "en": "Notes"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Animations apply entrance, emphasis and exit effects to objects.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Where do you apply a design to all slides at once?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Notes page"
+        },
+        {
+          "key": "B",
+          "en": "Comments"
+        },
+        {
+          "key": "C",
+          "en": "Slide Master or Design tab themes"
+        },
+        {
+          "key": "D",
+          "en": "Outline view only"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Themes and the Slide Master apply formatting across the deck.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which PowerPoint view is best for rearranging slides?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Normal only"
+        },
+        {
+          "key": "B",
+          "en": "Notes page"
+        },
+        {
+          "key": "C",
+          "en": "Reading view"
+        },
+        {
+          "key": "D",
+          "en": "Slide Sorter"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Slide Sorter shows thumbnails that can be dragged into a new order.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the Notes pane hold?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Speaker notes"
+        },
+        {
+          "key": "B",
+          "en": "Slide animations"
+        },
+        {
+          "key": "C",
+          "en": "Master layouts"
+        },
+        {
+          "key": "D",
+          "en": "Hyperlinks"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Speaker notes are for the presenter and are not shown on the slide.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which shortcut duplicates the selected slide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + Z"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + D"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + H"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + M"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Ctrl + D duplicates a selected slide or object.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which key ends a running slide show?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Tab"
+        },
+        {
+          "key": "B",
+          "en": "Insert"
+        },
+        {
+          "key": "C",
+          "en": "Esc"
+        },
+        {
+          "key": "D",
+          "en": "Home"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Esc exits the slide show.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A slide layout is best described as what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A saved video"
+        },
+        {
+          "key": "B",
+          "en": "A printer setting"
+        },
+        {
+          "key": "C",
+          "en": "A file format"
+        },
+        {
+          "key": "D",
+          "en": "An arrangement of placeholders for content"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Layouts define where titles, text and pictures sit.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

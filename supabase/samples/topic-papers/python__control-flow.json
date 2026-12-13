@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Control flow and functions - Practice Paper 1",
+  "track": "trade",
+  "subject": "python",
+  "topic": "control-flow",
+  "questions": [
+    {
+      "stem_en": "Which keyword starts a conditional statement?",
+      "options": [
+        {
+          "key": "A",
+          "en": "when"
+        },
+        {
+          "key": "B",
+          "en": "check"
+        },
+        {
+          "key": "C",
+          "en": "if"
+        },
+        {
+          "key": "D",
+          "en": "cond"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "if starts a condition, followed by elif and else.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which loop runs a fixed number of times over a sequence?",
+      "options": [
+        {
+          "key": "A",
+          "en": "do"
+        },
+        {
+          "key": "B",
+          "en": "repeat"
+        },
+        {
+          "key": "C",
+          "en": "loop"
+        },
+        {
+          "key": "D",
+          "en": "for"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The for loop iterates over a sequence.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does range(3) produce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "0, 1, 2"
+        },
+        {
+          "key": "B",
+          "en": "1, 2, 3"
+        },
+        {
+          "key": "C",
+          "en": "0, 1, 2, 3"
+        },
+        {
+          "key": "D",
+          "en": "3"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "range(3) yields 0, 1 and 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which keyword exits a loop immediately?",
+      "options": [
+        {
+          "key": "A",
+          "en": "stop"
+        },
+        {
+          "key": "B",
+          "en": "break"
+        },
+        {
+          "key": "C",
+          "en": "exit"
+        },
+        {
+          "key": "D",
+          "en": "end"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "break leaves the loop.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which keyword skips to the next iteration of a loop?",
+      "options": [
+        {
+          "key": "A",
+          "en": "next"
+        },
+        {
+          "key": "B",
+          "en": "skip"
+        },
+        {
+          "key": "C",
+          "en": "continue"
+        },
+        {
+          "key": "D",
+          "en": "pass"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "continue jumps to the next iteration.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "In Python, which keyword begins a function definition?",
+      "options": [
+        {
+          "key": "A",
+          "en": "function"
+        },
+        {
+          "key": "B",
+          "en": "fun"
+        },
+        {
+          "key": "C",
+          "en": "define"
+        },
+        {
+          "key": "D",
+          "en": "def"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "def defines a function.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which keyword returns a value from a function?",
+      "options": [
+        {
+          "key": "A",
+          "en": "return"
+        },
+        {
+          "key": "B",
+          "en": "give"
+        },
+        {
+          "key": "C",
+          "en": "yield only"
+        },
+        {
+          "key": "D",
+          "en": "send"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "return sends a value back to the caller.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the output of: for i in range(2): print(i)",
+      "options": [
+        {
+          "key": "A",
+          "en": "1 then 2"
+        },
+        {
+          "key": "B",
+          "en": "0 then 1"
+        },
+        {
+          "key": "C",
+          "en": "0 1 2"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "range(2) gives 0 and 1.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which statement does nothing and is used as a placeholder?",
+      "options": [
+        {
+          "key": "A",
+          "en": "null"
+        },
+        {
+          "key": "B",
+          "en": "skip"
+        },
+        {
+          "key": "C",
+          "en": "pass"
+        },
+        {
+          "key": "D",
+          "en": "none"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "pass is a null statement.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the result of the expression 7 % 3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "2"
+        },
+        {
+          "key": "B",
+          "en": "0"
+        },
+        {
+          "key": "C",
+          "en": "3"
+        },
+        {
+          "key": "D",
+          "en": "1"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The remainder of 7 divided by 3 is 1.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

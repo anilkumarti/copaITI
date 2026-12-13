@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "JavaScript basics - Practice Paper 1",
+  "track": "trade",
+  "subject": "javascript",
+  "topic": "basics",
+  "questions": [
+    {
+      "stem_en": "Which keyword declares a block-scoped variable that can be reassigned?",
+      "options": [
+        {
+          "key": "A",
+          "en": "var"
+        },
+        {
+          "key": "B",
+          "en": "let"
+        },
+        {
+          "key": "C",
+          "en": "const"
+        },
+        {
+          "key": "D",
+          "en": "define"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "let is block scoped and reassignable. const cannot be reassigned.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which symbol is used for single-line comments in JavaScript?",
+      "options": [
+        {
+          "key": "A",
+          "en": "#"
+        },
+        {
+          "key": "B",
+          "en": "--"
+        },
+        {
+          "key": "C",
+          "en": "//"
+        },
+        {
+          "key": "D",
+          "en": "<!--"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "// starts a single-line comment.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does typeof null return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "\"null\""
+        },
+        {
+          "key": "B",
+          "en": "\"undefined\""
+        },
+        {
+          "key": "C",
+          "en": "\"number\""
+        },
+        {
+          "key": "D",
+          "en": "\"object\""
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "typeof null returns \"object\", a long-standing quirk.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which operator checks both value and type equality?",
+      "options": [
+        {
+          "key": "A",
+          "en": "==="
+        },
+        {
+          "key": "B",
+          "en": "=="
+        },
+        {
+          "key": "C",
+          "en": "="
+        },
+        {
+          "key": "D",
+          "en": "!= only"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "=== is strict equality.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method adds an element to the end of an array?",
+      "options": [
+        {
+          "key": "A",
+          "en": "pop()"
+        },
+        {
+          "key": "B",
+          "en": "push()"
+        },
+        {
+          "key": "C",
+          "en": "shift()"
+        },
+        {
+          "key": "D",
+          "en": "unshift()"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "push adds to the end and pop removes from the end.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the result of \"5\" + 3 in JavaScript?",
+      "options": [
+        {
+          "key": "A",
+          "en": "8"
+        },
+        {
+          "key": "B",
+          "en": "NaN"
+        },
+        {
+          "key": "C",
+          "en": "\"53\""
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The plus operator concatenates when one operand is a string.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function prints to the browser console?",
+      "options": [
+        {
+          "key": "A",
+          "en": "print()"
+        },
+        {
+          "key": "B",
+          "en": "echo()"
+        },
+        {
+          "key": "C",
+          "en": "write()"
+        },
+        {
+          "key": "D",
+          "en": "console.log()"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "console.log writes to the console.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which keyword defines a function?",
+      "options": [
+        {
+          "key": "A",
+          "en": "function"
+        },
+        {
+          "key": "B",
+          "en": "func"
+        },
+        {
+          "key": "C",
+          "en": "def"
+        },
+        {
+          "key": "D",
+          "en": "fn"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "JavaScript functions use the function keyword, or arrow syntax.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does NaN stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "No assigned Name"
+        },
+        {
+          "key": "B",
+          "en": "Not a Number"
+        },
+        {
+          "key": "C",
+          "en": "Null and None"
+        },
+        {
+          "key": "D",
+          "en": "New array Number"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "NaN is the result of an invalid numeric operation.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which method converts a JSON string into an object?",
+      "options": [
+        {
+          "key": "A",
+          "en": "JSON.stringify()"
+        },
+        {
+          "key": "B",
+          "en": "JSON.object()"
+        },
+        {
+          "key": "C",
+          "en": "JSON.parse()"
+        },
+        {
+          "key": "D",
+          "en": "JSON.decode()"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "JSON.parse converts text into an object, and stringify does the reverse.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

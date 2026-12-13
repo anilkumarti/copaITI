@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Power Query and Power BI - Practice Paper 1",
+  "track": "trade",
+  "subject": "spreadsheets",
+  "topic": "power-query",
+  "questions": [
+    {
+      "stem_en": "Power Query is mainly used for what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Writing macros"
+        },
+        {
+          "key": "B",
+          "en": "Connecting, cleaning and transforming data"
+        },
+        {
+          "key": "C",
+          "en": "Printing reports"
+        },
+        {
+          "key": "D",
+          "en": "Drawing shapes"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Power Query imports and shapes data before loading it.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "In Excel, where do you find Get and Transform Data commands?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Review tab"
+        },
+        {
+          "key": "B",
+          "en": "View tab"
+        },
+        {
+          "key": "C",
+          "en": "Data tab"
+        },
+        {
+          "key": "D",
+          "en": "Insert tab only"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The Data tab holds Get Data and Power Query tools.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What language is used behind Power Query transformations?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DAX"
+        },
+        {
+          "key": "B",
+          "en": "SQL only"
+        },
+        {
+          "key": "C",
+          "en": "R"
+        },
+        {
+          "key": "D",
+          "en": "M language"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Power Query steps are recorded in the M language.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is DAX used for in Power BI?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Writing formulas and measures for the data model"
+        },
+        {
+          "key": "B",
+          "en": "Designing logos"
+        },
+        {
+          "key": "C",
+          "en": "Sending email"
+        },
+        {
+          "key": "D",
+          "en": "Compressing files"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "DAX is the formula language for calculations in Power BI.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which company created Power BI?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Google"
+        },
+        {
+          "key": "B",
+          "en": "Microsoft"
+        },
+        {
+          "key": "C",
+          "en": "Oracle"
+        },
+        {
+          "key": "D",
+          "en": "IBM"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Power BI is a Microsoft business analytics service.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Power BI component is used to publish and share reports online?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Power BI Mobile only"
+        },
+        {
+          "key": "B",
+          "en": "Notepad"
+        },
+        {
+          "key": "C",
+          "en": "Power BI Service"
+        },
+        {
+          "key": "D",
+          "en": "Paint"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The Power BI Service shares reports and dashboards.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the Power Query step Remove Duplicates do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Adds new rows"
+        },
+        {
+          "key": "B",
+          "en": "Sorts rows"
+        },
+        {
+          "key": "C",
+          "en": "Merges files"
+        },
+        {
+          "key": "D",
+          "en": "Deletes repeated rows"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "It removes repeated rows based on selected columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Power BI view shows tables and the relationships between them?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Model view"
+        },
+        {
+          "key": "B",
+          "en": "Report view only"
+        },
+        {
+          "key": "C",
+          "en": "Slide view"
+        },
+        {
+          "key": "D",
+          "en": "Draft view"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Model view displays tables and relationships.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which visual shows parts of a whole as slices?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Line chart"
+        },
+        {
+          "key": "B",
+          "en": "Pie chart"
+        },
+        {
+          "key": "C",
+          "en": "Scatter plot"
+        },
+        {
+          "key": "D",
+          "en": "Table"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A pie chart shows proportions as slices.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which file type does Power BI Desktop use to save a report?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".pptx"
+        },
+        {
+          "key": "B",
+          "en": ".xlsx"
+        },
+        {
+          "key": "C",
+          "en": ".pbix"
+        },
+        {
+          "key": "D",
+          "en": ".csv"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Power BI Desktop saves reports as .pbix.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

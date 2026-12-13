@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Physics, chemistry and biology - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "maths-science",
+  "topic": "science",
+  "questions": [
+    {
+      "stem_en": "What is the SI unit of force?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Newton"
+        },
+        {
+          "key": "B",
+          "en": "Joule"
+        },
+        {
+          "key": "C",
+          "en": "Watt"
+        },
+        {
+          "key": "D",
+          "en": "Pascal"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Force is measured in newtons.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the chemical symbol of sodium?",
+      "options": [
+        {
+          "key": "A",
+          "en": "So"
+        },
+        {
+          "key": "B",
+          "en": "Na"
+        },
+        {
+          "key": "C",
+          "en": "S"
+        },
+        {
+          "key": "D",
+          "en": "Sd"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Sodium is Na, from the Latin natrium.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Approximately what is the speed of light in a vacuum?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3 x 10^5 m/s"
+        },
+        {
+          "key": "B",
+          "en": "3 x 10^10 m/s"
+        },
+        {
+          "key": "C",
+          "en": "3 x 10^8 m/s"
+        },
+        {
+          "key": "D",
+          "en": "3 x 10^6 m/s"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The speed of light is about 3 x 10^8 metres per second.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which organelle is called the powerhouse of the cell?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Nucleus"
+        },
+        {
+          "key": "B",
+          "en": "Ribosome"
+        },
+        {
+          "key": "C",
+          "en": "Golgi body"
+        },
+        {
+          "key": "D",
+          "en": "Mitochondria"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Mitochondria release energy from food as ATP.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the pH of pure water at 25 degrees Celsius?",
+      "options": [
+        {
+          "key": "A",
+          "en": "7"
+        },
+        {
+          "key": "B",
+          "en": "0"
+        },
+        {
+          "key": "C",
+          "en": "10"
+        },
+        {
+          "key": "D",
+          "en": "14"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Pure water is neutral, with a pH of 7.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which gas is the most abundant in Earth's atmosphere?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Oxygen"
+        },
+        {
+          "key": "B",
+          "en": "Nitrogen"
+        },
+        {
+          "key": "C",
+          "en": "Carbon dioxide"
+        },
+        {
+          "key": "D",
+          "en": "Argon"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Nitrogen makes up about 78% of air.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which vitamin is produced in the skin by sunlight?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Vitamin A"
+        },
+        {
+          "key": "B",
+          "en": "Vitamin C"
+        },
+        {
+          "key": "C",
+          "en": "Vitamin D"
+        },
+        {
+          "key": "D",
+          "en": "Vitamin K"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Sunlight helps the skin make vitamin D.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a noble gas?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Nitrogen"
+        },
+        {
+          "key": "B",
+          "en": "Oxygen"
+        },
+        {
+          "key": "C",
+          "en": "Hydrogen"
+        },
+        {
+          "key": "D",
+          "en": "Argon"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Argon is an inert noble gas in Group 18.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which gas do plants take in for photosynthesis?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Carbon dioxide"
+        },
+        {
+          "key": "B",
+          "en": "Oxygen"
+        },
+        {
+          "key": "C",
+          "en": "Nitrogen"
+        },
+        {
+          "key": "D",
+          "en": "Hydrogen"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Plants use carbon dioxide and water to make glucose.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the approximate value of acceleration due to gravity on Earth?",
+      "options": [
+        {
+          "key": "A",
+          "en": "98 m/s^2"
+        },
+        {
+          "key": "B",
+          "en": "9.8 m/s^2"
+        },
+        {
+          "key": "C",
+          "en": "0.98 m/s^2"
+        },
+        {
+          "key": "D",
+          "en": "1.6 m/s^2"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "g is about 9.8 metres per second squared.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

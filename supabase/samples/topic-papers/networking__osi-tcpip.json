@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "OSI and TCP/IP - Practice Paper 1",
+  "track": "trade",
+  "subject": "networking",
+  "topic": "osi-tcpip",
+  "questions": [
+    {
+      "stem_en": "How many layers are there in the OSI model?",
+      "options": [
+        {
+          "key": "A",
+          "en": "7"
+        },
+        {
+          "key": "B",
+          "en": "4"
+        },
+        {
+          "key": "C",
+          "en": "5"
+        },
+        {
+          "key": "D",
+          "en": "9"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The OSI model has seven layers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which OSI layer is responsible for routing packets using IP addresses?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Data Link"
+        },
+        {
+          "key": "B",
+          "en": "Network"
+        },
+        {
+          "key": "C",
+          "en": "Transport"
+        },
+        {
+          "key": "D",
+          "en": "Session"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The Network layer handles logical addressing and routing.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which protocol provides reliable, connection-oriented delivery?",
+      "options": [
+        {
+          "key": "A",
+          "en": "UDP"
+        },
+        {
+          "key": "B",
+          "en": "ICMP"
+        },
+        {
+          "key": "C",
+          "en": "TCP"
+        },
+        {
+          "key": "D",
+          "en": "ARP"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "TCP establishes a connection and ensures reliable delivery.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "How many bits are in an IPv4 address?",
+      "options": [
+        {
+          "key": "A",
+          "en": "16"
+        },
+        {
+          "key": "B",
+          "en": "64"
+        },
+        {
+          "key": "C",
+          "en": "128"
+        },
+        {
+          "key": "D",
+          "en": "32"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "IPv4 addresses are 32 bits long.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "How many bits are in an IPv6 address?",
+      "options": [
+        {
+          "key": "A",
+          "en": "128"
+        },
+        {
+          "key": "B",
+          "en": "32"
+        },
+        {
+          "key": "C",
+          "en": "64"
+        },
+        {
+          "key": "D",
+          "en": "256"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "IPv6 addresses are 128 bits long.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which layer of the OSI model deals with MAC addresses?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Physical"
+        },
+        {
+          "key": "B",
+          "en": "Data Link"
+        },
+        {
+          "key": "C",
+          "en": "Network"
+        },
+        {
+          "key": "D",
+          "en": "Application"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The Data Link layer uses MAC addresses.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which protocol translates domain names to IP addresses?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DHCP"
+        },
+        {
+          "key": "B",
+          "en": "FTP"
+        },
+        {
+          "key": "C",
+          "en": "DNS"
+        },
+        {
+          "key": "D",
+          "en": "SMTP"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "DNS resolves names to IP addresses.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which protocol assigns IP addresses automatically?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DNS"
+        },
+        {
+          "key": "B",
+          "en": "HTTP"
+        },
+        {
+          "key": "C",
+          "en": "SNMP"
+        },
+        {
+          "key": "D",
+          "en": "DHCP"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "DHCP leases IP addresses to hosts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the default port of HTTP?",
+      "options": [
+        {
+          "key": "A",
+          "en": "80"
+        },
+        {
+          "key": "B",
+          "en": "21"
+        },
+        {
+          "key": "C",
+          "en": "25"
+        },
+        {
+          "key": "D",
+          "en": "443"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "HTTP uses port 80 and HTTPS uses 443.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which TCP/IP layer corresponds to the OSI Physical and Data Link layers together?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Application"
+        },
+        {
+          "key": "B",
+          "en": "Network Access or Link"
+        },
+        {
+          "key": "C",
+          "en": "Internet"
+        },
+        {
+          "key": "D",
+          "en": "Transport"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The Network Access layer covers the physical and data link functions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

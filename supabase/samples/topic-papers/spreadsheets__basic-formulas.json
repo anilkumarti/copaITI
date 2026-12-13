@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Basic formulas - Practice Paper 1",
+  "track": "trade",
+  "subject": "spreadsheets",
+  "topic": "basic-formulas",
+  "questions": [
+    {
+      "stem_en": "Which symbol must every Excel formula begin with?",
+      "options": [
+        {
+          "key": "A",
+          "en": "#"
+        },
+        {
+          "key": "B",
+          "en": "@"
+        },
+        {
+          "key": "C",
+          "en": "$"
+        },
+        {
+          "key": "D",
+          "en": "="
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Formulas start with an equals sign.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function adds a range of numbers?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SUM"
+        },
+        {
+          "key": "B",
+          "en": "ADD"
+        },
+        {
+          "key": "C",
+          "en": "TOTAL"
+        },
+        {
+          "key": "D",
+          "en": "PLUS"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "=SUM(A1:A5) adds the values.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function returns the average of a range?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MEAN"
+        },
+        {
+          "key": "B",
+          "en": "AVERAGE"
+        },
+        {
+          "key": "C",
+          "en": "AVG"
+        },
+        {
+          "key": "D",
+          "en": "MID"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "AVERAGE returns the arithmetic mean.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the intersection of a row and a column called?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Range"
+        },
+        {
+          "key": "B",
+          "en": "Sheet"
+        },
+        {
+          "key": "C",
+          "en": "Cell"
+        },
+        {
+          "key": "D",
+          "en": "Table"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A cell is where a row and column meet, such as B3.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function counts only cells that contain numbers?",
+      "options": [
+        {
+          "key": "A",
+          "en": "COUNTA"
+        },
+        {
+          "key": "B",
+          "en": "LEN"
+        },
+        {
+          "key": "C",
+          "en": "NUM"
+        },
+        {
+          "key": "D",
+          "en": "COUNT"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "COUNT counts numeric cells, while COUNTA counts non-empty cells.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the reference $A$1 mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Absolute reference"
+        },
+        {
+          "key": "B",
+          "en": "Relative reference"
+        },
+        {
+          "key": "C",
+          "en": "Mixed reference"
+        },
+        {
+          "key": "D",
+          "en": "Circular reference"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Dollar signs lock both column and row.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function returns the largest value in a range?",
+      "options": [
+        {
+          "key": "A",
+          "en": "HIGH"
+        },
+        {
+          "key": "B",
+          "en": "MAX"
+        },
+        {
+          "key": "C",
+          "en": "TOP"
+        },
+        {
+          "key": "D",
+          "en": "BIG"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "MAX returns the largest number.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does =A1&B1 do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Adds the values"
+        },
+        {
+          "key": "B",
+          "en": "Multiplies the cells"
+        },
+        {
+          "key": "C",
+          "en": "Joins the text of both cells"
+        },
+        {
+          "key": "D",
+          "en": "Compares the cells"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The ampersand concatenates text.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which shortcut fills the cell below with the content of the cell above?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + R"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + F"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + G"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + D"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ctrl + D fills down.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the error #DIV/0! mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Division by zero"
+        },
+        {
+          "key": "B",
+          "en": "Invalid name"
+        },
+        {
+          "key": "C",
+          "en": "Wrong data type"
+        },
+        {
+          "key": "D",
+          "en": "Missing reference"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "It appears when a formula divides by zero.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

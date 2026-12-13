@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "AI tools - Practice Paper 1",
+  "track": "trade",
+  "subject": "ai-tools",
+  "topic": "basics",
+  "questions": [
+    {
+      "stem_en": "What does AI stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Artificial Intelligence"
+        },
+        {
+          "key": "B",
+          "en": "Automated Input"
+        },
+        {
+          "key": "C",
+          "en": "Applied Internet"
+        },
+        {
+          "key": "D",
+          "en": "Advanced Interface"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "AI is the ability of machines to perform tasks that usually need human intelligence.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a prompt in generative AI?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The model's output"
+        },
+        {
+          "key": "B",
+          "en": "The input instruction given to the model"
+        },
+        {
+          "key": "C",
+          "en": "A password"
+        },
+        {
+          "key": "D",
+          "en": "A file type"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A prompt is the text you give an AI model.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a generative AI chatbot?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Excel"
+        },
+        {
+          "key": "B",
+          "en": "Notepad"
+        },
+        {
+          "key": "C",
+          "en": "ChatGPT"
+        },
+        {
+          "key": "D",
+          "en": "Paint"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "ChatGPT, Gemini and Claude are generative AI assistants.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does machine learning mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Machines that repair themselves"
+        },
+        {
+          "key": "B",
+          "en": "Typing faster"
+        },
+        {
+          "key": "C",
+          "en": "Compressing files"
+        },
+        {
+          "key": "D",
+          "en": "Computers learning patterns from data"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Machine learning builds models from data instead of fixed rules.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a known risk of AI chatbots?",
+      "options": [
+        {
+          "key": "A",
+          "en": "They can give confident but wrong answers"
+        },
+        {
+          "key": "B",
+          "en": "They never need internet"
+        },
+        {
+          "key": "C",
+          "en": "They always cite true sources"
+        },
+        {
+          "key": "D",
+          "en": "They cannot write text"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Models can produce incorrect output, so answers should be checked.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does NLP stand for in AI?",
+      "options": [
+        {
+          "key": "A",
+          "en": "New Logic Program"
+        },
+        {
+          "key": "B",
+          "en": "Natural Language Processing"
+        },
+        {
+          "key": "C",
+          "en": "Network Layer Protocol"
+        },
+        {
+          "key": "D",
+          "en": "Numeric Learning Process"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "NLP helps computers understand human language.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is an AI image generator used for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Fixing printers"
+        },
+        {
+          "key": "B",
+          "en": "Sending email"
+        },
+        {
+          "key": "C",
+          "en": "Creating images from text descriptions"
+        },
+        {
+          "key": "D",
+          "en": "Typing"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Text-to-image tools create pictures from prompts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a deepfake?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A strong password"
+        },
+        {
+          "key": "B",
+          "en": "A type of cable"
+        },
+        {
+          "key": "C",
+          "en": "A backup"
+        },
+        {
+          "key": "D",
+          "en": "AI-generated fake audio or video of a person"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Deepfakes use AI to imitate faces or voices.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is bias in AI systems?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Unfair results caused by skewed data or design"
+        },
+        {
+          "key": "B",
+          "en": "A hardware fault"
+        },
+        {
+          "key": "C",
+          "en": "Faster processing"
+        },
+        {
+          "key": "D",
+          "en": "A programming language"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Biased training data can lead to unfair outputs.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Why should private data not be pasted into public AI tools?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The tool becomes slow"
+        },
+        {
+          "key": "B",
+          "en": "It may be stored or used to train models"
+        },
+        {
+          "key": "C",
+          "en": "The tool turns off"
+        },
+        {
+          "key": "D",
+          "en": "It uses more battery"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Inputs to public tools may be retained, so sensitive data should be kept out.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

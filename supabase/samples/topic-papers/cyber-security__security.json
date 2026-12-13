@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Cyber security - Practice Paper 1",
+  "track": "trade",
+  "subject": "cyber-security",
+  "topic": "security",
+  "questions": [
+    {
+      "stem_en": "What is phishing?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A type of antivirus"
+        },
+        {
+          "key": "B",
+          "en": "A network cable"
+        },
+        {
+          "key": "C",
+          "en": "Fake messages that trick users into giving sensitive information"
+        },
+        {
+          "key": "D",
+          "en": "A backup method"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Phishing impersonates trusted sources to steal data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which malware demands payment to unlock files?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Adware"
+        },
+        {
+          "key": "B",
+          "en": "Spyware"
+        },
+        {
+          "key": "C",
+          "en": "Firmware"
+        },
+        {
+          "key": "D",
+          "en": "Ransomware"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ransomware encrypts data and demands a ransom.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does a firewall protect against?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Unauthorised network access"
+        },
+        {
+          "key": "B",
+          "en": "Power cuts"
+        },
+        {
+          "key": "C",
+          "en": "Broken screens"
+        },
+        {
+          "key": "D",
+          "en": "Paper jams"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Firewalls filter traffic to block unauthorised access.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is two-factor authentication?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Using two passwords of the same type"
+        },
+        {
+          "key": "B",
+          "en": "Using two different proofs of identity"
+        },
+        {
+          "key": "C",
+          "en": "Using two computers"
+        },
+        {
+          "key": "D",
+          "en": "Using two browsers"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "2FA combines something you know with something you have or are.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these makes the strongest password?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Your name"
+        },
+        {
+          "key": "B",
+          "en": "12345678"
+        },
+        {
+          "key": "C",
+          "en": "A long mix of letters, numbers and symbols"
+        },
+        {
+          "key": "D",
+          "en": "password"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Long, unique and complex passwords are hardest to guess.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a DDoS attack?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Stealing a password"
+        },
+        {
+          "key": "B",
+          "en": "Installing a patch"
+        },
+        {
+          "key": "C",
+          "en": "Encrypting a disk"
+        },
+        {
+          "key": "D",
+          "en": "Flooding a service with traffic to make it unavailable"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Distributed Denial of Service overwhelms a target with traffic.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does encryption do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Converts data into unreadable form without a key"
+        },
+        {
+          "key": "B",
+          "en": "Deletes data"
+        },
+        {
+          "key": "C",
+          "en": "Speeds up the network"
+        },
+        {
+          "key": "D",
+          "en": "Prints data"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Encryption protects confidentiality.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a computer virus?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A hardware part"
+        },
+        {
+          "key": "B",
+          "en": "A program that attaches to files and spreads"
+        },
+        {
+          "key": "C",
+          "en": "A type of cable"
+        },
+        {
+          "key": "D",
+          "en": "A browser"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Viruses replicate by attaching to other programs or files.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is social engineering?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Designing social networks"
+        },
+        {
+          "key": "B",
+          "en": "Fixing hardware"
+        },
+        {
+          "key": "C",
+          "en": "Manipulating people to reveal confidential information"
+        },
+        {
+          "key": "D",
+          "en": "Writing code"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It exploits human trust instead of technical flaws.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which practice best protects data from loss?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sharing passwords"
+        },
+        {
+          "key": "B",
+          "en": "Disabling updates"
+        },
+        {
+          "key": "C",
+          "en": "Opening unknown links"
+        },
+        {
+          "key": "D",
+          "en": "Regular backups"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Regular backups allow recovery after loss or ransomware.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

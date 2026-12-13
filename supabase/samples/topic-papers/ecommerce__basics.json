@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "E-commerce basics - Practice Paper 1",
+  "track": "trade",
+  "subject": "ecommerce",
+  "topic": "basics",
+  "questions": [
+    {
+      "stem_en": "What does B2C mean in e-commerce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Business to Company"
+        },
+        {
+          "key": "B",
+          "en": "Buyer to Customer"
+        },
+        {
+          "key": "C",
+          "en": "Branch to Client"
+        },
+        {
+          "key": "D",
+          "en": "Business to Customer"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "B2C is a business selling directly to consumers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is an example of C2C e-commerce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "OLX"
+        },
+        {
+          "key": "B",
+          "en": "Wholesale supplier portal"
+        },
+        {
+          "key": "C",
+          "en": "Government tender portal"
+        },
+        {
+          "key": "D",
+          "en": "Bank ATM"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "OLX lets consumers sell to other consumers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a payment gateway?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A delivery vehicle"
+        },
+        {
+          "key": "B",
+          "en": "A service that authorises online payments"
+        },
+        {
+          "key": "C",
+          "en": "A search engine"
+        },
+        {
+          "key": "D",
+          "en": "An antivirus"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A payment gateway securely passes payment details between customer, merchant and bank.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Indian payment system allows instant bank-to-bank transfer using a mobile app?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SWIFT"
+        },
+        {
+          "key": "B",
+          "en": "NEFT only"
+        },
+        {
+          "key": "C",
+          "en": "UPI"
+        },
+        {
+          "key": "D",
+          "en": "Demat"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "UPI, developed by NPCI, enables instant mobile payments.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does COD stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Card on Demand"
+        },
+        {
+          "key": "B",
+          "en": "Cost of Delivery"
+        },
+        {
+          "key": "C",
+          "en": "Cash on Deposit"
+        },
+        {
+          "key": "D",
+          "en": "Cash on Delivery"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The customer pays when the goods are delivered.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a shopping cart in an online store?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A list of items chosen for purchase"
+        },
+        {
+          "key": "B",
+          "en": "A delivery bag"
+        },
+        {
+          "key": "C",
+          "en": "A payment card"
+        },
+        {
+          "key": "D",
+          "en": "A coupon"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The cart holds items before checkout.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which security feature on a website shows the connection is encrypted?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A banner advert"
+        },
+        {
+          "key": "B",
+          "en": "The padlock with HTTPS"
+        },
+        {
+          "key": "C",
+          "en": "Large images"
+        },
+        {
+          "key": "D",
+          "en": "A search box"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "HTTPS and the padlock show an encrypted connection.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which is an example of B2B e-commerce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Instagram"
+        },
+        {
+          "key": "B",
+          "en": "WhatsApp"
+        },
+        {
+          "key": "C",
+          "en": "IndiaMART"
+        },
+        {
+          "key": "D",
+          "en": "YouTube"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "IndiaMART connects businesses with suppliers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which government portal is used for public procurement of goods and services in India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "IRCTC"
+        },
+        {
+          "key": "B",
+          "en": "DigiLocker"
+        },
+        {
+          "key": "C",
+          "en": "UMANG"
+        },
+        {
+          "key": "D",
+          "en": "GeM (Government e-Marketplace)"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "GeM is the national online public procurement portal.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the term \"digital signature\" help with?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Verifying identity and integrity of a document"
+        },
+        {
+          "key": "B",
+          "en": "Increasing internet speed"
+        },
+        {
+          "key": "C",
+          "en": "Compressing images"
+        },
+        {
+          "key": "D",
+          "en": "Printing"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A digital signature verifies who signed and that the data is unchanged.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Hardware - Practice Paper 1",
+  "track": "trade",
+  "subject": "os-hardware",
+  "topic": "hardware",
+  "questions": [
+    {
+      "stem_en": "Which component is called the brain of the computer?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CPU"
+        },
+        {
+          "key": "B",
+          "en": "RAM"
+        },
+        {
+          "key": "C",
+          "en": "Hard disk"
+        },
+        {
+          "key": "D",
+          "en": "Monitor"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The CPU executes instructions and controls the computer.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which memory is volatile?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ROM"
+        },
+        {
+          "key": "B",
+          "en": "RAM"
+        },
+        {
+          "key": "C",
+          "en": "SSD"
+        },
+        {
+          "key": "D",
+          "en": "Hard disk"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "RAM loses its contents when power is off.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device is an input device?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Printer"
+        },
+        {
+          "key": "B",
+          "en": "Speaker"
+        },
+        {
+          "key": "C",
+          "en": "Scanner"
+        },
+        {
+          "key": "D",
+          "en": "Monitor"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A scanner sends data into the computer.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does SSD stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Super Speed Disk"
+        },
+        {
+          "key": "B",
+          "en": "System Storage Device"
+        },
+        {
+          "key": "C",
+          "en": "Serial Storage Drive"
+        },
+        {
+          "key": "D",
+          "en": "Solid State Drive"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "SSD stores data on flash memory with no moving parts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which port is commonly used to connect a monitor and carries both video and audio digitally?",
+      "options": [
+        {
+          "key": "A",
+          "en": "HDMI"
+        },
+        {
+          "key": "B",
+          "en": "VGA"
+        },
+        {
+          "key": "C",
+          "en": "PS/2"
+        },
+        {
+          "key": "D",
+          "en": "Serial"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "HDMI carries digital video and audio.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which part of the motherboard stores the BIOS?",
+      "options": [
+        {
+          "key": "A",
+          "en": "RAM"
+        },
+        {
+          "key": "B",
+          "en": "ROM or flash chip"
+        },
+        {
+          "key": "C",
+          "en": "CPU cache"
+        },
+        {
+          "key": "D",
+          "en": "Hard disk"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The BIOS or UEFI firmware is stored on a flash ROM chip.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which unit equals 1024 kilobytes?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1 byte"
+        },
+        {
+          "key": "B",
+          "en": "1 gigabyte"
+        },
+        {
+          "key": "C",
+          "en": "1 megabyte"
+        },
+        {
+          "key": "D",
+          "en": "1 terabyte"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "1 MB = 1024 KB in binary measurement.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device converts digital signals to analog for telephone lines?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Switch"
+        },
+        {
+          "key": "B",
+          "en": "Hub"
+        },
+        {
+          "key": "C",
+          "en": "Repeater"
+        },
+        {
+          "key": "D",
+          "en": "Modem"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A modem modulates and demodulates signals.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the purpose of a heat sink on a processor?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Dissipate heat"
+        },
+        {
+          "key": "B",
+          "en": "Store data"
+        },
+        {
+          "key": "C",
+          "en": "Increase RAM"
+        },
+        {
+          "key": "D",
+          "en": "Filter power"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A heat sink draws heat away from the CPU, often with a fan.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which printer uses toner and a laser beam?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Inkjet"
+        },
+        {
+          "key": "B",
+          "en": "Laser printer"
+        },
+        {
+          "key": "C",
+          "en": "Dot matrix"
+        },
+        {
+          "key": "D",
+          "en": "Thermal"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Laser printers use toner fused onto paper with heat.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

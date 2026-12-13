@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Network devices - Practice Paper 1",
+  "track": "trade",
+  "subject": "networking",
+  "topic": "devices",
+  "questions": [
+    {
+      "stem_en": "Which device connects different networks and routes packets between them?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Hub"
+        },
+        {
+          "key": "B",
+          "en": "Router"
+        },
+        {
+          "key": "C",
+          "en": "Repeater"
+        },
+        {
+          "key": "D",
+          "en": "Bridge"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A router forwards packets between networks.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device forwards frames using MAC addresses within a LAN?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Hub"
+        },
+        {
+          "key": "B",
+          "en": "Modem"
+        },
+        {
+          "key": "C",
+          "en": "Switch"
+        },
+        {
+          "key": "D",
+          "en": "Gateway"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A switch learns MAC addresses and forwards frames to the right port.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device broadcasts incoming data to all ports?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Switch"
+        },
+        {
+          "key": "B",
+          "en": "Router"
+        },
+        {
+          "key": "C",
+          "en": "Firewall"
+        },
+        {
+          "key": "D",
+          "en": "Hub"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A hub repeats data to every port.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does a firewall do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Filters network traffic by rules"
+        },
+        {
+          "key": "B",
+          "en": "Stores files"
+        },
+        {
+          "key": "C",
+          "en": "Prints documents"
+        },
+        {
+          "key": "D",
+          "en": "Converts signals"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A firewall allows or blocks traffic according to security rules.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device regenerates a weak signal so it can travel farther?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Switch"
+        },
+        {
+          "key": "B",
+          "en": "Repeater"
+        },
+        {
+          "key": "C",
+          "en": "Router"
+        },
+        {
+          "key": "D",
+          "en": "Scanner"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A repeater amplifies or regenerates signals.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does NIC stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "New Internet Connection"
+        },
+        {
+          "key": "B",
+          "en": "Network Internal Cable"
+        },
+        {
+          "key": "C",
+          "en": "Network Interface Card"
+        },
+        {
+          "key": "D",
+          "en": "Node Index Code"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A NIC connects a computer to a network.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which cable is most commonly used in Ethernet LANs?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Coaxial"
+        },
+        {
+          "key": "B",
+          "en": "HDMI"
+        },
+        {
+          "key": "C",
+          "en": "Parallel"
+        },
+        {
+          "key": "D",
+          "en": "Twisted pair"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Twisted pair cables such as Cat5e and Cat6 are common.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which device is used to connect to a wireless LAN?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Access point"
+        },
+        {
+          "key": "B",
+          "en": "Plotter"
+        },
+        {
+          "key": "C",
+          "en": "Scanner"
+        },
+        {
+          "key": "D",
+          "en": "Webcam"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "An access point provides Wi-Fi access to a network.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the maximum length of a standard Cat5e Ethernet segment?",
+      "options": [
+        {
+          "key": "A",
+          "en": "10 m"
+        },
+        {
+          "key": "B",
+          "en": "100 m"
+        },
+        {
+          "key": "C",
+          "en": "500 m"
+        },
+        {
+          "key": "D",
+          "en": "1000 m"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Ethernet over twisted pair is limited to about 100 metres per segment.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which topology connects all devices to a central device?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Bus"
+        },
+        {
+          "key": "B",
+          "en": "Ring"
+        },
+        {
+          "key": "C",
+          "en": "Star"
+        },
+        {
+          "key": "D",
+          "en": "Mesh only"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "In a star topology every node connects to a central hub or switch.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

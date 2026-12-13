@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "IT Act 2000 - Practice Paper 1",
+  "track": "trade",
+  "subject": "cyber-security",
+  "topic": "it-act",
+  "questions": [
+    {
+      "stem_en": "In which year was the Information Technology Act passed in India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1998"
+        },
+        {
+          "key": "B",
+          "en": "2005"
+        },
+        {
+          "key": "C",
+          "en": "2008"
+        },
+        {
+          "key": "D",
+          "en": "2000"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The IT Act 2000 is the primary law for electronic commerce and cybercrime in India.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section of the IT Act deals with punishment for identity theft?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66C"
+        },
+        {
+          "key": "B",
+          "en": "43"
+        },
+        {
+          "key": "C",
+          "en": "70"
+        },
+        {
+          "key": "D",
+          "en": "79"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Section 66C covers identity theft.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section of the IT Act deals with cheating by personation using a computer resource?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66C"
+        },
+        {
+          "key": "B",
+          "en": "66D"
+        },
+        {
+          "key": "C",
+          "en": "67"
+        },
+        {
+          "key": "D",
+          "en": "72"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Section 66D punishes cheating by personation using a computer resource.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section deals with publishing obscene material in electronic form?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66F"
+        },
+        {
+          "key": "B",
+          "en": "43A"
+        },
+        {
+          "key": "C",
+          "en": "67"
+        },
+        {
+          "key": "D",
+          "en": "69"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Section 67 covers obscene electronic content.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section of the IT Act deals with cyber terrorism?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66A"
+        },
+        {
+          "key": "B",
+          "en": "65"
+        },
+        {
+          "key": "C",
+          "en": "72"
+        },
+        {
+          "key": "D",
+          "en": "66F"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Section 66F punishes cyber terrorism.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the IT Act give legal recognition to?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Electronic records and digital signatures"
+        },
+        {
+          "key": "B",
+          "en": "Paper currency"
+        },
+        {
+          "key": "C",
+          "en": "Postal mail"
+        },
+        {
+          "key": "D",
+          "en": "Radio programmes"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The Act recognises electronic records and digital signatures.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section makes tampering with computer source documents an offence?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66B"
+        },
+        {
+          "key": "B",
+          "en": "65"
+        },
+        {
+          "key": "C",
+          "en": "67A"
+        },
+        {
+          "key": "D",
+          "en": "71"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Section 65 covers tampering with source documents.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Who is the Controller of Certifying Authorities under the IT Act responsible for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Running ISPs"
+        },
+        {
+          "key": "B",
+          "en": "Making hardware"
+        },
+        {
+          "key": "C",
+          "en": "Licensing and regulating certifying authorities"
+        },
+        {
+          "key": "D",
+          "en": "Selling domain names"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The CCA regulates certifying authorities that issue digital signature certificates.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which section was struck down by the Supreme Court in 2015 for violating free speech?",
+      "options": [
+        {
+          "key": "A",
+          "en": "66C"
+        },
+        {
+          "key": "B",
+          "en": "43"
+        },
+        {
+          "key": "C",
+          "en": "65"
+        },
+        {
+          "key": "D",
+          "en": "66A"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Supreme Court struck down Section 66A in Shreya Singhal v. Union of India.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the national helpline number to report cyber financial fraud in India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1930"
+        },
+        {
+          "key": "B",
+          "en": "100"
+        },
+        {
+          "key": "C",
+          "en": "108"
+        },
+        {
+          "key": "D",
+          "en": "1098"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "1930 is the cyber crime helpline for financial fraud, with reporting at cybercrime.gov.in.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

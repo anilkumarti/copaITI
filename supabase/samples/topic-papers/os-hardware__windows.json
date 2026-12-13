@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Windows - Practice Paper 1",
+  "track": "trade",
+  "subject": "os-hardware",
+  "topic": "windows",
+  "questions": [
+    {
+      "stem_en": "Which key combination opens Task Manager directly in Windows?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + Shift + Esc"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + Alt + Del only"
+        },
+        {
+          "key": "C",
+          "en": "Alt + F4"
+        },
+        {
+          "key": "D",
+          "en": "Win + T"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Ctrl + Shift + Esc opens Task Manager directly. Ctrl + Alt + Del opens a security screen that also offers it.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Windows feature lets you switch quickly between open windows using the keyboard?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + Tab"
+        },
+        {
+          "key": "B",
+          "en": "Alt + Tab"
+        },
+        {
+          "key": "C",
+          "en": "Shift + Tab"
+        },
+        {
+          "key": "D",
+          "en": "Win + Tab only"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Alt + Tab cycles through open windows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the default file system used by modern Windows for its system drive?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FAT32"
+        },
+        {
+          "key": "B",
+          "en": "ext4"
+        },
+        {
+          "key": "C",
+          "en": "NTFS"
+        },
+        {
+          "key": "D",
+          "en": "HFS+"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Modern Windows installs on NTFS, which supports permissions, journaling and large files.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tool in Windows is used to view and manage disk partitions?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Device Manager"
+        },
+        {
+          "key": "B",
+          "en": "Event Viewer"
+        },
+        {
+          "key": "C",
+          "en": "Task Scheduler"
+        },
+        {
+          "key": "D",
+          "en": "Disk Management"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Disk Management (diskmgmt.msc) creates, formats and resizes partitions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the Recycle Bin do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Temporarily stores deleted files so they can be restored"
+        },
+        {
+          "key": "B",
+          "en": "Permanently deletes files"
+        },
+        {
+          "key": "C",
+          "en": "Compresses files"
+        },
+        {
+          "key": "D",
+          "en": "Backs up the registry"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Deleted files go to the Recycle Bin and can be restored until it is emptied.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which shortcut permanently deletes a selected file, skipping the Recycle Bin?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Delete"
+        },
+        {
+          "key": "B",
+          "en": "Shift + Delete"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + Delete"
+        },
+        {
+          "key": "D",
+          "en": "Alt + Delete"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Shift + Delete removes the file permanently after confirmation.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Windows tool shows logs of system errors and warnings?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Resource Monitor"
+        },
+        {
+          "key": "B",
+          "en": "Registry Editor"
+        },
+        {
+          "key": "C",
+          "en": "Event Viewer"
+        },
+        {
+          "key": "D",
+          "en": "Disk Cleanup"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Event Viewer records application, security and system events.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command opens the Registry Editor from the Run box?",
+      "options": [
+        {
+          "key": "A",
+          "en": "msconfig"
+        },
+        {
+          "key": "B",
+          "en": "services.msc"
+        },
+        {
+          "key": "C",
+          "en": "cmd"
+        },
+        {
+          "key": "D",
+          "en": "regedit"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "regedit opens the Registry Editor.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Windows feature creates a snapshot of system settings so you can roll back after a bad change?",
+      "options": [
+        {
+          "key": "A",
+          "en": "System Restore"
+        },
+        {
+          "key": "B",
+          "en": "Windows Defender"
+        },
+        {
+          "key": "C",
+          "en": "Disk Defragmenter"
+        },
+        {
+          "key": "D",
+          "en": "BitLocker"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "System Restore uses restore points to return the system to an earlier state.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which Windows tool encrypts an entire drive?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Windows Hello"
+        },
+        {
+          "key": "B",
+          "en": "BitLocker"
+        },
+        {
+          "key": "C",
+          "en": "Task Scheduler"
+        },
+        {
+          "key": "D",
+          "en": "Narrator"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "BitLocker provides full-volume encryption.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

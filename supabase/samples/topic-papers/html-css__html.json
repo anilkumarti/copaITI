@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "HTML - Practice Paper 1",
+  "track": "trade",
+  "subject": "html-css",
+  "topic": "html",
+  "questions": [
+    {
+      "stem_en": "What does HTML stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "High Text Machine Language"
+        },
+        {
+          "key": "B",
+          "en": "HyperTool Multi Language"
+        },
+        {
+          "key": "C",
+          "en": "Home Text Markup Language"
+        },
+        {
+          "key": "D",
+          "en": "HyperText Markup Language"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "HTML is the standard markup language for web pages.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag creates the largest heading?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<h1>"
+        },
+        {
+          "key": "B",
+          "en": "<h6>"
+        },
+        {
+          "key": "C",
+          "en": "<head>"
+        },
+        {
+          "key": "D",
+          "en": "<heading>"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "<h1> is the highest-level heading.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag creates a hyperlink?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<link>"
+        },
+        {
+          "key": "B",
+          "en": "<a>"
+        },
+        {
+          "key": "C",
+          "en": "<href>"
+        },
+        {
+          "key": "D",
+          "en": "<url>"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The anchor tag <a href=\"...\"> creates links.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag inserts an image?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<image>"
+        },
+        {
+          "key": "B",
+          "en": "<pic>"
+        },
+        {
+          "key": "C",
+          "en": "<img>"
+        },
+        {
+          "key": "D",
+          "en": "<src>"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "<img src=\"...\"> embeds an image.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag creates an unordered list?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<ol>"
+        },
+        {
+          "key": "B",
+          "en": "<li>"
+        },
+        {
+          "key": "C",
+          "en": "<list>"
+        },
+        {
+          "key": "D",
+          "en": "<ul>"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "<ul> makes a bulleted list and <li> makes each item.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag defines a table row?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<tr>"
+        },
+        {
+          "key": "B",
+          "en": "<td>"
+        },
+        {
+          "key": "C",
+          "en": "<th>"
+        },
+        {
+          "key": "D",
+          "en": "<row>"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "<tr> is a table row.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which attribute gives alternative text for an image?",
+      "options": [
+        {
+          "key": "A",
+          "en": "title"
+        },
+        {
+          "key": "B",
+          "en": "alt"
+        },
+        {
+          "key": "C",
+          "en": "src"
+        },
+        {
+          "key": "D",
+          "en": "name"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The alt attribute describes the image for accessibility.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag adds a line break?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<lb>"
+        },
+        {
+          "key": "B",
+          "en": "<break>"
+        },
+        {
+          "key": "C",
+          "en": "<br>"
+        },
+        {
+          "key": "D",
+          "en": "<hr>"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "<br> inserts a line break.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which element holds metadata such as the page title?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<body>"
+        },
+        {
+          "key": "B",
+          "en": "<footer>"
+        },
+        {
+          "key": "C",
+          "en": "<section>"
+        },
+        {
+          "key": "D",
+          "en": "<head>"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The <head> element contains metadata and the <title>.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which tag is used to create a form input field?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<input>"
+        },
+        {
+          "key": "B",
+          "en": "<field>"
+        },
+        {
+          "key": "C",
+          "en": "<textbox>"
+        },
+        {
+          "key": "D",
+          "en": "<enter>"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "<input> creates form controls such as text boxes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Networks and web - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "basic-computer",
+  "topic": "networks-web",
+  "questions": [
+    {
+      "stem_en": "What does LAN stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Large Area Network"
+        },
+        {
+          "key": "B",
+          "en": "Long Access Node"
+        },
+        {
+          "key": "C",
+          "en": "Local Area Network"
+        },
+        {
+          "key": "D",
+          "en": "Linked Area Net"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A LAN covers a small area such as an office or building.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which network covers a large geographical area such as a country?",
+      "options": [
+        {
+          "key": "A",
+          "en": "LAN"
+        },
+        {
+          "key": "B",
+          "en": "PAN"
+        },
+        {
+          "key": "C",
+          "en": "HAN"
+        },
+        {
+          "key": "D",
+          "en": "WAN"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A WAN spans cities, countries or continents.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a web browser?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Chrome"
+        },
+        {
+          "key": "B",
+          "en": "Windows"
+        },
+        {
+          "key": "C",
+          "en": "Excel"
+        },
+        {
+          "key": "D",
+          "en": "Python"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Chrome, Firefox, Edge and Safari are web browsers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which technology provides short-range wireless connection between phones and headphones?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ethernet"
+        },
+        {
+          "key": "B",
+          "en": "Bluetooth"
+        },
+        {
+          "key": "C",
+          "en": "Fibre"
+        },
+        {
+          "key": "D",
+          "en": "Coaxial"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Bluetooth works over short distances.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the unit of internet bandwidth or speed?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Hertz only"
+        },
+        {
+          "key": "B",
+          "en": "Pixels"
+        },
+        {
+          "key": "C",
+          "en": "Bits per second"
+        },
+        {
+          "key": "D",
+          "en": "Dots per inch"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Speed is measured in bits per second, such as Mbps.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does an IP address identify?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A web page title"
+        },
+        {
+          "key": "B",
+          "en": "A file name"
+        },
+        {
+          "key": "C",
+          "en": "A password"
+        },
+        {
+          "key": "D",
+          "en": "A device on a network"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "An IP address identifies a device on a network.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which domain ending is used by Indian government websites?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".gov.in"
+        },
+        {
+          "key": "B",
+          "en": ".com"
+        },
+        {
+          "key": "C",
+          "en": ".org"
+        },
+        {
+          "key": "D",
+          "en": ".net"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Government of India sites use gov.in or nic.in.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Sending a file from your computer to a server is called what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Downloading"
+        },
+        {
+          "key": "B",
+          "en": "Uploading"
+        },
+        {
+          "key": "C",
+          "en": "Browsing"
+        },
+        {
+          "key": "D",
+          "en": "Streaming"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Uploading sends data from your device to a server.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a web search engine?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Chrome"
+        },
+        {
+          "key": "B",
+          "en": "Gmail"
+        },
+        {
+          "key": "C",
+          "en": "Google"
+        },
+        {
+          "key": "D",
+          "en": "Zoom"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Google is a search engine and Chrome is a browser.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is the first page of a website usually called?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Back page"
+        },
+        {
+          "key": "B",
+          "en": "Index card"
+        },
+        {
+          "key": "C",
+          "en": "Root file"
+        },
+        {
+          "key": "D",
+          "en": "Home page"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The home page is the main entry page of a site.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

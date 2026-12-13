@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Internet services - Practice Paper 1",
+  "track": "trade",
+  "subject": "networking",
+  "topic": "internet",
+  "questions": [
+    {
+      "stem_en": "What does URL stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Universal Reference Link"
+        },
+        {
+          "key": "B",
+          "en": "Unified Route Locator"
+        },
+        {
+          "key": "C",
+          "en": "Uniform Resource Locator"
+        },
+        {
+          "key": "D",
+          "en": "User Resource Link"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A URL is the address of a resource on the web.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which protocol is used to send email?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FTP"
+        },
+        {
+          "key": "B",
+          "en": "POP3 only"
+        },
+        {
+          "key": "C",
+          "en": "HTTP"
+        },
+        {
+          "key": "D",
+          "en": "SMTP"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "SMTP sends mail. POP3 and IMAP receive it.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does HTTPS add to HTTP?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Encryption using TLS"
+        },
+        {
+          "key": "B",
+          "en": "Faster speed"
+        },
+        {
+          "key": "C",
+          "en": "Free hosting"
+        },
+        {
+          "key": "D",
+          "en": "Larger pages"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "HTTPS secures HTTP with TLS encryption.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which protocol is used to transfer files between computers?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SMTP"
+        },
+        {
+          "key": "B",
+          "en": "FTP"
+        },
+        {
+          "key": "C",
+          "en": "DNS"
+        },
+        {
+          "key": "D",
+          "en": "ARP"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "FTP transfers files.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What is a web browser?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A search engine only"
+        },
+        {
+          "key": "B",
+          "en": "A web server"
+        },
+        {
+          "key": "C",
+          "en": "Software to view web pages"
+        },
+        {
+          "key": "D",
+          "en": "A router"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A browser such as Chrome or Firefox displays web pages.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does ISP stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Internal System Protocol"
+        },
+        {
+          "key": "B",
+          "en": "Internet Security Program"
+        },
+        {
+          "key": "C",
+          "en": "Interlinked Server Port"
+        },
+        {
+          "key": "D",
+          "en": "Internet Service Provider"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "An ISP provides internet access.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does WWW stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "World Wide Web"
+        },
+        {
+          "key": "B",
+          "en": "Wide World Web"
+        },
+        {
+          "key": "C",
+          "en": "Web Wide World"
+        },
+        {
+          "key": "D",
+          "en": "World Web Window"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The World Wide Web is a system of linked pages on the internet.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which symbol in an email address separates the user name from the domain?",
+      "options": [
+        {
+          "key": "A",
+          "en": "#"
+        },
+        {
+          "key": "B",
+          "en": "@"
+        },
+        {
+          "key": "C",
+          "en": "&"
+        },
+        {
+          "key": "D",
+          "en": "%"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The @ symbol separates user from domain.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which command tests whether a remote host is reachable?",
+      "options": [
+        {
+          "key": "A",
+          "en": "copy"
+        },
+        {
+          "key": "B",
+          "en": "cls"
+        },
+        {
+          "key": "C",
+          "en": "ping"
+        },
+        {
+          "key": "D",
+          "en": "type"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "ping sends ICMP echo requests.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which of these is a search engine?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Firefox"
+        },
+        {
+          "key": "B",
+          "en": "Chrome"
+        },
+        {
+          "key": "C",
+          "en": "Edge"
+        },
+        {
+          "key": "D",
+          "en": "Google"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Google is a search engine. The others are browsers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

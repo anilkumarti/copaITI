@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Advanced functions - Practice Paper 1",
+  "track": "trade",
+  "subject": "spreadsheets",
+  "topic": "advanced",
+  "questions": [
+    {
+      "stem_en": "Which function looks up a value in the first column of a table and returns a value from another column?",
+      "options": [
+        {
+          "key": "A",
+          "en": "VLOOKUP"
+        },
+        {
+          "key": "B",
+          "en": "HLOOKUP"
+        },
+        {
+          "key": "C",
+          "en": "MATCH"
+        },
+        {
+          "key": "D",
+          "en": "INDEX"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "VLOOKUP searches the first column and returns from a chosen column.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function returns one value if a condition is true and another if false?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CHOOSE"
+        },
+        {
+          "key": "B",
+          "en": "IF"
+        },
+        {
+          "key": "C",
+          "en": "SWITCH only"
+        },
+        {
+          "key": "D",
+          "en": "WHEN"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "=IF(condition, value_if_true, value_if_false).",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which feature summarises large data by grouping and aggregating it?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Goal Seek"
+        },
+        {
+          "key": "B",
+          "en": "Data Validation"
+        },
+        {
+          "key": "C",
+          "en": "PivotTable"
+        },
+        {
+          "key": "D",
+          "en": "Flash Fill"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "PivotTables summarise and analyse data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function adds cells that meet a condition?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ADDIF"
+        },
+        {
+          "key": "B",
+          "en": "SUMWHEN"
+        },
+        {
+          "key": "C",
+          "en": "TOTALIF"
+        },
+        {
+          "key": "D",
+          "en": "SUMIF"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "SUMIF sums values that satisfy a single criterion.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which feature restricts what a user may type into a cell?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Data Validation"
+        },
+        {
+          "key": "B",
+          "en": "Conditional Formatting"
+        },
+        {
+          "key": "C",
+          "en": "Freeze Panes"
+        },
+        {
+          "key": "D",
+          "en": "Filter"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Data Validation limits entries, for example to a list or number range.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does Conditional Formatting do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Locks cells"
+        },
+        {
+          "key": "B",
+          "en": "Formats cells based on their values"
+        },
+        {
+          "key": "C",
+          "en": "Sorts data"
+        },
+        {
+          "key": "D",
+          "en": "Prints data"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Cells change appearance when rules are met.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function finds the position of a value in a range?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FIND only"
+        },
+        {
+          "key": "B",
+          "en": "SEARCHIT"
+        },
+        {
+          "key": "C",
+          "en": "MATCH"
+        },
+        {
+          "key": "D",
+          "en": "LOCATE"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "MATCH returns the relative position of a value.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which feature keeps rows or columns visible while scrolling?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Split Cells"
+        },
+        {
+          "key": "B",
+          "en": "Merge"
+        },
+        {
+          "key": "C",
+          "en": "Group"
+        },
+        {
+          "key": "D",
+          "en": "Freeze Panes"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Freeze Panes keeps headers in view.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "What does the function TODAY() return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Current date"
+        },
+        {
+          "key": "B",
+          "en": "Current date and time"
+        },
+        {
+          "key": "C",
+          "en": "Current time"
+        },
+        {
+          "key": "D",
+          "en": "Current month name"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "TODAY returns the current date without time.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Which function counts cells that meet a condition?",
+      "options": [
+        {
+          "key": "A",
+          "en": "COUNTWHEN"
+        },
+        {
+          "key": "B",
+          "en": "COUNTIF"
+        },
+        {
+          "key": "C",
+          "en": "SUMCOUNT"
+        },
+        {
+          "key": "D",
+          "en": "CHECKIF"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "COUNTIF counts cells that match a criterion.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}

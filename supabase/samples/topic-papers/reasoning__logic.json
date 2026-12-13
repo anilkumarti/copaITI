@@ -1,0 +1,269 @@
+{
+  "format": "copa-iti-questions/v1",
+  "title": "Blood relations, direction and statements - Practice Paper 1",
+  "track": "non_trade",
+  "subject": "reasoning",
+  "topic": "logic",
+  "questions": [
+    {
+      "stem_en": "Pointing to a man, a woman says \"He is the son of my mother's only son.\" How is the man related to the woman?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Brother"
+        },
+        {
+          "key": "B",
+          "en": "Cousin"
+        },
+        {
+          "key": "C",
+          "en": "Nephew"
+        },
+        {
+          "key": "D",
+          "en": "Uncle"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Her mother's only son is her brother, and his son is her nephew.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A is the sister of B. B is the mother of C. C is the brother of D. How is A related to D?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Mother"
+        },
+        {
+          "key": "B",
+          "en": "Sister"
+        },
+        {
+          "key": "C",
+          "en": "Grandmother"
+        },
+        {
+          "key": "D",
+          "en": "Aunt"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "B is D's mother, so A, being B's sister, is D's aunt.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A man walks 5 km north, turns right and walks 3 km. In which direction is he from the starting point?",
+      "options": [
+        {
+          "key": "A",
+          "en": "North-East"
+        },
+        {
+          "key": "B",
+          "en": "North-West"
+        },
+        {
+          "key": "C",
+          "en": "South-East"
+        },
+        {
+          "key": "D",
+          "en": "South-West"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "He has gone north and then east, so he is to the north-east.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A person faces east and turns 90 degrees to the left. Which direction is he now facing?",
+      "options": [
+        {
+          "key": "A",
+          "en": "South"
+        },
+        {
+          "key": "B",
+          "en": "North"
+        },
+        {
+          "key": "C",
+          "en": "West"
+        },
+        {
+          "key": "D",
+          "en": "East"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Turning left from east gives north.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Rahul faces north. He turns 90 degrees clockwise and then another 90 degrees clockwise. Which way does he face now?",
+      "options": [
+        {
+          "key": "A",
+          "en": "East"
+        },
+        {
+          "key": "B",
+          "en": "West"
+        },
+        {
+          "key": "C",
+          "en": "South"
+        },
+        {
+          "key": "D",
+          "en": "North"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "North to east to south.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Statements: All cats are animals. All animals are living things. Conclusion: All cats are living things. Does the conclusion follow?",
+      "options": [
+        {
+          "key": "A",
+          "en": "No"
+        },
+        {
+          "key": "B",
+          "en": "Cannot say"
+        },
+        {
+          "key": "C",
+          "en": "Only some"
+        },
+        {
+          "key": "D",
+          "en": "Yes"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "If A is within B and B is within C, then A is within C.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Statements: Some pens are books. All books are tables. Conclusion: Some pens are tables. Does the conclusion follow?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Yes"
+        },
+        {
+          "key": "B",
+          "en": "No"
+        },
+        {
+          "key": "C",
+          "en": "Cannot say"
+        },
+        {
+          "key": "D",
+          "en": "Only if all pens are books"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The pens that are books are also tables.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A is the father of B. B is the sister of C. C is the son of D. How is D related to A?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sister"
+        },
+        {
+          "key": "B",
+          "en": "Wife"
+        },
+        {
+          "key": "C",
+          "en": "Mother"
+        },
+        {
+          "key": "D",
+          "en": "Daughter"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A and D are the parents of C, so D is A's wife.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "A man walks 10 m west, then 10 m south, then 10 m east. How far and in which direction is he from the start?",
+      "options": [
+        {
+          "key": "A",
+          "en": "10 m north"
+        },
+        {
+          "key": "B",
+          "en": "20 m south"
+        },
+        {
+          "key": "C",
+          "en": "10 m south"
+        },
+        {
+          "key": "D",
+          "en": "At the start"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The west and east movements cancel, leaving him 10 m south.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    },
+    {
+      "stem_en": "Pointing to a boy, a woman says \"His mother is the only daughter of my mother.\" How is the boy related to the woman?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Brother"
+        },
+        {
+          "key": "B",
+          "en": "Nephew"
+        },
+        {
+          "key": "C",
+          "en": "Cousin"
+        },
+        {
+          "key": "D",
+          "en": "Son"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The only daughter of her mother is the woman herself, so the boy is her son.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 1
+    }
+  ]
+}
