@@ -21,29 +21,106 @@ export async function signInWithPassword(formData: FormData) {
   redirect('/dashboard');
 }
 
-export async function sendMagicLink(formData: FormData) {
+const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const back = (path: string, key: 'error' | 'ok', msg: string): never => redirect(`${path}?${key}=${encodeURIComponent(msg)}`);
+const validPassword = (pw: string) => pw.length >= 8 && /[A-Za-z]/.test(pw) && /[0-9]/.test(pw);
+const PASSWORD_RULE = 'Password needs at least 8 characters, with a letter and a number';
+
+// Creates an account. A guest keeps the same account and all their results; the email is
+// confirmed first if Supabase has confirmation switched on.
+export async function signUp(formData: FormData) {
+  const name = String(formData.get('name') ?? '').trim().slice(0, 60);
   const email = String(formData.get('email') ?? '').trim();
-  if (!email) redirect('/login?error=Enter+your+email');
+  const password = String(formData.get('password') ?? '');
+  if (!name || !email) back('/signup', 'error', 'Enter your name and email');
+  if (!validPassword(password)) back('/signup', 'error', PASSWORD_RULE);
+  if (password !== String(formData.get('confirm') ?? '')) back('/signup', 'error', 'The two passwords do not match');
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const supabase = createClient();
-
-  // A guest who adds an email keeps the same account and all their results.
-  // If that email already has an account, fall through to a normal sign-in link.
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const emailRedirectTo = `${siteUrl()}/auth/callback`;
+
   if (user?.is_anonymous) {
-    const { error: upgradeError } = await supabase.auth.updateUser({ email }, { emailRedirectTo: `${siteUrl}/auth/callback` });
-    if (!upgradeError) redirect('/login?sent=1');
+    const { error } = await supabase.auth.updateUser({ email, password, data: { name } }, { emailRedirectTo });
+    if (error) back('/signup', 'error', /registered|exists/i.test(error.message) ? 'That email already has an account. Sign in instead.' : error.message);
+    await supabase.from('profiles').update({ display_name: name }).eq('id', user.id);
+    back('/signup', 'ok', 'Almost done. Open the email we sent and confirm it. Your results so far are kept.');
   }
 
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${siteUrl}/auth/callback` },
-  });
-  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
-  redirect('/login?sent=1');
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo } });
+  if (error) back('/signup', 'error', error.message);
+  if (data.session) redirect('/dashboard');
+  back('/signup', 'ok', 'Account created. Open the email we sent to confirm it, then sign in.');
+}
+
+export async function forgotPassword(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  if (!email) back('/forgot-password', 'error', 'Enter your email');
+  await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
+  // Same answer whether or not the email has an account.
+  back('/forgot-password', 'ok', 'If that email has an account, a reset link is on its way.');
+}
+
+// Used after following the reset link (a recovery session is open) and nowhere else.
+export async function resetPassword(formData: FormData) {
+  const password = String(formData.get('password') ?? '');
+  if (!validPassword(password)) back('/reset-password', 'error', PASSWORD_RULE);
+  if (password !== String(formData.get('confirm') ?? '')) back('/reset-password', 'error', 'The two passwords do not match');
+  const { error } = await createClient().auth.updateUser({ password });
+  if (error) back('/reset-password', 'error', error.message);
+  redirect('/dashboard');
+}
+
+export async function updateProfile(formData: FormData) {
+  const name = String(formData.get('name') ?? '').trim().slice(0, 60);
+  const phoneRaw = String(formData.get('phone') ?? '').trim();
+  const language = formData.get('language') === 'hi' ? 'hi' : 'en';
+  const targetDate = String(formData.get('target_date') ?? '') || null;
+  if (!name) back('/profile', 'error', 'Name cannot be empty');
+  if (phoneRaw && !/^\+?[0-9 ]{7,15}$/.test(phoneRaw)) back('/profile', 'error', 'Phone number should be 7 to 15 digits, with an optional +');
+  if (targetDate && !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) back('/profile', 'error', 'Enter a valid exam date');
+
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+  const { error } = await supabase
+    .from('profiles')
+    .update({ display_name: name, phone: phoneRaw || null, language, target_date: targetDate })
+    .eq('id', user.id);
+  if (error) back('/profile', 'error', 'Could not save your changes');
+  back('/profile', 'ok', 'Profile saved');
+}
+
+export async function changePassword(formData: FormData) {
+  const current = String(formData.get('current') ?? '');
+  const password = String(formData.get('password') ?? '');
+  if (!validPassword(password)) back('/profile', 'error', PASSWORD_RULE);
+  if (password !== String(formData.get('confirm') ?? '')) back('/profile', 'error', 'The two new passwords do not match');
+
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user?.email) redirect('/login');
+  const { error: checkError } = await supabase.auth.signInWithPassword({ email: user.email, password: current });
+  if (checkError) back('/profile', 'error', 'Your current password is wrong');
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) back('/profile', 'error', error.message);
+  back('/profile', 'ok', 'Password changed');
+}
+
+// Deletes the account and every result with it. The page asks the user to type DELETE first.
+export async function deleteAccount(formData: FormData) {
+  if (String(formData.get('confirm') ?? '').trim() !== 'DELETE') back('/profile', 'error', 'Type DELETE to confirm');
+  const supabase = createClient();
+  const { error } = await supabase.rpc('delete_my_account');
+  if (error) back('/profile', 'error', error.message);
+  await supabase.auth.signOut();
+  back('/login', 'error', 'Your account and results were deleted');
 }
 
 // Guest access: a Supabase anonymous user. It has the same row-level rules as a signed-in user

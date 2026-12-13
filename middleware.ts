@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = path.startsWith('/login') || path.startsWith('/admin/login') || path.startsWith('/auth/');
+  const isPublic = path.startsWith('/login') || path.startsWith('/signup') || path.startsWith('/forgot-password') || path.startsWith('/admin/login') || path.startsWith('/auth/');
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
@@ -39,7 +39,7 @@ export async function middleware(request: NextRequest) {
     url.pathname = '/admin';
     return NextResponse.redirect(url);
   }
-  if (user && !user.is_anonymous && path.startsWith('/login')) {
+  if (user && !user.is_anonymous && (path.startsWith('/login') || path.startsWith('/signup'))) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
     return NextResponse.redirect(url);

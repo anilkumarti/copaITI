@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
-import { sendMagicLink, signInAsGuest, signInWithPassword } from '../actions';
+import { signInAsGuest, signInWithPassword } from '../actions';
 
-export default async function LoginPage({ searchParams }: { searchParams: { error?: string; sent?: string } }) {
+export default async function LoginPage({ searchParams }: { searchParams: { error?: string } }) {
   const {
     data: { user },
   } = await createClient().auth.getUser();
@@ -14,37 +14,31 @@ export default async function LoginPage({ searchParams }: { searchParams: { erro
       <div className="auth-card">
         <span className="brand-mark">CI</span>
         <h1>Sign in to continue</h1>
-        <p className="lead">Use your email and password, or get a one-time sign-in link by email.</p>
+        <p className="lead">Use your email and password.</p>
 
         {isGuest && (
           <div className="notice info">
-            You are using a guest session. Use <b>Email me a sign-in link</b> to keep your results under your email.
-            Signing in with a password switches to that account, and guest results stay behind.
+            You are using a guest session. <Link href="/signup">Sign up</Link> to keep your results under your email.
+            Signing in to another account leaves guest results behind.
           </div>
         )}
 
-        {searchParams.sent ? (
-          <div className="notice ok">
-            Link sent. Open the email on this device and click the button in it.
+        <form action={signInWithPassword}>
+          <label className="field">
+            Email address
+            <input type="email" name="email" required autoComplete="username" placeholder="you@example.com" />
+          </label>
+          <label className="field" style={{ marginTop: 12 }}>
+            Password
+            <input type="password" name="password" required autoComplete="current-password" />
+          </label>
+          <div style={{ marginTop: 14, display: 'grid', gap: 10 }}>
+            <SubmitButton className="btn block" pendingText="Please wait…">Sign in</SubmitButton>
           </div>
-        ) : (
-          <form action={signInWithPassword}>
-            <label className="field">
-              Email address
-              <input type="email" name="email" required autoComplete="username" placeholder="you@example.com" />
-            </label>
-            <label className="field" style={{ marginTop: 12 }}>
-              Password
-              <input type="password" name="password" autoComplete="current-password" />
-            </label>
-            <div style={{ marginTop: 14, display: 'grid', gap: 10 }}>
-              <SubmitButton className="btn block" pendingText="Please wait…">Sign in</SubmitButton>
-              <SubmitButton className="btn secondary block" pendingText="Please wait…" formAction={sendMagicLink} formNoValidate>
-                Email me a sign-in link instead
-              </SubmitButton>
-            </div>
-          </form>
-        )}
+        </form>
+        <p className="muted" style={{ textAlign: 'center', margin: '12px 0 0', fontSize: '0.9rem' }}>
+          <Link href="/forgot-password">Forgot password?</Link> · New here? <Link href="/signup">Create an account</Link>
+        </p>
 
         {isGuest ? (
           <p className="muted" style={{ textAlign: 'center', margin: '14px 0 0' }}><Link href="/dashboard">Back to the dashboard</Link></p>

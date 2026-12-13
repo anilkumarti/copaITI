@@ -8,10 +8,10 @@ import StreakBadge from './StreakBadge';
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
 export default function SiteHeader({
-  signOutAction,
+  account,
   signOutAdminAction,
 }: {
-  signOutAction: () => Promise<void>;
+  account: { guest: boolean; name: string } | null;
   signOutAdminAction: () => Promise<void>;
 }) {
   const pathname = usePathname();
@@ -45,7 +45,7 @@ export default function SiteHeader({
     );
   }
 
-  const onLogin = pathname.startsWith('/login');
+  const onLogin = ['/login', '/signup', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p));
   return (
     <>
       <header className="topbar">
@@ -58,9 +58,17 @@ export default function SiteHeader({
             <div className="topbar-right">
               <StreakBadge />
               <Nav />
-              <form action={signOutAction}>
-                <button type="submit" className="signout">Sign out</button>
-              </form>
+              {account?.guest ? (
+                <>
+                  <Link href="/login" className="signout">Sign in</Link>
+                  <Link href="/signup" className="signup-btn">Sign up</Link>
+                </>
+              ) : account ? (
+                <Link href="/profile" className="profile-chip" aria-label="Your profile" title="Your profile">
+                  <span className="avatar">{account.name.trim().charAt(0).toUpperCase() || '?'}</span>
+                  <span className="profile-name">{account.name}</span>
+                </Link>
+              ) : null}
             </div>
           )}
         </div>

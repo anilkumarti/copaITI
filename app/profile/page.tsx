@@ -1,0 +1,119 @@
+import Link from 'next/link';
+import SubmitButton from '@/components/SubmitButton';
+import { formatDate } from '@/lib/format';
+import { createClient } from '@/lib/supabase/server';
+import { changePassword, deleteAccount, signOut, updateProfile } from '../actions';
+
+export default async function ProfilePage({ searchParams }: { searchParams: { error?: string; ok?: string } }) {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const [{ data: profile }, { data: stats }] = await Promise.all([
+    supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user!.id).maybeSingle(),
+    supabase.rpc('my_dashboard'),
+  ]);
+  const isGuest = !!user?.is_anonymous;
+  const isAdmin = profile?.role === 'admin';
+  const s = (stats ?? { tests: 0, answered: 0 }) as { tests: number; answered: number };
+  const name = profile?.display_name ?? user?.email?.split('@')[0] ?? 'Guest';
+
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <h1>Your profile</h1>
+          <div className="sub">
+            <span className={`badge ${isGuest ? 'practice' : 'exam'}`}>{isGuest ? 'Guest' : 'Member'}</span>
+            {profile?.created_at && <> · Joined {formatDate(profile.created_at)}</>}
+            {' '}· {s.tests} {s.tests === 1 ? 'test' : 'tests'} · {s.answered} questions answered
+          </div>
+        </div>
+      </div>
+
+      {searchParams.ok && <div className="notice ok">{searchParams.ok}</div>}
+      {searchParams.error && <div className="notice error">{searchParams.error}</div>}
+
+      {isGuest && (
+        <div className="notice info">
+          This is a guest session. Your results are saved on this browser only and are lost if you clear data.{' '}
+          <Link href="/signup">Sign up</Link> to keep them, or <Link href="/login">sign in</Link> to an existing account.
+        </div>
+      )}
+
+      <div className="card">
+        <div className="card-head"><h2>Edit profile</h2></div>
+        <form action={updateProfile} style={{ display: 'grid', gap: 12, maxWidth: 460 }}>
+          <label className="field">
+            Name
+            <input name="name" defaultValue={name} required maxLength={60} autoComplete="name" />
+          </label>
+          <label className="field">
+            Email
+            <input value={user?.email ?? 'No email (guest)'} disabled readOnly />
+          </label>
+          <label className="field">
+            Phone (optional)
+            <input name="phone" type="tel" defaultValue={profile?.phone ?? ''} placeholder="+91 98765 43210" autoComplete="tel" />
+          </label>
+          <label className="field">
+            Language
+            <select name="language" defaultValue={profile?.language ?? 'en'}>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </label>
+          <label className="field">
+            Exam date (optional)
+            <input name="target_date" type="date" defaultValue={profile?.target_date ?? ''} />
+          </label>
+          <div><SubmitButton pendingText="Saving…">Save changes</SubmitButton></div>
+        </form>
+      </div>
+
+      {!isGuest && (
+        <div className="card">
+          <div className="card-head"><h2>Change password</h2></div>
+          <form action={changePassword} style={{ display: 'grid', gap: 12, maxWidth: 460 }}>
+            <label className="field">
+              Current password
+              <input type="password" name="current" required autoComplete="current-password" />
+            </label>
+            <label className="field">
+              New password
+              <input type="password" name="password" required minLength={8} autoComplete="new-password" />
+            </label>
+            <label className="field">
+              Confirm new password
+              <input type="password" name="confirm" required minLength={8} autoComplete="new-password" />
+            </label>
+            <div><SubmitButton className="btn secondary" pendingText="Saving…">Change password</SubmitButton></div>
+          </form>
+        </div>
+      )}
+
+      <div className="card">
+        <div className="card-head"><h2>Account</h2></div>
+        {!isGuest && (
+          <form action={signOut} style={{ marginBottom: 18 }}>
+            <SubmitButton className="btn secondary" pendingText="Signing out…">Sign out</SubmitButton>
+          </form>
+        )}
+        {isAdmin ? (
+          <p className="muted" style={{ margin: 0 }}>Admin accounts cannot be deleted from here.</p>
+        ) : (
+          <details>
+            <summary style={{ cursor: 'pointer', color: 'var(--danger)', fontWeight: 600 }}>Delete my account</summary>
+            <form action={deleteAccount} style={{ display: 'grid', gap: 12, maxWidth: 460, marginTop: 12 }}>
+              <p className="muted" style={{ margin: 0 }}>
+                This permanently deletes your account and all your results. It cannot be undone. Type <b>DELETE</b> to confirm.
+              </p>
+              <input name="confirm" required autoComplete="off" aria-label="Type DELETE to confirm" />
+              <div><SubmitButton className="btn danger" pendingText="Deleting…">Delete everything</SubmitButton></div>
+            </form>
+          </details>
+        )}
+      </div>
+    </>
+  );
+}

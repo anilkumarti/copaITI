@@ -8,9 +8,11 @@ const SHOW_VISITORS_FROM = 100; // a small number looks worse than none
 
 // Live "online now" count (Supabase Realtime presence) and total unique visitors.
 // Not shown on the test screen, the admin area or the sign-in pages.
+const AUTH_PAGES = ['/login', '/signup', '/forgot-password', '/reset-password'];
+
 export default function SiteFooter() {
   const pathname = usePathname();
-  const hidden = pathname.startsWith('/test/') || pathname.startsWith('/admin') || pathname.startsWith('/login');
+  const hidden = pathname.startsWith('/test/') || pathname.startsWith('/admin') || AUTH_PAGES.some((p) => pathname.startsWith(p));
   const supabase = useMemo(() => createClient(), []);
   const [online, setOnline] = useState(0);
   const [visitors, setVisitors] = useState<number | null>(null);

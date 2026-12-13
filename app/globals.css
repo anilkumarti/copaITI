@@ -406,3 +406,15 @@ img, svg, video { max-width: 100%; }
 .topic-stats { font-size: 0.84rem; text-align: right; }
 .topic-link { font-weight: 600; font-size: 0.92rem; }
 @media (max-width: 640px) { .subj summary, .topic-row { grid-template-columns: 1fr; } .subj-stats, .topic-stats { text-align: left; } .trend { gap: 6px; } }
+
+/* ---- account controls */
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.signout { text-decoration: none; display: inline-flex; align-items: center; }
+.signup-btn { background: #fff; color: var(--brand); border-radius: 8px; padding: 7px 12px; font-weight: 650; font-size: 0.9rem; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.signup-btn:hover { text-decoration: none; background: var(--brand-50); }
+.profile-chip { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; padding: 4px 8px 4px 4px; border-radius: 999px; }
+.profile-chip:hover { background: rgba(255, 255, 255, 0.12); text-decoration: none; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--brand); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.profile-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; font-weight: 600; }
+input:disabled { background: var(--surface-2); color: var(--muted); }
+@media (max-width: 640px) { .profile-name { display: none; } }
