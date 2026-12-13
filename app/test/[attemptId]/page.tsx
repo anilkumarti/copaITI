@@ -2,6 +2,11 @@ import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import TestClient, { type Ans, type Opt, type TestQuestion } from './TestClient';
 
+const SECTION_LABEL: Record<string, string> = {
+  trade: 'Section A · Trade (COPA)',
+  non_trade: 'Section B · Non-trade',
+};
+
 // Loads an open attempt. Resuming works because answers are saved as the test runs.
 export default async function TestPage({ params }: { params: { attemptId: string } }) {
   const supabase = createClient();
@@ -11,15 +16,17 @@ export default async function TestPage({ params }: { params: { attemptId: string
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, status, deadline')
+    .select('id, mode, status, deadline, duration_sec, track, negative_marks')
     .eq('id', params.attemptId)
     .maybeSingle();
   if (!attempt) notFound();
   if (attempt.status === 'submitted') redirect(`/result/${attempt.id}`);
 
+  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle();
+
   const { data: aq } = await supabase
     .from('attempt_questions')
-    .select('position, question_version_id, question_versions(stem_en, options)')
+    .select('position, question_version_id, question_versions(stem_en, options, marks, negative_marks)')
     .eq('attempt_id', attempt.id)
     .order('position');
 
@@ -28,9 +35,22 @@ export default async function TestPage({ params }: { params: { attemptId: string
     .select('question_version_id, selected_key, marked_for_review')
     .eq('attempt_id', attempt.id);
 
+  const section = SECTION_LABEL[attempt.track] ?? attempt.track;
   const questions: TestQuestion[] = (aq ?? []).map((row) => {
-    const qv = row.question_versions as unknown as { stem_en: string; options: Opt[] };
-    return { vid: row.question_version_id, stem: qv.stem_en, options: qv.options };
+    const qv = row.question_versions as unknown as {
+      stem_en: string;
+      options: Opt[];
+      marks: number;
+      negative_marks: number;
+    };
+    return {
+      vid: row.question_version_id,
+      stem: qv.stem_en,
+      options: qv.options,
+      marks: Number(qv.marks),
+      negative: Number(qv.negative_marks),
+      section,
+    };
   });
 
   const initial: Record<string, Ans> = Object.fromEntries(
@@ -43,9 +63,13 @@ export default async function TestPage({ params }: { params: { attemptId: string
       userId={user!.id}
       mode={attempt.mode as 'exam' | 'practice'}
       deadline={attempt.deadline}
+      durationSec={attempt.duration_sec}
       serverNow={new Date().toISOString()}
       questions={questions}
       initial={initial}
+      candidateName={profile?.display_name ?? user?.email ?? 'Candidate'}
+      examLabel="MP ITI Training Officer · COPA"
+      negativeOn={attempt.negative_marks}
     />
   );
 }

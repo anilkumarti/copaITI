@@ -3,9 +3,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/browser';
+import './cbt.css';
 
 export type Opt = { key: string; en: string };
-export type TestQuestion = { vid: string; stem: string; options: Opt[] };
+export type TestQuestion = {
+  vid: string;
+  stem: string;
+  options: Opt[];
+  marks: number;
+  negative: number;
+  section: string;
+};
 export type Ans = { key: string | null; marked: boolean };
 
 type Props = {
@@ -13,23 +21,32 @@ type Props = {
   userId: string;
   mode: 'exam' | 'practice';
   deadline: string | null;
+  durationSec: number | null;
   serverNow: string;
   questions: TestQuestion[];
   initial: Record<string, Ans>;
+  candidateName: string;
+  examLabel: string;
+  negativeOn: boolean;
 };
 
-export default function TestClient({ attemptId, userId, mode, deadline, serverNow, questions, initial }: Props) {
+type Status = 'notVisited' | 'notAnswered' | 'answered' | 'marked' | 'answeredMarked';
+
+export default function TestClient(props: Props) {
+  const { attemptId, userId, mode, deadline, durationSec, serverNow, questions, initial, candidateName, examLabel, negativeOn } = props;
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
 
+  const [started, setStarted] = useState(mode === 'practice' || Object.keys(initial).length > 0);
   const [answers, setAnswers] = useState<Record<string, Ans>>(initial);
   const [index, setIndex] = useState(0);
+  const [visited, setVisited] = useState<Set<string>>(() => new Set([...Object.keys(initial), questions[0]?.vid].filter(Boolean) as string[]));
+  const [feedback, setFeedback] = useState<Record<string, { correct: string; explanation: string | null }>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<Record<string, { correct: string; explanation: string | null }>>({});
+  const [showSubmit, setShowSubmit] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
-  // Server clock offset, captured once so the countdown follows the server deadline.
   const offsetRef = useRef(Date.parse(serverNow) - Date.now());
   const dirty = useRef<Map<string, Ans>>(new Map());
   const submittingRef = useRef(false);
@@ -39,7 +56,7 @@ export default function TestClient({ attemptId, userId, mode, deadline, serverNo
     return () => clearInterval(id);
   }, []);
 
-  // Autosave: send changed answers every second; failed batches go back into the queue.
+  // Autosave: changed answers go to the server every second. Failed batches are kept and retried.
   const flush = useCallback(async (): Promise<boolean> => {
     if (dirty.current.size === 0) return true;
     const batch = Array.from(dirty.current.entries());
@@ -81,6 +98,13 @@ export default function TestClient({ attemptId, userId, mode, deadline, serverNo
     });
   };
 
+  const goTo = useCallback((i: number) => {
+    const clamped = Math.max(0, Math.min(questions.length - 1, i));
+    setIndex(clamped);
+    const vid = questions[clamped]?.vid;
+    if (vid) setVisited((prev) => (prev.has(vid) ? prev : new Set(prev).add(vid)));
+  }, [questions]);
+
   const submit = useCallback(async (auto: boolean) => {
     if (submittingRef.current) return;
     submittingRef.current = true;
@@ -110,16 +134,43 @@ export default function TestClient({ attemptId, userId, mode, deadline, serverNo
     if (remaining === 0 && !submittingRef.current) void submit(true);
   }, [remaining, submit]);
 
+  const statusOf = useCallback((vid: string): Status => {
+    const a = answers[vid];
+    const answered = !!a?.key;
+    const marked = !!a?.marked;
+    if (answered && marked) return 'answeredMarked';
+    if (answered) return 'answered';
+    if (marked) return 'marked';
+    if (visited.has(vid)) return 'notAnswered';
+    return 'notVisited';
+  }, [answers, visited]);
+
   const counts = useMemo(() => {
-    let answered = 0;
-    let marked = 0;
-    for (const q of questions) {
-      const a = answers[q.vid];
-      if (a?.key) answered++;
-      if (a?.marked) marked++;
-    }
-    return { answered, marked, unanswered: questions.length - answered };
-  }, [answers, questions]);
+    const c = { answered: 0, notAnswered: 0, marked: 0, answeredMarked: 0, notVisited: 0 };
+    for (const q of questions) c[statusOf(q.vid)]++;
+    return c;
+  }, [questions, statusOf]);
+
+  // Keyboard: A-D (or 1-4) pick an option, arrows move between questions.
+  useEffect(() => {
+    if (!started || showSubmit || submittingRef.current) return;
+    const onKey = (e: KeyboardEvent) => {
+      const q = questions[index];
+      if (!q) return;
+      const k = e.key.toUpperCase();
+      if (k === 'ARROWRIGHT') goTo(index + 1);
+      else if (k === 'ARROWLEFT') goTo(index - 1);
+      else if (/^[1-9]$/.test(e.key)) {
+        const opt = q.options[Number(e.key) - 1];
+        if (opt) update(q.vid, { key: opt.key });
+      } else if (k.length === 1 && k >= 'A' && k <= 'Z') {
+        const opt = q.options.find((o) => o.key === k);
+        if (opt) update(q.vid, { key: opt.key });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [started, showSubmit, index, questions, goTo]);
 
   async function check(vid: string) {
     const { data, error: revealError } = await supabase.rpc('reveal_answer', {
@@ -131,91 +182,239 @@ export default function TestClient({ attemptId, userId, mode, deadline, serverNo
     if (row) setFeedback((f) => ({ ...f, [vid]: { correct: row.correct_key, explanation: row.explanation_en } }));
   }
 
-  function onSubmitClick() {
-    const msg = `Submit the test?\nUnanswered: ${counts.unanswered}\nMarked for review: ${counts.marked}\nYou cannot change answers after submitting.`;
-    if (window.confirm(msg)) void submit(false);
+  const q = questions[index];
+  const current: Ans = (q && answers[q.vid]) || { key: null, marked: false };
+  const fb = q ? feedback[q.vid] : undefined;
+
+  // Section groups for the palette, in question order.
+  const sections = useMemo(() => {
+    const groups: { name: string; items: { q: TestQuestion; i: number }[] }[] = [];
+    questions.forEach((qq, i) => {
+      const last = groups[groups.length - 1];
+      if (last && last.name === qq.section) last.items.push({ q: qq, i });
+      else groups.push({ name: qq.section, items: [{ q: qq, i }] });
+    });
+    return groups;
+  }, [questions]);
+
+  // ---- Instructions screen (exam mode, before starting)
+  if (!started) {
+    const minutes = durationSec ? Math.round(durationSec / 60) : null;
+    return (
+      <div className="cbt">
+        <div className="cbt-head">
+          <div>
+            <div className="title">{examLabel}</div>
+            <div className="sub">Instructions</div>
+          </div>
+          <div className="cbt-practice-tag">EXAM MODE</div>
+        </div>
+        <div className="cbt-instr">
+          <h2>Read the instructions carefully</h2>
+          <ol>
+            <li>The test has {questions.length} {questions.length === 1 ? 'question' : 'questions'}. Duration: {minutes ?? '–'} minutes.</li>
+            <li>The countdown timer at the top right shows the time left. The test submits automatically when it reaches zero.</li>
+            <li>Each question has four options. Select one and press <b>Save &amp; Next</b>.</li>
+            <li>Use <b>Mark for Review &amp; Next</b> to come back to a question later.</li>
+            <li>Marks: each correct answer gives the question&apos;s marks.{negativeOn ? ' Wrong answers lose the negative marks shown on each question.' : ' There is no negative marking in this test.'}</li>
+            <li>Your answers are saved as you go. A refresh or a dropped connection will not lose them.</li>
+          </ol>
+          <h3>Question palette colours</h3>
+          <div className="legend-row">
+            <span>Not visited (grey)</span>
+            <span style={{ color: 'var(--st-na)' }}>Not answered (red)</span>
+            <span style={{ color: 'var(--st-ans)' }}>Answered (green)</span>
+            <span style={{ color: 'var(--st-mark)' }}>Marked for review (purple)</span>
+          </div>
+          <p>Candidate: <b>{candidateName}</b></p>
+          <div className="form-row">
+            <button className="cbt-btn primary" onClick={() => setStarted(true)}>I am ready to begin</button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  const q = questions[index];
-  if (!q) return <p className="error">This attempt has no questions.</p>;
-  const current = answers[q.vid] ?? { key: null, marked: false };
-  const fb = feedback[q.vid];
   const timerClass = remaining === null ? '' : remaining <= 120 ? 'danger' : remaining <= 600 ? 'warn' : '';
+  const initials = candidateName.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase() || 'C';
 
   return (
-    <>
-      <div className="form-row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
-        <h2 style={{ margin: 0 }}>Question {index + 1} of {questions.length}</h2>
-        {remaining !== null
-          ? <span className={`timer ${timerClass}`}>{formatTime(remaining)}</span>
-          : <span className="muted">Practice (untimed)</span>}
+    <div className="cbt">
+      <div className="cbt-head">
+        <div>
+          <div className="title">{examLabel}</div>
+          <div className="sub">{mode === 'exam' ? 'Exam mode' : 'Practice mode (untimed)'}</div>
+        </div>
+        {remaining !== null ? (
+          <div className={`cbt-timer ${timerClass}`}>
+            <div className="lbl">Time left</div>
+            <div className="val">{formatTime(remaining)}</div>
+          </div>
+        ) : (
+          <div className="cbt-practice-tag">PRACTICE · UNTIMED</div>
+        )}
       </div>
 
-      <div className="test-layout">
-        <section>
-          <div className="card">
-            <p style={{ fontSize: '1.05rem' }}>{q.stem}</p>
-            {q.options.map((o) => {
-              const selected = current.key === o.key;
-              let cls = 'option';
-              if (fb) {
-                if (o.key === fb.correct) cls += ' correct';
-                else if (selected) cls += ' wrong';
-              } else if (selected) cls += ' selected';
-              return (
-                <label key={o.key} className={cls}>
-                  <input
-                    type="radio"
-                    name={`q-${q.vid}`}
-                    checked={selected}
-                    onChange={() => update(q.vid, { key: o.key })}
-                    style={{ marginRight: 8 }}
-                  />
-                  <strong>{o.key}.</strong> {o.en}
-                </label>
-              );
-            })}
-            {fb && (
-              <div className="card" style={{ marginTop: 12 }}>
-                <strong>Answer: {fb.correct}</strong>
-                {fb.explanation && <p>{fb.explanation}</p>}
+      <div className="cbt-body">
+        <section className="cbt-main">
+          <div className="cbt-section-bar">
+            <span><b>{q?.section}</b></span>
+            <span>Question {index + 1} of {questions.length}</span>
+          </div>
+
+          {q ? (
+            <>
+              <div className="cbt-qhead">
+                <span className="qno">Question {index + 1}</span>
+                <span className="marks">
+                  Marks for correct: <b>+{q.marks}</b>
+                  {negativeOn && <> · Negative: <b>−{q.negative}</b></>}
+                </span>
               </div>
-            )}
-          </div>
+              <div className="cbt-stem">{q.stem}</div>
 
-          <div className="form-row">
-            <button className="btn secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous</button>
-            <button className="btn secondary" disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next</button>
-            <button className="btn secondary" onClick={() => update(q.vid, { marked: !current.marked })}>
-              {current.marked ? 'Unmark review' : 'Mark for review'}
-            </button>
-            <button className="btn secondary" disabled={!current.key} onClick={() => update(q.vid, { key: null })}>Clear response</button>
-            {mode === 'practice' && <button className="btn secondary" onClick={() => void check(q.vid)}>Check answer</button>}
-          </div>
+              {q.options.map((o) => {
+                const selected = current.key === o.key;
+                let cls = 'cbt-opt';
+                if (fb) {
+                  if (o.key === fb.correct) cls += ' right';
+                  else if (selected) cls += ' wrong';
+                } else if (selected) cls += ' selected';
+                return (
+                  <label key={o.key} className={cls}>
+                    <input
+                      type="radio"
+                      name={`q-${q.vid}`}
+                      checked={selected}
+                      onChange={() => update(q.vid, { key: o.key })}
+                    />
+                    <span className="k">{o.key}.</span>
+                    <span>{o.en}</span>
+                  </label>
+                );
+              })}
 
-          {error && <p className="error">{error}</p>}
+              {fb && (
+                <div className="cbt-feedback">
+                  <b>Correct answer: {fb.correct}</b>
+                  {fb.explanation && <p>{fb.explanation}</p>}
+                </div>
+              )}
+
+              {error && <p className="error" style={{ marginTop: 10 }}>{error}</p>}
+
+              <div className="cbt-actions">
+                <div className="group">
+                  <button className="cbt-btn" disabled={index === 0} onClick={() => goTo(index - 1)}>
+                    ← Previous
+                  </button>
+                  {mode === 'practice' && (
+                    <button className="cbt-btn" onClick={() => void check(q.vid)}>Check answer</button>
+                  )}
+                </div>
+                <div className="group">
+                  <button
+                    className="cbt-btn purple"
+                    onClick={() => { update(q.vid, { marked: true }); goTo(index + 1); }}
+                  >
+                    Mark for Review &amp; Next
+                  </button>
+                  <button
+                    className="cbt-btn ghost"
+                    disabled={!current.key}
+                    onClick={() => update(q.vid, { key: null })}
+                  >
+                    Clear Response
+                  </button>
+                  <button
+                    className="cbt-btn primary"
+                    onClick={() => goTo(index + 1)}
+                  >
+                    Save &amp; Next →
+                  </button>
+                </div>
+              </div>
+              <p className="cbt-kbd">Keys: A–D or 1–4 to choose an option · ← → to move between questions</p>
+            </>
+          ) : (
+            <p className="error">This attempt has no questions.</p>
+          )}
         </section>
 
-        <aside>
-          <div className="card">
-            <div className="navigator">
-              {questions.map((qq, i) => {
-                const a = answers[qq.vid];
-                const cls = ['nav-q', a?.key ? 'answered' : '', a?.marked ? 'marked' : '', i === index ? 'current' : ''].join(' ');
-                return <button key={qq.vid} className={cls} onClick={() => setIndex(i)}>{i + 1}</button>;
-              })}
+        <aside className="cbt-side">
+          <div className="cbt-candidate">
+            <div className="cbt-avatar">{initials}</div>
+            <div>
+              <div className="name">{candidateName}</div>
+              <div className="meta">{examLabel}</div>
             </div>
-            <p className="legend">
-              Green: answered. Amber: marked for review. Outlined: current.<br />
-              Answered {counts.answered} · Marked {counts.marked} · Left {counts.unanswered}
-            </p>
-            <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={onSubmitClick}>
-              {busy ? 'Submitting…' : 'Submit test'}
+          </div>
+
+          <div className="cbt-legend">
+            <div className="item"><span className="cbt-q" style={{ width: 18, height: 18, display: 'inline-block' }} /> Not visited <span className="count">{counts.notVisited}</span></div>
+            <div className="item"><span style={{ width: 18, height: 18, background: 'var(--st-na)', borderRadius: 3, display: 'inline-block' }} /> Not answered <span className="count">{counts.notAnswered}</span></div>
+            <div className="item"><span style={{ width: 18, height: 18, background: 'var(--st-ans)', borderRadius: 3, display: 'inline-block' }} /> Answered <span className="count">{counts.answered}</span></div>
+            <div className="item"><span style={{ width: 18, height: 18, background: 'var(--st-mark)', borderRadius: 3, display: 'inline-block' }} /> Marked <span className="count">{counts.marked}</span></div>
+            <div className="item" style={{ gridColumn: '1 / -1' }}><span style={{ width: 18, height: 18, background: 'var(--st-mark)', borderRadius: 3, display: 'inline-block', position: 'relative' }} /> Answered &amp; marked for review <span className="count">{counts.answeredMarked}</span></div>
+          </div>
+
+          <div>
+            {sections.map((g) => (
+              <div key={g.name} style={{ marginBottom: 10 }}>
+                <div className="cbt-section-title">{g.name}</div>
+                <div className="cbt-grid">
+                  {g.items.map(({ q: qq, i }) => {
+                    const s = statusOf(qq.vid);
+                    const cls = [
+                      'cbt-q',
+                      s === 'notAnswered' ? 'na' : '',
+                      s === 'answered' ? 'ans' : '',
+                      s === 'marked' ? 'mark' : '',
+                      s === 'answeredMarked' ? 'mark ansmark' : '',
+                      i === index ? 'current' : '',
+                    ].join(' ');
+                    return (
+                      <button key={qq.vid} className={cls} onClick={() => goTo(i)} aria-label={`Question ${i + 1}`}>
+                        {i + 1}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="cbt-submit">
+            <button className="cbt-btn primary" disabled={busy} onClick={() => setShowSubmit(true)}>
+              {busy ? 'Submitting…' : 'Submit Test'}
             </button>
           </div>
         </aside>
       </div>
-    </>
+
+      {showSubmit && (
+        <div className="cbt-modal-bg" role="dialog" aria-modal="true">
+          <div className="cbt-modal">
+            <h3>Submit test?</h3>
+            <table>
+              <tbody>
+                <tr><td>Total questions</td><td style={{ textAlign: 'right' }}><b>{questions.length}</b></td></tr>
+                <tr><td>Answered</td><td style={{ textAlign: 'right' }}><b>{counts.answered + counts.answeredMarked}</b></td></tr>
+                <tr><td>Not answered</td><td style={{ textAlign: 'right' }}><b>{counts.notAnswered + counts.notVisited}</b></td></tr>
+                <tr><td>Marked for review</td><td style={{ textAlign: 'right' }}><b>{counts.marked + counts.answeredMarked}</b></td></tr>
+              </tbody>
+            </table>
+            <p className="cbt-warn-text">After you submit, you cannot change your answers.</p>
+            <div className="row">
+              <button className="cbt-btn" onClick={() => setShowSubmit(false)}>Go back</button>
+              <button className="cbt-btn primary" onClick={() => { setShowSubmit(false); void submit(false); }}>
+                Yes, submit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -224,5 +423,5 @@ function formatTime(total: number) {
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
   const pad = (n: number) => String(n).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  return `${pad(h)}:${pad(m)}:${pad(s)}`;
 }
