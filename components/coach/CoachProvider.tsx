@@ -34,7 +34,11 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
 
   const fetchData = useCallback(async (): Promise<CoachPayload | null> => {
     try {
-      const payload = await loadCoach();
+      // Do not leave the window loading forever if the server is slow or the network drops.
+      const payload = await Promise.race([
+        loadCoach(),
+        new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('timeout')), 12000)),
+      ]);
       fetchedAt.current = Date.now();
       setData(payload);
       setFailed(false);
@@ -62,6 +66,12 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
       }
     });
   }, [enabled, data, fetchData]);
+
+  const retry = useCallback(() => {
+    setFailed(false);
+    setLoading(true);
+    void fetchData().then(() => setLoading(false));
+  }, [fetchData]);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -107,7 +117,10 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           {loading || (!data && !failed) ? (
             <div className="coach-skeleton" aria-busy="true"><span style={{ width: '90%' }} /><span style={{ width: '75%' }} /><span style={{ width: '82%' }} /><span style={{ width: '60%' }} /></div>
           ) : failed || !data ? (
-            <p className="muted" style={{ margin: 0 }}>Could not load your coach right now. Please try again in a moment.</p>
+            <div>
+              <p className="muted" style={{ marginTop: 0 }}>Could not load your coach right now.</p>
+              <button type="button" className="btn" onClick={retry}>Try again</button>
+            </div>
           ) : data.status === 'locked' ? (
             <div>
               <p style={{ marginTop: 0 }}><b>Your coach unlocks after 10 answered questions.</b></p>
@@ -130,8 +143,9 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
 export function CoachButton({ className = 'coach-pill', label = 'Coach' }: { className?: string; label?: string }) {
   const { open } = useCoach();
   return (
-    <button type="button" className={className} onClick={open} aria-haspopup="dialog">
-      <span aria-hidden="true">✨</span> {label}
+    <button type="button" className={className} onClick={open} aria-haspopup="dialog" aria-label={label}>
+      <span aria-hidden="true">✨</span>
+      <span className="coach-label">{label}</span>
     </button>
   );
 }

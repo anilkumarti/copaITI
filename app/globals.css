@@ -528,3 +528,11 @@ textarea { width: 100%; font: inherit; }
 @keyframes coach-shimmer { to { background-position: -200% 0; } }
 .coach-updated { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 @media (max-width: 640px) { .coach-pill { padding: 6px 10px; } }
+
+/* very small phones: keep the whole top bar on screen */
+@media (max-width: 380px) {
+  .coach-pill .coach-label { display: none; }
+  .coach-pill { padding: 6px 9px; }
+  .topbar-inner { gap: 6px; }
+  .brand-text { font-size: 0.92rem; }
+}
