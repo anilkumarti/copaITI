@@ -383,3 +383,26 @@ img, svg, video { max-width: 100%; }
 .batch-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .custom-test summary { cursor: pointer; }
 @media (max-width: 640px) { .paper-grid, .batch-grid { grid-template-columns: 1fr; } .batch-buttons { grid-template-columns: 1fr; } }
+
+/* ---- dashboard insights */
+.bar.good > span { background: var(--success, #16a34a); }
+.community { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; margin-bottom: 18px; background: var(--brand-50); }
+.trend { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 6px; }
+.trend-col { flex: 1; max-width: 64px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.trend-val { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trend-bar { width: 100%; border-radius: 6px 6px 0 0; background: var(--brand-600); min-height: 4px; }
+.trend-bar.bad { background: var(--danger); }
+.trend-bar.good { background: var(--success, #16a34a); }
+.subj-list { display: grid; gap: 10px; }
+.subj { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.subj summary { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; cursor: pointer; list-style: none; align-items: center; }
+.subj summary::-webkit-details-marker { display: none; }
+.subj-name { font-weight: 650; }
+.subj-stats { color: var(--muted); font-size: 0.86rem; text-align: right; }
+.subj summary .bar { grid-column: 1 / -1; }
+.topic-list { display: grid; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.topic-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
+.topic-row .bar { grid-column: 1 / -1; height: 6px; }
+.topic-stats { font-size: 0.84rem; text-align: right; }
+.topic-link { font-weight: 600; font-size: 0.92rem; }
+@media (max-width: 640px) { .subj summary, .topic-row { grid-template-columns: 1fr; } .subj-stats, .topic-stats { text-align: left; } .trend { gap: 6px; } }

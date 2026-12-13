@@ -5,14 +5,38 @@ import { createClient } from '@/lib/supabase/server';
 type Attempt = {
   id: string;
   mode: string;
-  track: string;
   score: number | null;
   max_score: number | null;
   accuracy: number | null;
   submitted_at: string | null;
 };
 
-type TopicStat = { attempted: number; correct: number; topics: { name_en: string } | null };
+type TopicRow = { topic_id: string; subject_id: string; name: string; attempted: number; correct: number; seen: number; available: number };
+type Insights = {
+  tests: number;
+  time_sec: number;
+  answered: number;
+  correct: number;
+  topics: TopicRow[];
+  trend: number[];
+  papers_total: number;
+  papers_done: number;
+};
+type Subject = { id: string; track: string; name_en: string; sort_order: number };
+
+const COMMUNITY_FROM = 500; // a small number looks worse than none
+const WEAK_BELOW = 60;
+const MIN_FOR_FLAG = 10; // questions answered before a topic is called weak or strong
+
+const pct = (correct: number, attempted: number) => (attempted > 0 ? Math.round((100 * correct) / attempted) : null);
+const barClass = (p: number | null) => (p === null ? '' : p < WEAK_BELOW ? 'bad' : p >= 80 ? 'good' : '');
+
+function formatTime(sec: number): string {
+  if (sec < 60) return sec > 0 ? '<1 min' : '–';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  return h > 0 ? `${h} h ${m} min` : `${m} min`;
+}
 
 export default async function DashboardPage() {
   const supabase = createClient();
@@ -20,36 +44,52 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle();
-  const { data: attempts } = await supabase
-    .from('attempts')
-    .select('id, mode, track, score, max_score, accuracy, submitted_at')
-    .eq('status', 'submitted')
-    .order('submitted_at', { ascending: false })
-    .limit(10);
-  const { data: stats } = await supabase
-    .from('topic_stats')
-    .select('attempted, correct, topics(name_en)')
-    .order('attempted', { ascending: false });
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }] = await Promise.all([
+    supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
+    supabase.rpc('my_dashboard'),
+    supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
+    supabase
+      .from('attempts')
+      .select('id, mode, score, max_score, accuracy, submitted_at')
+      .eq('status', 'submitted')
+      .order('submitted_at', { ascending: false })
+      .limit(10),
+    supabase.rpc('site_totals'),
+  ]);
 
-  const list = (attempts ?? []) as Attempt[];
-  const accuracies = list.map((a) => a.accuracy).filter((x): x is number => x !== null);
-  const avgAccuracy = accuracies.length ? (accuracies.reduce((s, x) => s + x, 0) / accuracies.length).toFixed(1) : null;
+  const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
+  const subjects = (subjectData ?? []) as Subject[];
+  const recent = (attempts ?? []) as Attempt[];
+  const totalsRow = Array.isArray(totalsData) ? totalsData[0] : totalsData;
+  const community = totalsRow as { questions_answered: number; learners: number; tests_taken: number } | null;
 
-  // Weak topic rule from the plan: at least 10 attempted and under 60% accuracy.
-  const weak = ((stats ?? []) as unknown as TopicStat[])
-    .filter((s) => s.attempted >= 10 && s.correct / s.attempted < 0.6)
-    .slice(0, 5);
+  const overall = pct(ins.correct, ins.answered);
+
+  // Subject roll-up: each subject with its topics.
+  const bySubject = subjects
+    .map((s) => {
+      const topics = ins.topics.filter((t) => t.subject_id === s.id);
+      const attempted = topics.reduce((a, t) => a + t.attempted, 0);
+      const correct = topics.reduce((a, t) => a + t.correct, 0);
+      const seen = topics.reduce((a, t) => a + t.seen, 0);
+      const available = topics.reduce((a, t) => a + t.available, 0);
+      return { subject: s, topics, attempted, correct, seen, available };
+    })
+    .filter((g) => g.topics.length > 0);
+
+  const flagged = ins.topics.filter((t) => t.attempted >= MIN_FOR_FLAG);
+  const weak = flagged.filter((t) => t.correct / t.attempted < WEAK_BELOW / 100).sort((a, b) => a.correct / a.attempted - b.correct / b.attempted).slice(0, 5);
+  const strongest = flagged.length ? flagged.reduce((a, b) => (b.correct / b.attempted > a.correct / a.attempted ? b : a)) : null;
+  const weakest = flagged.length > 1 ? flagged.reduce((a, b) => (b.correct / b.attempted < a.correct / a.attempted ? b : a)) : null;
 
   const isGuest = !!user?.is_anonymous;
   const name = isGuest ? 'Guest' : profile?.display_name ?? user?.email?.split('@')[0] ?? 'there';
-  const greeting = greetingNow();
 
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>{greeting}, {name}</h1>
+          <h1>{greetingNow()}, {name}</h1>
           <div className="sub">Keep your streak going. Here is where you stand today.</div>
         </div>
         <Link href="/practice" className="btn">Start practising</Link>
@@ -65,11 +105,23 @@ export default async function DashboardPage() {
       <div className="grid">
         <div className="card stat">
           <div className="label">Tests submitted</div>
-          <div className="value">{list.length}</div>
+          <div className="value">{ins.tests}</div>
+        </div>
+        <div className="card stat">
+          <div className="label">Questions answered</div>
+          <div className="value">{ins.answered.toLocaleString('en-IN')}</div>
         </div>
         <div className="card stat success">
-          <div className="label">Average accuracy</div>
-          <div className="value">{avgAccuracy ? `${avgAccuracy}%` : '–'}</div>
+          <div className="label">Accuracy</div>
+          <div className="value">{overall !== null ? `${overall}%` : '–'}</div>
+        </div>
+        <div className="card stat">
+          <div className="label">Time practised</div>
+          <div className="value">{formatTime(ins.time_sec)}</div>
+        </div>
+        <div className="card stat">
+          <div className="label">Papers attempted</div>
+          <div className="value">{ins.papers_done}<span className="muted" style={{ fontSize: '1rem' }}> / {ins.papers_total}</span></div>
         </div>
         <div className={`card stat ${weak.length ? 'danger' : ''}`}>
           <div className="label">Weak topics</div>
@@ -77,24 +129,96 @@ export default async function DashboardPage() {
         </div>
       </div>
 
+      {community && community.questions_answered >= COMMUNITY_FROM && (
+        <div className="card community">
+          <b>Across all learners</b>
+          <span>{community.questions_answered.toLocaleString('en-IN')} questions answered</span>
+          <span>{community.tests_taken.toLocaleString('en-IN')} tests taken</span>
+          <span>{community.learners.toLocaleString('en-IN')} learners</span>
+        </div>
+      )}
+
+      {ins.trend.length > 0 && (
+        <div className="card">
+          <div className="card-head">
+            <h2>Score trend</h2>
+            <span className="hint">Your last {ins.trend.length} {ins.trend.length === 1 ? 'test' : 'tests'}, oldest to newest</span>
+          </div>
+          <div className="trend" role="img" aria-label={`Scores: ${ins.trend.join('%, ')}%`}>
+            {ins.trend.map((p, i) => (
+              <div key={i} className="trend-col" title={`${p}%`}>
+                <span className="trend-val">{p}%</span>
+                <span className={`trend-bar ${barClass(p)}`} style={{ height: `${Math.max(p, 4)}%` }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="card">
+        <div className="card-head">
+          <h2>Subjects and topics</h2>
+          <span className="hint">Open a subject to see its topics</span>
+        </div>
+        {bySubject.length === 0 ? (
+          <div className="empty">Nothing to show yet. <Link href="/practice">Start a paper</Link> and your progress will appear here.</div>
+        ) : (
+          <div className="subj-list">
+            {bySubject.map((g) => {
+              const p = pct(g.correct, g.attempted);
+              return (
+                <details key={g.subject.id} className="subj">
+                  <summary>
+                    <span className="subj-name">{g.subject.name_en}</span>
+                    <span className="subj-stats">
+                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'} · seen {g.seen} of {g.available}
+                    </span>
+                    <span className={`bar ${barClass(p)}`}><span style={{ width: `${p ?? 0}%` }} /></span>
+                  </summary>
+                  <div className="topic-list">
+                    {g.topics.map((t) => {
+                      const tp = pct(t.correct, t.attempted);
+                      return (
+                        <div key={t.topic_id} className="topic-row">
+                          <span className="topic-name">
+                            {t.name}
+                            {strongest?.topic_id === t.topic_id && <span className="badge ok" style={{ marginLeft: 8 }}>Strongest</span>}
+                            {weakest?.topic_id === t.topic_id && <span className="badge bad" style={{ marginLeft: 8 }}>Needs work</span>}
+                          </span>
+                          <span className="muted topic-stats">
+                            {t.attempted > 0 ? `${tp}% · ${t.attempted} answered` : 'Not started'} · seen {t.seen}/{t.available}
+                          </span>
+                          <span className={`bar ${barClass(tp)}`}><span style={{ width: `${tp ?? 0}%` }} /></span>
+                        </div>
+                      );
+                    })}
+                    <Link href={`/practice/${g.subject.id}`} className="topic-link">Practise {g.subject.name_en} →</Link>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       <div className="card">
         <div className="card-head">
           <h2>Weak topics</h2>
-          <span className="hint">Flagged after 10 attempted questions below 60% accuracy</span>
+          <span className="hint">Flagged after {MIN_FOR_FLAG} answered questions below {WEAK_BELOW}% accuracy</span>
         </div>
         {weak.length === 0 ? (
           <div className="empty">Nothing flagged yet. Keep practising to build your profile.</div>
         ) : (
           <div style={{ display: 'grid', gap: 14 }}>
             {weak.map((w) => {
-              const pct = Math.round((100 * w.correct) / w.attempted);
+              const p = Math.round((100 * w.correct) / w.attempted);
               return (
-                <div key={w.topics?.name_en}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: '0.92rem' }}>
-                    <span><b>{w.topics?.name_en}</b></span>
-                    <span className="muted">{pct}% over {w.attempted} questions</span>
+                <div key={w.topic_id}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginBottom: 6, fontSize: '0.92rem', flexWrap: 'wrap' }}>
+                    <span><b>{w.name}</b></span>
+                    <span className="muted">{p}% over {w.attempted} questions · <Link href={`/practice/${w.subject_id}`}>Practise this →</Link></span>
                   </div>
-                  <div className="bar bad"><span style={{ width: `${pct}%` }} /></div>
+                  <div className="bar bad"><span style={{ width: `${p}%` }} /></div>
                 </div>
               );
             })}
@@ -107,7 +231,7 @@ export default async function DashboardPage() {
           <h2>Recent tests</h2>
           <Link href="/archive" className="hint">View archive</Link>
         </div>
-        {list.length === 0 ? (
+        {recent.length === 0 ? (
           <div className="empty">
             No submitted tests yet. <Link href="/practice">Start with a topic test</Link>.
           </div>
@@ -117,7 +241,7 @@ export default async function DashboardPage() {
               <tr><th>Date</th><th>Mode</th><th>Score</th><th>Accuracy</th><th /></tr>
             </thead>
             <tbody>
-              {list.map((a) => (
+              {recent.map((a) => (
                 <tr key={a.id}>
                   <td data-label="Date">{a.submitted_at ? formatDateTime(a.submitted_at) : '–'}</td>
                   <td data-label="Mode"><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
