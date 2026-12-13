@@ -1,0 +1,47 @@
+'use server';
+
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+
+export async function signOut() {
+  const supabase = createClient();
+  await supabase.auth.signOut();
+  redirect('/login');
+}
+
+export async function sendMagicLink(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim();
+  if (!email) redirect('/login?error=Enter+your+email');
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: `${siteUrl}/auth/callback` },
+  });
+  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  redirect('/login?sent=1');
+}
+
+export async function startAttempt(formData: FormData) {
+  const track = String(formData.get('track'));
+  const subjectId = String(formData.get('subject_id'));
+  const topicId = String(formData.get('topic_id') ?? '') || null;
+  const mode = String(formData.get('mode'));
+  const count = Number(formData.get('count') ?? 25);
+  const negative = formData.get('negative') === 'on';
+
+  const supabase = createClient();
+  const { data, error } = await supabase.rpc('start_attempt', {
+    p_track: track,
+    p_subject_id: subjectId,
+    p_topic_id: topicId,
+    p_mode: mode,
+    p_count: count,
+    p_negative: negative,
+  });
+  if (error || !data) {
+    redirect(`/practice/${subjectId}?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
+  }
+  redirect(`/test/${data}`);
+}
