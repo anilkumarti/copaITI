@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which Article of the Constitution deals with National Emergency?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Article 356"
+        },
+        {
+          "key": "B",
+          "en": "Article 360"
+        },
+        {
+          "key": "C",
+          "en": "Article 368"
+        },
+        {
+          "key": "D",
+          "en": "Article 352"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Article 352 covers national emergency, 356 President's Rule and 360 financial emergency.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Article abolishes untouchability?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Article 17"
+        },
+        {
+          "key": "B",
+          "en": "Article 15"
+        },
+        {
+          "key": "C",
+          "en": "Article 19"
+        },
+        {
+          "key": "D",
+          "en": "Article 25"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Article 17 abolishes untouchability and forbids its practice.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Schedule of the Constitution lists the recognised languages?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sixth"
+        },
+        {
+          "key": "B",
+          "en": "Eighth"
+        },
+        {
+          "key": "C",
+          "en": "Tenth"
+        },
+        {
+          "key": "D",
+          "en": "Twelfth"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The Eighth Schedule lists 22 languages.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Constitutional Amendment introduced GST?",
+      "options": [
+        {
+          "key": "A",
+          "en": "91st"
+        },
+        {
+          "key": "B",
+          "en": "103rd"
+        },
+        {
+          "key": "C",
+          "en": "101st"
+        },
+        {
+          "key": "D",
+          "en": "42nd"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The 101st Amendment Act, 2016 paved the way for GST.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Who appoints the Chief Justice of India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Prime Minister"
+        },
+        {
+          "key": "B",
+          "en": "Parliament"
+        },
+        {
+          "key": "C",
+          "en": "Law Minister"
+        },
+        {
+          "key": "D",
+          "en": "President"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The President appoints the CJI.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the minimum age to become a member of the Lok Sabha?",
+      "options": [
+        {
+          "key": "A",
+          "en": "25 years"
+        },
+        {
+          "key": "B",
+          "en": "21 years"
+        },
+        {
+          "key": "C",
+          "en": "30 years"
+        },
+        {
+          "key": "D",
+          "en": "35 years"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A candidate for Lok Sabha must be at least 25 years old.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the minimum age to become a member of the Rajya Sabha?",
+      "options": [
+        {
+          "key": "A",
+          "en": "25 years"
+        },
+        {
+          "key": "B",
+          "en": "30 years"
+        },
+        {
+          "key": "C",
+          "en": "35 years"
+        },
+        {
+          "key": "D",
+          "en": "21 years"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Rajya Sabha members must be at least 30.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which House can a Money Bill be introduced?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rajya Sabha only"
+        },
+        {
+          "key": "B",
+          "en": "Either House"
+        },
+        {
+          "key": "C",
+          "en": "Lok Sabha only"
+        },
+        {
+          "key": "D",
+          "en": "Joint sitting"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Money Bills can be introduced only in the Lok Sabha.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the term of a member of the Rajya Sabha?",
+      "options": [
+        {
+          "key": "A",
+          "en": "4 years"
+        },
+        {
+          "key": "B",
+          "en": "5 years"
+        },
+        {
+          "key": "C",
+          "en": "8 years"
+        },
+        {
+          "key": "D",
+          "en": "6 years"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Members serve for six years, with one third retiring every two years.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Article provides for free and compulsory education for children aged 6 to 14?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Article 21A"
+        },
+        {
+          "key": "B",
+          "en": "Article 24"
+        },
+        {
+          "key": "C",
+          "en": "Article 29"
+        },
+        {
+          "key": "D",
+          "en": "Article 45"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Article 21A was added by the 86th Amendment.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

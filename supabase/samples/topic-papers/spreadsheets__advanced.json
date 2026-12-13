@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What does the last argument FALSE mean in =VLOOKUP(A2,B:D,2,FALSE)?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Approximate match"
+        },
+        {
+          "key": "B",
+          "en": "Ignore errors"
+        },
+        {
+          "key": "C",
+          "en": "Sort descending"
+        },
+        {
+          "key": "D",
+          "en": "Exact match"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "FALSE asks for an exact match.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which function can look up a value and return a result from a column to its left?",
+      "options": [
+        {
+          "key": "A",
+          "en": "XLOOKUP"
+        },
+        {
+          "key": "B",
+          "en": "VLOOKUP"
+        },
+        {
+          "key": "C",
+          "en": "HLOOKUP"
+        },
+        {
+          "key": "D",
+          "en": "LOOKUPX"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "XLOOKUP can return from any column, unlike VLOOKUP.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =COUNTIFS(A:A,\">5\",B:B,\"Yes\") count?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rows where A is above 5 or B is Yes"
+        },
+        {
+          "key": "B",
+          "en": "Rows where A is above 5 and B is Yes"
+        },
+        {
+          "key": "C",
+          "en": "Only column A"
+        },
+        {
+          "key": "D",
+          "en": "All rows"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "COUNTIFS counts rows meeting all conditions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which function returns the nth largest value in a range?",
+      "options": [
+        {
+          "key": "A",
+          "en": "BIG"
+        },
+        {
+          "key": "B",
+          "en": "TOP"
+        },
+        {
+          "key": "C",
+          "en": "LARGE"
+        },
+        {
+          "key": "D",
+          "en": "RANK.TOP"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "=LARGE(A1:A10,2) returns the second largest.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If A1:A3 holds 1, 2, 3 and B1:B3 holds 4, 5, 6, what does =SUMPRODUCT(A1:A3,B1:B3) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "15"
+        },
+        {
+          "key": "B",
+          "en": "21"
+        },
+        {
+          "key": "C",
+          "en": "24"
+        },
+        {
+          "key": "D",
+          "en": "32"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "1x4 + 2x5 + 3x6 = 4 + 10 + 18 = 32.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does IFERROR do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Returns a chosen value if a formula gives an error"
+        },
+        {
+          "key": "B",
+          "en": "Hides the formula bar"
+        },
+        {
+          "key": "C",
+          "en": "Locks the cell"
+        },
+        {
+          "key": "D",
+          "en": "Counts errors"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "=IFERROR(formula, value_if_error) replaces errors with a value.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which function removes extra spaces from text?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CLEAN"
+        },
+        {
+          "key": "B",
+          "en": "TRIM"
+        },
+        {
+          "key": "C",
+          "en": "SUBSTITUTE only"
+        },
+        {
+          "key": "D",
+          "en": "STRIP"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "TRIM removes leading, trailing and repeated spaces.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does NETWORKDAYS calculate?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Calendar days"
+        },
+        {
+          "key": "B",
+          "en": "Hours worked"
+        },
+        {
+          "key": "C",
+          "en": "Working days between two dates"
+        },
+        {
+          "key": "D",
+          "en": "Months"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It excludes weekends and optional holidays.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut toggles between showing values and showing formulas?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + F"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + ;"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + Shift + F"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + `"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ctrl + ` (grave accent) shows formulas.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What should you do after the source data of a PivotTable changes?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Refresh the PivotTable"
+        },
+        {
+          "key": "B",
+          "en": "Delete it"
+        },
+        {
+          "key": "C",
+          "en": "Re-sort it"
+        },
+        {
+          "key": "D",
+          "en": "Nothing, it updates itself always"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A PivotTable must be refreshed to show new data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

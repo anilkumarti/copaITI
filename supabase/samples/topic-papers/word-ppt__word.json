@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which shortcut copies the formatting of selected text so it can be pasted onto other text?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + Alt + C"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + Shift + F"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + Shift + C"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + Shift + P"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Ctrl + Shift + C copies formatting and Ctrl + Shift + V pastes it.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut inserts a page break in Word?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Shift + Enter"
+        },
+        {
+          "key": "B",
+          "en": "Alt + Enter"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + Tab"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + Enter"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ctrl + Enter starts a new page.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which feature shows the differences between two versions of a document?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Compare"
+        },
+        {
+          "key": "B",
+          "en": "Mail Merge"
+        },
+        {
+          "key": "C",
+          "en": "Macros"
+        },
+        {
+          "key": "D",
+          "en": "Styles"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Compare is on the Review tab.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which key updates a selected field such as a table of contents?",
+      "options": [
+        {
+          "key": "A",
+          "en": "F5"
+        },
+        {
+          "key": "B",
+          "en": "F9"
+        },
+        {
+          "key": "C",
+          "en": "F7"
+        },
+        {
+          "key": "D",
+          "en": "F12"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "F9 updates fields in Word.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which type of section break starts the new section on the next page?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Continuous"
+        },
+        {
+          "key": "B",
+          "en": "Even Page only"
+        },
+        {
+          "key": "C",
+          "en": "Next Page"
+        },
+        {
+          "key": "D",
+          "en": "Column"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A Next Page section break starts the following section on a new page.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which feature stops others from changing parts of a document?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Track Changes"
+        },
+        {
+          "key": "B",
+          "en": "Thesaurus"
+        },
+        {
+          "key": "C",
+          "en": "Word Count"
+        },
+        {
+          "key": "D",
+          "en": "Restrict Editing"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Restrict Editing limits formatting or editing.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut opens Find and Replace with the Replace tab active?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + H"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + F"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + G"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + J"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Ctrl + H opens Replace. Ctrl + F opens Navigation or Find.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In Word, reusable blocks of content such as a standard address are stored in what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Clipboard only"
+        },
+        {
+          "key": "B",
+          "en": "Quick Parts or Building Blocks"
+        },
+        {
+          "key": "C",
+          "en": "Format Painter"
+        },
+        {
+          "key": "D",
+          "en": "Footnotes"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Quick Parts stores reusable text and fields.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which file extension does a Word document containing macros use?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".docx"
+        },
+        {
+          "key": "B",
+          "en": ".dotx"
+        },
+        {
+          "key": "C",
+          "en": ".docm"
+        },
+        {
+          "key": "D",
+          "en": ".rtf"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": ".docm is a macro-enabled document.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which tab contains Spelling and Grammar?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Home"
+        },
+        {
+          "key": "B",
+          "en": "View"
+        },
+        {
+          "key": "C",
+          "en": "Insert"
+        },
+        {
+          "key": "D",
+          "en": "Review"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Proofing tools are on the Review tab.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

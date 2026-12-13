@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which constraint prevents duplicate values in a column but allows NULL?",
+      "options": [
+        {
+          "key": "A",
+          "en": "UNIQUE"
+        },
+        {
+          "key": "B",
+          "en": "PRIMARY KEY"
+        },
+        {
+          "key": "C",
+          "en": "NOT NULL"
+        },
+        {
+          "key": "D",
+          "en": "CHECK"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "UNIQUE allows NULL values in MySQL, unlike PRIMARY KEY.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the purpose of a FOREIGN KEY?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Speed up sorting"
+        },
+        {
+          "key": "B",
+          "en": "Link a column to the primary key of another table"
+        },
+        {
+          "key": "C",
+          "en": "Encrypt data"
+        },
+        {
+          "key": "D",
+          "en": "Delete duplicates"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A foreign key enforces referential integrity.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does AUTO_INCREMENT do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Increases table size"
+        },
+        {
+          "key": "B",
+          "en": "Adds a row to the table daily"
+        },
+        {
+          "key": "C",
+          "en": "Generates the next number automatically for a column"
+        },
+        {
+          "key": "D",
+          "en": "Locks the table"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It supplies sequential values for new rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which statement removes all rows and resets the AUTO_INCREMENT counter?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DELETE"
+        },
+        {
+          "key": "B",
+          "en": "DROP ROW"
+        },
+        {
+          "key": "C",
+          "en": "CLEAR"
+        },
+        {
+          "key": "D",
+          "en": "TRUNCATE TABLE"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "TRUNCATE empties the table and resets the counter.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which statement adds a new column to an existing table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ALTER TABLE ... ADD COLUMN"
+        },
+        {
+          "key": "B",
+          "en": "UPDATE TABLE"
+        },
+        {
+          "key": "C",
+          "en": "MODIFY TABLE"
+        },
+        {
+          "key": "D",
+          "en": "INSERT COLUMN"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ALTER TABLE changes the structure of a table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does ON DELETE CASCADE do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Blocks the delete"
+        },
+        {
+          "key": "B",
+          "en": "Deletes matching child rows when the parent row is deleted"
+        },
+        {
+          "key": "C",
+          "en": "Sets the parent to NULL"
+        },
+        {
+          "key": "D",
+          "en": "Copies the row"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The delete cascades to related child rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command makes the changes of a transaction permanent?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SAVE"
+        },
+        {
+          "key": "B",
+          "en": "END"
+        },
+        {
+          "key": "C",
+          "en": "COMMIT"
+        },
+        {
+          "key": "D",
+          "en": "APPLY"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "COMMIT saves the transaction.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command cancels the uncommitted changes of a transaction?",
+      "options": [
+        {
+          "key": "A",
+          "en": "UNDO"
+        },
+        {
+          "key": "B",
+          "en": "CANCEL"
+        },
+        {
+          "key": "C",
+          "en": "REVERT"
+        },
+        {
+          "key": "D",
+          "en": "ROLLBACK"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "ROLLBACK returns to the state at the start of the transaction.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which statement creates an index on a column?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CREATE INDEX"
+        },
+        {
+          "key": "B",
+          "en": "ADD INDEX TABLE"
+        },
+        {
+          "key": "C",
+          "en": "MAKE INDEX"
+        },
+        {
+          "key": "D",
+          "en": "NEW INDEX"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "CREATE INDEX name ON table(column) speeds up searches.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How many primary keys can a table have?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Two"
+        },
+        {
+          "key": "B",
+          "en": "One, which may use several columns"
+        },
+        {
+          "key": "C",
+          "en": "Any number"
+        },
+        {
+          "key": "D",
+          "en": "None"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A table has one primary key, which can be composite.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

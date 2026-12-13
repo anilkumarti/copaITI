@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which values does for i in range(1, 10, 3) give?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1, 4, 7, 10"
+        },
+        {
+          "key": "B",
+          "en": "1, 4, 7"
+        },
+        {
+          "key": "C",
+          "en": "1, 3, 6, 9"
+        },
+        {
+          "key": "D",
+          "en": "3, 6, 9"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The loop steps by 3 from 1 and stops before 10.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does list(range(5, 0, -2)) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "[5, 3, 1, -1]"
+        },
+        {
+          "key": "B",
+          "en": "[4, 2]"
+        },
+        {
+          "key": "C",
+          "en": "[5, 3, 1]"
+        },
+        {
+          "key": "D",
+          "en": "[5, 4, 3]"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The step is -2 and the stop value 0 is excluded.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does lambda x: x * 2 create?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A list"
+        },
+        {
+          "key": "B",
+          "en": "A loop"
+        },
+        {
+          "key": "C",
+          "en": "A class"
+        },
+        {
+          "key": "D",
+          "en": "An anonymous function"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A lambda is a small unnamed function.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "For def f(a, b=2): return a + b, what does f(1) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3"
+        },
+        {
+          "key": "B",
+          "en": "1"
+        },
+        {
+          "key": "C",
+          "en": "2"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "b takes its default value of 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "For def f(*args): return len(args), what does f(1, 2, 3) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1"
+        },
+        {
+          "key": "B",
+          "en": "3"
+        },
+        {
+          "key": "C",
+          "en": "6"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "*args collects the extra arguments into a tuple.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does a Python function return if it has no return statement?",
+      "options": [
+        {
+          "key": "A",
+          "en": "0"
+        },
+        {
+          "key": "B",
+          "en": "An empty string"
+        },
+        {
+          "key": "C",
+          "en": "None"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It returns None.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does [x * x for x in range(4)] produce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "[1, 4, 9, 16]"
+        },
+        {
+          "key": "B",
+          "en": "[0, 1, 2, 3]"
+        },
+        {
+          "key": "C",
+          "en": "[0, 2, 4, 6]"
+        },
+        {
+          "key": "D",
+          "en": "[0, 1, 4, 9]"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The squares of 0, 1, 2 and 3.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which exception is raised by 1 / 0?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ZeroDivisionError"
+        },
+        {
+          "key": "B",
+          "en": "ValueError"
+        },
+        {
+          "key": "C",
+          "en": "ArithmeticValue"
+        },
+        {
+          "key": "D",
+          "en": "TypeError"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Dividing by zero raises ZeroDivisionError.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "After for i in range(3): pass, what is the value of i?",
+      "options": [
+        {
+          "key": "A",
+          "en": "0"
+        },
+        {
+          "key": "B",
+          "en": "2"
+        },
+        {
+          "key": "C",
+          "en": "3"
+        },
+        {
+          "key": "D",
+          "en": "It is not defined"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The loop variable keeps its last value, which is 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is x after x = 0 and a while loop that adds 1 while x < 3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "2"
+        },
+        {
+          "key": "B",
+          "en": "4"
+        },
+        {
+          "key": "C",
+          "en": "3"
+        },
+        {
+          "key": "D",
+          "en": "0"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The loop stops when x reaches 3.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What is the binary form of the decimal number 10?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1000"
+        },
+        {
+          "key": "B",
+          "en": "1100"
+        },
+        {
+          "key": "C",
+          "en": "1010"
+        },
+        {
+          "key": "D",
+          "en": "1001"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "10 = 8 + 2, which is 1010.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the decimal value of the binary number 1101?",
+      "options": [
+        {
+          "key": "A",
+          "en": "11"
+        },
+        {
+          "key": "B",
+          "en": "12"
+        },
+        {
+          "key": "C",
+          "en": "15"
+        },
+        {
+          "key": "D",
+          "en": "13"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "8 + 4 + 1 = 13.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which is the fastest type of memory in a computer?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Processor registers"
+        },
+        {
+          "key": "B",
+          "en": "Hard disk"
+        },
+        {
+          "key": "C",
+          "en": "RAM"
+        },
+        {
+          "key": "D",
+          "en": "DVD"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Registers are inside the CPU and are the fastest.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which of these is a database management system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Windows"
+        },
+        {
+          "key": "B",
+          "en": "MySQL"
+        },
+        {
+          "key": "C",
+          "en": "Photoshop"
+        },
+        {
+          "key": "D",
+          "en": "Notepad"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "MySQL is a relational DBMS.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How many megabytes are there in 1 gigabyte in the binary measurement?",
+      "options": [
+        {
+          "key": "A",
+          "en": "100"
+        },
+        {
+          "key": "B",
+          "en": "512"
+        },
+        {
+          "key": "C",
+          "en": "1024"
+        },
+        {
+          "key": "D",
+          "en": "1000"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "1 GB = 1024 MB.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which image format uses lossless compression?",
+      "options": [
+        {
+          "key": "A",
+          "en": "JPEG"
+        },
+        {
+          "key": "B",
+          "en": "MP3"
+        },
+        {
+          "key": "C",
+          "en": "MPEG"
+        },
+        {
+          "key": "D",
+          "en": "PNG"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "PNG keeps all the image data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does ASCII stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "American Standard Code for Information Interchange"
+        },
+        {
+          "key": "B",
+          "en": "Advanced System Code for Internet Information"
+        },
+        {
+          "key": "C",
+          "en": "American Symbolic Computer Interface"
+        },
+        {
+          "key": "D",
+          "en": "Automatic Standard Code for Information"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ASCII is a character encoding standard.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the base of the hexadecimal number system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "8"
+        },
+        {
+          "key": "B",
+          "en": "16"
+        },
+        {
+          "key": "C",
+          "en": "10"
+        },
+        {
+          "key": "D",
+          "en": "32"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Hexadecimal uses sixteen symbols, 0 to 9 and A to F.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which logic gate gives an output of 1 only when both inputs are 1?",
+      "options": [
+        {
+          "key": "A",
+          "en": "OR"
+        },
+        {
+          "key": "B",
+          "en": "NOT"
+        },
+        {
+          "key": "C",
+          "en": "AND"
+        },
+        {
+          "key": "D",
+          "en": "XOR"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The AND gate outputs 1 only if both inputs are 1.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which language can the processor execute directly?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Python"
+        },
+        {
+          "key": "B",
+          "en": "Java"
+        },
+        {
+          "key": "C",
+          "en": "SQL"
+        },
+        {
+          "key": "D",
+          "en": "Machine language"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The processor executes machine code.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

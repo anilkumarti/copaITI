@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which SDLC model repeats loops that include risk analysis?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Waterfall"
+        },
+        {
+          "key": "B",
+          "en": "V-model"
+        },
+        {
+          "key": "C",
+          "en": "Spiral"
+        },
+        {
+          "key": "D",
+          "en": "Big bang"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The Spiral model adds risk analysis in each iteration.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In Scrum, what is a Sprint?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A bug"
+        },
+        {
+          "key": "B",
+          "en": "A meeting room"
+        },
+        {
+          "key": "C",
+          "en": "A document"
+        },
+        {
+          "key": "D",
+          "en": "A short fixed-length period in which work is completed"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Sprints usually last one to four weeks.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In the V-model, each development phase is matched with what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A testing phase"
+        },
+        {
+          "key": "B",
+          "en": "A hardware part"
+        },
+        {
+          "key": "C",
+          "en": "A budget"
+        },
+        {
+          "key": "D",
+          "en": "A user"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The V-model pairs requirements with acceptance testing, design with system testing and so on.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does black box testing examine?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Internal code paths"
+        },
+        {
+          "key": "B",
+          "en": "Behaviour without looking at the internal code"
+        },
+        {
+          "key": "C",
+          "en": "Hardware"
+        },
+        {
+          "key": "D",
+          "en": "Network cables"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Testers check inputs and outputs only.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does white box testing examine?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Only the user interface"
+        },
+        {
+          "key": "B",
+          "en": "Only the database"
+        },
+        {
+          "key": "C",
+          "en": "The internal logic and code structure"
+        },
+        {
+          "key": "D",
+          "en": "Nothing"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Testers use knowledge of the code.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is regression testing meant to confirm?",
+      "options": [
+        {
+          "key": "A",
+          "en": "That the code compiles"
+        },
+        {
+          "key": "B",
+          "en": "That the user is happy"
+        },
+        {
+          "key": "C",
+          "en": "That the budget is met"
+        },
+        {
+          "key": "D",
+          "en": "That new changes have not broken existing features"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Regression tests re-check earlier functionality.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Who owns and orders the product backlog in Scrum?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Product Owner"
+        },
+        {
+          "key": "B",
+          "en": "Tester"
+        },
+        {
+          "key": "C",
+          "en": "Customer support"
+        },
+        {
+          "key": "D",
+          "en": "Network admin"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The Product Owner prioritises the backlog.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Alpha testing is usually carried out by whom?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The general public"
+        },
+        {
+          "key": "B",
+          "en": "Internal staff at the developer's site"
+        },
+        {
+          "key": "C",
+          "en": "Customers at home"
+        },
+        {
+          "key": "D",
+          "en": "Competitors"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Alpha testing is internal, and beta testing involves outside users.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Beta testing is carried out by whom?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Only developers"
+        },
+        {
+          "key": "B",
+          "en": "Only managers"
+        },
+        {
+          "key": "C",
+          "en": "Real users in their own environment before the final release"
+        },
+        {
+          "key": "D",
+          "en": "Nobody"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Beta testers give feedback from real use.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which tool is widely used for version control?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Paint"
+        },
+        {
+          "key": "B",
+          "en": "Calculator"
+        },
+        {
+          "key": "C",
+          "en": "Notepad"
+        },
+        {
+          "key": "D",
+          "en": "Git"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Git tracks changes to source code.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

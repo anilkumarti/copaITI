@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which Power Query operation stacks the rows of two tables that have the same columns?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Merge"
+        },
+        {
+          "key": "B",
+          "en": "Pivot"
+        },
+        {
+          "key": "C",
+          "en": "Append"
+        },
+        {
+          "key": "D",
+          "en": "Transpose"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Append adds rows from one query to another.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Power Query operation works like a join between two tables?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Append"
+        },
+        {
+          "key": "B",
+          "en": "Group By"
+        },
+        {
+          "key": "C",
+          "en": "Split"
+        },
+        {
+          "key": "D",
+          "en": "Merge"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Merge Queries joins tables on matching columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which relationship type is the most common in a Power BI data model?",
+      "options": [
+        {
+          "key": "A",
+          "en": "One-to-many"
+        },
+        {
+          "key": "B",
+          "en": "Many-to-many"
+        },
+        {
+          "key": "C",
+          "en": "One-to-one"
+        },
+        {
+          "key": "D",
+          "en": "None"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A dimension table relates to many rows of a fact table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which DAX function changes the filter context of a calculation?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SUM"
+        },
+        {
+          "key": "B",
+          "en": "CALCULATE"
+        },
+        {
+          "key": "C",
+          "en": "COUNT"
+        },
+        {
+          "key": "D",
+          "en": "ROUND"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "CALCULATE evaluates an expression under modified filters.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Power BI feature lets users type a question in plain language to get a visual?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Drillthrough"
+        },
+        {
+          "key": "B",
+          "en": "Bookmarks"
+        },
+        {
+          "key": "C",
+          "en": "Q&A"
+        },
+        {
+          "key": "D",
+          "en": "Themes"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Q&A answers natural language questions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A DAX measure is calculated when?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Once when data loads, stored in the table"
+        },
+        {
+          "key": "B",
+          "en": "Only at midnight"
+        },
+        {
+          "key": "C",
+          "en": "Never"
+        },
+        {
+          "key": "D",
+          "en": "At query time, in the context of the visual"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Measures are evaluated dynamically, unlike calculated columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Power Query command turns values from one column into several columns?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Pivot Column"
+        },
+        {
+          "key": "B",
+          "en": "Unpivot"
+        },
+        {
+          "key": "C",
+          "en": "Merge"
+        },
+        {
+          "key": "D",
+          "en": "Append"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Pivot Column spreads values into new columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does DirectQuery mode do in Power BI?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Copies all data into the file"
+        },
+        {
+          "key": "B",
+          "en": "Sends queries to the source each time rather than importing data"
+        },
+        {
+          "key": "C",
+          "en": "Exports to Excel"
+        },
+        {
+          "key": "D",
+          "en": "Deletes the source"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "DirectQuery keeps data in the source and queries it live.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which file type is a Power BI template?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".pbix"
+        },
+        {
+          "key": "B",
+          "en": ".pbip only"
+        },
+        {
+          "key": "C",
+          "en": ".pbit"
+        },
+        {
+          "key": "D",
+          "en": ".xlsx"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": ".pbit is a Power BI template file.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Where does Power Query list the transformations in the order they run?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Field list"
+        },
+        {
+          "key": "B",
+          "en": "Format pane"
+        },
+        {
+          "key": "C",
+          "en": "Navigator"
+        },
+        {
+          "key": "D",
+          "en": "Applied Steps"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Applied Steps pane records each step in order.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

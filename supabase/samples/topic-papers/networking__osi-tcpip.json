@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which OSI layer handles encryption, compression and data format conversion?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Session"
+        },
+        {
+          "key": "B",
+          "en": "Transport"
+        },
+        {
+          "key": "C",
+          "en": "Application"
+        },
+        {
+          "key": "D",
+          "en": "Presentation"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Presentation layer translates and encrypts data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which OSI layer sets up and maintains sessions between applications?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Session"
+        },
+        {
+          "key": "B",
+          "en": "Network"
+        },
+        {
+          "key": "C",
+          "en": "Data Link"
+        },
+        {
+          "key": "D",
+          "en": "Physical"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The Session layer manages dialogue between applications.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How is the subnet mask 255.255.255.0 written in CIDR notation?",
+      "options": [
+        {
+          "key": "A",
+          "en": "/8"
+        },
+        {
+          "key": "B",
+          "en": "/24"
+        },
+        {
+          "key": "C",
+          "en": "/16"
+        },
+        {
+          "key": "D",
+          "en": "/32"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Three full octets mean 24 network bits.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which class does the address 192.168.1.1 belong to?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Class A"
+        },
+        {
+          "key": "B",
+          "en": "Class B"
+        },
+        {
+          "key": "C",
+          "en": "Class C"
+        },
+        {
+          "key": "D",
+          "en": "Class D"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Addresses from 192 to 223 in the first octet are Class C.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which class does the address 10.0.0.1 belong to?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Class B"
+        },
+        {
+          "key": "B",
+          "en": "Class C"
+        },
+        {
+          "key": "C",
+          "en": "Class E"
+        },
+        {
+          "key": "D",
+          "en": "Class A"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The first octet 1 to 126 is Class A.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which protocol maps an IP address to a MAC address on a LAN?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ARP"
+        },
+        {
+          "key": "B",
+          "en": "DNS"
+        },
+        {
+          "key": "C",
+          "en": "DHCP"
+        },
+        {
+          "key": "D",
+          "en": "ICMP"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "ARP resolves IP addresses to hardware addresses.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How many usable host addresses does a /24 network provide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "256"
+        },
+        {
+          "key": "B",
+          "en": "254"
+        },
+        {
+          "key": "C",
+          "en": "255"
+        },
+        {
+          "key": "D",
+          "en": "252"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "256 addresses minus the network and broadcast addresses leaves 254.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which transport protocol do ordinary DNS queries mostly use?",
+      "options": [
+        {
+          "key": "A",
+          "en": "TCP"
+        },
+        {
+          "key": "B",
+          "en": "ICMP"
+        },
+        {
+          "key": "C",
+          "en": "UDP"
+        },
+        {
+          "key": "D",
+          "en": "ARP"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "DNS queries normally use UDP port 53.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which port does SSH use by default?",
+      "options": [
+        {
+          "key": "A",
+          "en": "21"
+        },
+        {
+          "key": "B",
+          "en": "23"
+        },
+        {
+          "key": "C",
+          "en": "25"
+        },
+        {
+          "key": "D",
+          "en": "22"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "SSH uses port 22, Telnet uses 23 and FTP uses 21.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which protocol gives secure remote login to a computer?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SSH"
+        },
+        {
+          "key": "B",
+          "en": "Telnet"
+        },
+        {
+          "key": "C",
+          "en": "FTP"
+        },
+        {
+          "key": "D",
+          "en": "HTTP"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "SSH encrypts the session, while Telnet sends data in plain text.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

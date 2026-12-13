@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which command gives the owner read, write and execute, the group read and execute, and others no access?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chmod 750"
+        },
+        {
+          "key": "B",
+          "en": "chmod 755"
+        },
+        {
+          "key": "C",
+          "en": "chmod 640"
+        },
+        {
+          "key": "D",
+          "en": "chmod 700"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "7 is rwx, 5 is r-x and 0 is none, so 750 gives rwxr-x---.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does chmod 644 file give the owner?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Read, write and execute"
+        },
+        {
+          "key": "B",
+          "en": "Read and write"
+        },
+        {
+          "key": "C",
+          "en": "Read only"
+        },
+        {
+          "key": "D",
+          "en": "No access"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "6 means read and write (4 + 2).",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows free and used space on mounted file systems in readable units?",
+      "options": [
+        {
+          "key": "A",
+          "en": "du -s"
+        },
+        {
+          "key": "B",
+          "en": "free"
+        },
+        {
+          "key": "C",
+          "en": "df -h"
+        },
+        {
+          "key": "D",
+          "en": "ls -l"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "df -h reports file system usage in human-readable sizes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows the total size of a directory in readable form?",
+      "options": [
+        {
+          "key": "A",
+          "en": "df"
+        },
+        {
+          "key": "B",
+          "en": "ls -s"
+        },
+        {
+          "key": "C",
+          "en": "wc -c"
+        },
+        {
+          "key": "D",
+          "en": "du -sh"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "du -sh prints a summary of disk usage.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which file stores the basic details of user accounts in Linux?",
+      "options": [
+        {
+          "key": "A",
+          "en": "/etc/passwd"
+        },
+        {
+          "key": "B",
+          "en": "/etc/hosts"
+        },
+        {
+          "key": "C",
+          "en": "/var/log/messages"
+        },
+        {
+          "key": "D",
+          "en": "/boot/grub"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "/etc/passwd lists accounts, with password hashes kept in /etc/shadow.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command changes the owner of a file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chmod"
+        },
+        {
+          "key": "B",
+          "en": "chown"
+        },
+        {
+          "key": "C",
+          "en": "chgrp only"
+        },
+        {
+          "key": "D",
+          "en": "usermod"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "chown user file changes the owner.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows the last lines of a file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "end"
+        },
+        {
+          "key": "B",
+          "en": "last"
+        },
+        {
+          "key": "C",
+          "en": "tail"
+        },
+        {
+          "key": "D",
+          "en": "bottom"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "tail shows the last 10 lines by default.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command creates a symbolic link?",
+      "options": [
+        {
+          "key": "A",
+          "en": "link -s"
+        },
+        {
+          "key": "B",
+          "en": "mklink"
+        },
+        {
+          "key": "C",
+          "en": "sym"
+        },
+        {
+          "key": "D",
+          "en": "ln -s"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "ln -s target linkname creates a symbolic link.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which directory holds device files in Linux?",
+      "options": [
+        {
+          "key": "A",
+          "en": "/dev"
+        },
+        {
+          "key": "B",
+          "en": "/etc"
+        },
+        {
+          "key": "C",
+          "en": "/bin"
+        },
+        {
+          "key": "D",
+          "en": "/usr"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Devices appear as files under /dev.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows the kernel version and system information?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ver"
+        },
+        {
+          "key": "B",
+          "en": "uname -a"
+        },
+        {
+          "key": "C",
+          "en": "sysinfo"
+        },
+        {
+          "key": "D",
+          "en": "os"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "uname -a prints the kernel name, version and architecture.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

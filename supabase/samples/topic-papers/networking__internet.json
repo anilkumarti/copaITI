@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which port does HTTPS use by default?",
+      "options": [
+        {
+          "key": "A",
+          "en": "80"
+        },
+        {
+          "key": "B",
+          "en": "443"
+        },
+        {
+          "key": "C",
+          "en": "8080"
+        },
+        {
+          "key": "D",
+          "en": "25"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "HTTPS uses TCP port 443.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which DNS record maps a domain name to an IPv4 address?",
+      "options": [
+        {
+          "key": "A",
+          "en": "MX"
+        },
+        {
+          "key": "B",
+          "en": "CNAME"
+        },
+        {
+          "key": "C",
+          "en": "A"
+        },
+        {
+          "key": "D",
+          "en": "TXT"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "An A record holds an IPv4 address. AAAA holds IPv6.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which protocol lets you read mail while keeping it on the server for several devices?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SMTP"
+        },
+        {
+          "key": "B",
+          "en": "POP3"
+        },
+        {
+          "key": "C",
+          "en": "FTP"
+        },
+        {
+          "key": "D",
+          "en": "IMAP"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "IMAP syncs mail across devices.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does Bcc do in an email?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Hides the recipients from other recipients"
+        },
+        {
+          "key": "B",
+          "en": "Encrypts the mail"
+        },
+        {
+          "key": "C",
+          "en": "Adds an attachment"
+        },
+        {
+          "key": "D",
+          "en": "Marks it urgent"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Blind carbon copy recipients are not shown to others.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which HTTP status code means the page was not found?",
+      "options": [
+        {
+          "key": "A",
+          "en": "200"
+        },
+        {
+          "key": "B",
+          "en": "404"
+        },
+        {
+          "key": "C",
+          "en": "301"
+        },
+        {
+          "key": "D",
+          "en": "500"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "404 means Not Found.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does HTTP status code 301 mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Success"
+        },
+        {
+          "key": "B",
+          "en": "Server error"
+        },
+        {
+          "key": "C",
+          "en": "Moved permanently"
+        },
+        {
+          "key": "D",
+          "en": "Unauthorised"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "301 tells the browser the page has a new permanent address.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a cookie?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A virus"
+        },
+        {
+          "key": "B",
+          "en": "A type of browser"
+        },
+        {
+          "key": "C",
+          "en": "A search result"
+        },
+        {
+          "key": "D",
+          "en": "A small piece of data a website stores in the browser"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Cookies keep information such as login sessions.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which HTTP method is normally used to send form data in the request body?",
+      "options": [
+        {
+          "key": "A",
+          "en": "POST"
+        },
+        {
+          "key": "B",
+          "en": "GET"
+        },
+        {
+          "key": "C",
+          "en": "HEAD"
+        },
+        {
+          "key": "D",
+          "en": "TRACE"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "POST sends data in the body, while GET puts it in the URL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which top-level domain is traditionally used by non-profit organisations?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".com"
+        },
+        {
+          "key": "B",
+          "en": ".org"
+        },
+        {
+          "key": "C",
+          "en": ".edu"
+        },
+        {
+          "key": "D",
+          "en": ".gov"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": ".org is commonly used by non-profit organisations.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which protocol transfers files securely over SSH?",
+      "options": [
+        {
+          "key": "A",
+          "en": "TFTP"
+        },
+        {
+          "key": "B",
+          "en": "HTTP"
+        },
+        {
+          "key": "C",
+          "en": "SFTP"
+        },
+        {
+          "key": "D",
+          "en": "SNMP"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "SFTP runs over SSH and encrypts the transfer.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

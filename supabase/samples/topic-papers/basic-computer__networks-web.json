@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which network topology is used by most modern office LANs?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Bus"
+        },
+        {
+          "key": "B",
+          "en": "Star"
+        },
+        {
+          "key": "C",
+          "en": "Ring"
+        },
+        {
+          "key": "D",
+          "en": "Hybrid only"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Most LANs connect devices to a central switch in a star layout.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which port number does DNS use?",
+      "options": [
+        {
+          "key": "A",
+          "en": "21"
+        },
+        {
+          "key": "B",
+          "en": "80"
+        },
+        {
+          "key": "C",
+          "en": "53"
+        },
+        {
+          "key": "D",
+          "en": "110"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "DNS works on port 53.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which protocol is used to transfer web pages?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FTP"
+        },
+        {
+          "key": "B",
+          "en": "SMTP"
+        },
+        {
+          "key": "C",
+          "en": "SNMP"
+        },
+        {
+          "key": "D",
+          "en": "HTTP"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "HTTP is the protocol of the web.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In https://www.example.com/page.html, which part is the domain name?",
+      "options": [
+        {
+          "key": "A",
+          "en": "www.example.com"
+        },
+        {
+          "key": "B",
+          "en": "https"
+        },
+        {
+          "key": "C",
+          "en": "/page.html"
+        },
+        {
+          "key": "D",
+          "en": "page"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The domain name is www.example.com, and /page.html is the path.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which of these is a private IP address?",
+      "options": [
+        {
+          "key": "A",
+          "en": "8.8.8.8"
+        },
+        {
+          "key": "B",
+          "en": "192.168.0.5"
+        },
+        {
+          "key": "C",
+          "en": "202.54.1.1"
+        },
+        {
+          "key": "D",
+          "en": "142.250.1.1"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "192.168.x.x is reserved for private networks.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Wi-Fi security option is the strongest of these?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Open"
+        },
+        {
+          "key": "B",
+          "en": "WEP"
+        },
+        {
+          "key": "C",
+          "en": "WPA3"
+        },
+        {
+          "key": "D",
+          "en": "WPA2"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "WPA3 is the newest and strongest of these standards.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the browser cache do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Blocks adverts"
+        },
+        {
+          "key": "B",
+          "en": "Deletes cookies"
+        },
+        {
+          "key": "C",
+          "en": "Encrypts emails"
+        },
+        {
+          "key": "D",
+          "en": "Stores copies of pages and files to load sites faster"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Cached content avoids downloading the same files again.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a hyperlink?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A clickable reference that jumps to another page or resource"
+        },
+        {
+          "key": "B",
+          "en": "A virus"
+        },
+        {
+          "key": "C",
+          "en": "A type of cable"
+        },
+        {
+          "key": "D",
+          "en": "A file format"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Hyperlinks connect web pages.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does private or incognito browsing mainly do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Makes you anonymous to websites"
+        },
+        {
+          "key": "B",
+          "en": "Does not save browsing history on that device"
+        },
+        {
+          "key": "C",
+          "en": "Blocks all tracking"
+        },
+        {
+          "key": "D",
+          "en": "Speeds up the internet"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "It stops history and cookies from being kept locally, but sites and networks can still see activity.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the HTTPS padlock tell you?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The site is always safe"
+        },
+        {
+          "key": "B",
+          "en": "The site is government-owned"
+        },
+        {
+          "key": "C",
+          "en": "The connection between your browser and the site is encrypted"
+        },
+        {
+          "key": "D",
+          "en": "The page has no adverts"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "HTTPS encrypts the connection, but it does not prove that the site itself is trustworthy.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

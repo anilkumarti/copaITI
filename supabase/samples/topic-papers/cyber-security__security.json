@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which attack inserts malicious SQL statements through input fields?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Phishing"
+        },
+        {
+          "key": "B",
+          "en": "SQL injection"
+        },
+        {
+          "key": "C",
+          "en": "Spoofing"
+        },
+        {
+          "key": "D",
+          "en": "Sniffing"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "SQL injection abuses unsanitised input to run database commands.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does XSS stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Extra Secure System"
+        },
+        {
+          "key": "B",
+          "en": "XML Server Script"
+        },
+        {
+          "key": "C",
+          "en": "Cross-Site Scripting"
+        },
+        {
+          "key": "D",
+          "en": "Cross-System Security"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "XSS injects script into pages viewed by other users.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In a man-in-the-middle attack, what does the attacker do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Floods a server"
+        },
+        {
+          "key": "B",
+          "en": "Deletes backups"
+        },
+        {
+          "key": "C",
+          "en": "Prints documents"
+        },
+        {
+          "key": "D",
+          "en": "Secretly intercepts communication between two parties"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The attacker sits between sender and receiver.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which type of encryption uses a pair of public and private keys?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Asymmetric"
+        },
+        {
+          "key": "B",
+          "en": "Symmetric"
+        },
+        {
+          "key": "C",
+          "en": "Hashing"
+        },
+        {
+          "key": "D",
+          "en": "Encoding"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Asymmetric (public-key) encryption uses two related keys.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which property best describes a cryptographic hash function?",
+      "options": [
+        {
+          "key": "A",
+          "en": "It can be reversed easily"
+        },
+        {
+          "key": "B",
+          "en": "It is a one-way function"
+        },
+        {
+          "key": "C",
+          "en": "It needs two keys"
+        },
+        {
+          "key": "D",
+          "en": "It compresses video"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A hash cannot practically be turned back into the original data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the main purpose of a VPN?",
+      "options": [
+        {
+          "key": "A",
+          "en": "To speed up downloads"
+        },
+        {
+          "key": "B",
+          "en": "To scan for viruses"
+        },
+        {
+          "key": "C",
+          "en": "To create an encrypted tunnel over a public network"
+        },
+        {
+          "key": "D",
+          "en": "To store files"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A VPN protects traffic and hides the user's address.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a zero-day vulnerability?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A flaw fixed on the first day"
+        },
+        {
+          "key": "B",
+          "en": "A free software"
+        },
+        {
+          "key": "C",
+          "en": "A virus that lasts one day"
+        },
+        {
+          "key": "D",
+          "en": "A flaw unknown to the vendor with no fix yet"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Attackers can exploit it before a patch exists.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a brute-force attack?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Trying many passwords or keys until one works"
+        },
+        {
+          "key": "B",
+          "en": "Stealing a laptop"
+        },
+        {
+          "key": "C",
+          "en": "Sending spam"
+        },
+        {
+          "key": "D",
+          "en": "Copying a website"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Brute force tries all possible combinations.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What do the letters in the CIA triad stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Control, Identity, Access"
+        },
+        {
+          "key": "B",
+          "en": "Confidentiality, Integrity, Availability"
+        },
+        {
+          "key": "C",
+          "en": "Code, Internet, Audit"
+        },
+        {
+          "key": "D",
+          "en": "Cipher, Input, Authentication"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "These are the three core goals of information security.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does salting a password mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Encrypting it twice"
+        },
+        {
+          "key": "B",
+          "en": "Writing it down"
+        },
+        {
+          "key": "C",
+          "en": "Adding random data before hashing it"
+        },
+        {
+          "key": "D",
+          "en": "Sending it by email"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A salt makes identical passwords hash differently.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

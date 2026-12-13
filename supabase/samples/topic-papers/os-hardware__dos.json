@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which dir switch lists files in a wide format with several names per line?",
+      "options": [
+        {
+          "key": "A",
+          "en": "dir /p"
+        },
+        {
+          "key": "B",
+          "en": "dir /s"
+        },
+        {
+          "key": "C",
+          "en": "dir /w"
+        },
+        {
+          "key": "D",
+          "en": "dir /b"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "dir /w shows a wide listing, /p pauses after each screen.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which dir switch lists only file names with no headings or summary?",
+      "options": [
+        {
+          "key": "A",
+          "en": "/s"
+        },
+        {
+          "key": "B",
+          "en": "/a"
+        },
+        {
+          "key": "C",
+          "en": "/o"
+        },
+        {
+          "key": "D",
+          "en": "/b"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "dir /b gives a bare list, useful in scripts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command copies files together with directory trees, including empty folders?",
+      "options": [
+        {
+          "key": "A",
+          "en": "xcopy /e"
+        },
+        {
+          "key": "B",
+          "en": "copy"
+        },
+        {
+          "key": "C",
+          "en": "type"
+        },
+        {
+          "key": "D",
+          "en": "ren"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "xcopy with /e copies directories and subdirectories, including empty ones.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which operator appends output to the end of an existing file?",
+      "options": [
+        {
+          "key": "A",
+          "en": ">"
+        },
+        {
+          "key": "B",
+          "en": ">>"
+        },
+        {
+          "key": "C",
+          "en": "<"
+        },
+        {
+          "key": "D",
+          "en": "|"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": ">> appends, while > overwrites the file.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command displays or changes file attributes such as read-only and hidden?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chmod"
+        },
+        {
+          "key": "B",
+          "en": "label"
+        },
+        {
+          "key": "C",
+          "en": "attrib"
+        },
+        {
+          "key": "D",
+          "en": "assoc"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "attrib +r file.txt sets the read-only attribute.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the command echo %PATH% display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The current folder only"
+        },
+        {
+          "key": "B",
+          "en": "The last command typed"
+        },
+        {
+          "key": "C",
+          "en": "The computer name"
+        },
+        {
+          "key": "D",
+          "en": "The directories searched for executable files"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "PATH lists the folders Windows searches when a command is typed.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command checks a disk for errors and reports its status?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chkdsk"
+        },
+        {
+          "key": "B",
+          "en": "format"
+        },
+        {
+          "key": "C",
+          "en": "scandisk only"
+        },
+        {
+          "key": "D",
+          "en": "cleanmgr"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "chkdsk examines the file system and can fix errors with /f.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which filter shows long output one screen at a time, as in dir | more?",
+      "options": [
+        {
+          "key": "A",
+          "en": "page"
+        },
+        {
+          "key": "B",
+          "en": "more"
+        },
+        {
+          "key": "C",
+          "en": "stop"
+        },
+        {
+          "key": "D",
+          "en": "scroll"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "more pauses the output after each screenful.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows active network connections and listening ports?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ipconfig"
+        },
+        {
+          "key": "B",
+          "en": "nslookup"
+        },
+        {
+          "key": "C",
+          "en": "netstat"
+        },
+        {
+          "key": "D",
+          "en": "ver"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "netstat lists TCP and UDP connections and listening ports.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command shows the path packets take to reach a remote host?",
+      "options": [
+        {
+          "key": "A",
+          "en": "ping"
+        },
+        {
+          "key": "B",
+          "en": "route print"
+        },
+        {
+          "key": "C",
+          "en": "arp"
+        },
+        {
+          "key": "D",
+          "en": "tracert"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "tracert lists each router hop to the destination.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

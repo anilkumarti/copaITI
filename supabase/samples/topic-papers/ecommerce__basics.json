@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What does drop-shipping mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The seller does not keep stock; the supplier ships directly to the customer"
+        },
+        {
+          "key": "B",
+          "en": "Selling only dropped items"
+        },
+        {
+          "key": "C",
+          "en": "Free delivery"
+        },
+        {
+          "key": "D",
+          "en": "Selling used goods"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The retailer passes the order to a supplier who ships it.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does an SSL/TLS certificate on a shop website provide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Faster delivery"
+        },
+        {
+          "key": "B",
+          "en": "Encrypted connection and proof of the site's identity"
+        },
+        {
+          "key": "C",
+          "en": "Lower prices"
+        },
+        {
+          "key": "D",
+          "en": "Free advertising"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "It secures data in transit and helps customers trust the site.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a CAPTCHA used for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Calculating tax"
+        },
+        {
+          "key": "B",
+          "en": "Compressing images"
+        },
+        {
+          "key": "C",
+          "en": "Telling humans from automated bots"
+        },
+        {
+          "key": "D",
+          "en": "Sending invoices"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "CAPTCHAs block automated abuse of forms.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which body regulates payment systems in India?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SEBI"
+        },
+        {
+          "key": "B",
+          "en": "IRDAI"
+        },
+        {
+          "key": "C",
+          "en": "TRAI"
+        },
+        {
+          "key": "D",
+          "en": "RBI"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Reserve Bank of India regulates payment systems under the Payment and Settlement Systems Act.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the conversion rate of an online store measure?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The share of visitors who complete a purchase"
+        },
+        {
+          "key": "B",
+          "en": "Currency exchange"
+        },
+        {
+          "key": "C",
+          "en": "Page speed"
+        },
+        {
+          "key": "D",
+          "en": "Number of products"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Conversion rate is orders divided by visits.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does ONDC stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Online Network for Direct Customers"
+        },
+        {
+          "key": "B",
+          "en": "Open Network for Digital Commerce"
+        },
+        {
+          "key": "C",
+          "en": "Open National Delivery Chain"
+        },
+        {
+          "key": "D",
+          "en": "Official Network of Digital Cash"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "ONDC is an Indian initiative for open e-commerce.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is an abandoned cart?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A lost parcel"
+        },
+        {
+          "key": "B",
+          "en": "A refund"
+        },
+        {
+          "key": "C",
+          "en": "Items added to the cart but the purchase is not completed"
+        },
+        {
+          "key": "D",
+          "en": "A returned item"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Shoppers leave before checkout.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is PCI DSS about?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Delivery times"
+        },
+        {
+          "key": "B",
+          "en": "Website colours"
+        },
+        {
+          "key": "C",
+          "en": "Tax filing"
+        },
+        {
+          "key": "D",
+          "en": "Security standard for handling payment card data"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The Payment Card Industry Data Security Standard protects card data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is m-commerce?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Buying and selling using mobile devices"
+        },
+        {
+          "key": "B",
+          "en": "Manufacturing commerce"
+        },
+        {
+          "key": "C",
+          "en": "Mail-order only"
+        },
+        {
+          "key": "D",
+          "en": "Multi-currency trade"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Mobile commerce uses smartphones and tablets.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Indian rules govern consumer protection for e-commerce platforms?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Indian Post Rules"
+        },
+        {
+          "key": "B",
+          "en": "Consumer Protection (E-Commerce) Rules, 2020"
+        },
+        {
+          "key": "C",
+          "en": "Companies Rules 1956"
+        },
+        {
+          "key": "D",
+          "en": "Telegraph Rules"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The 2020 rules set duties for online sellers and marketplaces.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

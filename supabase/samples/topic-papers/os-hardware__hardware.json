@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which type of RAM must be refreshed periodically to keep its data?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SRAM"
+        },
+        {
+          "key": "B",
+          "en": "ROM"
+        },
+        {
+          "key": "C",
+          "en": "PROM"
+        },
+        {
+          "key": "D",
+          "en": "DRAM"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "DRAM stores bits in capacitors that leak, so they need refreshing.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cache level is closest to the processor core and fastest?",
+      "options": [
+        {
+          "key": "A",
+          "en": "L1"
+        },
+        {
+          "key": "B",
+          "en": "L2"
+        },
+        {
+          "key": "C",
+          "en": "L3"
+        },
+        {
+          "key": "D",
+          "en": "L4"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "L1 is the smallest and fastest cache.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A 3 GHz processor completes about how many clock cycles per second?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3 million"
+        },
+        {
+          "key": "B",
+          "en": "3 billion"
+        },
+        {
+          "key": "C",
+          "en": "3 thousand"
+        },
+        {
+          "key": "D",
+          "en": "30 billion"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "1 GHz is one billion cycles per second.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which RAID level mirrors data across two disks?",
+      "options": [
+        {
+          "key": "A",
+          "en": "RAID 0"
+        },
+        {
+          "key": "B",
+          "en": "RAID 5"
+        },
+        {
+          "key": "C",
+          "en": "RAID 1"
+        },
+        {
+          "key": "D",
+          "en": "RAID 6"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "RAID 1 keeps identical copies on two disks.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which RAID level stripes data across disks with no redundancy?",
+      "options": [
+        {
+          "key": "A",
+          "en": "RAID 1"
+        },
+        {
+          "key": "B",
+          "en": "RAID 5"
+        },
+        {
+          "key": "C",
+          "en": "RAID 10"
+        },
+        {
+          "key": "D",
+          "en": "RAID 0"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "RAID 0 improves speed but one disk failure loses all data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Over which interface do NVMe SSDs communicate with the system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "PCI Express"
+        },
+        {
+          "key": "B",
+          "en": "SATA"
+        },
+        {
+          "key": "C",
+          "en": "IDE"
+        },
+        {
+          "key": "D",
+          "en": "Parallel port"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "NVMe runs over PCIe, usually in an M.2 slot.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which firmware interface replaced BIOS and supports GPT disks and Secure Boot?",
+      "options": [
+        {
+          "key": "A",
+          "en": "CMOS"
+        },
+        {
+          "key": "B",
+          "en": "UEFI"
+        },
+        {
+          "key": "C",
+          "en": "POST"
+        },
+        {
+          "key": "D",
+          "en": "CHS"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "UEFI is the modern replacement for legacy BIOS.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the maximum RAM a 32-bit operating system can normally address?",
+      "options": [
+        {
+          "key": "A",
+          "en": "2 GB"
+        },
+        {
+          "key": "B",
+          "en": "8 GB"
+        },
+        {
+          "key": "C",
+          "en": "4 GB"
+        },
+        {
+          "key": "D",
+          "en": "16 GB"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "2^32 bytes is 4 GB.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which connector is reversible and can carry both power and data?",
+      "options": [
+        {
+          "key": "A",
+          "en": "USB Type-A"
+        },
+        {
+          "key": "B",
+          "en": "VGA"
+        },
+        {
+          "key": "C",
+          "en": "PS/2"
+        },
+        {
+          "key": "D",
+          "en": "USB Type-C"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "USB Type-C can be plugged in either way.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does POST stand for during computer start-up?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Power-On Self-Test"
+        },
+        {
+          "key": "B",
+          "en": "Primary Operating System Test"
+        },
+        {
+          "key": "C",
+          "en": "Processor Output Status Table"
+        },
+        {
+          "key": "D",
+          "en": "Power Option Selection Tool"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "POST checks the basic hardware when the computer is switched on.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

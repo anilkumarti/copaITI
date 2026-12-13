@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What does print(type([])) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<class 'array'>"
+        },
+        {
+          "key": "B",
+          "en": "list"
+        },
+        {
+          "key": "C",
+          "en": "<class 'list'>"
+        },
+        {
+          "key": "D",
+          "en": "<class 'tuple'>"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The type of [] is list.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(-7 // 2) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "-3"
+        },
+        {
+          "key": "B",
+          "en": "-3.5"
+        },
+        {
+          "key": "C",
+          "en": "3"
+        },
+        {
+          "key": "D",
+          "en": "-4"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Floor division rounds down, so -3.5 becomes -4.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(\"abc\"[::-1]) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "cba"
+        },
+        {
+          "key": "B",
+          "en": "abc"
+        },
+        {
+          "key": "C",
+          "en": "bca"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "A step of -1 reverses the string.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "After x = [1, 2, 3]; y = x; y.append(4), what is x?",
+      "options": [
+        {
+          "key": "A",
+          "en": "[1, 2, 3]"
+        },
+        {
+          "key": "B",
+          "en": "[1, 2, 3, 4]"
+        },
+        {
+          "key": "C",
+          "en": "[4]"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Both names refer to the same list.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(bool(\"\")) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "True"
+        },
+        {
+          "key": "B",
+          "en": "None"
+        },
+        {
+          "key": "C",
+          "en": "False"
+        },
+        {
+          "key": "D",
+          "en": "Error"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "An empty string is falsy.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(len({1, 2, 2, 3})) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "4"
+        },
+        {
+          "key": "B",
+          "en": "2"
+        },
+        {
+          "key": "C",
+          "en": "Error"
+        },
+        {
+          "key": "D",
+          "en": "3"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A set keeps unique items, so there are 3.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(\"Python\"[1:4]) display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "yth"
+        },
+        {
+          "key": "B",
+          "en": "Pyt"
+        },
+        {
+          "key": "C",
+          "en": "ytho"
+        },
+        {
+          "key": "D",
+          "en": "tho"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Slicing from index 1 up to but not including 4 gives yth.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(3 * \"ab\") display?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3ab"
+        },
+        {
+          "key": "B",
+          "en": "ababab"
+        },
+        {
+          "key": "C",
+          "en": "Error"
+        },
+        {
+          "key": "D",
+          "en": "ab3"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A string repeated three times.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does print(round(2.5)) display in Python 3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3"
+        },
+        {
+          "key": "B",
+          "en": "2.5"
+        },
+        {
+          "key": "C",
+          "en": "2"
+        },
+        {
+          "key": "D",
+          "en": "2.0"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Python rounds half to the nearest even number, so 2.5 becomes 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "For d = {\"a\": 1}, what does d.get(\"b\", 0) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "None"
+        },
+        {
+          "key": "B",
+          "en": "Error"
+        },
+        {
+          "key": "C",
+          "en": "1"
+        },
+        {
+          "key": "D",
+          "en": "0"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "get returns the default when the key is missing.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

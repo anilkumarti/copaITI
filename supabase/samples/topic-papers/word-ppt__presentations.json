@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which file extension opens a PowerPoint file directly in slide show mode?",
+      "options": [
+        {
+          "key": "A",
+          "en": ".pptx"
+        },
+        {
+          "key": "B",
+          "en": ".ppsx"
+        },
+        {
+          "key": "C",
+          "en": ".potx"
+        },
+        {
+          "key": "D",
+          "en": ".pptm"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A .ppsx file starts as a slide show.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut starts the slide show from the current slide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "F5"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + F5"
+        },
+        {
+          "key": "C",
+          "en": "Shift + F5"
+        },
+        {
+          "key": "D",
+          "en": "Alt + F5"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "F5 starts from the beginning and Shift + F5 starts from the current slide.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which animation feature moves an object along a line or curve you define?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Fade"
+        },
+        {
+          "key": "B",
+          "en": "Wipe"
+        },
+        {
+          "key": "C",
+          "en": "Zoom"
+        },
+        {
+          "key": "D",
+          "en": "Motion Path"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Motion paths move an object along a defined route.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A change made on the Slide Master affects which slides?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Slides that use its layouts"
+        },
+        {
+          "key": "B",
+          "en": "Only the first slide"
+        },
+        {
+          "key": "C",
+          "en": "Only notes pages"
+        },
+        {
+          "key": "D",
+          "en": "No slides"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The master controls the layouts and the slides based on them.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which type of animation makes an object leave the slide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Entrance"
+        },
+        {
+          "key": "B",
+          "en": "Exit"
+        },
+        {
+          "key": "C",
+          "en": "Emphasis"
+        },
+        {
+          "key": "D",
+          "en": "Motion"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Exit effects remove an object from the slide.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which view lets the presenter see notes and the next slide while the audience sees only the slide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Slide Sorter"
+        },
+        {
+          "key": "B",
+          "en": "Reading View"
+        },
+        {
+          "key": "C",
+          "en": "Presenter View"
+        },
+        {
+          "key": "D",
+          "en": "Outline View"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Presenter View shows notes and timers to the speaker only.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the Morph transition do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Deletes a slide"
+        },
+        {
+          "key": "B",
+          "en": "Changes fonts"
+        },
+        {
+          "key": "C",
+          "en": "Prints slides"
+        },
+        {
+          "key": "D",
+          "en": "Smoothly animates matching objects between two slides"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Morph animates objects that match between consecutive slides.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "During a slide show, which key turns the screen black?",
+      "options": [
+        {
+          "key": "A",
+          "en": "B"
+        },
+        {
+          "key": "B",
+          "en": "N"
+        },
+        {
+          "key": "C",
+          "en": "S"
+        },
+        {
+          "key": "D",
+          "en": "P"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Pressing B shows a black screen and W shows a white one.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut groups the selected objects?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Ctrl + K"
+        },
+        {
+          "key": "B",
+          "en": "Ctrl + G"
+        },
+        {
+          "key": "C",
+          "en": "Ctrl + J"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + H"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Ctrl + G groups objects and Ctrl + Shift + G ungroups them.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which option makes a presentation repeat until Esc is pressed?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rehearse timings"
+        },
+        {
+          "key": "B",
+          "en": "Record narration"
+        },
+        {
+          "key": "C",
+          "en": "Loop continuously until Esc"
+        },
+        {
+          "key": "D",
+          "en": "Hide slide"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It is found in Set Up Slide Show.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

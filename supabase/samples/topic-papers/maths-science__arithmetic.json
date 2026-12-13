@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "A train 150 m long crosses a pole in 10 seconds. What is its speed in km/h?",
+      "options": [
+        {
+          "key": "A",
+          "en": "54"
+        },
+        {
+          "key": "B",
+          "en": "15"
+        },
+        {
+          "key": "C",
+          "en": "36"
+        },
+        {
+          "key": "D",
+          "en": "60"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The speed is 15 m/s, and 15 x 18/5 = 54 km/h.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the compound interest on Rs 10,000 at 10% per year for 2 years?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rs 2,000"
+        },
+        {
+          "key": "B",
+          "en": "Rs 2,100"
+        },
+        {
+          "key": "C",
+          "en": "Rs 2,200"
+        },
+        {
+          "key": "D",
+          "en": "Rs 2,500"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The amount is 10000 x 1.1 x 1.1 = 12,100, so the interest is Rs 2,100.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A sum triples itself in 10 years at simple interest. What is the rate per year?",
+      "options": [
+        {
+          "key": "A",
+          "en": "10%"
+        },
+        {
+          "key": "B",
+          "en": "25%"
+        },
+        {
+          "key": "C",
+          "en": "20%"
+        },
+        {
+          "key": "D",
+          "en": "30%"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The interest is twice the principal in 10 years, so the rate is 200 / 10 = 20%.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "The average of 5 numbers is 20. When one number is removed the average of the rest is 18. What is the removed number?",
+      "options": [
+        {
+          "key": "A",
+          "en": "24"
+        },
+        {
+          "key": "B",
+          "en": "30"
+        },
+        {
+          "key": "C",
+          "en": "32"
+        },
+        {
+          "key": "D",
+          "en": "28"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The total is 100, and the remaining four total 72, so the removed number is 28.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "The ages of two people are in the ratio 3 : 5 and their sum is 40. What is the age of the younger one?",
+      "options": [
+        {
+          "key": "A",
+          "en": "15"
+        },
+        {
+          "key": "B",
+          "en": "12"
+        },
+        {
+          "key": "C",
+          "en": "18"
+        },
+        {
+          "key": "D",
+          "en": "25"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Each part is 40 / 8 = 5, so the younger is 3 x 5 = 15.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Pipe A fills a tank in 12 hours and pipe B in 15 hours. How long will they take together?",
+      "options": [
+        {
+          "key": "A",
+          "en": "7 hours"
+        },
+        {
+          "key": "B",
+          "en": "6 hours 40 minutes"
+        },
+        {
+          "key": "C",
+          "en": "7 hours 30 minutes"
+        },
+        {
+          "key": "D",
+          "en": "13 hours 30 minutes"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The combined rate is 1/12 + 1/15 = 3/20 per hour, so the time is 20/3 hours, which is 6 hours 40 minutes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What single discount equals two successive discounts of 20% and 10%?",
+      "options": [
+        {
+          "key": "A",
+          "en": "30%"
+        },
+        {
+          "key": "B",
+          "en": "29%"
+        },
+        {
+          "key": "C",
+          "en": "28%"
+        },
+        {
+          "key": "D",
+          "en": "25%"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The price becomes 0.8 x 0.9 = 0.72 of the original, which is a 28% discount.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If x : y = 2 : 3 and y : z = 4 : 5, what is x : y : z?",
+      "options": [
+        {
+          "key": "A",
+          "en": "2 : 3 : 5"
+        },
+        {
+          "key": "B",
+          "en": "6 : 9 : 10"
+        },
+        {
+          "key": "C",
+          "en": "8 : 10 : 15"
+        },
+        {
+          "key": "D",
+          "en": "8 : 12 : 15"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Scale the first ratio by 4 and the second by 3 to match y: 8 : 12 and 12 : 15.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is 12.5% written as a fraction?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1/8"
+        },
+        {
+          "key": "B",
+          "en": "1/4"
+        },
+        {
+          "key": "C",
+          "en": "1/6"
+        },
+        {
+          "key": "D",
+          "en": "1/5"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "12.5 / 100 = 1/8.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A boat goes 8 km/h in still water and the stream flows at 2 km/h. How long does it take to go 30 km downstream?",
+      "options": [
+        {
+          "key": "A",
+          "en": "4 hours"
+        },
+        {
+          "key": "B",
+          "en": "3 hours"
+        },
+        {
+          "key": "C",
+          "en": "5 hours"
+        },
+        {
+          "key": "D",
+          "en": "6 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The downstream speed is 10 km/h, so the time is 30 / 10 = 3 hours.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

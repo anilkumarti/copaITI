@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which section of the IT Act deals with penalty and compensation for damage to a computer or unauthorised access?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 43"
+        },
+        {
+          "key": "B",
+          "en": "Section 65"
+        },
+        {
+          "key": "C",
+          "en": "Section 70"
+        },
+        {
+          "key": "D",
+          "en": "Section 79"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Section 43 covers unauthorised access and damage, with compensation to the victim.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section covers computer-related offences done dishonestly or fraudulently, linked to Section 43 acts?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 67"
+        },
+        {
+          "key": "B",
+          "en": "Section 66"
+        },
+        {
+          "key": "C",
+          "en": "Section 69"
+        },
+        {
+          "key": "D",
+          "en": "Section 72"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Section 66 punishes dishonest or fraudulent acts covered by Section 43.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section deals with dishonestly receiving a stolen computer resource or communication device?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 66C"
+        },
+        {
+          "key": "B",
+          "en": "Section 66E"
+        },
+        {
+          "key": "C",
+          "en": "Section 66B"
+        },
+        {
+          "key": "D",
+          "en": "Section 67"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Section 66B covers receiving stolen devices or resources.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section deals with violation of privacy by capturing images of a person's private area?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 66A"
+        },
+        {
+          "key": "B",
+          "en": "Section 70"
+        },
+        {
+          "key": "C",
+          "en": "Section 43A"
+        },
+        {
+          "key": "D",
+          "en": "Section 66E"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Section 66E punishes capturing or sharing such images without consent.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section deals with publishing material depicting children in sexually explicit acts?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 67B"
+        },
+        {
+          "key": "B",
+          "en": "Section 67"
+        },
+        {
+          "key": "C",
+          "en": "Section 66F"
+        },
+        {
+          "key": "D",
+          "en": "Section 65"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Section 67B covers child sexual abuse material.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section gives the government power to intercept, monitor or decrypt information?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 43"
+        },
+        {
+          "key": "B",
+          "en": "Section 69"
+        },
+        {
+          "key": "C",
+          "en": "Section 66D"
+        },
+        {
+          "key": "D",
+          "en": "Section 72A"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Section 69 empowers directions for interception, monitoring and decryption.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section deals with protected systems?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 65"
+        },
+        {
+          "key": "B",
+          "en": "Section 66B"
+        },
+        {
+          "key": "C",
+          "en": "Section 70"
+        },
+        {
+          "key": "D",
+          "en": "Section 79"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Section 70 covers declaring critical systems as protected.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section deals with breach of confidentiality and privacy by a person who has access to records under the Act?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 67"
+        },
+        {
+          "key": "B",
+          "en": "Section 66"
+        },
+        {
+          "key": "C",
+          "en": "Section 43"
+        },
+        {
+          "key": "D",
+          "en": "Section 72"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Section 72 penalises disclosure of information obtained under the Act's powers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section protects intermediaries such as platforms from liability for third-party content under certain conditions?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 79"
+        },
+        {
+          "key": "B",
+          "en": "Section 69"
+        },
+        {
+          "key": "C",
+          "en": "Section 70"
+        },
+        {
+          "key": "D",
+          "en": "Section 65"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Section 79 gives conditional safe harbour to intermediaries.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which section added in 2008 requires a body corporate to pay compensation for failing to protect sensitive personal data?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Section 66A"
+        },
+        {
+          "key": "B",
+          "en": "Section 43A"
+        },
+        {
+          "key": "C",
+          "en": "Section 72A"
+        },
+        {
+          "key": "D",
+          "en": "Section 69A"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Section 43A deals with compensation for failure to protect data.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

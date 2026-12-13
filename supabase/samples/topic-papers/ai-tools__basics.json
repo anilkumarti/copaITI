@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What is overfitting in machine learning?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A model that is too small"
+        },
+        {
+          "key": "B",
+          "en": "A very fast model"
+        },
+        {
+          "key": "C",
+          "en": "A model with no data"
+        },
+        {
+          "key": "D",
+          "en": "A model does well on training data but poorly on new data"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "An overfitted model memorises the training set.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does supervised learning use?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Labelled examples"
+        },
+        {
+          "key": "B",
+          "en": "No data"
+        },
+        {
+          "key": "C",
+          "en": "Only images"
+        },
+        {
+          "key": "D",
+          "en": "Random noise"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The model learns from inputs paired with correct outputs.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is an AI hallucination?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A system crash"
+        },
+        {
+          "key": "B",
+          "en": "A confident but false or made-up answer"
+        },
+        {
+          "key": "C",
+          "en": "A slow reply"
+        },
+        {
+          "key": "D",
+          "en": "A security patch"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Models can generate plausible text that is not true.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does LLM stand for?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Long Learning Machine"
+        },
+        {
+          "key": "B",
+          "en": "Linked Logic Module"
+        },
+        {
+          "key": "C",
+          "en": "Large Language Model"
+        },
+        {
+          "key": "D",
+          "en": "Local Language Memory"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "LLMs are trained on large amounts of text.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which 2017 paper introduced the Transformer architecture behind modern language models?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Deep Blue"
+        },
+        {
+          "key": "B",
+          "en": "ImageNet Classification"
+        },
+        {
+          "key": "C",
+          "en": "The Perceptron"
+        },
+        {
+          "key": "D",
+          "en": "Attention Is All You Need"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Google researchers introduced the Transformer in that paper.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a token in a language model?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A chunk of text such as a word or part of a word"
+        },
+        {
+          "key": "B",
+          "en": "A password"
+        },
+        {
+          "key": "C",
+          "en": "A payment coin"
+        },
+        {
+          "key": "D",
+          "en": "A file"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Models read and write text as tokens.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does Retrieval-Augmented Generation (RAG) do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Deletes the model"
+        },
+        {
+          "key": "B",
+          "en": "Fetches relevant documents and gives them to the model to answer from"
+        },
+        {
+          "key": "C",
+          "en": "Draws images"
+        },
+        {
+          "key": "D",
+          "en": "Speeds up the internet"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "RAG grounds answers in retrieved sources.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the temperature setting control in a language model?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The room temperature"
+        },
+        {
+          "key": "B",
+          "en": "The file size"
+        },
+        {
+          "key": "C",
+          "en": "How random or creative the output is"
+        },
+        {
+          "key": "D",
+          "en": "The speed of the internet"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Higher temperature gives more varied output.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is few-shot prompting?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Asking very briefly"
+        },
+        {
+          "key": "B",
+          "en": "Using few words"
+        },
+        {
+          "key": "C",
+          "en": "Using small images"
+        },
+        {
+          "key": "D",
+          "en": "Giving the model a few examples in the prompt"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Examples in the prompt show the model the expected pattern.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does reinforcement learning rely on?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rewards and penalties for actions"
+        },
+        {
+          "key": "B",
+          "en": "Labelled pictures only"
+        },
+        {
+          "key": "C",
+          "en": "Manual coding"
+        },
+        {
+          "key": "D",
+          "en": "Random guesses"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "An agent learns by trial and reward.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

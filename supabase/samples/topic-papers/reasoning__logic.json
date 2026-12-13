@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "A is the brother of B. B is the mother of C. C is the father of D. How is A related to D?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Uncle"
+        },
+        {
+          "key": "B",
+          "en": "Grand-uncle"
+        },
+        {
+          "key": "C",
+          "en": "Father"
+        },
+        {
+          "key": "D",
+          "en": "Cousin"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A is C's maternal uncle, and D is C's child, so A is D's grand-uncle.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A person faces south, turns left, then right, and then right again. Which direction does he face now?",
+      "options": [
+        {
+          "key": "A",
+          "en": "North"
+        },
+        {
+          "key": "B",
+          "en": "East"
+        },
+        {
+          "key": "C",
+          "en": "West"
+        },
+        {
+          "key": "D",
+          "en": "South"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "South, left gives east, right gives south and right again gives west.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Ravi walks 4 km east and then 3 km north. How far is he from the starting point?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6 km"
+        },
+        {
+          "key": "B",
+          "en": "7 km"
+        },
+        {
+          "key": "C",
+          "en": "12 km"
+        },
+        {
+          "key": "D",
+          "en": "5 km"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "By the Pythagoras theorem the distance is the square root of 16 + 9, which is 5.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In a row, Ram is 7th from the left and 12th from the right. How many people are in the row?",
+      "options": [
+        {
+          "key": "A",
+          "en": "18"
+        },
+        {
+          "key": "B",
+          "en": "19"
+        },
+        {
+          "key": "C",
+          "en": "17"
+        },
+        {
+          "key": "D",
+          "en": "20"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "7 + 12 - 1 = 18.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the angle between the hands of a clock at 3:00?",
+      "options": [
+        {
+          "key": "A",
+          "en": "60 degrees"
+        },
+        {
+          "key": "B",
+          "en": "90 degrees"
+        },
+        {
+          "key": "C",
+          "en": "120 degrees"
+        },
+        {
+          "key": "D",
+          "en": "180 degrees"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "At 3:00 the hands are 3 hours apart, which is 3 x 30 = 90 degrees.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Statements: Some doctors are teachers. All teachers are honest. Conclusion: Some doctors are honest. Does the conclusion follow?",
+      "options": [
+        {
+          "key": "A",
+          "en": "No"
+        },
+        {
+          "key": "B",
+          "en": "Cannot say"
+        },
+        {
+          "key": "C",
+          "en": "Yes"
+        },
+        {
+          "key": "D",
+          "en": "Only if all doctors are teachers"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The doctors who are teachers are also honest.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Statements: All roses are flowers. Some flowers are red. Conclusion: Some roses are red. Does the conclusion follow?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Yes"
+        },
+        {
+          "key": "B",
+          "en": "Always"
+        },
+        {
+          "key": "C",
+          "en": "Only red roses"
+        },
+        {
+          "key": "D",
+          "en": "No"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The red flowers may not include any roses, so it does not follow.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Pointing to a woman, a man says \"She is the wife of my father's only son.\" How is the woman related to the man?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Wife"
+        },
+        {
+          "key": "B",
+          "en": "Mother"
+        },
+        {
+          "key": "C",
+          "en": "Sister"
+        },
+        {
+          "key": "D",
+          "en": "Aunt"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The man's father's only son is the man himself, so she is his wife.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If today is Monday, what day will it be after 100 days?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Tuesday"
+        },
+        {
+          "key": "B",
+          "en": "Wednesday"
+        },
+        {
+          "key": "C",
+          "en": "Thursday"
+        },
+        {
+          "key": "D",
+          "en": "Friday"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "100 leaves a remainder of 2 when divided by 7, and Monday plus 2 days is Wednesday.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If 5 January 2024 was a Friday, what day was 5 February 2024?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sunday"
+        },
+        {
+          "key": "B",
+          "en": "Tuesday"
+        },
+        {
+          "key": "C",
+          "en": "Monday"
+        },
+        {
+          "key": "D",
+          "en": "Wednesday"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "January has 31 days, which leaves a remainder of 3 after dividing by 7, and Friday plus 3 is Monday.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

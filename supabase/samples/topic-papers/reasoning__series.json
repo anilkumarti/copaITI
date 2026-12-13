@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What comes next in the series 2, 5, 10, 17, 26, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "35"
+        },
+        {
+          "key": "B",
+          "en": "39"
+        },
+        {
+          "key": "C",
+          "en": "37"
+        },
+        {
+          "key": "D",
+          "en": "41"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The differences are 3, 5, 7, 9 and then 11, so 26 + 11 = 37.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series 1, 3, 7, 15, 31, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "47"
+        },
+        {
+          "key": "B",
+          "en": "55"
+        },
+        {
+          "key": "C",
+          "en": "62"
+        },
+        {
+          "key": "D",
+          "en": "63"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Each term is double the previous plus 1: 31 x 2 + 1 = 63.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series 4, 9, 16, 25, 36, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "49"
+        },
+        {
+          "key": "B",
+          "en": "42"
+        },
+        {
+          "key": "C",
+          "en": "48"
+        },
+        {
+          "key": "D",
+          "en": "64"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "These are squares of 2, 3, 4, 5 and 6, so the next is 7 squared, 49.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series 3, 5, 9, 17, 33, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "49"
+        },
+        {
+          "key": "B",
+          "en": "65"
+        },
+        {
+          "key": "C",
+          "en": "64"
+        },
+        {
+          "key": "D",
+          "en": "57"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The differences double: 2, 4, 8, 16 and then 32, so 33 + 32 = 65.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series 1, 2, 6, 24, 120, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "240"
+        },
+        {
+          "key": "B",
+          "en": "480"
+        },
+        {
+          "key": "C",
+          "en": "720"
+        },
+        {
+          "key": "D",
+          "en": "600"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The multipliers are 2, 3, 4, 5 and then 6, so 120 x 6 = 720.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series 2, 3, 5, 7, 11, 13, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "15"
+        },
+        {
+          "key": "B",
+          "en": "19"
+        },
+        {
+          "key": "C",
+          "en": "21"
+        },
+        {
+          "key": "D",
+          "en": "17"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "These are prime numbers, and the next prime is 17.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series B, E, H, K, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "N"
+        },
+        {
+          "key": "B",
+          "en": "L"
+        },
+        {
+          "key": "C",
+          "en": "M"
+        },
+        {
+          "key": "D",
+          "en": "O"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Each letter moves 3 places forward: K + 3 = N.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What comes next in the series AZ, BY, CX, ?",
+      "options": [
+        {
+          "key": "A",
+          "en": "DX"
+        },
+        {
+          "key": "B",
+          "en": "DW"
+        },
+        {
+          "key": "C",
+          "en": "EW"
+        },
+        {
+          "key": "D",
+          "en": "DV"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The first letter moves forward and the second moves backward: D and W.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If MONDAY is written as YADNOM, how is FRIDAY written in that code?",
+      "options": [
+        {
+          "key": "A",
+          "en": "YADRIF"
+        },
+        {
+          "key": "B",
+          "en": "FRIDAY"
+        },
+        {
+          "key": "C",
+          "en": "YADIRF"
+        },
+        {
+          "key": "D",
+          "en": "YADIFR"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The letters of the word are reversed.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If MANGO is coded as NBOHP, how is APPLE coded?",
+      "options": [
+        {
+          "key": "A",
+          "en": "BQQLF"
+        },
+        {
+          "key": "B",
+          "en": "CQQMF"
+        },
+        {
+          "key": "C",
+          "en": "BPPMF"
+        },
+        {
+          "key": "D",
+          "en": "BQQMF"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Each letter moves one step forward: A to B, P to Q, P to Q, L to M, E to F.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

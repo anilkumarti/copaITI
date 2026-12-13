@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which selector has the highest specificity?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Element selector"
+        },
+        {
+          "key": "B",
+          "en": "Class selector"
+        },
+        {
+          "key": "C",
+          "en": "Universal selector"
+        },
+        {
+          "key": "D",
+          "en": "ID selector"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "An ID selector outranks classes, which outrank element selectors.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does box-sizing: border-box do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Width includes padding and border"
+        },
+        {
+          "key": "B",
+          "en": "Adds a border"
+        },
+        {
+          "key": "C",
+          "en": "Removes margins"
+        },
+        {
+          "key": "D",
+          "en": "Makes the box square"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "With border-box the set width contains padding and border.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "An element with position: absolute is placed relative to what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The page footer"
+        },
+        {
+          "key": "B",
+          "en": "Its nearest positioned ancestor"
+        },
+        {
+          "key": "C",
+          "en": "The previous sibling"
+        },
+        {
+          "key": "D",
+          "en": "The screen centre"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "It uses the closest ancestor that has a position other than static, otherwise the page.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does the z-index property control?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Zoom level"
+        },
+        {
+          "key": "B",
+          "en": "Zero margins"
+        },
+        {
+          "key": "C",
+          "en": "Stacking order of overlapping elements"
+        },
+        {
+          "key": "D",
+          "en": "Text size"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A higher z-index appears in front of a lower one on positioned elements.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which CSS unit is relative to the root element's font size?",
+      "options": [
+        {
+          "key": "A",
+          "en": "em"
+        },
+        {
+          "key": "B",
+          "en": "px"
+        },
+        {
+          "key": "C",
+          "en": "pt"
+        },
+        {
+          "key": "D",
+          "en": "rem"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "rem is based on the font size of the html element.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which pseudo-class styles an element when the mouse pointer is over it?",
+      "options": [
+        {
+          "key": "A",
+          "en": ":hover"
+        },
+        {
+          "key": "B",
+          "en": ":active"
+        },
+        {
+          "key": "C",
+          "en": ":focus"
+        },
+        {
+          "key": "D",
+          "en": ":visited"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": ":hover applies while the pointer is over the element.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does display: grid create?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A single row only"
+        },
+        {
+          "key": "B",
+          "en": "A two-dimensional layout of rows and columns"
+        },
+        {
+          "key": "C",
+          "en": "A table border"
+        },
+        {
+          "key": "D",
+          "en": "A hidden element"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "CSS Grid lays out items in rows and columns.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which property sets the main direction of items in a flex container?",
+      "options": [
+        {
+          "key": "A",
+          "en": "flex-flow-type"
+        },
+        {
+          "key": "B",
+          "en": "direction-main"
+        },
+        {
+          "key": "C",
+          "en": "flex-direction"
+        },
+        {
+          "key": "D",
+          "en": "align-items"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "flex-direction sets row or column.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does margin: 10px 20px mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "10px left and right, 20px top and bottom"
+        },
+        {
+          "key": "B",
+          "en": "10px all sides"
+        },
+        {
+          "key": "C",
+          "en": "20px top only"
+        },
+        {
+          "key": "D",
+          "en": "10px top and bottom, 20px left and right"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Two values mean vertical then horizontal.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which at-rule applies styles only for certain screen sizes?",
+      "options": [
+        {
+          "key": "A",
+          "en": "@media"
+        },
+        {
+          "key": "B",
+          "en": "@import"
+        },
+        {
+          "key": "C",
+          "en": "@font-face"
+        },
+        {
+          "key": "D",
+          "en": "@keyframes"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "@media is used for responsive design.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

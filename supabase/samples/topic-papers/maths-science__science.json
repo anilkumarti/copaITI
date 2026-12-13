@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which law states that force equals mass times acceleration?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Newton's first law"
+        },
+        {
+          "key": "B",
+          "en": "Newton's third law"
+        },
+        {
+          "key": "C",
+          "en": "Ohm's law"
+        },
+        {
+          "key": "D",
+          "en": "Newton's second law"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "F = ma is Newton's second law of motion.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does Ohm's law state?",
+      "options": [
+        {
+          "key": "A",
+          "en": "V = IR"
+        },
+        {
+          "key": "B",
+          "en": "P = mv"
+        },
+        {
+          "key": "C",
+          "en": "F = ma"
+        },
+        {
+          "key": "D",
+          "en": "E = mc^2"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Voltage equals current times resistance.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which blood group is known as the universal donor for red cells?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A positive"
+        },
+        {
+          "key": "B",
+          "en": "O negative"
+        },
+        {
+          "key": "C",
+          "en": "AB positive"
+        },
+        {
+          "key": "D",
+          "en": "B negative"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "O negative red cells can be given to almost any patient.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which acid is present in the human stomach?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sulphuric acid"
+        },
+        {
+          "key": "B",
+          "en": "Nitric acid"
+        },
+        {
+          "key": "C",
+          "en": "Hydrochloric acid"
+        },
+        {
+          "key": "D",
+          "en": "Acetic acid"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Hydrochloric acid helps digestion.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which is the hardest naturally occurring substance?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Graphite"
+        },
+        {
+          "key": "B",
+          "en": "Quartz"
+        },
+        {
+          "key": "C",
+          "en": "Iron"
+        },
+        {
+          "key": "D",
+          "en": "Diamond"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Diamond is the hardest natural material.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the atomic number of carbon?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6"
+        },
+        {
+          "key": "B",
+          "en": "4"
+        },
+        {
+          "key": "C",
+          "en": "8"
+        },
+        {
+          "key": "D",
+          "en": "12"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Carbon has 6 protons.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the SI unit of pressure?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Newton"
+        },
+        {
+          "key": "B",
+          "en": "Pascal"
+        },
+        {
+          "key": "C",
+          "en": "Joule"
+        },
+        {
+          "key": "D",
+          "en": "Watt"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Pressure is measured in pascals, which is newtons per square metre.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which vitamin deficiency causes scurvy?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Vitamin A"
+        },
+        {
+          "key": "B",
+          "en": "Vitamin B12"
+        },
+        {
+          "key": "C",
+          "en": "Vitamin C"
+        },
+        {
+          "key": "D",
+          "en": "Vitamin D"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Lack of vitamin C causes scurvy.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which gas is mainly responsible for the enhanced greenhouse effect from burning fossil fuels?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Oxygen"
+        },
+        {
+          "key": "B",
+          "en": "Nitrogen"
+        },
+        {
+          "key": "C",
+          "en": "Helium"
+        },
+        {
+          "key": "D",
+          "en": "Carbon dioxide"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Carbon dioxide traps heat in the atmosphere.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the study of fungi called?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Mycology"
+        },
+        {
+          "key": "B",
+          "en": "Virology"
+        },
+        {
+          "key": "C",
+          "en": "Botany"
+        },
+        {
+          "key": "D",
+          "en": "Zoology"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Mycology is the study of fungi.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

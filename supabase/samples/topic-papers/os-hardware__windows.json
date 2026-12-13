@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which shortcut switches to the next virtual desktop in Windows 10 and 11?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Win + Tab"
+        },
+        {
+          "key": "B",
+          "en": "Alt + Win + Right Arrow"
+        },
+        {
+          "key": "C",
+          "en": "Shift + Win + Right Arrow"
+        },
+        {
+          "key": "D",
+          "en": "Ctrl + Win + Right Arrow"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ctrl + Win + Right Arrow moves to the next virtual desktop. Shift + Win + Arrow moves a window to another monitor.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A single file larger than 4 GB cannot be stored on which file system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "FAT32"
+        },
+        {
+          "key": "B",
+          "en": "NTFS"
+        },
+        {
+          "key": "C",
+          "en": "exFAT"
+        },
+        {
+          "key": "D",
+          "en": "ReFS"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "FAT32 limits a single file to just under 4 GB.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command-line tool scans and repairs corrupted protected system files?",
+      "options": [
+        {
+          "key": "A",
+          "en": "chkdsk"
+        },
+        {
+          "key": "B",
+          "en": "sfc /scannow"
+        },
+        {
+          "key": "C",
+          "en": "diskpart"
+        },
+        {
+          "key": "D",
+          "en": "defrag"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "System File Checker (sfc /scannow) replaces damaged system files.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Task Manager tab lets you disable programs that start when you sign in?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Processes"
+        },
+        {
+          "key": "B",
+          "en": "Performance"
+        },
+        {
+          "key": "C",
+          "en": "Startup apps"
+        },
+        {
+          "key": "D",
+          "en": "Services"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The Startup apps tab shows and controls start-up programs.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the maximum length of a single file or folder name in NTFS?",
+      "options": [
+        {
+          "key": "A",
+          "en": "128 characters"
+        },
+        {
+          "key": "B",
+          "en": "512 characters"
+        },
+        {
+          "key": "C",
+          "en": "1024 characters"
+        },
+        {
+          "key": "D",
+          "en": "255 characters"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "NTFS allows names up to 255 characters, although full paths are usually limited to 260 by older applications.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which shortcut opens the Power User (Quick Link) menu in Windows 10 and 11?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Win + X"
+        },
+        {
+          "key": "B",
+          "en": "Win + R"
+        },
+        {
+          "key": "C",
+          "en": "Win + E"
+        },
+        {
+          "key": "D",
+          "en": "Win + I"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Win + X opens a menu with tools such as Disk Management and Device Manager.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which option resets Windows while keeping your personal files?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Fresh start only"
+        },
+        {
+          "key": "B",
+          "en": "Reset this PC with Keep my files"
+        },
+        {
+          "key": "C",
+          "en": "System Restore"
+        },
+        {
+          "key": "D",
+          "en": "Safe Mode"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Reset this PC offers Keep my files or Remove everything.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Disk Management volume type joins free space from several disks into one volume by concatenation?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Simple volume"
+        },
+        {
+          "key": "B",
+          "en": "Mirrored volume"
+        },
+        {
+          "key": "C",
+          "en": "Spanned volume"
+        },
+        {
+          "key": "D",
+          "en": "Basic volume"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "A spanned volume extends across disks one after another. It gives no redundancy.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which command-line tool is used to manage disks and partitions in Windows?",
+      "options": [
+        {
+          "key": "A",
+          "en": "format.exe only"
+        },
+        {
+          "key": "B",
+          "en": "fsutil only"
+        },
+        {
+          "key": "C",
+          "en": "mountvol only"
+        },
+        {
+          "key": "D",
+          "en": "diskpart"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "diskpart can create, delete and format partitions from the command line.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Windows feature prompts for permission before a program makes changes needing administrator rights?",
+      "options": [
+        {
+          "key": "A",
+          "en": "User Account Control"
+        },
+        {
+          "key": "B",
+          "en": "BitLocker"
+        },
+        {
+          "key": "C",
+          "en": "Windows Hello"
+        },
+        {
+          "key": "D",
+          "en": "Sandbox"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "UAC asks for confirmation before elevated changes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

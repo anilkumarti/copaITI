@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "If A1 holds 10 and B1 holds 2, what does =A1^B1+A1/B1 return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "105"
+        },
+        {
+          "key": "B",
+          "en": "25"
+        },
+        {
+          "key": "C",
+          "en": "110"
+        },
+        {
+          "key": "D",
+          "en": "102"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "10^2 is 100 and 10/2 is 5, so the result is 105.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =LEN(\"Excel 2024\") return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "9"
+        },
+        {
+          "key": "B",
+          "en": "10"
+        },
+        {
+          "key": "C",
+          "en": "11"
+        },
+        {
+          "key": "D",
+          "en": "8"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The text has 5 letters, a space and 4 digits, which is 10 characters.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =MOD(17,5) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3"
+        },
+        {
+          "key": "B",
+          "en": "1"
+        },
+        {
+          "key": "C",
+          "en": "2"
+        },
+        {
+          "key": "D",
+          "en": "5"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "The remainder of 17 divided by 5 is 2.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =ROUND(3.14159,2) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3.1"
+        },
+        {
+          "key": "B",
+          "en": "3.15"
+        },
+        {
+          "key": "C",
+          "en": "3.142"
+        },
+        {
+          "key": "D",
+          "en": "3.14"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "It rounds to 2 decimal places.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =AVERAGE(2,4,6,8) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "5"
+        },
+        {
+          "key": "B",
+          "en": "4"
+        },
+        {
+          "key": "C",
+          "en": "6"
+        },
+        {
+          "key": "D",
+          "en": "20"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The sum is 20, divided by 4 gives 5.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =MAX(3,9,2)-MIN(3,9,2) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "6"
+        },
+        {
+          "key": "B",
+          "en": "7"
+        },
+        {
+          "key": "C",
+          "en": "9"
+        },
+        {
+          "key": "D",
+          "en": "11"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "9 minus 2 is 7.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =LEFT(\"COMPUTER\",3) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "PUT"
+        },
+        {
+          "key": "B",
+          "en": "OMP"
+        },
+        {
+          "key": "C",
+          "en": "COM"
+        },
+        {
+          "key": "D",
+          "en": "CO"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "LEFT returns the first 3 characters.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "If A1 contains Hello and B1 contains World, what does =A1&\" \"&B1 return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "HelloWorld"
+        },
+        {
+          "key": "B",
+          "en": "Hello&World"
+        },
+        {
+          "key": "C",
+          "en": "Error"
+        },
+        {
+          "key": "D",
+          "en": "Hello World"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The ampersand joins text, and \" \" adds a space.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A1:A5 holds three numbers, one word and one empty cell. What does =COUNTA(A1:A5) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "4"
+        },
+        {
+          "key": "B",
+          "en": "3"
+        },
+        {
+          "key": "C",
+          "en": "5"
+        },
+        {
+          "key": "D",
+          "en": "1"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "COUNTA counts non-empty cells, which is 3 numbers plus 1 word.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does =INT(-3.7) return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "-3"
+        },
+        {
+          "key": "B",
+          "en": "-4"
+        },
+        {
+          "key": "C",
+          "en": "-3.7"
+        },
+        {
+          "key": "D",
+          "en": "3"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "INT rounds down to the next lower integer, which is -4.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

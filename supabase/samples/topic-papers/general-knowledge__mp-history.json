@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which river flows through the marble rocks at Bhedaghat near Jabalpur?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Narmada"
+        },
+        {
+          "key": "B",
+          "en": "Betwa"
+        },
+        {
+          "key": "C",
+          "en": "Chambal"
+        },
+        {
+          "key": "D",
+          "en": "Son"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The Narmada forms the Dhuandhar falls and the marble gorge at Bhedaghat.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which year did the Bhopal gas tragedy occur?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1979"
+        },
+        {
+          "key": "B",
+          "en": "1984"
+        },
+        {
+          "key": "C",
+          "en": "1991"
+        },
+        {
+          "key": "D",
+          "en": "1995"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "The Union Carbide gas leak happened on the night of 2-3 December 1984.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Who built the Man Mandir Palace in Gwalior Fort?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Akbar"
+        },
+        {
+          "key": "B",
+          "en": "Jai Singh"
+        },
+        {
+          "key": "C",
+          "en": "Raja Man Singh Tomar"
+        },
+        {
+          "key": "D",
+          "en": "Shah Jahan"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Man Singh Tomar of the Tomar dynasty built it in the 15th century.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Mandu is associated with the love story of Baz Bahadur and whom?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Razia"
+        },
+        {
+          "key": "B",
+          "en": "Anarkali"
+        },
+        {
+          "key": "C",
+          "en": "Noor Jahan"
+        },
+        {
+          "key": "D",
+          "en": "Roopmati"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The story of Baz Bahadur and Rani Roopmati is linked to Mandu.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "The Upper Lake (Bhojtal) of Bhopal is associated with which ruler?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Raja Bhoj"
+        },
+        {
+          "key": "B",
+          "en": "Ashoka"
+        },
+        {
+          "key": "C",
+          "en": "Akbar"
+        },
+        {
+          "key": "D",
+          "en": "Harsha"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The lake is linked to the Parmar king Raja Bhoj.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which district of Madhya Pradesh is Bandhavgarh National Park located?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Mandla"
+        },
+        {
+          "key": "B",
+          "en": "Umaria"
+        },
+        {
+          "key": "C",
+          "en": "Balaghat"
+        },
+        {
+          "key": "D",
+          "en": "Seoni"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Bandhavgarh is in Umaria district and is known for its tiger density.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which district is the Sanchi Stupa located?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sagar"
+        },
+        {
+          "key": "B",
+          "en": "Vidisha"
+        },
+        {
+          "key": "C",
+          "en": "Raisen"
+        },
+        {
+          "key": "D",
+          "en": "Betul"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Sanchi lies in Raisen district, close to Vidisha.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which Holkar queen of Indore is remembered for rebuilding many temples, including at Kashi?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Rani Durgavati"
+        },
+        {
+          "key": "B",
+          "en": "Lakshmibai"
+        },
+        {
+          "key": "C",
+          "en": "Chennamma"
+        },
+        {
+          "key": "D",
+          "en": "Ahilyabai Holkar"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Ahilyabai Holkar ruled Malwa from Indore in the 18th century.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Rani Lakshmibai of Jhansi died fighting in 1858 near which city of Madhya Pradesh?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Gwalior"
+        },
+        {
+          "key": "B",
+          "en": "Bhopal"
+        },
+        {
+          "key": "C",
+          "en": "Rewa"
+        },
+        {
+          "key": "D",
+          "en": "Ujjain"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "She died at Gwalior in June 1858.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which year did the princely state of Bhopal merge with the Indian Union?",
+      "options": [
+        {
+          "key": "A",
+          "en": "1947"
+        },
+        {
+          "key": "B",
+          "en": "1949"
+        },
+        {
+          "key": "C",
+          "en": "1950"
+        },
+        {
+          "key": "D",
+          "en": "1956"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Bhopal merged on 1 June 1949 and later became a state before 1956.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

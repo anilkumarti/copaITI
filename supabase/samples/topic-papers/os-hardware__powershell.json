@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which cmdlet sorts objects by a property?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Order-Object"
+        },
+        {
+          "key": "B",
+          "en": "Sort-Object"
+        },
+        {
+          "key": "C",
+          "en": "Arrange-Item"
+        },
+        {
+          "key": "D",
+          "en": "Rank-Object"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Sort-Object sorts pipeline objects by one or more properties.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet picks specific properties from objects?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Get-Property"
+        },
+        {
+          "key": "B",
+          "en": "Pick-Object"
+        },
+        {
+          "key": "C",
+          "en": "Select-Object"
+        },
+        {
+          "key": "D",
+          "en": "Filter-Property"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Select-Object chooses properties or the first and last items.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In Get-Process | Where-Object {$_.CPU -gt 100}, what does the command return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "All processes"
+        },
+        {
+          "key": "B",
+          "en": "Processes using less than 100 MB"
+        },
+        {
+          "key": "C",
+          "en": "Only one process"
+        },
+        {
+          "key": "D",
+          "en": "Processes whose CPU time is greater than 100"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "-gt means greater than, and $_ is the current object.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which variable represents the current object in a pipeline script block?",
+      "options": [
+        {
+          "key": "A",
+          "en": "$_"
+        },
+        {
+          "key": "B",
+          "en": "$args"
+        },
+        {
+          "key": "C",
+          "en": "$env"
+        },
+        {
+          "key": "D",
+          "en": "$null"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "$_ (or $PSItem) holds the object being processed.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet changes the policy that controls which scripts may run?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Set-ScriptMode"
+        },
+        {
+          "key": "B",
+          "en": "Set-ExecutionPolicy"
+        },
+        {
+          "key": "C",
+          "en": "Enable-Script"
+        },
+        {
+          "key": "D",
+          "en": "Allow-Script"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Set-ExecutionPolicy sets values such as Restricted and RemoteSigned.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet writes its input to a text file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Write-Disk"
+        },
+        {
+          "key": "B",
+          "en": "Save-Text"
+        },
+        {
+          "key": "C",
+          "en": "Out-File"
+        },
+        {
+          "key": "D",
+          "en": "Put-File"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Out-File sends output to a file.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet saves objects as a CSV file?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Save-Csv"
+        },
+        {
+          "key": "B",
+          "en": "Out-Sheet"
+        },
+        {
+          "key": "C",
+          "en": "Write-Csv"
+        },
+        {
+          "key": "D",
+          "en": "Export-Csv"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Export-Csv converts objects to CSV rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which operator tests whether two values are equal in PowerShell?",
+      "options": [
+        {
+          "key": "A",
+          "en": "-eq"
+        },
+        {
+          "key": "B",
+          "en": "=="
+        },
+        {
+          "key": "C",
+          "en": "="
+        },
+        {
+          "key": "D",
+          "en": "==="
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "PowerShell uses -eq, -ne, -gt and -lt for comparison.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet runs commands on a remote computer?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Start-Remote"
+        },
+        {
+          "key": "B",
+          "en": "Invoke-Command"
+        },
+        {
+          "key": "C",
+          "en": "Run-Remote"
+        },
+        {
+          "key": "D",
+          "en": "Send-Command"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Invoke-Command runs script blocks locally or on remote computers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cmdlet lists all available commands?",
+      "options": [
+        {
+          "key": "A",
+          "en": "List-Command"
+        },
+        {
+          "key": "B",
+          "en": "Show-All"
+        },
+        {
+          "key": "C",
+          "en": "Get-Command"
+        },
+        {
+          "key": "D",
+          "en": "Get-Cmdlet"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Get-Command shows cmdlets, functions and aliases.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

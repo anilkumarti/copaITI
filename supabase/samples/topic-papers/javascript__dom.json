@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "What does event bubbling mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "An event is cancelled"
+        },
+        {
+          "key": "B",
+          "en": "An event travels from the target up through its ancestors"
+        },
+        {
+          "key": "C",
+          "en": "An event repeats"
+        },
+        {
+          "key": "D",
+          "en": "An event travels only to children"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Bubbling passes the event up the DOM tree.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does event.stopPropagation() do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Stops the form submitting"
+        },
+        {
+          "key": "B",
+          "en": "Removes the listener"
+        },
+        {
+          "key": "C",
+          "en": "Stops the event from bubbling further"
+        },
+        {
+          "key": "D",
+          "en": "Reloads the page"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "It prevents the event from reaching parent handlers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does document.querySelectorAll() return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The first match only"
+        },
+        {
+          "key": "B",
+          "en": "A string"
+        },
+        {
+          "key": "C",
+          "en": "A boolean"
+        },
+        {
+          "key": "D",
+          "en": "A NodeList of all matches"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "querySelectorAll returns all matching elements.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How does innerHTML differ from textContent?",
+      "options": [
+        {
+          "key": "A",
+          "en": "innerHTML parses HTML, textContent treats it as plain text"
+        },
+        {
+          "key": "B",
+          "en": "They are identical"
+        },
+        {
+          "key": "C",
+          "en": "textContent parses HTML"
+        },
+        {
+          "key": "D",
+          "en": "innerHTML is read only"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "textContent is safer for plain text because it does not parse markup.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which method removes an element from the page?",
+      "options": [
+        {
+          "key": "A",
+          "en": "element.delete()"
+        },
+        {
+          "key": "B",
+          "en": "element.remove()"
+        },
+        {
+          "key": "C",
+          "en": "element.hide() only"
+        },
+        {
+          "key": "D",
+          "en": "document.drop(element)"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "element.remove() takes it out of the DOM.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does element.classList.toggle(\"on\") do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Always adds the class"
+        },
+        {
+          "key": "B",
+          "en": "Always removes the class"
+        },
+        {
+          "key": "C",
+          "en": "Adds the class if absent and removes it if present"
+        },
+        {
+          "key": "D",
+          "en": "Renames the class"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "toggle flips the class on and off.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which event fires each time the value of a text box changes while typing?",
+      "options": [
+        {
+          "key": "A",
+          "en": "load"
+        },
+        {
+          "key": "B",
+          "en": "submit"
+        },
+        {
+          "key": "C",
+          "en": "blur"
+        },
+        {
+          "key": "D",
+          "en": "input"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The input event fires on every change of an input value.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How long does data in localStorage last?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Until it is cleared by the user or the script"
+        },
+        {
+          "key": "B",
+          "en": "Until the tab closes"
+        },
+        {
+          "key": "C",
+          "en": "One hour"
+        },
+        {
+          "key": "D",
+          "en": "Until the server restarts"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "localStorage persists across browser restarts.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which function runs code once after a delay?",
+      "options": [
+        {
+          "key": "A",
+          "en": "setInterval"
+        },
+        {
+          "key": "B",
+          "en": "setTimeout"
+        },
+        {
+          "key": "C",
+          "en": "delay"
+        },
+        {
+          "key": "D",
+          "en": "wait"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "setTimeout runs a function once after the given milliseconds.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "When does the DOMContentLoaded event fire?",
+      "options": [
+        {
+          "key": "A",
+          "en": "After all images load"
+        },
+        {
+          "key": "B",
+          "en": "When the user clicks"
+        },
+        {
+          "key": "C",
+          "en": "When the HTML is parsed, without waiting for images"
+        },
+        {
+          "key": "D",
+          "en": "When the tab closes"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "DOMContentLoaded fires earlier than the load event.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

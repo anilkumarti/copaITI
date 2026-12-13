@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which values does COUNT(column) ignore?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Zero"
+        },
+        {
+          "key": "B",
+          "en": "NULL"
+        },
+        {
+          "key": "C",
+          "en": "Empty strings"
+        },
+        {
+          "key": "D",
+          "en": "Duplicates"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "COUNT(column) counts only non-NULL values, while COUNT(*) counts all rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which join returns all rows from the left table and matching rows from the right?",
+      "options": [
+        {
+          "key": "A",
+          "en": "INNER JOIN"
+        },
+        {
+          "key": "B",
+          "en": "RIGHT JOIN"
+        },
+        {
+          "key": "C",
+          "en": "LEFT JOIN"
+        },
+        {
+          "key": "D",
+          "en": "CROSS JOIN"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "LEFT JOIN keeps every row of the left table.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which clause is logically processed first in a SELECT statement?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SELECT"
+        },
+        {
+          "key": "B",
+          "en": "WHERE"
+        },
+        {
+          "key": "C",
+          "en": "ORDER BY"
+        },
+        {
+          "key": "D",
+          "en": "FROM"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "FROM (with joins) is processed first, then WHERE, GROUP BY, HAVING, SELECT and ORDER BY.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does SELECT 10 DIV 3 return in MySQL?",
+      "options": [
+        {
+          "key": "A",
+          "en": "3"
+        },
+        {
+          "key": "B",
+          "en": "3.33"
+        },
+        {
+          "key": "C",
+          "en": "1"
+        },
+        {
+          "key": "D",
+          "en": "0"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "DIV performs integer division.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which function returns the current date in MySQL?",
+      "options": [
+        {
+          "key": "A",
+          "en": "NOW_DATE()"
+        },
+        {
+          "key": "B",
+          "en": "CURDATE()"
+        },
+        {
+          "key": "C",
+          "en": "TODAY()"
+        },
+        {
+          "key": "D",
+          "en": "DATE_NOW()"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "CURDATE() returns the current date.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does LIMIT 5, 10 do?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Returns 5 rows after skipping 10"
+        },
+        {
+          "key": "B",
+          "en": "Returns rows 5 to 10"
+        },
+        {
+          "key": "C",
+          "en": "Skips 5 rows and returns the next 10"
+        },
+        {
+          "key": "D",
+          "en": "Returns 15 rows"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "In LIMIT offset, count the first number is the offset.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which condition correctly tests for NULL?",
+      "options": [
+        {
+          "key": "A",
+          "en": "= NULL"
+        },
+        {
+          "key": "B",
+          "en": "== NULL"
+        },
+        {
+          "key": "C",
+          "en": "EQUALS NULL"
+        },
+        {
+          "key": "D",
+          "en": "IS NULL"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "NULL can only be tested with IS NULL or IS NOT NULL.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How does UNION ALL differ from UNION?",
+      "options": [
+        {
+          "key": "A",
+          "en": "It keeps duplicate rows"
+        },
+        {
+          "key": "B",
+          "en": "It removes duplicates"
+        },
+        {
+          "key": "C",
+          "en": "It sorts the result"
+        },
+        {
+          "key": "D",
+          "en": "It joins tables"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "UNION removes duplicates, UNION ALL keeps them.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which keyword gives a column an alias in the output?",
+      "options": [
+        {
+          "key": "A",
+          "en": "IS"
+        },
+        {
+          "key": "B",
+          "en": "AS"
+        },
+        {
+          "key": "C",
+          "en": "TO"
+        },
+        {
+          "key": "D",
+          "en": "NAME"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "SELECT price AS cost renames the column in the result.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does a subquery used with IN return?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A single table"
+        },
+        {
+          "key": "B",
+          "en": "A new database"
+        },
+        {
+          "key": "C",
+          "en": "A set of values to compare against"
+        },
+        {
+          "key": "D",
+          "en": "An index"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "IN tests whether a value matches any value in the subquery result.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

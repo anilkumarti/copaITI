@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which service model gives the user the most control over the operating system?",
+      "options": [
+        {
+          "key": "A",
+          "en": "SaaS"
+        },
+        {
+          "key": "B",
+          "en": "PaaS"
+        },
+        {
+          "key": "C",
+          "en": "FaaS"
+        },
+        {
+          "key": "D",
+          "en": "IaaS"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "With IaaS you manage the OS and above on rented infrastructure.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What kind of storage is Amazon S3?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Object storage"
+        },
+        {
+          "key": "B",
+          "en": "Block storage only"
+        },
+        {
+          "key": "C",
+          "en": "Relational database"
+        },
+        {
+          "key": "D",
+          "en": "Tape"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "S3 stores objects in buckets.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does elasticity mean in cloud computing?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Fixed resources"
+        },
+        {
+          "key": "B",
+          "en": "Resources scale up and down automatically with demand"
+        },
+        {
+          "key": "C",
+          "en": "Cheaper hardware"
+        },
+        {
+          "key": "D",
+          "en": "Flexible cables"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "Elasticity adds or removes capacity as load changes.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which of these is a serverless compute service?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A physical server"
+        },
+        {
+          "key": "B",
+          "en": "A router"
+        },
+        {
+          "key": "C",
+          "en": "AWS Lambda"
+        },
+        {
+          "key": "D",
+          "en": "A hard disk"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Lambda runs code without managing servers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does multi-tenancy mean?",
+      "options": [
+        {
+          "key": "A",
+          "en": "One customer per building"
+        },
+        {
+          "key": "B",
+          "en": "Many data centres"
+        },
+        {
+          "key": "C",
+          "en": "Multiple passwords"
+        },
+        {
+          "key": "D",
+          "en": "Many customers share the same infrastructure with their data kept separate"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Providers serve several tenants on shared resources.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which of these is Microsoft's cloud platform?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Azure"
+        },
+        {
+          "key": "B",
+          "en": "Lambda"
+        },
+        {
+          "key": "C",
+          "en": "Compute Engine"
+        },
+        {
+          "key": "D",
+          "en": "Heroku"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Microsoft Azure is Microsoft's cloud.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the main purpose of a CDN?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Store passwords"
+        },
+        {
+          "key": "B",
+          "en": "Serve content from locations near the user for speed"
+        },
+        {
+          "key": "C",
+          "en": "Compile code"
+        },
+        {
+          "key": "D",
+          "en": "Print documents"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A Content Delivery Network caches content at edge servers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which tool is widely used to orchestrate containers?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Photoshop"
+        },
+        {
+          "key": "B",
+          "en": "Excel"
+        },
+        {
+          "key": "C",
+          "en": "Kubernetes"
+        },
+        {
+          "key": "D",
+          "en": "Notepad"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Kubernetes manages deployment and scaling of containers.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How do containers differ from virtual machines?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Containers include a full OS each"
+        },
+        {
+          "key": "B",
+          "en": "Containers need no software"
+        },
+        {
+          "key": "C",
+          "en": "They are the same"
+        },
+        {
+          "key": "D",
+          "en": "Containers share the host operating system kernel"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Containers are lighter because they share the host kernel.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cloud practice helps recovery from a regional outage?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Replicating data and services across regions"
+        },
+        {
+          "key": "B",
+          "en": "Using one server"
+        },
+        {
+          "key": "C",
+          "en": "Deleting backups"
+        },
+        {
+          "key": "D",
+          "en": "Using weak passwords"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Multi-region replication supports disaster recovery.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

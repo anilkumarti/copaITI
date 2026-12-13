@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "At which OSI layer does a router operate?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Physical"
+        },
+        {
+          "key": "B",
+          "en": "Data Link"
+        },
+        {
+          "key": "C",
+          "en": "Network"
+        },
+        {
+          "key": "D",
+          "en": "Transport"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "Routers work at the Network layer using IP addresses.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "At which OSI layer does a hub operate?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Data Link"
+        },
+        {
+          "key": "B",
+          "en": "Network"
+        },
+        {
+          "key": "C",
+          "en": "Session"
+        },
+        {
+          "key": "D",
+          "en": "Physical"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "A hub simply repeats electrical signals.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which cable carries data as pulses of light?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Fibre optic"
+        },
+        {
+          "key": "B",
+          "en": "Twisted pair"
+        },
+        {
+          "key": "C",
+          "en": "Coaxial"
+        },
+        {
+          "key": "D",
+          "en": "Serial"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Fibre optic cable uses light and resists electrical interference.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "A crossover cable is normally used to connect what?",
+      "options": [
+        {
+          "key": "A",
+          "en": "A computer to a switch"
+        },
+        {
+          "key": "B",
+          "en": "Two similar devices directly, such as two computers"
+        },
+        {
+          "key": "C",
+          "en": "A modem to a router"
+        },
+        {
+          "key": "D",
+          "en": "A printer to a USB hub"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A crossover cable swaps transmit and receive pairs.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which IEEE standard describes Wi-Fi?",
+      "options": [
+        {
+          "key": "A",
+          "en": "802.3"
+        },
+        {
+          "key": "B",
+          "en": "802.15"
+        },
+        {
+          "key": "C",
+          "en": "802.11"
+        },
+        {
+          "key": "D",
+          "en": "802.5"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "IEEE 802.11 is the wireless LAN standard.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which IEEE standard describes Ethernet?",
+      "options": [
+        {
+          "key": "A",
+          "en": "802.11"
+        },
+        {
+          "key": "B",
+          "en": "802.16"
+        },
+        {
+          "key": "C",
+          "en": "802.1X"
+        },
+        {
+          "key": "D",
+          "en": "802.3"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "IEEE 802.3 defines Ethernet.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is a default gateway?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The router address used to reach other networks"
+        },
+        {
+          "key": "B",
+          "en": "The DNS server"
+        },
+        {
+          "key": "C",
+          "en": "The first computer on the LAN"
+        },
+        {
+          "key": "D",
+          "en": "A firewall rule"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "Traffic for other networks is sent to the default gateway.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "In which topology does failure of the main cable stop the whole network?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Star"
+        },
+        {
+          "key": "B",
+          "en": "Bus"
+        },
+        {
+          "key": "C",
+          "en": "Mesh"
+        },
+        {
+          "key": "D",
+          "en": "Tree with switches"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A bus topology depends on one shared backbone cable.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does Power over Ethernet (PoE) provide?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Faster internet"
+        },
+        {
+          "key": "B",
+          "en": "Wireless range"
+        },
+        {
+          "key": "C",
+          "en": "Electric power along the network cable"
+        },
+        {
+          "key": "D",
+          "en": "Data encryption"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "PoE powers devices such as IP cameras through the Ethernet cable.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which device separates broadcast domains and connects different IP networks?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Hub"
+        },
+        {
+          "key": "B",
+          "en": "Repeater"
+        },
+        {
+          "key": "C",
+          "en": "Network card"
+        },
+        {
+          "key": "D",
+          "en": "Router"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "Routers do not forward broadcasts between networks.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }

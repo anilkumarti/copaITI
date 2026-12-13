@@ -264,6 +264,266 @@
       "marks": 1,
       "negative_marks": 0.25,
       "difficulty": 2
+    },
+    {
+      "stem_en": "Which attribute makes a link open in a new browser tab?",
+      "options": [
+        {
+          "key": "A",
+          "en": "target=\"_blank\""
+        },
+        {
+          "key": "B",
+          "en": "rel=\"new\""
+        },
+        {
+          "key": "C",
+          "en": "open=\"tab\""
+        },
+        {
+          "key": "D",
+          "en": "href=\"new\""
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "target=\"_blank\" opens the link in a new tab or window.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which HTML5 element is meant for a group of navigation links?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<menu-list>"
+        },
+        {
+          "key": "B",
+          "en": "<nav>"
+        },
+        {
+          "key": "C",
+          "en": "<links>"
+        },
+        {
+          "key": "D",
+          "en": "<header-nav>"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "<nav> marks the main navigation section.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which element groups the header row of a table?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<th-group>"
+        },
+        {
+          "key": "B",
+          "en": "<tophead>"
+        },
+        {
+          "key": "C",
+          "en": "<thead>"
+        },
+        {
+          "key": "D",
+          "en": "<tr-head>"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "<thead> wraps the heading rows, with <tbody> and <tfoot> for the rest.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does <input type=\"email\"> do in a form?",
+      "options": [
+        {
+          "key": "A",
+          "en": "Sends the email"
+        },
+        {
+          "key": "B",
+          "en": "Hides the text"
+        },
+        {
+          "key": "C",
+          "en": "Adds a password"
+        },
+        {
+          "key": "D",
+          "en": "Validates that the entry looks like an email address"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "The browser checks the basic email format before submitting.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which attribute stops a form from being submitted when a field is empty?",
+      "options": [
+        {
+          "key": "A",
+          "en": "required"
+        },
+        {
+          "key": "B",
+          "en": "mandatory"
+        },
+        {
+          "key": "C",
+          "en": "notempty"
+        },
+        {
+          "key": "D",
+          "en": "validate"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The required attribute makes a field compulsory.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "How does <div> differ from <span> by default?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<div> is inline"
+        },
+        {
+          "key": "B",
+          "en": "<div> is a block-level element, <span> is inline"
+        },
+        {
+          "key": "C",
+          "en": "<span> is block level"
+        },
+        {
+          "key": "D",
+          "en": "They are identical"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "A div starts on a new line while a span stays within the text line.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which HTML5 element embeds a video player?",
+      "options": [
+        {
+          "key": "A",
+          "en": "<movie>"
+        },
+        {
+          "key": "B",
+          "en": "<media-play>"
+        },
+        {
+          "key": "C",
+          "en": "<video>"
+        },
+        {
+          "key": "D",
+          "en": "<embedvideo>"
+        }
+      ],
+      "correct": "C",
+      "explanation_en": "<video> plays video files with controls.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "Which attribute makes a table cell span several columns?",
+      "options": [
+        {
+          "key": "A",
+          "en": "rowspan"
+        },
+        {
+          "key": "B",
+          "en": "merge"
+        },
+        {
+          "key": "C",
+          "en": "span-cols"
+        },
+        {
+          "key": "D",
+          "en": "colspan"
+        }
+      ],
+      "correct": "D",
+      "explanation_en": "colspan stretches a cell across columns and rowspan across rows.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What is the purpose of <!DOCTYPE html>?",
+      "options": [
+        {
+          "key": "A",
+          "en": "It tells the browser the page uses HTML5"
+        },
+        {
+          "key": "B",
+          "en": "It adds a title"
+        },
+        {
+          "key": "C",
+          "en": "It links a stylesheet"
+        },
+        {
+          "key": "D",
+          "en": "It creates a comment"
+        }
+      ],
+      "correct": "A",
+      "explanation_en": "The declaration makes the browser use standards mode.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
+    },
+    {
+      "stem_en": "What does <meta charset=\"UTF-8\"> specify?",
+      "options": [
+        {
+          "key": "A",
+          "en": "The page language"
+        },
+        {
+          "key": "B",
+          "en": "The character encoding of the page"
+        },
+        {
+          "key": "C",
+          "en": "The font"
+        },
+        {
+          "key": "D",
+          "en": "The page size"
+        }
+      ],
+      "correct": "B",
+      "explanation_en": "It tells the browser how to read the characters in the document.",
+      "marks": 1,
+      "negative_marks": 0.25,
+      "difficulty": 3
     }
   ]
 }
