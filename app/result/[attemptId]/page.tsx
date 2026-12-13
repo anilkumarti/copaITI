@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import ExplainMistake from './ExplainMistake';
 
 type Opt = { key: string; en: string };
 type Row = {
@@ -17,6 +18,10 @@ type Row = {
 // Results are read-only. Keys and explanations come from get_result, which only works after submission.
 export default async function ResultPage({ params }: { params: { attemptId: string } }) {
   const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isGuest = !!user?.is_anonymous;
 
   const { data: attempt } = await supabase
     .from('attempts')
@@ -76,6 +81,9 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
       </div>
 
       <h2 style={{ margin: '8px 0 14px' }}>Question review</h2>
+      {isGuest && attempt.incorrect > 0 && (
+        <div className="notice info"><Link href="/signup">Sign up</Link> for free to get an AI explanation of every question you got wrong.</div>
+      )}
       {items.map((r) => {
         const state = r.selected_key === null ? 'none' : r.is_correct ? 'right' : 'wrong';
         const label = state === 'right' ? 'Correct' : state === 'wrong' ? 'Incorrect' : 'Not answered';
@@ -102,6 +110,7 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
               })}
             </ul>
             {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
+            {state === 'wrong' && !isGuest && <ExplainMistake attemptId={attempt.id} questionNo={r.question_no} />}
           </div>
         );
       })}

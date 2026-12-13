@@ -1,0 +1,44 @@
+
+// Minimal Groq chat client. Server only: the key is read from the environment and never leaves the server.
+export class GroqUnavailable extends Error {}
+
+export const COACH_MODEL = process.env.GROQ_MODEL_COACH || 'llama-3.3-70b-versatile';
+export const FAST_MODEL = process.env.GROQ_MODEL_FAST || 'llama-3.1-8b-instant';
+
+export const groqConfigured = () => !!process.env.GROQ_API_KEY;
+
+export async function groqJson(model: string, system: string, user: string, maxTokens = 600): Promise<unknown> {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) throw new GroqUnavailable('GROQ_API_KEY is not set');
+
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model,
+        temperature: 0.3,
+        max_tokens: maxTokens,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: user },
+        ],
+      }),
+      signal: ctl.signal,
+      cache: 'no-store',
+    });
+    if (!res.ok) throw new GroqUnavailable(`Groq returned ${res.status}`);
+    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = data.choices?.[0]?.message?.content;
+    if (!text) throw new GroqUnavailable('empty reply');
+    return JSON.parse(text);
+  } catch (e) {
+    if (e instanceof GroqUnavailable) throw e;
+    throw new GroqUnavailable(e instanceof Error ? e.message : 'request failed');
+  } finally {
+    clearTimeout(timer);
+  }
+}

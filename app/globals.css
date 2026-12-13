@@ -487,3 +487,18 @@ textarea { width: 100%; font: inherit; }
 .weak-missed summary { cursor: pointer; color: var(--brand-600); font-size: 0.88rem; font-weight: 600; }
 .weak-missed ul { margin: 8px 0 0; padding-left: 20px; font-size: 0.88rem; color: var(--muted); display: grid; gap: 4px; }
 .weak-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- AI coach */
+.card.coach { border-top: 3px solid var(--brand-600); margin-bottom: 18px; }
+.coach-headline { font-size: 1.08rem; font-weight: 650; margin: 4px 0 14px; line-height: 1.4; }
+.coach-findings { display: grid; gap: 12px; }
+.coach-finding { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 0.93rem; }
+.coach-sub { margin: 18px 0 8px; font-size: 0.95rem; }
+.coach-actions { display: grid; gap: 10px; }
+.coach-action { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 0.9rem; }
+.coach-tip { margin-top: 14px; padding: 10px 12px; background: var(--brand-50); border-radius: 10px; font-size: 0.9rem; }
+
+.ai-explain { margin-top: 12px; padding: 12px 14px; background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: 10px; font-size: 0.92rem; }
+.ai-explain p { margin: 6px 0 0; }
+.ai-explain-label { font-weight: 700; color: var(--brand); font-size: 0.85rem; }
+.ai-remember { color: var(--text); font-weight: 600; }
