@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import { signOut } from './actions';
+import { signOutAdmin } from './admin/actions';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <SiteHeader signOutAction={signOut} />
+        <SiteHeader signOutAction={signOut} signOutAdminAction={signOutAdmin} />
         <main className="container">{children}</main>
       </body>
     </html>

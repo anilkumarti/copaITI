@@ -45,7 +45,7 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 
 ## Not built yet
 
-- Admin editor and CSV/JSON import (use the Supabase table editor for now).
+- CSV import and editing a saved question (papers are added as JSON; fix mistakes by unpublishing and re-adding).
 - Wrong-answer notebook and bookmarks (tables exist; no UI).
 - Analytics charts, recent-accuracy windows, and recommendation text.
 - Hindi UI (Hindi fields are stored, but the UI shows English).
@@ -68,3 +68,21 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 
 - `npm run typecheck` and `npm run build` pass.
 - The migration and seed were run on an in-memory Postgres (PGlite) with Supabase-style grants. Grading, submit idempotency, answer lock after submit, key isolation, cross-user isolation, self-promotion block, and practice-only reveal were all checked. The check harness is not in the repo. It is not a substitute for testing against your real Supabase project.
+
+
+## Admin area
+
+1. Run `supabase/migrations/0003_papers_admin.sql` in the Supabase SQL editor (after 0001 and 0002).
+2. Make an account an admin (SQL editor, replace the email):
+
+   ```sql
+   update profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+
+3. Sign in at `/admin/login`. Pick a category, subject and topic, paste a paper in the
+   `copa-iti-questions/v1` JSON format, preview it, then save as a draft or publish.
+   The sample button in the editor shows the format. Unpublish a paper from the papers list.
+
+Writes go through `admin_import_paper()`, which checks `is_admin()` and stores the whole paper
+or nothing. Students only see questions from published papers.

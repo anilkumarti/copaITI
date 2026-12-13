@@ -27,11 +27,16 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = path.startsWith('/login') || path.startsWith('/auth/');
+  const isPublic = path.startsWith('/login') || path.startsWith('/admin/login') || path.startsWith('/auth/');
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
-    url.pathname = '/login';
+    url.pathname = path.startsWith('/admin') ? '/admin/login' : '/login';
+    return NextResponse.redirect(url);
+  }
+  if (user && path.startsWith('/admin/login')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin';
     return NextResponse.redirect(url);
   }
   if (user && path.startsWith('/login')) {

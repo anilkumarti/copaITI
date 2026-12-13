@@ -287,3 +287,32 @@ img, svg, video { max-width: 100%; }
 
 .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 0.82rem; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- Admin ---------- */
+.topbar.admin { background: #1f2937; }
+.admin-nav { display: flex; gap: 6px; }
+.wizard { display: grid; gap: 16px; }
+.wizard .card { margin-bottom: 0; }
+.step h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.step-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
+.step.locked { opacity: 0.6; }
+.choice-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.choice { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; background: var(--surface); }
+.choice.on { border-color: var(--brand); background: var(--brand-50); color: var(--brand); }
+.choice input { accent-color: var(--brand); width: 18px; height: 18px; }
+.json-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.json-box { width: 100%; min-height: 280px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px; white-space: pre; tab-size: 2; }
+.format-guide { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px; font-size: 0.9rem; }
+.format-guide pre { overflow-x: auto; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; font-size: 0.8rem; margin: 10px 0 0; }
+.format-guide code, .issues code { background: var(--brand-50); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+.issues { margin: 6px 0 0; padding-left: 18px; }
+.preview-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.save-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .topbar.admin .brand-text { display: none; }
+  .topbar.admin .nav-link { padding: 7px 9px; font-size: 0.88rem; }
+  .json-box { min-height: 220px; font-size: 0.8rem; }
+  .save-row .btn, .json-tools .btn { flex: 1; }
+  .choice { flex: 1; justify-content: center; }
+}

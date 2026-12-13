@@ -1,5 +1,6 @@
 'use server';
 
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
@@ -13,6 +14,7 @@ export async function sendMagicLink(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   if (!email) redirect('/login?error=Enter+your+email');
 
+  cookies().delete('login_intent');
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const supabase = createClient();
   const { error } = await supabase.auth.signInWithOtp({
