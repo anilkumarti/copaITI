@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, ResumeCard, WeekChart, type Badge, type More } from './widgets';
 
 type Attempt = {
   id: string;
@@ -44,7 +45,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }] = await Promise.all([
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
@@ -55,6 +56,9 @@ export default async function DashboardPage() {
       .order('submitted_at', { ascending: false })
       .limit(10),
     supabase.rpc('site_totals'),
+    supabase.rpc('my_dashboard_more'),
+    supabase.rpc('subject_community'),
+    supabase.from('announcements').select('id, message').eq('active', true).order('created_at', { ascending: false }).limit(3),
   ]);
 
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
@@ -63,7 +67,19 @@ export default async function DashboardPage() {
   const totalsRow = Array.isArray(totalsData) ? totalsData[0] : totalsData;
   const community = totalsRow as { questions_answered: number; learners: number; tests_taken: number } | null;
 
+  const more = (moreData as More | null) ?? null;
+  const comm = new Map(((commData ?? []) as { subject_id: string; accuracy: number }[]).map((c) => [c.subject_id, c.accuracy]));
   const overall = pct(ins.correct, ins.answered);
+  const lastPct = ins.trend.length ? ins.trend[ins.trend.length - 1] : null;
+  const badges: Badge[] = [
+    { id: 'first', name: 'First test', hint: 'Submit a test', earned: ins.tests >= 1 },
+    { id: 'q100', name: '100 questions', hint: 'Answer 100 questions', earned: ins.answered >= 100 },
+    { id: 'q500', name: '500 questions', hint: 'Answer 500 questions', earned: ins.answered >= 500 },
+    { id: 'streak7', name: '7-day streak', hint: 'Visit 7 days in a row', earned: (more?.streak?.best ?? 0) >= 7 },
+    { id: 'streak30', name: '30-day streak', hint: 'Visit 30 days in a row', earned: (more?.streak?.best ?? 0) >= 30 },
+    { id: 'ace', name: 'Ace', hint: 'Score 90%+ on a test of 10+ questions', earned: (more?.best_pct ?? 0) >= 90 },
+    { id: 'papers10', name: 'Explorer', hint: 'Attempt 10 papers', earned: ins.papers_done >= 10 },
+  ];
 
   // Subject roll-up: each subject with its topics.
   const bySubject = subjects
@@ -95,10 +111,25 @@ export default async function DashboardPage() {
         <Link href="/practice" className="btn">Start practising</Link>
       </div>
 
+      {(announcements ?? []).map((a) => (
+        <div key={a.id} className="notice announce" role="status">📣 {a.message}</div>
+      ))}
+
       {isGuest && (
         <div className="notice info">
           You are using a guest session. Your results are saved on this browser only and are lost if you sign out.{' '}
           <Link href="/login">Sign in with email</Link> to keep them across devices.
+        </div>
+      )}
+
+      {more?.open_attempt && <ResumeCard a={more.open_attempt} />}
+
+      {more && (
+        <div className="grid grid-wide">
+          <GoalCard done={more.today_answered} goal={more.daily_goal ?? 20} />
+          <CountdownCard target={more.target_date} papersLeft={Math.max(ins.papers_total - ins.papers_done, 0)} />
+          <MistakesCard n={more.mistakes} />
+          {more.next_paper && <NextPaperCard p={more.next_paper} />}
         </div>
       )}
 
@@ -122,6 +153,11 @@ export default async function DashboardPage() {
         <div className="card stat">
           <div className="label">Papers attempted</div>
           <div className="value">{ins.papers_done}<span className="muted" style={{ fontSize: '1rem' }}> / {ins.papers_total}</span></div>
+        </div>
+        <div className="card stat success">
+          <div className="label">Best score</div>
+          <div className="value">{more?.best_pct != null ? `${more.best_pct}%` : '–'}</div>
+          {more?.best_pct != null && lastPct === more.best_pct && <span className="badge ok">Personal best</span>}
         </div>
         <div className={`card stat ${weak.length ? 'danger' : ''}`}>
           <div className="label">Weak topics</div>
@@ -155,6 +191,13 @@ export default async function DashboardPage() {
         </div>
       )}
 
+      {more && (
+        <div className="two-col">
+          <WeekChart week={more.week} />
+          <Calendar days={more.practice_days} />
+        </div>
+      )}
+
       <div className="card">
         <div className="card-head">
           <h2>Subjects and topics</h2>
@@ -171,7 +214,7 @@ export default async function DashboardPage() {
                   <summary>
                     <span className="subj-name">{g.subject.name_en}</span>
                     <span className="subj-stats">
-                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'} · seen {g.seen} of {g.available}
+                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'}{comm.has(g.subject.id) && <> · everyone {comm.get(g.subject.id)}%</>} · seen {g.seen} of {g.available}
                     </span>
                     <span className={`bar ${barClass(p)}`}><span style={{ width: `${p ?? 0}%` }} /></span>
                   </summary>
@@ -200,6 +243,10 @@ export default async function DashboardPage() {
           </div>
         )}
       </div>
+
+      {more && <LevelsAndSpeed levels={more.levels} avgSec={more.avg_sec} />}
+
+      <Badges list={badges} />
 
       <div className="card">
         <div className="card-head">

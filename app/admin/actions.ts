@@ -102,3 +102,27 @@ export async function deletePaper(formData: FormData) {
   revalidatePath('/admin');
   redirect('/admin?done=deleted');
 }
+
+// Announcements shown as a banner on every student's dashboard.
+export async function addAnnouncement(formData: FormData) {
+  const message = String(formData.get('message') ?? '').trim();
+  if (!message || message.length > 300) redirect('/admin/announcements?error=Write+1+to+300+characters');
+  const { error } = await createClient().from('announcements').insert({ message });
+  if (error) redirect(`/admin/announcements?error=${encodeURIComponent(error.message)}`);
+  revalidatePath('/admin/announcements');
+  redirect('/admin/announcements');
+}
+
+export async function setAnnouncementActive(formData: FormData) {
+  const id = String(formData.get('id') ?? '');
+  const active = formData.get('active') === 'true';
+  await createClient().from('announcements').update({ active }).eq('id', id);
+  revalidatePath('/admin/announcements');
+  redirect('/admin/announcements');
+}
+
+export async function deleteAnnouncement(formData: FormData) {
+  await createClient().from('announcements').delete().eq('id', String(formData.get('id') ?? ''));
+  revalidatePath('/admin/announcements');
+  redirect('/admin/announcements');
+}

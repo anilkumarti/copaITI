@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
@@ -176,4 +177,19 @@ export async function startAttempt(formData: FormData) {
     redirect(`/practice/${subjectId}?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
   }
   redirect(`/test/${data}`);
+}
+
+// Starts a practice test made of questions the user last got wrong.
+export async function startMistakesAttempt() {
+  const { data, error } = await createClient().rpc('start_mistakes_attempt', { p_count: 20 });
+  if (error || !data) redirect(`/dashboard?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
+  redirect(`/test/${data}`);
+}
+
+export async function setDailyGoal(formData: FormData) {
+  const goal = Number(formData.get('goal') ?? 20);
+  if (!Number.isFinite(goal)) redirect('/dashboard');
+  await createClient().rpc('set_daily_goal', { p_goal: Math.round(goal) });
+  revalidatePath('/dashboard');
+  redirect('/dashboard');
 }

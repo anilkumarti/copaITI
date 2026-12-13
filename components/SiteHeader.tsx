@@ -34,6 +34,7 @@ export default function SiteHeader({
               <nav aria-label="Admin" className="admin-nav">
                 {link('/admin', 'Papers', pathname === '/admin')}
                 {link('/admin/new', 'New paper', pathname.startsWith('/admin/new'))}
+                {link('/admin/announcements', 'Announcements', pathname.startsWith('/admin/announcements'))}
               </nav>
               <form action={signOutAdminAction}>
                 <button type="submit" className="signout">Sign out</button>
