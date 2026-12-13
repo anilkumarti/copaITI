@@ -61,10 +61,15 @@ export async function explainMistake(attemptId: string, questionNo: number): Pro
   try {
     const raw = (await groqJson(FAST_MODEL, SYSTEM, user_msg, 260)) as Record<string, unknown>;
     const explanation: Explanation = { why: clip(raw?.why, 420), remember: clip(raw?.remember, 200) };
-    if (!explanation.why) return { ok: false, error: 'The AI did not give a usable answer. Try again.' };
+    if (!explanation.why) {
+      await supabase.rpc('ai_refund_call', { p_kind: 'explain' });
+      return { ok: false, error: 'The AI did not give a usable answer. Try again.' };
+    }
     await supabase.from('ai_explanations').upsert({ user_id: user.id, cache_key: key, body: JSON.stringify(explanation) });
     return { ok: true, explanation, cached: false };
   } catch (e) {
+    console.error('[explain] Groq call failed:', e instanceof Error ? e.message : e);
+    await supabase.rpc('ai_refund_call', { p_kind: 'explain' });
     return { ok: false, error: e instanceof GroqUnavailable ? 'The AI is busy right now. Try again in a minute.' : 'Something went wrong. Try again.' };
   }
 }

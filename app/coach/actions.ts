@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/server';
 const FRESH_HOURS = 6;
 const MIN_NEW_ANSWERS = 10;
 
-export type CoachResult = { status: 'updated' | 'fresh' | 'skipped' | 'unavailable' };
+export type CoachResult = { status: 'updated' | 'fresh' | 'skipped' | 'unavailable'; reason?: string };
 
 // Writes a new AI coach report if the student has practised enough since the last one.
 // Called by the dashboard in the background; the dashboard never waits for it.
@@ -35,15 +35,21 @@ export async function generateCoach(): Promise<CoachResult> {
   if (!ok) return { status: 'unavailable' };
 
   try {
-    const raw = await groqJson(COACH_MODEL, COACH_SYSTEM, JSON.stringify(input), 700);
+    const raw = await groqJson(COACH_MODEL, COACH_SYSTEM, JSON.stringify(input), 1200);
     const out = validateCoach(raw, input);
-    if (!out) return { status: 'unavailable' };
+    if (!out) {
+      console.error('[coach] AI reply did not match the expected shape');
+      await supabase.rpc('ai_refund_call', { p_kind: 'coach' });
+      return { status: 'unavailable', reason: 'reply did not match the expected format' };
+    }
     await supabase.from('ai_insights').upsert({ user_id: user.id, kind: 'coach', answered_at: input.answered_total, output: out, created_at: new Date().toISOString() });
     revalidatePath('/dashboard');
     return { status: 'updated' };
   } catch (e) {
-    if (e instanceof GroqUnavailable) return { status: 'unavailable' };
-    return { status: 'unavailable' };
+    const reason = e instanceof Error ? e.message : 'request failed';
+    console.error('[coach] Groq call failed:', reason);
+    await supabase.rpc('ai_refund_call', { p_kind: 'coach' });
+    return { status: 'unavailable', reason };
   }
 }
 

@@ -30,11 +30,19 @@ export async function groqJson(model: string, system: string, user: string, maxT
       signal: ctl.signal,
       cache: 'no-store',
     });
-    if (!res.ok) throw new GroqUnavailable(`Groq returned ${res.status}`);
+    if (!res.ok) {
+      // Groq's error text names the problem (bad model, bad key, rate limit). It never contains our key.
+      const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+      throw new GroqUnavailable(`http ${res.status}: ${body}`);
+    }
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const text = data.choices?.[0]?.message?.content;
     if (!text) throw new GroqUnavailable('empty reply');
-    return JSON.parse(text);
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new GroqUnavailable('reply was not valid JSON (cut off?)');
+    }
   } catch (e) {
     if (e instanceof GroqUnavailable) throw e;
     throw new GroqUnavailable(e instanceof Error ? e.message : 'request failed');

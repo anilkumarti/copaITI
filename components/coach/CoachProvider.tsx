@@ -29,6 +29,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
   const [loading, setLoading] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [aiNote, setAiNote] = useState<string | null>(null);
   const fetchedAt = useRef(0);
   const refreshTried = useRef(false);
 
@@ -62,6 +63,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
         setUpdating(true);
         const res = await generateCoach().catch(() => null);
         if (res?.status === 'updated') await fetchData();
+        else if (res?.status === 'unavailable' && res.reason) setAiNote(res.reason);
         setUpdating(false);
       }
     });
@@ -90,6 +92,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
         setUpdating(true);
         const res = await generateCoach().catch(() => null);
         if (res?.status === 'updated') await fetchData();
+        else if (res?.status === 'unavailable' && res.reason) setAiNote(res.reason);
         setUpdating(false);
       }
     }, 900);
@@ -130,6 +133,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           ) : (
             <>
               {updating && <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 10 }}>Updating your report…</div>}
+              {!updating && aiNote && <div className="muted" style={{ fontSize: '0.78rem', marginBottom: 10 }}>AI update unavailable right now ({aiNote.slice(0, 120)}). Showing the standard report.</div>}
               {data.report && <CoachReport report={data.report} view={data.view} guest={data.guest} paperByTopic={data.paperByTopic} topicName={data.topicName} onNavigate={close} />}
             </>
           )}
