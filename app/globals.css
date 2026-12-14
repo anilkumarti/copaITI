@@ -1064,3 +1064,7 @@ tbody tr:hover td { background: #f7faff; }
   .revise-list { grid-template-columns: 1fr; }
   .auth-card { padding: 26px 20px; }
 }
+@media (max-width: 640px) {
+  .grid.lb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .grid.lb-stats .stat .value { overflow-wrap: normal; word-break: normal; }
+}
