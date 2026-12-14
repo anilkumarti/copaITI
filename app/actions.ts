@@ -209,7 +209,7 @@ export async function setDailyGoal(formData: FormData) {
   redirect('/dashboard');
 }
 
-// Today's 10-question challenge (the same set for everyone). Opens the test, or the result if it is already done.
+// Today's 10-question challenge (about half from the student's focus subjects, the rest the same for everyone). Opens the test, or the result if it is already done.
 export async function startDaily() {
   const supabase = createClient();
   const { data: id, error } = await supabase.rpc('start_daily_attempt');

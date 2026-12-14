@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { usePathname } from 'next/navigation';
 import { saveFocus, skipFocus } from '@/app/actions';
 
@@ -15,6 +15,14 @@ export default function FocusPrompt({ subjects, current }: { subjects: PromptSub
   const [sel, setSel] = useState<string[]>(current);
   const [keep, setKeep] = useState(false);
   const [pending, start] = useTransition();
+  const visible = open && !HIDE.some((p) => pathname.startsWith(p));
+  // Escape skips for today, so keyboard users are never trapped.
+  useEffect(() => {
+    if (!visible) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') start(async () => { await skipFocus(); setOpen(false); }); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [visible]);
   if (!open || HIDE.some((p) => pathname.startsWith(p))) return null;
 
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 3 ? s : [...s, id]));

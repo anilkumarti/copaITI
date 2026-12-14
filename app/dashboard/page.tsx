@@ -41,7 +41,8 @@ function formatTime(sec: number): string {
   return h > 0 ? `${h} h ${m} min` : `${m} min`;
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const {
     data: { user },
@@ -179,6 +180,8 @@ export default async function DashboardPage() {
         {focusNames.length > 0 ? <>Studying: <b>{focusNames.join(', ')}</b> · <Link href="/profile#focus">Change</Link></> : <Link href="/profile#focus">Choose what you are studying</Link>}
       </div>
       {more && <WeekStrip days={more.practice_days} streak={more.streak?.current ?? 0} />}
+
+      {searchParams.error && <div className="notice error" role="alert">{searchParams.error}</div>}
 
       {(announcements ?? []).map((a) => (
         <div key={a.id} className="notice announce" role="status">📣 {a.message}</div>

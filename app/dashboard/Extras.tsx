@@ -73,7 +73,7 @@ export function RankCard({ rank, total }: { rank: number | null; total: number }
     <Link href="/leaderboard?period=week" className="card stat rank-card">
       <div className="label">Rank this week</div>
       <div className="value">{rank ? `#${rank}` : '–'}</div>
-      <div className="stat-sub">{rank ? `of ${total} students` : 'answer 10 this week'}</div>
+      <div className="stat-sub">{rank ? (total >= 50 ? 'of 50+ students' : `of ${total} ${total === 1 ? 'student' : 'students'}`) : 'answer 10 this week'}</div>
     </Link>
   );
 }
