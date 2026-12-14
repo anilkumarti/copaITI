@@ -6,6 +6,7 @@ import { BottomNav, Nav } from './Nav';
 import { CoachButton } from './coach/CoachProvider';
 import StreakBadge from './StreakBadge';
 import NoticesBell from './NoticesBell';
+import BackButton from './BackButton';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
@@ -27,6 +28,7 @@ export default function SiteHeader({
     return (
       <header className="topbar admin">
         <div className="topbar-inner">
+          {!onLogin && pathname !== '/admin' && <BackButton pathname={pathname} admin />}
           <Link href={onLogin ? '/admin/login' : '/admin'} className="brand">
             <span className="brand-mark">CI</span>
             <span className="brand-text">COPA ITI Admin</span>
@@ -52,11 +54,13 @@ export default function SiteHeader({
     );
   }
 
+  const ROOTS = ['/', '/dashboard', '/practice', '/syllabus', '/notes', '/archive'];
   const onLogin = ['/login', '/signup', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p));
   return (
     <>
       <header className="topbar">
         <div className="topbar-inner">
+          {!onLogin && !ROOTS.includes(pathname) && <BackButton pathname={pathname} />}
           <Link href={onLogin ? '/login' : '/dashboard'} className="brand">
             <span className="brand-mark">CI</span>
             <span className="brand-text">COPA ITI Prep</span>
