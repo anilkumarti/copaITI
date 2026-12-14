@@ -68,7 +68,7 @@ export default function SiteHeader({
           {!onLogin && (
             <div className="topbar-right">
               <StreakBadge />
-              {account && <NoticesBell />}
+              {account && !account.guest && <NoticesBell />}
               {account && <CoachButton />}
               <Nav />
               {account?.guest ? (

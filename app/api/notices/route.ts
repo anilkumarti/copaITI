@@ -31,9 +31,11 @@ export async function POST(req: Request) {
   const force = new URL(req.url).searchParams.get('force') === '1';
   let searched = false;
   let note = '';
-  if (groqConfigured()) {
+  // Guests never trigger a search (anyone can create guests), and real accounts share a site-wide daily cap.
+  if (groqConfigured() && !user.is_anonymous) {
     const { data: due } = await supabase.rpc('notices_begin', { p_hours: force ? 1 : 3 });
-    if (due) {
+    const { data: capOk } = due ? await supabase.rpc('ai_take_call', { p_kind: 'notices', p_user_cap: 8, p_global_cap: 150 }) : { data: false };
+    if (due && capOk) {
       searched = true;
       try {
         const today = new Date().toISOString().slice(0, 10);

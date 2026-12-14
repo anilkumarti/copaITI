@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { allow } from '@/lib/ratelimit';
 import { parsePaper, resolvePaper } from '@/lib/questionPaper';
 
 // Password sign-in for admins. The error text is the same for a wrong email and a wrong password.
@@ -10,6 +11,7 @@ export async function signInAdminWithPassword(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   const password = String(formData.get('password') ?? '');
   if (!email || !password) redirect('/admin/login?error=Enter+your+email+and+password');
+  if (!(await allow('adminlogin', 8, 600))) redirect('/admin/login?error=Too+many+attempts.+Please+wait+a+few+minutes.');
 
   const supabase = createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });

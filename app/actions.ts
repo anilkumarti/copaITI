@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { allow } from '@/lib/ratelimit';
+
+const TOO_MANY = 'Too many attempts. Please wait a few minutes and try again.';
 
 export async function signOut() {
   const supabase = createClient();
@@ -16,6 +19,7 @@ export async function signInWithPassword(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   const password = String(formData.get('password') ?? '');
   if (!email || !password) redirect('/login?error=Enter+your+email+and+password');
+  if (!(await allow('login', 10, 600))) redirect(`/login?error=${encodeURIComponent(TOO_MANY)}`);
 
   const supabase = createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -43,6 +47,7 @@ export async function signUp(formData: FormData) {
   if (!name || !email) back('/signup', 'error', 'Enter your name and email');
   if (!validPassword(password)) back('/signup', 'error', PASSWORD_RULE);
   if (password !== String(formData.get('confirm') ?? '')) back('/signup', 'error', 'The two passwords do not match');
+  if (!(await allow('signup', 5, 3600))) back('/signup', 'error', TOO_MANY);
 
   const supabase = createClient();
   const {
@@ -66,6 +71,7 @@ export async function signUp(formData: FormData) {
 export async function forgotPassword(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   if (!email) back('/forgot-password', 'error', 'Enter your email');
+  if (!(await allow('forgot', 5, 3600))) back('/forgot-password', 'error', TOO_MANY);
   await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
   // Same answer whether or not the email has an account.
   back('/forgot-password', 'ok', 'If that email has an account, a reset link is on its way.');
@@ -134,6 +140,7 @@ export async function deleteAccount(formData: FormData) {
 // Guest access: a Supabase anonymous user. It has the same row-level rules as a signed-in user
 // (own rows only), but its data lives with this browser session and is lost on sign out.
 export async function signInAsGuest() {
+  if (!(await allow('guest', 8, 3600))) redirect(`/login?error=${encodeURIComponent(TOO_MANY)}`);
   const supabase = createClient();
   const { error } = await supabase.auth.signInAnonymously();
   if (error) {
