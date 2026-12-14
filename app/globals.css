@@ -1166,3 +1166,4 @@ tbody tr:hover td { background: #f7faff; }
 .fp-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .fp-check:has(input:checked) { background: #e8f0ff; border-color: var(--brand-600); color: var(--brand); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
 .fp-check:has(input:focus-visible) { outline: 3px solid var(--brand-600); outline-offset: 2px; }
+.translate-tips { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }

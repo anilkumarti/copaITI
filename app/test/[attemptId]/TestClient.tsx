@@ -343,7 +343,7 @@ export default function TestClient(props: Props) {
           <span>{counts.answered + counts.answeredMarked}/{questions.length}</span>
         </button>
         {remaining !== null ? (
-          <div className={`cbt-timer ${timerClass}`} role="timer" aria-label="Time left">
+          <div className={`cbt-timer ${timerClass}`} translate="no" role="timer" aria-label="Time left">
             <div className="lbl">Time left</div>
             <div className="val">{formatTime(remaining)}</div>
           </div>
@@ -480,7 +480,7 @@ export default function TestClient(props: Props) {
             {sections.map((g) => (
               <div key={g.name} style={{ marginBottom: 10 }}>
                 <div className="cbt-section-title">{g.name}</div>
-                <div className="cbt-grid">
+                <div className="cbt-grid" translate="no">
                   {g.items.map(({ q: qq, i }) => {
                     const s = statusOf(qq.vid);
                     const cls = [

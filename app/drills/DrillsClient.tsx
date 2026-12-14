@@ -132,7 +132,7 @@ function Typing({ onDone }: { onDone: (wpm: number, pct: number) => void }) {
         <b className="drill-timer" aria-live="off">{left}s</b>
         <button className="btn secondary" type="button" onClick={() => fresh()}>New passage</button>
       </div>
-      <div className="typing-text" aria-label="Passage to type" onClick={() => ref.current?.focus()}>{chars}</div>
+      <div className="typing-text" translate="no" aria-label="Passage to type" onClick={() => ref.current?.focus()}>{chars}</div>
       <textarea ref={ref} className="typing-input" value={typed} onChange={(e) => onChange(e.target.value)} disabled={!!result} placeholder="Start typing here to begin the timer" aria-label="Type the passage here" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" rows={3} />
       {result && (
         <div className="drill-result" role="status">
@@ -197,7 +197,7 @@ function TypedQuiz({ kind, items, norm, placeholder, onDone }: { kind: Kind; ite
       </div>
       {shown !== null && (
         <div className={`drill-feedback ${shown ? 'ok' : 'bad'}`} role="status">
-          {shown ? 'Correct.' : <>Not quite. Accepted: <code>{item.answers.join('  or  ')}</code></>}
+          {shown ? 'Correct.' : <>Not quite. Accepted: <code translate="no">{item.answers.join('  or  ')}</code></>}
         </div>
       )}
     </div>

@@ -16,6 +16,16 @@ export default function MorePage() {
           <Link key={l.href} href={l.href} className="card more-item"><b>{l.title}</b><span className="muted">{l.sub}</span></Link>
         ))}
       </div>
+      <div className="card" style={{ marginTop: 14 }}>
+        <div className="card-head"><h2>Read this site in Hindi</h2></div>
+        <p className="muted" style={{ marginTop: 0 }}>Your browser can translate every page for you. It is free.</p>
+        <ul className="translate-tips">
+          <li><b>Chrome on Android:</b> tap the ⋮ menu, then <b>Translate…</b>, and choose Hindi.</li>
+          <li><b>iPhone Safari:</b> tap <b>aA</b> in the address bar, then <b>Translate to Hindi</b>.</li>
+          <li><b>Chrome on a computer:</b> click the translate icon at the right end of the address bar.</li>
+        </ul>
+        <p className="muted" style={{ marginBottom: 0 }}>Tip: switch translation off before you start a test. Translating while a test is open can stop the timer or your answers from updating.</p>
+      </div>
     </>
   );
 }

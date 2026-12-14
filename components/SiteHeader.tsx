@@ -63,7 +63,7 @@ export default function SiteHeader({
           {!onLogin && !ROOTS.includes(pathname) && <BackButton pathname={pathname} />}
           <Link href={onLogin ? '/login' : '/dashboard'} className="brand">
             <span className="brand-mark">CI</span>
-            <span className="brand-text">COPA ITI Prep</span>
+            <span className="brand-text" translate="no">COPA ITI Prep</span>
           </Link>
           {!onLogin && (
             <div className="topbar-right">
