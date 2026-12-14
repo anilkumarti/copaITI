@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import {
-  MAX_QUESTIONS, PAPER_FORMAT, SAMPLE_PAPER, autoSelect, buildPrompt, parsePaper, repairJson, resolvePaper,
+  MAX_IMPORT, MAX_QUESTIONS, PAPER_FORMAT, SAMPLE_PAPER, autoSelect, buildPrompt, parsePaper, repairJson, resolvePaper,
   type Catalog, type PromptInput,
 } from '@/lib/questionPaper';
-import { importPaper } from '../../actions';
+import { SHEET_TEMPLATE, sheetToPaperJson } from '@/lib/sheetImport';
+import { checkDuplicates, importPaper } from '../../actions';
 
 type Subject = Catalog['subjects'][number];
 type Topic = Catalog['topics'][number];
@@ -124,6 +125,45 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
 
   const [dupes, setDupes] = useState(false);
 
+  // Spreadsheet import: paste cells from Excel or Google Sheets, or upload a CSV; it becomes the JSON below.
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetText, setSheetText] = useState('');
+  const [sheetTitle, setSheetTitle] = useState('');
+  const [sheetErr, setSheetErr] = useState<string[]>([]);
+  const [sheetOk, setSheetOk] = useState('');
+  function convertSheet(text = sheetText) {
+    const r = sheetToPaperJson(text, sheetTitle);
+    if (!r.ok) { setSheetErr(r.errors); setSheetOk(''); return; }
+    setSheetErr([]);
+    setSheetOk(`${r.count} questions converted. Check the preview below.`);
+    setJson(r.json);
+    setPreviewedJson(null);
+  }
+  async function loadFile(f: File | undefined) {
+    if (!f) return;
+    if (/\.xlsx?$/i.test(f.name)) { setSheetErr(['Excel files cannot be read directly. In Excel use File > Save As > CSV, or select the cells and paste them here.']); return; }
+    const text = await f.text();
+    setSheetText(text);
+    if (!sheetTitle) setSheetTitle(f.name.replace(/\.[^.]+$/, ''));
+    convertSheet(text);
+  }
+  function downloadTemplate() {
+    const url = URL.createObjectURL(new Blob([SHEET_TEMPLATE.replace(/\t/g, ',')], { type: 'text/csv' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'questions-template.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Duplicate check against the whole question bank, run when the preview opens.
+  const [dupInfo, setDupInfo] = useState<{ key: string; list: { no: number; where: string }[]; error?: string } | null>(null);
+  useEffect(() => {
+    if (!previewing) return;
+    let live = true;
+    void checkDuplicates({ json, track, subjectId, topicId }).then((r) => { if (live) setDupInfo({ key: json, list: r.dupes, error: r.error }); });
+    return () => { live = false; };
+  }, [previewing, json, track, subjectId, topicId]);
+  const dupMap = useMemo(() => new Map((dupInfo?.key === json ? dupInfo.list : []).map((d) => [d.no, d.where])), [dupInfo, json]);
+
   function save(publish: boolean, allowDuplicates = false) {
     setError('');
     setDupes(false);
@@ -220,12 +260,44 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
       <section className="card step">
         <h2><span className="step-n">2</span> Question paper JSON</h2>
         <div className="json-tools">
+          <button type="button" className="btn secondary" onClick={() => setSheetOpen((v) => !v)}>{sheetOpen ? 'Hide' : 'Import from'} spreadsheet</button>
           <button type="button" className="btn secondary" onClick={() => setJson(SAMPLE_PAPER)}>Insert sample</button>
           <button type="button" className="btn secondary" onClick={pretty} disabled={!json.trim()}>Format JSON</button>
           <button type="button" className="btn ghost" onClick={() => setShowFormat((v) => !v)}>
             {showFormat ? 'Hide' : 'Show'} format guide
           </button>
         </div>
+
+        {sheetOpen && (
+          <div className="format-guide" style={{ marginTop: 12 }}>
+            <p style={{ marginTop: 0 }}>
+              One question per row. Columns: <code>subject</code>, <code>topic</code>, <code>question</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> (optional <code>E</code>, <code>F</code>), <code>correct</code> (a letter), <code>explanation</code>,
+              <code>difficulty</code> (1 to 4), <code>marks</code>, <code>negative_marks</code>. Subject and topic use the names from the format guide. Up to {MAX_IMPORT} rows at a time.
+            </p>
+            <div className="json-tools">
+              <label className="btn secondary" style={{ cursor: 'pointer' }}>
+                Upload CSV
+                <input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+              <button type="button" className="btn ghost" onClick={downloadTemplate}>Download template</button>
+            </div>
+            <label className="field" style={{ marginTop: 10 }}>
+              Paper title
+              <input value={sheetTitle} onChange={(e) => setSheetTitle(e.target.value)} placeholder="e.g. Computer hardware - set 2" maxLength={160} />
+            </label>
+            <textarea className="json-box" style={{ minHeight: 140, marginTop: 10 }} spellCheck={false} value={sheetText} onChange={(e) => setSheetText(e.target.value)}
+              placeholder={'Or paste the cells here, including the header row (copy from Excel or Google Sheets).'} aria-label="Spreadsheet cells" />
+            <div className="save-row" style={{ marginTop: 10 }}>
+              <button type="button" className="btn" disabled={!sheetText.trim()} onClick={() => convertSheet()}>Convert to preview</button>
+            </div>
+            {sheetErr.length > 0 && (
+              <div className="notice error" role="alert" style={{ marginTop: 10 }}>
+                <ul className="issues">{sheetErr.slice(0, 12).map((e, i) => <li key={i}>{e}</li>)}{sheetErr.length > 12 && <li>…and {sheetErr.length - 12} more.</li>}</ul>
+              </div>
+            )}
+            {sheetOk && <div className="notice ok" style={{ marginTop: 10 }}>{sheetOk}</div>}
+          </div>
+        )}
 
         {showFormat && (
           <div className="format-guide">
@@ -316,6 +388,12 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
             <div className="preview-head">
               <b>{result.paper.title}</b>
               <span className="muted">{result.paper.questions.length} questions</span>
+              {dupInfo?.key === json && (dupInfo.error
+                ? <div className="notice error" style={{ marginTop: 8 }}>Duplicate check failed: {dupInfo.error}</div>
+                : dupMap.size > 0
+                  ? <div className="notice error" style={{ marginTop: 8 }}><b>{dupMap.size} of these questions already exist</b> in the question bank (marked below). Remove them, or import anyway.</div>
+                  : <div className="notice ok" style={{ marginTop: 8 }}>No duplicates found in the existing question bank.</div>)}
+              {dupInfo?.key !== json && <div className="muted" style={{ marginTop: 8 }}>Checking for duplicates…</div>}
               <div className="chips" style={{ marginTop: 8 }}>
                 {groups.map((g) => <span key={g.label} className="chip">{g.label} · {g.n}</span>)}
               </div>
@@ -325,7 +403,7 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
               return (
                 <div className="review none" key={i}>
                   <div className="meta">
-                    <span>Question {i + 1} · +{q.marks ?? 1} / −{q.negative_marks ?? 0.25}{q.difficulty ? ` · level ${q.difficulty}` : ''}</span>
+                    <span>{dupMap.has(i + 1) && <span className="badge" style={{ background: '#fee2e2', color: '#991b1b', marginRight: 6 }}>Already exists: {dupMap.get(i + 1)}</span>}Question {i + 1} · +{q.marks ?? 1} / −{q.negative_marks ?? 0.25}{q.difficulty ? ` · level ${q.difficulty}` : ''}</span>
                     {where && (
                       <span className={`badge ${where.track === 'trade' ? 'trade' : 'nontrade'}`}>
                         {where.subjectName} / {where.topicName}

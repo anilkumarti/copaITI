@@ -2,7 +2,8 @@
 // and the server action validates again before anything is saved.
 
 export const PAPER_FORMAT = 'copa-iti-questions/v1';
-export const MAX_QUESTIONS = 200;
+export const MAX_QUESTIONS = 200; // per AI prompt and per stored paper
+export const MAX_IMPORT = 600; // one upload; stored as parts of up to 200
 
 export type PaperOption = { key: string; en: string; hi?: string };
 export type PaperQuestion = {
@@ -163,7 +164,7 @@ export function parsePaper(raw: string): ParseResult {
     err('questions', '"questions" must be an array.');
   } else {
     if (qs.length === 0) err('questions', 'Add at least one question.');
-    if (qs.length > MAX_QUESTIONS) err('questions', `A paper can hold at most ${MAX_QUESTIONS} questions.`);
+    if (qs.length > MAX_IMPORT) err('questions', `One import can hold at most ${MAX_IMPORT} questions.`);
     const seen = new Map<string, number>();
 
     qs.forEach((q, i) => {

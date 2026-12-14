@@ -73,13 +73,20 @@ export async function importPaper(input: ImportInput): Promise<{ error: string; 
     }
   }
 
-  const { error } = await supabase.rpc('admin_import_paper', {
-    p_title: parsed.paper.title,
-    p_publish: input.publish,
-    p_items: items,
-  });
-  if (error) {
-    return { error: error.message === 'admin only' ? 'This account is not an admin.' : error.message };
+  // Stored in parts of up to 200 questions, so a 500-question file is one upload.
+  const PART = 200;
+  const parts = Math.ceil(items.length / PART);
+  for (let p = 0; p < parts; p++) {
+    const title = parts === 1 ? parsed.paper.title : `${parsed.paper.title} (part ${p + 1} of ${parts})`.slice(0, 160);
+    const { error } = await supabase.rpc('admin_import_paper', {
+      p_title: title,
+      p_publish: input.publish,
+      p_items: items.slice(p * PART, (p + 1) * PART),
+    });
+    if (error) {
+      const msg = error.message === 'admin only' ? 'This account is not an admin.' : error.message;
+      return { error: p === 0 ? msg : `Part ${p + 1} failed (${msg}). Parts 1 to ${p} were saved: remove those questions from the file and import the rest.` };
+    }
   }
 
   revalidatePath('/admin');
@@ -153,4 +160,19 @@ export async function setUserRole(formData: FormData) {
   if (error) fail(error.message.replace(/^.*?:\s*/, '') || 'Could not change the role');
   revalidatePath('/admin/users');
   redirect(`/admin/users?ok=${encodeURIComponent(role === 'admin' ? `${data} is now an admin.` : `${data} is now a normal user.`)}`);
+}
+
+
+// Preview-time check: which questions in this file already exist anywhere in the question bank.
+export async function checkDuplicates(input: { json: string; track: string; subjectId: string; topicId: string }): Promise<{ error?: string; dupes: { no: number; where: string }[] }> {
+  const parsed = parsePaper(input.json);
+  if (!parsed.ok) return { error: 'The JSON is not valid.', dupes: [] };
+  const supabase = createClient();
+  const { data: dupes, error } = await supabase.rpc('admin_find_duplicates', {
+    p_items: parsed.paper.questions.map((q) => ({ stem_en: q.stem_en })),
+  });
+  if (error) return { error: error.message === 'admin only' ? 'This account is not an admin.' : error.message, dupes: [] };
+  const seen = new Map<number, string>();
+  for (const r of (dupes ?? []) as { item_no: number; paper_title: string }[]) if (!seen.has(r.item_no)) seen.set(r.item_no, r.paper_title);
+  return { dupes: [...seen.entries()].map(([no, where]) => ({ no, where })).sort((a, b) => a.no - b.no) };
 }
