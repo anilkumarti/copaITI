@@ -208,7 +208,7 @@ export default async function DashboardPage(props: { searchParams: Promise<{ err
       {more && (
         <div className="duo">
           <GoalCard done={more.today_answered} goal={more.daily_goal ?? 20} />
-          <CountdownCard target={more.target_date} papersLeft={Math.max(ins.papers_total - ins.papers_done, 0)} />
+          <CountdownCard target={more.target_date} total={ins.topics.reduce((a, t) => a + t.available, 0)} seen={ins.topics.reduce((a, t) => a + t.seen, 0)} mistakes={more.mistakes} papersLeft={Math.max(ins.papers_total - ins.papers_done, 0)} />
         </div>
       )}
 

@@ -1231,3 +1231,13 @@ main:focus { outline: none; }
   .topbar-right { gap: 4px; }
   .brand-text { font-size: 0.98rem; }
 }
+
+/* exam countdown: question bank progress */
+.bank-bar { height: 10px; border-radius: 999px; background: #e5eaf3; overflow: hidden; margin-top: 12px; }
+.bank-bar span { display: block; height: 100%; background: linear-gradient(90deg, #1e3a8a, #3b82f6); border-radius: 999px; }
+.bank-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.bank-stats > div { display: flex; flex-direction: column; }
+.bank-stats a { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.bank-stats b { font-size: 1.25rem; line-height: 1.2; }
+.bank-stats span { font-size: .75rem; color: var(--muted, #5b6577); }
+@media (max-width: 480px) { .bank-stats { grid-template-columns: repeat(2, 1fr); } }

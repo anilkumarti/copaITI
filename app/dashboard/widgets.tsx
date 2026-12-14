@@ -70,24 +70,33 @@ export function GoalCard({ done, goal }: { done: number; goal: number }) {
   );
 }
 
-export function CountdownCard({ target, papersLeft }: { target: string | null; papersLeft: number }) {
-  if (!target) {
-    return (
-      <div className="card">
-        <div className="label">Exam countdown</div>
-        <div className="muted" style={{ marginTop: 8 }}><Link href="/profile">Add your exam date</Link> to see the days left and a pace to follow.</div>
-      </div>
-    );
-  }
-  const days = Math.round((Date.parse(target) - Date.parse(istToday())) / 86400000);
-  const perWeek = days > 0 && papersLeft > 0 ? Math.ceil((papersLeft / days) * 7) : 0;
+export function CountdownCard({ target, total, seen, mistakes, papersLeft }: { target: string | null; total: number; seen: number; mistakes: number; papersLeft: number }) {
+  const days = target ? Math.round((Date.parse(target) - Date.parse(istToday())) / 86400000) : null;
+  const left = Math.max(total - seen, 0);
+  const pctSeen = total > 0 ? Math.min(100, Math.round((100 * seen) / total)) : 0;
+  const perDay = days !== null && days > 0 && left > 0 ? Math.ceil(left / days) : 0;
   return (
     <div className="card">
       <div className="label">Exam countdown</div>
-      <div className="hero-title">{days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to go` : days === 0 ? 'Exam day. Good luck.' : 'Exam date has passed'}</div>
-      <div className="muted">
-        {days > 0 && papersLeft > 0 ? `${papersLeft} papers not tried yet. About ${perWeek} a week finishes them in time.` : days > 0 ? 'You have tried every paper. Keep revising.' : <Link href="/profile">Update your exam date</Link>}
-      </div>
+      {days === null ? (
+        <div className="muted" style={{ marginTop: 8 }}><Link href="/profile">Add your exam date</Link> to see the days left and a pace to follow.</div>
+      ) : (
+        <div className="hero-title">{days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to go` : days === 0 ? 'Exam day. Good luck.' : 'Exam date has passed'}</div>
+      )}
+      {total > 0 && (
+        <>
+          <div className="bank-bar" role="img" aria-label={`${seen} of ${total} questions seen`}><span style={{ width: `${pctSeen}%` }} /></div>
+          <div className="bank-stats">
+            <div><b>{total}</b><span>in the bank</span></div>
+            <div><b>{seen}</b><span>attempted</span></div>
+            <div><b>{left}</b><span>not seen yet</span></div>
+            <div><b>{mistakes}</b><span>mistakes to retry</span></div>
+          </div>
+          <div className="muted" style={{ marginTop: 8 }}>
+            {days !== null && days > 0 && left > 0 ? `About ${perDay} new questions a day covers the rest in time.` : left === 0 ? 'You have seen every question. Keep revising.' : papersLeft > 0 ? `${papersLeft} papers not tried yet.` : ''}
+          </div>
+        </>
+      )}
     </div>
   );
 }
