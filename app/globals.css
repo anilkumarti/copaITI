@@ -1223,3 +1223,11 @@ main:focus { outline: none; }
   .stats4 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .readiness .rd-main { gap: 20px; }
 }
+.bar { display: block; }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .profile-name, .coach-pill .coach-label { display: none; }
+  .coach-pill { padding: 6px 9px; }
+  .nav-link { padding: 7px 8px; font-size: 0.86rem; }
+  .topbar-right { gap: 4px; }
+  .brand-text { font-size: 0.98rem; }
+}
