@@ -774,3 +774,5 @@ select:hover { border-color: #b6c2d2; }
 .back-btn:hover { background: rgba(255,255,255,.22); }
 .back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 640px) { .back-btn { width: 34px; height: 34px; margin-right: 6px; } }
+.topbar-inner:has(.back-btn) { justify-content: flex-start; }
+.topbar-inner:has(.back-btn) .topbar-right { margin-left: auto; }
