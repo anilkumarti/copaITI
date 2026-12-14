@@ -1,11 +1,18 @@
 import Link from 'next/link';
-import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
-import { setNameHidden } from './actions';
 
-type Row = { rank: number; name: string; answered: number; correct: number; accuracy: number; tests: number; best_pct: number | null; streak: number; is_me: boolean; named: boolean };
+type Row = {
+  rank: number; name: string; answered: number; correct: number; accuracy: number; tests: number; best_pct: number | null; streak: number;
+  strongest: string | null; weakest: string | null; avg_sec: number | null; days_active: number; last_active: string | null; is_me: boolean;
+};
 
-export default async function LeaderboardPage(props: { searchParams: Promise<{ period?: string; error?: string; ok?: string }> }) {
+const ago = (iso: string | null) => {
+  if (!iso) return '–';
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`;
+};
+
+export default async function LeaderboardPage(props: { searchParams: Promise<{ period?: string }> }) {
   const sp = await props.searchParams;
   const period = sp.period === 'all' ? 'all' : 'week';
   const supabase = createClient();
@@ -13,42 +20,37 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
     data: { user },
   } = await supabase.auth.getUser();
   const isGuest = !!user?.is_anonymous;
-  const [{ data: rows }, { data: mine }] = await Promise.all([
-    supabase.rpc('leaderboard_public', { p_period: period }),
-    supabase.rpc('my_leaderboard'),
-  ]);
+  const { data: rows } = await supabase.rpc('leaderboard_public', { p_period: period });
   const list = (rows ?? []) as Row[];
-  const hidden = !!(mine as { hidden?: boolean } | null)?.hidden;
   const min = period === 'week' ? 10 : 20;
   const meRow = list.find((r) => r.is_me);
   const medal = (r: number) => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r);
+  const totalAnswered = list.reduce((a, r) => a + r.answered, 0);
+  const totalCorrect = list.reduce((a, r) => a + r.correct, 0);
+  const avgAcc = totalAnswered ? Math.round((100 * totalCorrect) / totalAnswered) : 0;
+  const mostActive = [...list].sort((a, b) => b.answered - a.answered)[0];
 
   return (
     <>
       <div className="page-head">
         <div>
           <h1>Leaderboard</h1>
-          <div className="sub">Ranked by accuracy. You need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Names are shown; emails never are.</div>
+          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Real results; emails are never shown.</div>
         </div>
       </div>
-      {sp.ok && <div className="notice ok">{sp.ok}</div>}
-      {sp.error && <div className="notice error">{sp.error}</div>}
 
-      <div className="card">
-        {isGuest ? (
-          <div>Guests are not ranked. <Link href="/signup">Create a free account</Link> to take part.</div>
-        ) : (
-          <div className="lb-me">
-            <span>
-              {meRow ? <>You are <b>#{meRow.rank}</b> with {meRow.accuracy}% accuracy over {meRow.answered} answers.</> : <>You are not ranked yet: answer {min}+ questions {period === 'week' ? 'this week' : 'in total'}.</>}{' '}
-              {hidden ? 'Your name is hidden (you show as a “Student” code).' : 'Your name is shown to other students.'}
-            </span>
-            <form action={setNameHidden}>
-              <input type="hidden" name="hidden" value={hidden ? '0' : '1'} />
-              <SubmitButton className="btn secondary" pendingText="…">{hidden ? 'Show my name' : 'Hide my name'}</SubmitButton>
-            </form>
-          </div>
-        )}
+      {isGuest && <div className="notice info">You are using a guest session, so you are not ranked. <Link href="/signup">Create a free account</Link> to appear here.</div>}
+      {!isGuest && (
+        <div className="notice info">
+          {meRow ? <>You are <b>#{meRow.rank}</b> of {list.length} with {meRow.accuracy}% accuracy over {meRow.answered} questions attempted.</> : <>You are not ranked yet: answer {min}+ questions {period === 'week' ? 'in the last 7 days' : 'in total'}.</>}
+        </div>
+      )}
+
+      <div className="grid">
+        <div className="card stat"><div className="label">Students ranked</div><div className="value">{list.length}</div></div>
+        <div className="card stat success"><div className="label">Questions attempted</div><div className="value">{totalAnswered}</div></div>
+        <div className="card stat"><div className="label">Average accuracy</div><div className="value">{avgAcc}%</div></div>
+        <div className="card stat warn"><div className="label">Most active</div><div className="value" style={{ fontSize: '1.15rem' }}>{mostActive ? `${mostActive.name}` : '–'}</div></div>
       </div>
 
       <div className="card">
@@ -57,25 +59,34 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
           <Link href="/leaderboard?period=all" className={`chip${period === 'all' ? ' on' : ''}`}>All time</Link>
         </div>
         {list.length === 0 ? (
-          <div className="empty" style={{ marginTop: 14 }}>No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}. Practise and you will be the first on the board.</div>
+          <div className="empty" style={{ marginTop: 14 }}>No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}.</div>
         ) : (
-          <table style={{ marginTop: 12 }}>
-            <thead><tr><th>#</th><th>Student</th><th>Accuracy</th><th>Questions attempted</th><th>Correct</th><th>Tests</th><th>Best test</th><th>Streak</th></tr></thead>
-            <tbody>
-              {list.map((r) => (
-                <tr key={r.rank + r.name} className={r.is_me ? 'lb-row-me' : ''}>
-                  <td data-label="#">{medal(r.rank)}</td>
-                  <td data-label="Student"><b>{r.name}</b>{r.is_me && <span className="badge ok" style={{ marginLeft: 8 }}>You</span>}</td>
-                  <td data-label="Accuracy"><b>{r.accuracy}%</b></td>
-                  <td data-label="Attempted">{r.answered}</td>
-                  <td data-label="Correct">{r.correct}</td>
-                  <td data-label="Tests">{r.tests}</td>
-                  <td data-label="Best test">{r.best_pct == null ? '–' : `${r.best_pct}%`}</td>
-                  <td data-label="Streak">{r.streak > 0 ? `🔥 ${r.streak}` : '–'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="lb-scroll">
+            <table style={{ marginTop: 12 }}>
+              <thead>
+                <tr><th>#</th><th>Student</th><th>Accuracy</th><th>Attempted</th><th>Correct</th><th>Tests</th><th>Best test</th><th>Strongest</th><th>Needs work</th><th>Avg time</th><th>Active days</th><th>Streak</th><th>Last active</th></tr>
+              </thead>
+              <tbody>
+                {list.map((r) => (
+                  <tr key={r.rank + r.name} className={r.is_me ? 'lb-row-me' : ''}>
+                    <td data-label="#">{medal(r.rank)}</td>
+                    <td data-label="Student"><b>{r.name}</b>{r.is_me && <span className="badge ok" style={{ marginLeft: 8 }}>You</span>}</td>
+                    <td data-label="Accuracy"><b>{r.accuracy}%</b></td>
+                    <td data-label="Attempted">{r.answered}</td>
+                    <td data-label="Correct">{r.correct}</td>
+                    <td data-label="Tests">{r.tests}</td>
+                    <td data-label="Best test">{r.best_pct == null ? '–' : `${r.best_pct}%`}</td>
+                    <td data-label="Strongest">{r.strongest ? <span className="badge ok">{r.strongest}</span> : '–'}</td>
+                    <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : '–'}</td>
+                    <td data-label="Avg time">{r.avg_sec ? `${r.avg_sec}s` : '–'}</td>
+                    <td data-label="Active days">{r.days_active}</td>
+                    <td data-label="Streak">{r.streak > 0 ? `🔥 ${r.streak}` : '–'}</td>
+                    <td data-label="Last active">{ago(r.last_active)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </>
