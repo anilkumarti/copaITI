@@ -1079,5 +1079,5 @@ tbody tr:hover td { background: #f7faff; }
 @media (max-width: 640px) {
   .sticky-retry { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 25; }
   .sticky-retry .btn { width: 100%; min-height: 48px; box-shadow: 0 8px 20px rgba(15,23,42,0.3); }
-  .container { padding-bottom: 150px; }
+  body:has(.sticky-retry) .container { padding-bottom: 150px; }
 }
