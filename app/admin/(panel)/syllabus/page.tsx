@@ -51,7 +51,8 @@ function Item({ kind, id, name, importance, source, minutes }: { kind: string; i
   );
 }
 
-export default async function AdminSyllabusPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function AdminSyllabusPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const [{ data: subjects }, { data: topics }, { data: subs }] = await Promise.all([
     supabase.from('subjects').select('id, track, name_en, importance, source, sort_order').order('sort_order'),

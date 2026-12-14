@@ -2,7 +2,8 @@ import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { forgotPassword } from '../actions';
 
-export default function ForgotPasswordPage({ searchParams }: { searchParams: { error?: string; ok?: string } }) {
+export default async function ForgotPasswordPage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
+  const searchParams = await props.searchParams;
   return (
     <div className="auth-wrap" style={{ marginTop: -28 }}>
       <div className="auth-card">

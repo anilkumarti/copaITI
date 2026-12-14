@@ -21,7 +21,10 @@ const STATUS: Record<Paper['status'], { label: string; cls: string }> = {
   retired: { label: 'Unpublished', cls: 'neutral' },
 };
 
-export default async function AdminPapersPage({ searchParams }: { searchParams: { done?: string; n?: string; error?: string } }) {
+export default async function AdminPapersPage(
+  props: { searchParams: Promise<{ done?: string; n?: string; error?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const { data } = await supabase
     .from('papers')

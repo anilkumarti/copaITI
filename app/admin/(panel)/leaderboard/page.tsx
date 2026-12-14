@@ -5,7 +5,8 @@ import { MIN_RANKED, daysAgo, parseFilters, type LbRow } from '@/lib/leaderboard
 
 type SP = { range?: string; track?: string; guests?: string; admins?: string; q?: string; quiet?: string };
 
-export default async function LeaderboardPage({ searchParams }: { searchParams: SP }) {
+export default async function LeaderboardPage(props: { searchParams: Promise<SP> }) {
+  const searchParams = await props.searchParams;
   const f = parseFilters(searchParams);
   const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests, p_include_admins: f.admins });
   const all = ((data ?? []) as LbRow[]).filter((r) => !f.q || r.name.toLowerCase().includes(f.q) || r.email.toLowerCase().includes(f.q));

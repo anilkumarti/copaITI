@@ -5,7 +5,8 @@ import { formatDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { changePassword, deleteAccount, signOut, updateProfile } from '../actions';
 
-export default async function ProfilePage({ searchParams }: { searchParams: { error?: string; ok?: string } }) {
+export default async function ProfilePage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const {
     data: { user },

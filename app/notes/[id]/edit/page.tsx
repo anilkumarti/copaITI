@@ -4,7 +4,8 @@ import { createClient } from '@/lib/supabase/server';
 import { updateNote } from '../../actions';
 import NoteForm from '../../NoteForm';
 
-export default async function EditNotePage({ params }: { params: { id: string } }) {
+export default async function EditNotePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const {
     data: { user },

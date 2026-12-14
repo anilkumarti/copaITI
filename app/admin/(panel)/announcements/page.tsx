@@ -3,7 +3,8 @@ import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { addAnnouncement, deleteAnnouncement, setAnnouncementActive } from '../../actions';
 
-export default async function AnnouncementsPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function AnnouncementsPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   const { data } = await createClient().from('announcements').select('id, message, active, created_at').order('created_at', { ascending: false });
   const list = data ?? [];
   return (

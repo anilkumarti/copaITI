@@ -8,7 +8,8 @@ const SECTION_LABEL: Record<string, string> = {
 };
 
 // Loads an open attempt. Resuming works because answers are saved as the test runs.
-export default async function TestPage({ params }: { params: { attemptId: string } }) {
+export default async function TestPage(props: { params: Promise<{ attemptId: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const {
     data: { user },

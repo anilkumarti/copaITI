@@ -5,7 +5,8 @@ import { createClient } from '@/lib/supabase/server';
 import { loadTopic, topicPrompt, type NoteRow } from '@/lib/notes';
 import NoteCard from '../../NoteCard';
 
-export default async function TopicNotesPage({ params }: { params: { topicId: string } }) {
+export default async function TopicNotesPage(props: { params: Promise<{ topicId: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const {
     data: { user },

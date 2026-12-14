@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 // so a database hiccup never locks everyone out. The IP is hashed with a server secret before it reaches the database.
 export async function allow(action: string, max: number, windowSec: number): Promise<boolean> {
   try {
-    const h = headers();
+    const h = await headers();
     const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || 'unknown';
     const secret = process.env.RATE_LIMIT_SECRET || process.env.GROQ_API_KEY || 'copa-iti';
     const key = `${action}:${createHmac('sha256', secret).update(ip).digest('hex').slice(0, 32)}`;

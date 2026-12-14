@@ -5,7 +5,8 @@ import { createClient } from '@/lib/supabase/server';
 import { resetPassword } from '../actions';
 
 // Reached from the emailed link, which opens a short recovery session first.
-export default async function ResetPasswordPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function ResetPasswordPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   // Only someone who followed a reset link (a real, non-guest session) may set a new password here.
   const {
     data: { user },

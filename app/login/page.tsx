@@ -4,7 +4,8 @@ import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 import { signInAsGuest, signInWithPassword } from '../actions';
 
-export default async function LoginPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function LoginPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams;
   const {
     data: { user },
   } = await createClient().auth.getUser();

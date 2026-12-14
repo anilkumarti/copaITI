@@ -4,7 +4,8 @@ import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { setUserPassword, setUserRole } from '../../actions';
 
-export default async function UsersPage({ searchParams }: { searchParams: { error?: string; ok?: string } }) {
+export default async function UsersPage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
+  const searchParams = await props.searchParams;
   const { data } = await createClient().from('admin_password_changes').select('id, target_email, changed_at').order('changed_at', { ascending: false }).limit(15);
   const log = data ?? [];
   const { data: adminData } = await createClient().rpc('admin_list_admins');

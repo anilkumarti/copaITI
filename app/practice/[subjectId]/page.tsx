@@ -10,13 +10,14 @@ import { createClient } from '@/lib/supabase/server';
 // The AI test writes and checks questions, which can take longer than the default limit.
 export const maxDuration = 60;
 
-export default async function SubjectPage({
-  params,
-  searchParams,
-}: {
-  params: { subjectId: string };
-  searchParams: { error?: string };
-}) {
+export default async function SubjectPage(
+  props: {
+    params: Promise<{ subjectId: string }>;
+    searchParams: Promise<{ error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const supabase = createClient();
   const {
     data: { user },

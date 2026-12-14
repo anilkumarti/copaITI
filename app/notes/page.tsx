@@ -6,7 +6,8 @@ import NoteCard from './NoteCard';
 type Search = { q?: string; subject?: string; difficulty?: string; kind?: string };
 type SubjectRow = { id: string; name_en: string; track: string; sort_order: number; topics: { id: string; name_en: string; sort_order: number }[] };
 
-export default async function NotesPage({ searchParams }: { searchParams: Search }) {
+export default async function NotesPage(props: { searchParams: Promise<Search> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const {
     data: { user },

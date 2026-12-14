@@ -19,7 +19,8 @@ type Row = {
 };
 
 // Results are read-only. Keys and explanations come from get_result, which only works after submission.
-export default async function ResultPage({ params }: { params: { attemptId: string } }) {
+export default async function ResultPage(props: { params: Promise<{ attemptId: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const {
     data: { user },

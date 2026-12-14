@@ -7,7 +7,8 @@ import NoteForm from '../NoteForm';
 
 type SubjectRow = { id: string; name_en: string; sort_order: number; topics: { id: string; name_en: string; sort_order: number }[] };
 
-export default async function NewNotePage({ searchParams }: { searchParams: { topic?: string } }) {
+export default async function NewNotePage(props: { searchParams: Promise<{ topic?: string }> }) {
+  const searchParams = await props.searchParams;
   const supabase = createClient();
   const {
     data: { user },

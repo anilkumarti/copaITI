@@ -20,7 +20,8 @@ const WEAK = 80;
 const MIN = 10;
 const pct = (c: number, n: number) => (n > 0 ? Math.round((100 * c) / n) : null);
 
-export default async function StudentDetailPage({ params }: { params: { userId: string } }) {
+export default async function StudentDetailPage(props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   if (!/^[0-9a-f-]{36}$/i.test(params.userId)) notFound();
   const { data, error } = await createClient().rpc('admin_student_detail', { p_user: params.userId });
   if (error) return <div className="notice error">Could not load: {error.message}</div>;

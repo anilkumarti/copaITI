@@ -7,13 +7,14 @@ import { STATUS_LABEL, loadPapers } from '@/lib/papers';
 import { createClient } from '@/lib/supabase/server';
 
 // One paper: a card per difficulty batch, plus Mixed. Each shows its status, score and last attempt.
-export default async function PaperPage({
-  params,
-  searchParams,
-}: {
-  params: { paperId: string };
-  searchParams: { error?: string };
-}) {
+export default async function PaperPage(
+  props: {
+    params: Promise<{ paperId: string }>;
+    searchParams: Promise<{ error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const supabase = createClient();
   const [paper] = await loadPapers(supabase, { paperId: params.paperId });
   if (!paper) notFound();

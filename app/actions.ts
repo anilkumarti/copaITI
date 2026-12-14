@@ -28,8 +28,8 @@ export async function signInWithPassword(formData: FormData) {
 }
 
 // The address the student is using right now, so emailed links always return to the same site.
-const siteUrl = () => {
-  const h = headers();
+const siteUrl = async () => {
+  const h = await headers();
   const host = h.get('x-forwarded-host') ?? h.get('host');
   if (host) return `${host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https'}://${host}`;
   return process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
@@ -53,7 +53,7 @@ export async function signUp(formData: FormData) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const emailRedirectTo = `${siteUrl()}/auth/callback`;
+  const emailRedirectTo = `${await siteUrl()}/auth/callback`;
 
   if (user?.is_anonymous) {
     const { error } = await supabase.auth.updateUser({ email, password, data: { name } }, { emailRedirectTo });
@@ -72,7 +72,7 @@ export async function forgotPassword(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
   if (!email) back('/forgot-password', 'error', 'Enter your email');
   if (!(await allow('forgot', 5, 3600))) back('/forgot-password', 'error', TOO_MANY);
-  await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
+  await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${await siteUrl()}/auth/callback?next=/reset-password` });
   // Same answer whether or not the email has an account.
   back('/forgot-password', 'ok', 'If that email has an account, a reset link is on its way.');
 }

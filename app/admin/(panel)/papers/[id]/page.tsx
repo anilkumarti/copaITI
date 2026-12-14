@@ -8,7 +8,8 @@ type V = { id: string; stem_en: string; options: { key: string; en: string }[] }
 type K = { question_version_id: string; correct_key: string; explanation_en: string | null };
 
 // Read-only view of a saved paper: every question with its correct answer and explanation.
-export default async function PaperDetail({ params }: { params: { id: string } }) {
+export default async function PaperDetail(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = createClient();
   const { data: paper } = await supabase
     .from('papers')
