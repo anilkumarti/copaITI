@@ -998,3 +998,69 @@ tbody tr:hover td { background: #f7faff; }
 .lb-scroll td .badge { max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
 @media (max-width: 640px) { .lb-scroll table { min-width: 0; } .lb-scroll td .badge { max-width: 60vw; } }
 .lb-scroll td[data-label="Student"] { white-space: nowrap; }
+
+/* ===================== Mobile friendliness ===================== */
+.lb-cards { display: none; }
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  .topbar { padding-top: env(safe-area-inset-top); }
+  .container { margin-top: 14px; }
+  .page-head { margin-bottom: 16px; }
+  .page-head .sub { font-size: 0.92rem; }
+
+  /* Install banner: compact, buttons side by side */
+  .install-banner { width: calc(100% - 24px); margin: 10px auto 0; padding: 12px 14px; }
+  .install-banner span { font-size: 0.84rem; }
+  .install-actions { width: 100%; }
+  .install-actions .btn { flex: 1; }
+
+  /* Subject tiles: icon left, name and count right */
+  .tile { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px; flex-direction: unset; flex-wrap: unset; }
+  .tile-top { display: contents; }
+  .tile-top .badge { display: none; }
+  .tile-icon { grid-row: 1 / span 2; width: 48px; height: 48px; font-size: 1.5rem; }
+  .tile .name { order: unset; flex: unset; grid-column: 2; font-size: 1rem; }
+  .tile .meta, .tile .arrow { order: unset; grid-column: 2; margin-top: 0 !important; }
+  .tiles { gap: 10px; }
+
+  /* Dashboard and result stat grids: two columns, readable */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lb-stats .stat { padding: 16px 14px 14px; }
+  .lb-stats .stat .label { font-size: 0.7rem; }
+  .lb-stats .stat .value { font-size: 1.5rem; }
+
+  /* Leaderboard as cards instead of a wide table */
+  .lb-scroll { display: none; }
+  .lb-cards { display: grid; gap: 12px; margin-top: 14px; }
+  .lb-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fff; box-shadow: var(--shadow-sm); }
+  .lb-card.me { background: #f1f6ff; border-color: #bcd0f5; }
+  .lb-card-top { display: flex; align-items: center; gap: 10px; }
+  .lb-rank { min-width: 28px; font-size: 1.3rem; text-align: center; font-weight: 700; }
+  .lb-name { flex: 1; font-weight: 700; font-size: 1rem; min-width: 0; overflow-wrap: anywhere; }
+  .lb-acc { display: grid; text-align: right; }
+  .lb-acc b { font-size: 1.35rem; color: var(--brand); line-height: 1.1; }
+  .lb-acc small, .lb-mini small { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .lb-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .lb-mini div { display: grid; background: var(--surface-2); border-radius: 10px; padding: 8px 6px; text-align: center; }
+  .lb-mini b { font-size: 1.02rem; }
+  .lb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .lb-tags .badge { max-width: 100%; white-space: normal; }
+  .lb-last { margin-top: 8px; font-size: 0.8rem; }
+
+  /* Cards, forms and buttons */
+  .card { border-radius: 14px; }
+  .card-head h2 { font-size: 1.02rem; }
+  .btn { width: auto; }
+  .daily-actions, .next-actions { width: 100%; }
+  .daily-actions form, .daily-actions .btn { flex: 1; }
+  .daily-actions .btn { width: 100%; }
+  .chips { gap: 6px; }
+  .chip { padding: 8px 14px; min-height: 38px; display: inline-flex; align-items: center; }
+  .drill-options { grid-template-columns: 1fr; }
+  .drill-opt { min-height: 52px; font-size: 1.02rem; }
+  .typing-text { font-size: 1rem; line-height: 1.8; padding: 12px; }
+  .drill-answer .btn { width: 100%; }
+  .share-actions .btn { flex: 1 1 45%; }
+  .revise-list { grid-template-columns: 1fr; }
+  .auth-card { padding: 26px 20px; }
+}

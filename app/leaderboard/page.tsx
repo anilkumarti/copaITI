@@ -46,7 +46,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         </div>
       )}
 
-      <div className="grid">
+      <div className="grid lb-stats">
         <div className="card stat"><div className="label">Students ranked</div><div className="value">{list.length}</div></div>
         <div className="card stat success"><div className="label">Questions attempted</div><div className="value">{totalAnswered}</div></div>
         <div className="card stat"><div className="label">Average accuracy</div><div className="value">{avgAcc}%</div></div>
@@ -61,6 +61,32 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         {list.length === 0 ? (
           <div className="empty" style={{ marginTop: 14 }}>No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}.</div>
         ) : (
+          <div className="lb-cards">
+            {list.map((r) => (
+              <div key={r.rank + r.name} className={`lb-card${r.is_me ? ' me' : ''}`}>
+                <div className="lb-card-top">
+                  <span className="lb-rank">{medal(r.rank)}</span>
+                  <span className="lb-name">{r.name}{r.is_me && <span className="badge ok" style={{ marginLeft: 8 }}>You</span>}</span>
+                  <span className="lb-acc"><b>{r.accuracy}%</b><small>accuracy</small></span>
+                </div>
+                <div className="lb-mini">
+                  <div><b>{r.answered}</b><small>attempted</small></div>
+                  <div><b>{r.correct}</b><small>correct</small></div>
+                  <div><b>{r.tests}</b><small>tests</small></div>
+                  <div><b>{r.best_pct == null ? '–' : `${r.best_pct}%`}</b><small>best test</small></div>
+                  <div><b>{r.days_active}</b><small>active days</small></div>
+                  <div><b>{r.streak > 0 ? `🔥 ${r.streak}` : '–'}</b><small>streak</small></div>
+                </div>
+                {(r.strongest || r.weakest) && (
+                  <div className="lb-tags">
+                    {r.strongest && <span className="badge ok">Strong: {r.strongest}</span>}
+                    {r.weakest && <span className="badge bad">Needs work: {r.weakest}</span>}
+                  </div>
+                )}
+                <div className="lb-last muted">Last active: {ago(r.last_active)}{r.avg_sec ? ` · ${r.avg_sec}s per question` : ''}</div>
+              </div>
+            ))}
+          </div>
           <div className="lb-scroll">
             <table style={{ marginTop: 12 }}>
               <thead>
