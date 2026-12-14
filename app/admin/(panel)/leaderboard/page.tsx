@@ -1,0 +1,109 @@
+import Link from 'next/link';
+import { formatDate } from '@/lib/format';
+import { createClient } from '@/lib/supabase/server';
+import { MIN_RANKED, daysAgo, parseFilters, type LbRow } from '@/lib/leaderboard';
+
+type SP = { range?: string; track?: string; guests?: string; q?: string; quiet?: string };
+
+export default async function LeaderboardPage({ searchParams }: { searchParams: SP }) {
+  const f = parseFilters(searchParams);
+  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests });
+  const all = ((data ?? []) as LbRow[]).filter((r) => !f.q || r.name.toLowerCase().includes(f.q) || r.email.toLowerCase().includes(f.q));
+  const ranked = all.filter((r) => r.answered >= MIN_RANKED).sort((a, b) => (b.accuracy ?? 0) - (a.accuracy ?? 0) || b.answered - a.answered);
+  const few = all.filter((r) => r.answered > 0 && r.answered < MIN_RANKED).sort((a, b) => b.answered - a.answered);
+  const none = all.filter((r) => r.answered === 0);
+  // Gone quiet: practised in this view, but not in the last N days.
+  const quiet = all.filter((r) => r.answered > 0 && (daysAgo(r.last_active) ?? 999) >= f.quiet).sort((a, b) => (daysAgo(a.last_active) ?? 999) - (daysAgo(b.last_active) ?? 999));
+  const qs = (over: Partial<SP>) => {
+    const p = new URLSearchParams();
+    const m = { range: searchParams.range, track: searchParams.track, guests: searchParams.guests, q: searchParams.q, ...over };
+    for (const [k, v] of Object.entries(m)) if (v) p.set(k, v);
+    const s = p.toString();
+    return s ? `?${s}` : '';
+  };
+  const chip = (label: string, on: boolean, href: string) => (
+    <Link href={`/admin/leaderboard${href}`} className={`chip${on ? ' on' : ''}`} aria-current={on ? 'true' : undefined}>{label}</Link>
+  );
+  const row = (r: LbRow, rank?: number) => (
+    <tr key={r.user_id}>
+      <td data-label="#">{rank ?? '–'}</td>
+      <td data-label="Student"><Link href={`/admin/leaderboard/${r.user_id}`}><b>{r.name}</b></Link><div className="muted" style={{ fontSize: '0.8rem' }}>{r.email || 'Guest'}</div></td>
+      <td data-label="Answered">{r.answered}</td>
+      <td data-label="Accuracy">{r.accuracy !== null ? <b>{r.accuracy}%</b> : '–'}</td>
+      <td data-label="Tests">{r.tests}</td>
+      <td data-label="Best">{r.best_pct !== null ? `${r.best_pct}%` : '–'}</td>
+      <td data-label="Avg time">{r.avg_sec ? `${r.avg_sec}s` : '–'}</td>
+      <td data-label="Streak">{r.streak || '–'}</td>
+      <td data-label="Last active">{r.last_active ? formatDate(r.last_active) : '–'}</td>
+    </tr>
+  );
+  const head = (
+    <thead><tr><th>#</th><th>Student</th><th>Answered</th><th>Accuracy</th><th>Tests</th><th>Best</th><th>Avg time</th><th>Streak</th><th>Last active</th></tr></thead>
+  );
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <h1>Students</h1>
+          <div className="sub">Leaderboard and performance. Students need {MIN_RANKED}+ answered questions to be ranked, so one lucky answer cannot top the list.</div>
+        </div>
+        <a className="btn secondary" href={`/admin/leaderboard/export${qs({})}`}>Download CSV</a>
+      </div>
+      {error && <div className="notice error">Could not load: {error.message}</div>}
+
+      <div className="card">
+        <div className="chips" role="group" aria-label="Filters">
+          {chip('All time', !f.days, qs({ range: undefined }))}
+          {chip('Last 30 days', f.days === 30, qs({ range: '30' }))}
+          {chip('Last 7 days', f.days === 7, qs({ range: '7' }))}
+          <span className="chip-gap" />
+          {chip('Both tracks', !f.track, qs({ track: undefined }))}
+          {chip('Trade', f.track === 'trade', qs({ track: 'trade' }))}
+          {chip('Non-trade', f.track === 'non_trade', qs({ track: 'non_trade' }))}
+          <span className="chip-gap" />
+          {chip(f.guests ? 'Guests included' : 'Guests hidden', f.guests, qs({ guests: f.guests ? undefined : '1' }))}
+        </div>
+        <form method="get" className="lb-search">
+          <input type="search" name="q" defaultValue={searchParams.q ?? ''} placeholder="Search name or email" aria-label="Search students" />
+          {searchParams.range && <input type="hidden" name="range" value={searchParams.range} />}
+          {searchParams.track && <input type="hidden" name="track" value={searchParams.track} />}
+          {searchParams.guests && <input type="hidden" name="guests" value={searchParams.guests} />}
+          <button className="btn secondary" type="submit">Search</button>
+        </form>
+      </div>
+
+      <div className="card">
+        <div className="card-head"><h2>Leaderboard</h2><span className="hint">{ranked.length} ranked · {all.length} students</span></div>
+        {ranked.length === 0 ? (
+          <div className="empty">No student has answered {MIN_RANKED} questions in this view yet.</div>
+        ) : (
+          <table>{head}<tbody>{ranked.map((r, i) => row(r, i + 1))}</tbody></table>
+        )}
+      </div>
+
+      {few.length > 0 && (
+        <div className="card">
+          <div className="card-head"><h2>Not enough data yet</h2><span className="hint">Under {MIN_RANKED} answered</span></div>
+          <table>{head}<tbody>{few.map((r) => row(r))}</tbody></table>
+        </div>
+      )}
+
+      <div className="card">
+        <div className="card-head">
+          <h2>Gone quiet</h2>
+          <span className="hint">
+            Practised before, nothing for {f.quiet}+ days ·{' '}
+            {[3, 5, 7, 14].map((n) => <Link key={n} href={`/admin/leaderboard${qs({})}${qs({}) ? '&' : '?'}quiet=${n}`} style={{ marginLeft: 6, fontWeight: n === f.quiet ? 700 : 400 }}>{n}d</Link>)}
+          </span>
+        </div>
+        {quiet.length === 0 ? (
+          <div className="empty">Everyone who has practised was active in the last {f.quiet} days.</div>
+        ) : (
+          <table>{head}<tbody>{quiet.map((r) => row(r))}</tbody></table>
+        )}
+      </div>
+
+      {none.length > 0 && <div className="muted" style={{ margin: '8px 4px 24px' }}>{none.length} {none.length === 1 ? 'student has' : 'students have'} not answered any question in this view.</div>}
+    </>
+  );
+}
