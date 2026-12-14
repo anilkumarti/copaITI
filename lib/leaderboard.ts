@@ -9,8 +9,8 @@ export const MIN_RANKED = 30; // answered questions before a student is ranked b
 export function parseFilters(sp: { range?: string; track?: string; guests?: string; admins?: string; q?: string; quiet?: string }) {
   const days = sp.range === '7' ? 7 : sp.range === '30' ? 30 : null;
   const track = sp.track === 'trade' || sp.track === 'non_trade' ? sp.track : null;
-  const guests = sp.guests === '1';
-  const admins = sp.admins === '1';
+  const guests = sp.guests !== '0';
+  const admins = sp.admins !== '0';
   const quiet = Math.min(Math.max(parseInt(sp.quiet ?? '5', 10) || 5, 1), 60);
   return { days, track, guests, admins, q: (sp.q ?? '').trim().toLowerCase(), quiet };
 }

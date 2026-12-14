@@ -71,8 +71,8 @@ export default async function LeaderboardPage(props: { searchParams: Promise<SP>
           {chip('Trade', f.track === 'trade', qs({ track: 'trade' }))}
           {chip('Non-trade', f.track === 'non_trade', qs({ track: 'non_trade' }))}
           <span className="chip-gap" />
-          {chip(f.guests ? 'Guests shown' : `Guests hidden (${guestCount}${guestActive ? `, ${guestActive} active` : ''})`, f.guests, qs({ guests: f.guests ? undefined : '1' }))}
-          {chip(f.admins ? 'Admins shown' : `Admins hidden (${adminCount})`, f.admins, qs({ admins: f.admins ? undefined : '1' }))}
+          {chip(f.guests ? `Guests shown (${guestCount}${guestActive ? `, ${guestActive} active` : ''})` : 'Guests hidden', f.guests, qs({ guests: f.guests ? '0' : undefined }))}
+          {chip(f.admins ? `Admins shown (${adminCount})` : 'Admins hidden', f.admins, qs({ admins: f.admins ? '0' : undefined }))}
         </div>
         <form method="get" className="lb-search">
           <input type="search" name="q" defaultValue={searchParams.q ?? ''} placeholder="Search name or email" aria-label="Search students" />
@@ -117,7 +117,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<SP>
 
       {all.length === none.length && (
         <div className="notice info">
-          Nobody in this view has answered a question yet. Admin accounts{f.admins ? '' : ' (including yours)'} and guest sessions are {f.admins && f.guests ? 'shown' : 'hidden by default'}. Use the <b>Admins hidden</b> or <b>Guests hidden</b> buttons above to include them.
+          Nobody in this view has answered a question yet. Use the <b>Admins</b> and <b>Guests</b> buttons above to include or hide those accounts.
         </div>
       )}
       {none.length > 0 && all.length !== none.length && <div className="muted" style={{ margin: '8px 4px 24px' }}>{none.length} {none.length === 1 ? 'student has' : 'students have'} no answers in this view yet.</div>}
