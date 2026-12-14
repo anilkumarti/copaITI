@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
 import { CoachButton } from './coach/CoachProvider';
 import StreakBadge from './StreakBadge';
+import NoticesBell from './NoticesBell';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
@@ -62,6 +63,7 @@ export default function SiteHeader({
           {!onLogin && (
             <div className="topbar-right">
               <StreakBadge />
+              {account && <NoticesBell />}
               {account && <CoachButton />}
               <Nav />
               {account?.guest ? (
