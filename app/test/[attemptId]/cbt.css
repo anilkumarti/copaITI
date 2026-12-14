@@ -147,3 +147,21 @@ body:has(.cbt) .container { max-width: 1200px; }
 .cbt-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 .cbt-offline { background: #fff4d6; color: #5c4400; padding: 8px 14px; font-size: .88rem; border-bottom: 1px solid #f0d58a; }
+
+.cbt-qbtn, .cbt-sheet-head, .cbt-sheet-bg { display: none; }
+@media (max-width: 760px) {
+  .cbt-qbtn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 0.82rem; min-height: 40px; flex-shrink: 0; }
+  .cbt-sheet-bg { display: block; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 44; }
+  .cbt-side {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; max-height: 82vh; overflow-y: auto;
+    border-radius: 18px 18px 0 0; border-top: 0; padding: 0 14px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(105%); transition: transform 0.22s ease; box-shadow: 0 -10px 30px rgba(0,0,0,0.25); visibility: hidden;
+  }
+  .cbt-side.open { transform: none; visibility: visible; }
+  .cbt-sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fafbfd; padding: 14px 0 10px; z-index: 2; }
+  .cbt-sheet-head b { font-size: 1.05rem; }
+  .cbt-candidate { display: none; }
+  .cbt-grid { grid-template-columns: repeat(6, 1fr); }
+  .cbt-q { height: 46px; font-size: 0.95rem; }
+  .cbt-main { padding-bottom: 8px; touch-action: pan-y; }
+}

@@ -150,7 +150,14 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
       )}
 
-      <h2 style={{ margin: '8px 0 14px' }}>Question review</h2>
+      {attempt.incorrect > 0 && (
+        <form action={startMistakesAttempt} className="sticky-retry">
+          <SubmitButton className="btn" pendingText="Starting…">Retry {attempt.incorrect} mistakes</SubmitButton>
+        </form>
+      )}
+
+      <details className="review-fold">
+      <summary><span>Question review</span><small>{items.length} questions · tap to open</small></summary>
       {isGuest && attempt.incorrect > 0 && (
         <div className="notice info"><Link href="/signup">Sign up</Link> for free to get an AI explanation of every question you got wrong.</div>
       )}
@@ -188,6 +195,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           </div>
         );
       })}
+      </details>
     </>
   );
 }

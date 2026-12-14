@@ -12,6 +12,7 @@ export default function PwaRegister({ signedIn }: { signedIn: boolean }) {
   const [evt, setEvt] = useState<InstallEvent | null>(null);
   const [ios, setIos] = useState(false);
   const [hidden, setHidden] = useState(true);
+  const [earned, setEarned] = useState(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
@@ -27,6 +28,10 @@ export default function PwaRegister({ signedIn }: { signedIn: boolean }) {
   }, []);
 
   useEffect(() => {
+    try {
+      if (pathname.startsWith('/result')) window.localStorage.setItem('copa:finished-test', '1');
+      setEarned(window.localStorage.getItem('copa:finished-test') === '1');
+    } catch { /* ignore */ }
     if (pathname.startsWith('/login') && 'serviceWorker' in navigator) navigator.serviceWorker.controller?.postMessage('clear-pages');
   }, [pathname]);
 
@@ -34,7 +39,7 @@ export default function PwaRegister({ signedIn }: { signedIn: boolean }) {
     setHidden(true);
     try { window.localStorage.setItem('copa:install-dismissed', '1'); } catch { /* ignore */ }
   };
-  if (!signedIn || hidden || !(evt || ios) || !pathname.startsWith('/dashboard')) return null;
+  if (!signedIn || hidden || !earned || !(evt || ios) || !pathname.startsWith('/dashboard')) return null;
   return (
     <div className="install-banner" role="region" aria-label="Install the app">
       <div>

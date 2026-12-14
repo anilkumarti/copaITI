@@ -49,6 +49,8 @@ export default function TestClient(props: Props) {
   const [error, setError] = useState<string | null>(null);
   const [showSubmit, setShowSubmit] = useState(false);
   const [showLeave, setShowLeave] = useState(false);
+  const [showPalette, setShowPalette] = useState(false);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   const offsetRef = useRef(Date.parse(serverNow) - Date.now());
@@ -336,6 +338,10 @@ export default function TestClient(props: Props) {
           <div className="title">{examLabel}</div>
           <div className="sub">{mode === 'exam' ? 'Exam mode' : 'Practice mode (untimed)'}</div>
         </div>
+        <button type="button" className="cbt-qbtn" onClick={() => setShowPalette(true)} aria-label="Open question list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          <span>{counts.answered + counts.answeredMarked}/{questions.length}</span>
+        </button>
         {remaining !== null ? (
           <div className={`cbt-timer ${timerClass}`} role="timer" aria-label="Time left">
             <div className="lbl">Time left</div>
@@ -353,7 +359,17 @@ export default function TestClient(props: Props) {
       )}
 
       <div className="cbt-body">
-        <section className="cbt-main">
+        <section
+          className="cbt-main"
+          onTouchStart={(e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY }; }}
+          onTouchEnd={(e) => {
+            const st = touch.current; touch.current = null;
+            if (!st) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - st.x; const dy = t.clientY - st.y;
+            if (Math.abs(dx) > 70 && Math.abs(dy) < 45) goTo(index + (dx < 0 ? 1 : -1));
+          }}
+        >
           <div className="cbt-section-bar">
             <span><b>{q?.section}</b></span>
             <span>Question {index + 1} of {questions.length}</span>
@@ -438,7 +454,12 @@ export default function TestClient(props: Props) {
           )}
         </section>
 
-        <aside className="cbt-side">
+        {showPalette && <div className="cbt-sheet-bg" onClick={() => setShowPalette(false)} />}
+        <aside className={`cbt-side${showPalette ? ' open' : ''}`}>
+          <div className="cbt-sheet-head">
+            <b>Questions</b>
+            <button type="button" className="cbt-btn" onClick={() => setShowPalette(false)}>Close</button>
+          </div>
           <div className="cbt-candidate">
             <div className="cbt-avatar">{initials}</div>
             <div>
@@ -471,7 +492,7 @@ export default function TestClient(props: Props) {
                       i === index ? 'current' : '',
                     ].join(' ');
                     return (
-                      <button key={qq.vid} className={cls} onClick={() => goTo(i)} aria-current={i === index ? 'true' : undefined} aria-label={`Question ${i + 1}, ${s === 'answered' ? 'answered' : s === 'marked' ? 'marked for review' : s === 'answeredMarked' ? 'answered and marked for review' : 'not answered'}`}>
+                      <button key={qq.vid} className={cls} onClick={() => { goTo(i); setShowPalette(false); }} aria-current={i === index ? 'true' : undefined} aria-label={`Question ${i + 1}, ${s === 'answered' ? 'answered' : s === 'marked' ? 'marked for review' : s === 'answeredMarked' ? 'answered and marked for review' : 'not answered'}`}>
                         {i + 1}
                       </button>
                     );
