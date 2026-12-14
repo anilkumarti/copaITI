@@ -290,7 +290,7 @@ export default function TestClient(props: Props) {
           <div className="sub">{mode === 'exam' ? 'Exam mode' : 'Practice mode (untimed)'}</div>
         </div>
         {remaining !== null ? (
-          <div className={`cbt-timer ${timerClass}`}>
+          <div className={`cbt-timer ${timerClass}`} role="timer" aria-label="Time left">
             <div className="lbl">Time left</div>
             <div className="val">{formatTime(remaining)}</div>
           </div>
@@ -418,7 +418,7 @@ export default function TestClient(props: Props) {
                       i === index ? 'current' : '',
                     ].join(' ');
                     return (
-                      <button key={qq.vid} className={cls} onClick={() => goTo(i)} aria-label={`Question ${i + 1}`}>
+                      <button key={qq.vid} className={cls} onClick={() => goTo(i)} aria-current={i === index ? 'true' : undefined} aria-label={`Question ${i + 1}, ${s === 'answered' ? 'answered' : s === 'marked' ? 'marked for review' : s === 'answeredMarked' ? 'answered and marked for review' : 'not answered'}`}>
                         {i + 1}
                       </button>
                     );

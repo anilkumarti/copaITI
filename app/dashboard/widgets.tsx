@@ -407,7 +407,9 @@ export function TrendChart({ values }: { values: number[] }) {
       {values.map((v, i) => (
         <g key={i}>
           <circle cx={x(i)} cy={y(v)} r="5.5" fill={color(v)} stroke="#fff" strokeWidth="2" />
-          <text x={x(i)} y={Math.max(y(v) - 11, 11)} fontSize="12" fontWeight="700" textAnchor="middle" fill="var(--text)">{v}%</text>
+          {(values.length <= 5 || i === values.length - 1 || v === Math.max(...values) || v === Math.min(...values)) && (
+            <text x={x(i)} y={Math.max(y(v) - 11, 11)} fontSize="12" fontWeight="700" textAnchor="middle" fill="var(--text)">{v}%</text>
+          )}
         </g>
       ))}
     </svg>

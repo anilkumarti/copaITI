@@ -725,3 +725,11 @@ select:hover { border-color: #b6c2d2; }
 .adm-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .adm-move { display: inline-flex; gap: 6px; }
 .adm-topic { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--surface-2); }
+
+/* Review fixes: small-sample bars and collapsed secondary stats */
+.bar.thin > span { background: #94a3b8; opacity: 0.6; }
+.more-stats { margin: 4px 0 16px; }
+.more-stats > summary { cursor: pointer; font-weight: 600; color: var(--brand-600); padding: 6px 2px; width: max-content; }
+.more-stats[open] > summary { margin-bottom: 10px; }
+.more-stats > summary:focus-visible, .subj summary:focus-visible { outline: 3px solid var(--brand-600); outline-offset: 2px; border-radius: 6px; }
+.new-badge { margin-right: 8px; vertical-align: middle; }

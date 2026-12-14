@@ -3,6 +3,8 @@ import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
 import ExplainMistake from './ExplainMistake';
+import SubmitButton from '@/components/SubmitButton';
+import { startMistakesAttempt } from '@/app/actions';
 
 type Opt = { key: string; en: string };
 type Row = {
@@ -40,6 +42,12 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
 
   const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
   const minutes = attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–';
+
+  // Topic with the most wrong answers in this test: the best thing to work on next.
+  const wrongByTopic = new Map<string, number>();
+  for (const r of items) if (!r.is_correct && r.selected_key) wrongByTopic.set(r.topic_name_en, (wrongByTopic.get(r.topic_name_en) ?? 0) + 1);
+  const weakestHere = [...wrongByTopic.entries()].sort((a, b) => b[1] - a[1])[0];
+  const missed = attempt.incorrect + attempt.unattempted;
 
   return (
     <>
@@ -80,6 +88,30 @@ export default async function ResultPage({ params }: { params: { attemptId: stri
         <div className="card stat">
           <div className="label">Time taken</div>
           <div className="value">{minutes}</div>
+        </div>
+      </div>
+
+      <div className="next-step" role="region" aria-label="What to do next">
+        <div>
+        <div className="next-eyebrow">What to do next</div>
+        <div className="next-title">
+          {attempt.incorrect > 0
+            ? weakestHere
+              ? `Fix your ${weakestHere[1]} ${weakestHere[1] === 1 ? 'mistake' : 'mistakes'} in ${weakestHere[0]}`
+              : `Retry the ${attempt.incorrect} you got wrong`
+            : missed > 0
+              ? 'Good accuracy. Attempt the questions you skipped next time.'
+              : 'Perfect. Try a tougher paper.'}
+        </div>
+        </div>
+        <div className="next-actions">
+          {attempt.incorrect > 0 && (
+            <form action={startMistakesAttempt}>
+              <SubmitButton className="btn light" pendingText="Starting…">Retry my mistakes</SubmitButton>
+            </form>
+          )}
+          <Link href="/practice" className="btn outline-light">Practise again</Link>
+          <Link href="/dashboard" className="btn outline-light">Dashboard</Link>
         </div>
       </div>
 

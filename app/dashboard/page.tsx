@@ -29,7 +29,7 @@ const COMMUNITY_FROM = 500; // a small number looks worse than none
 const MIN_FOR_FLAG = WEAK_MIN; // questions answered before a topic is called weak or strong
 
 const pct = (correct: number, attempted: number) => (attempted > 0 ? Math.round((100 * correct) / attempted) : null);
-const barClass = (p: number | null) => (p === null ? '' : p < 60 ? 'bad' : p < WEAK_BELOW ? 'warn' : 'good');
+const barClass = (p: number | null, n = WEAK_MIN) => (p === null ? '' : n < WEAK_MIN ? 'thin' : p < 60 ? 'bad' : p < WEAK_BELOW ? 'warn' : 'good');
 
 function formatTime(sec: number): string {
   if (sec < 60) return sec > 0 ? '<1 min' : '–';
@@ -109,9 +109,9 @@ export default async function DashboardPage() {
                   <summary>
                     <span className="subj-name">{g.subject.name_en}</span>
                     <span className="subj-stats">
-                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered</> : 'Not started'}{comm.has(g.subject.id) && <> · everyone {comm.get(g.subject.id)}%</>} · seen {g.seen} of {g.available}
+                      {g.attempted > 0 ? <><b>{p}%</b> · {g.attempted} answered{g.attempted < WEAK_MIN && <> (too few to judge)</>}</> : 'Not started'}{comm.has(g.subject.id) && <> · everyone {comm.get(g.subject.id)}%</>} · seen {g.seen} of {g.available}
                     </span>
-                    <span className={`bar ${barClass(p)}`}><span style={{ width: `${p ?? 0}%` }} /></span>
+                    <span className={`bar ${barClass(p, g.attempted)}`} aria-hidden="true"><span style={{ width: `${p ?? 0}%` }} /></span>
                   </summary>
                   <div className="topic-list">
                     {g.topics.map((t) => {
@@ -126,7 +126,7 @@ export default async function DashboardPage() {
                           <span className="muted topic-stats">
                             {t.attempted > 0 ? `${tp}% · ${t.attempted} answered` : 'Not started'} · seen {t.seen}/{t.available}
                           </span>
-                          <span className={`bar ${barClass(tp)}`}><span style={{ width: `${tp ?? 0}%` }} /></span>
+                          <span className={`bar ${barClass(tp, t.attempted)}`} aria-hidden="true"><span style={{ width: `${tp ?? 0}%` }} /></span>
                         </div>
                       );
                     })}
@@ -141,7 +141,7 @@ export default async function DashboardPage() {
     { key: 'non_trade', title: 'Non-trade subjects' },
   ].map((grp) => ({
     ...grp,
-    started: started.filter((g) => g.subject.track === grp.key),
+    started: started.filter((g) => g.subject.track === grp.key).sort((a, b) => (pct(a.correct, a.attempted) ?? 0) - (pct(b.correct, b.attempted) ?? 0)),
     idle: bySubject.filter((g) => g.attempted === 0 && g.subject.track === grp.key),
   }));
 
@@ -166,7 +166,7 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {more && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
+      {more && <NextStepCard open={more.open_attempt && more.open_attempt.answered > 0 ? more.open_attempt : null} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
 
       {more && (
         <div className="grid grid-wide">
@@ -179,16 +179,29 @@ export default async function DashboardPage() {
 
       <div className="grid">
         <div className="card stat">
-          <div className="label">Tests submitted</div>
-          <div className="value">{ins.tests}</div>
-        </div>
-        <div className="card stat">
           <div className="label">Questions answered</div>
           <div className="value">{ins.answered.toLocaleString('en-IN')}</div>
         </div>
         <div className="card stat success">
           <div className="label">Accuracy</div>
           <div className="value">{overall !== null ? `${overall}%` : '–'}</div>
+        </div>
+        <div className="card stat warn">
+          <div className="label">Current streak</div>
+          <div className="value">{more?.streak?.current ?? 0}<span className="muted" style={{ fontSize: '1rem' }}> {(more?.streak?.current ?? 0) === 1 ? 'day' : 'days'}</span></div>
+        </div>
+        <div className={`card stat ${weakList.length ? 'danger' : ''}`}>
+          <div className="label">Weak topics</div>
+          <div className="value">{weakList.length || (flagged.length ? 0 : '–')}</div>
+          <div className="stat-sub">{weakList.length ? `below ${WEAK_BELOW}%` : flagged.length ? `all topics ${WEAK_BELOW}%+` : `needs ${WEAK_MIN} answers in a topic`}</div>
+        </div>
+      </div>
+      <details className="more-stats">
+        <summary>More stats</summary>
+        <div className="grid">
+        <div className="card stat">
+          <div className="label">Tests submitted</div>
+          <div className="value">{ins.tests}</div>
         </div>
         <div className="card stat">
           <div className="label">Time practised</div>
@@ -203,16 +216,8 @@ export default async function DashboardPage() {
           <div className="value">{more?.best_pct != null ? `${more.best_pct}%` : '–'}</div>
           {more?.best_pct != null && lastPct === more.best_pct && <span className="badge ok">Personal best</span>}
         </div>
-        <div className="card stat warn">
-          <div className="label">Current streak</div>
-          <div className="value">{more?.streak?.current ?? 0}<span className="muted" style={{ fontSize: '1rem' }}> {(more?.streak?.current ?? 0) === 1 ? 'day' : 'days'}</span></div>
         </div>
-        <div className={`card stat ${weakList.length ? 'danger' : ''}`}>
-          <div className="label">Weak topics</div>
-          <div className="value">{weakList.length || (flagged.length ? 0 : '–')}</div>
-          <div className="stat-sub">{weakList.length ? `below ${WEAK_BELOW}%` : flagged.length ? `all topics ${WEAK_BELOW}%+` : `needs ${WEAK_MIN} answers in a topic`}</div>
-        </div>
-      </div>
+      </details>
 
       {community && community.questions_answered >= COMMUNITY_FROM && (
         <div className="card community">

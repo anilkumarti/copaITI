@@ -6,11 +6,12 @@ import { STATUS_LABEL, type PaperOverview } from '@/lib/papers';
 export default function PaperCard({ paper }: { paper: PaperOverview }) {
   const st = STATUS_LABEL[paper.status];
   const levels = paper.batches.filter((b) => b.level !== 0);
+  const isNew = paper.status === 'none' && Date.now() - new Date(paper.addedAt).getTime() < 14 * 864e5;
   const pctDone = paper.totalBatches ? Math.round((100 * paper.doneBatches) / paper.totalBatches) : 0;
   return (
     <Link href={`/practice/paper/${paper.id}`} className={`paper-card${paper.status === 'attempted' ? ' done' : paper.status === 'in_progress' ? ' going' : ''}`}>
       <div className="paper-top">
-        <span className="paper-title">{paper.title}</span>
+        <span className="paper-title">{isNew && <span className="badge ok new-badge">New</span>}{paper.title}</span>
         <span className={`badge ${st.cls}`}>{st.label}</span>
       </div>
 
