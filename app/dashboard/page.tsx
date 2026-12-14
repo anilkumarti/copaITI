@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import { WeekStrip, ReadinessCard, RankCard, SubjectBars, readiness } from './Extras';
 import DailyCard, { type DailyStatus } from './DailyCard';
-import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
+import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
 type Attempt = {
   id: string;
@@ -45,7 +46,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }, { data: dailyData }] = await Promise.all([
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }, { data: dailyData }, { data: rankData }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
@@ -61,6 +62,7 @@ export default async function DashboardPage() {
     supabase.from('announcements').select('id, message').eq('active', true).order('created_at', { ascending: false }).limit(3),
     supabase.rpc('my_weak_topics', { p_below: WEAK_BELOW, p_min: WEAK_MIN }),
     supabase.rpc('daily_status'),
+    supabase.rpc('leaderboard_public', { p_period: 'week' }),
   ]);
 
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
@@ -99,6 +101,14 @@ export default async function DashboardPage() {
   const weakList = (weakData ?? []) as WeakTopic[];
   const strongest = flagged.length ? flagged.reduce((a, b) => (b.correct / b.attempted > a.correct / a.attempted ? b : a)) : null;
   const weakest = flagged.length > 1 ? flagged.reduce((a, b) => (b.correct / b.attempted < a.correct / a.attempted ? b : a)) : null;
+
+  const rankRows = (rankData ?? []) as { rank: number; is_me: boolean }[];
+  const myRank = rankRows.find((r) => r.is_me)?.rank ?? null;
+  const ready = readiness(ins.answered, ins.correct, ins.topics.reduce((a, t) => a + t.seen, 0), ins.topics.reduce((a, t) => a + t.available, 0), ins.trend);
+  const subjectBars = bySubject
+    .filter((g) => g.attempted > 0)
+    .map((g) => ({ id: g.subject.id, name: g.subject.name_en, pct: pct(g.correct, g.attempted), attempted: g.attempted, seen: g.seen, available: g.available }))
+    .sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0));
 
   const isGuest = !!user?.is_anonymous;
 
@@ -156,6 +166,7 @@ export default async function DashboardPage() {
         </div>
         <Link href="/practice" className="btn">Start practising</Link>
       </div>
+      {more && <WeekStrip days={more.practice_days} streak={more.streak?.current ?? 0} />}
 
       {(announcements ?? []).map((a) => (
         <div key={a.id} className="notice announce" role="status">📣 {a.message}</div>
@@ -168,38 +179,33 @@ export default async function DashboardPage() {
         </div>
       )}
 
+      {more?.open_attempt && more.open_attempt.answered > 0 && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
+
       <DailyCard d={(dailyData as DailyStatus) ?? null} />
 
-      {more && <NextStepCard open={more.open_attempt && more.open_attempt.answered > 0 ? more.open_attempt : null} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
+      {more && !(more.open_attempt && more.open_attempt.answered > 0) && <NextStepCard open={null} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
 
       {more && (
-        <div className="grid grid-wide">
+        <div className="duo">
           <GoalCard done={more.today_answered} goal={more.daily_goal ?? 20} />
           <CountdownCard target={more.target_date} papersLeft={Math.max(ins.papers_total - ins.papers_done, 0)} />
-          {!more.open_attempt && !weakList[0] && more.mistakes > 0 ? null : <MistakesCard n={more.mistakes} />}
-          {more.next_paper && (more.open_attempt || weakList[0] || more.mistakes > 0) && <NextPaperCard p={more.next_paper} />}
         </div>
       )}
 
-      <div className="grid">
-        <div className="card stat">
-          <div className="label">Questions answered</div>
-          <div className="value">{ins.answered.toLocaleString('en-IN')}</div>
-        </div>
+      <ReadinessCard r={ready} answered={ins.answered} />
+
+      <div className="grid stats4">
         <div className="card stat success">
           <div className="label">Accuracy</div>
           <div className="value">{overall !== null ? `${overall}%` : '–'}</div>
         </div>
-        <div className="card stat warn">
-          <div className="label">Current streak</div>
-          <div className="value">{more?.streak?.current ?? 0}<span className="muted" style={{ fontSize: '1rem' }}> {(more?.streak?.current ?? 0) === 1 ? 'day' : 'days'}</span></div>
+        <div className="card stat">
+          <div className="label">Questions answered</div>
+          <div className="value">{ins.answered.toLocaleString('en-IN')}</div>
         </div>
-        <div className={`card stat ${weakList.length ? 'danger' : ''}`}>
-          <div className="label">Weak topics</div>
-          <div className="value">{weakList.length || (flagged.length ? 0 : '–')}</div>
-          <div className="stat-sub">{weakList.length ? `below ${WEAK_BELOW}%` : flagged.length ? `all topics ${WEAK_BELOW}%+` : `needs ${WEAK_MIN} answers in a topic`}</div>
-        </div>
+        <RankCard rank={isGuest ? null : myRank} total={rankRows.length} />
       </div>
+
       <details className="more-stats">
         <summary>More stats</summary>
         <div className="grid">
@@ -232,23 +238,6 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {ins.trend.length > 0 && (
-        <div className="card">
-          <div className="card-head">
-            <h2>Score trend</h2>
-            <span className="hint">Your last {ins.trend.length} {ins.trend.length === 1 ? 'test' : 'tests'}, oldest to newest</span>
-          </div>
-          <TrendChart values={ins.trend} />
-        </div>
-      )}
-
-      {more && (
-        <div className="two-col">
-          <WeekChart week={more.week} />
-          <Calendar days={more.practice_days} />
-        </div>
-      )}
-
       <div className="card">
         <div className="card-head">
           <h2>Subjects and topics</h2>
@@ -258,6 +247,9 @@ export default async function DashboardPage() {
           <div className="empty">Nothing to show yet. <Link href="/practice">Start a paper</Link> and your progress will appear here.</div>
         ) : (
           <>
+            {subjectBars.length > 0 && <SubjectBars list={subjectBars} />}
+            <details className="subj-fold">
+            <summary>See all topics by subject</summary>
             <div className="subj-summary">
               <b>{started.length}</b> of {bySubject.length} subjects started
               <span className={`bar ${started.length === bySubject.length ? 'good' : ''}`}><span style={{ width: `${Math.max(2, Math.round((100 * started.length) / bySubject.length))}%` }} /></span>
@@ -283,9 +275,30 @@ export default async function DashboardPage() {
                 </div>
               ),
             )}
+            </details>
           </>
         )}
       </div>
+
+      <details className="dash-fold">
+      <summary><span>Trends, badges and history</span><small>Score trend, calendar, badges, recent tests</small></summary>
+
+      {ins.trend.length > 0 && (
+        <div className="card">
+          <div className="card-head">
+            <h2>Score trend</h2>
+            <span className="hint">Your last {ins.trend.length} {ins.trend.length === 1 ? 'test' : 'tests'}, oldest to newest</span>
+          </div>
+          <TrendChart values={ins.trend} />
+        </div>
+      )}
+
+      {more && (
+        <div className="two-col">
+          <WeekChart week={more.week} />
+          <Calendar days={more.practice_days} />
+        </div>
+      )}
 
       {more && <LevelsAndSpeed levels={more.levels} avgSec={more.avg_sec} />}
 
@@ -321,6 +334,7 @@ export default async function DashboardPage() {
           </table>
         )}
       </div>
+      </details>
     </>
   );
 }

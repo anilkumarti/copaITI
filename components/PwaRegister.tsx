@@ -39,7 +39,7 @@ export default function PwaRegister({ signedIn }: { signedIn: boolean }) {
     setHidden(true);
     try { window.localStorage.setItem('copa:install-dismissed', '1'); } catch { /* ignore */ }
   };
-  if (!signedIn || hidden || !earned || !(evt || ios) || !pathname.startsWith('/dashboard')) return null;
+  if (!signedIn || hidden || !earned || !(evt || ios) || !pathname.startsWith('/more')) return null;
   return (
     <div className="install-banner" role="region" aria-label="Install the app">
       <div>
