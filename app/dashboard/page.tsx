@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import DailyCard, { type DailyStatus } from './DailyCard';
 import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, MistakesCard, NextPaperCard, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
 type Attempt = {
@@ -44,7 +45,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }] = await Promise.all([
+  const [{ data: profile }, { data: insightData }, { data: subjectData }, { data: attempts }, { data: totalsData }, { data: moreData }, { data: commData }, { data: announcements }, { data: weakData }, { data: dailyData }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, track, name_en, sort_order').order('track').order('sort_order'),
@@ -59,6 +60,7 @@ export default async function DashboardPage() {
     supabase.rpc('subject_community'),
     supabase.from('announcements').select('id, message').eq('active', true).order('created_at', { ascending: false }).limit(3),
     supabase.rpc('my_weak_topics', { p_below: WEAK_BELOW, p_min: WEAK_MIN }),
+    supabase.rpc('daily_status'),
   ]);
 
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
@@ -165,6 +167,8 @@ export default async function DashboardPage() {
           <Link href="/login">Sign in with email</Link> to keep them across devices.
         </div>
       )}
+
+      <DailyCard d={(dailyData as DailyStatus) ?? null} />
 
       {more && <NextStepCard open={more.open_attempt && more.open_attempt.answered > 0 ? more.open_attempt : null} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
 

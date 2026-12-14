@@ -208,3 +208,12 @@ export async function setDailyGoal(formData: FormData) {
   revalidatePath('/dashboard');
   redirect('/dashboard');
 }
+
+// Today's 10-question challenge (the same set for everyone). Opens the test, or the result if it is already done.
+export async function startDaily() {
+  const supabase = createClient();
+  const { data: id, error } = await supabase.rpc('start_daily_attempt');
+  if (error || !id) redirect(`/dashboard?error=${encodeURIComponent(error?.message ?? 'Could not start the daily challenge')}`);
+  const { data: a } = await supabase.from('attempts').select('status').eq('id', id as string).maybeSingle();
+  redirect(a?.status === 'submitted' ? `/result/${id}` : `/test/${id}`);
+}

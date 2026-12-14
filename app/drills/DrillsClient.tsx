@@ -1,0 +1,257 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type ChoiceItem, type TypedItem } from '@/lib/drills';
+import { saveDrill } from './actions';
+
+type Kind = 'typing' | 'excel' | 'dos' | 'shortcuts';
+export type Best = Partial<Record<Kind, { wpm: number | null; pct: number; runs: number }>>;
+
+const TABS: { kind: Kind; label: string; blurb: string }[] = [
+  { kind: 'typing', label: 'Typing speed', blurb: 'Type the passage as fast and as accurately as you can. Your speed is shown in words per minute.' },
+  { kind: 'excel', label: 'Excel formulas', blurb: 'Write the formula for each task. Case and spaces do not matter, and the leading = is optional.' },
+  { kind: 'dos', label: 'DOS commands', blurb: 'Type the command for each task. Case does not matter.' },
+  { kind: 'shortcuts', label: 'Shortcuts', blurb: 'Pick the correct keyboard shortcut.' },
+];
+
+const shuffle = <T,>(a: T[]): T[] => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+
+export default function DrillsClient({ best }: { best: Best }) {
+  const [kind, setKind] = useState<Kind>('typing');
+  const [bests, setBests] = useState<Best>(best);
+  const tab = TABS.find((t) => t.kind === kind)!;
+  const record = useCallback((k: Kind, wpm: number | null, pct: number) => {
+    setBests((b) => {
+      const cur = b[k];
+      return { ...b, [k]: { wpm: Math.max(cur?.wpm ?? 0, wpm ?? 0) || null, pct: Math.max(cur?.pct ?? 0, pct), runs: (cur?.runs ?? 0) + 1 } };
+    });
+  }, []);
+  return (
+    <>
+      <div className="chips" role="tablist" aria-label="Drill type" style={{ marginBottom: 14 }}>
+        {TABS.map((t) => (
+          <button key={t.kind} type="button" role="tab" aria-selected={kind === t.kind} className={`chip${kind === t.kind ? ' on' : ''}`} onClick={() => setKind(t.kind)}>{t.label}</button>
+        ))}
+      </div>
+      <div className="card">
+        <div className="card-head">
+          <h2>{tab.label}</h2>
+          <span className="hint">
+            {bests[kind] ? (kind === 'typing' ? `Best ${bests[kind]!.wpm ?? 0} WPM` : `Best ${bests[kind]!.pct}%`) + ` · ${bests[kind]!.runs} ${bests[kind]!.runs === 1 ? 'run' : 'runs'}` : 'No runs yet'}
+          </span>
+        </div>
+        <p className="muted" style={{ marginTop: 0 }}>{tab.blurb}</p>
+        {kind === 'typing' ? <Typing onDone={(w, p) => record('typing', w, p)} /> : null}
+        {kind === 'excel' ? <TypedQuiz key="excel" kind="excel" items={EXCEL} norm={normFormula} placeholder="=SUM(A1:A5)" onDone={(p) => record('excel', null, p)} /> : null}
+        {kind === 'dos' ? <TypedQuiz key="dos" kind="dos" items={DOS} norm={normDos} placeholder="dir" onDone={(p) => record('dos', null, p)} /> : null}
+        {kind === 'shortcuts' ? <ChoiceQuiz items={SHORTCUTS} onDone={(p) => record('shortcuts', null, p)} /> : null}
+      </div>
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- typing test */
+function Typing({ onDone }: { onDone: (wpm: number, pct: number) => void }) {
+  const [limit, setLimit] = useState(60);
+  const [text, setText] = useState(() => PASSAGES[0]);
+  const [typed, setTyped] = useState('');
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [left, setLeft] = useState(60);
+  const [result, setResult] = useState<{ wpm: number; acc: number; correct: number; typed: number; secs: number } | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
+  const ref = useRef<HTMLTextAreaElement>(null);
+
+  const fresh = useCallback((secs = limit) => {
+    // Two passages back to back, so there is always enough text for a fast typist.
+    const [a, b] = shuffle(PASSAGES);
+    setText(`${a} ${b}`);
+    setTyped('');
+    setStartedAt(null);
+    setLeft(secs);
+    setResult(null);
+    setSaved(null);
+    setTimeout(() => ref.current?.focus(), 0);
+  }, [limit]);
+  useEffect(() => { fresh(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+
+  const finish = useCallback(async (finalTyped: string, began: number) => {
+    const secs = Math.max(1, Math.min(limit, Math.round((Date.now() - began) / 1000)));
+    let correct = 0;
+    for (let i = 0; i < finalTyped.length; i++) if (finalTyped[i] === text[i]) correct++;
+    const acc = finalTyped.length ? (100 * correct) / finalTyped.length : 0;
+    const wpm = Math.round(((correct / 5) / (secs / 60)) * 10) / 10;
+    setResult({ wpm, acc: Math.round(acc * 10) / 10, correct, typed: finalTyped.length, secs });
+    onDone(wpm, Math.round(acc));
+    const r = await saveDrill({ kind: 'typing', score: correct, total: Math.max(1, finalTyped.length), wpm, accuracy: acc, secs });
+    setSaved(r.ok ? 'Saved' : r.error);
+  }, [limit, text, onDone]);
+
+  useEffect(() => {
+    if (startedAt === null || result) return;
+    const id = setInterval(() => {
+      const remaining = Math.max(0, limit - Math.floor((Date.now() - startedAt) / 1000));
+      setLeft(remaining);
+      if (remaining === 0) void finish(typed, startedAt);
+    }, 250);
+    return () => clearInterval(id);
+  }, [startedAt, result, limit, typed, finish]);
+
+  const onChange = (v: string) => {
+    if (result) return;
+    let began = startedAt;
+    if (began === null) { began = Date.now(); setStartedAt(began); }
+    const next = v.slice(0, text.length);
+    setTyped(next);
+    if (next.length >= text.length) void finish(next, began);
+  };
+
+  const chars = useMemo(
+    () => text.split('').map((c, i) => {
+      const t = typed[i];
+      const cls = i === typed.length ? 'cur' : t === undefined ? '' : t === c ? 'ok' : 'bad';
+      return <span key={i} className={cls}>{c}</span>;
+    }),
+    [text, typed],
+  );
+
+  return (
+    <div>
+      <div className="drill-bar">
+        <label>Time{' '}
+          <select value={limit} disabled={startedAt !== null && !result} onChange={(e) => { const n = Number(e.target.value); setLimit(n); fresh(n); }}>
+            <option value={30}>30 seconds</option><option value={60}>1 minute</option><option value={120}>2 minutes</option>
+          </select>
+        </label>
+        <b className="drill-timer" aria-live="off">{left}s</b>
+        <button className="btn secondary" type="button" onClick={() => fresh()}>New passage</button>
+      </div>
+      <div className="typing-text" aria-label="Passage to type" onClick={() => ref.current?.focus()}>{chars}</div>
+      <textarea ref={ref} className="typing-input" value={typed} onChange={(e) => onChange(e.target.value)} disabled={!!result} placeholder="Start typing here to begin the timer" aria-label="Type the passage here" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" rows={3} />
+      {result && (
+        <div className="drill-result" role="status">
+          <div className="grid">
+            <div className="card stat success"><div className="label">Speed</div><div className="value">{result.wpm}<span className="muted" style={{ fontSize: '1rem' }}> WPM</span></div></div>
+            <div className="card stat"><div className="label">Accuracy</div><div className="value">{result.acc}%</div></div>
+            <div className="card stat"><div className="label">Correct characters</div><div className="value">{result.correct}<span className="muted" style={{ fontSize: '1rem' }}> / {result.typed}</span></div></div>
+          </div>
+          <div className="muted" style={{ margin: '8px 0' }}>{saved ?? 'Saving…'} · Speed counts only correct characters (5 characters = 1 word). Many typing tests ask for about 25 to 30 WPM.</div>
+          <button className="btn" type="button" onClick={() => fresh()}>Try again</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- typed-answer quiz (Excel, DOS) */
+function TypedQuiz({ kind, items, norm, placeholder, onDone }: { kind: Kind; items: TypedItem[]; norm: (s: string) => string; placeholder: string; onDone: (pct: number) => void }) {
+  const [round, setRound] = useState(0);
+  const set = useMemo(() => shuffle(items).slice(0, 10), [items, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [i, setI] = useState(0);
+  const [val, setVal] = useState('');
+  const [shown, setShown] = useState<null | boolean>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
+  const t0 = useRef(Date.now());
+  const item = set[i];
+
+  const check = () => {
+    if (shown !== null || !val.trim()) return;
+    const ok = item.answers.map(norm).includes(norm(val));
+    setShown(ok);
+    if (ok) setScore((s) => s + 1);
+  };
+  const next = async () => {
+    if (i + 1 < set.length) { setI(i + 1); setVal(''); setShown(null); return; }
+    setDone(true);
+    const final = score;
+    onDone(Math.round((100 * final) / set.length));
+    const r = await saveDrill({ kind, score: final, total: set.length, wpm: null, accuracy: (100 * final) / set.length, secs: Math.max(1, Math.round((Date.now() - t0.current) / 1000)) });
+    setSaved(r.ok ? 'Saved' : r.error);
+  };
+  const restart = () => { setRound((r) => r + 1); setI(0); setVal(''); setShown(null); setScore(0); setDone(false); setSaved(null); t0.current = Date.now(); };
+
+  if (done) {
+    return (
+      <div className="drill-result" role="status">
+        <h3 style={{ margin: '0 0 6px' }}>You scored {score} of {set.length}</h3>
+        <div className="muted">{saved ?? 'Saving…'}</div>
+        <button className="btn" type="button" onClick={restart} style={{ marginTop: 10 }}>Another 10</button>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="muted" style={{ marginBottom: 6 }}>Question {i + 1} of {set.length}</div>
+      <p style={{ fontSize: '1.05rem', margin: '0 0 10px' }}>{item.prompt}</p>
+      <div className="drill-answer">
+        <input value={val} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { if (shown === null) check(); else void next(); } }} placeholder={placeholder} disabled={shown !== null} aria-label="Your answer" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} style={{ fontFamily: 'ui-monospace, Menlo, monospace' }} />
+        {shown === null ? <button className="btn" type="button" onClick={check} disabled={!val.trim()}>Check</button> : <button className="btn" type="button" onClick={() => void next()}>{i + 1 < set.length ? 'Next' : 'Finish'}</button>}
+      </div>
+      {shown !== null && (
+        <div className={`drill-feedback ${shown ? 'ok' : 'bad'}`} role="status">
+          {shown ? 'Correct.' : <>Not quite. Accepted: <code>{item.answers.join('  or  ')}</code></>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- multiple-choice quiz (shortcuts) */
+function ChoiceQuiz({ items, onDone }: { items: ChoiceItem[]; onDone: (pct: number) => void }) {
+  const [round, setRound] = useState(0);
+  const set = useMemo(() => shuffle(items).slice(0, 10).map((q) => {
+    const order = shuffle([0, 1, 2, 3]);
+    return { prompt: q.prompt, options: order.map((k) => q.options[k]), correct: order.indexOf(q.correct) };
+  }), [items, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
+  const t0 = useRef(Date.now());
+  const q = set[i];
+
+  const choose = (n: number) => {
+    if (pick !== null) return;
+    setPick(n);
+    if (n === q.correct) setScore((s) => s + 1);
+  };
+  const next = async () => {
+    if (i + 1 < set.length) { setI(i + 1); setPick(null); return; }
+    setDone(true);
+    onDone(Math.round((100 * score) / set.length));
+    const r = await saveDrill({ kind: 'shortcuts', score, total: set.length, wpm: null, accuracy: (100 * score) / set.length, secs: Math.max(1, Math.round((Date.now() - t0.current) / 1000)) });
+    setSaved(r.ok ? 'Saved' : r.error);
+  };
+  const restart = () => { setRound((r) => r + 1); setI(0); setPick(null); setScore(0); setDone(false); setSaved(null); t0.current = Date.now(); };
+
+  if (done) {
+    return (
+      <div className="drill-result" role="status">
+        <h3 style={{ margin: '0 0 6px' }}>You scored {score} of {set.length}</h3>
+        <div className="muted">{saved ?? 'Saving…'}</div>
+        <button className="btn" type="button" onClick={restart} style={{ marginTop: 10 }}>Another 10</button>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="muted" style={{ marginBottom: 6 }}>Question {i + 1} of {set.length}</div>
+      <p style={{ fontSize: '1.05rem', margin: '0 0 10px' }}>{q.prompt}</p>
+      <div className="drill-options">
+        {q.options.map((o, n) => (
+          <button key={o} type="button" className={`drill-opt${pick !== null ? (n === q.correct ? ' right' : n === pick ? ' wrong' : '') : ''}`} onClick={() => choose(n)} disabled={pick !== null}>{o}</button>
+        ))}
+      </div>
+      {pick !== null && <button className="btn" type="button" onClick={() => void next()} style={{ marginTop: 12 }}>{i + 1 < set.length ? 'Next' : 'Finish'}</button>}
+    </div>
+  );
+}

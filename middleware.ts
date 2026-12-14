@@ -27,7 +27,8 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = path.startsWith('/login') || path.startsWith('/signup') || path.startsWith('/forgot-password') || path.startsWith('/admin/login') || path.startsWith('/auth/');
+  const isPublic = path.startsWith('/login') || path.startsWith('/signup') || path.startsWith('/forgot-password') || path.startsWith('/admin/login') || path.startsWith('/auth/')
+    || path === '/offline.html' || path === '/sw.js' || path === '/manifest.webmanifest' || path.startsWith('/icons/') || path.startsWith('/api/share');
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();

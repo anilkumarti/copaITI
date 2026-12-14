@@ -1,0 +1,48 @@
+/* COPA ITI Prep service worker.
+   Caches the app shell (scripts, styles, icons), an offline page, and test pages the student has opened,
+   so a test can be reopened without a connection. Other pages are always fetched fresh.
+   Test pages are cleared when the student signs out (the login page tells us). */
+const STATIC = 'copa-static-v1';
+const PAGES = 'copa-pages-v1';
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(STATIC).then((c) => c.addAll(['/offline.html', '/icons/icon-192.png'])).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => ![STATIC, PAGES].includes(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data === 'clear-pages') e.waitUntil(caches.delete(PAGES));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // Supabase and everything else: straight to the network
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return;
+
+  // Versioned build files never change: cache first.
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/')) {
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => { const copy = res.clone(); caches.open(STATIC).then((c) => c.put(req, copy)); return res; })),
+    );
+    return;
+  }
+
+  if (req.mode === 'navigate') {
+    const isTest = url.pathname.startsWith('/test/');
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (isTest && res.ok) { const copy = res.clone(); caches.open(PAGES).then((c) => c.put(req, copy)); }
+          return res;
+        })
+        .catch(async () => (isTest && (await caches.match(req))) || (await caches.match('/offline.html')) || Response.error()),
+    );
+  }
+});

@@ -24,6 +24,24 @@ const items: { href: string; label: string; icon: ReactNode }[] = [
     ),
   },
   {
+    href: '/drills',
+    label: 'Drills',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" />
+      </svg>
+    ),
+  },
+  {
+    href: '/leaderboard',
+    label: 'Ranks',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z" /><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3" />
+      </svg>
+    ),
+  },
+  {
     href: '/syllabus',
     label: 'Syllabus',
     icon: (
@@ -71,16 +89,27 @@ export function Nav() {
 }
 
 // Tab bar fixed to the bottom of the screen on phones.
+const bottomHrefs = ['/dashboard', '/practice', '/drills', '/syllabus'];
+const moreIcon = (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="19" cy="12" r="1.4" />
+  </svg>
+);
+
 export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="bottom-nav">
-      {items.map((item) => (
+      {items.filter((i) => bottomHrefs.includes(i.href)).map((item) => (
         <Link key={item.href} href={item.href} className={isActive(pathname, item.href) ? 'active' : ''}>
           {item.icon}
           <span>{item.label}</span>
         </Link>
       ))}
+      <Link href="/more" className={isActive(pathname, '/more') || ['/notes', '/archive', '/leaderboard', '/profile'].some((p) => isActive(pathname, p)) ? 'active' : ''}>
+        {moreIcon}
+        <span>More</span>
+      </Link>
     </nav>
   );
 }

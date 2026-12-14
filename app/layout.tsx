@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import SiteFooter from '@/components/SiteFooter';
 import { CoachProvider } from '@/components/coach/CoachProvider';
 import SiteHeader from '@/components/SiteHeader';
+import PwaRegister from '@/components/PwaRegister';
 import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from './admin/actions';
 import './globals.css';
@@ -10,6 +11,10 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'COPA ITI Prep',
   description: 'Practice and mock tests for MP ITI Training Officer (COPA).',
+  applicationName: 'COPA ITI Prep',
+  icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'COPA Prep', statusBarStyle: 'default' },
+  openGraph: { title: 'COPA ITI Prep', description: 'Practice and mock tests for the MP ITI Training Officer (COPA) exam.', siteName: 'COPA ITI Prep', type: 'website' },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +38,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <CoachProvider enabled={!!account}>
           <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
+          <PwaRegister signedIn={!!account} />
           <main className="container">{children}</main>
           <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} />
         </CoachProvider>

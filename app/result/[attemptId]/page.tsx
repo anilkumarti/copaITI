@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
 import ExplainMistake from './ExplainMistake';
+import ShareCard from './ShareCard';
 import SubmitButton from '@/components/SubmitButton';
 import { startMistakesAttempt } from '@/app/actions';
 
@@ -29,7 +30,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec')
+    .select('id, mode, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day')
     .eq('id', params.attemptId)
     .maybeSingle();
   if (!attempt) notFound();
@@ -40,6 +41,11 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const items = (rows ?? []) as Row[];
   const { data: aiPos } = await supabase.rpc('ai_attempt_positions', { p_attempt: attempt.id });
   const aiSet = new Set((aiPos ?? []) as number[]);
+  // Topic ids per question, so each wrong answer can link to the notes for that topic.
+  const { data: topicRows } = await supabase.from('attempt_questions').select('position, topic_id').eq('attempt_id', attempt.id);
+  const topicOf = new Map(((topicRows ?? []) as { position: number; topic_id: string }[]).map((t) => [t.position, t.topic_id]));
+  const { data: dailyData } = attempt.daily_day ? await supabase.rpc('daily_status') : { data: null };
+  const streak = (dailyData as { streak?: number } | null)?.streak ?? 0;
 
   const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
   const minutes = attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–';
@@ -49,6 +55,17 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   for (const r of items) if (!r.is_correct && r.selected_key) wrongByTopic.set(r.topic_name_en, (wrongByTopic.get(r.topic_name_en) ?? 0) + 1);
   const weakestHere = [...wrongByTopic.entries()].sort((a, b) => b[1] - a[1])[0];
   const missed = attempt.incorrect + attempt.unattempted;
+  // Topics with a missed question, most missed first, each with its notes link.
+  const reviseMap = new Map<string, { id: string; name: string; n: number }>();
+  for (const r of items) {
+    if (r.is_correct) continue;
+    const id = topicOf.get(r.question_no);
+    if (!id) continue;
+    const cur = reviseMap.get(id) ?? { id, name: r.topic_name_en, n: 0 };
+    cur.n += 1;
+    reviseMap.set(id, cur);
+  }
+  const revise = [...reviseMap.values()].sort((a, b) => b.n - a.n).slice(0, 6);
 
   return (
     <>
@@ -116,6 +133,23 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         </div>
       </div>
 
+      {revise.length > 0 && (
+        <div className="card">
+          <div className="card-head"><h2>Revise these topics</h2><span className="hint">Read the notes, then retry</span></div>
+          <div className="revise-list">
+            {revise.map((t) => (
+              <Link key={t.id} href={`/notes/topic/${t.id}`} className="revise-item">
+                <b>{t.name}</b><small>{t.n} missed · Read notes →</small>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {attempt.max_score != null && Number(attempt.max_score) > 0 && (
+        <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
+      )}
+
       <h2 style={{ margin: '8px 0 14px' }}>Question review</h2>
       {isGuest && attempt.incorrect > 0 && (
         <div className="notice info"><Link href="/signup">Sign up</Link> for free to get an AI explanation of every question you got wrong.</div>
@@ -147,6 +181,9 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
             </ul>
             {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
             {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
+            {state !== 'right' && topicOf.get(r.question_no) && (
+              <div style={{ marginTop: 8 }}><Link href={`/notes/topic/${topicOf.get(r.question_no)}`}>📖 Read notes: {r.topic_name_en}</Link></div>
+            )}
             {state === 'wrong' && !isGuest && <ExplainMistake attemptId={attempt.id} questionNo={r.question_no} />}
           </div>
         );

@@ -54,7 +54,7 @@ export default function SiteHeader({
     );
   }
 
-  const ROOTS = ['/', '/dashboard', '/practice', '/syllabus', '/notes', '/archive'];
+  const ROOTS = ['/', '/dashboard', '/practice', '/syllabus', '/notes', '/archive', '/drills', '/leaderboard', '/more'];
   const onLogin = ['/login', '/signup', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p));
   return (
     <>

@@ -54,6 +54,45 @@ export default function TestClient(props: Props) {
   const offsetRef = useRef(Date.parse(serverNow) - Date.now());
   const dirty = useRef<Map<string, Ans>>(new Map());
   const submittingRef = useRef(false);
+  const dirtyKey = `copa:dirty:${attemptId}`;
+  const [online, setOnline] = useState(true);
+
+  // Answers not yet on the server are also kept in this browser, so closing the tab while offline loses nothing.
+  const persistDirty = useCallback(() => {
+    try {
+      if (dirty.current.size === 0) window.localStorage.removeItem(dirtyKey);
+      else window.localStorage.setItem(dirtyKey, JSON.stringify(Array.from(dirty.current.entries())));
+    } catch {
+      // Storage may be blocked; the in-memory retry still works.
+    }
+  }, [dirtyKey]);
+
+  useEffect(() => {
+    setOnline(navigator.onLine);
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    try {
+      const raw = window.localStorage.getItem(dirtyKey);
+      if (raw) {
+        const saved = JSON.parse(raw) as [string, Ans][];
+        saved.forEach(([vid, a]) => { if (!dirty.current.has(vid)) dirty.current.set(vid, a); });
+        setAnswers((prev) => {
+          const next = { ...prev };
+          saved.forEach(([vid, a]) => { next[vid] = a; });
+          return next;
+        });
+      }
+    } catch {
+      // ignore a corrupt saved copy
+    }
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -78,11 +117,14 @@ export default function TestClient(props: Props) {
       .upsert(rows, { onConflict: 'attempt_id,question_version_id' });
     if (saveError) {
       batch.forEach(([vid, a]) => { if (!dirty.current.has(vid)) dirty.current.set(vid, a); });
-      setError('Saving failed. Retrying. Keep this tab open.');
+      persistDirty();
+      setError(navigator.onLine ? 'Saving failed. Retrying. Keep this tab open.' : null);
       return false;
     }
+    persistDirty();
+    setError(null);
     return true;
-  }, [attemptId, userId, supabase]);
+  }, [attemptId, userId, supabase, persistDirty]);
 
   useEffect(() => {
     const id = setInterval(() => { if (!submittingRef.current) void flush(); }, 1000);
@@ -98,6 +140,7 @@ export default function TestClient(props: Props) {
     setAnswers((prev) => {
       const next = { ...(prev[vid] ?? { key: null, marked: false }), ...patch };
       dirty.current.set(vid, next);
+      persistDirty();
       return { ...prev, [vid]: next };
     });
   };
@@ -302,6 +345,12 @@ export default function TestClient(props: Props) {
           <div className="cbt-practice-tag">PRACTICE · UNTIMED</div>
         )}
       </div>
+
+      {!online && (
+        <div className="cbt-offline" role="status">
+          You are offline. Your answers are kept on this device and sync when you reconnect. You can submit once you are back online.
+        </div>
+      )}
 
       <div className="cbt-body">
         <section className="cbt-main">
