@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
 
 type Subject = { id: string; track: string; name_en: string; slug: string };
@@ -58,8 +59,9 @@ export default async function PracticePage() {
               const n = perSubject.get(s.id) ?? 0;
               return (
               <Link key={s.id} href={`/practice/${s.id}`} className="tile" style={n === 0 ? { opacity: 0.6 } : undefined}>
-                <span className={`badge ${g.badge}`} style={{ alignSelf: 'flex-start' }}>
-                  {g.track === 'trade' ? 'Trade' : 'Non-trade'}
+                <span className="tile-top">
+                  <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true">{subjectStyle(s.slug).icon}</span>
+                  <span className={`badge ${g.badge}`}>{g.track === 'trade' ? 'Trade' : 'Non-trade'}</span>
                 </span>
                 <span className="name">{s.name_en}</span>
                 <span className="arrow meta" style={{ marginTop: 'auto' }}>
