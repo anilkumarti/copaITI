@@ -1089,7 +1089,7 @@ tbody tr:hover td { background: #f7faff; }
 .ws-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .ws-dot { display: grid; justify-items: center; gap: 3px; }
 .ws-dot i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 0.85rem; background: var(--surface-2); border: 2px solid var(--border); color: #fff; }
-.ws-dot.on i { background: #16a34a; border-color: #16a34a; }
+.ws-dot.on i { background: #15803d; border-color: #15803d; }
 .ws-dot.today i { border-color: var(--brand-600); }
 .ws-dot.on.today i { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
 .ws-dot small { color: var(--muted); font-size: 0.7rem; font-weight: 600; }
