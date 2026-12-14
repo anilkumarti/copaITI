@@ -1,0 +1,1770 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Notes Practice 3: Networking, Web Pages and E-commerce - MP ITI Training Officer (COPA) - 63 Questions",
+ "questions": [
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A network limited to one building or campus is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "LAN"
+    },
+    {
+     "key": "B",
+     "en": "MAN"
+    },
+    {
+     "key": "C",
+     "en": "WAN"
+    },
+    {
+     "key": "D",
+     "en": "PAN"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A Local Area Network covers a small area such as an office or lab.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A network that covers a city is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "MAN"
+    },
+    {
+     "key": "B",
+     "en": "WLAN"
+    },
+    {
+     "key": "C",
+     "en": "PAN"
+    },
+    {
+     "key": "D",
+     "en": "LAN"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A Metropolitan Area Network spans a city; cable TV networks are an example.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "The Internet is an example of a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "WAN"
+    },
+    {
+     "key": "B",
+     "en": "LAN"
+    },
+    {
+     "key": "C",
+     "en": "PAN"
+    },
+    {
+     "key": "D",
+     "en": "Bus only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A Wide Area Network covers countries or the world.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A Bluetooth connection between a phone and earphones is an example of a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "MAN"
+    },
+    {
+     "key": "B",
+     "en": "LAN"
+    },
+    {
+     "key": "C",
+     "en": "PAN"
+    },
+    {
+     "key": "D",
+     "en": "WAN"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A Personal Area Network covers about 10 metres.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "In a peer-to-peer network:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only wireless devices are allowed"
+    },
+    {
+     "key": "B",
+     "en": "Only routers are used"
+    },
+    {
+     "key": "C",
+     "en": "One server controls everything"
+    },
+    {
+     "key": "D",
+     "en": "Devices are linked directly and share resources with each other"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Peer-to-peer needs no dedicated server.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "In a client-server network, the server:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Works as a monitor"
+    },
+    {
+     "key": "B",
+     "en": "Only prints documents"
+    },
+    {
+     "key": "C",
+     "en": "Sends requests to clients"
+    },
+    {
+     "key": "D",
+     "en": "Responds to requests from clients"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Clients request and servers respond.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which of these is an intermediary network device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printer"
+    },
+    {
+     "key": "B",
+     "en": "Desktop PC"
+    },
+    {
+     "key": "C",
+     "en": "Smartphone"
+    },
+    {
+     "key": "D",
+     "en": "Switch"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Hubs, switches, routers and access points sit between end devices.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device connects different networks and forwards packets using IP addresses?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Modem"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Router"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Routers work with IP addresses to move data between networks.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device converts digital signals to analog for telephone lines and back?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hub"
+    },
+    {
+     "key": "B",
+     "en": "Switch"
+    },
+    {
+     "key": "C",
+     "en": "Bridge"
+    },
+    {
+     "key": "D",
+     "en": "Modem"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Modem stands for modulator-demodulator.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A hub differs from a switch because a hub:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sends data only to the intended port"
+    },
+    {
+     "key": "B",
+     "en": "Stores web pages"
+    },
+    {
+     "key": "C",
+     "en": "Sends data to all connected ports"
+    },
+    {
+     "key": "D",
+     "en": "Works only with wireless"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A switch learns MAC addresses and sends frames only where needed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "The unique hardware address of a network card is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Port number"
+    },
+    {
+     "key": "B",
+     "en": "IP address"
+    },
+    {
+     "key": "C",
+     "en": "MAC address"
+    },
+    {
+     "key": "D",
+     "en": "URL"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Every NIC has a MAC address.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which of the following identifies a program on a computer for network communication?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Domain name"
+    },
+    {
+     "key": "B",
+     "en": "MAC address"
+    },
+    {
+     "key": "C",
+     "en": "Port number"
+    },
+    {
+     "key": "D",
+     "en": "Subnet mask"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ports identify services such as web (80).",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A data packet normally contains:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only an address"
+    },
+    {
+     "key": "B",
+     "en": "A header and the data"
+    },
+    {
+     "key": "C",
+     "en": "Only data"
+    },
+    {
+     "key": "D",
+     "en": "Only a checksum"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The header carries addressing information.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Wi-Fi networks follow which IEEE standard family?",
+   "options": [
+    {
+     "key": "A",
+     "en": "802.11"
+    },
+    {
+     "key": "B",
+     "en": "802.5"
+    },
+    {
+     "key": "C",
+     "en": "802.15"
+    },
+    {
+     "key": "D",
+     "en": "802.3"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "IEEE 802.11 is wireless LAN; 802.3 is Ethernet.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Ethernet is a standard for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printers only"
+    },
+    {
+     "key": "B",
+     "en": "Wired local area networks"
+    },
+    {
+     "key": "C",
+     "en": "Radio broadcasting"
+    },
+    {
+     "key": "D",
+     "en": "Satellite links"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ethernet is the common wired LAN standard (IEEE 802.3).",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which technique did the original Ethernet use to handle collisions?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CSMA/CD"
+    },
+    {
+     "key": "B",
+     "en": "DHCP"
+    },
+    {
+     "key": "C",
+     "en": "SMTP"
+    },
+    {
+     "key": "D",
+     "en": "TCP"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Carrier Sense Multiple Access with Collision Detection.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A gateway at home is usually the combination of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printer and scanner"
+    },
+    {
+     "key": "B",
+     "en": "Monitor and keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Modem and router"
+    },
+    {
+     "key": "D",
+     "en": "Switch and hub"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The home gateway connects the LAN to the Internet.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "The WWW works over which protocol?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP"
+    },
+    {
+     "key": "B",
+     "en": "POP3"
+    },
+    {
+     "key": "C",
+     "en": "SMTP"
+    },
+    {
+     "key": "D",
+     "en": "FTP"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HyperText Transfer Protocol carries web pages.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "What is the default port number for HTTP?",
+   "options": [
+    {
+     "key": "A",
+     "en": "80"
+    },
+    {
+     "key": "B",
+     "en": "21"
+    },
+    {
+     "key": "C",
+     "en": "25"
+    },
+    {
+     "key": "D",
+     "en": "443"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HTTP uses 80, HTTPS uses 443, FTP uses 21.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "HTTPS differs from HTTP because it:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Encrypts the data in transit"
+    },
+    {
+     "key": "B",
+     "en": "Does not need a server"
+    },
+    {
+     "key": "C",
+     "en": "Works only on mobiles"
+    },
+    {
+     "key": "D",
+     "en": "Is faster only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HTTPS uses TLS to encrypt communication.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which protocol is used to transfer files between computers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP"
+    },
+    {
+     "key": "B",
+     "en": "DNS"
+    },
+    {
+     "key": "C",
+     "en": "FTP"
+    },
+    {
+     "key": "D",
+     "en": "ARP"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "File Transfer Protocol moves files.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "DNS is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Assign MAC addresses"
+    },
+    {
+     "key": "B",
+     "en": "Send email"
+    },
+    {
+     "key": "C",
+     "en": "Encrypt web pages"
+    },
+    {
+     "key": "D",
+     "en": "Convert domain names into IP addresses"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Domain Name System maps names to IP addresses.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which is the correct range for each number in an IPv4 address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "0 to 255"
+    },
+    {
+     "key": "B",
+     "en": "0 to 1023"
+    },
+    {
+     "key": "C",
+     "en": "1 to 256"
+    },
+    {
+     "key": "D",
+     "en": "0 to 99"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Each of the four numbers is one byte.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "An IPv4 address has how many numbers separated by dots?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6"
+    },
+    {
+     "key": "B",
+     "en": "8"
+    },
+    {
+     "key": "C",
+     "en": "4"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "IPv4 is four decimal numbers, for example 192.168.1.1.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which of these is open-source web server software?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Apache"
+    },
+    {
+     "key": "B",
+     "en": "Photoshop"
+    },
+    {
+     "key": "C",
+     "en": "IIS"
+    },
+    {
+     "key": "D",
+     "en": "Excel"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Apache is open source and cross-platform; IIS is Microsoft's.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "IIS is a web server from:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Google"
+    },
+    {
+     "key": "B",
+     "en": "Microsoft"
+    },
+    {
+     "key": "C",
+     "en": "Oracle"
+    },
+    {
+     "key": "D",
+     "en": "Mozilla"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Internet Information Services runs on Windows.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which web server is known for high performance and event-driven design?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gmail"
+    },
+    {
+     "key": "B",
+     "en": "IIS"
+    },
+    {
+     "key": "C",
+     "en": "Notepad"
+    },
+    {
+     "key": "D",
+     "en": "Nginx"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Nginx is event-driven and widely used for busy sites.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "In a URL, 'https' is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Path"
+    },
+    {
+     "key": "B",
+     "en": "Domain"
+    },
+    {
+     "key": "C",
+     "en": "File name"
+    },
+    {
+     "key": "D",
+     "en": "Scheme or protocol"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The scheme tells the browser which protocol to use.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "What is the correct order when you type a web address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP request, display, DNS"
+    },
+    {
+     "key": "B",
+     "en": "Server reply, DNS, request"
+    },
+    {
+     "key": "C",
+     "en": "DNS lookup, HTTP request, server reply, page displayed"
+    },
+    {
+     "key": "D",
+     "en": "Page displayed, DNS lookup, request"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The name is resolved first, then the request is sent.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which HTML tag gives the largest heading?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<h1>"
+    },
+    {
+     "key": "B",
+     "en": "<h6>"
+    },
+    {
+     "key": "C",
+     "en": "<head>"
+    },
+    {
+     "key": "D",
+     "en": "<title>"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "h1 is the largest heading; h6 the smallest.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag inserts a line break?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<p>"
+    },
+    {
+     "key": "B",
+     "en": "<hr>"
+    },
+    {
+     "key": "C",
+     "en": "<li>"
+    },
+    {
+     "key": "D",
+     "en": "<br>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "br breaks the line; hr draws a horizontal rule.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which attribute opens a link in a new tab?",
+   "options": [
+    {
+     "key": "A",
+     "en": "target=\"_blank\""
+    },
+    {
+     "key": "B",
+     "en": "href=\"new\""
+    },
+    {
+     "key": "C",
+     "en": "open=\"new\""
+    },
+    {
+     "key": "D",
+     "en": "rel=\"tab\""
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The target attribute controls where the link opens.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag is used to insert an image?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<pic>"
+    },
+    {
+     "key": "B",
+     "en": "<img>"
+    },
+    {
+     "key": "C",
+     "en": "<image>"
+    },
+    {
+     "key": "D",
+     "en": "<src>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "img uses the src attribute for the file.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "The alt attribute of an image gives:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The file type"
+    },
+    {
+     "key": "B",
+     "en": "The image size"
+    },
+    {
+     "key": "C",
+     "en": "Alternative text"
+    },
+    {
+     "key": "D",
+     "en": "The image border"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is shown if the image fails and read by screen readers.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag makes a table header cell that is bold and centered?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<td>"
+    },
+    {
+     "key": "B",
+     "en": "<thead> only"
+    },
+    {
+     "key": "C",
+     "en": "<th>"
+    },
+    {
+     "key": "D",
+     "en": "<tr>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "th is a header cell; td is a normal data cell.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tags create an ordered list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<list> and <item>"
+    },
+    {
+     "key": "B",
+     "en": "<ul> and <li>"
+    },
+    {
+     "key": "C",
+     "en": "<ol> and <li>"
+    },
+    {
+     "key": "D",
+     "en": "<dl> and <dt>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "ol is numbered, ul is bulleted.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tags create a definition list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<ol>, <ul> and <li>"
+    },
+    {
+     "key": "B",
+     "en": "<table>, <tr> and <td>"
+    },
+    {
+     "key": "C",
+     "en": "<form>, <input> and <label>"
+    },
+    {
+     "key": "D",
+     "en": "<dl>, <dt> and <dd>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "dl holds terms (dt) and descriptions (dd).",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which element is a block-level container?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<b>"
+    },
+    {
+     "key": "B",
+     "en": "<div>"
+    },
+    {
+     "key": "C",
+     "en": "<i>"
+    },
+    {
+     "key": "D",
+     "en": "<span>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "div is block; span is inline.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which input type hides the characters typed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "text"
+    },
+    {
+     "key": "B",
+     "en": "password"
+    },
+    {
+     "key": "C",
+     "en": "checkbox"
+    },
+    {
+     "key": "D",
+     "en": "radio"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A password field masks what is typed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which input type lets the user select only one option from a group?",
+   "options": [
+    {
+     "key": "A",
+     "en": "radio"
+    },
+    {
+     "key": "B",
+     "en": "text"
+    },
+    {
+     "key": "C",
+     "en": "checkbox"
+    },
+    {
+     "key": "D",
+     "en": "submit"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Radio buttons in a group allow a single choice.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag embeds another web page inside the current one?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<embedpage>"
+    },
+    {
+     "key": "B",
+     "en": "<link>"
+    },
+    {
+     "key": "C",
+     "en": "<iframe>"
+    },
+    {
+     "key": "D",
+     "en": "<frameset> only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "iframe has src, width and height attributes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Colour codes in HTML written like #FF0000 are in which form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hexadecimal RGB"
+    },
+    {
+     "key": "B",
+     "en": "Binary"
+    },
+    {
+     "key": "C",
+     "en": "Decimal CMYK"
+    },
+    {
+     "key": "D",
+     "en": "Octal"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Each pair is a value from 00 to FF for red, green and blue.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which HTML entity shows a non-breaking space?",
+   "options": [
+    {
+     "key": "A",
+     "en": "&gt;"
+    },
+    {
+     "key": "B",
+     "en": "&nbsp;"
+    },
+    {
+     "key": "C",
+     "en": "&amp;"
+    },
+    {
+     "key": "D",
+     "en": "&lt;"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "&lt; and &gt; show angle brackets and &amp; shows an ampersand.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag contains the page title and metadata?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<footer>"
+    },
+    {
+     "key": "B",
+     "en": "<head>"
+    },
+    {
+     "key": "C",
+     "en": "<body>"
+    },
+    {
+     "key": "D",
+     "en": "<section>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Title, meta, link, style and script go in head.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag holds the content visible on the page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<meta>"
+    },
+    {
+     "key": "B",
+     "en": "<body>"
+    },
+    {
+     "key": "C",
+     "en": "<title> alone"
+    },
+    {
+     "key": "D",
+     "en": "<head>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The visible content goes inside body.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which of these is NOT a CMS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Joomla"
+    },
+    {
+     "key": "B",
+     "en": "WordPress"
+    },
+    {
+     "key": "C",
+     "en": "KompoZer"
+    },
+    {
+     "key": "D",
+     "en": "Drupal"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "KompoZer is a WYSIWYG web editor, not a content management system.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "WYSIWYG stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Write Your Style In Web Graphics"
+    },
+    {
+     "key": "B",
+     "en": "What You Say Is What You Get"
+    },
+    {
+     "key": "C",
+     "en": "What You See Is What You Get"
+    },
+    {
+     "key": "D",
+     "en": "Web You See Is Web You Get"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A WYSIWYG editor shows the page as it will appear.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which video format is supported by the HTML video tag?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DOCX"
+    },
+    {
+     "key": "B",
+     "en": "XLSX"
+    },
+    {
+     "key": "C",
+     "en": "PDF"
+    },
+    {
+     "key": "D",
+     "en": "MP4"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "HTML video supports MP4, WebM and Ogg.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which type of CSS is written inside the style attribute of a tag?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Inline CSS"
+    },
+    {
+     "key": "B",
+     "en": "Internal CSS"
+    },
+    {
+     "key": "C",
+     "en": "External CSS"
+    },
+    {
+     "key": "D",
+     "en": "Imported CSS"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Inline CSS applies to one element.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which type of CSS is written in a <style> tag in the head?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Linked CSS"
+    },
+    {
+     "key": "B",
+     "en": "Internal CSS"
+    },
+    {
+     "key": "C",
+     "en": "External CSS"
+    },
+    {
+     "key": "D",
+     "en": "Inline CSS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Internal CSS applies to the whole page.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "CSS kept in a separate .css file and linked to pages is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Internal CSS"
+    },
+    {
+     "key": "B",
+     "en": "External CSS"
+    },
+    {
+     "key": "C",
+     "en": "Inherited CSS"
+    },
+    {
+     "key": "D",
+     "en": "Inline CSS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "One file can style many pages.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Which type of e-commerce is business selling to consumers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "G2C"
+    },
+    {
+     "key": "B",
+     "en": "G2B"
+    },
+    {
+     "key": "C",
+     "en": "B2C"
+    },
+    {
+     "key": "D",
+     "en": "B2B"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "B2C is Business to Consumer, such as an online shop.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Business selling to another business is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "G2C"
+    },
+    {
+     "key": "B",
+     "en": "C2C"
+    },
+    {
+     "key": "C",
+     "en": "B2C"
+    },
+    {
+     "key": "D",
+     "en": "B2B"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "B2B is Business to Business.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Paying a government fee online through a portal is an example of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "B2B"
+    },
+    {
+     "key": "B",
+     "en": "B2C"
+    },
+    {
+     "key": "C",
+     "en": "C2C"
+    },
+    {
+     "key": "D",
+     "en": "G2C"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "G2C is Government to Citizen.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In e-commerce, 'chargeback' means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A delivery charge"
+    },
+    {
+     "key": "B",
+     "en": "A discount coupon"
+    },
+    {
+     "key": "C",
+     "en": "A fee paid to the website"
+    },
+    {
+     "key": "D",
+     "en": "Money returned to the buyer when an order or payment fails"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A chargeback reverses a card payment.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Which is NOT a security need of e-commerce?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Privacy"
+    },
+    {
+     "key": "B",
+     "en": "Integrity"
+    },
+    {
+     "key": "C",
+     "en": "Authentication"
+    },
+    {
+     "key": "D",
+     "en": "Advertising"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Privacy, integrity, authentication and non-repudiation are the core needs.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Non-repudiation means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data is stored twice"
+    },
+    {
+     "key": "B",
+     "en": "The website is free"
+    },
+    {
+     "key": "C",
+     "en": "A sender cannot deny having sent a message or order"
+    },
+    {
+     "key": "D",
+     "en": "Only the owner can see data"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It provides proof of the transaction.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "A DoS attack tries to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Make a service unavailable by flooding it"
+    },
+    {
+     "key": "B",
+     "en": "Update software"
+    },
+    {
+     "key": "C",
+     "en": "Print documents"
+    },
+    {
+     "key": "D",
+     "en": "Steal a password quietly"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Denial of Service overloads the target.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In a DDoS attack, the traffic comes from:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Many compromised computers"
+    },
+    {
+     "key": "B",
+     "en": "The server itself"
+    },
+    {
+     "key": "C",
+     "en": "One computer only"
+    },
+    {
+     "key": "D",
+     "en": "A printer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Distributed DoS uses many machines.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Phishing is the use of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Virus scanners"
+    },
+    {
+     "key": "B",
+     "en": "Encrypted storage"
+    },
+    {
+     "key": "C",
+     "en": "Fake emails or sites to steal sensitive information"
+    },
+    {
+     "key": "D",
+     "en": "Strong passwords"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Phishing tricks users into giving credentials.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "A payment gateway:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Prints invoices"
+    },
+    {
+     "key": "B",
+     "en": "Hosts the website"
+    },
+    {
+     "key": "C",
+     "en": "Delivers parcels"
+    },
+    {
+     "key": "D",
+     "en": "Authorises card payments and protects card data between buyer and merchant"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It is the online equivalent of a card swipe terminal.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Which sign suggests a safer shopping website?",
+   "options": [
+    {
+     "key": "A",
+     "en": "https and a padlock in the address bar"
+    },
+    {
+     "key": "B",
+     "en": "Many pop-up ads"
+    },
+    {
+     "key": "C",
+     "en": "Only a mobile number"
+    },
+    {
+     "key": "D",
+     "en": "A very low price only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HTTPS indicates an encrypted connection.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Cash on delivery means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Payment by cheque only"
+    },
+    {
+     "key": "B",
+     "en": "Payment is made before ordering"
+    },
+    {
+     "key": "C",
+     "en": "Free goods"
+    },
+    {
+     "key": "D",
+     "en": "Payment is made when the goods are received"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It is a common payment option in India.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  }
+ ]
+}

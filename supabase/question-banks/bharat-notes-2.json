@@ -1,0 +1,1770 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Notes Practice 2: DOS and Linux Commands - MP ITI Training Officer (COPA) - 63 Questions",
+ "questions": [
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command creates a new directory?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CD"
+    },
+    {
+     "key": "B",
+     "en": "RD"
+    },
+    {
+     "key": "C",
+     "en": "MD"
+    },
+    {
+     "key": "D",
+     "en": "DIR"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "MD or MKDIR makes a directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command changes the current directory?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CD"
+    },
+    {
+     "key": "B",
+     "en": "TYPE"
+    },
+    {
+     "key": "C",
+     "en": "REN"
+    },
+    {
+     "key": "D",
+     "en": "MD"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CD or CHDIR changes directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does 'CD \\' do in DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Lists files"
+    },
+    {
+     "key": "B",
+     "en": "Moves to the root directory"
+    },
+    {
+     "key": "C",
+     "en": "Deletes the current directory"
+    },
+    {
+     "key": "D",
+     "en": "Moves one level up"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A leading backslash refers to the root of the drive.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "How do you change the current drive to A: in DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CD A"
+    },
+    {
+     "key": "B",
+     "en": "Type A: and press Enter"
+    },
+    {
+     "key": "C",
+     "en": "DRIVE A"
+    },
+    {
+     "key": "D",
+     "en": "MD A"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Typing the drive letter and a colon switches drive.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DIR switch pauses the listing after each screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/S"
+    },
+    {
+     "key": "B",
+     "en": "/B"
+    },
+    {
+     "key": "C",
+     "en": "/P"
+    },
+    {
+     "key": "D",
+     "en": "/W"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "/P pauses after each screenful.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DIR switch shows the listing in wide format?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/P"
+    },
+    {
+     "key": "B",
+     "en": "/S"
+    },
+    {
+     "key": "C",
+     "en": "/W"
+    },
+    {
+     "key": "D",
+     "en": "/L"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "/W displays names across the screen.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command lists only directories?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DIR /A:D"
+    },
+    {
+     "key": "B",
+     "en": "DIR /W"
+    },
+    {
+     "key": "C",
+     "en": "DIR /L"
+    },
+    {
+     "key": "D",
+     "en": "DIR /A:H"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "/A with attribute D shows directories.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "In 'DIR /A', which attribute letter stands for hidden files?",
+   "options": [
+    {
+     "key": "A",
+     "en": "S"
+    },
+    {
+     "key": "B",
+     "en": "D"
+    },
+    {
+     "key": "C",
+     "en": "H"
+    },
+    {
+     "key": "D",
+     "en": "R"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "D is directory, R read-only, H hidden, S system and A archive.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DIR switch includes files in subdirectories?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/P"
+    },
+    {
+     "key": "B",
+     "en": "/S"
+    },
+    {
+     "key": "C",
+     "en": "/O"
+    },
+    {
+     "key": "D",
+     "en": "/W"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "/S lists files from the directory and all its subdirectories.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DIR switch displays only names without extra details?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/P"
+    },
+    {
+     "key": "B",
+     "en": "/L"
+    },
+    {
+     "key": "C",
+     "en": "/W"
+    },
+    {
+     "key": "D",
+     "en": "/B"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "/B is the bare format.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does 'DIR /O:N' do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Lists only hidden files"
+    },
+    {
+     "key": "B",
+     "en": "Sorts by date"
+    },
+    {
+     "key": "C",
+     "en": "Sorts by size"
+    },
+    {
+     "key": "D",
+     "en": "Sorts the listing by name"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In /O, N means name, S size, E extension, D date.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "In DOS wildcards, the asterisk (*) stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Any group of characters"
+    },
+    {
+     "key": "B",
+     "en": "The root directory"
+    },
+    {
+     "key": "C",
+     "en": "Only digits"
+    },
+    {
+     "key": "D",
+     "en": "Exactly one character"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "* matches any run of characters; ? matches one character.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "In DOS wildcards, the question mark (?) stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A blank line"
+    },
+    {
+     "key": "B",
+     "en": "The current drive"
+    },
+    {
+     "key": "C",
+     "en": "Any group of characters"
+    },
+    {
+     "key": "D",
+     "en": "Exactly one character"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "? matches a single character.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command displays the contents of a text file on screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MD"
+    },
+    {
+     "key": "B",
+     "en": "REN"
+    },
+    {
+     "key": "C",
+     "en": "TYPE"
+    },
+    {
+     "key": "D",
+     "en": "COPY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "TYPE shows a text file.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "How can long output of TYPE be shown one screen at a time?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TYPE filename > PAUSE"
+    },
+    {
+     "key": "B",
+     "en": "TYPE /M filename"
+    },
+    {
+     "key": "C",
+     "en": "TYPE filename /X"
+    },
+    {
+     "key": "D",
+     "en": "TYPE filename | MORE"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Piping into MORE displays the output page by page.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command is used to rename a file in DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DEL"
+    },
+    {
+     "key": "B",
+     "en": "MOVE"
+    },
+    {
+     "key": "C",
+     "en": "REN"
+    },
+    {
+     "key": "D",
+     "en": "TYPE"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "REN or RENAME changes only the file name.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does 'COPY A.TXT+B.TXT C.TXT' do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Copies C.TXT to A.TXT"
+    },
+    {
+     "key": "B",
+     "en": "Renames A.TXT to B.TXT"
+    },
+    {
+     "key": "C",
+     "en": "Joins A.TXT and B.TXT into C.TXT"
+    },
+    {
+     "key": "D",
+     "en": "Deletes A.TXT and B.TXT"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The plus sign joins files while copying.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which COPY switch verifies that files were written correctly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/B"
+    },
+    {
+     "key": "B",
+     "en": "/Y"
+    },
+    {
+     "key": "C",
+     "en": "/V"
+    },
+    {
+     "key": "D",
+     "en": "/A"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "/V verifies the copy. /A is ASCII, /B binary and /Y suppresses overwrite prompts.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does the DEL command's /P switch do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Permanently erases"
+    },
+    {
+     "key": "B",
+     "en": "Prints the file"
+    },
+    {
+     "key": "C",
+     "en": "Protects the file"
+    },
+    {
+     "key": "D",
+     "en": "Asks for confirmation before each file is deleted"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "/P prompts before deleting each file.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command can recover recently deleted files?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RESTORE"
+    },
+    {
+     "key": "B",
+     "en": "RECOVER"
+    },
+    {
+     "key": "C",
+     "en": "REPAIR"
+    },
+    {
+     "key": "D",
+     "en": "UNDELETE"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "UNDELETE can restore files in the older DOS versions that supported it.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "A DOS file name can have at most how many characters before the extension?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "11"
+    },
+    {
+     "key": "C",
+     "en": "255"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "DOS uses the 8.3 format.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "A DOS file extension can have at most how many characters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "8"
+    },
+    {
+     "key": "D",
+     "en": "5"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The extension is up to three characters.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which of these is NOT allowed in a DOS file name?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The dollar sign"
+    },
+    {
+     "key": "B",
+     "en": "The underscore"
+    },
+    {
+     "key": "C",
+     "en": "The ? character"
+    },
+    {
+     "key": "D",
+     "en": "The hyphen"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Characters such as ? * / < > : ; are not allowed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which symbol separates directory names in a DOS path?",
+   "options": [
+    {
+     "key": "A",
+     "en": ". (dot)"
+    },
+    {
+     "key": "B",
+     "en": "/ (slash)"
+    },
+    {
+     "key": "C",
+     "en": "; (semicolon)"
+    },
+    {
+     "key": "D",
+     "en": "\\ (backslash)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DOS uses a backslash, unlike Linux which uses a forward slash.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Linux is technically a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Programming language"
+    },
+    {
+     "key": "B",
+     "en": "Web browser"
+    },
+    {
+     "key": "C",
+     "en": "Kernel"
+    },
+    {
+     "key": "D",
+     "en": "Word processor"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Linux is the kernel. A distribution adds software around it.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Ubuntu is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Linux distribution"
+    },
+    {
+     "key": "B",
+     "en": "Linux kernel"
+    },
+    {
+     "key": "C",
+     "en": "Compiler"
+    },
+    {
+     "key": "D",
+     "en": "Shell"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ubuntu is a distribution based on Debian.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What is the default shell in most Linux systems?",
+   "options": [
+    {
+     "key": "A",
+     "en": "cmd"
+    },
+    {
+     "key": "B",
+     "en": "csh"
+    },
+    {
+     "key": "C",
+     "en": "bash"
+    },
+    {
+     "key": "D",
+     "en": "powershell"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Bash is the default shell on Ubuntu.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which operator overwrites a file with command output?",
+   "options": [
+    {
+     "key": "A",
+     "en": ">>"
+    },
+    {
+     "key": "B",
+     "en": ">"
+    },
+    {
+     "key": "C",
+     "en": "|"
+    },
+    {
+     "key": "D",
+     "en": "<"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A single > replaces the file contents.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which operator appends command output to a file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "|"
+    },
+    {
+     "key": "B",
+     "en": "<"
+    },
+    {
+     "key": "C",
+     "en": ">"
+    },
+    {
+     "key": "D",
+     "en": ">>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Double >> adds to the end of the file.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "The pipe symbol | is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Delete a file"
+    },
+    {
+     "key": "B",
+     "en": "Run a command in the background"
+    },
+    {
+     "key": "C",
+     "en": "Save output to a file"
+    },
+    {
+     "key": "D",
+     "en": "Send the output of one command as input to another"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A pipe connects commands.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command prints the current working directory?",
+   "options": [
+    {
+     "key": "A",
+     "en": "path"
+    },
+    {
+     "key": "B",
+     "en": "cwd"
+    },
+    {
+     "key": "C",
+     "en": "ls"
+    },
+    {
+     "key": "D",
+     "en": "pwd"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "pwd means print working directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does 'cd ..' do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Moves to the home directory"
+    },
+    {
+     "key": "B",
+     "en": "Moves to the root"
+    },
+    {
+     "key": "C",
+     "en": "Lists files"
+    },
+    {
+     "key": "D",
+     "en": "Moves to the parent directory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Two dots mean the parent directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does the command 'cd ~' (cd followed by a tilde) do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Moves to the home directory"
+    },
+    {
+     "key": "B",
+     "en": "Moves to the previous directory"
+    },
+    {
+     "key": "C",
+     "en": "Moves to root"
+    },
+    {
+     "key": "D",
+     "en": "Creates a directory"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The tilde stands for the user's home directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does the command 'cd -' (cd followed by a hyphen) do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Returns to the previous directory"
+    },
+    {
+     "key": "B",
+     "en": "Moves to the parent"
+    },
+    {
+     "key": "C",
+     "en": "Deletes the directory"
+    },
+    {
+     "key": "D",
+     "en": "Moves to the home directory"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "cd - switches back to the last directory.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows the name of the current user?",
+   "options": [
+    {
+     "key": "A",
+     "en": "who is"
+    },
+    {
+     "key": "B",
+     "en": "whoami"
+    },
+    {
+     "key": "C",
+     "en": "tty"
+    },
+    {
+     "key": "D",
+     "en": "id -h"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "whoami prints the user name.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows the user ID, group ID and groups?",
+   "options": [
+    {
+     "key": "A",
+     "en": "pwd"
+    },
+    {
+     "key": "B",
+     "en": "id"
+    },
+    {
+     "key": "C",
+     "en": "cal"
+    },
+    {
+     "key": "D",
+     "en": "tty"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "id gives UID, GID and group memberships.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows the current terminal name?",
+   "options": [
+    {
+     "key": "A",
+     "en": "clear"
+    },
+    {
+     "key": "B",
+     "en": "date"
+    },
+    {
+     "key": "C",
+     "en": "whoami"
+    },
+    {
+     "key": "D",
+     "en": "tty"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "tty prints the terminal device name.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command displays a calendar?",
+   "options": [
+    {
+     "key": "A",
+     "en": "clock"
+    },
+    {
+     "key": "B",
+     "en": "date"
+    },
+    {
+     "key": "C",
+     "en": "time"
+    },
+    {
+     "key": "D",
+     "en": "cal"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "cal shows a calendar for the month or year.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command clears the terminal screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "clear"
+    },
+    {
+     "key": "B",
+     "en": "wipe"
+    },
+    {
+     "key": "C",
+     "en": "erase"
+    },
+    {
+     "key": "D",
+     "en": "cls"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "cls is the DOS command; Linux uses clear.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does 'echo $HOME' display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The list of files"
+    },
+    {
+     "key": "B",
+     "en": "The current time"
+    },
+    {
+     "key": "C",
+     "en": "The user's password"
+    },
+    {
+     "key": "D",
+     "en": "The path of the home directory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "$HOME holds the home directory path.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command gives a one-line description of another command?",
+   "options": [
+    {
+     "key": "A",
+     "en": "touch"
+    },
+    {
+     "key": "B",
+     "en": "cat"
+    },
+    {
+     "key": "C",
+     "en": "whatis"
+    },
+    {
+     "key": "D",
+     "en": "head"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "whatis shows the short description from the manual.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command searches manual page descriptions by keyword?",
+   "options": [
+    {
+     "key": "A",
+     "en": "touch"
+    },
+    {
+     "key": "B",
+     "en": "tty"
+    },
+    {
+     "key": "C",
+     "en": "pwd"
+    },
+    {
+     "key": "D",
+     "en": "apropos"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "apropos searches the manual descriptions.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which option of mkdir creates parent directories as needed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "-v"
+    },
+    {
+     "key": "B",
+     "en": "-f"
+    },
+    {
+     "key": "C",
+     "en": "-p"
+    },
+    {
+     "key": "D",
+     "en": "-r"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "mkdir -p creates the whole path.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In Linux permissions, the digit 7 means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read, write and execute"
+    },
+    {
+     "key": "B",
+     "en": "Read only"
+    },
+    {
+     "key": "C",
+     "en": "No permission"
+    },
+    {
+     "key": "D",
+     "en": "Read and write only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "4 is read, 2 is write and 1 is execute; 7 = 4+2+1.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In the permission number 754, the order is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Root, user, guest"
+    },
+    {
+     "key": "B",
+     "en": "Owner, group, others"
+    },
+    {
+     "key": "C",
+     "en": "Others, group, owner"
+    },
+    {
+     "key": "D",
+     "en": "Group, owner, others"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The digits apply to owner, group and others in that order.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "The digit 5 in a permission number means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read, write and execute"
+    },
+    {
+     "key": "B",
+     "en": "Read and write"
+    },
+    {
+     "key": "C",
+     "en": "Write and execute"
+    },
+    {
+     "key": "D",
+     "en": "Read and execute"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "5 = 4 (read) + 1 (execute).",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command removes an empty directory?",
+   "options": [
+    {
+     "key": "A",
+     "en": "rd /s"
+    },
+    {
+     "key": "B",
+     "en": "rm -f"
+    },
+    {
+     "key": "C",
+     "en": "del"
+    },
+    {
+     "key": "D",
+     "en": "rmdir"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "rmdir removes only empty directories.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which option of rm deletes directories and their contents?",
+   "options": [
+    {
+     "key": "A",
+     "en": "-p"
+    },
+    {
+     "key": "B",
+     "en": "-v"
+    },
+    {
+     "key": "C",
+     "en": "-r"
+    },
+    {
+     "key": "D",
+     "en": "-i"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "rm -r removes recursively.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which option of rm asks before deleting each file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "-f"
+    },
+    {
+     "key": "B",
+     "en": "-r"
+    },
+    {
+     "key": "C",
+     "en": "-v"
+    },
+    {
+     "key": "D",
+     "en": "-i"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "-i is the interactive prompt option.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command creates an empty file or updates its time stamp?",
+   "options": [
+    {
+     "key": "A",
+     "en": "touch"
+    },
+    {
+     "key": "B",
+     "en": "find"
+    },
+    {
+     "key": "C",
+     "en": "cat"
+    },
+    {
+     "key": "D",
+     "en": "grep"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "touch creates the file if it does not exist.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command is used both to rename and to move a file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "rm"
+    },
+    {
+     "key": "B",
+     "en": "cp"
+    },
+    {
+     "key": "C",
+     "en": "mv"
+    },
+    {
+     "key": "D",
+     "en": "ln"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "mv moves or renames.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which option of cp copies directories with their contents?",
+   "options": [
+    {
+     "key": "A",
+     "en": "-i"
+    },
+    {
+     "key": "B",
+     "en": "-r"
+    },
+    {
+     "key": "C",
+     "en": "-u"
+    },
+    {
+     "key": "D",
+     "en": "-v"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "cp -r copies recursively.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command lists hidden files too?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ls -a"
+    },
+    {
+     "key": "B",
+     "en": "ls -l"
+    },
+    {
+     "key": "C",
+     "en": "ls -h"
+    },
+    {
+     "key": "D",
+     "en": "ls -s"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "-a shows entries starting with a dot.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows free disk space in human-readable form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "top"
+    },
+    {
+     "key": "B",
+     "en": "df -h"
+    },
+    {
+     "key": "C",
+     "en": "free -m"
+    },
+    {
+     "key": "D",
+     "en": "du"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "df reports file system usage; -h gives readable sizes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows memory usage in megabytes?",
+   "options": [
+    {
+     "key": "A",
+     "en": "du -a"
+    },
+    {
+     "key": "B",
+     "en": "free -m"
+    },
+    {
+     "key": "C",
+     "en": "df -h"
+    },
+    {
+     "key": "D",
+     "en": "ps"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "free -m shows RAM in MB.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command searches for a text pattern in files?",
+   "options": [
+    {
+     "key": "A",
+     "en": "find"
+    },
+    {
+     "key": "B",
+     "en": "grep"
+    },
+    {
+     "key": "C",
+     "en": "ssh"
+    },
+    {
+     "key": "D",
+     "en": "tar"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "grep matches lines against a pattern.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command shows system and kernel information?",
+   "options": [
+    {
+     "key": "A",
+     "en": "pwd"
+    },
+    {
+     "key": "B",
+     "en": "uname -a"
+    },
+    {
+     "key": "C",
+     "en": "whoami"
+    },
+    {
+     "key": "D",
+     "en": "cal"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "uname -a prints all system information.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In the vi editor, which command saves and quits?",
+   "options": [
+    {
+     "key": "A",
+     "en": ":wq"
+    },
+    {
+     "key": "B",
+     "en": ":w only"
+    },
+    {
+     "key": "C",
+     "en": ":e"
+    },
+    {
+     "key": "D",
+     "en": ":q!"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": ":wq or ZZ saves and exits.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In vi, which command quits without saving?",
+   "options": [
+    {
+     "key": "A",
+     "en": ":x"
+    },
+    {
+     "key": "B",
+     "en": ":q!"
+    },
+    {
+     "key": "C",
+     "en": ":w"
+    },
+    {
+     "key": "D",
+     "en": ":wq"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": ":q! discards changes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In vi, which key deletes the current line?",
+   "options": [
+    {
+     "key": "A",
+     "en": "dd"
+    },
+    {
+     "key": "B",
+     "en": "x"
+    },
+    {
+     "key": "C",
+     "en": "D only"
+    },
+    {
+     "key": "D",
+     "en": "u"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "dd deletes a line; x deletes one character.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In vi, which key undoes the last change?",
+   "options": [
+    {
+     "key": "A",
+     "en": "u"
+    },
+    {
+     "key": "B",
+     "en": "J"
+    },
+    {
+     "key": "C",
+     "en": "x"
+    },
+    {
+     "key": "D",
+     "en": "dd"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "u is undo.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In vi, pressing 'i' does what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Exits vi"
+    },
+    {
+     "key": "B",
+     "en": "Saves the file"
+    },
+    {
+     "key": "C",
+     "en": "Enters insert mode before the cursor"
+    },
+    {
+     "key": "D",
+     "en": "Deletes a line"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "i inserts before the cursor; a appends after it.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which key combination ends input when creating a file with 'cat > file'?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl+D"
+    },
+    {
+     "key": "B",
+     "en": "Esc"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl+Z only"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl+C then Q"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl+D signals end of input.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  }
+ ]
+}

@@ -1,0 +1,1826 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Notes Practice 6: SQL, Python and Java - MP ITI Training Officer (COPA) - 65 Questions",
+ "questions": [
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which of these is a DDL command?",
+   "options": [
+    {
+     "key": "A",
+     "en": "INSERT"
+    },
+    {
+     "key": "B",
+     "en": "COMMIT"
+    },
+    {
+     "key": "C",
+     "en": "CREATE"
+    },
+    {
+     "key": "D",
+     "en": "GRANT"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DDL: CREATE, ALTER, DROP, TRUNCATE, RENAME.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which of these is a DML command?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CREATE"
+    },
+    {
+     "key": "B",
+     "en": "DROP"
+    },
+    {
+     "key": "C",
+     "en": "INSERT"
+    },
+    {
+     "key": "D",
+     "en": "GRANT"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DML: INSERT, UPDATE, DELETE.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "GRANT and REVOKE belong to which group of commands?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DDL"
+    },
+    {
+     "key": "B",
+     "en": "DCL"
+    },
+    {
+     "key": "C",
+     "en": "TCL"
+    },
+    {
+     "key": "D",
+     "en": "DML"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Data Control Language manages privileges.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "COMMIT, ROLLBACK and SAVEPOINT belong to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "TCL"
+    },
+    {
+     "key": "B",
+     "en": "DQL"
+    },
+    {
+     "key": "C",
+     "en": "DCL"
+    },
+    {
+     "key": "D",
+     "en": "DDL"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Transaction Control Language.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which command removes all rows from a table but keeps its structure, and cannot be rolled back easily?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ALTER"
+    },
+    {
+     "key": "B",
+     "en": "TRUNCATE"
+    },
+    {
+     "key": "C",
+     "en": "DELETE with WHERE"
+    },
+    {
+     "key": "D",
+     "en": "DROP"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "TRUNCATE empties the table quickly; DROP removes the table itself.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which command removes a table completely?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TRUNCATE"
+    },
+    {
+     "key": "B",
+     "en": "DELETE"
+    },
+    {
+     "key": "C",
+     "en": "DROP TABLE"
+    },
+    {
+     "key": "D",
+     "en": "REMOVE ROWS"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DROP deletes the structure and data.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which command changes the structure of an existing table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "INSERT"
+    },
+    {
+     "key": "B",
+     "en": "SELECT"
+    },
+    {
+     "key": "C",
+     "en": "UPDATE"
+    },
+    {
+     "key": "D",
+     "en": "ALTER"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ALTER TABLE adds, modifies or removes columns.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which command changes the values in existing rows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ALTER"
+    },
+    {
+     "key": "B",
+     "en": "UPDATE"
+    },
+    {
+     "key": "C",
+     "en": "MODIFY TABLE"
+    },
+    {
+     "key": "D",
+     "en": "INSERT"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "UPDATE ... SET ... WHERE.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "A foreign key:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletes data"
+    },
+    {
+     "key": "B",
+     "en": "Stores passwords"
+    },
+    {
+     "key": "C",
+     "en": "Is always unique"
+    },
+    {
+     "key": "D",
+     "en": "Links a column to the primary key of another table"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It maintains referential integrity.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which normal form removes repeating groups so each field holds a single value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Third normal form (3NF)"
+    },
+    {
+     "key": "B",
+     "en": "Second normal form (2NF)"
+    },
+    {
+     "key": "C",
+     "en": "BCNF"
+    },
+    {
+     "key": "D",
+     "en": "First normal form (1NF)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "1NF requires atomic values.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which normal form removes partial dependencies?",
+   "options": [
+    {
+     "key": "A",
+     "en": "None of these"
+    },
+    {
+     "key": "B",
+     "en": "3NF only"
+    },
+    {
+     "key": "C",
+     "en": "1NF"
+    },
+    {
+     "key": "D",
+     "en": "2NF"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "2NF means non-key columns depend on the whole key.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In ACID, the letter A stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Atomicity"
+    },
+    {
+     "key": "B",
+     "en": "Availability"
+    },
+    {
+     "key": "C",
+     "en": "Accuracy"
+    },
+    {
+     "key": "D",
+     "en": "Authority"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A transaction is all or nothing.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In ACID, the letter D stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletion"
+    },
+    {
+     "key": "B",
+     "en": "Dependency"
+    },
+    {
+     "key": "C",
+     "en": "Durability"
+    },
+    {
+     "key": "D",
+     "en": "Domain"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Committed data survives failures.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Who proposed the Entity-Relationship (ER) model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Peter Chen"
+    },
+    {
+     "key": "B",
+     "en": "Bjarne Stroustrup"
+    },
+    {
+     "key": "C",
+     "en": "Dennis Ritchie"
+    },
+    {
+     "key": "D",
+     "en": "E. F. Codd"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Peter Chen introduced the ER model in 1976.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which join returns all rows from the left table and matching rows from the right?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LEFT JOIN"
+    },
+    {
+     "key": "B",
+     "en": "INNER JOIN"
+    },
+    {
+     "key": "C",
+     "en": "RIGHT JOIN"
+    },
+    {
+     "key": "D",
+     "en": "CROSS JOIN"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Unmatched right-side columns show NULL.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which join returns only rows with matches in both tables?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LEFT JOIN"
+    },
+    {
+     "key": "B",
+     "en": "RIGHT JOIN"
+    },
+    {
+     "key": "C",
+     "en": "CROSS JOIN"
+    },
+    {
+     "key": "D",
+     "en": "INNER JOIN"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "INNER JOIN keeps matching rows only.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which join returns every combination of rows from two tables?",
+   "options": [
+    {
+     "key": "A",
+     "en": "INNER JOIN"
+    },
+    {
+     "key": "B",
+     "en": "LEFT JOIN"
+    },
+    {
+     "key": "C",
+     "en": "CROSS JOIN"
+    },
+    {
+     "key": "D",
+     "en": "SELF JOIN only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A cross join gives the Cartesian product.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which of these is an aggregate function?",
+   "options": [
+    {
+     "key": "A",
+     "en": "JOIN"
+    },
+    {
+     "key": "B",
+     "en": "SUM"
+    },
+    {
+     "key": "C",
+     "en": "ORDER BY"
+    },
+    {
+     "key": "D",
+     "en": "WHERE"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Aggregates are SUM, AVG, MAX, MIN and COUNT.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which function returns the number of rows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MAX"
+    },
+    {
+     "key": "B",
+     "en": "ROUND"
+    },
+    {
+     "key": "C",
+     "en": "LEN"
+    },
+    {
+     "key": "D",
+     "en": "COUNT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "COUNT(*) counts all rows.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "A subquery is written:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Inside parentheses and runs first"
+    },
+    {
+     "key": "B",
+     "en": "Outside the query"
+    },
+    {
+     "key": "C",
+     "en": "After the semicolon"
+    },
+    {
+     "key": "D",
+     "en": "Only in a view"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The inner query runs before the outer query.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause sorts the result of a query?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HAVING"
+    },
+    {
+     "key": "B",
+     "en": "WHERE"
+    },
+    {
+     "key": "C",
+     "en": "ORDER BY"
+    },
+    {
+     "key": "D",
+     "en": "GROUP BY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "ORDER BY sorts ascending by default.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which MySQL statement lists the user names stored in the server?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SHOW USERS;"
+    },
+    {
+     "key": "B",
+     "en": "LIST USERS;"
+    },
+    {
+     "key": "C",
+     "en": "SELECT user FROM mysql.user;"
+    },
+    {
+     "key": "D",
+     "en": "SELECT * FROM users;"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "MySQL has no SHOW USERS command.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Who created the Python language?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Guido van Rossum"
+    },
+    {
+     "key": "B",
+     "en": "Dennis Ritchie"
+    },
+    {
+     "key": "C",
+     "en": "James Gosling"
+    },
+    {
+     "key": "D",
+     "en": "Brendan Eich"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Guido van Rossum began Python in the late 1980s.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which symbol starts a single-line comment in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "--"
+    },
+    {
+     "key": "B",
+     "en": "/*"
+    },
+    {
+     "key": "C",
+     "en": "//"
+    },
+    {
+     "key": "D",
+     "en": "#"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Triple quotes are used for multi-line text.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What is the result of 7 / 2 in Python 3?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "3.0 only"
+    },
+    {
+     "key": "D",
+     "en": "3.5"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "/ always gives a float.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What is the result of 7 // 2 in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "3.5"
+    },
+    {
+     "key": "D",
+     "en": "2"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "// is floor division.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which operator raises a number to a power in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "%"
+    },
+    {
+     "key": "B",
+     "en": "//"
+    },
+    {
+     "key": "C",
+     "en": "^"
+    },
+    {
+     "key": "D",
+     "en": "**"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "2 ** 3 gives 8.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What is the result of 9 & 12 (bitwise AND) in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "21"
+    },
+    {
+     "key": "B",
+     "en": "8"
+    },
+    {
+     "key": "C",
+     "en": "5"
+    },
+    {
+     "key": "D",
+     "en": "13"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "1001 AND 1100 gives 1000.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What is the result of 9 | 12 (bitwise OR) in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5"
+    },
+    {
+     "key": "B",
+     "en": "8"
+    },
+    {
+     "key": "C",
+     "en": "13"
+    },
+    {
+     "key": "D",
+     "en": "21"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "1001 OR 1100 gives 1101.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What is the result of 9 ^ 12 (bitwise XOR) in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "13"
+    },
+    {
+     "key": "C",
+     "en": "5"
+    },
+    {
+     "key": "D",
+     "en": "21"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "1001 XOR 1100 gives 0101.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which is a mutable data type in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "List"
+    },
+    {
+     "key": "B",
+     "en": "Tuple"
+    },
+    {
+     "key": "C",
+     "en": "Integer"
+    },
+    {
+     "key": "D",
+     "en": "String"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Tuples and strings cannot be changed in place.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which is the correct way to write a tuple with one item?",
+   "options": [
+    {
+     "key": "A",
+     "en": "(90,)"
+    },
+    {
+     "key": "B",
+     "en": "[90]"
+    },
+    {
+     "key": "C",
+     "en": "{90}"
+    },
+    {
+     "key": "D",
+     "en": "(90)"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The comma makes it a tuple.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which data type does not allow duplicate values?",
+   "options": [
+    {
+     "key": "A",
+     "en": "String"
+    },
+    {
+     "key": "B",
+     "en": "Tuple"
+    },
+    {
+     "key": "C",
+     "en": "Set"
+    },
+    {
+     "key": "D",
+     "en": "List"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A set keeps unique items.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "In a set, which method does NOT raise an error if the item is missing?",
+   "options": [
+    {
+     "key": "A",
+     "en": "pop() on empty"
+    },
+    {
+     "key": "B",
+     "en": "discard()"
+    },
+    {
+     "key": "C",
+     "en": "index()"
+    },
+    {
+     "key": "D",
+     "en": "remove()"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "remove() raises KeyError when the item is not found.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "In a dictionary, the keys must be:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mutable lists"
+    },
+    {
+     "key": "B",
+     "en": "Only strings of length 1"
+    },
+    {
+     "key": "C",
+     "en": "Unique and immutable"
+    },
+    {
+     "key": "D",
+     "en": "Repeated"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Values may repeat but keys cannot.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does input() return in Python 3?",
+   "options": [
+    {
+     "key": "A",
+     "en": "An integer"
+    },
+    {
+     "key": "B",
+     "en": "A string"
+    },
+    {
+     "key": "C",
+     "en": "A float"
+    },
+    {
+     "key": "D",
+     "en": "A boolean"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Convert with int() or float() when needed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which statement imports the math module under the name m?",
+   "options": [
+    {
+     "key": "A",
+     "en": "import math as m"
+    },
+    {
+     "key": "B",
+     "en": "using math = m"
+    },
+    {
+     "key": "C",
+     "en": "include math as m"
+    },
+    {
+     "key": "D",
+     "en": "from m import math"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The alias follows the as keyword.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Which operator checks whether two names refer to the same object?",
+   "options": [
+    {
+     "key": "A",
+     "en": "=="
+    },
+    {
+     "key": "B",
+     "en": "not"
+    },
+    {
+     "key": "C",
+     "en": "is"
+    },
+    {
+     "key": "D",
+     "en": "in"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "== compares values; is compares identity.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What do blocks of code in Python use to show their structure?",
+   "options": [
+    {
+     "key": "A",
+     "en": "BEGIN and END"
+    },
+    {
+     "key": "B",
+     "en": "Indentation"
+    },
+    {
+     "key": "C",
+     "en": "Curly braces"
+    },
+    {
+     "key": "D",
+     "en": "Semicolons"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Usually four spaces are used.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What does range(5) produce?",
+   "options": [
+    {
+     "key": "A",
+     "en": "0 to 5"
+    },
+    {
+     "key": "B",
+     "en": "1, 2, 3, 4, 5"
+    },
+    {
+     "key": "C",
+     "en": "5 only"
+    },
+    {
+     "key": "D",
+     "en": "0, 1, 2, 3, 4"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The stop value is not included.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "In a Python for-else loop, the else block runs:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Never"
+    },
+    {
+     "key": "B",
+     "en": "Only when break is used"
+    },
+    {
+     "key": "C",
+     "en": "Always before the loop"
+    },
+    {
+     "key": "D",
+     "en": "When the loop finishes without a break"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A break skips the else block.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Which list method returns a new sorted list without changing the original?",
+   "options": [
+    {
+     "key": "A",
+     "en": "sorted()"
+    },
+    {
+     "key": "B",
+     "en": "reverse()"
+    },
+    {
+     "key": "C",
+     "en": "sort()"
+    },
+    {
+     "key": "D",
+     "en": "append()"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "list.sort() changes the list in place.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Which list method removes and returns the last item by default?",
+   "options": [
+    {
+     "key": "A",
+     "en": "insert()"
+    },
+    {
+     "key": "B",
+     "en": "clear()"
+    },
+    {
+     "key": "C",
+     "en": "pop()"
+    },
+    {
+     "key": "D",
+     "en": "remove()"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "pop(i) removes the item at index i.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Who developed Java and in which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Guido van Rossum at CWI"
+    },
+    {
+     "key": "B",
+     "en": "Dennis Ritchie at Bell Labs"
+    },
+    {
+     "key": "C",
+     "en": "James Gosling at Sun Microsystems"
+    },
+    {
+     "key": "D",
+     "en": "Bjarne Stroustrup at AT&T"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Java was released in 1995.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Java was originally named:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Coffee"
+    },
+    {
+     "key": "B",
+     "en": "Maple"
+    },
+    {
+     "key": "C",
+     "en": "Oak"
+    },
+    {
+     "key": "D",
+     "en": "Pine"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It was renamed Java before release.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "WORA in Java stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Write Once, Run Alone"
+    },
+    {
+     "key": "B",
+     "en": "Write Once, Run Anywhere"
+    },
+    {
+     "key": "C",
+     "en": "Work Once, Read Always"
+    },
+    {
+     "key": "D",
+     "en": "Web Object Resource Access"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Java bytecode runs on any system with a JVM.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which command compiles a Java source file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "jar"
+    },
+    {
+     "key": "B",
+     "en": "java"
+    },
+    {
+     "key": "C",
+     "en": "javac"
+    },
+    {
+     "key": "D",
+     "en": "javadoc"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "javac produces .class bytecode.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Java source code is first converted into:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Machine code only"
+    },
+    {
+     "key": "B",
+     "en": "Bytecode"
+    },
+    {
+     "key": "C",
+     "en": "HTML"
+    },
+    {
+     "key": "D",
+     "en": "Assembly"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The JVM then runs the bytecode.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "How many primitive data types does Java have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "6"
+    },
+    {
+     "key": "C",
+     "en": "8"
+    },
+    {
+     "key": "D",
+     "en": "10"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "boolean, char, byte, short, int, long, float and double.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "The size of an int in Java is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "8 bytes"
+    },
+    {
+     "key": "B",
+     "en": "4 bytes"
+    },
+    {
+     "key": "C",
+     "en": "1 byte"
+    },
+    {
+     "key": "D",
+     "en": "2 bytes"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "short is 2 bytes and long is 8 bytes.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "The size of a char in Java is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "4 bytes"
+    },
+    {
+     "key": "B",
+     "en": "2 bytes"
+    },
+    {
+     "key": "C",
+     "en": "8 bytes"
+    },
+    {
+     "key": "D",
+     "en": "1 byte"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Java chars use Unicode.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "The range of the byte data type in Java is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "-256 to 255"
+    },
+    {
+     "key": "B",
+     "en": "0 to 255"
+    },
+    {
+     "key": "C",
+     "en": "-32,768 to 32,767"
+    },
+    {
+     "key": "D",
+     "en": "-128 to 127"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A byte is 8 bits and signed.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which Java data types should not be used for exact currency values?",
+   "options": [
+    {
+     "key": "A",
+     "en": "boolean"
+    },
+    {
+     "key": "B",
+     "en": "int and long"
+    },
+    {
+     "key": "C",
+     "en": "float and double"
+    },
+    {
+     "key": "D",
+     "en": "char"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Floating-point numbers cannot represent all decimals exactly.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 3
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which Java class is commonly used to read input from the keyboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keyboard"
+    },
+    {
+     "key": "B",
+     "en": "Scanner"
+    },
+    {
+     "key": "C",
+     "en": "Printer"
+    },
+    {
+     "key": "D",
+     "en": "Reader only"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Scanner is in the java.util package.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "How do you find the length of an array 'a' in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "a.size()"
+    },
+    {
+     "key": "B",
+     "en": "a.length()"
+    },
+    {
+     "key": "C",
+     "en": "len(a)"
+    },
+    {
+     "key": "D",
+     "en": "a.length"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "length is a property of arrays; length() is for strings.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which of these is NOT a pillar of object-oriented programming?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compilation"
+    },
+    {
+     "key": "B",
+     "en": "Polymorphism"
+    },
+    {
+     "key": "C",
+     "en": "Encapsulation"
+    },
+    {
+     "key": "D",
+     "en": "Inheritance"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The pillars are abstraction, encapsulation, inheritance and polymorphism.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which access specifier makes a member visible only inside its own class?",
+   "options": [
+    {
+     "key": "A",
+     "en": "protected"
+    },
+    {
+     "key": "B",
+     "en": "public"
+    },
+    {
+     "key": "C",
+     "en": "private"
+    },
+    {
+     "key": "D",
+     "en": "default"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Private members cannot be accessed from outside the class.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which access specifier allows access from anywhere?",
+   "options": [
+    {
+     "key": "A",
+     "en": "private"
+    },
+    {
+     "key": "B",
+     "en": "public"
+    },
+    {
+     "key": "C",
+     "en": "protected"
+    },
+    {
+     "key": "D",
+     "en": "default"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Public has the widest access.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Method overloading means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Two classes with one name"
+    },
+    {
+     "key": "B",
+     "en": "Same method name with different parameters in the same class"
+    },
+    {
+     "key": "C",
+     "en": "Same name and parameters in a subclass"
+    },
+    {
+     "key": "D",
+     "en": "A method with no body"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Overriding is the subclass redefining a method.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Method overriding requires:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only static methods"
+    },
+    {
+     "key": "B",
+     "en": "Inheritance (an IS-A relationship)"
+    },
+    {
+     "key": "C",
+     "en": "No classes"
+    },
+    {
+     "key": "D",
+     "en": "Different method names"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The subclass gives its own version.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which keyword is used for inheritance in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "implements only"
+    },
+    {
+     "key": "B",
+     "en": "extends"
+    },
+    {
+     "key": "C",
+     "en": "inherits"
+    },
+    {
+     "key": "D",
+     "en": "super class"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A subclass extends a superclass.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Multiple inheritance of classes in Java is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Allowed only for static methods"
+    },
+    {
+     "key": "B",
+     "en": "Allowed"
+    },
+    {
+     "key": "C",
+     "en": "Not allowed"
+    },
+    {
+     "key": "D",
+     "en": "Allowed in the same package only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Interfaces give a way to achieve it.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "An abstract method:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Has no body"
+    },
+    {
+     "key": "B",
+     "en": "Must be private"
+    },
+    {
+     "key": "C",
+     "en": "Is always static"
+    },
+    {
+     "key": "D",
+     "en": "Cannot be inherited"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A class with an abstract method must be abstract.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "A static method is called using:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The class name"
+    },
+    {
+     "key": "B",
+     "en": "Only the new keyword"
+    },
+    {
+     "key": "C",
+     "en": "The package name"
+    },
+    {
+     "key": "D",
+     "en": "Only an object"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Static members belong to the class.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "A class in Java is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A blueprint that takes no memory until an object is created"
+    },
+    {
+     "key": "B",
+     "en": "A kind of variable only"
+    },
+    {
+     "key": "C",
+     "en": "A running object"
+    },
+    {
+     "key": "D",
+     "en": "A package"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Memory is allocated when an object is created.",
+   "marks": 1,
+   "negative_marks": 0.25,
+   "difficulty": 2
+  }
+ ]
+}
