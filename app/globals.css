@@ -997,3 +997,4 @@ tbody tr:hover td { background: #f7faff; }
 .lb-scroll table { min-width: 1020px; }
 .lb-scroll td .badge { max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
 @media (max-width: 640px) { .lb-scroll table { min-width: 0; } .lb-scroll td .badge { max-width: 60vw; } }
+.lb-scroll td[data-label="Student"] { white-space: nowrap; }
