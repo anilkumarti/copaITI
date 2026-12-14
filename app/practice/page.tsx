@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
 import { focusPapers, getFocus } from '@/lib/focus';
+import Icon from '@/components/Icon';
 
 type Subject = { id: string; track: string; name_en: string; slug: string };
 
@@ -65,7 +66,7 @@ export default async function PracticePage() {
               <div key={s.id} style={{ marginBottom: 16 }}>
                 <Link href={`/practice/${s.id}`} className="tile" style={{ maxWidth: 520 }}>
                   <span className="tile-top">
-                    <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true">{subjectStyle(s.slug).icon}</span>
+                    <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
                     <span className="badge exam">Studying</span>
                   </span>
                   <span className="name">{s.name_en}</span>
@@ -100,7 +101,7 @@ export default async function PracticePage() {
               return (
               <Link key={s.id} href={`/practice/${s.id}`} className="tile" style={n === 0 ? { opacity: 0.6 } : undefined}>
                 <span className="tile-top">
-                  <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true">{subjectStyle(s.slug).icon}</span>
+                  <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
                   <span className={`badge ${g.badge}`}>{g.track === 'trade' ? 'Trade' : 'Non-trade'}</span>
                 </span>
                 <span className="name">{s.name_en}</span>

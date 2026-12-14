@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { CoachAction, CoachOutput, CoachView } from '@/lib/coach';
 import { startMistakesAttempt } from '@/app/actions';
+import Icon from '@/components/Icon';
 
 const TONE: Record<string, string> = { risk: 'bad', watch: 'open', good: 'ok' };
 const TONE_LABEL: Record<string, string> = { risk: 'Fix', watch: 'Watch', good: 'Strong' };
@@ -65,7 +66,7 @@ export default function CoachReport({
         <div className="coach-cover">
           <div className="coach-cover-top"><b>Papers done</b><span>{view.coverage.done} of {view.coverage.total}</span></div>
           <div className="coach-bar"><span style={{ width: `${Math.max(2, view.coverage.pct)}%` }} /></div>
-          {view.plan && <div className="muted coach-plan">📅 {view.plan}</div>}
+          {view.plan && <div className="muted coach-plan"><Icon name="calendar" size={15} /> {view.plan}</div>}
         </div>
       )}
       <div className="coach-findings">
@@ -91,7 +92,7 @@ export default function CoachReport({
       )}
       <h3 className="coach-sub">Focus today</h3>
       <div className="coach-actions">{report.focus_today.map(action)}</div>
-      {report.tip && <div className="coach-tip">💡 {report.tip}</div>}
+      {report.tip && <div className="coach-tip"><Icon name="bulb" size={16} /> {report.tip}</div>}
       {guest && (
         <p className="muted" style={{ margin: '12px 0 0', fontSize: '0.85rem' }}>
           <Link href="/signup" onClick={onNavigate}>Sign up</Link> to get a personal AI coach report that updates as you practise.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 import { createClient } from '@/lib/supabase/server';
 
 type Row = {
@@ -24,7 +25,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
   const list = (rows ?? []) as Row[];
   const min = period === 'week' ? 10 : 20;
   const meRow = list.find((r) => r.is_me);
-  const medal = (r: number) => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r);
+  const medal = (r: number) => (r <= 3 ? <span className={`rank-medal m${r}`}>{r}</span> : r);
   const totalAnswered = list.reduce((a, r) => a + r.answered, 0);
   const totalCorrect = list.reduce((a, r) => a + r.correct, 0);
   const avgAcc = totalAnswered ? Math.round((100 * totalCorrect) / totalAnswered) : 0;
@@ -76,7 +77,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                   <div><b>{r.tests}</b><small>tests</small></div>
                   <div><b>{r.best_pct == null ? '–' : `${r.best_pct}%`}</b><small>best test</small></div>
                   <div><b>{r.days_active}</b><small>active days</small></div>
-                  <div><b>{r.streak > 0 ? `🔥 ${r.streak}` : '–'}</b><small>streak</small></div>
+                  <div><b>{r.streak > 0 ? <span className="streak-inline"><Icon name="flame" size={14} filled /> {r.streak}</span> : '–'}</b><small>streak</small></div>
                 </div>
                 {(r.strongest || r.weakest) && (
                   <div className="lb-tags">
@@ -107,7 +108,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                     <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : '–'}</td>
                     <td data-label="Avg time">{r.avg_sec ? `${r.avg_sec}s` : '–'}</td>
                     <td data-label="Active days">{r.days_active}</td>
-                    <td data-label="Streak">{r.streak > 0 ? `🔥 ${r.streak}` : '–'}</td>
+                    <td data-label="Streak">{r.streak > 0 ? <span className="streak-inline"><Icon name="flame" size={14} filled /> {r.streak}</span> : '–'}</td>
                     <td data-label="Last active">{ago(r.last_active)}</td>
                   </tr>
                 ))}

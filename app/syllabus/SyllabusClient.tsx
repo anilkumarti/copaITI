@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, useTransition } from 'react';
 import { startAttempt } from '@/app/actions';
 import { addStudyMinutes, markRevised, resetSyllabus, saveTopicNote, setSubtopicStatus, setTopicStatus, timerAction } from './actions';
 import { fmtMin, IMPORTANCE_LABEL, pct, totals, VERIFY_MIN_ACCURACY, VERIFY_MIN_ATTEMPTED, type Status, type Syllabus, type SubjectView, type TopicView } from '@/lib/syllabus';
+import Icon from '@/components/Icon';
 
 type Filter = 'all' | 'not_started' | 'in_progress' | 'done' | 'revise' | 'high';
 type Track = 'all' | 'trade' | 'non_trade';
@@ -138,7 +139,7 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
                 <NoteBox key={t.id + t.note} topic={t} onSave={(v) => run(() => saveTopicNote(t.id, v))} pending={pending} />
                 {t.nextReviseAt && (
                   <div className="syl-revise">
-                    🔁 {t.reviseDue ? 'Time to revise this topic.' : `Next revision: ${new Date(t.nextReviseAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.`}
+                    <Icon name="repeat" size={15} /> {t.reviseDue ? 'Time to revise this topic.' : `Next revision: ${new Date(t.nextReviseAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.`}
                     {t.reviseDue && <button type="button" className="btn secondary" disabled={pending} onClick={() => run(() => markRevised(t.id))}>Mark revised</button>}
                   </div>
                 )}

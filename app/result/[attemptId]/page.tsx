@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
+import Celebrate from '@/components/Celebrate';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
@@ -30,7 +32,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day')
+    .select('id, mode, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at')
     .eq('id', params.attemptId)
     .maybeSingle();
   if (!attempt) notFound();
@@ -67,8 +69,27 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   }
   const revise = [...reviseMap.values()].sort((a, b) => b.n - a.n).slice(0, 6);
 
+  const reviseEl = revise.length > 0 && (
+        <div className="card">
+          <div className="card-head"><h2>Revise these topics</h2><span className="hint">Read the notes, then retry</span></div>
+          <div className="revise-list">
+            {revise.map((t) => (
+              <Link key={t.id} href={`/notes/topic/${t.id}`} className="revise-item">
+                <b>{t.name}</b><small>{t.n} missed · Read notes →</small>
+              </Link>
+            ))}
+          </div>
+        </div>
+      );
+  const shareEl = attempt.max_score != null && Number(attempt.max_score) > 0 && (
+        <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
+      );
+  const goodScore = Number(attempt.accuracy ?? 0) >= 70 || !!attempt.daily_day;
+  const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
+
   return (
     <>
+      {fresh && (attempt.daily_day ? <Celebrate id={`daily-${attempt.id}`} message="Daily challenge done!" /> : Number(attempt.accuracy ?? 0) >= 80 && (attempt.correct ?? 0) + (attempt.incorrect ?? 0) >= 10 ? <Celebrate id={`result-${attempt.id}`} message="Great score!" /> : null)}
       <div className="page-head">
         <div>
           <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
@@ -133,22 +154,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         </div>
       </div>
 
-      {revise.length > 0 && (
-        <div className="card">
-          <div className="card-head"><h2>Revise these topics</h2><span className="hint">Read the notes, then retry</span></div>
-          <div className="revise-list">
-            {revise.map((t) => (
-              <Link key={t.id} href={`/notes/topic/${t.id}`} className="revise-item">
-                <b>{t.name}</b><small>{t.n} missed · Read notes →</small>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {attempt.max_score != null && Number(attempt.max_score) > 0 && (
-        <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
-      )}
+      {goodScore ? <>{shareEl}{reviseEl}</> : <>{reviseEl}{shareEl}</>}
 
       {attempt.incorrect > 0 && (
         <form action={startMistakesAttempt} className="sticky-retry">
@@ -189,7 +195,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
             {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
             {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
             {state !== 'right' && topicOf.get(r.question_no) && (
-              <div style={{ marginTop: 8 }}><Link href={`/notes/topic/${topicOf.get(r.question_no)}`}>📖 Read notes: {r.topic_name_en}</Link></div>
+              <div style={{ marginTop: 8 }}><Link href={`/notes/topic/${topicOf.get(r.question_no)}`}><Icon name="book" size={16} /> Read notes: {r.topic_name_en}</Link></div>
             )}
             {state === 'wrong' && !isGuest && <ExplainMistake attemptId={attempt.id} questionNo={r.question_no} />}
           </div>

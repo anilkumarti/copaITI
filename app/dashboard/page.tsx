@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import Celebrate from '@/components/Celebrate';
 import { WeekStrip, ReadinessCard, RankCard, SubjectBars, readiness } from './Extras';
 import { focusPapers, getFocus } from '@/lib/focus';
 import DailyCard, { type DailyStatus } from './DailyCard';
 import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
+import Icon from '@/components/Icon';
 
 type Attempt = {
   id: string;
@@ -168,7 +170,7 @@ export default async function DashboardPage(props: { searchParams: Promise<{ err
   }));
 
   return (
-    <>
+    <div className="dash">
       <div className="page-head">
         <div>
           <h1>{greetingNow()}, {name}</h1>
@@ -184,7 +186,7 @@ export default async function DashboardPage(props: { searchParams: Promise<{ err
       {searchParams.error && <div className="notice error" role="alert">{searchParams.error}</div>}
 
       {(announcements ?? []).map((a) => (
-        <div key={a.id} className="notice announce" role="status">📣 {a.message}</div>
+        <div key={a.id} className="notice announce" role="status"><Icon name="megaphone" size={16} /> {a.message}</div>
       ))}
 
       {isGuest && (
@@ -195,6 +197,9 @@ export default async function DashboardPage(props: { searchParams: Promise<{ err
       )}
 
       {more?.open_attempt && more.open_attempt.answered > 0 && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={focusNext ?? more.next_paper} />}
+
+      {more && more.today_answered >= (more.daily_goal ?? 20) && <Celebrate id={`goal-${new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })}`} message="Daily goal reached. Great work!" />}
+      {(() => { const cur = more?.streak?.current ?? 0; const m = [100, 50, 30, 14, 7, 3].find((n) => cur >= n); return m ? <Celebrate id={`streak-${m}`} message={`${m}-day streak!`} /> : null; })()}
 
       <DailyCard d={(dailyData as DailyStatus) ?? null} />
 
@@ -350,6 +355,6 @@ export default async function DashboardPage(props: { searchParams: Promise<{ err
         )}
       </div>
       </details>
-    </>
+    </div>
   );
 }

@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } from '../actions';
 import { getFocus } from '@/lib/focus';
 import { subjectStyle } from '@/lib/subjectStyle';
+import Icon from '@/components/Icon';
 
 export default async function ProfilePage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
@@ -85,7 +86,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             {((subjData ?? []) as { id: string; name_en: string; slug: string; track: string }[]).map((sj) => (
               <label key={sj.id} className="fp-chip fp-check">
                 <input type="checkbox" name="subject" value={sj.id} defaultChecked={focus.subjects.includes(sj.id)} />
-                <span aria-hidden="true">{subjectStyle(sj.slug).icon}</span>
+                <Icon name={subjectStyle(sj.slug).icon} size={18} />
                 <span>{sj.name_en}</span>
               </label>
             ))}

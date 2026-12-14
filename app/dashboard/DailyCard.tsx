@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { startDaily } from '../actions';
+import Icon from '@/components/Icon';
 
 export type DailyStatus = {
   day: string; attempt_id: string | null; status: string | null; score: number | null; max: number | null;
@@ -17,7 +18,7 @@ export default function DailyCard({ d }: { d: DailyStatus }) {
         <div className="eyebrow">Daily challenge</div>
         <h2 style={{ margin: '2px 0 4px' }}>{done ? `Done: ${d.correct ?? 0} of ${d.total} correct` : started ? 'Finish today’s 10 questions' : 'Today’s 10 questions'}</h2>
         <div className="muted" style={{ fontSize: '0.9rem' }}>
-          {d.streak > 0 ? `🔥 ${d.streak}-day daily streak` : 'Start a daily streak'}
+          {d.streak > 0 ? <><Icon name="flame" size={16} filled /> {d.streak}-day daily streak</> : 'Start a daily streak'}
           {d.done_today > 0 && <> · {d.done_today} {d.done_today === 1 ? 'student has' : 'students have'} finished today</>}
         </div>
       </div>

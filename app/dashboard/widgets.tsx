@@ -3,6 +3,7 @@ import type React from 'react';
 import SubmitButton from '@/components/SubmitButton';
 import { levelName } from '@/lib/papers';
 import { setDailyGoal, startMistakesAttempt } from '../actions';
+import Icon from '@/components/Icon';
 
 export type More = {
   today_answered: number;
@@ -207,7 +208,7 @@ export function Badges({ list }: { list: Badge[] }) {
       <div className="badges">
         {list.map((b) => (
           <div key={b.id} className={`badge-tile${b.earned ? ' on' : ''}`} title={b.hint}>
-            <span className="badge-icon" aria-hidden="true">{b.earned ? '★' : '☆'}</span>
+            <span className="badge-icon" aria-hidden="true"><Icon name="star" size={22} filled={b.earned} /></span>
             <b>{b.name}</b>
             <span className="muted">{b.hint}</span>
           </div>

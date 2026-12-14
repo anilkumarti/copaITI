@@ -4,6 +4,7 @@ import SiteFooter from '@/components/SiteFooter';
 import { CoachProvider } from '@/components/coach/CoachProvider';
 import SiteHeader from '@/components/SiteHeader';
 import PwaRegister from '@/components/PwaRegister';
+import PullToRefresh from '@/components/PullToRefresh';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
@@ -48,11 +49,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <a href="#main" className="skip-link">Skip to content</a>
         <CoachProvider enabled={!!account}>
           <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
           <PwaRegister signedIn={!!account} />
+          <PullToRefresh />
           {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
-          <main className="container">{children}</main>
+          <main id="main" tabIndex={-1} className="container">{children}</main>
           <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} />
         </CoachProvider>
       </body>

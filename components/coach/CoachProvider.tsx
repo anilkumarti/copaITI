@@ -7,6 +7,7 @@ import { generateCoach, loadCoach, type CoachPayload } from '@/app/coach/actions
 import { LoaderBlock } from '../Loader';
 import Modal from '../Modal';
 import CoachReport from './CoachReport';
+import Icon from '@/components/Icon';
 
 type CoachApi = { open: () => void; close: () => void; isOpen: boolean };
 const CoachContext = createContext<CoachApi | null>(null);
@@ -115,7 +116,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           open={isOpen}
           onClose={close}
           size="lg"
-          title={<>{data?.source === 'ai' ? '✨ AI coach' : 'Your coach'}{data?.updatedLabel && <span className="coach-updated"> · updated {data.updatedLabel}</span>}</>}
+          title={<>{data?.source === 'ai' ? <><Icon name="sparkle" size={18} /> AI coach</> : 'Your coach'}{data?.updatedLabel && <span className="coach-updated"> · updated {data.updatedLabel}</span>}</>}
           footer={<button type="button" className="btn secondary" onClick={close}>Close</button>}
         >
           {loading || (!data && !failed) ? (
@@ -149,7 +150,7 @@ export function CoachButton({ className = 'coach-pill', label = 'Coach' }: { cla
   const { open } = useCoach();
   return (
     <button type="button" className={className} onClick={open} aria-haspopup="dialog" aria-label={label}>
-      <span aria-hidden="true">✨</span>
+      <Icon name="sparkle" size={16} />
       <span className="coach-label">{label}</span>
     </button>
   );

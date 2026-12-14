@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 import { notFound } from 'next/navigation';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
@@ -60,7 +61,7 @@ export default async function NotePage(
       <div className="card note-actions">
         <form action={toggleHelpful}>
           <input type="hidden" name="id" value={note.id} />
-          <SubmitButton className={`btn ${mine ? '' : 'secondary'}`} pendingText="…">{mine ? '👍 Marked helpful' : '👍 Helpful'} ({likes ?? 0})</SubmitButton>
+          <SubmitButton className={`btn ${mine ? '' : 'secondary'}`} pendingText="…">{mine ? <><Icon name="thumb" size={16} /> Marked helpful</> : <><Icon name="thumb" size={16} /> Helpful</>} ({likes ?? 0})</SubmitButton>
         </form>
         {isGuest && <span className="muted">Sign up to mark notes helpful or report them.</span>}
         {(isOwner || isAdmin) && (

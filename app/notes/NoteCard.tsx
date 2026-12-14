@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatDate } from '@/lib/format';
 import { noteLevel, type NoteRow } from '@/lib/notes';
+import Icon from '@/components/Icon';
 
 export default function NoteCard({ n, showTopic = false }: { n: NoteRow; showTopic?: boolean }) {
   return (
@@ -14,8 +15,8 @@ export default function NoteCard({ n, showTopic = false }: { n: NoteRow; showTop
       {showTopic && <div className="muted" style={{ fontSize: '0.84rem' }}>{n.subject_name} › {n.topic_name}</div>}
       <p className="note-snippet">{n.snippet.replace(/[#*|]/g, '').replace(/\s+/g, ' ').trim()}</p>
       <div className="note-foot">
-        <span>{n.official ? '🛡 ' : ''}{n.author_name}</span>
-        <span>{formatDate(n.updated_at)}{n.likes > 0 && <> · 👍 {n.likes}</>}</span>
+        <span>{n.official && <Icon name="shield" size={14} />} {n.author_name}</span>
+        <span>{formatDate(n.updated_at)}{n.likes > 0 && <> · <Icon name="thumb" size={14} /> {n.likes}</>}</span>
       </div>
     </Link>
   );

@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/browser';
+import Icon from '@/components/Icon';
 
 type Streak = { day: string; current: number; best: number };
 
@@ -61,7 +62,7 @@ export default function StreakBadge() {
   return (
     <>
       <span className={`streak-badge${pop ? ' pop' : ''}`} title={label} aria-label={label}>
-        <span aria-hidden="true">🔥</span> {streak.current}
+        <Icon name="flame" size={16} filled /> {streak.current}
       </span>
       {toast && (
         <div className="streak-toast" role="status">

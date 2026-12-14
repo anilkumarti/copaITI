@@ -21,8 +21,10 @@ export default function ShareCard({ score, total, streak, daily }: { score: numb
   return (
     <div className="card share-card">
       <div className="card-head"><h2>Share your score</h2></div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={img} alt={`Score card: ${score} out of ${total}`} width={220} height={220} style={{ borderRadius: 14, maxWidth: '100%', height: 'auto' }} />
+      <div className="share-preview">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt={`Score card: ${score} out of ${total}`} width={300} height={300} loading="lazy" decoding="async" />
+      </div>
       <div className="share-actions">
         {typeof navigator !== 'undefined' && 'share' in navigator && <button className="btn" type="button" onClick={nativeShare}>Share</button>}
         <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${site}`)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>

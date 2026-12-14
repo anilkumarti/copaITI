@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { explainMistake, type Explanation } from './explainActions';
+import Icon from '@/components/Icon';
 
 export default function ExplainMistake({ attemptId, questionNo }: { attemptId: string; questionNo: number }) {
   const [pending, start] = useTransition();
@@ -11,9 +12,9 @@ export default function ExplainMistake({ attemptId, questionNo }: { attemptId: s
   if (exp) {
     return (
       <div className="ai-explain">
-        <div className="ai-explain-label">✨ Why you got this wrong</div>
+        <div className="ai-explain-label"><Icon name="sparkle" size={16} /> Why you got this wrong</div>
         <p>{exp.why}</p>
-        {exp.remember && <p className="ai-remember">💡 {exp.remember}</p>}
+        {exp.remember && <p className="ai-remember"><Icon name="bulb" size={16} /> {exp.remember}</p>}
       </div>
     );
   }
@@ -32,7 +33,7 @@ export default function ExplainMistake({ attemptId, questionNo }: { attemptId: s
           })
         }
       >
-        {pending ? 'Thinking…' : '✨ Why did I get this wrong?'}
+        {pending ? 'Thinking…' : <><Icon name="sparkle" size={16} /> Why did I get this wrong?</>}
       </button>
       {error && <div className="muted" style={{ marginTop: 6, fontSize: '0.86rem' }}>{error}</div>}
     </div>

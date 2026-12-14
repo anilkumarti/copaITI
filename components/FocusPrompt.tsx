@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { usePathname } from 'next/navigation';
 import { saveFocus, skipFocus } from '@/app/actions';
+import Icon from '@/components/Icon';
 
 export type PromptSubject = { id: string; name: string; track: string; icon: string };
 
@@ -48,7 +49,7 @@ export default function FocusPrompt({ subjects, current }: { subjects: PromptSub
                   const on = sel.includes(s.id);
                   return (
                     <button key={s.id} type="button" className={`fp-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggle(s.id)} disabled={!on && sel.length >= 3}>
-                      <span aria-hidden="true">{s.icon}</span>
+                      <Icon name={s.icon} size={18} />
                       <span>{s.name}</span>
                     </button>
                   );

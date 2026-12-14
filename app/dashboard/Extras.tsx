@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { istToday } from './widgets';
+import Icon from '@/components/Icon';
 
 // Seven dots, oldest to today, filled when the student practised that day.
 export function WeekStrip({ days, streak }: { days: string[]; streak: number }) {
@@ -15,7 +16,7 @@ export function WeekStrip({ days, streak }: { days: string[]; streak: number }) 
   return (
     <div className="week-strip" aria-label={`Practised ${active} of the last 7 days`}>
       <div className="ws-top">
-        <span className="ws-streak">🔥 {streak} {streak === 1 ? 'day' : 'days'} streak</span>
+        <span className="ws-streak"><Icon name="flame" size={18} filled /> {streak} {streak === 1 ? 'day' : 'days'} streak</span>
         <span className="muted">{active} of 7 days this week</span>
       </div>
       <div className="ws-dots">
