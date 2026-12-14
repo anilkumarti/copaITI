@@ -61,6 +61,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         {list.length === 0 ? (
           <div className="empty" style={{ marginTop: 14 }}>No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}.</div>
         ) : (
+          <>
           <div className="lb-cards">
             {list.map((r) => (
               <div key={r.rank + r.name} className={`lb-card${r.is_me ? ' me' : ''}`}>
@@ -113,6 +114,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </>
