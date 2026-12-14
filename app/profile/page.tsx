@@ -3,7 +3,9 @@ import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
-import { changePassword, deleteAccount, signOut, updateProfile } from '../actions';
+import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } from '../actions';
+import { getFocus } from '@/lib/focus';
+import { subjectStyle } from '@/lib/subjectStyle';
 
 export default async function ProfilePage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
@@ -11,9 +13,11 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const [{ data: profile }, { data: stats }] = await Promise.all([
+  const [{ data: profile }, { data: stats }, { data: subjData }, focus] = await Promise.all([
     supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user!.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
+    supabase.from('subjects').select('id, name_en, slug, track').order('track').order('sort_order'),
+    getFocus(supabase, user!.id),
   ]);
   const isGuest = !!user?.is_anonymous;
   const isAdmin = profile?.role === 'admin';
@@ -70,6 +74,30 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             <input name="target_date" type="date" defaultValue={profile?.target_date ?? ''} />
           </label>
           <div><SubmitButton pendingText="Saving…">Save changes</SubmitButton></div>
+        </form>
+      </div>
+
+      <div className="card" id="focus">
+        <div className="card-head"><h2>Currently studying</h2><span className="hint">Up to 3 subjects</span></div>
+        <form action={updateFocus} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
+          <p className="muted" style={{ margin: 0 }}>Papers, weak topics and the daily challenge for these subjects show first.</p>
+          <div className="fp-chips">
+            {((subjData ?? []) as { id: string; name_en: string; slug: string; track: string }[]).map((sj) => (
+              <label key={sj.id} className="fp-chip fp-check">
+                <input type="checkbox" name="subject" value={sj.id} defaultChecked={focus.subjects.includes(sj.id)} />
+                <span aria-hidden="true">{subjectStyle(sj.slug).icon}</span>
+                <span>{sj.name_en}</span>
+              </label>
+            ))}
+          </div>
+          <label className="field">
+            How often should we ask?
+            <select name="mode" defaultValue={focus.mode}>
+              <option value="ask">Ask me once a day when I open the site</option>
+              <option value="keep">Keep my choice, don’t ask</option>
+            </select>
+          </label>
+          <div><SubmitButton pendingText="Saving…">Save focus subjects</SubmitButton></div>
         </form>
       </div>
 

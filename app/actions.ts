@@ -217,3 +217,53 @@ export async function startDaily() {
   const { data: a } = await supabase.from('attempts').select('status').eq('id', id as string).maybeSingle();
   redirect(a?.status === 'submitted' ? `/result/${id}` : `/test/${id}`);
 }
+
+// ---- What am I studying ----
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const istToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+async function validSubjects(ids: string[]) {
+  const supabase = createClient();
+  const wanted = [...new Set(ids.filter((i) => UUID.test(i)))].slice(0, 3);
+  if (!wanted.length) return [];
+  const { data } = await supabase.from('subjects').select('id').in('id', wanted);
+  const ok = new Set((data ?? []).map((s) => s.id as string));
+  return wanted.filter((i) => ok.has(i));
+}
+
+// From the daily prompt: save the choice (optionally "keep it, don't ask again").
+export async function saveFocus(ids: string[], keep: boolean) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false };
+  const subjects = await validSubjects(Array.isArray(ids) ? ids.map(String) : []);
+  const patch: Record<string, unknown> = { focus_subjects: subjects, focus_asked_on: istToday() };
+  if (subjects.length) patch.focus_mode = keep ? 'keep' : 'ask';
+  const { error } = await supabase.from('profiles').update(patch).eq('id', user.id);
+  revalidatePath('/', 'layout');
+  return { ok: !error };
+}
+
+// "Skip for today": counts as asked, keeps whatever was chosen before.
+export async function skipFocus() {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false };
+  await supabase.from('profiles').update({ focus_asked_on: istToday() }).eq('id', user.id);
+  revalidatePath('/', 'layout');
+  return { ok: true };
+}
+
+// From the profile page.
+export async function updateFocus(formData: FormData) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+  const subjects = await validSubjects(formData.getAll('subject').map(String));
+  if (formData.getAll('subject').length > 3) back('/profile', 'error', 'Pick up to 3 subjects');
+  const mode = formData.get('mode') === 'keep' ? 'keep' : 'ask';
+  const { error } = await supabase.from('profiles').update({ focus_subjects: subjects, focus_mode: mode, focus_asked_on: istToday() }).eq('id', user.id);
+  if (error) back('/profile', 'error', 'Could not save your focus subjects');
+  revalidatePath('/', 'layout');
+  back('/profile', 'ok', subjects.length ? 'Focus subjects saved' : 'Focus cleared');
+}

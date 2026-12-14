@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
+import { focusPapers, getFocus } from '@/lib/focus';
 
 type Subject = { id: string; track: string; name_en: string; slug: string };
 
@@ -12,6 +13,10 @@ export default async function PracticePage() {
     .order('track')
     .order('sort_order');
   const subjects = (data ?? []) as Subject[];
+  const { data: { user } } = await supabase.auth.getUser();
+  const focus = user ? await getFocus(supabase, user.id) : { subjects: [], mode: 'ask' as const, askedOn: null };
+  const focusSubjects = focus.subjects.map((id) => subjects.find((s) => s.id === id)).filter(Boolean) as Subject[];
+  const fPapers = await focusPapers(supabase, focus.subjects);
 
   // Papers per subject. A mixed paper counts under every subject it has questions in.
   const { data: counts } = await supabase.rpc('paper_batch_counts');
@@ -47,6 +52,41 @@ export default async function PracticePage() {
           <div className="sub">Choose a subject, then a topic or a full subject test.</div>
         </div>
       </div>
+
+      {focusSubjects.length > 0 && (
+        <section className="focus-block">
+          <div className="card-head" style={{ marginBottom: 12 }}>
+            <h2>Your focus</h2>
+            <Link href="/profile#focus" className="hint">Change</Link>
+          </div>
+          {focusSubjects.map((s) => {
+            const papers = fPapers.filter((p) => p.subject_id === s.id);
+            return (
+              <div key={s.id} style={{ marginBottom: 16 }}>
+                <Link href={`/practice/${s.id}`} className="tile" style={{ maxWidth: 520 }}>
+                  <span className="tile-top">
+                    <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true">{subjectStyle(s.slug).icon}</span>
+                    <span className="badge exam">Studying</span>
+                  </span>
+                  <span className="name">{s.name_en}</span>
+                  <span className="arrow meta" style={{ marginTop: 'auto' }}>Open all topics →</span>
+                </Link>
+                {papers.length > 0 && (
+                  <div className="focus-papers">
+                    {papers.slice(0, 5).map((p) => (
+                      <Link key={p.id} href={`/practice/paper/${p.id}`} className="focus-paper">
+                        <span>{p.title}</span>
+                        <small>{p.tried ? 'Tried · retry' : 'New'} →</small>
+                      </Link>
+                    ))}
+                    {papers.length > 5 && <Link href={`/practice/${s.id}`} className="topic-link">See all {papers.length} papers →</Link>}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       {groups.map((g) => (
         <section key={g.track} style={{ marginBottom: 28 }}>

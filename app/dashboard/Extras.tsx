@@ -41,7 +41,7 @@ export function readiness(answered: number, correct: number, seen: number, avail
   return { score: Math.round(0.5 * acc + 0.3 * cov + 0.2 * recent), acc: Math.round(acc), cov: Math.round(cov), recent: Math.round(recent) };
 }
 
-export function ReadinessCard({ r, answered }: { r: ReturnType<typeof readiness>; answered: number }) {
+export function ReadinessCard({ r, answered, focus }: { r: ReturnType<typeof readiness>; answered: number; focus?: { names: string; score: number } | null }) {
   if (!r) {
     return (
       <div className="card readiness">
@@ -63,6 +63,7 @@ export function ReadinessCard({ r, answered }: { r: ReturnType<typeof readiness>
         </div>
       </div>
       <span className={`bar ${tone}`} aria-hidden="true"><span style={{ width: `${r.score}%` }} /></span>
+      {focus && <div className="muted rd-parts" style={{ marginTop: 10 }}>For your focus ({focus.names}): <b>{focus.score}%</b></div>}
     </div>
   );
 }

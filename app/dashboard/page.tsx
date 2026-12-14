@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { formatDateTime, greetingNow } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { WeekStrip, ReadinessCard, RankCard, SubjectBars, readiness } from './Extras';
+import { focusPapers, getFocus } from '@/lib/focus';
 import DailyCard, { type DailyStatus } from './DailyCard';
 import { Badges, Calendar, CountdownCard, GoalCard, LevelsAndSpeed, NextStepCard, TrendChart, WeekChart, WeakTopics, WEAK_BELOW, WEAK_MIN, type Badge, type More, type WeakTopic } from './widgets';
 
@@ -65,9 +66,13 @@ export default async function DashboardPage() {
     supabase.rpc('leaderboard_public', { p_period: 'week' }),
   ]);
 
+  const focus = await getFocus(supabase, user!.id);
+  const fPapers = await focusPapers(supabase, focus.subjects);
+
   const ins: Insights = (insightData as Insights | null) ?? { tests: 0, time_sec: 0, answered: 0, correct: 0, topics: [], trend: [], papers_total: 0, papers_done: 0 };
   const subjects = (subjectData ?? []) as Subject[];
   const recent = (attempts ?? []) as Attempt[];
+  const focusNames = subjects.filter((x) => focus.subjects.includes(x.id)).map((x) => x.name_en);
   const totalsRow = Array.isArray(totalsData) ? totalsData[0] : totalsData;
   const community = totalsRow as { questions_answered: number; learners: number; tests_taken: number } | null;
 
@@ -98,7 +103,9 @@ export default async function DashboardPage() {
     .filter((g) => g.topics.length > 0);
 
   const flagged = ins.topics.filter((t) => t.attempted >= MIN_FOR_FLAG);
-  const weakList = (weakData ?? []) as WeakTopic[];
+  const weakList = ((weakData ?? []) as WeakTopic[]).sort((a, b) => Number(focus.subjects.includes(b.subject_id)) - Number(focus.subjects.includes(a.subject_id)));
+  const focusPaper = fPapers.find((p) => !p.tried) ?? null;
+  const focusNext = focusPaper ? { id: focusPaper.id, title: focusPaper.title, reason: `New paper in ${subjects.find((x) => x.id === focusPaper.subject_id)?.name_en ?? 'your focus subject'}` } : null;
   const strongest = flagged.length ? flagged.reduce((a, b) => (b.correct / b.attempted > a.correct / a.attempted ? b : a)) : null;
   const weakest = flagged.length > 1 ? flagged.reduce((a, b) => (b.correct / b.attempted < a.correct / a.attempted ? b : a)) : null;
 
@@ -108,7 +115,9 @@ export default async function DashboardPage() {
   const subjectBars = bySubject
     .filter((g) => g.attempted > 0)
     .map((g) => ({ id: g.subject.id, name: g.subject.name_en, pct: pct(g.correct, g.attempted), attempted: g.attempted, seen: g.seen, available: g.available }))
-    .sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0));
+    .sort((a, b) => Number(focus.subjects.includes(b.id)) - Number(focus.subjects.includes(a.id)) || (a.pct ?? 0) - (b.pct ?? 0));
+  const fTopics = ins.topics.filter((t) => focus.subjects.includes(t.subject_id));
+  const focusReady = focus.subjects.length ? readiness(fTopics.reduce((a, t) => a + t.attempted, 0), fTopics.reduce((a, t) => a + t.correct, 0), fTopics.reduce((a, t) => a + t.seen, 0), fTopics.reduce((a, t) => a + t.available, 0), []) : null;
 
   const isGuest = !!user?.is_anonymous;
 
@@ -166,6 +175,9 @@ export default async function DashboardPage() {
         </div>
         <Link href="/practice" className="btn">Start practising</Link>
       </div>
+      <div className="focus-chip">
+        {focusNames.length > 0 ? <>Studying: <b>{focusNames.join(', ')}</b> · <Link href="/profile#focus">Change</Link></> : <Link href="/profile#focus">Choose what you are studying</Link>}
+      </div>
       {more && <WeekStrip days={more.practice_days} streak={more.streak?.current ?? 0} />}
 
       {(announcements ?? []).map((a) => (
@@ -179,11 +191,11 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {more?.open_attempt && more.open_attempt.answered > 0 && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
+      {more?.open_attempt && more.open_attempt.answered > 0 && <NextStepCard open={more.open_attempt} mistakes={more.mistakes} weak={weakList[0]} next={focusNext ?? more.next_paper} />}
 
       <DailyCard d={(dailyData as DailyStatus) ?? null} />
 
-      {more && !(more.open_attempt && more.open_attempt.answered > 0) && <NextStepCard open={null} mistakes={more.mistakes} weak={weakList[0]} next={more.next_paper} />}
+      {more && !(more.open_attempt && more.open_attempt.answered > 0) && <NextStepCard open={null} mistakes={more.mistakes} weak={weakList[0]} next={focusNext ?? more.next_paper} />}
 
       {more && (
         <div className="duo">
@@ -192,7 +204,7 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      <ReadinessCard r={ready} answered={ins.answered} />
+      <ReadinessCard r={ready} answered={ins.answered} focus={focusReady && focusNames.length ? { names: focusNames.join(', '), score: focusReady.score } : null} />
 
       <div className="grid stats4">
         <div className="card stat success">

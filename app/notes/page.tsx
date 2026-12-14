@@ -1,3 +1,4 @@
+import { getFocus } from '@/lib/focus';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { NOTE_LEVELS, withCopa, type NoteRow } from '@/lib/notes';
@@ -27,7 +28,10 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
     supabase.rpc('list_notes', { p_limit: 500 }),
   ]);
 
-  const subjects = ((subjectData ?? []) as unknown as SubjectRow[]).filter((s) => s.topics.length > 0);
+  const focusIds = user ? (await getFocus(supabase, user.id)).subjects : [];
+  const subjects = ((subjectData ?? []) as unknown as SubjectRow[])
+    .filter((s) => s.topics.length > 0)
+    .sort((a, b) => Number(focusIds.includes(b.id)) - Number(focusIds.includes(a.id)));
   const results = (filtered ?? []) as NoteRow[];
   const everything = (all ?? []) as NoteRow[];
   const counts = new Map<string, { admin: number; community: number }>();
