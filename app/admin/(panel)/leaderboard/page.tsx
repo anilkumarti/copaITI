@@ -8,7 +8,16 @@ type SP = { range?: string; track?: string; guests?: string; admins?: string; q?
 export default async function LeaderboardPage(props: { searchParams: Promise<SP> }) {
   const searchParams = await props.searchParams;
   const f = parseFilters(searchParams);
-  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests, p_include_admins: f.admins });
+  const supabase = createClient();
+  const [{ data, error }, { data: everyone }, { data: nonAdmins }] = await Promise.all([
+    supabase.rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests, p_include_admins: f.admins }),
+    supabase.rpc('admin_leaderboard', { p_days: null, p_track: null, p_include_guests: true, p_include_admins: true }),
+    supabase.rpc('admin_leaderboard', { p_days: null, p_track: null, p_include_guests: true, p_include_admins: false }),
+  ]);
+  const adminCount = ((everyone ?? []) as unknown[]).length - ((nonAdmins ?? []) as unknown[]).length;
+  const people = (everyone ?? []) as (LbRow & { is_admin?: boolean })[];
+  const guestCount = people.filter((r) => r.is_guest).length;
+  const guestActive = people.filter((r) => r.is_guest && r.answered > 0).length;
   const all = ((data ?? []) as LbRow[]).filter((r) => !f.q || r.name.toLowerCase().includes(f.q) || r.email.toLowerCase().includes(f.q));
   const ranked = all.filter((r) => r.answered >= MIN_RANKED).sort((a, b) => (b.accuracy ?? 0) - (a.accuracy ?? 0) || b.answered - a.answered);
   const few = all.filter((r) => r.answered > 0 && r.answered < MIN_RANKED).sort((a, b) => b.answered - a.answered);
@@ -62,8 +71,8 @@ export default async function LeaderboardPage(props: { searchParams: Promise<SP>
           {chip('Trade', f.track === 'trade', qs({ track: 'trade' }))}
           {chip('Non-trade', f.track === 'non_trade', qs({ track: 'non_trade' }))}
           <span className="chip-gap" />
-          {chip(f.guests ? 'Guests shown' : 'Guests hidden', f.guests, qs({ guests: f.guests ? undefined : '1' }))}
-          {chip(f.admins ? 'Admins shown' : 'Admins hidden', f.admins, qs({ admins: f.admins ? undefined : '1' }))}
+          {chip(f.guests ? 'Guests shown' : `Guests hidden (${guestCount}${guestActive ? `, ${guestActive} active` : ''})`, f.guests, qs({ guests: f.guests ? undefined : '1' }))}
+          {chip(f.admins ? 'Admins shown' : `Admins hidden (${adminCount})`, f.admins, qs({ admins: f.admins ? undefined : '1' }))}
         </div>
         <form method="get" className="lb-search">
           <input type="search" name="q" defaultValue={searchParams.q ?? ''} placeholder="Search name or email" aria-label="Search students" />
