@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: Request) {
   const sp = Object.fromEntries(new URL(req.url).searchParams);
   const f = parseFilters(sp);
-  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests });
+  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests, p_include_admins: f.admins });
   if (error) return new Response('Admin only', { status: 403 });
   const rows = (data ?? []) as LbRow[];
   const head = ['Name', 'Email', 'Questions answered', 'Correct', 'Accuracy %', 'Tests', 'Best score %', 'Avg sec per question', 'Streak', 'Days active', 'Last active'];

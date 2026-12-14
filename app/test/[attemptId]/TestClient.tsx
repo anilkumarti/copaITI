@@ -48,6 +48,7 @@ export default function TestClient(props: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSubmit, setShowSubmit] = useState(false);
+  const [showLeave, setShowLeave] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
   const offsetRef = useRef(Date.parse(serverNow) - Date.now());
@@ -285,7 +286,10 @@ export default function TestClient(props: Props) {
   return (
     <div className="cbt">
       <div className="cbt-head">
-        <div>
+        <button type="button" className="cbt-back" onClick={() => setShowLeave(true)} aria-label="Leave test" title="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
+        </button>
+        <div style={{ flex: 1 }}>
           <div className="title">{examLabel}</div>
           <div className="sub">{mode === 'exam' ? 'Exam mode' : 'Practice mode (untimed)'}</div>
         </div>
@@ -435,6 +439,19 @@ export default function TestClient(props: Props) {
           </div>
         </aside>
       </div>
+
+      {showLeave && (
+        <div className="cbt-modal-bg" role="dialog" aria-modal="true" aria-label="Leave test">
+          <div className="cbt-modal">
+            <h3>Leave this test?</h3>
+            <p>{mode === 'exam' ? 'Your answers are saved, but the timer keeps running. You can resume from the dashboard until time runs out.' : 'Your answers are saved. You can resume this test from the dashboard.'}</p>
+            <div className="row">
+              <button className="cbt-btn" onClick={() => setShowLeave(false)}>Stay</button>
+              <button className="cbt-btn primary" onClick={() => router.push('/dashboard')}>Leave</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showSubmit && (
         <div className="cbt-modal-bg" role="dialog" aria-modal="true">

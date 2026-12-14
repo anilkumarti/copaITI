@@ -3,11 +3,11 @@ import { formatDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { MIN_RANKED, daysAgo, parseFilters, type LbRow } from '@/lib/leaderboard';
 
-type SP = { range?: string; track?: string; guests?: string; q?: string; quiet?: string };
+type SP = { range?: string; track?: string; guests?: string; admins?: string; q?: string; quiet?: string };
 
 export default async function LeaderboardPage({ searchParams }: { searchParams: SP }) {
   const f = parseFilters(searchParams);
-  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests });
+  const { data, error } = await createClient().rpc('admin_leaderboard', { p_days: f.days, p_track: f.track, p_include_guests: f.guests, p_include_admins: f.admins });
   const all = ((data ?? []) as LbRow[]).filter((r) => !f.q || r.name.toLowerCase().includes(f.q) || r.email.toLowerCase().includes(f.q));
   const ranked = all.filter((r) => r.answered >= MIN_RANKED).sort((a, b) => (b.accuracy ?? 0) - (a.accuracy ?? 0) || b.answered - a.answered);
   const few = all.filter((r) => r.answered > 0 && r.answered < MIN_RANKED).sort((a, b) => b.answered - a.answered);
@@ -16,7 +16,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
   const quiet = all.filter((r) => r.answered > 0 && (daysAgo(r.last_active) ?? 999) >= f.quiet).sort((a, b) => (daysAgo(a.last_active) ?? 999) - (daysAgo(b.last_active) ?? 999));
   const qs = (over: Partial<SP>) => {
     const p = new URLSearchParams();
-    const m = { range: searchParams.range, track: searchParams.track, guests: searchParams.guests, q: searchParams.q, ...over };
+    const m = { range: searchParams.range, track: searchParams.track, guests: searchParams.guests, admins: searchParams.admins, q: searchParams.q, ...over };
     for (const [k, v] of Object.entries(m)) if (v) p.set(k, v);
     const s = p.toString();
     return s ? `?${s}` : '';
@@ -61,13 +61,15 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
           {chip('Trade', f.track === 'trade', qs({ track: 'trade' }))}
           {chip('Non-trade', f.track === 'non_trade', qs({ track: 'non_trade' }))}
           <span className="chip-gap" />
-          {chip(f.guests ? 'Guests included' : 'Guests hidden', f.guests, qs({ guests: f.guests ? undefined : '1' }))}
+          {chip(f.guests ? 'Guests shown' : 'Guests hidden', f.guests, qs({ guests: f.guests ? undefined : '1' }))}
+          {chip(f.admins ? 'Admins shown' : 'Admins hidden', f.admins, qs({ admins: f.admins ? undefined : '1' }))}
         </div>
         <form method="get" className="lb-search">
           <input type="search" name="q" defaultValue={searchParams.q ?? ''} placeholder="Search name or email" aria-label="Search students" />
           {searchParams.range && <input type="hidden" name="range" value={searchParams.range} />}
           {searchParams.track && <input type="hidden" name="track" value={searchParams.track} />}
           {searchParams.guests && <input type="hidden" name="guests" value={searchParams.guests} />}
+          {searchParams.admins && <input type="hidden" name="admins" value={searchParams.admins} />}
           <button className="btn secondary" type="submit">Search</button>
         </form>
       </div>
@@ -103,7 +105,12 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
         )}
       </div>
 
-      {none.length > 0 && <div className="muted" style={{ margin: '8px 4px 24px' }}>{none.length} {none.length === 1 ? 'student has' : 'students have'} not answered any question in this view.</div>}
+      {all.length === none.length && (
+        <div className="notice info">
+          Nobody in this view has answered a question yet. Admin accounts{f.admins ? '' : ' (including yours)'} and guest sessions are {f.admins && f.guests ? 'shown' : 'hidden by default'}. Use the <b>Admins hidden</b> or <b>Guests hidden</b> buttons above to include them.
+        </div>
+      )}
+      {none.length > 0 && all.length !== none.length && <div className="muted" style={{ margin: '8px 4px 24px' }}>{none.length} {none.length === 1 ? 'student has' : 'students have'} no answers in this view yet.</div>}
     </>
   );
 }
