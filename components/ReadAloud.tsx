@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
-import { hasDevanagari, splitChunks } from '@/lib/speech';
+import { hasDevanagari, isGoodVoice, prepareForSpeech, splitChunks, voiceScore } from '@/lib/speech';
 
 // Read Aloud with the browser's own speech engine (window.speechSynthesis). Free, nothing is sent anywhere.
 // segments: the text of each section. labels: a name for each (shown while reading).
@@ -26,7 +26,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
   const [seg, setSeg] = useState(-1);
 
   // Everything the speaker needs is read through refs so callbacks always see the latest values.
-  const chunks = useMemo(() => segments.flatMap((t, seg) => splitChunks(t).map((text) => ({ seg, text }))), [segments]);
+  const chunks = useMemo(() => segments.flatMap((t, seg) => splitChunks(prepareForSpeech(t)).map((text) => ({ seg, text }))), [segments]);
   const segStart = useMemo(() => {
     const m = new Map<number, number>();
     chunks.forEach((c, i) => { if (!m.has(c.seg)) m.set(c.seg, i); });
@@ -56,7 +56,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
     setSupported(ok);
     if (!ok) return;
     const synth = window.speechSynthesis;
-    const load = () => setVoices(synth.getVoices().filter((v) => /^(en|hi)/i.test(v.lang)).sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name)));
+    const load = () => setVoices(synth.getVoices().filter((v) => /^(en|hi)/i.test(v.lang)).sort((a, b) => a.lang.slice(0, 2).localeCompare(b.lang.slice(0, 2)) || voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name)));
     load();
     synth.addEventListener('voiceschanged', load);
     try {
@@ -80,9 +80,9 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
     const list = voicesRef.current;
     const chosen = list.find((v) => v.voiceURI === voiceRef.current);
     if (chosen && chosen.lang.toLowerCase().startsWith(lang)) return { voice: chosen, lang: chosen.lang };
-    // Prefer an Indian voice (good for this exam's audience), then the device default, then any voice for the language.
+    // The most natural-sounding voice for that language (Indian accents slightly preferred).
     const same = list.filter((v) => v.lang.toLowerCase().startsWith(lang));
-    const other = same.find((v) => /[-_]in$/i.test(v.lang)) ?? same.find((v) => v.default) ?? same[0];
+    const other = [...same].sort((a, b) => voiceScore(b) - voiceScore(a) || Number(b.default) - Number(a.default))[0];
     return { voice: other, lang: other?.lang ?? (lang === 'hi' ? 'hi-IN' : 'en-IN') };
   }, []);
 
@@ -99,7 +99,13 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
     u.lang = lang;
     u.rate = rateRef.current;
     // Events from an utterance we already replaced (pause, skip, speed change) are ignored by the generation check.
-    u.onend = () => { if (gen === genRef.current) speakFrom(i + 1); };
+    // A short breath between sections (headings, paragraphs, list items) sounds more natural than running on.
+    u.onend = () => {
+      if (gen !== genRef.current) return;
+      const gap = list[i + 1] && list[i + 1].seg !== list[i].seg ? 350 : 0;
+      if (!gap) speakFrom(i + 1);
+      else window.setTimeout(() => { if (gen === genRef.current) speakFrom(i + 1); }, gap);
+    };
     u.onerror = (e) => { if (gen === genRef.current && e.error !== 'interrupted' && e.error !== 'canceled') halt('idle'); };
     setSeg(list[i].seg);
     setState('playing');
@@ -190,6 +196,8 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
   if (supported === null || readable.length === 0) return null;
   if (!supported) return <div className="muted ra-off">Read aloud is not available in this browser.</div>;
 
+  const needsHindi = segments.some(hasDevanagari);
+  const noHindiVoice = voices.length > 0 && !voices.some((v) => /^hi/i.test(v.lang));
   const active = status !== 'idle';
   const at = readable.indexOf(seg);
   const label = seg >= 0 ? labels?.[seg] : undefined;
@@ -220,10 +228,12 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
           <summary>Voice</summary>
           <select value={voiceURI} onChange={(e) => changeVoice(e.target.value)} aria-label="Voice">
             <option value="">Automatic</option>
-            {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
+            {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{isGoodVoice(v) ? '★ ' : ''}{v.name} ({v.lang})</option>)}
           </select>
+          <p className="muted ra-hint">★ marks the most natural voices on this device. {voices.some(isGoodVoice) ? '' : 'Only basic voices were found; installing a better one in your phone or computer settings (Text-to-speech) improves the sound.'}</p>
         </details>
       )}
+      {needsHindi && noHindiVoice && <p className="muted ra-hint" style={{ flexBasis: '100%', margin: 0 }}>No Hindi voice found on this device, so Hindi text may be read poorly. Install one in Settings, under Language or Text-to-speech.</p>}
     </div>
   );
 }

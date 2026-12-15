@@ -1308,3 +1308,4 @@ main:focus { outline: none; }
   .ra-status { flex-basis: 100%; order: 9; }
 }
 @media (prefers-reduced-motion: reduce) { .note-body.reader .ra-block { transition: none; } }
+.ra-hint { font-size: .78rem; margin: 6px 0 0; }
