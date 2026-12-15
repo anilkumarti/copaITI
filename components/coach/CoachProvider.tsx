@@ -3,10 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { generateCoach, loadCoach, type CoachPayload } from '@/app/coach/actions';
+import { loadRevision, type Revision } from '@/app/coach/revision';
 import { LoaderBlock } from '../Loader';
 import Modal from '../Modal';
-import CoachReport from './CoachReport';
 import Icon from '@/components/Icon';
 
 type CoachApi = { open: () => void; close: () => void; isOpen: boolean };
@@ -20,83 +19,53 @@ export function useCoach(): CoachApi {
 }
 
 const AUTO_KEY = 'copa:coach:auto';
-const STALE_MS = 5 * 60 * 1000;
-// Pages where the coach must not pop up by itself.
+// Pages where the window must not pop up by itself.
 const NO_AUTO = ['/test/', '/admin', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/'];
 
+// The quick revision window: 5 exam-oriented lines about the topic the student is studying today.
 export function CoachProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   const pathname = usePathname();
   const [isOpen, setOpen] = useState(false);
-  const [data, setData] = useState<CoachPayload | null>(null);
+  const [data, setData] = useState<Revision | null>(null);
   const [loading, setLoading] = useState(false);
-  const [updating, setUpdating] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [aiNote, setAiNote] = useState<string | null>(null);
-  const fetchedAt = useRef(0);
-  const refreshTried = useRef(false);
+  const loadedDay = useRef('');
 
-  const fetchData = useCallback(async (): Promise<CoachPayload | null> => {
+  const fetchData = useCallback(async () => {
+    setLoading(true);
     try {
-      // Do not leave the window loading forever if the server is slow or the network drops.
-      const payload = await Promise.race([
-        loadCoach(),
-        new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('timeout')), 12000)),
-      ]);
-      fetchedAt.current = Date.now();
-      setData(payload);
+      const r = await Promise.race([loadRevision(), new Promise<never>((_, rej) => window.setTimeout(() => rej(new Error('timeout')), 25000))]);
+      setData(r);
       setFailed(false);
-      return payload;
+      loadedDay.current = new Date().toDateString();
+      return r;
     } catch {
       setFailed(true);
       return null;
+    } finally {
+      setLoading(false);
     }
   }, []);
 
   const open = useCallback(() => {
     if (!enabled) return;
     setOpen(true);
-    if (Date.now() - fetchedAt.current < STALE_MS && data) return;
-    setLoading(true);
-    void fetchData().then(async (payload) => {
-      setLoading(false);
-      // Ask for a fresher AI report in the background, once per page load.
-      if (payload?.shouldRefresh && !refreshTried.current) {
-        refreshTried.current = true;
-        setUpdating(true);
-        const res = await generateCoach().catch(() => null);
-        if (res?.status === 'updated') await fetchData();
-        else if (res?.status === 'unavailable' && res.reason) setAiNote(res.reason);
-        setUpdating(false);
-      }
-    });
+    if (data && loadedDay.current === new Date().toDateString()) return;
+    void fetchData();
   }, [enabled, data, fetchData]);
-
-  const retry = useCallback(() => {
-    setFailed(false);
-    setLoading(true);
-    void fetchData().then(() => setLoading(false));
-  }, [fetchData]);
 
   const close = useCallback(() => setOpen(false), []);
 
-  // Open once per browser session, a moment after the site loads, if the student has enough practice for a report.
+  // Open once per browser session, a moment after the site loads.
   useEffect(() => {
     if (!enabled || NO_AUTO.some((p) => pathname.startsWith(p))) return;
     if (window.sessionStorage.getItem(AUTO_KEY)) return;
     window.sessionStorage.setItem(AUTO_KEY, '1');
     let cancelled = false;
     const t = window.setTimeout(async () => {
-      const payload = await fetchData();
-      if (cancelled || !payload || payload.status !== 'ready') return;
+      if (cancelled) return;
       setOpen(true);
-      if (payload.shouldRefresh && !refreshTried.current) {
-        refreshTried.current = true;
-        setUpdating(true);
-        const res = await generateCoach().catch(() => null);
-        if (res?.status === 'updated') await fetchData();
-        else if (res?.status === 'unavailable' && res.reason) setAiNote(res.reason);
-        setUpdating(false);
-      }
+      await fetchData();
     }, 900);
     return () => {
       cancelled = true;
@@ -116,28 +85,37 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
           open={isOpen}
           onClose={close}
           size="lg"
-          title={<>{data?.source === 'ai' ? <><Icon name="sparkle" size={18} /> AI coach</> : 'Your coach'}{data?.updatedLabel && <span className="coach-updated"> · updated {data.updatedLabel}</span>}</>}
+          title={<><Icon name="bulb" size={18} /> Quick revision</>}
           footer={<button type="button" className="btn secondary" onClick={close}>Close</button>}
         >
           {loading || (!data && !failed) ? (
-            <LoaderBlock text="Reading your practice…" minHeight={200} />
-          ) : failed || !data ? (
+            <LoaderBlock text="Picking today's revision points…" minHeight={180} />
+          ) : failed ? (
             <div>
-              <p className="muted" style={{ marginTop: 0 }}>Could not load your coach right now.</p>
-              <button type="button" className="btn" onClick={retry}>Try again</button>
+              <p className="muted" style={{ marginTop: 0 }}>Could not load your revision points right now.</p>
+              <button type="button" className="btn" onClick={() => void fetchData()}>Try again</button>
             </div>
-          ) : data.status === 'locked' ? (
+          ) : !data ? (
             <div>
-              <p style={{ marginTop: 0 }}><b>Your coach unlocks after 10 answered questions.</b></p>
-              <p className="muted">You have answered {data.answered} so far. It then spots your weak topics, how you are pacing and guessing, and gives you a plan for the day.</p>
+              <p style={{ marginTop: 0 }}><b>No revision points yet.</b></p>
+              <p className="muted">Pick what you are studying on your profile, or start a practice paper.</p>
               <Link href="/practice" className="btn" onClick={close}>Start practising</Link>
             </div>
           ) : (
-            <>
-              {updating && <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 10 }}>Updating your report…</div>}
-              {!updating && aiNote && <div className="muted" style={{ fontSize: '0.78rem', marginBottom: 10 }}>AI update unavailable right now ({aiNote.slice(0, 120)}). Showing the standard report.</div>}
-              {data.report && <CoachReport report={data.report} view={data.view} guest={data.guest} paperByTopic={data.paperByTopic} topicName={data.topicName} onNavigate={close} />}
-            </>
+            <div className="rev">
+              <div className="rev-head">
+                <span className="rev-subject">{data.subject}</span>
+                <b className="rev-topic">{data.topic}</b>
+              </div>
+              <ul className="rev-list">
+                {data.lines.map((l, i) => <li key={i}>{l}</li>)}
+              </ul>
+              <div className="rev-actions">
+                <Link href={`/notes/topic/${data.topicId}`} className="btn secondary" onClick={close}>Read notes</Link>
+                <Link href="/practice" className="btn" onClick={close}>Practise this</Link>
+              </div>
+              <p className="muted rev-note">{data.source === 'ai' ? 'Written by AI for today. Check against your notes if unsure.' : 'From your topic notes.'}</p>
+            </div>
           )}
         </Modal>
       )}
@@ -145,12 +123,12 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
   );
 }
 
-// A ready-made button to open the coach. Drop it anywhere (navbar, dashboard, result page).
-export function CoachButton({ className = 'coach-pill', label = 'Coach' }: { className?: string; label?: string }) {
+// A ready-made button to open the revision window. Drop it anywhere (navbar, dashboard, result page).
+export function CoachButton({ className = 'coach-pill', label = 'Revise' }: { className?: string; label?: string }) {
   const { open } = useCoach();
   return (
     <button type="button" className={className} onClick={open} aria-haspopup="dialog" aria-label={label}>
-      <Icon name="sparkle" size={16} />
+      <Icon name="bulb" size={16} />
       <span className="coach-label">{label}</span>
     </button>
   );

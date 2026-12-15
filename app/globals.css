@@ -1241,3 +1241,11 @@ main:focus { outline: none; }
 .bank-stats b { font-size: 1.25rem; line-height: 1.2; }
 .bank-stats span { font-size: .75rem; color: var(--muted, #5b6577); }
 @media (max-width: 480px) { .bank-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* quick revision window */
+.rev-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.rev-subject { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #5b6577); }
+.rev-topic { font-size: 1.15rem; }
+.rev-list { margin: 0 0 14px; padding-left: 1.2rem; display: grid; gap: 10px; line-height: 1.45; }
+.rev-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rev-note { font-size: .78rem; margin: 12px 0 0; }
