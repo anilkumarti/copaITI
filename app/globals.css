@@ -1249,3 +1249,18 @@ main:focus { outline: none; }
 .rev-list { margin: 0 0 14px; padding-left: 1.2rem; display: grid; gap: 10px; line-height: 1.45; }
 .rev-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .rev-note { font-size: .78rem; margin: 12px 0 0; }
+
+/* phone top bar: keep every control on screen, evenly spaced */
+@media (max-width: 640px) {
+  .topbar-inner { gap: 8px; }
+  .topbar-inner:has(.back-btn) .brand-text { display: none; }
+  .topbar-right { margin-left: auto; flex: none; gap: 8px; align-items: center; }
+  .back-btn { margin-right: 0; }
+  .brand { gap: 8px; }
+  .streak-badge { padding: 3px 8px; }
+  .profile-chip { padding: 0; }
+}
+@media (max-width: 360px) {
+  .brand-text { display: none; }
+  .topbar-right { gap: 6px; }
+}
