@@ -7,6 +7,7 @@ import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } fr
 import { getFocus } from '@/lib/focus';
 import { subjectStyle } from '@/lib/subjectStyle';
 import Icon from '@/components/Icon';
+import ReminderSettings from '@/components/ReminderSettings';
 
 export default async function ProfilePage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
@@ -101,6 +102,8 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
           <div><SubmitButton pendingText="Saving…">Save focus subjects</SubmitButton></div>
         </form>
       </div>
+
+      <ReminderSettings />
 
       {!isGuest && (
         <div className="card">

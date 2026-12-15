@@ -3,6 +3,8 @@ import Link from 'next/link';
 const links = [
   { href: '/notes', title: 'Notes', sub: 'Concept notes by topic' },
   { href: '/flashcards', title: 'Flashcards', sub: 'Flip cards for quick revision' },
+  { href: '/saved', title: 'Saved questions', sub: 'Questions you starred to revise' },
+  { href: '/cheatsheet', title: 'Command cheat sheet', sub: 'DOS, Linux, SQL, Python, shortcuts' },
   { href: '/leaderboard', title: 'Leaderboard', sub: 'See where you rank' },
   { href: '/archive', title: 'Archive', sub: 'Completed papers and past tests' },
   { href: '/profile', title: 'Profile', sub: 'Name, exam date, password' },

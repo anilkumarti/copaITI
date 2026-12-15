@@ -6,6 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
 import ExplainMistake from './ExplainMistake';
 import ShareCard from './ShareCard';
+import StarButton from '@/components/StarButton';
+import ReadAloud from '@/components/ReadAloud';
 import SubmitButton from '@/components/SubmitButton';
 import { startMistakesAttempt } from '@/app/actions';
 
@@ -46,6 +48,17 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   // Topic ids per question, so each wrong answer can link to the notes for that topic.
   const { data: topicRows } = await supabase.from('attempt_questions').select('position, topic_id').eq('attempt_id', attempt.id);
   const topicOf = new Map(((topicRows ?? []) as { position: number; topic_id: string }[]).map((t) => [t.position, t.topic_id]));
+  // Question ids and the student's starred questions, for the Save buttons.
+  const { data: qidRows } = await supabase.from('attempt_questions').select('position, question_versions(question_id)').eq('attempt_id', attempt.id);
+  const qidOf = new Map(((qidRows ?? []) as unknown as { position: number; question_versions: { question_id: string } | null }[]).map((t) => [t.position, t.question_versions?.question_id ?? '']));
+  const { data: starRows } = isGuest ? { data: [] } : await supabase.from('question_bookmarks').select('question_id');
+  const starred = new Set(((starRows ?? []) as { question_id: string }[]).map((r) => r.question_id));
+  // What "Listen" reads for each question: the question, the right answer and the explanation.
+  const speech = items.map((r) => {
+    const right = r.options.find((o) => o.key === r.correct_key);
+    return `Question ${r.question_no}. ${r.stem_en}. The correct answer is option ${r.correct_key}: ${right?.en ?? ''}.${r.explanation_en ? ` ${r.explanation_en}` : ''}`;
+  });
+  const speechLabels = items.map((r) => `Question ${r.question_no}`);
   const { data: dailyData } = attempt.daily_day ? await supabase.rpc('daily_status') : { data: null };
   const streak = (dailyData as { streak?: number } | null)?.streak ?? 0;
 
@@ -167,12 +180,14 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
       {isGuest && attempt.incorrect > 0 && (
         <div className="notice info"><Link href="/signup">Sign up</Link> for free to get an AI explanation of every question you got wrong.</div>
       )}
-      {items.map((r) => {
+      <ReadAloud segments={speech} labels={speechLabels} containerId="review-reader" title="Listen to the explanations" sticky={false} />
+      <div id="review-reader">
+      {items.map((r, idx) => {
         const state = r.selected_key === null ? 'none' : r.is_correct ? 'right' : 'wrong';
         const label = state === 'right' ? 'Correct' : state === 'wrong' ? 'Incorrect' : 'Not answered';
         const badge = state === 'right' ? 'ok' : state === 'wrong' ? 'bad' : 'neutral';
         return (
-          <div className={`review ${state}`} key={r.question_no}>
+          <div className={`review ${state}`} key={r.question_no} data-ra={idx}>
             <div className="meta">
               <span>Question {r.question_no} · {r.topic_name_en}{aiSet.has(r.question_no) && <> <span className="badge neutral">AI-written</span></>}</span>
               <span className={`badge ${badge}`}>{label}</span>
@@ -193,6 +208,12 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
               })}
             </ul>
             {r.explanation_en && <div className="explain">{r.explanation_en}</div>}
+            <div className="review-tools">
+              <button type="button" className="star-btn" data-ra-play={idx} title="Listen to this question and its explanation"><Icon name="speaker" size={16} /> Listen</button>
+            {!isGuest && qidOf.get(r.question_no) && (
+              <span><StarButton questionId={qidOf.get(r.question_no)!} initial={starred.has(qidOf.get(r.question_no)!)} /></span>
+            )}
+            </div>
             {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
             {state !== 'right' && topicOf.get(r.question_no) && (
               <div style={{ marginTop: 8 }}><Link href={`/notes/topic/${topicOf.get(r.question_no)}`}><Icon name="book" size={16} /> Read notes: {r.topic_name_en}</Link></div>
@@ -201,6 +222,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           </div>
         );
       })}
+      </div>
       </details>
     </>
   );

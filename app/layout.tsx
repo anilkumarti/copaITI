@@ -4,6 +4,7 @@ import SiteFooter from '@/components/SiteFooter';
 import { CoachProvider } from '@/components/coach/CoachProvider';
 import SiteHeader from '@/components/SiteHeader';
 import PwaRegister from '@/components/PwaRegister';
+import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { subjectStyle } from '@/lib/subjectStyle';
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <CoachProvider enabled={!!account}>
           <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
           <PwaRegister signedIn={!!account} />
+          {account && <ReminderWatcher />}
           <PullToRefresh />
           {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
           <main id="main" tabIndex={-1} className="container">{children}</main>
