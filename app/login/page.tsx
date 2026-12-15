@@ -19,7 +19,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
           <h2>Prepare for the MP ITI Training Officer (COPA) exam</h2>
           <ul className="auth-points">
             <li><b>Topic-wise papers</b> and timed mock tests</li>
-            <li><b>An AI coach</b> that finds your weak topics and plans each day</li>
+            <li><b>Daily AI revision points</b> for the topic you are studying</li>
             <li><b>Mistake review</b> with a simple explanation of every wrong answer</li>
             <li><b>Free</b> to use, on phone or computer</li>
           </ul>

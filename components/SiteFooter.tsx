@@ -53,7 +53,7 @@ export default function SiteFooter({ signedIn = false, hasNav = false }: { signe
       <div className="foot-grid">
         <div className="foot-brand">
           <div className="foot-logo"><span className="brand-mark">CI</span> COPA ITI Prep</div>
-          <p>Free practice papers, mock tests and an AI coach for the MP ITI Training Officer (COPA) recruitment exam.</p>
+          <p>Free practice papers, mock tests and daily AI revision points for the MP ITI Training Officer (COPA) recruitment exam.</p>
         </div>
         <nav className="foot-col" aria-label="Footer">
           <h3>{signedIn ? 'Quick links' : 'Get started'}</h3>
