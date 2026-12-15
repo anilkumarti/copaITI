@@ -7,6 +7,7 @@ import { loadRevision, type Revision } from '@/app/coach/revision';
 import { LoaderBlock } from '../Loader';
 import Modal from '../Modal';
 import Icon from '@/components/Icon';
+import ReadAloud from '../ReadAloud';
 
 type CoachApi = { open: () => void; close: () => void; isOpen: boolean };
 const CoachContext = createContext<CoachApi | null>(null);
@@ -102,13 +103,14 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
               <Link href="/practice" className="btn" onClick={close}>Start practising</Link>
             </div>
           ) : (
-            <div className="rev">
-              <div className="rev-head">
+            <div className="rev" id="rev-reader">
+              <ReadAloud segments={[`${data.subject}. ${data.topic}.`, ...data.lines]} containerId="rev-reader" sticky={false} />
+              <div className="rev-head" data-ra="0">
                 <span className="rev-subject">{data.subject}</span>
                 <b className="rev-topic">{data.topic}</b>
               </div>
               <ul className="rev-list">
-                {data.lines.map((l, i) => <li key={i}>{l}</li>)}
+                {data.lines.map((l, i) => <li key={i} data-ra={i + 1}>{l}</li>)}
               </ul>
               <div className="rev-actions">
                 <Link href={`/flashcards/${data.topicId}`} className="btn secondary" onClick={close}>Flashcards</Link>

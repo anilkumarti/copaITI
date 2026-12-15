@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { speakable } from './speech';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
@@ -45,9 +46,12 @@ const showPipes = (t: string) => t.replace(/\u0001/g, '|');
 const cells = (line: string) => hidePipes(line.trim()).replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => showPipes(c.trim()));
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
-export function NoteBody({ text }: { text: string }) {
+// One parse feeds both the page and Read Aloud, so block number n on screen is speech[n].
+function parse(text: string): { out: ReactNode[]; speech: string[] } {
   const lines = repairCollapsedTables(unescape(text.replace(/\r/g, '')).split('\n'));
   const out: ReactNode[] = [];
+  const speech: string[] = [];
+  const add = (node: ReactNode, say: string) => { out.push(node); speech.push(speakable(say)); };
   let i = 0;
   let k = 0;
   while (i < lines.length) {
@@ -57,7 +61,7 @@ export function NoteBody({ text }: { text: string }) {
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       const level = h[1].length;
-      out.push(level <= 2 ? <h3 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>);
+      add(level <= 2 ? <h3 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
 
@@ -66,13 +70,14 @@ export function NoteBody({ text }: { text: string }) {
       i += 2;
       const rows: string[][] = [];
       while (i < lines.length && lines[i].includes('|') && lines[i].trim()) { rows.push(cells(lines[i])); i++; }
-      out.push(
+      add(
         <div key={k++} className="nb-table">
           <table>
             <thead><tr>{head.map((c, n) => <th key={n}>{inline(c, `th${n}`)}</th>)}</tr></thead>
             <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m}>{inline(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
           </table>
         </div>,
+        rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),
       );
       continue;
     }
@@ -80,20 +85,41 @@ export function NoteBody({ text }: { text: string }) {
     if (/^\s*[-*•]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*•]\s+/, '')); i++; }
-      out.push(<ul key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `li${n}`)}</li>)}</ul>);
+      add(<ul key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `li${n}`)}</li>)}</ul>, items.join('. '));
       continue;
     }
 
     if (/^\s*\d+[.)]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+[.)]\s+/, '')); i++; }
-      out.push(<ol key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `ol${n}`)}</li>)}</ol>);
+      add(<ol key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `ol${n}`)}</li>)}</ol>, items.map((t, n) => `${n + 1}. ${t}`).join('. '));
       continue;
     }
 
     const para: string[] = [];
     while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
-    out.push(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>);
+    add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
   }
-  return <div className="note-body">{out}</div>;
+  return { out, speech };
+}
+
+// The text to speak for each block of a note. Empty blocks are kept so numbering matches the page.
+export const noteSpeech = (text: string): string[] => parse(text).speech;
+
+// With reader on, every block gets a number (data-ra) and a small listen button, which Read Aloud picks up.
+export function NoteBody({ text, reader = false }: { text: string; reader?: boolean }) {
+  const { out } = parse(text);
+  if (!reader) return <div className="note-body">{out}</div>;
+  return (
+    <div className="note-body reader">
+      {out.map((node, i) => (
+        <div key={i} className="ra-block" data-ra={i}>
+          <button type="button" className="ra-para" data-ra-play={i} aria-label="Read this section aloud" title="Read this section aloud">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7" /></svg>
+          </button>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
 }

@@ -3,7 +3,8 @@ import Icon from '@/components/Icon';
 import { notFound } from 'next/navigation';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
-import { NoteBody } from '@/lib/noteMarkdown';
+import ReadAloud from '@/components/ReadAloud';
+import { NoteBody, noteSpeech } from '@/lib/noteMarkdown';
 import { noteLevel } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 import { deleteNote, reportNote, toggleHelpful } from '../actions';
@@ -54,8 +55,10 @@ export default async function NotePage(
       {searchParams.ok && <div className="notice ok">{searchParams.ok}</div>}
       {searchParams.error && <div className="notice error">{searchParams.error}</div>}
 
-      <div className="card">
-        <NoteBody text={note.body} />
+      <ReadAloud segments={noteSpeech(note.body)} containerId="note-reader" />
+
+      <div className="card" id="note-reader">
+        <NoteBody text={note.body} reader />
       </div>
 
       <div className="card note-actions">
