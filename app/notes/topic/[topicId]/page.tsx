@@ -30,7 +30,10 @@ export default async function TopicNotesPage(props: { params: Promise<{ topicId:
           <div className="muted" style={{ fontSize: '0.88rem' }}><Link href="/notes">Exam notes</Link> › {topic.subject}</div>
           <h1>{topic.name}</h1>
         </div>
-        {isGuest ? <Link href="/signup" className="btn">Sign up to write notes</Link> : <Link href={`/notes/new?topic=${topic.id}`} className="btn">Write a note</Link>}
+        <div className="rev-actions">
+          <Link href={`/flashcards/${topic.id}`} className="btn secondary">Flashcards</Link>
+          {isGuest ? <Link href="/signup" className="btn">Sign up to write notes</Link> : <Link href={`/notes/new?topic=${topic.id}`} className="btn">Write a note</Link>}
+        </div>
       </div>
 
       <div className="card">

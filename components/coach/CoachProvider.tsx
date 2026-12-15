@@ -111,6 +111,7 @@ export function CoachProvider({ enabled, children }: { enabled: boolean; childre
                 {data.lines.map((l, i) => <li key={i}>{l}</li>)}
               </ul>
               <div className="rev-actions">
+                <Link href={`/flashcards/${data.topicId}`} className="btn secondary" onClick={close}>Flashcards</Link>
                 <Link href={`/notes/topic/${data.topicId}`} className="btn secondary" onClick={close}>Read notes</Link>
                 <Link href="/practice" className="btn" onClick={close}>Practise this</Link>
               </div>
