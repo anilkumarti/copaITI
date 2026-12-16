@@ -28,10 +28,35 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];
 
+// Next.js 15 drops a client component from its page when webpack happens to number the component's module 0
+// (it tests `if (id)`), and the page then fails with "Could not find the module ... in the React Client Manifest".
+// The numbers depend on the folder path, so it can happen on Vercel and not locally. Give module 0 another number.
+const noModuleZero = {
+  apply(compiler) {
+    compiler.hooks.compilation.tap('NoModuleZero', (compilation) => {
+      compilation.hooks.optimizeModuleIds.tap('NoModuleZero', (modules) => {
+        const graph = compilation.chunkGraph;
+        const taken = new Set(Array.from(modules, (m) => graph.getModuleId(m)));
+        for (const m of modules) {
+          if (graph.getModuleId(m) !== 0) continue;
+          let id = 1;
+          while (taken.has(id)) id += 1;
+          graph.setModuleId(m, id);
+          taken.add(id);
+        }
+      });
+    });
+  },
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  webpack: (config, { dev }) => {
+    if (!dev) config.plugins.push(noModuleZero);
+    return config;
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
