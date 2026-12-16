@@ -40,13 +40,12 @@ Prepared 16 Dec 2026. Status key: [ ] note not written, [~] draft, [x] published
 - ai-tools (50 questions): AI is in CTS 3.0 (page 34) but not in the board's 13 items. Keep it, mark it low priority.
 
 ## Note checklist (app topics)
-- [ ] os-hardware: windows, dos, powershell, linux, hardware
+- [x] os-hardware: windows, dos, powershell, linux, hardware
 - [ ] computer-hardware: all 18 topics
 - [ ] word-ppt: word, presentations
 - [ ] spreadsheets: basic-formulas, advanced, power-query
 - [ ] mysql: queries, ddl-dml
-- [~] networking: osi-tcpip (sample draft in content/notes)
-- [ ] networking: devices, internet
+- [x] networking: osi-tcpip, devices, internet
 - [ ] html-css: html, css
 - [ ] javascript: basics (one note exists), dom
 - [ ] ecommerce: basics
