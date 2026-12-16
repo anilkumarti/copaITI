@@ -48,7 +48,10 @@ const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\
 
 // One parse feeds both the page and Read Aloud, so block number n on screen is speech[n].
 function parse(text: string): { out: ReactNode[]; speech: string[] } {
-  const lines = repairCollapsedTables(unescape(text.replace(/\r/g, '')).split('\n'));
+  // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
+  const fences: string[] = [];
+  const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
+  const lines = repairCollapsedTables(unescape(bare).split('\n'));
   const out: ReactNode[] = [];
   const speech: string[] = [];
   const add = (node: ReactNode, say: string) => { out.push(node); speech.push(speakable(say)); };
@@ -57,6 +60,12 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
+
+    const fence = line.match(/^\u0002(\d+)$/);
+    if (fence) {
+      add(<pre key={k++} className="nb-code"><code>{fences[Number(fence[1])]}</code></pre>, 'Code or diagram, shown on screen.');
+      i++; continue;
+    }
 
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
@@ -97,7 +106,7 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     }
 
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
     add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
   }
   return { out, speech };
