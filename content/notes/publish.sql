@@ -87,6 +87,166 @@ Weak prompt: "Write a letter." Better: "Write a short, polite leave application 
 
 ## Sources
 - DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('basic-computer', 'fundamentals', 'Basic computer fundamentals: exam notes', $n$## Concept explanation
+The general section asks **basic computer** questions: what a computer is, its parts and everyday software.
+
+```
+ Keyboard/Mouse -> CPU + Memory -> Monitor/Printer
+                      |
+                   Storage
+```
+
+## Important definitions
+- **Hardware**: parts you can touch. **Software**: programs.
+- **Operating system**: manages the computer.
+- **File**: named collection of data.
+- **Virus**: harmful program that copies itself.
+
+## Important facts for the exam
+| Full form | Term |
+| --- | --- |
+| Central Processing Unit | CPU |
+| Random Access Memory | RAM |
+| Read Only Memory | ROM |
+| Universal Serial Bus | USB |
+| Uninterruptible Power Supply | UPS |
+| Personal Computer | PC |
+
+- Extensions: .docx Word, .xlsx Excel, .pptx PowerPoint, .pdf PDF, .jpg image, .mp3 audio.
+
+## Comparisons and differences
+| System software | Application software |
+| --- | --- |
+| Windows, Linux | Word, browser |
+
+| Input | Output |
+| --- | --- |
+| Keyboard, mouse | Monitor, printer |
+
+## Practical example
+To keep a letter: type it in Word, press **Ctrl + S**, name it and choose a folder.
+
+## Important exam points
+- The CPU is called the brain of the computer.
+- A **GUI** uses icons and a mouse.
+- Shut down properly to avoid losing files.
+
+## Commonly confused
+- **RAM vs hard disk**: temporary versus permanent.
+- **Monitor vs CPU**: the screen is not the processor.
+
+## Quick revision
+1. CPU is the brain.
+2. RAM is temporary.
+3. OS is system software.
+4. Ctrl + S saves.
+5. Scan USB drives.
+
+## Practice questions
+**Q1 (Easy).** Which part is called the brain of the computer?
+- A) CPU  B) Keyboard  C) Monitor  D) UPS
+- **Answer: A.**
+
+**Q2 (Easy).** USB stands for:
+- A) Universal Storage Box  B) Universal Serial Bus  C) United System Board  D) User Serial Byte
+- **Answer: B.**
+
+**Q3 (Medium).** Which file extension usually holds audio?
+- A) .pptx  B) .jpg  C) .xlsx  D) .mp3
+- **Answer: D.**
+
+**Q4 (Medium).** Which is application software?
+- A) Web browser  B) Device driver  C) Linux kernel  D) BIOS firmware
+- **Answer: A.**
+
+**Q5 (Medium).** Which key combination saves a file in most programs?
+- A) Ctrl + P  B) Ctrl + Z  C) Ctrl + S  D) Alt + F4
+- **Answer: C.**
+
+**Q6 (Hard).** An unsaved letter is lost in a power cut because it was only in:
+- A) ROM  B) the hard disk  C) RAM  D) the printer
+- **Answer: C.**
+
+## Sources
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+    ('basic-computer', 'networks-web', 'Basic networks and web: exam notes', $n$## Concept explanation
+A **network** connects computers to share files, printers and the Internet. The **web** is the collection of pages you open in a browser.
+
+```
+ Your device -> router -> ISP -> Internet -> website
+```
+
+## Important definitions
+- **Internet**: worldwide network of networks.
+- **Website**: group of web pages. **Home page**: its first page.
+- **Email**: electronic mail.
+- **Wi-Fi**: wireless local network.
+
+## Important facts for the exam
+| Term | Full form |
+| --- | --- |
+| LAN | Local Area Network |
+| WAN | Wide Area Network |
+| WWW | World Wide Web |
+| URL | Uniform Resource Locator |
+| ISP | Internet Service Provider |
+| HTTP | HyperText Transfer Protocol |
+
+- An email address looks like name@domain.
+
+## Comparisons and differences
+| Browser | Search engine |
+| --- | --- |
+| Program that opens pages | Site that finds pages |
+| Chrome, Firefox | Google Search, Bing |
+
+## Practical example
+To send a photo by email: compose, enter the address, add a subject, attach the file and press Send.
+
+## Important exam points
+- Do not open unknown attachments.
+- Never share an OTP.
+- Sign out on shared computers.
+- **Bluetooth** links devices over short distances.
+
+## Commonly confused
+- **Internet vs intranet**: public versus private to an organisation.
+- **Attachment vs link**: a file sent along versus an address to open.
+
+## Quick revision
+1. LAN is local, WAN is wide.
+2. URL is a web address.
+3. Browser opens pages.
+4. Email has an @ sign.
+5. Log out on shared PCs.
+
+## Practice questions
+**Q1 (Easy).** URL stands for:
+- A) Uniform Resource Locator  B) User Routing Link  C) Unified Record List  D) Universal Read Line
+- **Answer: A.**
+
+**Q2 (Easy).** Which network covers only a building or lab?
+- A) MAN  B) LAN  C) Internet  D) WAN
+- **Answer: B.**
+
+**Q3 (Medium).** The first page that opens on a website is usually the:
+- A) search engine  B) footer  C) download page  D) home page
+- **Answer: D.**
+
+**Q4 (Medium).** A private network for one organisation using web technology is an:
+- A) extranet of the public  B) ISP  C) intranet  D) Internet backbone
+- **Answer: C.**
+
+**Q5 (Medium).** Which of these is an email address?
+- A) ravi@example.com  B) example/com  C) https://example.com  D) www.example.com
+- **Answer: A.**
+
+**Q6 (Hard).** Which is a wireless technology meant for very short range between devices?
+- A) Optical fibre  B) DSL  C) Ethernet  D) Bluetooth
+- **Answer: D.**
+
+## Sources
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
     ('cloud-sdlc', 'cloud', 'Cloud computing: exam notes', $n$## Concept explanation
 **Cloud computing** provides computing resources over the Internet, on demand, paid as you use them.
 
@@ -1972,6 +2132,197 @@ You order a book, pay by UPI and receive an order number. The seller confirms, p
 ## Sources
 - DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - NPCI: https://www.npci.org.in/$n$),
+    ('general-knowledge', 'india', 'India: polity, economy and science: exam notes', $n$## Concept explanation
+This topic covers India's **Constitution and polity**, the **economy**, and national **science** achievements.
+
+```
+ Legislature (Parliament) - Executive (President, PM, Council) - Judiciary (Supreme Court)
+```
+
+## Important definitions
+- **Constitution**: the supreme law.
+- **Fundamental Rights**: rights that courts enforce (Part III).
+- **Directive Principles**: guidance to the state (Part IV).
+- **GDP**: value of goods and services produced in a year.
+
+## Important facts for the exam
+| Fact | Detail |
+| --- | --- |
+| Constitution adopted | 26 November 1949 |
+| Came into force | 26 January 1950 |
+| Drafting Committee chairman | Dr B. R. Ambedkar |
+| First President | Dr Rajendra Prasad |
+| First Prime Minister | Jawaharlal Nehru |
+| RBI established | 1 April 1935 |
+| GST introduced | 1 July 2017 |
+| NITI Aayog formed | 1 January 2015 |
+
+| Article | Subject |
+| --- | --- |
+| 14 | Equality before law |
+| 17 | Abolition of untouchability |
+| 21 | Life and personal liberty |
+| 21A | Free education, ages 6 to 14 |
+| 32 | Constitutional remedies |
+| 51A | Fundamental Duties |
+| 324 | Election Commission |
+
+## Comparisons and differences
+| Lok Sabha | Rajya Sabha |
+| --- | --- |
+| Lower house, directly elected | Upper house, mostly elected by state assemblies |
+| Can be dissolved | Permanent; one third retire every 2 years |
+| Minimum age 25 | Minimum age 30 |
+
+| Fiscal policy | Monetary policy |
+| --- | --- |
+| Government: tax and spending | RBI: interest rates and money supply |
+
+## Practical example
+**Chandrayaan-3** landed near the Moon's south polar region on **23 August 2023**, now National Space Day. **Aditya-L1**, launched in September 2023, studies the Sun.
+
+## Important exam points
+- Voting age is **18** (61st Amendment).
+- The President's minimum age is **35**.
+- Dr Ambedkar called Article 32 the heart and soul of the Constitution.
+- ISRO's headquarters is in **Bengaluru**.
+
+## Commonly confused
+- **Adopted vs in force**: 1949 versus 1950.
+- **Rights vs Directive Principles**: enforceable versus guiding.
+
+## Quick revision
+1. Republic Day: 26 January 1950.
+2. Article 21: life and liberty.
+3. Article 32: remedies.
+4. RBI: 1935.
+5. GST: 2017.
+
+## Practice questions
+**Q1 (Easy).** The Constituent Assembly adopted the Constitution on:
+- A) 26 November 1949  B) 26 January 1950  C) 15 August 1947  D) 2 October 1949
+- **Answer: A.**
+
+**Q2 (Easy).** Which Article abolishes untouchability?
+- A) 32  B) 17  C) 21  D) 14
+- **Answer: B.**
+
+**Q3 (Medium).** The minimum age to be a member of the Rajya Sabha is:
+- A) 18 years  B) 35 years  C) 25 years  D) 30 years
+- **Answer: D.**
+
+**Q4 (Medium).** Monetary policy in India is managed by the:
+- A) Finance Commission  B) NITI Aayog  C) Reserve Bank of India  D) Election Commission
+- **Answer: C.**
+
+**Q5 (Medium).** Which mission was sent to study the Sun?
+- A) Mangalyaan  B) Gaganyaan  C) Aditya-L1  D) Chandrayaan-3
+- **Answer: C.**
+
+**Q6 (Hard).** The right to education for children aged 6 to 14 is in Article:
+- A) 21A  B) 51A  C) 45 only  D) 19
+- **Answer: A.**
+
+## Sources
+- Constitution of India (Legislative Department): https://legislative.gov.in/constitution-of-india/
+- Reserve Bank of India: https://www.rbi.org.in/
+- ISRO: https://www.isro.gov.in/
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+    ('general-knowledge', 'mp-history', 'Madhya Pradesh GK: exam notes', $n$## Concept explanation
+**Madhya Pradesh** lies in the centre of India and is often called the heart of India. The present state was formed on **1 November 1956**; **Chhattisgarh** was separated from it on **1 November 2000**.
+
+```
+ North: Gwalior-Chambal   East: Baghelkhand
+ Centre: Bhopal, Narmada valley
+ West: Malwa              South: Satpura ranges
+```
+
+## Important definitions
+- **Plateau**: raised flat land, such as the Malwa plateau.
+- **Tiger reserve**: protected area for tigers.
+- **World Heritage Site**: place listed by UNESCO.
+
+## Important facts for the exam
+| Item | Fact |
+| --- | --- |
+| Capital | Bhopal |
+| High Court | Jabalpur (benches at Indore and Gwalior) |
+| Area | about 3.08 lakh sq km, second after Rajasthan |
+| Districts | 55 |
+| Vidhan Sabha seats | 230 |
+| Lok Sabha / Rajya Sabha | 29 / 11 |
+| State animal | Barasingha |
+| State bird | Dudhraj (paradise flycatcher) |
+| State tree | Banyan |
+| Tiger reserves | 9 (Madhav, 2025, is the ninth) |
+
+- State flower: sources differ (**Palash** or white lily). Check the government notification.
+
+## Comparisons and differences
+| River | Origin | Note |
+| --- | --- | --- |
+| Narmada | Amarkantak | flows west |
+| Son | Amarkantak region | joins the Ganga |
+| Tapti | Multai | flows west |
+| Chambal | Janapav near Mhow | joins the Yamuna |
+
+| World Heritage Site | Known for |
+| --- | --- |
+| Khajuraho | temples |
+| Sanchi | Buddhist stupa |
+| Bhimbetka | rock shelter paintings |
+
+## Practical example
+Remember the three UNESCO sites as **KSB**: Khajuraho, Sanchi, Bhimbetka.
+
+## Important exam points
+- **Dhupgarh** at Pachmarhi is the highest peak.
+- **Ujjain** hosts the Simhastha (Kumbh) on the Kshipra.
+- **Ladli Laxmi** (2007) supports girl children; **Ladli Behna** (2023) pays monthly help to eligible women. Check the current amount before the exam.
+- **Panna** is known for diamonds; **Malanjkhand** for copper.
+
+## Commonly confused
+- **Narmada vs Chambal**: flows west to the Arabian Sea versus north-east to the Yamuna.
+- **Formation day vs separation**: 1956 versus 2000.
+
+## Quick revision
+1. Formed 1 November 1956.
+2. Capital Bhopal, High Court Jabalpur.
+3. 230 assembly seats.
+4. Narmada rises at Amarkantak.
+5. Khajuraho, Sanchi, Bhimbetka.
+
+## Practice questions
+**Q1 (Easy).** On which date was Madhya Pradesh formed?
+- A) 1 November 2000  B) 15 August 1947  C) 26 January 1950  D) 1 November 1956
+- **Answer: D.**
+
+**Q2 (Easy).** The principal seat of the Madhya Pradesh High Court is at:
+- A) Jabalpur  B) Gwalior  C) Indore  D) Bhopal
+- **Answer: A.**
+
+**Q3 (Medium).** The Narmada river rises at:
+- A) Pachmarhi  B) Amarkantak  C) Janapav  D) Multai
+- **Answer: B.**
+
+**Q4 (Medium).** Which of these is NOT a UNESCO World Heritage Site in Madhya Pradesh?
+- A) Sanchi stupa  B) Khajuraho temples  C) Ujjain Mahakal temple  D) Bhimbetka rock shelters
+- **Answer: C.**
+
+**Q5 (Medium).** Chhattisgarh was separated from Madhya Pradesh in:
+- A) 1998  B) 2011  C) 1956  D) 2000
+- **Answer: D.**
+
+**Q6 (Hard).** Which district is known for diamond mining?
+- A) Balaghat  B) Katni  C) Panna  D) Satna
+- **Answer: C.**
+
+## Sources
+- Madhya Pradesh state profile (area, rank, rivers): https://mp.gov.in/state-profile
+- State history: https://mp.gov.in/history
+- National Tiger Conservation Authority: https://ntca.gov.in/tiger-reserves/
+- UNESCO World Heritage list, India: https://whc.unesco.org/en/statesparties/in
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
     ('html-css', 'css', 'CSS: exam notes', $n$## Concept explanation
 **CSS** (Cascading Style Sheets) controls how HTML **looks**: colours, fonts, spacing and layout.
 
@@ -2576,6 +2927,179 @@ The **DOM** (Document Object Model) is the browser's tree of the page. JavaScrip
 ## Sources
 - DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - MDN DOM reference: https://developer.mozilla.org/docs/Web/API/Document_Object_Model$n$),
+    ('maths-science', 'arithmetic', 'Arithmetic: exam notes', $n$## Concept explanation
+Arithmetic in this exam is Class 10 level: percentage, ratio, average, profit and loss, interest, time-work and speed.
+
+```
+ Speed = Distance / Time
+ SI    = P x R x T / 100
+```
+
+## Important definitions
+- **CP / SP**: cost price and selling price.
+- **Principal**: money lent.
+- **Average**: sum divided by count.
+- **LCM / HCF**: least common multiple, highest common factor.
+
+## Important facts for the exam
+| Topic | Formula |
+| --- | --- |
+| Profit % | profit / CP x 100 |
+| Compound amount | P(1 + R/100) to the power T |
+| km/h to m/s | multiply by 5/18 |
+| Circle area | pi r squared |
+| Rectangle perimeter | 2(l + b) |
+| Two numbers | LCM x HCF = product |
+
+- 1/4 = 25%, 1/8 = 12.5%, 1/3 = 33.33%.
+
+## Comparisons and differences
+| Simple interest | Compound interest |
+| --- | --- |
+| On principal only | On principal plus earlier interest |
+
+## Practical example
+A shirt costs 400 and sells for 500. Profit = 100, profit % = 100/400 x 100 = **25%**.
+
+## Important exam points
+- Profit and loss percentages are on **cost price**.
+- A does a job in a days: one day's work is 1/a.
+- A rise of 10% then a fall of 10% gives a **1% loss** overall.
+
+## Commonly confused
+- **Percent of vs percent more**.
+- **Average speed** is total distance over total time, not the mean of speeds.
+
+## Quick revision
+1. SI = PRT/100.
+2. Multiply by 5/18 for m/s.
+3. Profit % on CP.
+4. LCM x HCF = product.
+5. Average = sum / count.
+
+## Practice questions
+**Q1 (Easy).** What is 15% of 240?
+- A) 40  B) 24  C) 36  D) 30
+- **Answer: C.**
+
+**Q2 (Easy).** The simple interest on 5000 at 8% per year for 3 years is:
+- A) 800  B) 1200  C) 1500  D) 400
+- **Answer: B.**
+
+**Q3 (Medium).** A speed of 72 km/h equals:
+- A) 25 m/s  B) 30 m/s  C) 18 m/s  D) 20 m/s
+- **Answer: D.**
+
+**Q4 (Medium).** A does a job in 10 days and B in 15 days. Together they take:
+- A) 6 days  B) 12.5 days  C) 5 days  D) 8 days
+- **Answer: A.** 1/10 + 1/15 = 1/6.
+
+**Q5 (Medium).** The average of 12, 18, 25 and 29 is:
+- A) 24  B) 22  C) 20  D) 21
+- **Answer: D.**
+
+**Q6 (Hard).** The compound interest on 10000 at 10% per year for 2 years is:
+- A) 1100  B) 2100  C) 12100  D) 2000
+- **Answer: B.** Amount 12100 minus principal.
+
+## Sources
+- NCERT mathematics textbooks: https://ncert.nic.in/textbook.php
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+    ('maths-science', 'science', 'General science: exam notes', $n$## Concept explanation
+General science at Class 10 level covers **physics, chemistry and biology**.
+
+```
+ Physics: motion, electricity, light
+ Chemistry: matter, acids and bases
+ Biology: cells, body systems, health
+```
+
+## Important definitions
+- **Force**: push or pull; unit newton.
+- **Atom**: smallest unit of an element.
+- **Cell**: basic unit of life.
+- **pH**: measure of acidity.
+
+## Important facts for the exam
+| Quantity | SI unit |
+| --- | --- |
+| Force | newton |
+| Energy, work | joule |
+| Power | watt |
+| Current | ampere |
+| Voltage | volt |
+| Resistance | ohm |
+| Frequency | hertz |
+
+- **Ohm's law**: V = I x R.
+- Speed of light: about **3 x 10^8 m/s**.
+- Water is **H2O**; common salt **NaCl**; baking soda **NaHCO3**.
+
+| Vitamin | Deficiency disease |
+| --- | --- |
+| A | night blindness |
+| B1 | beriberi |
+| C | scurvy |
+| D | rickets |
+
+## Comparisons and differences
+| Acid | Base |
+| --- | --- |
+| pH below 7 | pH above 7 |
+| Turns blue litmus red | Turns red litmus blue |
+
+| Plant cell | Animal cell |
+| --- | --- |
+| Cell wall and chloroplasts | No cell wall |
+
+## Practical example
+A heater on 230 V draws 5 A. Power = V x I = **1150 W**.
+
+## Important exam points
+- **Mitochondria** are the powerhouse of the cell.
+- Universal blood donor **O negative**; universal recipient **AB positive**.
+- A **concave** mirror can focus light; a **convex** mirror gives a wider view.
+- Sound cannot travel through a vacuum.
+
+## Commonly confused
+- **Mass vs weight**: kg versus force in newtons.
+- **Myopia vs hypermetropia**: corrected by concave versus convex lens.
+
+## Quick revision
+1. V = IR.
+2. Force in newton.
+3. pH 7 is neutral.
+4. Vitamin C: scurvy.
+5. Mitochondria release energy.
+
+## Practice questions
+**Q1 (Easy).** The SI unit of power is the:
+- A) volt  B) joule  C) newton  D) watt
+- **Answer: D.**
+
+**Q2 (Easy).** Deficiency of vitamin D causes:
+- A) night blindness  B) scurvy  C) rickets  D) beriberi
+- **Answer: C.**
+
+**Q3 (Medium).** A 12 V battery drives a 4 ohm resistor. The current is:
+- A) 3 A  B) 48 A  C) 0.33 A  D) 8 A
+- **Answer: A.**
+
+**Q4 (Medium).** Which lens corrects short sight (myopia)?
+- A) Plane glass  B) Concave  C) Cylindrical only  D) Convex
+- **Answer: B.**
+
+**Q5 (Medium).** The chemical formula of baking soda is:
+- A) CaCO3  B) Na2CO3  C) NaHCO3  D) NaCl
+- **Answer: C.**
+
+**Q6 (Hard).** Through which of these can sound NOT travel?
+- A) Air  B) Water  C) Steel  D) Vacuum
+- **Answer: D.**
+
+## Sources
+- NCERT science textbooks: https://ncert.nic.in/textbook.php
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
     ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes', $n$## Concept explanation
 A **DBMS** stores and manages data. An **RDBMS** keeps it in related tables, linked by keys. SQL statements are grouped by what they do.
 
@@ -3786,6 +4310,159 @@ Output: `Fail`, `Pass`, `[0, 1, 4, 9]`
 ## Sources
 - DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Python control flow: https://docs.python.org/3/tutorial/controlflow.html$n$),
+    ('reasoning', 'logic', 'Relations, directions and statements: exam notes', $n$## Concept explanation
+**Logical reasoning** covers blood relations, direction sense and statements with conclusions. Draw a small picture for each.
+
+```
+        N
+    W --+-- E
+        S
+```
+
+## Important definitions
+- **Sibling**: brother or sister.
+- **Paternal**: father's side. **Maternal**: mother's side.
+- **Syllogism**: conclusion drawn from two statements.
+
+## Important facts for the exam
+| Relation | Meaning |
+| --- | --- |
+| Father's brother | Uncle |
+| Mother's brother | Maternal uncle |
+| Brother's son | Nephew |
+| Brother's daughter | Niece |
+| Spouse's mother | Mother-in-law |
+
+- Facing north, right turn = east, left turn = west.
+- At sunrise a shadow falls towards the **west**.
+
+## Comparisons and differences
+| Valid | Not valid |
+| --- | --- |
+| All A are B, all B are C, so all A are C | All A are B, so all B are A |
+| Some A are B, so some B are A | Some A are B, so all A are B |
+
+## Practical example
+A man walks 3 km north, then 4 km east. The straight distance from the start is **5 km** (3-4-5 right triangle).
+
+## Important exam points
+- Start family puzzles from the speaker.
+- Mark turns on a compass drawing.
+- Accept only what must follow from the statements.
+
+## Commonly confused
+- **Clockwise**: a right turn.
+- **Only son**: there is no other son, but there may be daughters.
+
+## Quick revision
+1. Draw family trees.
+2. Draw directions.
+3. Right of north is east.
+4. All-all chains are valid.
+5. Do not use outside knowledge.
+
+## Practice questions
+**Q1 (Easy).** You face north and turn right, then right again. You now face:
+- A) North  B) South  C) East  D) West
+- **Answer: B.**
+
+**Q2 (Easy).** Your mother's brother is your:
+- A) nephew  B) paternal uncle  C) cousin  D) maternal uncle
+- **Answer: D.**
+
+**Q3 (Medium).** Pointing to a boy, Meena says, "He is the son of my father's only son." The boy is Meena's:
+- A) nephew  B) cousin  C) brother  D) son
+- **Answer: A.**
+
+**Q4 (Medium).** A walks 6 m east, then 8 m south. The shortest distance from the start is:
+- A) 48 m  B) 10 m  C) 2 m  D) 14 m
+- **Answer: B.**
+
+**Q5 (Medium).** All pens are tools. All tools are useful. Which must be true?
+- A) All pens are useful  B) All useful things are pens  C) No pen is useful  D) All tools are pens
+- **Answer: A.**
+
+**Q6 (Hard).** In the morning, a boy's shadow falls to his right. He is facing:
+- A) East  B) North  C) South  D) West
+- **Answer: C.** The shadow points west; west is on your right when you face south.
+
+## Sources
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+    ('reasoning', 'series', 'Series and coding-decoding: exam notes', $n$## Concept explanation
+**Series** questions ask for the next term: find the rule between terms. **Coding-decoding** hides words using a fixed rule.
+
+```
+ A B C D E F G H I J K  L  M
+ 1 2 3 4 5 6 7 8 9 10 11 12 13
+ N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+ 14 15 16 17 18 19 20 21 22 23 24 25 26
+```
+
+## Important definitions
+- **Difference series**: add or subtract a pattern.
+- **Ratio series**: multiply or divide.
+- **Letter shift**: each letter moves a fixed number of places.
+
+## Important facts for the exam
+- Memory aid **EJOTY**: E=5, J=10, O=15, T=20, Y=25.
+- Opposite letters add to **27** (A-Z, B-Y, C-X).
+- Squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.
+- Cubes: 1, 8, 27, 64, 125, 216.
+
+## Comparisons and differences
+| Series type | Example |
+| --- | --- |
+| Add a constant | 3, 7, 11, 15 |
+| Increasing difference | 2, 3, 5, 8, 12 |
+| Multiply | 2, 6, 18, 54 |
+| Alternate series | 1, 10, 2, 20, 3, 30 |
+
+## Practical example
+If CAT is coded DBU, each letter moved **+1**. So DOG is **EPH**.
+
+## Important exam points
+- Check differences first, then ratios, squares and cubes.
+- If terms jump up and down, split into two series.
+- In coding, compare letter positions one by one.
+
+## Commonly confused
+- **Forward vs backward shift**: wrap round after Z.
+- **Position code vs shift code**: numbers versus letters.
+
+## Quick revision
+1. Know letter positions.
+2. Opposites add to 27.
+3. Differences, ratios, powers.
+4. Look for alternate series.
+5. Test the rule on every term.
+
+## Practice questions
+**Q1 (Easy).** Find the next term: 4, 9, 16, 25, ?
+- A) 49  B) 30  C) 36  D) 35
+- **Answer: C.**
+
+**Q2 (Easy).** If A = 1, B = 2 and so on, the sum for CAB is:
+- A) 8  B) 6  C) 312  D) 5
+- **Answer: B.** 3 + 1 + 2.
+
+**Q3 (Medium).** Find the next term: 2, 5, 11, 23, ?
+- A) 47  B) 46  C) 35  D) 45
+- **Answer: A.** Double and add 1.
+
+**Q4 (Medium).** If PEN is written as QFO, then BOOK is written as:
+- A) CQQM  B) DPPL  C) ANNJ  D) CPPL
+- **Answer: D.** Each letter moves one place forward.
+
+**Q5 (Medium).** Find the missing letters: AZ, BY, CX, ?
+- A) DV  B) WD  C) EW  D) DW
+- **Answer: D.**
+
+**Q6 (Hard).** Find the next term: 3, 4, 8, 17, 33, ?
+- A) 50  B) 49  C) 66  D) 58
+- **Answer: D.** The differences are squares: 1, 4, 9, 16, 25.
+
+## Sources
+- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
     ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$## Concept explanation
 Advanced spreadsheet tools **look up**, **summarise**, **check** and **test** data without retyping it.
 

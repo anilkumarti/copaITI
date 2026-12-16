@@ -54,7 +54,7 @@ Prepared 16 Dec 2026. Status key: [ ] note not written, [~] draft, [x] published
 - [x] python: basics, control-flow
 - [x] java: basics, oop
 - [x] ai-tools: basics
-- [ ] general-knowledge: mp-history, india
-- [ ] reasoning: series, logic
-- [ ] maths-science: arithmetic, science
-- [ ] basic-computer: fundamentals, networks-web
+- [x] general-knowledge: mp-history, india
+- [x] reasoning: series, logic
+- [x] maths-science: arithmetic, science
+- [x] basic-computer: fundamentals, networks-web

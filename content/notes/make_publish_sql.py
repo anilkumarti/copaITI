@@ -51,6 +51,14 @@ NOTES = {  # file name: (subject slug, topic slug, title)
     'cyber-security-it-act': ('cyber-security', 'it-act', 'IT Act 2000: exam notes'),
     'ecommerce-basics': ('ecommerce', 'basics', 'E-commerce: exam notes'),
     'ai-tools-basics': ('ai-tools', 'basics', 'AI tools: exam notes'),
+    'general-knowledge-mp-history': ('general-knowledge', 'mp-history', 'Madhya Pradesh GK: exam notes'),
+    'general-knowledge-india': ('general-knowledge', 'india', 'India: polity, economy and science: exam notes'),
+    'reasoning-series': ('reasoning', 'series', 'Series and coding-decoding: exam notes'),
+    'reasoning-logic': ('reasoning', 'logic', 'Relations, directions and statements: exam notes'),
+    'maths-science-arithmetic': ('maths-science', 'arithmetic', 'Arithmetic: exam notes'),
+    'maths-science-science': ('maths-science', 'science', 'General science: exam notes'),
+    'basic-computer-fundamentals': ('basic-computer', 'fundamentals', 'Basic computer fundamentals: exam notes'),
+    'basic-computer-networks-web': ('basic-computer', 'networks-web', 'Basic networks and web: exam notes'),
 }
 
 rows = []
