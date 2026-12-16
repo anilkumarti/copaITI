@@ -42,12 +42,12 @@ Prepared 16 Dec 2026. Status key: [ ] note not written, [~] draft, [x] published
 ## Note checklist (app topics)
 - [x] os-hardware: windows, dos, powershell, linux, hardware
 - [ ] computer-hardware: all 18 topics
-- [ ] word-ppt: word, presentations
-- [ ] spreadsheets: basic-formulas, advanced, power-query
-- [ ] mysql: queries, ddl-dml
+- [x] word-ppt: word, presentations
+- [x] spreadsheets: basic-formulas, advanced, power-query
+- [x] mysql: queries, ddl-dml
 - [x] networking: osi-tcpip, devices, internet
-- [ ] html-css: html, css
-- [ ] javascript: basics (one note exists), dom
+- [x] html-css: html, css
+- [x] javascript: basics, dom
 - [ ] ecommerce: basics
 - [ ] cloud-sdlc: cloud, sdlc
 - [ ] cyber-security: security, it-act

@@ -8,6 +8,619 @@ begin
   if v_admin is null then raise exception 'no admin account'; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
   for r in select * from (values
+    ('html-css', 'css', 'CSS: exam notes', $n$## Concept explanation
+**CSS** (Cascading Style Sheets) controls how HTML **looks**: colours, fonts, spacing and layout.
+
+```
+ selector { property: value; }
+ p        { color: blue; font-size: 16px; }
+```
+
+## Important definitions
+- **Selector**: chooses elements to style.
+- **Declaration**: a property and value pair.
+- **Cascade**: rules deciding which style wins.
+- **Box model**: every element is a box.
+
+```
+ ┌ margin ─────────────────┐
+ │ ┌ border ─────────────┐ │
+ │ │ ┌ padding ────────┐ │ │
+ │ │ │     content     │ │ │
+ │ │ └─────────────────┘ │ │
+ │ └─────────────────────┘ │
+ └─────────────────────────┘
+```
+
+## Important facts for the exam
+| Way to add CSS | Where |
+| --- | --- |
+| Inline | `style` attribute on one element |
+| Internal | `<style>` inside the page |
+| External | separate `.css` file linked with `<link>` |
+
+| Selector | Example |
+| --- | --- |
+| Element | `p` |
+| Class | `.note` |
+| ID | `#top` |
+| All | `*` |
+
+- Specificity, strongest first: **inline, ID, class, element**.
+- With equal specificity, the **later rule** wins.
+- **Bootstrap** is a popular CSS framework.
+
+## Comparisons and differences
+| margin | padding |
+| --- | --- |
+| Space outside the border | Space inside the border |
+
+| display: none | visibility: hidden |
+| --- | --- |
+| Takes no space | Hidden but keeps its space |
+
+## Practical example
+```
+<link rel="stylesheet" href="style.css">
+
+/* style.css */
+.menu li { display: inline-block; padding: 8px; }
+.menu li:hover { background-color: yellow; }
+```
+This turns a list into a horizontal navigation bar.
+
+## Important exam points
+- `color` sets text colour; `background-color` sets the background.
+- `text-align`, `text-transform`, `font-family`, `font-weight`.
+- Units: `px` fixed; `%`, `em`, `rem` relative.
+- `position`: static (default), relative, absolute, fixed, sticky.
+- A **media query** adapts the page to screen size.
+- Comments are written `/* like this */`.
+
+## Commonly confused
+- **class vs id**: reusable versus unique on a page.
+- **inline vs block**: flows in a line versus starts a new line.
+- **absolute vs relative**: placed against a positioned ancestor versus offset from its own place.
+
+## Quick revision
+1. CSS styles HTML.
+2. `.` for class, `#` for ID.
+3. Inline beats ID beats class beats element.
+4. Content, padding, border, margin.
+5. External sheets serve many pages.
+6. `display:none` removes from layout.
+7. Media queries make pages responsive.
+
+## Practice questions
+**Q1 (Easy).** Which selects elements with class "box"?
+- A) #box  B) box  C) .box  D) *box
+- **Answer: C.**
+
+**Q2 (Medium).** Space between content and border is:
+- A) padding  B) margin  C) outline  D) gap
+- **Answer: A.**
+
+**Q3 (Medium).** A paragraph matches `p {color:red}` and `.a {color:blue}`. Its colour is:
+- A) red  B) blue  C) black  D) purple
+- **Answer: B.** A class is more specific than an element.
+
+**Q4 (Easy).** The best way to style 20 pages the same way is:
+- A) inline styles  B) internal style in each page  C) font tags  D) one external stylesheet
+- **Answer: D.**
+
+**Q5 (Medium).** A box has width 100px, padding 10px and border 5px, with default box-sizing. Its visible width is:
+- A) 100px  B) 130px  C) 115px  D) 150px
+- **Answer: B.** 100 + 20 + 10.
+
+**Q6 (Hard).** Which keeps an element in place while the page scrolls?
+- A) position: relative  B) float: left  C) position: fixed  D) display: block
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 30-32: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- MDN CSS reference: https://developer.mozilla.org/docs/Web/CSS$n$),
+    ('html-css', 'html', 'HTML: exam notes', $n$## Concept explanation
+**HTML** (HyperText Markup Language) describes the **structure** of a web page with **tags**. It is a markup language, not a programming language.
+
+```
+<!DOCTYPE html>
+<html>
+  <head><title>My page</title></head>
+  <body>
+    <h1>Hello</h1>
+    <p>First paragraph.</p>
+  </body>
+</html>
+```
+
+## Important definitions
+- **Element**: start tag, content and end tag.
+- **Attribute**: extra information inside the start tag, such as `href`.
+- **Void element**: has no end tag, such as `<br>`, `<img>`, `<input>`, `<hr>`.
+- **Static page**: same content for everyone. **Dynamic page**: built or changed by programs.
+- **CMS**: system to manage site content, such as WordPress or Joomla.
+
+## Important facts for the exam
+| Tag | Use |
+| --- | --- |
+| h1 to h6 | Headings, h1 largest |
+| p, br, hr | Paragraph, line break, horizontal line |
+| a | Link (`href`) |
+| img | Image (`src`, `alt`) |
+| ul, ol, li | Bulleted list, numbered list, item |
+| table, tr, th, td | Table, row, header cell, data cell |
+| form, input, select, textarea | Forms and controls |
+| iframe | Page inside a page |
+
+- Input types: text, password, checkbox, radio, submit, reset, email, number, date, file.
+- `mailto:` in a link opens the mail program.
+
+## Comparisons and differences
+| GET | POST |
+| --- | --- |
+| Data visible in the URL | Data sent in the request body |
+| Can be bookmarked | Not bookmarked |
+
+| Checkbox | Radio button |
+| --- | --- |
+| Many choices | One from a group (same `name`) |
+
+## Practical example
+```
+<a href="https://example.com" target="_blank">Open site</a>
+<form action="/save" method="post">
+  <input type="text" name="student">
+  <input type="password" name="pin">
+  <input type="submit" value="Send">
+</form>
+```
+
+## Important exam points
+- `colspan` merges cells across columns; `rowspan` across rows.
+- `alt` describes an image if it cannot be seen.
+- `target="_blank"` opens a new tab.
+- `<marquee>` and `<frameset>` are **obsolete** in HTML5, though older syllabi mention them.
+- HTML5 added `header`, `nav`, `section`, `article`, `footer`, `audio`, `video`.
+
+## Commonly confused
+- **head vs header**: page information versus visible top section.
+- **title tag vs heading**: browser tab text versus on-page heading.
+- **ol vs ul**: ordered versus unordered.
+
+## Quick revision
+1. HTML gives structure.
+2. `<a href>` makes links.
+3. `<img src alt>` shows images.
+4. `tr` row, `td` cell.
+5. Radio buttons share a name.
+6. POST keeps data out of the URL.
+7. `<br>` has no end tag.
+
+## Practice questions
+**Q1 (Easy).** Which tag creates a table row?
+- A) td  B) th  C) tr  D) table
+- **Answer: C.**
+
+**Q2 (Easy).** Which attribute gives an image's file location?
+- A) src  B) href  C) alt  D) link
+- **Answer: A.**
+
+**Q3 (Medium).** A numbered list uses:
+- A) ul  B) ol  C) li only  D) dl
+- **Answer: B.**
+
+**Q4 (Medium).** To let users pick exactly one of three options, use:
+- A) checkboxes  B) text boxes  C) password fields  D) radio buttons with one name
+- **Answer: D.**
+
+**Q5 (Medium).** A cell spanning two columns needs:
+- A) rowspan="2"  B) colspan="2"  C) width="2"  D) span="col"
+- **Answer: B.**
+
+**Q6 (Hard).** Which tag is obsolete in HTML5?
+- A) section  B) video  C) marquee  D) nav
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 30-31: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- HTML Living Standard: https://html.spec.whatwg.org/
+- MDN HTML reference: https://developer.mozilla.org/docs/Web/HTML$n$),
+    ('javascript', 'basics', 'JavaScript basics: exam notes', $n$## Concept explanation
+**JavaScript** is a scripting language that makes web pages interactive. It runs in the browser and also on servers (Node.js). It was created by **Brendan Eich in 1995**. It is **not** Java.
+
+```
+<script>
+  let name = "Asha";
+  console.log("Hello " + name);
+</script>
+```
+
+## Important definitions
+- **Variable**: named storage, declared with `var`, `let` or `const`.
+- **Function**: reusable block of code.
+- **Array**: ordered list, index starts at **0**.
+- **Object**: collection of key and value pairs.
+- **Dynamic typing**: a variable's type can change.
+
+## Important facts for the exam
+| Declaration | Scope | Reassign |
+| --- | --- | --- |
+| var | function | yes |
+| let | block | yes |
+| const | block | no |
+
+- Primitive types: number, string, boolean, undefined, null, bigint, symbol.
+- `typeof null` returns `"object"`; `typeof []` returns `"object"`.
+- **Pop-ups**: `alert()` shows a message, `confirm()` returns true or false, `prompt()` returns typed text or null.
+- Array methods: `push` / `pop` (end), `unshift` / `shift` (start), `length`.
+
+## Comparisons and differences
+| `==` | `===` |
+| --- | --- |
+| Converts types first | Type and value must match |
+| `5 == "5"` is true | `5 === "5"` is false |
+
+## Practical example
+```
+let marks = [40, 75, 28];
+for (let i = 0; i < marks.length; i++) {
+  if (marks[i] >= 33) console.log("Pass");
+  else console.log("Fail");
+}
+```
+Output: Pass, Pass, Fail.
+
+## Important exam points
+- `"5" + 2` is `"52"`, but `"5" - 2` is `3`.
+- `NaN` means "not a number" and is not equal to itself.
+- `parseInt("42px")` gives 42.
+- Errors are handled with `try`, `catch`, `finally`.
+- `Math.floor`, `Math.ceil`, `Math.round`, `Math.random`.
+- `new Date().getMonth()` counts from **0**.
+
+## Commonly confused
+- **undefined vs null**: not yet assigned versus deliberately empty.
+- **= vs ==**: assignment versus comparison.
+- **while vs do...while**: the second runs at least once.
+
+## Quick revision
+1. JavaScript is not Java.
+2. const cannot be reassigned.
+3. Arrays start at index 0.
+4. Use === for strict comparison.
+5. + joins strings.
+6. confirm() returns a boolean.
+7. try and catch handle errors.
+
+## Practice questions
+**Q1 (Easy).** Which declares a value that cannot be reassigned?
+- A) var  B) let  C) const  D) static
+- **Answer: C.**
+
+**Q2 (Medium).** `"10" + 5` evaluates to:
+- A) "105"  B) 15  C) "15"  D) an error
+- **Answer: A.**
+
+**Q3 (Medium).** For `let a = [1,2,3]; a.push(4); a.shift();` the array is:
+- A) [1,2,3]  B) [2,3,4]  C) [1,2,4]  D) [4,1,2,3]
+- **Answer: B.**
+
+**Q4 (Easy).** Which box returns what the user types?
+- A) alert  B) confirm  C) console  D) prompt
+- **Answer: D.**
+
+**Q5 (Medium).** `typeof undefined` returns:
+- A) "null"  B) "object"  C) "undefined"  D) "empty"
+- **Answer: C.**
+
+**Q6 (Hard).** `for (let i=0;i<3;i++){} console.log(typeof i);` prints:
+- A) "number"  B) "undefined"  C) "3"  D) "object"
+- **Answer: B.** `i` exists only inside the loop.
+
+## Sources
+- DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- MDN JavaScript guide: https://developer.mozilla.org/docs/Web/JavaScript/Guide$n$),
+    ('javascript', 'dom', 'DOM and events: exam notes', $n$## Concept explanation
+The **DOM** (Document Object Model) is the browser's tree of the page. JavaScript reads and changes this tree, so the page updates without reloading.
+
+```
+ document
+   └── html
+        ├── head ── title
+        └── body
+             ├── h1
+             └── button
+```
+
+## Important definitions
+- **Node**: any item in the tree. **Element**: a node made from a tag.
+- **Event**: something that happens, such as a click or key press.
+- **Event handler / listener**: code run when the event happens.
+- **Bubbling**: an event travels from the target up to its parents.
+
+## Important facts for the exam
+| Method | Returns |
+| --- | --- |
+| getElementById | One element |
+| getElementsByClassName | Live collection |
+| getElementsByTagName | Live collection |
+| querySelector | First match of a CSS selector |
+| querySelectorAll | All matches (static list) |
+
+| Task | Code |
+| --- | --- |
+| Change text | `el.textContent = "Hi"` |
+| Change HTML | `el.innerHTML = "<b>Hi</b>"` |
+| Change style | `el.style.color = "red"` |
+| Add class | `el.classList.add("on")` |
+| Create and add | `createElement`, `appendChild` |
+| Remove | `el.remove()` |
+
+- Common events: `onclick`, `onchange`, `onmouseover`, `onkeydown`, `onsubmit`, `onload`.
+- `setTimeout` runs once after a delay; `setInterval` repeats.
+
+## Comparisons and differences
+| textContent | innerHTML |
+| --- | --- |
+| Plain text | Parses HTML |
+| Safe with user input | Risk of script injection (XSS) |
+
+## Practical example
+```
+<p id="msg">Not clicked</p>
+<button id="btn">Click</button>
+<script>
+  document.getElementById("btn").addEventListener("click", function () {
+    document.getElementById("msg").textContent = "Clicked";
+  });
+</script>
+```
+
+## Important exam points
+- `event.preventDefault()` stops the default action, such as form submission.
+- `event.target` is the element where the event started.
+- Times are in **milliseconds**.
+- The script must run after the element exists.
+
+## Commonly confused
+- **window vs document**: the browser window versus the page in it.
+- **getElementById**: no `#` in the argument. `querySelector` needs `#`.
+- **id vs class lookup**: one element versus many.
+
+## Quick revision
+1. DOM is a tree of the page.
+2. getElementById returns one element.
+3. querySelector takes CSS selectors.
+4. addEventListener attaches handlers.
+5. textContent is safer than innerHTML.
+6. preventDefault stops default behaviour.
+7. 1000 ms is one second.
+
+## Practice questions
+**Q1 (Easy).** Which gets the element with id "total"?
+- A) getElementById("#total")  B) getElementById("total")  C) getId("total")  D) querySelector("total")
+- **Answer: B.**
+
+**Q2 (Medium).** `querySelector(".item")` returns:
+- A) every item  B) a number  C) the first matching element  D) the last match
+- **Answer: C.**
+
+**Q3 (Medium).** Which runs code every 2 seconds?
+- A) setInterval(f, 2000)  B) setTimeout(f, 2000)  C) setInterval(f, 2)  D) wait(2)
+- **Answer: A.**
+
+**Q4 (Medium).** To show text typed by a user safely, set:
+- A) innerHTML  B) outerHTML  C) document.write  D) textContent
+- **Answer: D.**
+
+**Q5 (Easy).** Which event fires when a button is pressed with the mouse?
+- A) onload  B) onclick  C) onchange  D) onsubmit
+- **Answer: B.**
+
+**Q6 (Hard).** Clicking a button inside a div also runs the div's click listener because of:
+- A) hoisting  B) closure  C) bubbling  D) casting
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- MDN DOM reference: https://developer.mozilla.org/docs/Web/API/Document_Object_Model$n$),
+    ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes', $n$## Concept explanation
+A **DBMS** stores and manages data. An **RDBMS** keeps it in related tables, linked by keys. SQL statements are grouped by what they do.
+
+| Group | Full form | Statements |
+| --- | --- | --- |
+| DDL | Data Definition | CREATE, ALTER, DROP, TRUNCATE, RENAME |
+| DML | Data Manipulation | INSERT, UPDATE, DELETE |
+| DCL | Data Control | GRANT, REVOKE |
+| TCL | Transaction Control | COMMIT, ROLLBACK, SAVEPOINT |
+
+SELECT is often listed separately as **DQL**.
+
+## Important definitions
+- **Primary key**: identifies each row; unique and not NULL; one per table.
+- **Foreign key**: column referring to a key in another table.
+- **Candidate key**: any column set that could be the primary key.
+- **Index**: structure that makes searching faster.
+- **Schema**: design of the database.
+- **DBA**: database administrator.
+
+## Important facts for the exam
+- **ACID**: Atomicity, Consistency, Isolation, Durability.
+- **1NF**: atomic values, no repeating groups.
+- **2NF**: 1NF and no partial dependency on part of a key.
+- **3NF**: 2NF and no transitive dependency.
+- Data types: `INT`, `DECIMAL`, `CHAR`, `VARCHAR`, `DATE`, `DATETIME`, `TEXT`.
+
+## Comparisons and differences
+| DELETE | TRUNCATE | DROP |
+| --- | --- | --- |
+| Removes chosen rows | Removes all rows | Removes the table |
+| WHERE allowed | No WHERE | No WHERE |
+| Can be rolled back in a transaction | Cannot be rolled back in MySQL | Cannot be rolled back in MySQL |
+
+| CHAR | VARCHAR |
+| --- | --- |
+| Fixed length | Variable length |
+
+## Practical example
+```
+CREATE TABLE student (
+  roll INT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  course_id INT,
+  FOREIGN KEY (course_id) REFERENCES course(id)
+);
+INSERT INTO student VALUES (1, 'Asha', 2);
+UPDATE student SET course_id = 3 WHERE roll = 1;
+```
+
+## Important exam points
+- UPDATE or DELETE **without WHERE** affects every row.
+- `ALTER TABLE t ADD col INT;` adds a column.
+- **Constraints**: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT, CHECK.
+- MySQL's usual storage engine **InnoDB** supports transactions and foreign keys.
+
+## Commonly confused
+- **Primary vs unique key**: UNIQUE allows NULL; a table may have several.
+- **ALTER vs UPDATE**: changes structure versus changes data.
+- **Entity vs attribute**: a thing versus its property.
+
+## Quick revision
+1. DDL defines, DML changes data.
+2. GRANT and REVOKE are DCL.
+3. COMMIT saves, ROLLBACK undoes.
+4. Primary key: unique and not NULL.
+5. ACID describes transactions.
+6. TRUNCATE empties; DROP removes.
+7. 3NF removes transitive dependency.
+
+## Practice questions
+**Q1 (Easy).** Which is a DDL statement?
+- A) INSERT  B) UPDATE  C) ALTER  D) DELETE
+- **Answer: C.**
+
+**Q2 (Easy).** Which gives a user permission to read a table?
+- A) GRANT  B) COMMIT  C) REVOKE  D) CREATE
+- **Answer: A.**
+
+**Q3 (Medium).** A bank transfer must debit and credit together or not at all. This is:
+- A) Durability  B) Atomicity  C) Indexing  D) Normalisation
+- **Answer: B.**
+
+**Q4 (Medium).** Which removes the table's structure as well as its data?
+- A) DELETE  B) TRUNCATE  C) UPDATE  D) DROP
+- **Answer: D.**
+
+**Q5 (Medium).** A column linking `student` to `course.id` is a:
+- A) primary key of student  B) index only  C) foreign key  D) default
+- **Answer: C.**
+
+**Q6 (Hard).** Table (roll, dept_id, dept_name), where dept_name depends on dept_id, breaks:
+- A) 1NF  B) 3NF  C) ACID  D) DCL
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 28-29: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- MySQL Reference Manual, SQL statements: https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html$n$),
+    ('mysql', 'queries', 'SELECT and joins: exam notes', $n$## Concept explanation
+**SQL** is the language for working with relational databases. **MySQL** is a popular open-source database server. A **SELECT** query asks a question about data in tables.
+
+```
+ Written order:  SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+ Logical order:  FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
+```
+
+## Important definitions
+- **Table**: rows (records) and columns (fields).
+- **Join**: combines rows from tables using related columns.
+- **Subquery**: a query inside another query.
+- **Aggregate function**: one result from many rows.
+- **NULL**: missing or unknown value.
+
+## Important facts for the exam
+| Clause | Purpose |
+| --- | --- |
+| WHERE | Filters rows |
+| GROUP BY | Groups rows |
+| HAVING | Filters groups |
+| ORDER BY | Sorts (ASC default, DESC) |
+| LIMIT | Restricts number of rows |
+| DISTINCT | Removes duplicate results |
+
+- Aggregates: `COUNT`, `SUM`, `AVG`, `MAX`, `MIN`.
+- `LIKE`: `%` any number of characters, `_` exactly one.
+- MySQL's default port is **3306**.
+
+## Comparisons and differences
+| Join | Returns |
+| --- | --- |
+| INNER JOIN | Only matching rows |
+| LEFT JOIN | All left rows, matches from right |
+| RIGHT JOIN | All right rows, matches from left |
+| CROSS JOIN | Every combination |
+
+MySQL has no `FULL OUTER JOIN`; it is commonly written as a LEFT and RIGHT join combined with `UNION`.
+
+## Practical example
+```
+SELECT city, COUNT(*) AS students
+FROM student
+WHERE marks >= 33
+GROUP BY city
+HAVING COUNT(*) > 5
+ORDER BY students DESC;
+```
+This lists cities with more than five passing students, largest first.
+
+## Important exam points
+- Test for NULL with `IS NULL`, never `= NULL`.
+- `COUNT(*)` counts rows; `COUNT(column)` skips NULLs.
+- `BETWEEN 10 AND 20` includes 10 and 20.
+- `IN (1,3,5)` matches any value in the list.
+- Text values go in quotes.
+
+## Commonly confused
+- **WHERE vs HAVING**: before grouping versus after.
+- **UNION vs UNION ALL**: removes duplicates versus keeps them.
+- **DISTINCT vs GROUP BY**: unique values versus groups for calculation.
+
+## Quick revision
+1. SELECT reads data.
+2. WHERE filters rows; HAVING filters groups.
+3. `%` and `_` are LIKE wildcards.
+4. INNER JOIN keeps matches only.
+5. NULL needs IS NULL.
+6. ORDER BY is ascending by default.
+7. Port 3306.
+
+## Practice questions
+**Q1 (Easy).** Which clause filters groups?
+- A) WHERE  B) ORDER BY  C) HAVING  D) LIMIT
+- **Answer: C.**
+
+**Q2 (Medium).** `name LIKE '_a%'` matches names where:
+- A) the second letter is a  B) the first letter is a  C) the last letter is a  D) there is no a
+- **Answer: A.**
+
+**Q3 (Medium).** A column has 5, NULL, 7. `COUNT(column)` returns:
+- A) 3  B) 12  C) 0  D) 2
+- **Answer: D.**
+
+**Q4 (Medium).** To show every student, even those with no fee record, use:
+- A) INNER JOIN  B) student LEFT JOIN fee  C) CROSS JOIN  D) student RIGHT JOIN fee
+- **Answer: B.**
+
+**Q5 (Easy).** To sort marks from highest to lowest:
+- A) ORDER BY marks  B) GROUP BY marks  C) ORDER BY marks DESC  D) SORT marks
+- **Answer: C.**
+
+**Q6 (Hard).** `SELECT name FROM s WHERE marks = (SELECT MAX(marks) FROM s);` returns:
+- A) the names with the highest marks  B) only the highest mark  C) all names  D) an error always
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 28-29: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- MySQL Reference Manual, SELECT: https://dev.mysql.com/doc/refman/8.4/en/select.html$n$),
     ('networking', 'devices', 'Network devices and cabling: exam notes', $n$## Concept explanation
 Network devices join computers and move data between them. To remember what a device does, ask **which address it reads**. A hub reads none, a switch reads MAC addresses and a router reads IP addresses.
 
@@ -832,7 +1445,496 @@ A program stops responding. Press **Ctrl + Shift + Esc**, select the program in 
 ## Sources
 - DGT COPA CTS 3.0, pages 14-15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Keyboard shortcuts in Windows (Microsoft Support): https://support.microsoft.com/windows
-- File systems (Microsoft Learn): https://learn.microsoft.com/windows/win32/fileio/filesystem-functionality-comparison$n$)
+- File systems (Microsoft Learn): https://learn.microsoft.com/windows/win32/fileio/filesystem-functionality-comparison$n$),
+    ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$## Concept explanation
+Advanced spreadsheet tools **look up**, **summarise**, **check** and **test** data without retyping it.
+
+```
+ Raw list → Sort / Filter → PivotTable → Chart
+```
+
+## Important definitions
+- **PivotTable**: summarises a large list by dragging fields.
+- **Data validation**: rules limiting what may be typed in a cell.
+- **Conditional formatting**: formatting applied when a condition is true.
+- **Named range**: a name for cells, for example `Marks`.
+- **Macro**: recorded actions written in **VBA**.
+
+## Important facts for the exam
+| Lookup | Use |
+| --- | --- |
+| VLOOKUP | Searches the first column, returns a value to the right |
+| HLOOKUP | Searches the first row |
+| INDEX + MATCH | Looks in any direction |
+| XLOOKUP | Newer lookup in Microsoft 365 and Excel 2021 |
+
+- `=VLOOKUP(value, table, column_number, FALSE)` gives an **exact** match.
+- PivotTable areas: **Rows, Columns, Values, Filters**.
+- **What-If Analysis**: Goal Seek, Scenario Manager, Data Table.
+
+## Comparisons and differences
+| Sort | Filter |
+| --- | --- |
+| Rearranges rows | Hides rows that do not match |
+
+| Goal Seek | Scenario Manager |
+| --- | --- |
+| Finds one input for a target result | Compares saved sets of inputs |
+
+## Practical example
+Item codes are in `A2:A50` and prices in `B2:B50`. To find the price of the code typed in `E1`:
+```
+=VLOOKUP(E1, $A$2:$B$50, 2, FALSE)
+```
+
+## Important exam points
+- Refresh a PivotTable after the source data changes.
+- **Freeze Panes** keeps headings visible while scrolling.
+- **Protect Sheet** stops changes to locked cells.
+- `TODAY()` gives the date; `NOW()` gives date and time.
+- `IFERROR(x, "Not found")` replaces an error with your text.
+- **Sparklines** are tiny charts inside a cell.
+
+## Commonly confused
+- **VLOOKUP's last argument**: FALSE means exact; TRUE or blank means approximate and needs sorted data.
+- **PivotTable vs PivotChart**: summary table versus its chart.
+- **Data validation vs conditional formatting**: controls entry versus changes appearance.
+- **Linking sheets**: `=Sheet2!A1` reads a cell from another sheet.
+
+## Quick revision
+1. VLOOKUP searches the first column only.
+2. Use FALSE for exact match.
+3. Pivot areas: rows, columns, values, filters.
+4. Goal Seek works backwards from a result.
+5. Validation restricts entry.
+6. Freeze Panes keeps headings.
+7. `Sheet2!A1` links sheets.
+
+## Practice questions
+**Q1 (Easy).** Which tool limits a cell to numbers from 1 to 100?
+- A) Filter  B) Data validation  C) Goal Seek  D) Freeze Panes
+- **Answer: B.**
+
+**Q2 (Medium).** You need the loan amount that gives a monthly payment of exactly 5000. Use:
+- A) Sort  B) Sparklines  C) PivotTable  D) Goal Seek
+- **Answer: D.**
+
+**Q3 (Medium).** In `=VLOOKUP(E1,A2:C9,3,FALSE)`, the result comes from column:
+- A) C  B) A  C) B  D) E
+- **Answer: A.**
+
+**Q4 (Medium).** To total sales by city from 5000 rows without formulas, use a:
+- A) Macro only  B) Comment  C) PivotTable  D) Watermark
+- **Answer: C.**
+
+**Q5 (Easy).** Excel macros are written in:
+- A) SQL  B) VBA  C) HTML  D) CSS
+- **Answer: B.**
+
+**Q6 (Hard).** VLOOKUP cannot directly:
+- A) do an exact match  B) use another sheet  C) return a column to the left of the search column  D) return text
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Excel help (Microsoft Support): https://support.microsoft.com/excel$n$),
+    ('spreadsheets', 'basic-formulas', 'Spreadsheet basics and formulas: exam notes', $n$## Concept explanation
+A **spreadsheet** stores data in a grid of **rows** (numbers) and **columns** (letters). A box where they meet is a **cell**, named like **B3**. Every formula starts with `=`.
+
+```
+      A        B       C
+ 1  Name     Marks   Result
+ 2  Asha       72    =IF(B2>=33,"Pass","Fail")
+```
+
+## Important definitions
+- **Workbook**: the file. **Worksheet**: one sheet inside it.
+- **Range**: a block of cells, for example `A1:B10`.
+- **Function**: built-in calculation such as SUM.
+- **AutoFill**: drag the fill handle to continue a series or copy a formula.
+
+## Important facts for the exam
+- An Excel worksheet has **1,048,576 rows** and **16,384 columns** (last column **XFD**).
+- Default file type is `.xlsx`; macro-enabled is `.xlsm`.
+
+| Function | Gives |
+| --- | --- |
+| SUM | Total |
+| AVERAGE | Mean |
+| MAX / MIN | Largest / smallest |
+| COUNT | Cells with numbers |
+| COUNTA | Non-empty cells |
+| COUNTBLANK | Empty cells |
+| COUNTIF | Cells meeting a condition |
+| IF | One of two results |
+| LEN, LEFT, RIGHT, MID | Text length and parts |
+
+| Error | Meaning |
+| --- | --- |
+| #DIV/0! | Divided by zero or a blank cell |
+| #NAME? | Unknown function or name |
+| #REF! | Reference no longer valid |
+| #VALUE! | Wrong type of value |
+| #N/A | Value not found |
+| ##### | Column too narrow |
+
+## Comparisons and differences
+| Reference | Example | When copied |
+| --- | --- | --- |
+| Relative | A1 | Row and column change |
+| Absolute | $A$1 | Nothing changes |
+| Mixed | $A1 or A$1 | Only the free part changes |
+
+## Practical example
+Prices are in `B2:B5` and the tax rate in `E1`. In `C2` type `=B2*$E$1` and drag down. B2 moves to B3, B4, B5 while `$E$1` stays fixed.
+
+## Important exam points
+- Order of operations: brackets, `^`, then `*` `/`, then `+` `-`.
+- `&` joins text. `<>` means not equal.
+- **F4** cycles through reference types. **F2** edits a cell.
+- Text is left-aligned and numbers right-aligned by default.
+- **Ctrl + ;** enters today's date.
+
+## Commonly confused
+- **COUNT vs COUNTA**: numbers only versus anything typed.
+- **Delete key vs Delete cells**: clears content versus removes cells and shifts others.
+- **Worksheet vs workbook**: page versus file.
+
+## Quick revision
+1. Formulas start with =.
+2. $ locks a row or column.
+3. COUNT counts numbers only.
+4. #DIV/0! means division by zero.
+5. ##### means the column is narrow.
+6. XFD is the last column.
+7. Fill handle copies formulas.
+
+## Practice questions
+**Q1 (Easy).** `=2+3*4` returns:
+- A) 20  B) 24  C) 14  D) 9
+- **Answer: C.**
+
+**Q2 (Medium).** A1:A4 hold 10, "Ram", 20 and nothing. `=COUNT(A1:A4)` returns:
+- A) 2  B) 3  C) 4  D) 30
+- **Answer: A.**
+
+**Q3 (Medium).** `=A1+$B$1` in C1 is copied to C2. It becomes:
+- A) =A1+$B$1  B) =A2+$B$2  C) =A2+B1  D) =A2+$B$1
+- **Answer: D.**
+
+**Q4 (Easy).** A misspelt function name such as `=SUMM(A1:A3)` shows:
+- A) #REF!  B) #NAME?  C) #DIV/0!  D) #N/A
+- **Answer: B.**
+
+**Q5 (Medium).** `="COPA" & 2026` gives:
+- A) An error  B) 2026  C) COPA2026  D) COPA + 2026
+- **Answer: C.**
+
+**Q6 (Hard).** `=MID("COMPUTER",4,3)` returns:
+- A) PUT  B) MPU  C) UTE  D) COM
+- **Answer: A.** It starts at the 4th letter, P.
+
+## Sources
+- DGT COPA CTS 3.0, pages 24-28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Excel functions (Microsoft Support): https://support.microsoft.com/excel$n$),
+    ('spreadsheets', 'power-query', 'Power Query and Power BI: exam notes', $n$## Concept explanation
+**Power Query** imports data, cleans it and loads it, remembering every step so the same work repeats with one **Refresh**. **Power BI** turns data into interactive reports and dashboards.
+
+```
+ Connect → Transform → Load → Refresh later
+ (source)  (clean)     (sheet or data model)
+```
+
+This is often called **ETL**: extract, transform, load.
+
+## Important definitions
+- **Query**: saved set of steps that gets and shapes data.
+- **Applied steps**: the list of changes, in order.
+- **M language**: the formula language of Power Query.
+- **DAX**: formula language for calculations in the data model and Power BI.
+- **Data model**: related tables used together.
+- **Dashboard**: one screen of key charts and figures.
+
+## Important facts for the exam
+- In Excel, find Power Query under **Data → Get & Transform Data**.
+- Sources include Excel files, CSV, text, folders, databases and web pages.
+- The source file is **not changed** by the transformations.
+
+| Operation | Meaning |
+| --- | --- |
+| Append | Stack rows of two tables |
+| Merge | Join columns using a matching key |
+| Unpivot | Turn columns into rows |
+| Group By | Summarise rows |
+| Split Column | Break one column into several |
+
+## Comparisons and differences
+| Append | Merge |
+| --- | --- |
+| Adds rows | Adds columns |
+| Like SQL UNION | Like SQL JOIN |
+
+| Power Query | Power Pivot |
+| --- | --- |
+| Gets and cleans data | Models and calculates |
+| M | DAX |
+
+## Practical example
+Each month a new CSV of sales arrives in one folder. Create one query on the **folder**, remove blank rows and set data types. Next month, copy the file in and press **Refresh**.
+
+## Important exam points
+- Set the correct **data type** for each column.
+- Steps can be renamed, deleted or reordered.
+- **Power BI Desktop** builds reports; the Power BI service shares them online.
+- A **slicer** is a clickable filter.
+- Relationships link tables on a common field.
+
+## Commonly confused
+- **Refresh vs re-enter**: refresh re-runs the steps on the current source.
+- **Query vs formula**: a query shapes whole tables; a formula works in cells.
+- **Report vs dashboard**: a report can have many pages; a Power BI dashboard is a single page.
+
+## Quick revision
+1. Power Query does ETL.
+2. Its language is M.
+3. DAX is for the data model.
+4. Append adds rows.
+5. Merge joins columns.
+6. Refresh repeats the steps.
+7. Slicers filter visually.
+
+## Practice questions
+**Q1 (Easy).** The formula language behind Power Query is:
+- A) DAX  B) M  C) VBA  D) SQL only
+- **Answer: B.**
+
+**Q2 (Medium).** January and February sales have the same columns. To make one long table:
+- A) Merge  B) Split  C) Append  D) Unpivot
+- **Answer: C.**
+
+**Q3 (Medium).** To add customer city to an orders table using CustomerID:
+- A) Merge  B) Append  C) Group By  D) Freeze Panes
+- **Answer: A.**
+
+**Q4 (Medium).** Columns Jan, Feb, Mar should become rows under a Month column. Use:
+- A) Pivot chart  B) Sort  C) Append  D) Unpivot
+- **Answer: D.**
+
+**Q5 (Easy).** After the source file changes, you:
+- A) rebuild the query  B) press Refresh  C) retype the data  D) delete the steps
+- **Answer: B.**
+
+**Q6 (Hard).** Measures in a Power BI data model are written in:
+- A) DAX  B) HTML  C) M only  D) CSS
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Power Query documentation: https://learn.microsoft.com/power-query/
+- DAX reference: https://learn.microsoft.com/dax/$n$),
+    ('word-ppt', 'presentations', 'Presentations: exam notes', $n$## Concept explanation
+A **presentation program** shows information as **slides**. **Microsoft PowerPoint** and **Impress** (OpenOffice, LibreOffice) are common. A good slide has few words, readable text and pictures that help.
+
+```
+ Presentation
+   └── Slides
+         └── Layout: placeholders for title, text, picture, chart
+```
+
+## Important definitions
+- **Slide layout**: arrangement of placeholders on a slide.
+- **Theme**: matching colours, fonts and effects.
+- **Slide master**: controls the design of all slides that use it.
+- **Transition**: effect when moving from one slide to the next.
+- **Animation**: effect on an object inside a slide.
+- **Speaker notes**: text for the presenter, not shown to the audience.
+
+## Important facts for the exam
+| Extension | Meaning |
+| --- | --- |
+| .pptx | Presentation |
+| .ppsx | Opens directly as a slide show |
+| .potx | Template |
+| .odp | OpenDocument presentation |
+
+| Key | Action |
+| --- | --- |
+| Ctrl + M | New slide |
+| F5 | Start show from the first slide |
+| Shift + F5 | Start from the current slide |
+| Esc | End the show |
+| B / W during a show | Black / white screen |
+
+| Image format | Feature |
+| --- | --- |
+| JPEG | Small photos, lossy |
+| PNG | Lossless, supports transparency |
+| GIF | 256 colours, simple animation |
+| BMP | Uncompressed, large |
+
+## Comparisons and differences
+| Transition | Animation |
+| --- | --- |
+| Between slides | On text or objects |
+
+| Normal view | Slide Sorter view |
+| --- | --- |
+| Edit one slide | Reorder many thumbnails |
+
+## Practical example
+To put a school logo on every slide, open **View → Slide Master**, insert the logo on the top master, then close the master view.
+
+## Important exam points
+- **Handouts** print several slides on one page.
+- **Presenter View** shows notes and the next slide to the speaker only.
+- **Hide Slide** keeps a slide in the file but skips it in the show.
+- **SmartArt** turns lists into diagrams.
+- A password can protect a presentation.
+
+## Commonly confused
+- **Theme vs template**: colours and fonts versus a reusable starting file.
+- **Duplicate vs New slide**: copy of the current slide versus an empty layout.
+- **Layout vs master**: one slide's arrangement versus the design that controls many.
+
+## Quick revision
+1. Ctrl + M adds a slide.
+2. F5 starts from the beginning.
+3. Shift + F5 starts from the current slide.
+4. Slide master changes all slides.
+5. Transition between slides; animation within.
+6. PNG supports transparency.
+7. .ppsx opens as a show.
+
+## Practice questions
+**Q1 (Easy).** Which key starts a slide show from the first slide?
+- A) F1  B) F12  C) F5  D) F7
+- **Answer: C.**
+
+**Q2 (Medium).** To change the title font on all 40 slides at once, use:
+- A) Slide Master  B) Slide Sorter  C) Notes Page  D) Hide Slide
+- **Answer: A.**
+
+**Q3 (Easy).** An effect applied while one slide replaces another is a:
+- A) Animation  B) Theme  C) Layout  D) Transition
+- **Answer: D.**
+
+**Q4 (Medium).** Which image format keeps a transparent background without loss?
+- A) JPEG  B) PNG  C) BMP only  D) TXT
+- **Answer: B.**
+
+**Q5 (Medium).** During a show, pressing B:
+- A) Makes text bold  B) Goes back a slide  C) Blackens the screen  D) Ends the show
+- **Answer: C.**
+
+**Q6 (Hard).** A file that should open straight into the show is saved as:
+- A) .potx  B) .ppsx  C) .pptx  D) .png
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 20-24: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Microsoft PowerPoint help: https://support.microsoft.com/powerpoint$n$),
+    ('word-ppt', 'word', 'MS Word: exam notes', $n$## Concept explanation
+A **word processor** is used to type, edit, format, save and print documents. **Microsoft Word** is part of MS Office; **LibreOffice Writer** and **OpenOffice Writer** are free alternatives.
+
+```
+ Ribbon tabs: Home | Insert | Layout | References | Mailings | Review | View
+```
+
+## Important definitions
+- **Formatting**: changing how text looks (font, size, colour, alignment).
+- **Template**: ready-made layout used to start new documents.
+- **Mail merge**: one letter produced for many recipients from a data list.
+- **Macro**: recorded steps replayed with one command.
+- **Header / footer**: text repeated at the top or bottom of pages.
+- **Digital signature**: cryptographic proof of who signed and that the file was not changed.
+
+## Important facts for the exam
+| Extension | Meaning |
+| --- | --- |
+| .docx | Word document |
+| .doc | Word 97–2003 document |
+| .dotx | Word template |
+| .docm | Macro-enabled document |
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl + N / O / S | New / open / save |
+| F12 | Save As |
+| Ctrl + P | Print |
+| Ctrl + F / H | Find / replace |
+| Ctrl + B / I / U | Bold / italic / underline |
+| Ctrl + L / E / R / J | Left / centre / right / justify |
+| Ctrl + Enter | Page break |
+| Ctrl + K | Hyperlink |
+| Shift + F3 | Change case |
+| F7 | Spelling and grammar |
+
+## Comparisons and differences
+| Footnote | Endnote |
+| --- | --- |
+| Bottom of the same page | End of the document or section |
+
+| Portrait | Landscape |
+| --- | --- |
+| Taller than wide | Wider than tall |
+
+## Practical example
+Mail merge in four steps:
+1. Write the main letter.
+2. Choose the recipient list (for example an Excel sheet of names).
+3. Insert merge fields such as Name and City.
+4. Preview, then finish and print or email.
+
+## Important exam points
+- **Format Painter** copies formatting. Double-click it to apply many times.
+- **Track Changes** (Review tab) records edits for others to accept or reject.
+- **Table of Contents** is built from heading styles.
+- A **section break** allows different orientation, margins or headers in one file.
+- **Watermark** is faint text or a picture behind the page text.
+
+## Commonly confused
+- **Save vs Save As**: same file versus a new name or format.
+- **Page break vs section break**: new page only versus new settings.
+- **Indent vs margin**: one paragraph versus the whole page.
+- **Superscript vs subscript**: x² is superscript; H₂O uses subscript.
+
+## Quick revision
+1. .docx is the default format.
+2. Ctrl + H replaces.
+3. Ctrl + J justifies.
+4. Mail merge needs a main document and a data source.
+5. Format Painter copies formatting.
+6. Styles build the table of contents.
+7. F12 opens Save As.
+
+## Practice questions
+**Q1 (Easy).** Which extension is a Word template?
+- A) .docx  B) .dotx  C) .docm  D) .txt
+- **Answer: B.**
+
+**Q2 (Easy).** To send the same invitation with different names to 200 people, use:
+- A) Macro  B) Watermark  C) Mail merge  D) Track Changes
+- **Answer: C.**
+
+**Q3 (Medium).** One page must be landscape while the rest are portrait. Insert:
+- A) Section breaks  B) Page breaks only  C) A footer  D) A column break
+- **Answer: A.**
+
+**Q4 (Medium).** Ctrl + E does what?
+- A) Opens a file  B) Exits Word  C) Aligns right  D) Centres the paragraph
+- **Answer: D.**
+
+**Q5 (Medium).** To reuse one heading's formatting on several others, you can:
+- A) Press F7  B) Double-click Format Painter  C) Use Ctrl + K  D) Insert endnotes
+- **Answer: B.**
+
+**Q6 (Hard).** Which is produced automatically from heading styles?
+- A) Watermark  B) Header  C) Table of contents  D) Mail merge list
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 16-20: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Microsoft Word help: https://support.microsoft.com/word$n$)
   ) as t(subject_slug, topic_slug, title, body) loop
     select t.id into v_topic from topics t join subjects s on s.id = t.subject_id
       where s.slug = r.subject_slug and t.slug = r.topic_slug;

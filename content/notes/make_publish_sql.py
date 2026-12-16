@@ -12,6 +12,17 @@ NOTES = {  # file name: (subject slug, topic slug, title)
     'os-hardware-powershell': ('os-hardware', 'powershell', 'PowerShell: exam notes'),
     'os-hardware-linux': ('os-hardware', 'linux', 'Linux: exam notes'),
     'os-hardware-hardware': ('os-hardware', 'hardware', 'Computer hardware basics: exam notes'),
+    'word-ppt-word': ('word-ppt', 'word', 'MS Word: exam notes'),
+    'word-ppt-presentations': ('word-ppt', 'presentations', 'Presentations: exam notes'),
+    'spreadsheets-basic-formulas': ('spreadsheets', 'basic-formulas', 'Spreadsheet basics and formulas: exam notes'),
+    'spreadsheets-advanced': ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes'),
+    'spreadsheets-power-query': ('spreadsheets', 'power-query', 'Power Query and Power BI: exam notes'),
+    'mysql-queries': ('mysql', 'queries', 'SELECT and joins: exam notes'),
+    'mysql-ddl-dml': ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes'),
+    'html-css-html': ('html-css', 'html', 'HTML: exam notes'),
+    'html-css-css': ('html-css', 'css', 'CSS: exam notes'),
+    'javascript-basics': ('javascript', 'basics', 'JavaScript basics: exam notes'),
+    'javascript-dom': ('javascript', 'dom', 'DOM and events: exam notes'),
 }
 
 rows = []
