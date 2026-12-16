@@ -25,10 +25,14 @@ type Props = {
   serverNow: string;
   questions: TestQuestion[];
   initial: Record<string, Ans>;
+  initialSpent: Record<string, number>;
+  initialLocked: string[];
   candidateName: string;
   examLabel: string;
   negativeOn: boolean;
 };
+
+const MAX_SPENT_MS = 10 * 60 * 1000; // a question left open longer than this says nothing about speed
 
 type Status = 'notVisited' | 'notAnswered' | 'answered' | 'marked' | 'answeredMarked';
 
@@ -45,6 +49,9 @@ export default function TestClient(props: Props) {
   const [index, setIndex] = useState(0);
   const [visited, setVisited] = useState<Set<string>>(() => new Set([...Object.keys(initial), questions[0]?.vid].filter(Boolean) as string[]));
   const [feedback, setFeedback] = useState<Record<string, { correct: string; explanation: string | null }>>({});
+  // Questions whose answer has been shown. Their selected option can no longer change.
+  const [locked, setLocked] = useState<Set<string>>(() => new Set(props.initialLocked));
+  const [checking, setChecking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSubmit, setShowSubmit] = useState(false);
@@ -55,6 +62,9 @@ export default function TestClient(props: Props) {
 
   const offsetRef = useRef(Date.parse(serverNow) - Date.now());
   const dirty = useRef<Map<string, Ans>>(new Map());
+  const spent = useRef<Map<string, number>>(new Map(Object.entries(props.initialSpent)));
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
   const submittingRef = useRef(false);
   const dirtyKey = `copa:dirty:${attemptId}`;
   const [online, setOnline] = useState(true);
@@ -63,7 +73,7 @@ export default function TestClient(props: Props) {
   const persistDirty = useCallback(() => {
     try {
       if (dirty.current.size === 0) window.localStorage.removeItem(dirtyKey);
-      else window.localStorage.setItem(dirtyKey, JSON.stringify(Array.from(dirty.current.entries())));
+      else window.localStorage.setItem(dirtyKey, JSON.stringify(Array.from(dirty.current, ([vid, a]) => [vid, a, spent.current.get(vid) ?? 0])));
     } catch {
       // Storage may be blocked; the in-memory retry still works.
     }
@@ -78,8 +88,12 @@ export default function TestClient(props: Props) {
     try {
       const raw = window.localStorage.getItem(dirtyKey);
       if (raw) {
-        const saved = JSON.parse(raw) as [string, Ans][];
-        saved.forEach(([vid, a]) => { if (!dirty.current.has(vid)) dirty.current.set(vid, a); });
+        const lockedIds = new Set(props.initialLocked);
+        const saved = (JSON.parse(raw) as [string, Ans, number?][]).filter(([vid]) => !lockedIds.has(vid));
+        saved.forEach(([vid, a, ms]) => {
+          if (!dirty.current.has(vid)) dirty.current.set(vid, a);
+          spent.current.set(vid, Math.max(spent.current.get(vid) ?? 0, ms ?? 0));
+        });
         setAnswers((prev) => {
           const next = { ...prev };
           saved.forEach(([vid, a]) => { next[vid] = a; });
@@ -112,6 +126,7 @@ export default function TestClient(props: Props) {
       user_id: userId,
       selected_key: a.key,
       marked_for_review: a.marked,
+      time_spent_ms: Math.min(spent.current.get(vid) ?? 0, MAX_SPENT_MS),
       updated_at: new Date().toISOString(),
     }));
     const { error: saveError } = await supabase
@@ -128,17 +143,44 @@ export default function TestClient(props: Props) {
     return true;
   }, [attemptId, userId, supabase, persistDirty]);
 
+  // Time on the question that is open now, counted each second while the page is visible. It stops once
+  // the answer is shown, because reading an explanation is not answering time.
+  const vidNow = questions[index]?.vid;
+  const timing = !!vidNow && started && !locked.has(vidNow);
+  const timingRef = useRef<{ vid: string | undefined; unsaved: boolean }>({ vid: undefined, unsaved: false });
+  const saveTime = useCallback(() => {
+    const { vid, unsaved } = timingRef.current;
+    if (!vid || !unsaved) return;
+    timingRef.current.unsaved = false;
+    if (!dirty.current.has(vid)) dirty.current.set(vid, answersRef.current[vid] ?? { key: null, marked: false });
+  }, []);
+  useEffect(() => {
+    if (!timing || !vidNow) return;
+    timingRef.current = { vid: vidNow, unsaved: false };
+    let last = Date.now();
+    const id = setInterval(() => {
+      const t = Date.now();
+      const step = Math.min(t - last, 2000); // a sleeping laptop does not add hours
+      last = t;
+      if (document.visibilityState !== 'visible' || submittingRef.current) return;
+      spent.current.set(vidNow, (spent.current.get(vidNow) ?? 0) + step);
+      timingRef.current.unsaved = true;
+    }, 1000);
+    return () => { clearInterval(id); saveTime(); };
+  }, [timing, vidNow, saveTime]);
+
   useEffect(() => {
     const id = setInterval(() => { if (!submittingRef.current) void flush(); }, 1000);
-    const onHide = () => { if (document.visibilityState === 'hidden') void flush(); };
+    const onHide = () => { if (document.visibilityState === 'hidden') { saveTime(); void flush(); } };
     document.addEventListener('visibilitychange', onHide);
     return () => {
       clearInterval(id);
       document.removeEventListener('visibilitychange', onHide);
     };
-  }, [flush]);
+  }, [flush, saveTime]);
 
   const update = (vid: string, patch: Partial<Ans>) => {
+    if (locked.has(vid) && 'key' in patch) return;
     setAnswers((prev) => {
       const next = { ...(prev[vid] ?? { key: null, marked: false }), ...patch };
       dirty.current.set(vid, next);
@@ -177,6 +219,7 @@ export default function TestClient(props: Props) {
     if (submittingRef.current) return;
     submittingRef.current = true;
     setBusy(true);
+    saveTime();
     const saved = await flush();
     if (!saved && !auto) {
       submittingRef.current = false;
@@ -192,7 +235,7 @@ export default function TestClient(props: Props) {
       return;
     }
     router.push(`/result/${attemptId}`);
-  }, [attemptId, flush, router, supabase]);
+  }, [attemptId, flush, router, saveTime, supabase]);
 
   const remaining = deadline
     ? Math.max(0, Math.floor((Date.parse(deadline) - (now + offsetRef.current)) / 1000))
@@ -240,7 +283,7 @@ export default function TestClient(props: Props) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [started, showSubmit, index, questions, goTo]);
+  }, [started, showSubmit, index, questions, goTo, locked]);
 
   async function beginExam() {
     setStarting(true);
@@ -259,29 +302,51 @@ export default function TestClient(props: Props) {
     setStarting(false);
   }
 
+  // Shows the answer and locks this question: the option selected now is the one that counts.
   async function check(vid: string) {
+    if (checking) return;
+    setChecking(true);
+    saveTime();
+    await flush(); // the saved answer and the one on screen must agree before it is locked
     const { data, error: revealError } = await supabase.rpc('reveal_answer', {
       p_attempt: attemptId,
       p_question_version: vid,
+      p_key: answersRef.current[vid]?.key ?? null,
     });
-    if (revealError) { setError(revealError.message); return; }
+    setChecking(false);
     const row = Array.isArray(data) ? data[0] : data;
-    if (row) setFeedback((f) => ({ ...f, [vid]: { correct: row.correct_key, explanation: row.explanation_en } }));
+    if (revealError || !row) { setError(navigator.onLine ? revealError?.message ?? 'Could not show the answer. Try again.' : 'Connect to the internet to check an answer.'); return; }
+    setError(null);
+    dirty.current.delete(vid);
+    persistDirty();
+    setAnswers((prev) => ({ ...prev, [vid]: { key: row.locked_key ?? null, marked: prev[vid]?.marked ?? false } }));
+    setLocked((prev) => new Set(prev).add(vid));
+    setFeedback((f) => ({ ...f, [vid]: { correct: row.correct_key, explanation: row.explanation_en } }));
   }
 
   const q = questions[index];
   const current: Ans = (q && answers[q.vid]) || { key: null, marked: false };
   const fb = q ? feedback[q.vid] : undefined;
+  const isLocked = !!q && locked.has(q.vid);
+  // A question checked before a refresh shows its answer again when it is opened.
+  // Waits for a check already running, and asks once per question so a failure cannot loop (the button still retries).
+  const reopened = useRef(new Set<string>());
+  useEffect(() => {
+    if (!q || !isLocked || fb || checking || reopened.current.has(q.vid)) return;
+    reopened.current.add(q.vid);
+    void check(q.vid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q?.vid, isLocked, checking]);
 
   // Section groups for the palette, in question order.
   const sections = useMemo(() => {
-    const groups: { name: string; items: { q: TestQuestion; i: number }[] }[] = [];
+    const groups = new Map<string, { q: TestQuestion; i: number }[]>();
     questions.forEach((qq, i) => {
-      const last = groups[groups.length - 1];
-      if (last && last.name === qq.section) last.items.push({ q: qq, i });
-      else groups.push({ name: qq.section, items: [{ q: qq, i }] });
+      const g = groups.get(qq.section);
+      if (g) g.push({ q: qq, i });
+      else groups.set(qq.section, [{ q: qq, i }]);
     });
-    return groups;
+    return Array.from(groups, ([name, items]) => ({ name, items }));
   }, [questions]);
 
   // ---- Instructions screen (exam mode, before starting)
@@ -301,9 +366,10 @@ export default function TestClient(props: Props) {
           <ol>
             <li>The test has {questions.length} {questions.length === 1 ? 'question' : 'questions'}. Duration: {minutes ?? '–'} minutes.</li>
             <li>The timer starts when you press <b>I am ready to begin</b>. It shows the time left at the top right, and the test submits automatically when it reaches zero.</li>
+            {sections.length > 1 && <li>Sections: {sections.map((g) => `${g.name} (${g.items.length})`).join(', ')}. You can move between them at any time.</li>}
             <li>Each question has four options. Select one and press <b>Save &amp; Next</b>.</li>
             <li>Use <b>Mark for Review &amp; Next</b> to come back to a question later.</li>
-            <li>Marks: each correct answer gives the question&apos;s marks.{negativeOn ? ' Wrong answers lose the negative marks shown on each question.' : ' There is no negative marking in this test.'}</li>
+            <li>Marks: each correct answer gives the question&apos;s marks.{negativeOn ? ' Wrong answers lose the negative marks shown on each question.' : ' There is no negative marking in this test, so answer every question.'}</li>
             <li>Your answers are saved as you go. A refresh or a dropped connection will not lose them.</li>
           </ol>
           <h3>Question palette colours</h3>
@@ -399,6 +465,7 @@ export default function TestClient(props: Props) {
                       type="radio"
                       name={`q-${q.vid}`}
                       checked={selected}
+                      disabled={isLocked}
                       onChange={() => update(q.vid, { key: o.key })}
                     />
                     <span className="k">{o.key}.</span>
@@ -410,6 +477,7 @@ export default function TestClient(props: Props) {
               {fb && (
                 <div className="cbt-feedback">
                   <b>Correct answer: {fb.correct}</b>
+                  {!current.key && <p>You looked before answering, so this counts as not attempted.</p>}
                   {fb.explanation && <p>{fb.explanation}</p>}
                 </div>
               )}
@@ -422,7 +490,9 @@ export default function TestClient(props: Props) {
                     ← Previous
                   </button>
                   {mode === 'practice' && (
-                    <button className="cbt-btn" onClick={() => void check(q.vid)}>Check answer</button>
+                    <button className="cbt-btn" disabled={checking || !!fb} title="Your answer is locked once you check it" onClick={() => void check(q.vid)}>
+                      {checking ? 'Checking…' : fb ? 'Answer checked' : current.key ? 'Check answer' : 'Show answer'}
+                    </button>
                   )}
                 </div>
                 <div className="group">
@@ -434,7 +504,7 @@ export default function TestClient(props: Props) {
                   </button>
                   <button
                     className="cbt-btn ghost"
-                    disabled={!current.key}
+                    disabled={!current.key || isLocked}
                     onClick={() => update(q.vid, { key: null })}
                   >
                     Clear Response
@@ -517,7 +587,7 @@ export default function TestClient(props: Props) {
             <p>{mode === 'exam' ? 'Your answers are saved, but the timer keeps running. You can resume from the dashboard until time runs out.' : 'Your answers are saved. You can resume this test from the dashboard.'}</p>
             <div className="row">
               <button className="cbt-btn" onClick={() => setShowLeave(false)}>Stay</button>
-              <button className="cbt-btn primary" onClick={() => router.push('/dashboard')}>Leave</button>
+              <button className="cbt-btn primary" onClick={() => { saveTime(); void flush(); router.push('/dashboard'); }}>Leave</button>
             </div>
           </div>
         </div>

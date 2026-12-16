@@ -176,3 +176,30 @@ export async function checkDuplicates(input: { json: string; track: string; subj
   for (const r of (dupes ?? []) as { item_no: number; paper_title: string }[]) if (!seen.has(r.item_no)) seen.set(r.item_no, r.paper_title);
   return { dupes: [...seen.entries()].map(([no, where]) => ({ no, where })).sort((a, b) => a.no - b.no) };
 }
+
+// ---- Single questions: edit, withdraw, close reports. The database checks the caller is an admin.
+const questionPage = (id: string, key: 'ok' | 'error', msg: string): never => redirect(`/admin/questions/${encodeURIComponent(id)}?${key}=${encodeURIComponent(msg)}`);
+
+export async function saveQuestion(input: { id: string; version: string; resolve: boolean; item: Record<string, unknown> }): Promise<{ error: string }> {
+  const { error } = await createClient().rpc('admin_save_question', { p_question: input.id, p_version: input.version, p_item: input.item, p_resolve: input.resolve });
+  if (error) return { error: error.message === 'admin only' ? 'This account is not an admin.' : error.message };
+  revalidatePath('/admin/questions');
+  return questionPage(input.id, 'ok', 'Question saved. New tests use this version; finished tests are unchanged.');
+}
+
+export async function withdrawQuestion(formData: FormData) {
+  const id = String(formData.get('id') ?? '');
+  const withdrawn = formData.get('withdrawn') === 'true';
+  const { error } = await createClient().rpc('admin_withdraw_question', { p_question: id, p_withdrawn: withdrawn });
+  if (error) questionPage(id, 'error', error.message);
+  revalidatePath('/admin/questions');
+  questionPage(id, 'ok', withdrawn ? 'Question withdrawn. New tests will not include it.' : 'Question restored.');
+}
+
+export async function closeReports(formData: FormData) {
+  const id = String(formData.get('id') ?? '');
+  const { error } = await createClient().rpc('admin_close_reports', { p_question: id, p_status: String(formData.get('status') ?? '') });
+  if (error) questionPage(id, 'error', error.message);
+  revalidatePath('/admin/questions');
+  questionPage(id, 'ok', 'Reports closed.');
+}

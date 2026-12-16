@@ -267,3 +267,15 @@ export async function updateFocus(formData: FormData) {
   revalidatePath('/', 'layout');
   back('/profile', 'ok', subjects.length ? 'Focus subjects saved' : 'Focus cleared');
 }
+
+// Full mock: 75 trade + 25 general questions in 2 hours. An unfinished one is opened again.
+export async function startFullMock() {
+  const { data, error } = await createClient().rpc('start_full_mock');
+  if (error || !data) redirect(`/practice?error=${encodeURIComponent(error?.message ?? 'Could not start the mock')}`);
+  redirect(`/test/${data}`);
+}
+
+export async function reportQuestion(attemptId: string, position: number, reason: string, note: string): Promise<{ ok: boolean; error?: string }> {
+  const { error } = await createClient().rpc('report_question', { p_attempt: attemptId, p_position: position, p_reason: reason, p_note: note });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}

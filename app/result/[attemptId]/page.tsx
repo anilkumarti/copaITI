@@ -4,6 +4,7 @@ import Celebrate from '@/components/Celebrate';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
+import ReportQuestion from './ReportQuestion';
 import ExplainMistake from './ExplainMistake';
 import ShareCard from './ShareCard';
 import StarButton from '@/components/StarButton';
@@ -34,7 +35,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at')
+    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at')
     .eq('id', params.attemptId)
     .maybeSingle();
   if (!attempt) notFound();
@@ -46,8 +47,9 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const { data: aiPos } = await supabase.rpc('ai_attempt_positions', { p_attempt: attempt.id });
   const aiSet = new Set((aiPos ?? []) as number[]);
   // Topic ids per question, so each wrong answer can link to the notes for that topic.
-  const { data: topicRows } = await supabase.from('attempt_questions').select('position, topic_id').eq('attempt_id', attempt.id);
-  const topicOf = new Map(((topicRows ?? []) as { position: number; topic_id: string }[]).map((t) => [t.position, t.topic_id]));
+  const { data: topicRows } = await supabase.from('attempt_questions').select('position, topic_id, question_version_id, subjects(name_en, track)').eq('attempt_id', attempt.id);
+  const topicList = (topicRows ?? []) as unknown as { position: number; topic_id: string; question_version_id: string; subjects: { name_en: string; track: string } | null }[];
+  const topicOf = new Map(topicList.map((t) => [t.position, t.topic_id]));
   // Question ids and the student's starred questions, for the Save buttons.
   const { data: qidRows } = await supabase.from('attempt_questions').select('position, question_versions(question_id)').eq('attempt_id', attempt.id);
   const qidOf = new Map(((qidRows ?? []) as unknown as { position: number; question_versions: { question_id: string } | null }[]).map((t) => [t.position, t.question_versions?.question_id ?? '']));
@@ -61,6 +63,40 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const speechLabels = items.map((r) => `Question ${r.question_no}`);
   const { data: dailyData } = attempt.daily_day ? await supabase.rpc('daily_status') : { data: null };
   const streak = (dailyData as { streak?: number } | null)?.streak ?? 0;
+
+  // A full mock is reported by section and subject, like a marks sheet.
+  const isMock = attempt.track === 'full';
+  type Line = { name: string; track: string; total: number; correct: number; wrong: number; ms: number; timed: number };
+  const lines = new Map<string, Line>();
+  if (isMock) {
+    const { data: timeRows } = await supabase.from('attempt_answers').select('question_version_id, time_spent_ms').eq('attempt_id', attempt.id);
+    const msOf = new Map(((timeRows ?? []) as { question_version_id: string; time_spent_ms: number }[]).map((r) => [r.question_version_id, r.time_spent_ms]));
+    const at = new Map(topicList.map((r) => [r.position, r]));
+    for (const r of items) {
+      const p = at.get(r.question_no);
+      if (!p?.subjects) continue;
+      const l = lines.get(p.subjects.name_en) ?? { name: p.subjects.name_en, track: p.subjects.track, total: 0, correct: 0, wrong: 0, ms: 0, timed: 0 };
+      l.total += 1;
+      if (r.is_correct) l.correct += 1;
+      else if (r.selected_key) l.wrong += 1;
+      const ms = msOf.get(p.question_version_id) ?? 0;
+      if (ms > 0) { l.ms += ms; l.timed += 1; }
+      lines.set(l.name, l);
+    }
+  }
+  const sections = ([['trade', 'Trade (COPA)'], ['non_trade', 'General']] as const).map(([track, name]) => {
+    const subjects = [...lines.values()].filter((l) => l.track === track).sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total);
+    const sum = (k: 'total' | 'correct' | 'wrong' | 'ms' | 'timed') => subjects.reduce((n, l) => n + l[k], 0);
+    return { name, subjects, sum: { name, track, total: sum('total'), correct: sum('correct'), wrong: sum('wrong'), ms: sum('ms'), timed: sum('timed') } };
+  });
+  const lineCells = (l: Line) => (
+    <>
+      <td data-label="Marks">{l.correct} / {l.total}</td>
+      <td data-label="Wrong">{l.wrong}</td>
+      <td data-label="Blank">{l.total - l.correct - l.wrong}</td>
+      <td data-label="Time each">{l.timed ? `${Math.round(l.ms / l.timed / 1000)} s` : '–'}</td>
+    </>
+  );
 
   const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
   const minutes = attempt.time_taken_sec ? `${Math.round(attempt.time_taken_sec / 60)} min` : '–';
@@ -110,7 +146,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           </div>
           <h1>Test result</h1>
           <div className="sub">
-            <span className={`badge ${attempt.mode === 'exam' ? 'exam' : 'practice'}`}>{attempt.mode === 'exam' ? 'Exam' : 'Practice'}</span>
+            <span className={`badge ${attempt.mode === 'exam' ? 'exam' : 'practice'}`}>{isMock ? 'Full mock' : attempt.mode === 'exam' ? 'Exam' : 'Practice'}</span>
           </div>
         </div>
         <Link href="/practice" className="btn secondary">Practise again</Link>
@@ -142,6 +178,22 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           <div className="value">{minutes}</div>
         </div>
       </div>
+
+      {isMock && (
+        <div className="card">
+          <div className="card-head"><h2>Marks by section</h2><span className="hint">Weakest subject first. You have about 72 s a question.</span></div>
+          <table>
+            <thead><tr><th>Subject</th><th>Marks</th><th>Wrong</th><th>Blank</th><th>Time each</th></tr></thead>
+            {sections.map((s) => (
+              <tbody key={s.name}>
+                <tr style={{ fontWeight: 700 }}><td data-label="Section">{s.name}</td>{lineCells(s.sum)}</tr>
+                {s.subjects.map((l) => <tr key={l.name}><td data-label="Subject">{l.name}</td>{lineCells(l)}</tr>)}
+              </tbody>
+            ))}
+          </table>
+          {attempt.unattempted > 0 && <p className="muted" style={{ marginBottom: 0 }}>You left {attempt.unattempted} blank. The real exam has no negative marking, so answer every question, even if you must guess.</p>}
+        </div>
+      )}
 
       <div className="next-step" role="region" aria-label="What to do next">
         <div>
@@ -213,6 +265,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
             {!isGuest && qidOf.get(r.question_no) && (
               <span><StarButton questionId={qidOf.get(r.question_no)!} initial={starred.has(qidOf.get(r.question_no)!)} /></span>
             )}
+            {!isGuest && !aiSet.has(r.question_no) && <ReportQuestion attemptId={attempt.id} position={r.question_no} />}
             </div>
             {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
             {state !== 'right' && topicOf.get(r.question_no) && (

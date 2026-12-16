@@ -38,7 +38,7 @@ List the 5 concepts students most often get wrong in this topic. For each, give 
 - Exam: ${i.exam}
 - Subject: ${i.subject}
 - Topic: ${i.topic}${i.syllabusRef ? `\n- Syllabus reference: ${i.syllabusRef}` : ''}
-- Question style: objective multiple-choice questions, four options, one correct answer. Marking: +1 for a correct answer, a small negative mark for a wrong one.
+- Question style: objective multiple-choice questions, four options, one correct answer. Marking: +1 for a correct answer, no negative marking for a wrong one.
 
 ## About me (use this to prioritise)
 ${profile.join('\n')}

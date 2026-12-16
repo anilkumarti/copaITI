@@ -119,7 +119,7 @@ export default async function SubjectPage(
 
             <div className="actions">
               <label className="check">
-                <input type="checkbox" name="negative" /> Apply negative marking
+                <input type="checkbox" name="negative" /> Negative marking (the real exam has none)
               </label>
               <SubmitButton pendingText="Starting…">Start test</SubmitButton>
             </div>

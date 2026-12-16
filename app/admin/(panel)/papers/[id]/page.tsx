@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 
-type Q = { id: string; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
+type Q = { id: string; withdrawn: boolean; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
 type V = { id: string; stem_en: string; options: { key: string; en: string }[] };
 type K = { question_version_id: string; correct_key: string; explanation_en: string | null };
 
@@ -20,7 +20,7 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
 
   const { data: qs } = await supabase
     .from('questions')
-    .select('id, current_version_id, topics(name_en, subjects(name_en))')
+    .select('id, withdrawn, current_version_id, topics(name_en, subjects(name_en))')
     .eq('paper_id', paper.id)
     .order('created_at');
   const rows = (qs ?? []) as unknown as Q[];
@@ -51,7 +51,7 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
         return (
           <div key={r.id} className="card" style={{ marginBottom: 12 }}>
             <div className="muted" style={{ fontSize: '0.85rem' }}>
-              Question {i + 1}{r.topics ? ` · ${r.topics.subjects?.name_en ?? ''} / ${r.topics.name_en}` : ''}
+              Question {i + 1}{r.topics ? ` · ${r.topics.subjects?.name_en ?? ''} / ${r.topics.name_en}` : ''}{r.withdrawn && <> · <b>Withdrawn</b></>} · <Link href={`/admin/questions/${r.id}`}>Edit</Link>
             </div>
             <p style={{ fontWeight: 600 }}>{v?.stem_en}</p>
             {v?.options.map((o) => (

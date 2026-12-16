@@ -200,7 +200,7 @@ export function buildFallbackCoach(i: CoachInput): CoachOutput {
     }
   }
   if (i.exam_skip_pct !== null && i.exam_skip_pct >= 15) {
-    add(73, 'You leave too many exam questions blank', `${i.exam_skip_pct}% were skipped. With a small negative mark, an informed guess after removing two options usually pays.`, 'watch');
+    add(73, 'You leave too many exam questions blank', `${i.exam_skip_pct}% were skipped. The exam has no negative marking, so a blank can only lose marks. Answer every question.`, 'watch');
   }
   if (i.trend.length >= 3) {
     const half = Math.floor(i.trend.length / 2);

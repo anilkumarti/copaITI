@@ -2,11 +2,14 @@ import Link from 'next/link';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
 import { focusPapers, getFocus } from '@/lib/focus';
+import SubmitButton from '@/components/SubmitButton';
+import { startFullMock } from '@/app/actions';
 import Icon from '@/components/Icon';
 
 type Subject = { id: string; track: string; name_en: string; slug: string };
 
-export default async function PracticePage() {
+export default async function PracticePage(props: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await props.searchParams;
   const supabase = createClient();
   const { data } = await supabase
     .from('subjects')
@@ -27,6 +30,13 @@ export default async function PracticePage() {
     papersIn.get(c.subject_id)!.add(c.paper_id);
   }
   const perSubject = new Map(Array.from(papersIn, ([k, v]) => [k, v.size] as const));
+
+  // The latest full mock: still open, or the last score.
+  const { data: mockRows } = user
+    ? await supabase.from('attempts').select('id, status, deadline, score, max_score').eq('user_id', user.id).eq('track', 'full').order('started_at', { ascending: false }).limit(1)
+    : { data: null };
+  const mock = mockRows?.[0];
+  const mockOpen = mock?.status === 'in_progress' && (!mock.deadline || Date.parse(mock.deadline) > Date.now());
 
   const groups = [
     {
@@ -53,6 +63,22 @@ export default async function PracticePage() {
           <div className="sub">Choose a subject, then a topic or a full subject test.</div>
         </div>
       </div>
+
+      {error && <div className="notice error">{error}</div>}
+
+      <section className="next-step" aria-labelledby="full-mock">
+        <div>
+          <div className="next-eyebrow">Like the real exam</div>
+          <h2 className="next-title" id="full-mock" style={{ color: 'inherit' }}>Full mock test</h2>
+          <div>75 trade + 25 general questions · 2 hours · no negative marking</div>
+          {mock?.status === 'submitted' && <div style={{ marginTop: 6 }}><Link href={`/result/${mock.id}`} style={{ color: '#fff' }}>Last mock: {Number(mock.score)} / {Number(mock.max_score)}. See the result</Link></div>}
+        </div>
+        <div className="next-actions">
+          <form action={startFullMock}>
+            <SubmitButton className="btn light" pendingText="Opening…">{mockOpen ? 'Continue mock' : mock ? 'Take another mock' : 'Take a full mock'}</SubmitButton>
+          </form>
+        </div>
+      </section>
 
       {focusSubjects.length > 0 && (
         <section className="focus-block">

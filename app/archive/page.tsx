@@ -66,7 +66,7 @@ export default async function ArchivePage() {
               {rows.map((a) => (
                 <tr key={a.id}>
                   <td data-label="Started">{formatDateTime(a.started_at)}</td>
-                  <td data-label="Mode"><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
+                  <td data-label="Mode"><span className={`badge ${a.mode === 'exam' ? 'exam' : 'practice'}`}>{a.track === 'full' ? 'Full mock' : a.mode === 'exam' ? 'Exam' : 'Practice'}</span></td>
                   <td data-label="Status">
                     {a.status === 'submitted'
                       ? <span className="badge ok">Submitted</span>

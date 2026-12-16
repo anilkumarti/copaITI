@@ -31,7 +31,9 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 - Dashboard: recent tests, average accuracy, weak topics (10+ attempts, under 60%).
 - Practice: trade and non-trade subjects, topic or whole-subject tests, practice (untimed) or exam (72 s per question) mode.
 - Test engine: timer from the server deadline, navigator, mark for review, autosave every second, resume after refresh, confirm-submit, auto-submit at the deadline.
-- Practice mode: "Check answer" reveals the key and explanation for one question.
+- Practice mode: "Check answer" reveals the key and explanation for one question and locks the answer given.
+- Full mock: 75 trade + 25 general questions in 2 hours, with marks by section and subject.
+- Students can report a question. Admins search, edit, withdraw and restore questions at `/admin/questions`.
 - Results: score, accuracy, per-question review with explanations (available only after submit).
 - Archive: every attempt kept separately; open attempts can be resumed.
 
@@ -45,12 +47,9 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 
 ## Not built yet
 
-- CSV import and editing a saved question (papers are added as JSON; fix mistakes by unpublishing and re-adding).
-- Wrong-answer notebook and bookmarks (tables exist; no UI).
-- Analytics charts, recent-accuracy windows, and recommendation text.
 - Hindi UI (Hindi fields are stored, but the UI shows English).
-- Question reporting UI (table exists).
-- Leaderboards, daily 10, spaced revision, PWA (Phase 2 in the plan).
+- Previous-year questions.
+- Spaced revision of single questions.
 
 ## Before real use
 
@@ -62,12 +61,12 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
   ```
 
 - No real questions are included. Answer keys need a human check before they are published.
-- Negative marking is a per-attempt option because the rule is unconfirmed.
+- The exam has no negative marking (MPESB rulebook 2026, p. 50). It stays as an optional practice setting, off by default.
 
 ## Checks run
 
 - `npm run typecheck` and `npm run build` pass.
-- The migration and seed were run on an in-memory Postgres (PGlite) with Supabase-style grants. Grading, submit idempotency, answer lock after submit, key isolation, cross-user isolation, self-promotion block, and practice-only reveal were all checked. The check harness is not in the repo. It is not a substitute for testing against your real Supabase project.
+- `npm test` runs every migration and the seed on an in-memory Postgres (PGlite, development only). It checks marking, answer locking, key secrecy, the full mock, and question reports and edits. GitHub runs it on every push. It is not a substitute for testing against your real Supabase project.
 
 
 ## Admin area

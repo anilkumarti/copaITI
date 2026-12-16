@@ -72,7 +72,7 @@ export default async function PaperPage(
                 <input type="hidden" name="paper" value={paper.id} />
                 <input type="hidden" name="batch" value={b.level} />
                 <label className="check" style={{ fontSize: '0.85rem' }}>
-                  <input type="checkbox" name="negative" /> Negative marking
+                  <input type="checkbox" name="negative" /> Negative marking (the real exam has none)
                 </label>
                 <div className="batch-buttons">
                   <SubmitButton className="btn block" name="mode" value="practice" pendingText="Starting…">

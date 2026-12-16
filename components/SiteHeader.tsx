@@ -37,6 +37,7 @@ export default function SiteHeader({
             <div className="topbar-right">
               <nav aria-label="Admin" className="admin-nav">
                 {link('/admin', 'Papers', pathname === '/admin')}
+                {link('/admin/questions', 'Questions', pathname.startsWith('/admin/questions'))}
                 {link('/admin/new', 'New paper', pathname.startsWith('/admin/new'))}
                 {link('/admin/leaderboard', 'Students', pathname.startsWith('/admin/leaderboard'))}
                 {link('/admin/syllabus', 'Syllabus', pathname.startsWith('/admin/syllabus'))}
