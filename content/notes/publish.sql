@@ -8,6 +8,1970 @@ begin
   if v_admin is null then raise exception 'no admin account'; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
   for r in select * from (values
+    ('ai-tools', 'basics', 'AI tools: exam notes', $n$## Concept explanation
+**Artificial intelligence (AI)** is software doing tasks that need human-like judgement. **Generative AI** creates new text, images, audio or code from a **prompt**.
+
+```
+ Prompt -> AI model -> Output -> You check it
+```
+
+## Important definitions
+- **Machine learning**: learning patterns from data.
+- **Deep learning**: machine learning with many-layered neural networks.
+- **LLM**: large language model.
+- **Hallucination**: a confident but false answer.
+
+## Important facts for the exam
+| Task | Tool examples |
+| --- | --- |
+| Chat and writing | ChatGPT, Gemini, Claude, Copilot |
+| Images | DALL-E, Midjourney |
+| Code help | GitHub Copilot |
+
+- A good prompt states the **role, task, context and format**.
+- **NLP** deals with human language.
+
+## Comparisons and differences
+| Traditional program | Machine learning |
+| --- | --- |
+| Follows written rules | Learns rules from data |
+
+| Weak (narrow) AI | General AI |
+| --- | --- |
+| Good at specific tasks | Human-wide ability; not yet achieved |
+
+## Practical example
+Weak prompt: "Write a letter." Better: "Write a short, polite leave application from an ITI student to the principal for two days of fever."
+
+## Important exam points
+- Verify facts from reliable sources.
+- Do not paste passwords or private data into AI tools.
+- AI output can carry **bias** from its training data.
+- Say when work was made with AI help.
+
+## Commonly confused
+- **AI vs ML**: ML is one part of AI.
+- **Search engine vs chatbot**: finds sources versus writes an answer.
+
+## Quick revision
+1. Generative AI creates content.
+2. LLMs work with language.
+3. Hallucinations happen.
+4. Clear prompts help.
+5. Protect private data.
+
+## Practice questions
+**Q1 (Easy).** The instruction you give a generative AI tool is a:
+- A) pixel  B) partition  C) prompt  D) protocol
+- **Answer: C.**
+
+**Q2 (Easy).** A confident but false AI answer is called:
+- A) compilation  B) encryption  C) phishing  D) hallucination
+- **Answer: D.**
+
+**Q3 (Medium).** Which is a subset of artificial intelligence?
+- A) Machine learning  B) Spreadsheet formatting  C) Disk partitioning  D) Cable crimping
+- **Answer: A.**
+
+**Q4 (Medium).** Which prompt is likely to work best?
+- A) "Do it"  B) "List 5 OSI exam points in a table"  C) "OSI"  D) "Tell stuff"
+- **Answer: B.**
+
+**Q5 (Medium).** Before using an AI answer in your notes, you should:
+- A) delete your files  B) accept it as final  C) check it against a reliable source  D) share your password
+- **Answer: C.**
+
+**Q6 (Hard).** Bias in AI output mainly comes from:
+- A) patterns in the training data  B) the file extension  C) the monitor resolution  D) the keyboard layout
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('cloud-sdlc', 'cloud', 'Cloud computing: exam notes', $n$## Concept explanation
+**Cloud computing** provides computing resources over the Internet, on demand, paid as you use them.
+
+```
+  You manage more <----------------> Provider manages more
+  On-premises   IaaS      PaaS      SaaS
+```
+
+## Important definitions
+- **Virtualisation**: running several virtual machines on one physical machine.
+- **Hypervisor**: software that creates and runs virtual machines.
+- **Data centre**: building housing servers.
+- **Scalability**: growing or shrinking capacity.
+
+## Important facts for the exam
+| Service model | You get | Example |
+| --- | --- | --- |
+| IaaS | Virtual machines, storage, network | Amazon EC2 |
+| PaaS | Platform to build and run apps | Google App Engine |
+| SaaS | Ready software | Gmail, Office 365 |
+
+- NIST characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
+- **OpenStack** is open-source software for building clouds.
+
+## Comparisons and differences
+| Deployment | Used by |
+| --- | --- |
+| Public | Anyone, shared provider |
+| Private | One organisation |
+| Community | Organisations with a shared concern |
+| Hybrid | A mix of the above |
+
+## Practical example
+A school stores files in **Google Drive** (SaaS). Teachers open them from home; nobody maintains a server.
+
+## Important exam points
+- Pay-as-you-go turns capital cost into running cost.
+- Cloud needs a network connection.
+- Security is a **shared responsibility** of provider and user.
+
+## Commonly confused
+- **Cloud storage vs backup**: syncing is not always a backup.
+- **PaaS vs IaaS**: you deploy code versus you manage the OS.
+
+## Quick revision
+1. IaaS, PaaS, SaaS.
+2. Public, private, community, hybrid.
+3. Elasticity scales on demand.
+4. Hypervisor runs VMs.
+5. OpenStack is open source.
+
+## Practice questions
+**Q1 (Easy).** Gmail is an example of:
+- A) PaaS  B) LAN  C) IaaS  D) SaaS
+- **Answer: D.**
+
+**Q2 (Easy).** Which model offers virtual machines and storage?
+- A) DaaS only  B) SaaS  C) PaaS  D) IaaS
+- **Answer: D.**
+
+**Q3 (Medium).** Which technology lets one physical server act as several computers?
+- A) Virtualisation  B) Data compression  C) Defragmentation  D) Partition formatting
+- **Answer: A.**
+
+**Q4 (Medium).** A college keeps sensitive records on its own cloud and uses a public cloud for its website. This is:
+- A) private only  B) community  C) hybrid  D) public only
+- **Answer: C.**
+
+**Q5 (Medium).** Adding servers automatically when traffic rises shows:
+- A) defragmentation  B) phishing  C) rapid elasticity  D) encryption
+- **Answer: C.**
+
+**Q6 (Hard).** Developers upload code and the provider manages OS and runtime. This is:
+- A) SaaS  B) PaaS  C) IaaS  D) on-premises
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- NIST definition of cloud computing (SP 800-145): https://csrc.nist.gov/pubs/sp/800/145/final$n$),
+    ('cloud-sdlc', 'sdlc', 'SDLC: exam notes', $n$## Concept explanation
+The **software development life cycle (SDLC)** is the ordered process of building and maintaining software.
+
+```
+ Planning -> Analysis -> Design -> Coding -> Testing -> Deployment -> Maintenance
+```
+
+## Important definitions
+- **SRS**: software requirements specification.
+- **Prototype**: early working model.
+- **Testing**: finding defects.
+- **Maintenance**: changes after release.
+
+## Important facts for the exam
+| Phase | Main output | Usual role |
+| --- | --- | --- |
+| Analysis | SRS | Business or system analyst |
+| Design | Architecture, database design | Designer, architect |
+| Coding | Source code | Developer |
+| Testing | Defect reports | Tester |
+| Deployment | Live system | Operations |
+
+## Comparisons and differences
+| Model | Key idea |
+| --- | --- |
+| Waterfall | Phases one after another |
+| Iterative | Repeated cycles |
+| Spiral | Cycles driven by risk analysis |
+| V-model | Testing paired with each phase |
+| Agile | Short sprints, frequent feedback |
+
+| White box | Black box |
+| --- | --- |
+| Tests internal code | Tests behaviour only |
+
+## Practical example
+For a school fee app: collect needs from the clerk (analysis), draw screens and tables (design), write code, test with sample students, then install.
+
+## Important exam points
+- Levels of testing: **unit, integration, system, acceptance**.
+- A mistake found late costs more to fix.
+- Acceptance testing is done with the customer.
+
+## Commonly confused
+- **Verification vs validation**: built it right versus built the right thing.
+- **Alpha vs beta**: tested inside the company versus by real users.
+
+## Quick revision
+1. Analysis produces the SRS.
+2. Waterfall is sequential.
+3. Spiral focuses on risk.
+4. Agile works in sprints.
+5. Maintenance is usually the longest phase.
+
+## Practice questions
+**Q1 (Easy).** Which model moves through phases strictly one after another?
+- A) Spiral  B) Prototype  C) Agile  D) Waterfall
+- **Answer: D.**
+
+**Q2 (Easy).** The SRS document is produced during:
+- A) coding  B) deployment  C) requirement analysis  D) maintenance
+- **Answer: C.**
+
+**Q3 (Medium).** Which model is known for risk analysis in each cycle?
+- A) Spiral  B) Big bang  C) V-model  D) Waterfall
+- **Answer: A.**
+
+**Q4 (Medium).** Testing individual functions on their own is:
+- A) unit testing  B) system testing  C) acceptance testing  D) beta testing
+- **Answer: A.**
+
+**Q5 (Medium).** Testing without looking at the internal code is:
+- A) black box testing  B) code review  C) white box testing  D) compiling
+- **Answer: A.**
+
+**Q6 (Hard).** Checking that the product meets the real need of users is:
+- A) normalisation  B) validation  C) compilation  D) verification
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'bios-uefi-cmos-post', 'BIOS, UEFI, CMOS and POST: exam notes', $n$## Concept explanation
+**Firmware** on the motherboard starts the computer before the operating system.
+
+```
+ Power on -> POST -> find boot device -> boot loader -> OS
+```
+
+## Important definitions
+- **BIOS**: basic input output system.
+- **UEFI**: modern firmware that replaces legacy BIOS.
+- **CMOS**: small memory holding settings and clock, kept by a battery.
+- **POST**: power on self test.
+- **Flashing**: updating firmware.
+
+## Important facts for the exam
+- The usual CMOS battery is a **CR2032, 3 V** coin cell.
+- Setup keys vary: **Del, F2, F10, Esc**.
+- **Boot order** decides which device is tried first.
+- Beep codes differ between BIOS makers.
+
+## Comparisons and differences
+| Legacy BIOS | UEFI |
+| --- | --- |
+| Text screens, keyboard | Graphical, mouse possible |
+| MBR disks | GPT disks |
+| No Secure Boot | Secure Boot |
+
+| Cold boot | Warm boot |
+| --- | --- |
+| From power off | Restart |
+
+## Practical example
+To install Windows from a pen drive: enter setup, set **USB** first in boot order, save with F10 and restart.
+
+## Important exam points
+- **Secure Boot** allows only signed boot software.
+- Removing the CMOS battery usually resets settings.
+- A supervisor password can lock BIOS setup.
+- Do not switch off during a firmware update.
+
+## Commonly confused
+- **BIOS vs CMOS**: the program versus the memory for its settings.
+- **POST vs boot**: testing versus loading the OS.
+
+## Quick revision
+1. POST runs first.
+2. CR2032 keeps the clock.
+3. UEFI supports GPT and Secure Boot.
+4. Del or F2 opens setup.
+5. Change boot order to install an OS.
+
+## Practice questions
+**Q1 (Easy).** What keeps the system clock running when the PC is off?
+- A) RAM  B) CMOS battery  C) SMPS fan  D) Hard disk
+- **Answer: B.**
+
+**Q2 (Easy).** Which runs first when a PC is switched on?
+- A) POST  B) Web browser  C) Desktop  D) Antivirus
+- **Answer: A.**
+
+**Q3 (Medium).** Secure Boot is a feature of:
+- A) the RAM  B) legacy BIOS only  C) UEFI  D) the SMPS
+- **Answer: C.**
+
+**Q4 (Medium).** The voltage of a CR2032 cell is:
+- A) 9 V  B) 3 V  C) 12 V  D) 1.5 V
+- **Answer: B.**
+
+**Q5 (Medium).** To boot from a pen drive you change the:
+- A) screen resolution  B) mouse speed  C) file system of C:  D) boot order
+- **Answer: D.**
+
+**Q6 (Hard).** Updating the firmware on the BIOS chip is called:
+- A) flashing  B) defragmenting  C) formatting  D) partitioning
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'cpu', 'CPU: exam notes', $n$## Concept explanation
+The **CPU** (processor) runs instructions in a cycle: **fetch, decode, execute, store**.
+
+```
+ [Control Unit] -> directs
+ [ALU]          -> calculates
+ [Registers]    -> hold current values
+ [Cache]        -> keeps frequent data close
+```
+
+## Important definitions
+- **Clock speed**: cycles per second, in GHz.
+- **Core**: an independent processing unit inside one chip.
+- **Thread**: a stream of instructions; some cores run two.
+- **Bus**: wires carrying data, address and control signals.
+
+## Important facts for the exam
+| Register | Holds |
+| --- | --- |
+| Program Counter | Address of the next instruction |
+| Instruction Register | Current instruction |
+| Accumulator | Results of ALU work |
+
+- Cache levels: **L1** smallest and fastest, then L2, then L3.
+- **Intel 4004** (1971) is known as the first commercial microprocessor.
+
+## Comparisons and differences
+| RISC | CISC |
+| --- | --- |
+| Few, simple instructions | Many, complex instructions |
+| ARM | x86 |
+
+| Data bus | Address bus |
+| --- | --- |
+| Two-way | One-way from CPU |
+
+## Practical example
+A CPU runs hot and slows down. Clean the dust from the fan, apply fresh thermal paste and check the fan speed.
+
+## Important exam points
+- A wider data bus moves more bits at once.
+- n address lines can address 2 to the power n locations.
+- A **GPU** specialises in graphics and parallel work.
+- Sockets: **LGA** has pins on the board, **PGA** on the processor.
+
+## Commonly confused
+- **Core vs clock**: number of workers versus speed of each.
+- **32-bit vs 64-bit**: 64-bit can address far more memory.
+
+## Quick revision
+1. CPU = ALU + CU + registers.
+2. Fetch, decode, execute.
+3. L1 is the fastest cache.
+4. x86 is CISC, ARM is RISC.
+5. Speed is measured in GHz.
+
+## Practice questions
+**Q1 (Easy).** Which register holds the address of the next instruction?
+- A) Status flag  B) Program Counter  C) Accumulator  D) Instruction Register
+- **Answer: B.**
+
+**Q2 (Easy).** Which cache level is usually the smallest and fastest?
+- A) L4  B) L3  C) L1  D) L2
+- **Answer: C.**
+
+**Q3 (Medium).** Which processor family is a RISC design?
+- A) ARM  B) x86  C) Neither has instructions  D) Both are CISC
+- **Answer: A.**
+
+**Q4 (Medium).** Which bus carries signals only from the CPU outward?
+- A) SATA  B) Address bus  C) USB  D) Data bus
+- **Answer: B.**
+
+**Q5 (Medium).** In an LGA socket, the pins are on the:
+- A) processor  B) RAM module  C) motherboard socket  D) heat sink
+- **Answer: C.**
+
+**Q6 (Hard).** With 16 address lines, the number of addressable locations is:
+- A) 16  B) 32000  C) 1024  D) 65536
+- **Answer: D.** 2 to the power 16.
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'data-representation-logic-gates', 'Number systems and logic gates: exam notes', $n$## Concept explanation
+Computers work with two states, so they use **binary** (base 2). Logic gates are tiny circuits that take binary inputs and give one output.
+
+```
+ Place values:  8  4  2  1
+ Binary 1011 =  8 +0 +2 +1 = 11
+```
+
+## Important definitions
+- **Bit**: 0 or 1. **Byte**: 8 bits.
+- **ASCII**: 7-bit character code (128 characters).
+- **Unicode**: code covering the world's scripts.
+- **Truth table**: all inputs with their outputs.
+
+## Important facts for the exam
+| System | Base | Digits |
+| --- | --- | --- |
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0-7 |
+| Decimal | 10 | 0-9 |
+| Hexadecimal | 16 | 0-9, A-F |
+
+- ASCII codes: A = 65, a = 97, 0 = 48.
+- **1's complement** flips every bit. **2's complement** is 1's complement plus 1.
+
+## Comparisons and differences
+| Gate | Output is 1 when |
+| --- | --- |
+| AND | all inputs are 1 |
+| OR | any input is 1 |
+| NOT | input is 0 |
+| NAND | not all inputs are 1 |
+| NOR | all inputs are 0 |
+| XOR | inputs differ |
+
+## Practical example
+Decimal 25 to binary: divide by 2 and read remainders upward.
+```
+25/2=12 r1, 12/2=6 r0, 6/2=3 r0, 3/2=1 r1, 1/2=0 r1
+Answer: 11001
+```
+
+## Important exam points
+- **NAND and NOR are universal gates**: any circuit can be built from either.
+- One hex digit equals 4 bits; one octal digit equals 3 bits.
+- n inputs give 2 to the power n rows in a truth table.
+
+## Commonly confused
+- **OR vs XOR**: XOR gives 0 when both inputs are 1.
+- **ASCII vs Unicode**: small English set versus all scripts.
+
+## Quick revision
+1. Binary base 2, hex base 16.
+2. A=65, a=97.
+3. NAND and NOR are universal.
+4. 2's complement = flip bits, add 1.
+5. 1 hex digit = 4 bits.
+
+## Practice questions
+**Q1 (Easy).** Binary 1101 equals which decimal number?
+- A) 14  B) 12  C) 11  D) 13
+- **Answer: D.** 8 + 4 + 0 + 1.
+
+**Q2 (Easy).** Which is a universal gate?
+- A) XOR  B) OR  C) NAND  D) AND
+- **Answer: C.**
+
+**Q3 (Medium).** Hexadecimal 2F equals decimal:
+- A) 47  B) 32  C) 29  D) 215
+- **Answer: A.** 2 x 16 + 15.
+
+**Q4 (Medium).** An XOR gate gets inputs 1 and 1. The output is:
+- A) 0  B) 1  C) undefined  D) 2
+- **Answer: A.**
+
+**Q5 (Medium).** The 2's complement of the 4-bit number 0101 is:
+- A) 0110  B) 1010  C) 1011  D) 1101
+- **Answer: C.**
+
+**Q6 (Hard).** How many rows does a truth table with 4 inputs have?
+- A) 4  B) 16  C) 8  D) 32
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'fundamentals', 'Computer fundamentals: exam notes', $n$## Concept explanation
+A **computer** is an electronic machine that takes input, processes it using stored instructions, stores data and gives output. It is fast and accurate but does only what its instructions say.
+
+```
+ Input -> Process -> Output
+            |
+         Storage
+```
+
+## Important definitions
+- **Data**: raw facts. **Information**: processed, meaningful data.
+- **Program**: set of instructions.
+- **Firmware**: software stored in a chip of a device.
+- **GIGO**: garbage in, garbage out.
+
+## Important facts for the exam
+| Generation | Main technology |
+| --- | --- |
+| First | Vacuum tubes |
+| Second | Transistors |
+| Third | Integrated circuits |
+| Fourth | Microprocessors |
+| Fifth | Artificial intelligence |
+
+- **Charles Babbage** designed the Analytical Engine.
+- The **Von Neumann** design stores program and data in the same memory.
+- **ENIAC** was an early electronic computer.
+
+## Comparisons and differences
+| Hardware | Software |
+| --- | --- |
+| Physical parts | Programs |
+| Keyboard, CPU | Windows, Word |
+
+| Analog | Digital |
+| --- | --- |
+| Continuous values | Discrete values 0 and 1 |
+
+## Practical example
+A marks list: typed marks are **data**, the computer adds them (**processing**), and the printed rank list is **information**.
+
+## Important exam points
+- Types by size: supercomputer, mainframe, server or mini, microcomputer.
+- PARAM is an Indian supercomputer series made by C-DAC.
+- Laptops, desktops and smartphones are microcomputers.
+
+## Commonly confused
+- **Data vs information**: raw versus processed.
+- **Microprocessor vs microcomputer**: the CPU chip versus the whole small computer.
+
+## Quick revision
+1. Input, process, output, storage.
+2. Tubes, transistors, ICs, microprocessors, AI.
+3. Data becomes information after processing.
+4. Babbage is linked with the first computer design.
+5. Supercomputers are the fastest.
+
+## Practice questions
+**Q1 (Easy).** Which technology marked the second generation of computers?
+- A) Microprocessors  B) Integrated circuits  C) Vacuum tubes  D) Transistors
+- **Answer: D.**
+
+**Q2 (Easy).** Processed data that has meaning is called:
+- A) Noise  B) Input  C) Information  D) Firmware
+- **Answer: C.**
+
+**Q3 (Medium).** Which pair is correctly matched?
+- A) First generation - transistors  B) Third generation - integrated circuits  C) Fourth generation - vacuum tubes  D) Second generation - AI
+- **Answer: B.**
+
+**Q4 (Medium).** Who designed the Analytical Engine?
+- A) Charles Babbage  B) Alan Turing  C) Tim Berners-Lee  D) Bill Gates
+- **Answer: A.**
+
+**Q5 (Medium).** PARAM computers are associated with which organisation?
+- A) ISRO  B) C-DAC  C) TRAI  D) NPCI
+- **Answer: B.**
+
+**Q6 (Hard).** "Garbage in, garbage out" means:
+- A) Wrong input gives wrong output  B) Computers correct all errors  C) Deleted files are recycled  D) Old hardware must be discarded
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'input-devices', 'Input devices: exam notes', $n$## Concept explanation
+**Input devices** send data and commands into the computer.
+
+```
+ Keyboard, mouse, scanner, mic, camera -> CPU
+```
+
+## Important definitions
+- **Pointing device**: moves the pointer (mouse, touchpad, trackball, joystick).
+- **OCR**: reads printed text into editable text.
+- **OMR**: reads marks. **MICR**: reads magnetic ink.
+- **Biometric**: identifies a person by body features.
+
+## Important facts for the exam
+| Device | Reads |
+| --- | --- |
+| Scanner | Images and pages |
+| Barcode reader | Bar codes |
+| QR scanner | 2D codes |
+| MICR reader | Cheque numbers |
+| OMR reader | Filled bubbles |
+| Light pen | Points on a screen |
+
+- A standard full keyboard has about **101 to 104 keys** and **F1 to F12**.
+- **Douglas Engelbart** invented the mouse.
+
+## Comparisons and differences
+| OCR | OMR |
+| --- | --- |
+| Recognises characters | Detects marks |
+
+| Optical mouse | Mechanical mouse |
+| --- | --- |
+| Light sensor | Rolling ball |
+
+## Practical example
+A school scans answer sheets with **OMR**, and uses **OCR** to turn a printed circular into an editable document.
+
+## Important exam points
+- Caps Lock, Num Lock and Scroll Lock are **toggle keys**.
+- Ctrl, Alt and Shift are **modifier keys**.
+- **DPI** of a mouse or scanner shows sensitivity or detail.
+
+## Commonly confused
+- **Scanner vs printer**: input versus output.
+- **Barcode vs QR**: one-dimensional versus two-dimensional.
+
+## Quick revision
+1. OMR reads marks.
+2. OCR reads characters.
+3. MICR is for cheques.
+4. Fingerprint reader is biometric.
+5. F1 to F12 are function keys.
+
+## Practice questions
+**Q1 (Easy).** Which is a biometric input device?
+- A) Projector  B) Plotter  C) Speaker  D) Fingerprint reader
+- **Answer: D.**
+
+**Q2 (Easy).** Which technology turns a printed page into editable text?
+- A) OMR  B) MICR  C) GPS  D) OCR
+- **Answer: D.**
+
+**Q3 (Medium).** Who invented the computer mouse?
+- A) Charles Babbage  B) James Gosling  C) Linus Torvalds  D) Douglas Engelbart
+- **Answer: D.**
+
+**Q4 (Medium).** Which is a modifier key?
+- A) Ctrl  B) Caps Lock  C) Esc  D) Enter
+- **Answer: A.**
+
+**Q5 (Medium).** A QR code is different from a barcode because it stores data in:
+- A) one dimension  B) two dimensions  C) magnetic ink  D) sound
+- **Answer: B.**
+
+**Q6 (Hard).** A trackball is best described as:
+- A) a storage drive  B) a type of monitor  C) a pointing device whose ball is rolled by hand  D) a printer part
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'laptops-mobile', 'Laptops and mobiles: exam notes', $n$## Concept explanation
+**Portable computers** put the whole system in one small battery-powered unit.
+
+```
+ Screen - keyboard - touchpad - battery - SSD - Wi-Fi
+```
+
+## Important definitions
+- **SoC**: system on a chip (CPU, GPU and more together), used in phones.
+- **SO-DIMM**: laptop memory module.
+- **Docking station**: adds ports and screens to a laptop.
+- **IMEI**: 15-digit identity number of a mobile phone.
+
+## Important facts for the exam
+| Item | Laptop | Phone |
+| --- | --- | --- |
+| Processor | Mobile CPU | SoC, mostly ARM |
+| Storage | SSD or HDD | eMMC or UFS |
+| OS | Windows, Linux, macOS | Android, iOS |
+| Battery | Li-ion or Li-polymer | Li-ion or Li-polymer |
+
+- Dial `*#06#` to see the IMEI.
+
+## Comparisons and differences
+| Laptop | Desktop |
+| --- | --- |
+| Portable, has battery | Needs constant mains |
+| Hard to upgrade | Easy to upgrade |
+
+| Bluetooth | NFC |
+| --- | --- |
+| About 10 m | A few centimetres |
+
+## Practical example
+A laptop shows a dim picture only with a torch: the display works but the **backlight** has failed. An external monitor confirms the graphics chip is fine.
+
+## Important exam points
+- Battery capacity is given in **Wh** or **mAh**.
+- Keep vents clear; do not use on bedding.
+- A **Kensington lock** slot secures a laptop physically.
+
+## Commonly confused
+- **GPS vs Wi-Fi location**: satellites versus nearby networks.
+- **Charger vs battery fault**: test with a known good adapter.
+
+## Quick revision
+1. SO-DIMM in laptops.
+2. Phones use SoCs.
+3. IMEI is 15 digits.
+4. NFC works over a few centimetres.
+5. Keep laptop vents open.
+
+## Practice questions
+**Q1 (Easy).** The IMEI number of a phone has how many digits?
+- A) 10  B) 15  C) 48  D) 12
+- **Answer: B.**
+
+**Q2 (Easy).** Which memory module is used in most upgradable laptops?
+- A) SIMM  B) DIMM  C) DIP  D) SO-DIMM
+- **Answer: D.**
+
+**Q3 (Medium).** Which works only over a very short distance, for tap payments?
+- A) Wi-Fi  B) Ethernet  C) NFC  D) Satellite
+- **Answer: C.**
+
+**Q4 (Medium).** A chip combining CPU, GPU and other parts is called a:
+- A) SoC  B) SMPS  C) NIC  D) PSU
+- **Answer: A.**
+
+**Q5 (Medium).** Which is an operating system for phones?
+- A) Photoshop  B) BIOS  C) Oracle  D) Android
+- **Answer: D.**
+
+**Q6 (Hard).** A laptop image is very faint but visible with a torch. The likely fault is the:
+- A) Wi-Fi card  B) backlight  C) hard disk  D) RAM
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'memory', 'Memory: exam notes', $n$## Concept explanation
+Memory holds data the computer is using or must keep. Faster memory is smaller and costlier.
+
+```
+ Registers  (fastest, smallest)
+ Cache
+ RAM
+ SSD / HDD  (slowest, largest)
+```
+
+## Important definitions
+- **Volatile**: loses data without power.
+- **Virtual memory**: disk space used as extra RAM.
+- **Refresh**: recharging DRAM cells.
+- **DIMM**: desktop memory module. **SO-DIMM**: laptop module.
+
+## Important facts for the exam
+| Type | Feature |
+| --- | --- |
+| SRAM | Fast, costly, used for cache |
+| DRAM | Needs refreshing, main memory |
+| PROM | Written once |
+| EPROM | Erased with ultraviolet light |
+| EEPROM | Erased electrically |
+| Flash | Block-erasable EEPROM |
+
+| DDR | Desktop DIMM pins |
+| --- | --- |
+| DDR3 | 240 |
+| DDR4 | 288 |
+| DDR5 | 288 (different notch) |
+
+## Comparisons and differences
+| RAM | ROM |
+| --- | --- |
+| Volatile | Non-volatile |
+| Read and write | Mainly read |
+
+| SRAM | DRAM |
+| --- | --- |
+| No refresh | Refresh needed |
+
+## Practical example
+A PC is slow with many browser tabs and the disk light stays on. The system is swapping to virtual memory. Adding RAM helps.
+
+## Important exam points
+- DDR generations are **not** interchangeable.
+- Using two matched modules enables **dual channel**.
+- A 32-bit Windows can use only about 4 GB of RAM.
+
+## Commonly confused
+- **Memory vs storage**: RAM versus disk.
+- **EPROM vs EEPROM**: UV light versus electricity.
+
+## Quick revision
+1. RAM is volatile.
+2. Cache uses SRAM.
+3. Main memory uses DRAM.
+4. EPROM: UV erase.
+5. DDR4 desktop modules have 288 pins.
+
+## Practice questions
+**Q1 (Easy).** Which memory needs periodic refreshing?
+- A) SRAM  B) Flash  C) ROM  D) DRAM
+- **Answer: D.**
+
+**Q2 (Easy).** Which memory can be rewritten electrically without removing it?
+- A) EPROM  B) EEPROM  C) Mask ROM  D) PROM
+- **Answer: B.**
+
+**Q3 (Medium).** Laptop RAM modules are usually:
+- A) SIMM  B) PGA  C) full-size DIMM  D) SO-DIMM
+- **Answer: D.**
+
+**Q4 (Medium).** Which lists memory from fastest to slowest?
+- A) Cache, SSD, RAM  B) RAM, cache, SSD  C) Cache, RAM, SSD  D) SSD, RAM, cache
+- **Answer: C.**
+
+**Q5 (Medium).** A DDR4 module in a DDR3 slot will:
+- A) not fit, because the notch differs  B) run at half speed  C) run normally  D) fit after a BIOS update
+- **Answer: A.**
+
+**Q6 (Hard).** Using disk space as an extension of RAM is called:
+- A) cache memory  B) virtual memory  C) register memory  D) flash memory
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'motherboard', 'Motherboard: exam notes', $n$## Concept explanation
+The **motherboard** is the main printed circuit board. Every part connects to it.
+
+```
+ CPU socket - RAM slots - chipset
+ PCIe slots - SATA/M.2  - BIOS chip
+ Power connectors - rear I/O ports
+```
+
+## Important definitions
+- **Chipset**: chips that manage data flow.
+- **Form factor**: standard size and hole layout.
+- **Jumper**: small cap that sets an option.
+- **Expansion slot**: socket for add-on cards.
+
+## Important facts for the exam
+| Form factor | Size |
+| --- | --- |
+| ATX | 305 x 244 mm |
+| Micro-ATX | 244 x 244 mm |
+| Mini-ITX | 170 x 170 mm |
+
+- **Northbridge** handled fast parts (RAM, graphics); **southbridge** handled slow parts (USB, SATA). Modern CPUs include most northbridge functions.
+
+## Comparisons and differences
+| PCI | PCIe |
+| --- | --- |
+| Older, shared parallel bus | Serial point-to-point lanes |
+
+| AGP | PCIe x16 |
+| --- | --- |
+| Old graphics slot | Current graphics slot |
+
+## Practical example
+Adding a graphics card: switch off, unplug, open the case, seat the card in PCIe x16, screw it down, connect its power cable and install the driver.
+
+## Important exam points
+- The BIOS chip and CMOS battery are on the motherboard.
+- Front panel switches connect to the **F_PANEL** header.
+- Standoffs stop the board touching the metal case.
+
+## Commonly confused
+- **Slot vs socket**: cards and RAM versus the CPU.
+- **SATA vs M.2**: cable drive versus card-style drive on the board.
+
+## Quick revision
+1. ATX is the common desktop size.
+2. PCIe x16 for graphics.
+3. Southbridge: slow devices.
+4. CMOS battery is on the board.
+5. Use standoffs.
+
+## Practice questions
+**Q1 (Easy).** Which slot is used by modern graphics cards?
+- A) ISA  B) AGP  C) PCIe x16  D) PCI
+- **Answer: C.**
+
+**Q2 (Easy).** The smallest of these form factors is:
+- A) Mini-ITX  B) ATX  C) Extended ATX  D) Micro-ATX
+- **Answer: A.**
+
+**Q3 (Medium).** In the older two-chip design, USB and SATA were handled by the:
+- A) ALU  B) SMPS  C) southbridge  D) northbridge
+- **Answer: C.**
+
+**Q4 (Medium).** PCIe differs from PCI mainly because it uses:
+- A) wireless links  B) serial point-to-point lanes  C) a shared parallel bus  D) optical fibre
+- **Answer: B.**
+
+**Q5 (Medium).** Where is the CPU installed?
+- A) Socket  B) SATA port  C) DIMM slot  D) PCI slot
+- **Answer: A.**
+
+**Q6 (Hard).** A jumper on a motherboard is used to:
+- A) convert AC to DC  B) store the BIOS  C) cool the chipset  D) set a hardware option by closing pins
+- **Answer: D.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'network-hardware', 'Network hardware: exam notes', $n$## Concept explanation
+**Network hardware** lets computers share data and the Internet.
+
+```
+ PC (NIC) - switch - router - modem/ONT - ISP
+              |
+         access point ~~ phone
+```
+
+## Important definitions
+- **NIC**: network interface card with a MAC address.
+- **Modem**: modulator-demodulator.
+- **Access point**: gives Wi-Fi access to a wired LAN.
+- **Patch panel**: fixed termination point for cables.
+
+## Important facts for the exam
+| Device | Job |
+| --- | --- |
+| Hub | Repeats to all ports |
+| Switch | Forwards by MAC address |
+| Router | Forwards by IP address |
+| Repeater | Regenerates signals |
+| Modem | Converts signals for the line |
+
+- A MAC address is **48 bits**, written as 12 hex digits.
+- UTP segments: up to **100 m**.
+
+## Comparisons and differences
+| Managed switch | Unmanaged switch |
+| --- | --- |
+| Can be configured | Plug and play |
+
+| 2.4 GHz Wi-Fi | 5 GHz Wi-Fi |
+| --- | --- |
+| Longer range | Faster, shorter range |
+
+## Practical example
+A far room has weak Wi-Fi. Add an access point there, connected to the switch by cable.
+
+## Important exam points
+- Link lights on a port show a physical connection.
+- **PoE** powers devices such as cameras through the network cable.
+- A home 'Wi-Fi router' often combines router, switch and access point.
+
+## Commonly confused
+- **Access point vs router**: wireless bridge versus network-to-network forwarding.
+- **MAC vs IP**: hardware address versus logical address.
+
+## Quick revision
+1. Switch uses MAC, router uses IP.
+2. MAC is 48 bits.
+3. UTP limit 100 m.
+4. PoE sends power on the cable.
+5. 5 GHz is faster, 2.4 GHz reaches farther.
+
+## Practice questions
+**Q1 (Easy).** A MAC address is how many bits long?
+- A) 48  B) 128  C) 32  D) 64
+- **Answer: A.**
+
+**Q2 (Easy).** Which device forwards data using IP addresses?
+- A) Repeater  B) Router  C) Patch panel  D) Hub
+- **Answer: B.**
+
+**Q3 (Medium).** PoE stands for:
+- A) Packet on Error  B) Port of Entry  C) Protocol of Exchange  D) Power over Ethernet
+- **Answer: D.**
+
+**Q4 (Medium).** Which Wi-Fi band usually reaches farther through walls?
+- A) 6 GHz  B) 2.4 GHz  C) 60 GHz  D) 5 GHz
+- **Answer: B.**
+
+**Q5 (Medium).** Which device is used to add wireless access to a wired LAN?
+- A) Crimper  B) Repeater for UTP  C) Access point  D) UPS
+- **Answer: C.**
+
+**Q6 (Hard).** The first 24 bits of a MAC address usually identify the:
+- A) manufacturer  B) port number  C) network number  D) user account
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IEEE standards: https://standards.ieee.org/$n$),
+    ('computer-hardware', 'output-devices', 'Output devices: exam notes', $n$## Concept explanation
+**Output devices** present results to people.
+
+```
+ Soft copy: monitor, projector, speaker
+ Hard copy: printer, plotter
+```
+
+## Important definitions
+- **Resolution**: number of pixels, for example 1920 x 1080.
+- **Pixel**: smallest picture element.
+- **Refresh rate**: screen updates per second (Hz).
+- **PPM**: printer speed in pages per minute.
+
+## Important facts for the exam
+| Printer | Method |
+| --- | --- |
+| Dot matrix | Pins strike a ribbon |
+| Inkjet | Sprays ink drops |
+| Laser | Toner on a drum, fixed by heat |
+| Thermal | Heat on special paper |
+
+- **dpi** measures print quality.
+- Colour printers use **CMYK**; screens use **RGB**.
+
+## Comparisons and differences
+| Impact | Non-impact |
+| --- | --- |
+| Dot matrix, line printer | Inkjet, laser, thermal |
+| Noisy, can make carbon copies | Quiet |
+
+| LCD | OLED |
+| --- | --- |
+| Needs backlight | Pixels emit light |
+
+## Practical example
+A shop bill needs a carbon copy: use a **dot matrix** printer. A card receipt comes from a **thermal** printer.
+
+## Important exam points
+- A **plotter** draws large maps and engineering drawings.
+- Screen size is measured **diagonally**.
+- A **touch screen** is both input and output.
+
+## Commonly confused
+- **Soft vs hard copy**: screen versus paper.
+- **ppm vs dpi**: speed versus detail.
+
+## Quick revision
+1. Laser uses toner and a drum.
+2. Dot matrix is impact.
+3. CMYK for print, RGB for screens.
+4. Plotter for large drawings.
+5. dpi = quality.
+
+## Practice questions
+**Q1 (Easy).** Which printer is an impact printer?
+- A) Inkjet  B) Dot matrix  C) Laser  D) Thermal
+- **Answer: B.**
+
+**Q2 (Easy).** Printer speed is commonly given in:
+- A) rpm  B) VA  C) ppm  D) GHz
+- **Answer: C.**
+
+**Q3 (Medium).** The colour model used by colour printers is:
+- A) CMYK  B) RGB only  C) HTML  D) ASCII
+- **Answer: A.**
+
+**Q4 (Medium).** Which display gives each pixel its own light?
+- A) LCD  B) Plotter  C) OLED  D) Dot matrix
+- **Answer: C.**
+
+**Q5 (Medium).** Toner is used in a:
+- A) thermal printer  B) dot matrix printer  C) plotter pen  D) laser printer
+- **Answer: D.**
+
+**Q6 (Hard).** A 1920 x 1080 screen has about how many pixels?
+- A) 20 million  B) 2 million  C) 3000  D) 200 thousand
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'pc-assembly', 'PC assembly: exam notes', $n$## Concept explanation
+Assembling a PC means fitting the parts in a safe order.
+
+```
+ 1 CPU  2 cooler  3 RAM   (on the board)
+ 4 board into case   5 SMPS   6 drives
+ 7 cards   8 cables   9 test
+```
+
+## Important definitions
+- **ESD**: electrostatic discharge that can damage chips.
+- **ZIF socket**: zero insertion force CPU socket with a lever.
+- **Standoff**: spacer under the motherboard.
+- **Thermal paste**: fills gaps between CPU and cooler.
+
+## Important facts for the exam
+| Cable | Connects |
+| --- | --- |
+| 24-pin ATX | SMPS to board |
+| 4 or 8-pin | CPU power |
+| SATA data (7-pin) | Drive to board |
+| SATA power (15-pin) | SMPS to drive |
+| Front panel wires | Switches and LEDs |
+
+- Match the **triangle mark** on the CPU with the socket.
+
+## Comparisons and differences
+| Pin 1 aid | Where |
+| --- | --- |
+| Triangle | CPU and socket |
+| Notch | RAM and slot |
+| Keyed shape | SATA and ATX plugs |
+
+## Practical example
+After assembly there is no display. Recheck the RAM seating, the 8-pin CPU power and the monitor cable.
+
+## Important exam points
+- Unplug power and wear an anti-static strap.
+- Never force a part: check its orientation.
+- The CPU cooler fan goes on the **CPU_FAN** header.
+- After assembly: check BIOS, then install the OS.
+
+## Commonly confused
+- **CPU power vs PCIe power**: similar plugs, not interchangeable.
+- **Case fan header vs CPU_FAN**: the board watches CPU_FAN.
+
+## Quick revision
+1. ESD protection first.
+2. CPU, cooler, RAM, then board into case.
+3. Use standoffs.
+4. 24-pin and CPU power both needed.
+5. Test with POST.
+
+## Practice questions
+**Q1 (Easy).** The lever-operated CPU socket is called:
+- A) SATA  B) AGP  C) ZIF  D) DIMM
+- **Answer: C.**
+
+**Q2 (Easy).** What protects parts from static charge while assembling?
+- A) Anti-static wrist strap  B) Jumper  C) Thermal paste  D) Cable tie
+- **Answer: A.**
+
+**Q3 (Medium).** The SATA data connector has how many pins?
+- A) 40  B) 15  C) 24  D) 7
+- **Answer: D.**
+
+**Q4 (Medium).** The CPU cooler fan should be plugged into:
+- A) F_PANEL  B) the audio header  C) a USB header  D) CPU_FAN
+- **Answer: D.**
+
+**Q5 (Medium).** The triangle mark on a CPU helps to:
+- A) measure heat  B) align it correctly in the socket  C) count its cores  D) show its speed
+- **Answer: B.**
+
+**Q6 (Hard).** Which is normally done first?
+- A) Close the side panel  B) Fit the CPU to the motherboard  C) Connect the printer  D) Install the operating system
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'ports-connectors', 'Ports and connectors: exam notes', $n$## Concept explanation
+A **port** is a socket where a device connects; the **connector** is the plug that fits it.
+
+```
+ Rear panel: PS/2 | VGA | HDMI | USB | RJ-45 | Audio
+```
+
+## Important definitions
+- **Serial**: bits sent one after another.
+- **Parallel**: many bits at once.
+- **Hot swappable**: can be plugged in while running (USB).
+
+## Important facts for the exam
+| Port | Pins or speed | Use |
+| --- | --- | --- |
+| VGA | 15 pins | Analog video |
+| HDMI | 19 pins | Video and audio |
+| Serial (DB9) | 9 pins | Old devices |
+| Parallel (DB25) | 25 pins | Old printers |
+| RJ-45 | 8 pins | LAN |
+| RJ-11 | telephone | Phone line |
+| SATA III | 6 Gbps | Drives |
+
+| USB | Top speed |
+| --- | --- |
+| 1.1 | 12 Mbps |
+| 2.0 | 480 Mbps |
+| 3.0 (3.2 Gen 1) | 5 Gbps |
+| 3.2 Gen 2 | 10 Gbps |
+
+## Comparisons and differences
+| HDMI | VGA |
+| --- | --- |
+| Digital | Analog |
+| Video and audio | Video only |
+
+| PS/2 purple | PS/2 green |
+| --- | --- |
+| Keyboard | Mouse |
+
+## Practical example
+A projector shows picture but no sound over VGA. Use an HDMI cable, which carries both.
+
+## Important exam points
+- USB can supply **power** as well as data.
+- **USB-C** is reversible; it is a connector shape, not a speed.
+- **3.5 mm jacks**: pink for microphone, green for speaker.
+
+## Commonly confused
+- **USB-C vs USB4**: shape versus standard.
+- **RJ-11 vs RJ-45**: telephone versus network.
+
+## Quick revision
+1. HDMI carries audio and video.
+2. VGA is analog, 15 pins.
+3. USB 2.0 is 480 Mbps.
+4. RJ-45 for LAN.
+5. Purple keyboard, green mouse.
+
+## Practice questions
+**Q1 (Easy).** Which carries both digital video and audio?
+- A) HDMI  B) VGA  C) RJ-11  D) PS/2
+- **Answer: A.**
+
+**Q2 (Easy).** The top speed of USB 2.0 is:
+- A) 6 Gbps  B) 480 Mbps  C) 12 Mbps  D) 5 Gbps
+- **Answer: B.**
+
+**Q3 (Medium).** A VGA connector has how many pins?
+- A) 15  B) 25  C) 9  D) 8
+- **Answer: A.**
+
+**Q4 (Medium).** The pink audio jack is for the:
+- A) network  B) monitor  C) microphone  D) speaker
+- **Answer: C.**
+
+**Q5 (Medium).** Which statement about USB-C is correct?
+- A) It is a video card  B) It always runs at 40 Gbps  C) It is a reversible connector shape  D) It carries power only
+- **Answer: C.**
+
+**Q6 (Hard).** Which sends data one bit after another over a single data path?
+- A) Spooling  B) Parallel transmission  C) Refreshing  D) Serial transmission
+- **Answer: D.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- USB Implementers Forum: https://www.usb.org/$n$),
+    ('computer-hardware', 'power-smps-ups', 'Power supply, SMPS and UPS: exam notes', $n$## Concept explanation
+The **SMPS** converts mains AC (230 V, 50 Hz in India) into low DC voltages. A **UPS** gives battery power when the mains fails.
+
+```
+ AC mains -> SMPS -> +3.3 V, +5 V, +12 V DC -> parts
+```
+
+## Important definitions
+- **AC**: alternating current. **DC**: direct current.
+- **Wattage**: power capacity of a supply.
+- **Inverter**: converts DC to AC.
+- **Surge**: sudden rise in voltage.
+
+## Important facts for the exam
+| Wire colour | Output |
+| --- | --- |
+| Orange | +3.3 V |
+| Red | +5 V |
+| Yellow | +12 V |
+| Black | Ground |
+| Purple | +5 V standby |
+| Green | Power-on signal |
+
+- The main ATX connector has **24 pins** (older boards 20).
+
+## Comparisons and differences
+| UPS type | Change to battery |
+| --- | --- |
+| Offline (standby) | Short delay |
+| Line-interactive | Short delay, regulates voltage |
+| Online (double conversion) | No delay |
+
+| UPS | Stabiliser |
+| --- | --- |
+| Backup and protection | Voltage regulation only |
+
+## Practical example
+Lights flicker and the PC restarts. A UPS keeps it running long enough to save work and shut down properly.
+
+## Important exam points
+- An SMPS holds charge in capacitors even after unplugging: **do not open it**.
+- UPS capacity is rated in **VA**.
+- Earthing protects people and equipment.
+
+## Commonly confused
+- **Watt vs VA**: real power versus apparent power.
+- **UPS vs inverter for home**: instant computer backup versus longer household backup.
+
+## Quick revision
+1. SMPS: AC to DC.
+2. Yellow is 12 V, red is 5 V.
+3. Online UPS has no switching delay.
+4. 24-pin main connector.
+5. Never open an SMPS casually.
+
+## Practice questions
+**Q1 (Easy).** The yellow wire of a PC power supply carries:
+- A) ground  B) +5 V  C) +3.3 V  D) +12 V
+- **Answer: D.**
+
+**Q2 (Easy).** Which gives battery backup during a power cut?
+- A) UPS  B) SMPS  C) Stabiliser  D) Modem
+- **Answer: A.**
+
+**Q3 (Medium).** Which UPS type has no transfer delay?
+- A) Standby  B) Online  C) Offline  D) Surge strip
+- **Answer: B.**
+
+**Q4 (Medium).** An SMPS mainly converts:
+- A) voice to data  B) DC to AC  C) AC to low-voltage DC  D) digital to analog
+- **Answer: C.**
+
+**Q5 (Medium).** The main ATX power connector on current boards has:
+- A) 24 pins  B) 15 pins  C) 4 pins  D) 40 pins
+- **Answer: A.**
+
+**Q6 (Hard).** UPS capacity is normally stated in:
+- A) dpi  B) GHz  C) rpm  D) VA
+- **Answer: D.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'preventive-maintenance', 'Preventive maintenance: exam notes', $n$## Concept explanation
+**Preventive maintenance** is regular care that stops faults before they happen.
+
+```
+ Daily: proper shutdown
+ Weekly: scan, updates
+ Monthly: clean, check disk space, verify backup
+```
+
+## Important definitions
+- **Backup**: separate copy of data.
+- **Defragmentation**: rearranging file pieces on an HDD.
+- **Disk Cleanup**: removes temporary files.
+- **Antivirus definitions**: data used to recognise malware.
+
+## Important facts for the exam
+| Task | Tool |
+| --- | --- |
+| Remove dust | Soft brush, air blower |
+| Clean screen | Microfibre cloth, mild cleaner |
+| Free space | Disk Cleanup, Storage Sense |
+| Speed up HDD | Defragment |
+| Protect power | UPS, surge protector |
+
+- **3-2-1 backup**: 3 copies, 2 media types, 1 off site.
+
+## Comparisons and differences
+| Full backup | Incremental | Differential |
+| --- | --- | --- |
+| Everything | Changes since the last backup | Changes since the last full backup |
+| Slow to make | Quick to make | In between |
+
+## Practical example
+A lab PC takes backups every day: a full one on Monday and incrementals after. Restoring Thursday needs Monday plus Tuesday, Wednesday and Thursday.
+
+## Important exam points
+- Do not defragment an SSD; Windows uses **TRIM** for it.
+- Clean only with power off and unplugged.
+- Keep the OS and apps updated.
+
+## Commonly confused
+- **Incremental vs differential**: since last backup versus since last full.
+- **Sleep vs shutdown** before cleaning: always shut down and unplug.
+
+## Quick revision
+1. Dust causes heat.
+2. 3-2-1 backup rule.
+3. Defragment HDD only.
+4. Update regularly.
+5. Test that backups restore.
+
+## Practice questions
+**Q1 (Easy).** In the 3-2-1 rule, the 1 means:
+- A) one hard disk only  B) one password  C) one copy kept off site  D) one backup per year
+- **Answer: C.**
+
+**Q2 (Easy).** Which drive should not be defragmented?
+- A) SSD  B) HDD  C) Both must be  D) Neither exists
+- **Answer: A.**
+
+**Q3 (Medium).** Which backup copies changes since the last full backup?
+- A) Mirror image of RAM  B) Differential  C) Incremental  D) Full
+- **Answer: B.**
+
+**Q4 (Medium).** Which is safest for removing dust inside a cabinet?
+- A) Air blower with power off  B) Water spray  C) Wet cloth  D) Metal brush while on
+- **Answer: A.**
+
+**Q5 (Medium).** Which backup type is usually quickest to make?
+- A) Differential on the first day only  B) Full  C) System image  D) Incremental
+- **Answer: D.**
+
+**Q6 (Hard).** Full backup Sunday, differential daily. To restore Wednesday you need:
+- A) only Sunday full  B) Sunday full and Wednesday differential  C) all four backups  D) only Wednesday differential
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'safety-first-aid-ewaste', 'Safety, first aid and e-waste: exam notes', $n$## Concept explanation
+Safety protects people first, then equipment. Old electronics must be disposed of properly.
+
+```
+ Fire: raise alarm -> cut power -> right extinguisher -> evacuate
+```
+
+## Important definitions
+- **Earthing**: safe path for fault current.
+- **PPE**: personal protective equipment.
+- **E-waste**: discarded electrical and electronic equipment.
+- **First aid**: immediate help before medical treatment.
+
+## Important facts for the exam
+| Safety sign | Meaning |
+| --- | --- |
+| Red circle with bar | Prohibition |
+| Yellow triangle | Warning |
+| Blue circle | Mandatory action |
+| Green rectangle | Safe condition, first aid, exit |
+
+- Extinguisher use: **PASS** (pull, aim, squeeze, sweep).
+- India's **E-Waste (Management) Rules, 2022** took effect on 1 April 2023.
+
+## Comparisons and differences
+| Fire | Suitable extinguisher |
+| --- | --- |
+| Electrical equipment | CO2 or dry powder |
+| Paper, wood | Water |
+
+| Reduce | Reuse | Recycle |
+| --- | --- | --- |
+| Buy less | Use again | Recover material |
+
+## Practical example
+A classmate is getting a shock. Switch off the supply first. If you cannot, pull them away with a dry non-conducting object. Then call for help.
+
+## Important exam points
+- Never use water on an electrical fire.
+- Keep exits and cables clear.
+- Give e-waste to **authorised** recyclers; do not burn it.
+- Sit with the screen at or slightly below eye level and take breaks.
+
+## Commonly confused
+- **Warning vs prohibition sign**: yellow triangle versus red circle.
+- **CO2 vs water**: electrical versus ordinary fire.
+
+## Quick revision
+1. CO2 for electrical fires.
+2. Cut power before touching a shock victim.
+3. Blue circle: must do.
+4. PASS for extinguishers.
+5. E-waste to authorised recyclers.
+
+## Practice questions
+**Q1 (Easy).** A yellow triangular sign indicates:
+- A) prohibition  B) mandatory action  C) safe exit  D) warning
+- **Answer: D.**
+
+**Q2 (Easy).** Which extinguisher suits an electrical fire?
+- A) Foam with water jet  B) Water  C) CO2  D) Wet cloth soaked in water
+- **Answer: C.**
+
+**Q3 (Medium).** In PASS, the first S stands for:
+- A) squeeze  B) spray water  C) stop  D) shout
+- **Answer: A.**
+
+**Q4 (Medium).** A blue circular sign means:
+- A) the action is banned  B) first aid post  C) danger of fire  D) you must do the action
+- **Answer: D.**
+
+**Q5 (Medium).** First step for a person still touching a live wire:
+- A) hold them with bare hands  B) switch off the supply  C) give them food  D) pour water
+- **Answer: B.**
+
+**Q6 (Hard).** The E-Waste (Management) Rules, 2022 came into force on:
+- A) 1 April 2023  B) 26 January 1950  C) 17 October 2000  D) 1 January 2000
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- E-waste rules, Central Pollution Control Board: https://cpcb.nic.in/$n$),
+    ('computer-hardware', 'storage-devices', 'Storage devices: exam notes', $n$## Concept explanation
+**Secondary storage** keeps data when power is off.
+
+```
+ Magnetic : HDD, tape
+ Optical  : CD, DVD, Blu-ray
+ Flash    : SSD, pen drive, memory card
+```
+
+## Important definitions
+- **Platter**: magnetic disk inside an HDD.
+- **Track and sector**: circle on a disk and its segments.
+- **Partition**: a division of a drive.
+- **Formatting**: preparing a drive with a file system.
+
+## Important facts for the exam
+| Media | Typical capacity |
+| --- | --- |
+| Floppy 3.5 inch | 1.44 MB |
+| CD | 700 MB |
+| DVD single layer | 4.7 GB |
+| DVD dual layer | 8.5 GB |
+| Blu-ray single layer | 25 GB |
+
+- HDD speeds: 5400 or 7200 rpm.
+- SATA III: 6 Gbps. **NVMe** SSDs use PCIe and are faster.
+
+## Comparisons and differences
+| HDD | SSD |
+| --- | --- |
+| Moving parts | No moving parts |
+| Cheaper per GB | Faster |
+| Benefits from defragmentation | Do not defragment |
+
+| RAID 0 | RAID 1 | RAID 5 |
+| --- | --- | --- |
+| Striping, no safety | Mirroring | Striping with parity |
+
+## Practical example
+A 1 TB drive shows about 931 GB in Windows: the maker counts 1 TB as 1,000,000,000,000 bytes, Windows divides by 1024.
+
+## Important exam points
+- **Seek time**: moving the head to a track.
+- **Latency**: waiting for the sector to rotate under the head.
+- RAID 5 needs at least 3 disks; RAID 0 and 1 need at least 2.
+- **GPT** supports larger disks than **MBR** (about 2 TB limit).
+
+## Commonly confused
+- **Partition vs format**: divide versus prepare.
+- **CD-R vs CD-RW**: write once versus rewritable.
+
+## Quick revision
+1. DVD 4.7 GB, CD 700 MB.
+2. SSD has no moving parts.
+3. RAID 1 mirrors.
+4. MBR limit about 2 TB.
+5. NVMe runs over PCIe.
+
+## Practice questions
+**Q1 (Easy).** A single-layer Blu-ray disc holds about:
+- A) 700 MB  B) 25 GB  C) 1 TB  D) 4.7 GB
+- **Answer: B.**
+
+**Q2 (Easy).** Which drive has no moving parts?
+- A) HDD  B) Floppy drive  C) SSD  D) CD drive
+- **Answer: C.**
+
+**Q3 (Medium).** Time for the required sector to rotate under the head is:
+- A) boot time  B) seek time  C) refresh time  D) latency
+- **Answer: D.**
+
+**Q4 (Medium).** The minimum number of disks for RAID 5 is:
+- A) 2  B) 1  C) 3  D) 5
+- **Answer: C.**
+
+**Q5 (Medium).** NVMe SSDs communicate over:
+- A) PCIe  B) RS-232  C) PS/2  D) VGA
+- **Answer: A.**
+
+**Q6 (Hard).** Which partition scheme is needed for a 4 TB boot disk on a UEFI system?
+- A) NTFS only  B) MBR  C) FAT16  D) GPT
+- **Answer: D.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'tools-lab-equipment', 'Tools and lab equipment: exam notes', $n$## Concept explanation
+A technician needs the right tool for each job.
+
+```
+ Open: screwdrivers   Cable: stripper, crimper, punch-down
+ Test: multimeter, cable tester   Safety: ESD strap
+```
+
+## Important definitions
+- **Multimeter**: measures voltage, current and resistance.
+- **Crimper**: fixes a connector onto a cable.
+- **Punch-down tool**: seats wires in a patch panel or I/O box.
+- **Loopback plug**: sends a port's output back to its input for testing.
+
+## Important facts for the exam
+| Tool | Use |
+| --- | --- |
+| Phillips screwdriver | Cross-head screws |
+| Wire stripper | Removes insulation |
+| RJ-45 crimper | Makes patch cords |
+| Cable tester | Checks wiring order and breaks |
+| Soldering iron | Joins parts with solder |
+| Solder sucker | Removes solder |
+| PSU tester | Checks supply voltages |
+
+## Comparisons and differences
+| Crimper | Punch-down tool |
+| --- | --- |
+| Plug on a cable | Wires into a jack or panel |
+
+| Voltage measurement | Resistance measurement |
+| --- | --- |
+| Power on, meter in parallel | Power off |
+
+## Practical example
+A new LAN cable does not link. A cable tester shows wire 3 open. Cut the plug and crimp again.
+
+## Important exam points
+- Measure current with the meter **in series**, voltage **in parallel**.
+- Never measure resistance on a live circuit.
+- Magnetised screwdrivers help hold screws; keep them away from magnetic media.
+
+## Commonly confused
+- **Stripper vs cutter**: removes the jacket versus cuts the whole wire.
+
+## Quick revision
+1. Crimper for RJ-45.
+2. Punch-down for panels.
+3. Multimeter: V, A, ohm.
+4. Resistance only with power off.
+5. ESD strap for safety.
+
+## Practice questions
+**Q1 (Easy).** Which tool attaches an RJ-45 plug to a cable?
+- A) Multimeter  B) Crimping tool  C) Punch-down tool  D) Soldering iron
+- **Answer: B.**
+
+**Q2 (Easy).** Which instrument measures voltage and resistance?
+- A) Crimper  B) Solder sucker  C) Stripper  D) Multimeter
+- **Answer: D.**
+
+**Q3 (Medium).** Wires are fixed into a patch panel with a:
+- A) punch-down tool  B) screwdriver  C) crimper  D) PSU tester
+- **Answer: A.**
+
+**Q4 (Medium).** To measure voltage, a meter is connected:
+- A) in parallel  B) in series  C) to earth only  D) not at all
+- **Answer: A.**
+
+**Q5 (Medium).** A loopback plug is used to:
+- A) charge a battery  B) add memory  C) cool a port  D) test a port
+- **Answer: D.**
+
+**Q6 (Hard).** Resistance should be measured when the circuit is:
+- A) live at 230 V  B) under load  C) switched off  D) wet
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'troubleshooting', 'Troubleshooting: exam notes', $n$## Concept explanation
+**Troubleshooting** means finding the cause of a fault step by step. Check simple things first.
+
+```
+ Identify -> guess cause -> test -> fix -> verify -> record
+```
+
+## Important definitions
+- **POST beep code**: sounds that point to a hardware fault.
+- **Safe Mode**: Windows with minimum drivers.
+- **BSOD**: Windows stop error screen.
+- **Device Manager**: lists hardware and driver problems.
+
+## Important facts for the exam
+| Symptom | First checks |
+| --- | --- |
+| Dead, no fan | Power cord, switch, SMPS |
+| Fans run, no display | Monitor cable, RAM |
+| Wrong date each start | CMOS battery |
+| No boot device | Boot order, disk cable |
+| Clicking disk | Back up at once |
+| Overheats | Dust, fan, thermal paste |
+
+## Comparisons and differences
+| Hardware fault | Software fault |
+| --- | --- |
+| Appears even before the OS loads | Appears inside the OS |
+| Fix by reseating or replacing | Fix by updating or reinstalling |
+
+## Practical example
+A printer stops after a driver update. Check Device Manager, then **roll back** the driver.
+
+## Important exam points
+- `ipconfig` and `ping` diagnose network faults.
+- `chkdsk` checks a disk for errors.
+- **System Restore** returns system settings to an earlier point.
+- Change one thing at a time.
+
+## Commonly confused
+- **Restart vs reinstall**: try the small fix first.
+- **System Restore vs backup**: system settings versus your files.
+
+## Quick revision
+1. Start with cables and power.
+2. CMOS battery for date errors.
+3. Back up a clicking disk immediately.
+4. Safe Mode isolates driver problems.
+5. Record the fix.
+
+## Practice questions
+**Q1 (Easy).** Which Windows tool shows devices with driver problems?
+- A) Device Manager  B) Calculator  C) Paint  D) Notepad
+- **Answer: A.**
+
+**Q2 (Easy).** A PC loses its date after every power-off. Replace the:
+- A) keyboard  B) network cable  C) monitor  D) CMOS battery
+- **Answer: D.**
+
+**Q3 (Medium).** Which mode starts Windows with minimum drivers?
+- A) Sleep  B) Safe Mode  C) Full screen  D) Hibernate
+- **Answer: B.**
+
+**Q4 (Medium).** A hard disk starts clicking loudly. The first action is to:
+- A) defragment it  B) format it  C) shake it  D) back up important data
+- **Answer: D.**
+
+**Q5 (Medium).** Which command checks a disk for errors?
+- A) chkdsk  B) ping  C) cls  D) ver
+- **Answer: A.**
+
+**Q6 (Hard).** After a new driver causes crashes, the most direct fix is to:
+- A) change the wallpaper  B) buy a UPS  C) roll back the driver  D) replace the CPU
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('cyber-security', 'it-act', 'IT Act 2000: exam notes', $n$## Concept explanation
+The **Information Technology Act, 2000** gives legal recognition to electronic records and signatures and defines cyber offences. It came into force on **17 October 2000** and was substantially amended in **2008** (in force 27 October 2009).
+
+```
+ Legal recognition -> Offences and penalties -> Authorities
+```
+
+## Important definitions
+- **Electronic record**: data generated, sent or stored electronically.
+- **Digital signature**: signature using a key pair (section 3).
+- **Certifying Authority**: issues signature certificates.
+- **CCA**: Controller of Certifying Authorities.
+
+## Important facts for the exam
+| Section | Subject | Maximum jail term |
+| --- | --- | --- |
+| 43 | Damage to computers | compensation, not jail |
+| 65 | Tampering with source code | 3 years |
+| 66 | Computer related offences | 3 years |
+| 66C | Identity theft | 3 years |
+| 66D | Cheating by personation online | 3 years |
+| 66E | Violation of privacy | 3 years |
+| 66F | Cyber terrorism | life |
+| 67 | Obscene material | 3 years on first conviction |
+
+- **CERT-In** is given its role by section 70B.
+
+## Comparisons and differences
+| IT Act | DPDP Act, 2023 |
+| --- | --- |
+| Electronic records and cyber offences | Digital personal data protection |
+
+| Section 43 | Section 66 |
+| --- | --- |
+| Civil: compensation | Criminal, when done dishonestly or fraudulently |
+
+## Practical example
+Someone uses another person's password to log in and send messages in their name: identity theft under **66C**, and personation cheating may fall under **66D**.
+
+## Important exam points
+- **Section 66A** was struck down by the Supreme Court in **2015** (Shreya Singhal case).
+- Appeals under the Act go to **TDSAT** since 2017.
+- Penalties have been amended over time: check the current text.
+
+## Commonly confused
+- **Digital vs electronic signature**: the 2008 amendment added the wider term electronic signature (section 3A).
+- **66C vs 66D**: stealing identity versus cheating by pretending to be someone.
+
+## Quick revision
+1. Act of 2000, in force 17 October 2000.
+2. Amended 2008.
+3. 66F cyber terrorism: life.
+4. 66A struck down.
+5. 70B: CERT-In.
+
+## Practice questions
+**Q1 (Easy).** The IT Act, 2000 came into force on:
+- A) 1 April 2023  B) 17 October 2000  C) 27 October 2009  D) 15 August 1947
+- **Answer: B.**
+
+**Q2 (Easy).** Which section deals with cyber terrorism?
+- A) 66C  B) 67  C) 43  D) 66F
+- **Answer: D.**
+
+**Q3 (Medium).** Which section was struck down in 2015?
+- A) 65  B) 66E  C) 66A  D) 70B
+- **Answer: C.**
+
+**Q4 (Medium).** Identity theft is covered by section:
+- A) 65  B) 43A only  C) 66C  D) 66F
+- **Answer: C.**
+
+**Q5 (Medium).** Tampering with computer source code falls under:
+- A) section 65  B) section 3  C) section 67  D) section 66F
+- **Answer: A.**
+
+**Q6 (Hard).** Which section gives CERT-In its national role?
+- A) 3A  B) 66D  C) 72  D) 70B
+- **Answer: D.**
+
+## Sources
+- IT Act, 2000 text: https://www.indiacode.nic.in/
+- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('cyber-security', 'security', 'Cyber security: exam notes', $n$## Concept explanation
+**Cyber security** protects computers, networks and data from attack. Its three goals are the **CIA triad**.
+
+```
+      Confidentiality
+        /          \
+  Integrity ---- Availability
+```
+
+## Important definitions
+- **Malware**: harmful software.
+- **Encryption**: making data unreadable without a key.
+- **Firewall**: filters network traffic by rules.
+- **Vulnerability**: a weakness. **Threat**: something that may exploit it.
+
+## Important facts for the exam
+| Malware | Behaviour |
+| --- | --- |
+| Virus | Attaches to files, needs a host |
+| Worm | Spreads by itself over networks |
+| Trojan | Poses as useful software |
+| Ransomware | Locks data and demands payment |
+| Spyware | Watches secretly |
+| Keylogger | Records keystrokes |
+
+| Attack | Meaning |
+| --- | --- |
+| Phishing | Fake email or site |
+| Vishing | Voice call fraud |
+| Smishing | SMS fraud |
+| DoS / DDoS | Flooding a service |
+| Social engineering | Tricking people |
+
+## Comparisons and differences
+| Symmetric | Asymmetric |
+| --- | --- |
+| One shared key | Public and private key pair |
+| AES | RSA |
+
+| Authentication | Authorisation |
+| --- | --- |
+| Who you are | What you may do |
+
+## Practical example
+An SMS says your bank account will close unless you click a link and enter the OTP. It is **smishing**: do not click, and report it.
+
+## Important exam points
+- Use long, different passwords and **two-factor authentication**.
+- Never share an OTP or PIN.
+- **CERT-In** is India's national agency for cyber incidents.
+- The national cyber crime helpline is **1930**.
+
+## Commonly confused
+- **Virus vs worm**: needs a host and user action versus spreads by itself.
+- **Hashing vs encryption**: one-way versus reversible with a key.
+
+## Quick revision
+1. CIA: confidentiality, integrity, availability.
+2. Worms self-spread.
+3. AES symmetric, RSA asymmetric.
+4. HTTPS encrypts web traffic.
+5. Backups defeat ransomware damage.
+
+## Practice questions
+**Q1 (Easy).** Which malware locks files and demands money?
+- A) Ransomware  B) Spyware  C) Keylogger  D) Adware
+- **Answer: A.**
+
+**Q2 (Easy).** A fake email asking for your password is:
+- A) firewall  B) backup  C) phishing  D) encryption
+- **Answer: C.**
+
+**Q3 (Medium).** Which spreads across a network without attaching to a file?
+- A) Trojan  B) Virus  C) Macro comment  D) Worm
+- **Answer: D.**
+
+**Q4 (Medium).** RSA is an example of:
+- A) compression  B) asymmetric encryption  C) symmetric encryption  D) hashing only
+- **Answer: B.**
+
+**Q5 (Medium).** Unauthorised change to marks breaks which goal?
+- A) Availability  B) Scalability  C) Portability  D) Integrity
+- **Answer: D.**
+
+**Q6 (Hard).** Checking what a signed-in user is allowed to do is:
+- A) authorisation  B) authentication  C) encryption  D) auditing
+- **Answer: A.**
+
+## Sources
+- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- CERT-In: https://www.cert-in.org.in/
+- National Cyber Crime Reporting Portal: https://cybercrime.gov.in/$n$),
+    ('ecommerce', 'basics', 'E-commerce: exam notes', $n$## Concept explanation
+**E-commerce** is buying and selling goods or services over electronic networks, mainly the Internet.
+
+```
+ Browse -> Cart -> Checkout -> Payment gateway -> Order processing -> Delivery
+```
+
+## Important definitions
+- **Payment gateway**: service that securely passes payment details for authorisation.
+- **Authorisation**: the bank approving a payment.
+- **Chargeback**: reversal of a card payment after a dispute.
+- **UPI**: instant bank transfer system run by **NPCI**.
+
+## Important facts for the exam
+| Type | Between | Example |
+| --- | --- | --- |
+| B2B | business to business | wholesale portal |
+| B2C | business to consumer | online store |
+| C2C | consumer to consumer | used goods site |
+| C2B | consumer to business | freelancer offering work |
+| G2C | government to citizen | online certificate |
+
+- Payment methods: cards, net banking, UPI, wallets, cash on delivery.
+
+## Comparisons and differences
+| Debit card | Credit card |
+| --- | --- |
+| Money leaves your account | Borrowed, paid later |
+
+| E-commerce | M-commerce |
+| --- | --- |
+| Any electronic means | Through mobile devices |
+
+## Practical example
+You order a book, pay by UPI and receive an order number. The seller confirms, packs and ships it, and you track the parcel.
+
+## Important exam points
+- Advantages: open all day, wide reach, lower shop costs.
+- Limitations: cannot touch goods, delivery delay, fraud risk.
+- Pay only on sites with **HTTPS**, and check the address.
+
+## Commonly confused
+- **Payment gateway vs bank**: the gateway carries the request; the bank approves it.
+- **Refund vs chargeback**: from the seller versus forced through the card issuer.
+
+## Quick revision
+1. B2B, B2C, C2C, C2B.
+2. Gateway secures payment.
+3. UPI is run by NPCI.
+4. Chargeback reverses a card payment.
+5. OTP adds a second check.
+
+## Practice questions
+**Q1 (Easy).** An online store selling to the public is:
+- A) G2G  B) C2C  C) B2C  D) B2B
+- **Answer: C.**
+
+**Q2 (Easy).** Which organisation runs UPI?
+- A) SEBI  B) ISRO  C) TRAI  D) NPCI
+- **Answer: D.**
+
+**Q3 (Medium).** Selling your old phone to another person online is:
+- A) G2C  B) C2C  C) B2B  D) B2C
+- **Answer: B.**
+
+**Q4 (Medium).** A forced reversal of a card payment after a dispute is a:
+- A) chargeback  B) cashback  C) gateway  D) checkout
+- **Answer: A.**
+
+**Q5 (Medium).** Which passes card details securely for approval?
+- A) Payment gateway  B) Shopping cart image  C) Search engine  D) Web browser history
+- **Answer: A.**
+
+**Q6 (Hard).** A company buying raw material from another through a portal is:
+- A) C2B  B) B2C  C) B2B  D) C2C
+- **Answer: C.**
+
+## Sources
+- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- NPCI: https://www.npci.org.in/$n$),
     ('html-css', 'css', 'CSS: exam notes', $n$## Concept explanation
 **CSS** (Cascading Style Sheets) controls how HTML **looks**: colours, fonts, spacing and layout.
 
@@ -225,6 +2189,194 @@ This turns a list into a horizontal navigation bar.
 - DGT COPA CTS 3.0, pages 30-31: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - HTML Living Standard: https://html.spec.whatwg.org/
 - MDN HTML reference: https://developer.mozilla.org/docs/Web/HTML$n$),
+    ('java', 'basics', 'Java basics: exam notes', $n$## Concept explanation
+**Java** is an object-oriented language developed at **Sun Microsystems** by **James Gosling**, released in **1995**. Source code compiles to **bytecode**, which the **JVM** runs, so one program works on many systems.
+
+```
+ Hello.java --javac--> Hello.class (bytecode) --JVM--> output
+```
+
+## Important definitions
+- **JVM**: Java Virtual Machine, runs bytecode.
+- **JRE**: JVM plus libraries needed to run programs.
+- **JDK**: JRE plus development tools such as javac.
+- **Statically typed**: every variable has a declared type.
+
+## Important facts for the exam
+| Primitive | Size |
+| --- | --- |
+| byte | 1 byte |
+| short | 2 bytes |
+| int | 4 bytes |
+| long | 8 bytes |
+| float | 4 bytes |
+| double | 8 bytes |
+| char | 2 bytes (Unicode) |
+| boolean | true or false |
+
+- Entry point: `public static void main(String[] args)`.
+- The file name must match the **public class** name.
+
+## Comparisons and differences
+| == | equals() |
+| --- | --- |
+| Compares references for objects | Compares content (as for String) |
+
+| Java | JavaScript |
+| --- | --- |
+| Compiled to bytecode | Script run by an engine |
+| Static types | Dynamic types |
+
+## Practical example
+```
+public class Hello {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i <= 3; i++) sum += i;
+        System.out.println("Sum = " + sum);
+    }
+}
+```
+Output: `Sum = 6`
+
+## Important exam points
+- `String` is a class, not a primitive, and is **immutable**.
+- Integer division drops the fraction: `7/2` is 3.
+- Array indexes start at 0; `arr.length` gives the size.
+- Statements end with `;`.
+
+## Commonly confused
+- **JDK vs JRE**: develop versus run.
+- **.java vs .class**: source versus bytecode.
+
+## Quick revision
+1. Gosling, Sun, 1995.
+2. javac compiles, JVM runs.
+3. int is 4 bytes.
+4. char is 2 bytes.
+5. Use equals() for string content.
+
+## Practice questions
+**Q1 (Easy).** Which tool compiles Java source code?
+- A) javadoc only  B) javac  C) JVM  D) java
+- **Answer: B.**
+
+**Q2 (Easy).** Which Java primitive type uses 8 bytes?
+- A) short  B) char  C) int  D) long
+- **Answer: D.**
+
+**Q3 (Medium).** Compiled Java code is called:
+- A) source code  B) markup  C) bytecode  D) machine code for one CPU
+- **Answer: C.**
+
+**Q4 (Medium).** What does `System.out.println(7 / 2);` print?
+- A) 3.5  B) 4  C) 3  D) 3.0
+- **Answer: C.**
+
+**Q5 (Medium).** Which is NOT a primitive type?
+- A) String  B) boolean  C) char  D) int
+- **Answer: A.**
+
+**Q6 (Hard).** To compare the text of two String objects, use:
+- A) compareReference()  B) ==  C) =  D) equals()
+- **Answer: D.**
+
+## Sources
+- Java tutorials (Oracle): https://docs.oracle.com/javase/tutorial/
+- Official syllabus item "Python / Java language": MPESB 2026 rulebook, page 68. The DGT CTS 3.0 theory list covers Python only, so this note follows standard Java documentation.$n$),
+    ('java', 'oop', 'Java OOP: exam notes', $n$## Concept explanation
+**Object-oriented programming** models a program as objects that hold data and behaviour. A **class** is the blueprint; an **object** is one instance.
+
+```
+        Animal
+        /    \
+      Dog    Cat
+```
+
+## Important definitions
+- **Encapsulation**: keeping data private and giving access through methods.
+- **Inheritance**: a class takes members of another (`extends`).
+- **Polymorphism**: one name, many behaviours.
+- **Abstraction**: showing what an object does and hiding how.
+
+## Important facts for the exam
+- A **constructor** has the class name and no return type.
+- `this` means the current object; `super` means the parent.
+- `static` members belong to the class.
+- `final`: a variable cannot be reassigned, a method cannot be overridden, a class cannot be extended.
+
+| Modifier | Visible in |
+| --- | --- |
+| private | same class |
+| (none) | same package |
+| protected | package and subclasses |
+| public | everywhere |
+
+## Comparisons and differences
+| Overloading | Overriding |
+| --- | --- |
+| Same name, different parameters | Subclass redefines parent method |
+| Decided at compile time | Decided at run time |
+
+| Abstract class | Interface |
+| --- | --- |
+| Can hold fields and constructors | No constructors |
+| A class extends one | A class implements many |
+
+## Practical example
+```
+class Animal { String sound() { return "..."; } }
+class Dog extends Animal {
+    @Override String sound() { return "Woof"; }
+}
+// Animal a = new Dog();  a.sound() returns "Woof"
+```
+
+## Important exam points
+- Java allows **single inheritance** of classes.
+- Objects are created with `new`.
+- An abstract class cannot be instantiated.
+- Unused objects are removed by **garbage collection**.
+
+## Commonly confused
+- **Class vs object**: blueprint versus instance.
+- **extends vs implements**: inherit a class versus fulfil an interface.
+
+## Quick revision
+1. Four pillars: encapsulation, inheritance, polymorphism, abstraction.
+2. Overload: parameters differ.
+3. Override: subclass redefines.
+4. One parent class only.
+5. Many interfaces allowed.
+
+## Practice questions
+**Q1 (Easy).** Which keyword creates an object?
+- A) new  B) static  C) class  D) this
+- **Answer: A.**
+
+**Q2 (Easy).** Which keyword makes one class inherit another?
+- A) import  B) super  C) implements  D) extends
+- **Answer: D.**
+
+**Q3 (Medium).** Keeping fields private and using get and set methods is:
+- A) compilation  B) overloading  C) encapsulation  D) inheritance
+- **Answer: C.**
+
+**Q4 (Medium).** Two methods named `add` with different parameter lists show:
+- A) abstraction  B) overloading  C) casting  D) overriding
+- **Answer: B.**
+
+**Q5 (Medium).** A final class cannot be:
+- A) compiled  B) imported  C) extended  D) instantiated
+- **Answer: C.**
+
+**Q6 (Hard).** `Animal a = new Dog(); a.sound();` runs the Dog version because of:
+- A) static binding  B) garbage collection  C) encapsulation  D) run-time polymorphism
+- **Answer: D.**
+
+## Sources
+- Java tutorials (Oracle): https://docs.oracle.com/javase/tutorial/
+- Official syllabus item "Python / Java language": MPESB 2026 rulebook, page 68. The DGT CTS 3.0 theory list covers Python only, so this note follows standard Java documentation.$n$),
     ('javascript', 'basics', 'JavaScript basics: exam notes', $n$## Concept explanation
 **JavaScript** is a scripting language that makes web pages interactive. It runs in the browser and also on servers (Node.js). It was created by **Brendan Eich in 1995**. It is **not** Java.
 
@@ -1446,6 +3598,194 @@ A program stops responding. Press **Ctrl + Shift + Esc**, select the program in 
 - DGT COPA CTS 3.0, pages 14-15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Keyboard shortcuts in Windows (Microsoft Support): https://support.microsoft.com/windows
 - File systems (Microsoft Learn): https://learn.microsoft.com/windows/win32/fileio/filesystem-functionality-comparison$n$),
+    ('python', 'basics', 'Python basics: exam notes', $n$## Concept explanation
+**Python** is a high-level, interpreted language created by **Guido van Rossum** and first released in **1991**. Blocks are shown by **indentation**, not braces.
+
+```
+name = input("Name: ")
+print("Hello", name)
+```
+
+## Important definitions
+- **Interpreter**: runs code without a separate compile step by the user.
+- **Variable**: a name bound to a value; no type declaration.
+- **Casting**: converting a type, such as `int("5")`.
+- **IDLE**: the editor that comes with Python.
+
+## Important facts for the exam
+| Type | Example | Changeable |
+| --- | --- | --- |
+| int, float, bool | 5, 2.5, True | no |
+| str | "abc" | no |
+| list | [1, 2] | yes |
+| tuple | (1, 2) | no |
+| set | {1, 2} | yes |
+| dict | {"a": 1} | yes |
+
+- Comments start with `#`. Source files end in `.py`.
+- `input()` always returns a **string**.
+
+## Comparisons and differences
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| / | true division | 7/2 = 3.5 |
+| // | floor division | 7//2 = 3 |
+| % | remainder | 7%2 = 1 |
+| ** | power | 2**3 = 8 |
+
+| == | is |
+| --- | --- |
+| Same value | Same object |
+
+## Practical example
+```
+s = "COMPUTER"
+print(s[0], s[-1], s[0:4], len(s))
+```
+Output: `C R COMP 8`
+
+## Important exam points
+- Indexing starts at 0; negative indexes count from the end.
+- A slice stops **before** the end index.
+- `{}` makes an empty dictionary; `set()` an empty set.
+- Python is **case-sensitive**.
+
+## Commonly confused
+- **List vs tuple**: changeable versus fixed.
+- **= vs ==**: assign versus compare.
+- **"5" + "2"** gives "52"; `"5" * 3` gives "555".
+
+## Quick revision
+1. Created by Guido van Rossum.
+2. Indentation defines blocks.
+3. input() returns str.
+4. // floors the result.
+5. Tuples cannot change.
+
+## Practice questions
+**Q1 (Easy).** Which of these cannot be changed after creation?
+- A) dict  B) set  C) tuple  D) list
+- **Answer: C.**
+
+**Q2 (Easy).** After `x = input()` the user types 5. What is `x * 3`?
+- A) 8  B) "555"  C) an error  D) 15
+- **Answer: B.** input() returns a string.
+
+**Q3 (Medium).** What is the value of `17 // 5`?
+- A) 2  B) 4  C) 3.4  D) 3
+- **Answer: D.**
+
+**Q4 (Medium).** If `s = "PYTHON"`, then `s[1:4]` is:
+- A) "YTH"  B) "YTHO"  C) "THO"  D) "PYT"
+- **Answer: A.**
+
+**Q5 (Medium).** What is `10 % 3 + 2 * 3 ** 2`?
+- A) 37  B) 81  C) 27  D) 19
+- **Answer: D.** Power first, then multiply and remainder.
+
+**Q6 (Hard).** What is the value of `-7 // 2`?
+- A) -3.5  B) -4  C) -3  D) 3
+- **Answer: B.** Floor division rounds down.
+
+## Sources
+- DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Python tutorial: https://docs.python.org/3/tutorial/$n$),
+    ('python', 'control-flow', 'Python control flow and functions: exam notes', $n$## Concept explanation
+**Control flow** decides which lines run and how often. **Functions** package code for reuse.
+
+```
+condition ? -> yes: block A
+            -> no : block B
+```
+
+## Important definitions
+- **Iteration**: one pass of a loop.
+- **Parameter**: name in the function definition. **Argument**: value passed.
+- **Module**: a `.py` file of reusable code.
+- **Docstring**: a string that documents a function.
+
+## Important facts for the exam
+| Statement | Use |
+| --- | --- |
+| if / elif / else | Choose a branch |
+| for | Loop over a sequence |
+| while | Loop while true |
+| break | Leave the loop |
+| continue | Skip to the next pass |
+| pass | Do nothing |
+| return | Send back a value |
+
+- `range(5)` gives 0 to 4; `range(2,10,3)` gives 2, 5, 8.
+- A function without `return` returns **None**.
+- File modes: `r` read, `w` write (erases), `a` append, `x` create new, `b` binary.
+
+## Comparisons and differences
+| for | while |
+| --- | --- |
+| Known sequence | Unknown number of passes |
+
+| *args | **kwargs |
+| --- | --- |
+| Extra positional values as a tuple | Extra named values as a dict |
+
+## Practical example
+```
+def grade(m, pass_mark=33):
+    return "Pass" if m >= pass_mark else "Fail"
+
+for m in [20, 50]:
+    print(grade(m))
+
+squares = [x*x for x in range(4)]
+print(squares)
+```
+Output: `Fail`, `Pass`, `[0, 1, 4, 9]`
+
+## Important exam points
+- A loop's `else` runs only if the loop was **not** ended by break.
+- `with open(...)` closes the file automatically.
+- `import math` then `math.sqrt(16)` gives 4.0.
+- Errors are handled with `try` and `except`.
+
+## Commonly confused
+- **break vs continue**: stop the loop versus skip one pass.
+- **print vs return**: show versus give back a value.
+
+## Quick revision
+1. elif means else if.
+2. range excludes the end.
+3. def defines a function.
+4. w mode overwrites.
+5. No return gives None.
+
+## Practice questions
+**Q1 (Easy).** Which keyword defines a function?
+- A) function  B) func  C) lambda only  D) def
+- **Answer: D.**
+
+**Q2 (Easy).** Which statement leaves a loop at once?
+- A) pass  B) return outside a function  C) continue  D) break
+- **Answer: D.**
+
+**Q3 (Medium).** How many times does `for i in range(3, 12, 3)` run?
+- A) 12  B) 3  C) 9  D) 4
+- **Answer: B.** The values are 3, 6 and 9.
+
+**Q4 (Medium).** A function that has no return statement returns:
+- A) None  B) False  C) ""  D) 0
+- **Answer: A.**
+
+**Q5 (Medium).** Which file mode adds data at the end without erasing?
+- A) w  B) x  C) a  D) r
+- **Answer: C.**
+
+**Q6 (Hard).** What is `[x for x in range(6) if x % 2]`?
+- A) [1, 3, 5]  B) [0, 2, 4]  C) [2, 4, 6]  D) [1, 2, 3, 4, 5]
+- **Answer: A.** A remainder of 1 counts as true.
+
+## Sources
+- DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Python control flow: https://docs.python.org/3/tutorial/controlflow.html$n$),
     ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$## Concept explanation
 Advanced spreadsheet tools **look up**, **summarise**, **check** and **test** data without retyping it.
 
