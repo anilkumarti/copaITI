@@ -4,7 +4,6 @@ import Celebrate from '@/components/Celebrate';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReportAi from './ReportAi';
-import ReportQuestion from './ReportQuestion';
 import ExplainMistake from './ExplainMistake';
 import ShareCard from './ShareCard';
 import StarButton from '@/components/StarButton';
@@ -265,7 +264,6 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
             {!isGuest && qidOf.get(r.question_no) && (
               <span><StarButton questionId={qidOf.get(r.question_no)!} initial={starred.has(qidOf.get(r.question_no)!)} /></span>
             )}
-            {!isGuest && !aiSet.has(r.question_no) && <ReportQuestion attemptId={attempt.id} position={r.question_no} />}
             </div>
             {aiSet.has(r.question_no) && <ReportAi attemptId={attempt.id} position={r.question_no} />}
             {state !== 'right' && topicOf.get(r.question_no) && (

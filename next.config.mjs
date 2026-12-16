@@ -32,12 +32,6 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Vercel keeps the compile cache between builds. A reused cache once shipped a page whose client component was missing
-  // from the bundle ("Could not find the module ... in the React Client Manifest"), so production builds start clean.
-  webpack: (config, { dev }) => {
-    if (!dev) config.cache = false;
-    return config;
-  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
