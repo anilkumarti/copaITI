@@ -53,16 +53,16 @@ export default function SiteFooter({ signedIn = false, hasNav = false }: { signe
       <div className="foot-grid">
         <div className="foot-brand">
           <div className="foot-logo"><span className="brand-mark">CI</span> COPA ITI Prep</div>
-          <p>Free practice papers, mock tests and daily AI revision points for the MP ITI Training Officer (COPA) recruitment exam.</p>
+          <p>Free practice papers, full mocks, notes and daily revision for the MP ITI Training Officer (COPA) recruitment exam.</p>
         </div>
         <nav className="foot-col" aria-label="Footer">
           <h3>{signedIn ? 'Quick links' : 'Get started'}</h3>
           {signedIn ? (
             <>
-              <Link href="/dashboard">Dashboard</Link>
+              <Link href="/learn">Topics and notes</Link>
               <Link href="/practice">Practice papers</Link>
-              <Link href="/notes">Exam notes</Link>
-              <Link href="/archive">Test archive</Link>
+              <Link href="/syllabus">Syllabus tracker</Link>
+              <Link href="/progress">Your progress</Link>
               <Link href="/profile">Your profile</Link>
             </>
           ) : (
@@ -75,10 +75,10 @@ export default function SiteFooter({ signedIn = false, hasNav = false }: { signe
         </nav>
         <div className="foot-col">
           <h3>How it helps</h3>
-          <span>Topic-wise and mixed papers</span>
-          <span>Timed exam mode, 72 s a question</span>
-          <span>Weak-topic tracking and daily goals</span>
-          <span>Mistake review with explanations</span>
+          <span>Full mocks: 100 questions in 2 hours</span>
+          <span>Notes, cards and a quiz for every topic</span>
+          <span>Revision that brings back what you missed</span>
+          <span>An explanation for every question</span>
         </div>
       </div>
       <div className="foot-bottom">

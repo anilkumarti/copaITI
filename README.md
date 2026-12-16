@@ -10,6 +10,9 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 2. In the Supabase SQL editor, run, in order:
    - `supabase/migrations/0001_init.sql`
    - `supabase/seed.sql`
+   - every other file in `supabase/migrations`, by number. Files from 0033 on add their name to the `schema_updates` table, so you can see what has run.
+   - `content/notes/publish.sql`, then `content/flashcards/publish.sql`
+   - the files you want from `supabase/question-banks`. The `2024-*` and `gap-set-*` files load as draft papers; publish them from `/admin` after checking the answers.
 3. Copy the env file and fill in your project values (Project Settings > API):
 
    ```bash
@@ -24,6 +27,22 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
    ```
 
 5. Open http://localhost:3000 and sign in with your email (magic link). In Supabase, Authentication > URL Configuration, add `http://localhost:3000/auth/callback` to the redirect URLs.
+
+## Content
+
+- Notes are Markdown files in `content/notes`. After an edit run `python3 make_publish_sql.py` there, then the same in `content/flashcards`.
+- `content/past-papers` holds one question per line. Run `node content/past-papers/build.mjs` to check them and build the question banks. Hindi drafts are in `content/hindi`.
+- Admins can also import from a Google Sheet at `/admin/sheets`, check Hindi at `/admin/hindi` and edit cards at `/admin/flashcards`.
+
+## Before a release
+
+Run new migrations in the database first, then push the app. Check with:
+
+```bash
+npm test && npm run build
+```
+
+Set `RATE_LIMIT_SECRET` (any long random text) on the server so that sign-in limits and the live app share one private value.
 
 ## What works (MVP core)
 

@@ -69,6 +69,14 @@ Prices are in `B2:B5` and the tax rate in `E1`. In `C2` type `=B2*$E$1` and drag
 6. XFD is the last column.
 7. Fill handle copies formulas.
 
+## Asked in past papers
+- **DATEDIF**: `=DATEDIF(start,end,"Y")` gives full years between two dates; "M" gives months and "D" days.
+- **EXACT** compares two texts with capital letters and returns TRUE or FALSE. **CONCATENATE** or `&` joins texts.
+- **TRIM** removes extra spaces. **PROPER** makes the first letter of each word a capital.
+- **HLOOKUP** searches the top row; **VLOOKUP** searches the first column.
+- **MOD** returns the remainder. MODULUS is not an Excel function.
+- **Ctrl + Home** goes to A1. **Ctrl + F9** minimises the workbook window.
+
 ## Practice questions
 **Q1 (Easy).** `=2+3*4` returns:
 - A) 20  B) 24  C) 14  D) 9

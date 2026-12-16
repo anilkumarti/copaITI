@@ -57,6 +57,10 @@ A projector shows picture but no sound over VGA. Use an HDMI cable, which carrie
 4. RJ-45 for LAN.
 5. Purple keyboard, green mouse.
 
+## Asked in past papers
+- **SCSI** (Small Computer System Interface): an older fast connection for server disks, scanners and tape drives. SAS is its modern serial form.
+- **USB** is the port for a pen drive.
+
 ## Practice questions
 **Q1 (Easy).** Which carries both digital video and audio?
 - A) HDMI  B) VGA  C) RJ-11  D) PS/2

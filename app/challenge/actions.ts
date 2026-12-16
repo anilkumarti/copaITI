@@ -1,6 +1,7 @@
 'use server';
 
 import { COACH_CHAIN, groqConfigured, groqJsonAny } from '@/lib/groq';
+import { getSessionUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
 export type ChallengeResult = { ok: true; attemptId: string } | { ok: false; error: string };
@@ -49,11 +50,9 @@ function cleanItems(raw: unknown): Item[] {
 // ones where both agree, saves them privately for this student and starts a test from them.
 export async function generateChallenge(input: { subjectId: string; topicId: string | null; count: number; level: 3 | 4; mode: 'practice' | 'exam' }): Promise<ChallengeResult> {
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   if (!user) return { ok: false, error: 'Please sign in again.' };
-  if (user.is_anonymous) return { ok: false, error: 'Sign up for a free account to use AI tests.' };
+  if (user.guest) return { ok: false, error: 'Sign up for a free account to use AI tests.' };
   if (!groqConfigured()) return { ok: false, error: 'AI tests are not switched on yet.' };
 
   const count = Math.min(15, Math.max(5, Math.round(Number(input.count) || 10)));

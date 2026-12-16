@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CopyPrompt from '@/components/CopyPrompt';
 import { loadTopic, topicPrompt } from '@/lib/notes';
+import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { createNote } from '../actions';
 import NoteForm from '../NoteForm';
@@ -10,11 +11,9 @@ type SubjectRow = { id: string; name_en: string; sort_order: number; topics: { i
 export default async function NewNotePage(props: { searchParams: Promise<{ topic?: string }> }) {
   const searchParams = await props.searchParams;
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await requireUser();
 
-  if (user?.is_anonymous) {
+  if (user.guest) {
     return (
       <div className="card" style={{ maxWidth: 560 }}>
         <h1 style={{ marginTop: 0 }}>Sign up to write notes</h1>
@@ -25,7 +24,7 @@ export default async function NewNotePage(props: { searchParams: Promise<{ topic
   }
 
   const topic = searchParams.topic ? await loadTopic(supabase, searchParams.topic) : null;
-  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle();
+  const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle();
   const authorName = profile?.display_name ?? 'Member';
 
   if (!topic) {
@@ -52,12 +51,12 @@ export default async function NewNotePage(props: { searchParams: Promise<{ topic
     );
   }
 
-  const prompt = await topicPrompt(supabase, topic, user!.id);
+  const prompt = await topicPrompt(supabase, topic, user.id);
   return (
     <>
       <div className="page-head">
         <div>
-          <div className="muted" style={{ fontSize: '0.88rem' }}><Link href="/notes">Exam notes</Link> › {topic.subject} › <Link href={`/notes/topic/${topic.id}`}>{topic.name}</Link></div>
+          <div className="muted" style={{ fontSize: '0.88rem' }}><Link href="/notes">Exam notes</Link> › {topic.subject} › <Link href={`/learn/${topic.id}`}>{topic.name}</Link></div>
           <h1>Write a note on {topic.name}</h1>
         </div>
       </div>

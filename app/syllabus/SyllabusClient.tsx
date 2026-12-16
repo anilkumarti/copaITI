@@ -98,7 +98,7 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
             <span className="syl-topic-name">{t.name}</span>
           </button>
           <div className="syl-chips">
-            <span className={`badge ${IMP_CLS[t.importance]}`} title="Importance is our estimate">{IMPORTANCE_LABEL[t.importance]}</span>
+            <span className={`badge ${IMP_CLS[t.importance]}`} title="From the 2024 papers">{IMPORTANCE_LABEL[t.importance]}</span>
             <span className="badge neutral">{fmtMin(t.estMin)}</span>
             {t.verified && <span className="badge ok" title={`At least ${VERIFY_MIN_ATTEMPTED} questions answered with ${VERIFY_MIN_ACCURACY}% or more correct`}>✓ Practice-verified · {t.accuracy}%</span>}
             {!t.verified && t.attempted > 0 && <span className="badge neutral" title={`Verified at ${VERIFY_MIN_ATTEMPTED}+ questions and ${VERIFY_MIN_ACCURACY}%+`}>Practised {t.attempted} q · {t.accuracy}%</span>}
@@ -157,7 +157,7 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
                   <button className="btn secondary" type="submit">Practice test · {Math.min(20, t.questionCount)} questions</button>
                 </form>
               )}
-              <Link className="btn secondary" href={`/notes/topic/${t.id}`}>Notes{t.noteCount > 0 ? ` (${t.noteCount})` : ''}</Link>
+              <Link className="btn secondary" href={`/learn/${t.id}`}>Open topic</Link>
             </div>
           </div>
         )}
@@ -196,16 +196,15 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
     <>
       <div className="page-head">
         <div>
-          <h1>Syllabus</h1>
+          <h1>Syllabus tracker</h1>
           <div className="sub">Track what you have studied, topic by topic.</div>
         </div>
       </div>
 
-      {data.anyEstimated && (
-        <div className="notice info">
-          <b>Estimated by us – not official.</b> The subtopics, importance levels and study times here are our own draft built from the topics in this app. They are not the official MPESB syllabus. Always check the official notification.
-        </div>
-      )}
+      <details className="plain-fold">
+        <summary>Where the priorities come from</summary>
+        <p>High, medium and low follow how many questions each topic had in the three COPA papers of 2024. The next paper may differ. The smaller subtopics and study times are our estimates, not the official syllabus.</p>
+      </details>
       {!can && <div className="notice info"><Link href="/signup">Sign up free</Link> to tick off topics, log study time and add notes. Your progress is saved to your account.</div>}
       {error && <div className="notice error">{error}</div>}
 

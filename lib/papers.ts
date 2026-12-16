@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { shortTitle } from '@/lib/titles';
 
 // Difficulty batches. The number is what the JSON and the database store. 0 is Mixed (every question in the paper).
 export const LEVELS = [
@@ -31,6 +32,7 @@ export type PaperOverview = {
   id: string;
   subjectId: string;
   title: string;
+  past: string | null; // label of a previous-year paper
   addedAt: string;
   total: number;
   batches: Batch[]; // the levels that have questions, then Mixed
@@ -70,7 +72,7 @@ export async function loadPapers(
   const idList = Array.from(ids);
 
   const [{ data: paperData }, { data: attemptData }] = await Promise.all([
-    supabase.from('papers').select('id, title, created_at').in('id', idList).order('created_at'),
+    supabase.from('papers').select('id, title, created_at, kind, exam_year, exam_shift').in('id', idList).order('created_at'),
     supabase
       .from('attempts')
       .select('id, paper_id, batch, status, score, max_score, started_at, submitted_at')
@@ -81,7 +83,7 @@ export async function loadPapers(
 
   const pct = (a: AttemptRow) => (a.max_score && a.score !== null ? Math.max(0, Math.round((100 * Number(a.score)) / Number(a.max_score))) : null);
 
-  return ((paperData ?? []) as { id: string; title: string; created_at: string }[]).map((p) => {
+  return ((paperData ?? []) as ({ id: string; title: string; created_at: string } & PastPaper)[]).map((p) => {
     const perLevel = new Map<number, number>();
     for (const c of counts) if (c.paper_id === p.id) perLevel.set(c.level, (perLevel.get(c.level) ?? 0) + c.n);
     const total = Array.from(perLevel.values()).reduce((a, b) => a + b, 0);
@@ -114,7 +116,7 @@ export async function loadPapers(
     const best = all.map((b) => b.bestPct).filter((x): x is number => x !== null);
 
     return {
-      id: p.id, subjectId: counts.find((c) => c.paper_id === p.id)?.subject_id ?? '', title: p.title, addedAt: p.created_at, total,
+      id: p.id, subjectId: counts.find((c) => c.paper_id === p.id)?.subject_id ?? '', title: shortTitle(p.title), past: p.kind === 'previous_year' ? pastLabel(p) : null, addedAt: p.created_at, total,
       batches: all, status, doneBatches, totalBatches: levelBatches.length,
       bestPct: best.length ? Math.max(...best) : null,
       lastAt: all.map((b) => b.lastAt).filter(Boolean).sort().at(-1) ?? null,
@@ -128,9 +130,14 @@ export const STATUS_LABEL: Record<BatchStatus, { label: string; cls: string }> =
   attempted: { label: 'Completed', cls: 'ok' },
 };
 
-// A finished paper stays on the practice list for this many days, then moves to the Archive.
-export const ARCHIVE_AFTER_DAYS = 2;
+type PastPaper = { kind?: string; exam_year?: number | null; exam_shift?: string | null };
 
-export function isArchived(p: Pick<PaperOverview, 'status' | 'lastAt'>, now = Date.now()): boolean {
-  return p.status === 'attempted' && !!p.lastAt && now - Date.parse(p.lastAt) >= ARCHIVE_AFTER_DAYS * 86400000;
+// What a previous-year paper says about itself. The questions are new, written on the same facts as the real paper.
+export const pastLabel = (p: PastPaper) => `Based on the ${p.exam_year ?? 'previous'} paper${p.exam_shift ? `, ${p.exam_shift}` : ''}`;
+
+// Short facts shown as tags, so titles can stay short: size, time at exam pace and level.
+export function paperTags(p: PaperOverview): string[] {
+  const cap = (l: string) => { const w = l.replace(/^more /i, ''); return w[0].toUpperCase() + w.slice(1); };
+  const levels = p.batches.filter((b) => b.level !== 0).map((b) => b.name);
+  return [`${p.total} questions`, `About ${Math.max(5, Math.round((p.total * 1.2) / 5) * 5)} min`, levels.length === 1 ? levels[0] : `${cap(levels[0])} to ${cap(levels.at(-1)!).toLowerCase()}`];
 }

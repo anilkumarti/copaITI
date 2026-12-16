@@ -1,145 +1,76 @@
 import Link from 'next/link';
-import { subjectStyle } from '@/lib/subjectStyle';
-import { createClient } from '@/lib/supabase/server';
-import { focusPapers, getFocus } from '@/lib/focus';
-import SubmitButton from '@/components/SubmitButton';
 import { startFullMock } from '@/app/actions';
 import Icon from '@/components/Icon';
+import MockNote from '@/components/MockNote';
+import SubmitButton from '@/components/SubmitButton';
+import { isOptional, marksLabel, subjectMarks } from '@/lib/examWeights';
+import { asLang, biText } from '@/lib/lang';
+import { mockHeadline, summariseMocks } from '@/lib/mocks';
+import { bySubject, getMocks, getTopics } from '@/lib/overview';
+import { getProfile, requireUser } from '@/lib/session';
+import { subjectStyle } from '@/lib/subjectStyle';
+import { createClient } from '@/lib/supabase/server';
 
-type Subject = { id: string; track: string; name_en: string; slug: string };
+export const metadata = { title: 'Practice' };
 
 export default async function PracticePage(props: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await props.searchParams;
+  const user = await requireUser();
   const supabase = createClient();
-  const { data } = await supabase
-    .from('subjects')
-    .select('id, track, name_en, slug')
-    .order('track')
-    .order('sort_order');
-  const subjects = (data ?? []) as Subject[];
-  const { data: { user } } = await supabase.auth.getUser();
-  const focus = user ? await getFocus(supabase, user.id) : { subjects: [], mode: 'ask' as const, askedOn: null };
-  const focusSubjects = focus.subjects.map((id) => subjects.find((s) => s.id === id)).filter(Boolean) as Subject[];
-  const fPapers = await focusPapers(supabase, focus.subjects);
+  const [topics, profile, mocks, { data: counts }, { data: openRows }] = await Promise.all([
+    getTopics(), getProfile(), getMocks(), supabase.rpc('paper_batch_counts'),
+    supabase.from('attempts').select('id, deadline').eq('user_id', user.id).eq('track', 'full').eq('status', 'in_progress').order('started_at', { ascending: false }).limit(1),
+  ]);
+  const open = openRows?.[0];
+  const mockOpen = !!open && (!open.deadline || Date.parse(open.deadline) > Date.now());
+  const focus = profile?.focus_subjects ?? [];
+  const language = asLang(profile?.language);
 
   // Papers per subject. A mixed paper counts under every subject it has questions in.
-  const { data: counts } = await supabase.rpc('paper_batch_counts');
   const papersIn = new Map<string, Set<string>>();
-  for (const c of (counts ?? []) as { paper_id: string; subject_id: string }[]) {
-    if (!papersIn.has(c.subject_id)) papersIn.set(c.subject_id, new Set());
-    papersIn.get(c.subject_id)!.add(c.paper_id);
-  }
-  const perSubject = new Map(Array.from(papersIn, ([k, v]) => [k, v.size] as const));
-
-  // The latest full mock: still open, or the last score.
-  const { data: mockRows } = user
-    ? await supabase.from('attempts').select('id, status, deadline, score, max_score').eq('user_id', user.id).eq('track', 'full').order('started_at', { ascending: false }).limit(1)
-    : { data: null };
-  const mock = mockRows?.[0];
-  const mockOpen = mock?.status === 'in_progress' && (!mock.deadline || Date.parse(mock.deadline) > Date.now());
-
-  const groups = [
-    {
-      title: 'Trade subjects',
-      caption: 'COPA trade syllabus (CTS 3.0)',
-      track: 'trade',
-      badge: 'trade',
-      items: subjects.filter((s) => s.track === 'trade'),
-    },
-    {
-      title: 'Non-trade subjects',
-      caption: 'Shared across all trades',
-      track: 'non_trade',
-      badge: 'nontrade',
-      items: subjects.filter((s) => s.track === 'non_trade'),
-    },
-  ];
+  for (const c of (counts ?? []) as { paper_id: string; subject_id: string }[]) papersIn.set(c.subject_id, (papersIn.get(c.subject_id) ?? new Set()).add(c.paper_id));
+  const subjects = bySubject(topics).sort((a, b) =>
+    Number(focus.includes(b.id)) - Number(focus.includes(a.id)) || Number(isOptional(a.slug)) - Number(isOptional(b.slug)) || subjectMarks(b.slug) - subjectMarks(a.slug));
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1>Practice</h1>
-          <div className="sub">Choose a subject, then a topic or a full subject test.</div>
-        </div>
-      </div>
+      <div className="page-head"><div><h1>Practice</h1></div></div>
+      {error && <div className="notice error" role="alert">{error}</div>}
 
-      {error && <div className="notice error">{error}</div>}
-
-      <section className="next-step" aria-labelledby="full-mock">
+      <section className="next-step" id="mock" aria-labelledby="full-mock">
         <div>
           <div className="next-eyebrow">Like the real exam</div>
           <h2 className="next-title" id="full-mock" style={{ color: 'inherit' }}>Full mock test</h2>
-          <div>75 trade + 25 general questions · 2 hours · no negative marking</div>
-          {mock?.status === 'submitted' && <div style={{ marginTop: 6 }}><Link href={`/result/${mock.id}`} style={{ color: '#fff' }}>Last mock: {Number(mock.score)} / {Number(mock.max_score)}. See the result</Link></div>}
+          <div className="next-body">75 trade and 25 general questions in 2 hours. No negative marking.</div>
+          {mocks.length > 0 && <div className="next-body"><Link href="/progress" style={{ color: 'inherit' }}>{mockHeadline(summariseMocks(mocks))}</Link></div>}
         </div>
         <div className="next-actions">
-          <form action={startFullMock}>
-            <SubmitButton className="btn light" pendingText="Opening…">{mockOpen ? 'Continue mock' : mock ? 'Take another mock' : 'Take a full mock'}</SubmitButton>
-          </form>
+          <form action={startFullMock}><SubmitButton className="btn light" pendingText="Opening…">{mockOpen ? 'Continue mock' : 'Start a mock'}</SubmitButton></form>
         </div>
       </section>
+      <MockNote />
 
-      {focusSubjects.length > 0 && (
-        <section className="focus-block">
-          <div className="card-head" style={{ marginBottom: 12 }}>
-            <h2>Your focus</h2>
-            <Link href="/profile#focus" className="hint">Change</Link>
-          </div>
-          {focusSubjects.map((s) => {
-            const papers = fPapers.filter((p) => p.subject_id === s.id);
-            return (
-              <div key={s.id} style={{ marginBottom: 16 }}>
-                <Link href={`/practice/${s.id}`} className="tile" style={{ maxWidth: 520 }}>
-                  <span className="tile-top">
-                    <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
-                    <span className="badge exam">Studying</span>
-                  </span>
-                  <span className="name">{s.name_en}</span>
-                  <span className="arrow meta" style={{ marginTop: 'auto' }}>Open all topics →</span>
-                </Link>
-                {papers.length > 0 && (
-                  <div className="focus-papers">
-                    {papers.slice(0, 5).map((p) => (
-                      <Link key={p.id} href={`/practice/paper/${p.id}`} className="focus-paper">
-                        <span>{p.title}</span>
-                        <small>{p.tried ? 'Tried · retry' : 'New'} →</small>
-                      </Link>
-                    ))}
-                    {papers.length > 5 && <Link href={`/practice/${s.id}`} className="topic-link">See all {papers.length} papers →</Link>}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </section>
-      )}
+      <div className="tool-grid">
+        <Link href="/practice/previous" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous years</b><span className="muted">Facts the 2024 papers asked, by shift or topic</span></Link>
+        <Link href="/revise" className="card tool-card"><Icon name="repeat" size={22} /><b>Your mistakes</b><span className="muted">Questions you got wrong, when they are due</span></Link>
+      </div>
 
-      {groups.map((g) => (
-        <section key={g.track} style={{ marginBottom: 28 }}>
-          <div className="card-head" style={{ marginBottom: 12 }}>
-            <h2>{g.title}</h2>
-            <span className="hint">{g.caption} · {g.items.filter((s) => perSubject.get(s.id)).length} of {g.items.length} subjects have papers</span>
-          </div>
-          <div className="tiles">
-            {g.items.map((s) => {
-              const n = perSubject.get(s.id) ?? 0;
-              return (
-              <Link key={s.id} href={`/practice/${s.id}`} className="tile" style={n === 0 ? { opacity: 0.6 } : undefined}>
-                <span className="tile-top">
-                  <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
-                  <span className={`badge ${g.badge}`}>{g.track === 'trade' ? 'Trade' : 'Non-trade'}</span>
-                </span>
-                <span className="name">{s.name_en}</span>
-                <span className="arrow meta" style={{ marginTop: 'auto' }}>
-                  {n === 0 ? 'No papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'} →`}
-                </span>
-              </Link>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <h2 className="block-title">By subject</h2>
+      <div className="tiles">
+        {subjects.map((s) => {
+          const n = papersIn.get(s.id)?.size ?? 0;
+          return (
+            <Link key={s.id} href={`/practice/${s.id}`} className="tile">
+              <span className="tile-top">
+                <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
+                {focus.includes(s.id) && <span className="badge exam">Studying</span>}
+              </span>
+              <span className="name">{biText(s.name_en, s.name_hi, language)}</span>
+              <span className="meta" style={{ marginTop: 'auto' }}>{isOptional(s.slug) ? 'Optional' : marksLabel(subjectMarks(s.slug))} · {n === 0 ? 'no papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'}`}</span>
+            </Link>
+          );
+        })}
+      </div>
     </>
   );
 }

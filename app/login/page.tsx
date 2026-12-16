@@ -1,15 +1,14 @@
 import Link from 'next/link';
 import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
-import { createClient } from '@/lib/supabase/server';
+import { getSessionUser } from '@/lib/session';
 import { signInAsGuest, signInWithPassword } from '../actions';
+
+export const metadata = { title: 'Sign in' };
 
 export default async function LoginPage(props: { searchParams: Promise<{ error?: string }> }) {
   const searchParams = await props.searchParams;
-  const {
-    data: { user },
-  } = await createClient().auth.getUser();
-  const isGuest = !!user?.is_anonymous;
+  const isGuest = !!(await getSessionUser())?.guest;
 
   return (
     <div className="auth-wrap auth-split-wrap" style={{ marginTop: -28 }}>
@@ -18,8 +17,8 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
           <span className="brand-mark">CI</span>
           <h2>Prepare for the MP ITI Training Officer (COPA) exam</h2>
           <ul className="auth-points">
-            <li><b>Topic-wise papers</b> and timed mock tests</li>
-            <li><b>Daily AI revision points</b> for the topic you are studying</li>
+            <li><b>Full mocks</b> like the real exam: 100 questions in 2 hours</li>
+            <li><b>Notes and flashcards</b> for every topic</li>
             <li><b>Mistake review</b> with a simple explanation of every wrong answer</li>
             <li><b>Free</b> to use, on phone or computer</li>
           </ul>

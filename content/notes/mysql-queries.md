@@ -69,6 +69,11 @@ This lists cities with more than five passing students, largest first.
 6. ORDER BY is ascending by default.
 7. Port 3306.
 
+## Asked in past papers
+- **MS Access** is a desktop database. A **single item form** shows one record, a **multiple items form** shows many, and a **split form** shows both views.
+- In an Access form, a **label** shows fixed text and a **text box** holds data.
+- A **macro** is a set of actions saved under one name.
+
 ## Practice questions
 **Q1 (Easy).** Which clause filters groups?
 - A) WHERE  B) ORDER BY  C) HAVING  D) LIMIT

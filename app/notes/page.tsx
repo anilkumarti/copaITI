@@ -1,5 +1,5 @@
-import { getFocus } from '@/lib/focus';
 import Link from 'next/link';
+import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { NOTE_LEVELS, withCopa, type NoteRow } from '@/lib/notes';
 import NoteCard from './NoteCard';
@@ -7,12 +7,12 @@ import NoteCard from './NoteCard';
 type Search = { q?: string; subject?: string; difficulty?: string; kind?: string };
 type SubjectRow = { id: string; name_en: string; track: string; sort_order: number; topics: { id: string; name_en: string; sort_order: number }[] };
 
+export const metadata = { title: 'All notes' };
+
 export default async function NotesPage(props: { searchParams: Promise<Search> }) {
   const searchParams = await props.searchParams;
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await requireUser();
   const q = (searchParams.q ?? '').trim().slice(0, 80);
   const subject = searchParams.subject || null;
   const difficulty = Number(searchParams.difficulty) || null;
@@ -28,7 +28,7 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
     supabase.rpc('list_notes', { p_limit: 500 }),
   ]);
 
-  const focusIds = user ? (await getFocus(supabase, user.id)).subjects : [];
+  const focusIds = (await getProfile())?.focus_subjects ?? [];
   const subjects = ((subjectData ?? []) as unknown as SubjectRow[])
     .filter((s) => s.topics.length > 0)
     .sort((a, b) => Number(focusIds.includes(b.id)) - Number(focusIds.includes(a.id)));
@@ -40,13 +40,13 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
     if (n.official) c.admin++; else c.community++;
     counts.set(n.topic_id, c);
   }
-  const isGuest = !!user?.is_anonymous;
+  const isGuest = user.guest;
 
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>Exam notes</h1>
+          <h1>All notes</h1>
           <div className="sub">Short revision notes by topic, from admins and other learners. {everything.length} {everything.length === 1 ? 'note' : 'notes'} so far.</div>
         </div>
         {isGuest ? <Link href="/signup" className="btn">Sign up to write notes</Link> : <Link href="/notes/new" className="btn">Write a note</Link>}
@@ -93,7 +93,7 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
                     {s.topics.sort((a, b) => a.sort_order - b.sort_order).map((t) => {
                       const c = counts.get(t.id) ?? { admin: 0, community: 0 };
                       return (
-                        <Link key={t.id} href={`/notes/topic/${t.id}`} className="topic-row topic-link-row">
+                        <Link key={t.id} href={`/learn/${t.id}`} className="topic-row topic-link-row">
                           <span className="topic-name">{t.name_en}</span>
                           <span className="muted topic-stats">
                             {c.admin > 0 && <span className="badge exam" style={{ marginRight: 6 }}>{c.admin} admin</span>}

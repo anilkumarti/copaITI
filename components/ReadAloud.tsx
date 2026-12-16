@@ -9,14 +9,16 @@ import { hasDevanagari, isGoodVoice, prepareForSpeech, splitChunks, voiceScore }
 // containerId: an element whose children carry data-ra="n" (section n) so the active one is highlighted and scrolled to;
 // children with data-ra-play="n" start reading from that section when clicked.
 type Status = 'idle' | 'playing' | 'paused';
-type Props = { segments: string[]; labels?: string[]; containerId?: string; title?: string; sticky?: boolean };
+// gaps: silence after each section in milliseconds, for "question, time to think, answer".
+// resumeKey: remembers the section in this browser, so the next visit carries on from there.
+type Props = { segments: string[]; labels?: string[]; containerId?: string; title?: string; sticky?: boolean; gaps?: number[]; resumeKey?: string };
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 const VOICE_KEY = 'copa:tts:voice';
 const RATE_KEY = 'copa:tts:rate';
 const OWNER_EVENT = 'copa:tts:start';
 
-export default function ReadAloud({ segments, labels, containerId, title = 'Listen', sticky = true }: Props) {
+export default function ReadAloud({ segments, labels, containerId, title = 'Listen', sticky = true, gaps, resumeKey }: Props) {
   const id = useRef(`ra-${Math.random().toString(36).slice(2)}`).current;
   const [supported, setSupported] = useState<boolean | null>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -24,6 +26,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
   const [rate, setRate] = useState(1);
   const [status, setStatus] = useState<Status>('idle');
   const [seg, setSeg] = useState(-1);
+  const [resumeAt, setResumeAt] = useState(0);
 
   // Everything the speaker needs is read through refs so callbacks always see the latest values.
   const chunks = useMemo(() => segments.flatMap((t, seg) => splitChunks(prepareForSpeech(t)).map((text) => ({ seg, text }))), [segments]);
@@ -44,6 +47,17 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
   voicesRef.current = voices;
   voiceRef.current = voiceURI;
   rateRef.current = rate;
+  const gapsRef = useRef(gaps);
+  gapsRef.current = gaps;
+  const remember = useCallback((n: number) => {
+    if (!resumeKey) return;
+    setResumeAt(n);
+    try { if (n > 0) window.localStorage.setItem(`copa:tts:at:${resumeKey}`, String(n)); else window.localStorage.removeItem(`copa:tts:at:${resumeKey}`); } catch { /* ignore */ }
+  }, [resumeKey]);
+  useEffect(() => {
+    if (!resumeKey) return;
+    try { setResumeAt(Number(window.localStorage.getItem(`copa:tts:at:${resumeKey}`)) || 0); } catch { /* ignore */ }
+  }, [resumeKey]);
 
   const setState = useCallback((s: Status) => {
     statusRef.current = s;
@@ -91,7 +105,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
     const list = chunksRef.current;
     const gen = ++genRef.current;
     synth.cancel();
-    if (i >= list.length) { setState('idle'); setSeg(-1); return; }
+    if (i >= list.length) { setState('idle'); setSeg(-1); remember(0); return; }
     posRef.current = i;
     const u = new SpeechSynthesisUtterance(list[i].text);
     const { voice, lang } = voiceFor(list[i].text);
@@ -102,15 +116,16 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
     // A short breath between sections (headings, paragraphs, list items) sounds more natural than running on.
     u.onend = () => {
       if (gen !== genRef.current) return;
-      const gap = list[i + 1] && list[i + 1].seg !== list[i].seg ? 350 : 0;
+      const gap = list[i + 1] && list[i + 1].seg !== list[i].seg ? gapsRef.current?.[list[i].seg] ?? 350 : 0;
       if (!gap) speakFrom(i + 1);
       else window.setTimeout(() => { if (gen === genRef.current) speakFrom(i + 1); }, gap);
     };
     u.onerror = (e) => { if (gen === genRef.current && e.error !== 'interrupted' && e.error !== 'canceled') halt('idle'); };
     setSeg(list[i].seg);
+    remember(list[i].seg);
     setState('playing');
     synth.speak(u);
-  }, [halt, setState, voiceFor]);
+  }, [halt, remember, setState, voiceFor]);
 
   const startAt = useCallback((segment: number) => {
     const at = segStart.get(segment);
@@ -122,7 +137,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
 
   const play = () => {
     if (statusRef.current === 'paused') { window.dispatchEvent(new CustomEvent(OWNER_EVENT, { detail: id })); speakFrom(posRef.current); }
-    else if (readable.length) startAt(readable[0]);
+    else if (readable.length) startAt(resumeAt > 0 && segStart.has(resumeAt) ? resumeAt : readable[0]);
   };
   // Pause stops the engine and remembers the chunk, which behaves the same in every browser (native pause is unreliable on phones).
   const pause = () => halt('paused');
@@ -201,7 +216,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
   const active = status !== 'idle';
   const at = readable.indexOf(seg);
   const label = seg >= 0 ? labels?.[seg] : undefined;
-  const text = status === 'playing' ? `Reading${label ? `: ${label}` : ''}${readable.length > 1 ? ` (${at + 1} of ${readable.length})` : ''}` : status === 'paused' ? 'Paused' : 'Read this aloud';
+  const text = status === 'playing' ? `Reading${label ? `: ${label}` : ''}${readable.length > 1 ? ` (${at + 1} of ${readable.length})` : ''}` : status === 'paused' ? 'Paused' : resumeAt > 0 && segStart.has(resumeAt) ? 'Carries on from where you stopped' : 'Read this aloud';
 
   return (
     <div className={`ra-bar${sticky ? ' sticky' : ''}`} role="group" aria-label="Read aloud">
@@ -216,6 +231,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
           <button type="button" className="ra-icon" onClick={() => halt('idle')} aria-label="Stop"><Icon name="stop" size={16} /></button>
         </>
       )}
+      {!active && resumeAt > 0 && segStart.has(resumeAt) && <button type="button" className="star-btn" onClick={() => startAt(readable[0])}>From the start</button>}
       <span className="ra-status" role="status" aria-live="polite" translate="no">{text}</span>
       <label className="ra-speed">
         <span className="sr-only">Speed</span>

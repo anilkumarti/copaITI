@@ -1,0 +1,2268 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Based on the 2024 paper: 1 Oct, shift 2",
+ "questions": [
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Which program checks the hardware when a computer is switched on, before the operating system starts?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Driver pack"
+    },
+    {
+     "key": "B",
+     "en": "Compiler"
+    },
+    {
+     "key": "C",
+     "en": "Browser"
+    },
+    {
+     "key": "D",
+     "en": "BIOS"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "BIOS runs the Power On Self Test (POST) and then loads the operating system.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "How is data arranged in an Excel worksheet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "In rows and columns"
+    },
+    {
+     "key": "B",
+     "en": "In slides and notes"
+    },
+    {
+     "key": "C",
+     "en": "In lines and pages"
+    },
+    {
+     "key": "D",
+     "en": "In files and folders"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Columns have letters and rows have numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys hide or show the ribbon in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + F1"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + F4"
+    },
+    {
+     "key": "C",
+     "en": "Alt + F1"
+    },
+    {
+     "key": "D",
+     "en": "Shift + F1"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + F1 collapses the ribbon so that only tab names show. Press it again to bring it back.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which character shows that a tag is a closing tag?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": "!"
+    },
+    {
+     "key": "D",
+     "en": "*"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A closing tag has a forward slash, such as </p>.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS selector picks one element by its id?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".menu"
+    },
+    {
+     "key": "B",
+     "en": "menu"
+    },
+    {
+     "key": "C",
+     "en": "#menu"
+    },
+    {
+     "key": "D",
+     "en": "*menu"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "# is for an id, . is for a class, and a plain name is for a tag.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "In =HLOOKUP(B1,A1:F4,3,FALSE), what does the 3 mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Return three values together"
+    },
+    {
+     "key": "B",
+     "en": "Take the value from row 3"
+    },
+    {
+     "key": "C",
+     "en": "Take the value from column 3"
+    },
+    {
+     "key": "D",
+     "en": "Search three rows at a time"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "HLOOKUP finds B1 in the top row and then goes down to row 3 of the table.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does the V in VLOOKUP stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Value"
+    },
+    {
+     "key": "B",
+     "en": "Variable"
+    },
+    {
+     "key": "C",
+     "en": "Vertical"
+    },
+    {
+     "key": "D",
+     "en": "Visible"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "VLOOKUP looks down the first column of the table.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "An attacker secretly sits between two users and reads or changes their messages. Which attack is this?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SQL injection"
+    },
+    {
+     "key": "B",
+     "en": "Man-in-the-middle"
+    },
+    {
+     "key": "C",
+     "en": "Denial of service"
+    },
+    {
+     "key": "D",
+     "en": "Brute force"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It is also called an eavesdropping or session hijacking attack. HTTPS and a VPN help to prevent it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Who first used the term nanotechnology, in 1974?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Charles Babbage"
+    },
+    {
+     "key": "B",
+     "en": "Norio Taniguchi"
+    },
+    {
+     "key": "C",
+     "en": "Tim Berners-Lee"
+    },
+    {
+     "key": "D",
+     "en": "Alan Turing"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Richard Feynman gave the idea in a 1959 talk. Norio Taniguchi used the word in 1974.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What are hackers who break into systems to steal money called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ethical hackers"
+    },
+    {
+     "key": "B",
+     "en": "White hat hackers"
+    },
+    {
+     "key": "C",
+     "en": "Black hat hackers"
+    },
+    {
+     "key": "D",
+     "en": "Blue team"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "White hat (ethical) hackers test systems with permission.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What kind of file has the extension .BAT in DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Batch file"
+    },
+    {
+     "key": "B",
+     "en": "Basic folder"
+    },
+    {
+     "key": "C",
+     "en": "Backup file"
+    },
+    {
+     "key": "D",
+     "en": "Binary photo"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A batch file holds DOS commands that run one after another.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "Which character code covers the letters of almost all languages?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Unicode"
+    },
+    {
+     "key": "B",
+     "en": "BCD"
+    },
+    {
+     "key": "C",
+     "en": "ASCII"
+    },
+    {
+     "key": "D",
+     "en": "EBCDIC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Unicode includes Hindi and other scripts. ASCII has only 128 characters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Counting from the bottom, which is the fourth layer of the OSI model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data link"
+    },
+    {
+     "key": "B",
+     "en": "Session"
+    },
+    {
+     "key": "C",
+     "en": "Network"
+    },
+    {
+     "key": "D",
+     "en": "Transport"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "From the bottom: Physical, Data link, Network, Transport, Session, Presentation, Application.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer is at the top, closest to the user?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Session"
+    },
+    {
+     "key": "B",
+     "en": "Application"
+    },
+    {
+     "key": "C",
+     "en": "Presentation"
+    },
+    {
+     "key": "D",
+     "en": "Physical"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Email, web and file transfer services work with the Application layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tab of Word has Spelling & Grammar?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Home"
+    },
+    {
+     "key": "B",
+     "en": "Review"
+    },
+    {
+     "key": "C",
+     "en": "View"
+    },
+    {
+     "key": "D",
+     "en": "Insert"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It is in the Proofing group of the Review tab. The shortcut is F7.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "In which chip is the BIOS stored on a modern motherboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CPU register"
+    },
+    {
+     "key": "B",
+     "en": "Hard disk"
+    },
+    {
+     "key": "C",
+     "en": "Cache RAM"
+    },
+    {
+     "key": "D",
+     "en": "Flash ROM"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ROM keeps its contents without power. Flash ROM can also be updated.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What guards a private network by allowing or blocking traffic according to rules?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Proxy card"
+    },
+    {
+     "key": "B",
+     "en": "Firewall"
+    },
+    {
+     "key": "C",
+     "en": "Modem"
+    },
+    {
+     "key": "D",
+     "en": "Antivirus"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A firewall can be software or a separate device.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Linus Torvalds released the first Linux kernel in 1991 while studying at a university in which country?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sweden"
+    },
+    {
+     "key": "B",
+     "en": "Finland"
+    },
+    {
+     "key": "C",
+     "en": "Norway"
+    },
+    {
+     "key": "D",
+     "en": "Germany"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "He was a student at the University of Helsinki in Finland.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In a Linux command, what does [a-c] match in file names?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Any one of a, b or c"
+    },
+    {
+     "key": "B",
+     "en": "Only the text a-c"
+    },
+    {
+     "key": "C",
+     "en": "Exactly three letters"
+    },
+    {
+     "key": "D",
+     "en": "All letters except a to c"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Square brackets with a hyphen give a range. * matches any text and ? matches one character.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "What kind of software is Adobe Photoshop?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Database"
+    },
+    {
+     "key": "B",
+     "en": "Accounting"
+    },
+    {
+     "key": "C",
+     "en": "Operating system"
+    },
+    {
+     "key": "D",
+     "en": "Image editing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It edits photos and other raster images.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which early network, funded by the US defence department, led to the internet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ARPANET"
+    },
+    {
+     "key": "B",
+     "en": "ETHERNET"
+    },
+    {
+     "key": "C",
+     "en": "INTRANET"
+    },
+    {
+     "key": "D",
+     "en": "NICNET"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ARPANET began in 1969.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What does PHP stand for today?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Page Handling Process"
+    },
+    {
+     "key": "B",
+     "en": "Private Host Protocol"
+    },
+    {
+     "key": "C",
+     "en": "PHP: Hypertext Preprocessor"
+    },
+    {
+     "key": "D",
+     "en": "Personal Hypertext Program"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PHP first meant Personal Home Page. It is a scripting language that runs on the server.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which RFC, published in 1971, held the first version of File Transfer Protocol?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RFC 2616"
+    },
+    {
+     "key": "B",
+     "en": "RFC 114"
+    },
+    {
+     "key": "C",
+     "en": "RFC 791"
+    },
+    {
+     "key": "D",
+     "en": "RFC 959"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Abhay Bhushan wrote RFC 114. RFC 959, from 1985, is the later standard.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which sign gives a value to a variable in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "->"
+    },
+    {
+     "key": "B",
+     "en": "=="
+    },
+    {
+     "key": "C",
+     "en": "="
+    },
+    {
+     "key": "D",
+     "en": ":"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In let x = 5; the = sign assigns 5 to x.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What is another name for a syntax error in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Logical error"
+    },
+    {
+     "key": "B",
+     "en": "Runtime error"
+    },
+    {
+     "key": "C",
+     "en": "Rounding error"
+    },
+    {
+     "key": "D",
+     "en": "Parsing error"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The code breaks the rules of the language, so it cannot be read (parsed).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which type of error is also called an exception and appears while the program runs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Logical error"
+    },
+    {
+     "key": "B",
+     "en": "Syntax error"
+    },
+    {
+     "key": "C",
+     "en": "Spelling error"
+    },
+    {
+     "key": "D",
+     "en": "Runtime error"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Calling a function that does not exist is a runtime error. try and catch can handle it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does Math.cos(x) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Absolute value of x"
+    },
+    {
+     "key": "B",
+     "en": "Cube of x"
+    },
+    {
+     "key": "C",
+     "en": "Cosine of x, in radians"
+    },
+    {
+     "key": "D",
+     "en": "Cosine of x, in degrees"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "JavaScript trigonometry functions use radians. Math.abs gives the absolute value.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What is a piece of code that uses a weakness in software to attack it called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cookie"
+    },
+    {
+     "key": "B",
+     "en": "Exploit"
+    },
+    {
+     "key": "C",
+     "en": "Backup"
+    },
+    {
+     "key": "D",
+     "en": "Patch"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The weakness is a vulnerability. A patch repairs it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does the /var folder hold in Linux?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Files of the root user"
+    },
+    {
+     "key": "B",
+     "en": "Device files"
+    },
+    {
+     "key": "C",
+     "en": "Commands for all users"
+    },
+    {
+     "key": "D",
+     "en": "Logs and other changing files"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "/var is for variable data such as logs and print queues. /root is the root user's folder.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which transport protocol is faster than TCP but does not confirm delivery?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP"
+    },
+    {
+     "key": "B",
+     "en": "UDP"
+    },
+    {
+     "key": "C",
+     "en": "ARP"
+    },
+    {
+     "key": "D",
+     "en": "FTP"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "UDP is used for video calls, games and DNS queries.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device joins several Ethernet segments and sends each frame only where it is needed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hub"
+    },
+    {
+     "key": "B",
+     "en": "Switch"
+    },
+    {
+     "key": "C",
+     "en": "Terminator"
+    },
+    {
+     "key": "D",
+     "en": "Repeater"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A switch learns MAC addresses. A hub sends every frame to all ports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which part of the CPU tells the ALU what to do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Control unit"
+    },
+    {
+     "key": "B",
+     "en": "Register file"
+    },
+    {
+     "key": "C",
+     "en": "Clock chip"
+    },
+    {
+     "key": "D",
+     "en": "Cache memory"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The control unit reads instructions and directs the other parts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In which attack are overlapping or broken IP fragments sent to crash a computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Teardrop"
+    },
+    {
+     "key": "B",
+     "en": "Smurf"
+    },
+    {
+     "key": "C",
+     "en": "Ping flood"
+    },
+    {
+     "key": "D",
+     "en": "SYN flood"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The target cannot put the fragments together again and may crash.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which part of the CIA triad means that only allowed people can see information?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Authenticity"
+    },
+    {
+     "key": "B",
+     "en": "Confidentiality"
+    },
+    {
+     "key": "C",
+     "en": "Integrity"
+    },
+    {
+     "key": "D",
+     "en": "Availability"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Integrity means data is not changed wrongly. Availability means it can be used when needed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function changes \"mp iti copa\" to \"Mp Iti Copa\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PROPER"
+    },
+    {
+     "key": "B",
+     "en": "TITLE"
+    },
+    {
+     "key": "C",
+     "en": "LOWER"
+    },
+    {
+     "key": "D",
+     "en": "UPPER"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "PROPER makes the first letter of each word a capital.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which type of NAND flash stores three bits in each cell?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TLC"
+    },
+    {
+     "key": "B",
+     "en": "DLC"
+    },
+    {
+     "key": "C",
+     "en": "SLC"
+    },
+    {
+     "key": "D",
+     "en": "MLC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "SLC stores one bit, MLC two, TLC three and QLC four.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which character must be in every email address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "#"
+    },
+    {
+     "key": "B",
+     "en": "/"
+    },
+    {
+     "key": "C",
+     "en": "@"
+    },
+    {
+     "key": "D",
+     "en": "&"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It separates the user name from the domain, as in name@example.com.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which keys make a new presentation in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + M"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + N"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + O"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + V"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl + M adds a new slide and Ctrl + O opens a file.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which keys add a new slide in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + S"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + D"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + N"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + M"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ctrl + N makes a new presentation. Ctrl + D duplicates the selected slide.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which keys open Settings in Windows 10?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows + A"
+    },
+    {
+     "key": "B",
+     "en": "Windows + I"
+    },
+    {
+     "key": "C",
+     "en": "Windows + P"
+    },
+    {
+     "key": "D",
+     "en": "Windows + S"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Windows + S opens search, A opens the action centre and P the projector options.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "What does Windows + Ctrl + D do in Windows 10?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adds a virtual desktop"
+    },
+    {
+     "key": "B",
+     "en": "Closes the desktop"
+    },
+    {
+     "key": "C",
+     "en": "Shows the date"
+    },
+    {
+     "key": "D",
+     "en": "Deletes a window"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Windows + Ctrl + left or right arrow moves between virtual desktops.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "How many nibbles make one byte?",
+   "options": [
+    {
+     "key": "A",
+     "en": "16"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "4"
+    },
+    {
+     "key": "D",
+     "en": "8"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A nibble is 4 bits and a byte is 8 bits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which Windows tool creates, shrinks and formats disk partitions?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Device Manager"
+    },
+    {
+     "key": "B",
+     "en": "Task Manager"
+    },
+    {
+     "key": "C",
+     "en": "Event Viewer"
+    },
+    {
+     "key": "D",
+     "en": "Disk Management"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It opens with diskmgmt.msc, or by right-clicking the Start button.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "What shows how much of a software installation is finished?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Scroll bar"
+    },
+    {
+     "key": "B",
+     "en": "Title bar"
+    },
+    {
+     "key": "C",
+     "en": "Progress bar"
+    },
+    {
+     "key": "D",
+     "en": "Address bar"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The bar fills up as the work is completed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "What does Shift + F5 do in a Word document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Checks spelling"
+    },
+    {
+     "key": "B",
+     "en": "Opens Find and Replace"
+    },
+    {
+     "key": "C",
+     "en": "Goes to the last edit"
+    },
+    {
+     "key": "D",
+     "en": "Starts a slide show"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Word moves the cursor to the place you last edited. In PowerPoint, Shift + F5 starts the show from this slide.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tool copies the formatting of one text to another?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Find and Replace"
+    },
+    {
+     "key": "B",
+     "en": "Page Setup"
+    },
+    {
+     "key": "C",
+     "en": "Format Painter"
+    },
+    {
+     "key": "D",
+     "en": "Clip Art"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Double-click Format Painter to use it many times. Press Esc to stop.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which chart compares separate items with upright bars?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Column"
+    },
+    {
+     "key": "B",
+     "en": "Pie"
+    },
+    {
+     "key": "C",
+     "en": "Line"
+    },
+    {
+     "key": "D",
+     "en": "Area"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A column chart has vertical bars. A bar chart has horizontal bars.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which keys minimise the current workbook window in Excel?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + F1"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + F4"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + F9"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + F12"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + F10 maximises or restores the window. Ctrl + F4 closes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "In which PowerPoint view can you edit one slide and also see small pictures of the others?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Normal"
+    },
+    {
+     "key": "B",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "C",
+     "en": "Reading View"
+    },
+    {
+     "key": "D",
+     "en": "Slide Show"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Normal view has the slide, the thumbnails pane and the notes pane.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint tab has Slide Size?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Insert"
+    },
+    {
+     "key": "B",
+     "en": "Design"
+    },
+    {
+     "key": "C",
+     "en": "View"
+    },
+    {
+     "key": "D",
+     "en": "Home"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Use Design, Slide Size to choose 4:3 or 16:9 and the orientation.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which tab has New, Open, Save and Print in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "File"
+    },
+    {
+     "key": "B",
+     "en": "Design"
+    },
+    {
+     "key": "C",
+     "en": "Home"
+    },
+    {
+     "key": "D",
+     "en": "Review"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The File tab opens the Backstage view.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which range covers one row and two columns?",
+   "options": [
+    {
+     "key": "A",
+     "en": "B1:B4"
+    },
+    {
+     "key": "B",
+     "en": "A1:A2"
+    },
+    {
+     "key": "C",
+     "en": "A1:B1"
+    },
+    {
+     "key": "D",
+     "en": "A1:B2"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A1 and B1 are side by side in row 1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which Excel feature shows only the rows that match a condition?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sort"
+    },
+    {
+     "key": "B",
+     "en": "Freeze"
+    },
+    {
+     "key": "C",
+     "en": "Merge"
+    },
+    {
+     "key": "D",
+     "en": "Filter"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Use Data, Filter. The other rows are hidden, not deleted.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A website that looks like your bank is made to steal card details. What is it called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Blog site"
+    },
+    {
+     "key": "B",
+     "en": "Phishing site"
+    },
+    {
+     "key": "C",
+     "en": "Intranet site"
+    },
+    {
+     "key": "D",
+     "en": "Mirror site"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Check the address and the padlock before typing any details.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What is copying important files to another place so that they can be restored called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Backup"
+    },
+    {
+     "key": "B",
+     "en": "Defrag"
+    },
+    {
+     "key": "C",
+     "en": "Update"
+    },
+    {
+     "key": "D",
+     "en": "Format"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Keep at least one copy away from the computer, such as in the cloud.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What is changing data into a secret form before sending it called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Indexing"
+    },
+    {
+     "key": "B",
+     "en": "Encryption"
+    },
+    {
+     "key": "C",
+     "en": "Compression"
+    },
+    {
+     "key": "D",
+     "en": "Formatting"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The receiver uses a key to change it back, which is decryption.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What is entering someone's computer or data without permission called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pinging"
+    },
+    {
+     "key": "B",
+     "en": "Hacking"
+    },
+    {
+     "key": "C",
+     "en": "Patching"
+    },
+    {
+     "key": "D",
+     "en": "Hosting"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Section 66 of the IT Act covers such offences.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "How many bits does an IPv4 subnet mask have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "32"
+    },
+    {
+     "key": "B",
+     "en": "16"
+    },
+    {
+     "key": "C",
+     "en": "128"
+    },
+    {
+     "key": "D",
+     "en": "64"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An example is 255.255.255.0: four numbers of 8 bits each.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which subnet mask is the default for a Class C address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "255.0.0.0"
+    },
+    {
+     "key": "B",
+     "en": "255.255.0.0"
+    },
+    {
+     "key": "C",
+     "en": "255.255.255.0"
+    },
+    {
+     "key": "D",
+     "en": "255.255.255.255"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The first three numbers give the network and the last gives the computer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Where does PHP code run?",
+   "options": [
+    {
+     "key": "A",
+     "en": "On the web server"
+    },
+    {
+     "key": "B",
+     "en": "In the browser"
+    },
+    {
+     "key": "C",
+     "en": "In the printer"
+    },
+    {
+     "key": "D",
+     "en": "In the router"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The server runs the PHP and sends plain HTML to the browser.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which software receives requests from browsers and sends back web pages?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Web server"
+    },
+    {
+     "key": "B",
+     "en": "Web designer"
+    },
+    {
+     "key": "C",
+     "en": "Text editor"
+    },
+    {
+     "key": "D",
+     "en": "Word processor"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Apache, Nginx and IIS are web servers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which event runs code after the whole page has loaded?",
+   "options": [
+    {
+     "key": "A",
+     "en": "onload"
+    },
+    {
+     "key": "B",
+     "en": "onchange"
+    },
+    {
+     "key": "C",
+     "en": "onclick"
+    },
+    {
+     "key": "D",
+     "en": "onsubmit"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "<body onload=\"start()\"> calls start() when loading is complete.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "What does the SMPS in a computer do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Turns AC into DC voltages"
+    },
+    {
+     "key": "B",
+     "en": "Cools the processor"
+    },
+    {
+     "key": "C",
+     "en": "Stores power for a power cut"
+    },
+    {
+     "key": "D",
+     "en": "Turns DC into AC power"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "SMPS means Switched Mode Power Supply. A UPS gives power during a cut.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag makes a hyperlink?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<url>"
+    },
+    {
+     "key": "B",
+     "en": "<a>"
+    },
+    {
+     "key": "C",
+     "en": "<href>"
+    },
+    {
+     "key": "D",
+     "en": "<link>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Example: <a href=\"page.html\">Open</a>. <link> connects a style sheet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which statement about XML is true?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It has fixed, ready-made tags"
+    },
+    {
+     "key": "B",
+     "en": "Closing tags are optional"
+    },
+    {
+     "key": "C",
+     "en": "Attribute values need no quotes"
+    },
+    {
+     "key": "D",
+     "en": "Tags are case sensitive"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Every XML tag needs a closing tag, attribute values need quotes, and you make your own tags.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "What should you do first before installing a new operating system on a used computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Back up the data"
+    },
+    {
+     "key": "B",
+     "en": "Remove the RAM"
+    },
+    {
+     "key": "C",
+     "en": "Delete all drivers"
+    },
+    {
+     "key": "D",
+     "en": "Change the monitor"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Installation may erase the disk, so save important files first.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Why does a technician wear an anti-static wrist strap?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To measure the voltage"
+    },
+    {
+     "key": "B",
+     "en": "To keep dust off the board"
+    },
+    {
+     "key": "C",
+     "en": "To protect parts from static"
+    },
+    {
+     "key": "D",
+     "en": "To avoid cuts on the hand"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Static electricity from the body can damage chips. The strap sends it to earth.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which keys cut the selected cells in Excel?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + V"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + X"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + D"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + C"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl + D fills the cell above downwards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which SQL command changes data already stored in a table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CHANGE"
+    },
+    {
+     "key": "B",
+     "en": "ALTER"
+    },
+    {
+     "key": "C",
+     "en": "UPDATE"
+    },
+    {
+     "key": "D",
+     "en": "MODIFY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "UPDATE changes rows. ALTER changes the structure of the table.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "By the Jal Jeevan Mission, announced on 15 August 2019, what is to reach every rural home?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Broadband"
+    },
+    {
+     "key": "B",
+     "en": "Cooking gas"
+    },
+    {
+     "key": "C",
+     "en": "Tap water"
+    },
+    {
+     "key": "D",
+     "en": "Solar lamps"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Its slogan is Har Ghar Jal: piped drinking water for every rural household.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Who was the judge at Mahatma Gandhi's trial in Ahmedabad in 1922?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A. O. Hume"
+    },
+    {
+     "key": "B",
+     "en": "John Simon"
+    },
+    {
+     "key": "C",
+     "en": "C. N. Broomfield"
+    },
+    {
+     "key": "D",
+     "en": "William Bentinck"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Judge Broomfield gave a sentence of six years for sedition.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "What is the value of Avogadro's number?",
+   "options": [
+    {
+     "key": "A",
+     "en": "9.8 × 10²³"
+    },
+    {
+     "key": "B",
+     "en": "3 × 10⁸"
+    },
+    {
+     "key": "C",
+     "en": "6.626 × 10⁻³⁴"
+    },
+    {
+     "key": "D",
+     "en": "6.022 × 10²³"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It is the number of particles in one mole of a substance.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "Tooth enamel is mainly made of which substance?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Potassium nitrate"
+    },
+    {
+     "key": "B",
+     "en": "Sodium chloride"
+    },
+    {
+     "key": "C",
+     "en": "Calcium phosphate"
+    },
+    {
+     "key": "D",
+     "en": "Calcium carbonate"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is the hardest substance in the human body. Acid in the mouth below pH 5.5 damages it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which scientist suggested a test to judge whether a computer can think like a human?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Alan Turing"
+    },
+    {
+     "key": "B",
+     "en": "Bill Gates"
+    },
+    {
+     "key": "C",
+     "en": "Blaise Pascal"
+    },
+    {
+     "key": "D",
+     "en": "John McCarthy"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The Turing Test was described in 1950.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What does CRT stand for in old monitors?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cathode Ray Tube"
+    },
+    {
+     "key": "B",
+     "en": "Computer Read Terminal"
+    },
+    {
+     "key": "C",
+     "en": "Colour Ray Terminal"
+    },
+    {
+     "key": "D",
+     "en": "Central Ray Tube"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An electron beam lights up the phosphor on the glass screen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "reasoning",
+   "topic": "logic",
+   "stem_en": "64 is to 512 as 25 is to what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "225"
+    },
+    {
+     "key": "B",
+     "en": "125"
+    },
+    {
+     "key": "C",
+     "en": "135"
+    },
+    {
+     "key": "D",
+     "en": "155"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "64 is 8² and 512 is 8³. In the same way 25 is 5² and 5³ is 125.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "A can paint a wall in 20 days and B in 30 days. How long will they take together?",
+   "options": [
+    {
+     "key": "A",
+     "en": "12 days"
+    },
+    {
+     "key": "B",
+     "en": "10 days"
+    },
+    {
+     "key": "C",
+     "en": "15 days"
+    },
+    {
+     "key": "D",
+     "en": "25 days"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "1/20 + 1/30 = 5/60 = 1/12, so they need 12 days.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "After 30 years a man will be three times his present age. How old is he now?",
+   "options": [
+    {
+     "key": "A",
+     "en": "12 years"
+    },
+    {
+     "key": "B",
+     "en": "20 years"
+    },
+    {
+     "key": "C",
+     "en": "15 years"
+    },
+    {
+     "key": "D",
+     "en": "10 years"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "x + 30 = 3x, so x = 15.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  }
+ ]
+}

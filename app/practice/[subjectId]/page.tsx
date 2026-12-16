@@ -1,91 +1,62 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { startAttempt } from '@/app/actions';
+import { startAttempt, startTopicQuiz } from '@/app/actions';
 import PaperCard from '@/components/PaperCard';
 import SubmitButton from '@/components/SubmitButton';
 import ChallengeTest from './ChallengeTest';
-import { isArchived, loadPapers } from '@/lib/papers';
+import { isOptional, marksLabel, subjectMarks } from '@/lib/examWeights';
+import { asLang, biText } from '@/lib/lang';
+import { bySubject, getTopics, progressText } from '@/lib/overview';
+import { loadPapers } from '@/lib/papers';
+import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
 // The AI test writes and checks questions, which can take longer than the default limit.
 export const maxDuration = 60;
 
-export default async function SubjectPage(
-  props: {
-    params: Promise<{ subjectId: string }>;
-    searchParams: Promise<{ error?: string }>;
-  }
-) {
-  const searchParams = await props.searchParams;
-  const params = await props.params;
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const { data: subject } = await supabase
-    .from('subjects')
-    .select('id, track, name_en')
-    .eq('id', params.subjectId)
-    .maybeSingle();
+export const metadata = { title: 'Practice by subject' };
+
+export default async function SubjectPage(props: { params: Promise<{ subjectId: string }>; searchParams: Promise<{ error?: string }> }) {
+  const [{ subjectId }, { error }] = await Promise.all([props.params, props.searchParams]);
+  const user = await requireUser();
+  const [topics, papers, profile] = await Promise.all([getTopics(), loadPapers(createClient(), { subjectId }), getProfile()]);
+  const subject = bySubject(topics).find((s) => s.id === subjectId);
   if (!subject) notFound();
-
-  const [papers, { data: topics }, { data: counts }] = await Promise.all([
-    loadPapers(supabase, { subjectId: subject.id }),
-    supabase.from('topics').select('id, name_en').eq('subject_id', subject.id).order('sort_order'),
-    supabase.rpc('practice_counts'),
-  ]);
-
-  const perTopic = new Map<string, number>();
-  let total = 0;
-  for (const c of (counts ?? []) as { subject_id: string; topic_id: string; n: number }[]) {
-    if (c.subject_id !== subject.id) continue;
-    perTopic.set(c.topic_id, c.n);
-    total += c.n;
-  }
-  const withQuestions = (topics ?? []).filter((t) => perTopic.get(t.id));
-  const attempted = papers.filter((p) => p.status === 'attempted').length;
-  const now = Date.now();
-  const visible = papers.filter((p) => !isArchived(p, now));
-  const archivedCount = papers.length - visible.length;
+  const language = asLang(profile?.language);
+  const withQuestions = subject.topics.filter((t) => t.available > 0);
+  const total = withQuestions.reduce((a, t) => a + t.available, 0);
+  const ordered = [...papers].sort((a, b) => Number(a.status === 'attempted') - Number(b.status === 'attempted'));
 
   return (
     <>
-      <div className="subject-head">
+      <div className="page-head">
         <div>
-          <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
-            <Link href="/practice">Practice</Link> / {subject.track === 'trade' ? 'Trade' : 'Non-trade'}
-          </div>
-          <h1>{subject.name_en}</h1>
+          <div className="crumbs"><Link href="/practice">Practice</Link> › {subject.track === 'trade' ? 'Trade' : 'General'}</div>
+          <h1>{biText(subject.name_en, subject.name_hi, language)}</h1>
+          <div className="sub">{isOptional(subject.slug) ? 'Optional. Not in the exam syllabus' : `${marksLabel(subjectMarks(subject.slug))} in the exam (estimate)`}</div>
         </div>
-        <span className={`badge ${subject.track === 'trade' ? 'trade' : 'nontrade'}`}>
-          {subject.track === 'trade' ? 'Trade' : 'Non-trade'}
-        </span>
       </div>
 
-      {searchParams.error && <div className="notice error">{searchParams.error}</div>}
+      {error && <div className="notice error" role="alert">{error}</div>}
 
-      <div className="card-head" style={{ marginBottom: 12 }}>
-        <h2>Question papers</h2>
-        <span className="hint">{papers.length === 0 ? 'None yet' : `${papers.length} ${papers.length === 1 ? 'paper' : 'papers'} · ${attempted} completed`}</span>
-      </div>
-
-      {papers.length === 0 ? (
-        <div className="card"><div className="empty">No question papers have been published for this subject yet.</div></div>
-      ) : (
-        <>
-          {visible.length > 0 && (
-            <div className="paper-grid">
-              {visible.map((p) => <PaperCard key={p.id} paper={p} />)}
-            </div>
-          )}
-          {archivedCount > 0 && (
-            <div className="notice info" style={{ marginTop: visible.length ? 16 : 0 }}>
-              {visible.length === 0 ? 'You have completed every paper here. ' : ''}
-              {archivedCount} completed {archivedCount === 1 ? 'paper has' : 'papers have'} moved to your <Link href="/archive#papers">Archive</Link>, where you can review or practise {archivedCount === 1 ? 'it' : 'them'} again.
-            </div>
-          )}
-        </>
+      {withQuestions.length > 0 && (
+        <div className="card">
+          <div className="card-head"><h2>Quick quiz by topic</h2><span className="hint">10 questions at your level</span></div>
+          <div className="mini-list">
+            {withQuestions.map((t) => (
+              <div key={t.topic_id} className="mini-row">
+                <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{progressText(t)}</small></Link>
+                <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic_id} /><SubmitButton className="btn secondary" pendingText="…">Quiz</SubmitButton></form>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
+
+      <h2 className="block-title">Question papers</h2>
+      {papers.length === 0
+        ? <div className="card empty">No question papers have been published for this subject yet.</div>
+        : <div className="paper-grid">{ordered.map((p) => <PaperCard key={p.id} paper={p} />)}</div>}
 
       {total > 0 && (
         <details className="card custom-test" style={{ marginTop: 24 }}>
@@ -99,7 +70,7 @@ export default async function SubjectPage(
               <select name="topic_id" defaultValue="">
                 <option value="">All topics in this subject ({total})</option>
                 {withQuestions.map((t) => (
-                  <option key={t.id} value={t.id}>{t.name_en} ({perTopic.get(t.id)})</option>
+                  <option key={t.topic_id} value={t.topic_id}>{t.name_en} ({t.available})</option>
                 ))}
               </select>
             </label>
@@ -107,8 +78,8 @@ export default async function SubjectPage(
             <label className="field">
               Mode
               <select name="mode" defaultValue="practice">
-                <option value="practice">Practice — untimed, feedback on demand</option>
-                <option value="exam">Exam — timed, 72 seconds per question</option>
+                <option value="practice">Practice: no timer, check answers as you go</option>
+                <option value="exam">Exam: timed, 72 seconds per question</option>
               </select>
             </label>
 
@@ -126,8 +97,8 @@ export default async function SubjectPage(
           </form>
         </details>
       )}
-    
-      <ChallengeTest subjectId={subject.id} topics={(topics ?? []).map((t) => ({ id: t.id, name: t.name_en }))} signedIn={!!user && !user.is_anonymous} />
+
+      <ChallengeTest subjectId={subject.id} topics={subject.topics.map((t) => ({ id: t.topic_id, name: t.name_en }))} signedIn={!user.guest} />
     </>
   );
 }

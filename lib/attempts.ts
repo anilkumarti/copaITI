@@ -1,0 +1,26 @@
+import { levelName } from '@/lib/papers';
+import { shortTitle } from '@/lib/titles';
+
+export type AttemptKind = {
+  track: string;
+  mode: string;
+  purpose: string | null;
+  daily_day?: string | null;
+  batch?: number | null;
+  paper?: string | null;
+  topic?: string | null;
+  subject?: string | null;
+};
+
+// One name for a test wherever it is listed: Home, the test screen, its result and Progress.
+export function attemptTitle(a: AttemptKind): string {
+  if (a.track === 'full') return 'Full mock';
+  if (a.daily_day) return 'Daily challenge';
+  if (a.purpose === 'review') return "Today's revision";
+  if (a.purpose === 'mistakes') return a.topic ? `Mistakes: ${a.topic}` : 'Mistakes';
+  if (a.purpose === 'saved') return 'Saved questions';
+  if (a.purpose === 'past') return `Previous years${a.topic ?? a.subject ? `: ${a.topic ?? a.subject}` : ''}`;
+  if (a.purpose === 'quiz') return `${a.topic ?? 'Topic'} quiz${a.batch ? ` · ${levelName(a.batch)}` : ''}`;
+  if (a.paper) return shortTitle(a.paper);
+  return a.topic ?? a.subject ?? 'Practice test';
+}

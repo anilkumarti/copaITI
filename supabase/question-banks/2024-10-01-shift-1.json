@@ -1,0 +1,2152 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Based on the 2024 paper: 1 Oct, shift 1",
+ "questions": [
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Users type the right bank address but are silently sent to a fake site. Which attack is this?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pharming"
+    },
+    {
+     "key": "B",
+     "en": "Phishing"
+    },
+    {
+     "key": "C",
+     "en": "Smishing"
+    },
+    {
+     "key": "D",
+     "en": "Vishing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Pharming changes DNS or the hosts file, so even a correct address opens a fake site.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which non-profit body, started in 1992, supports open internet standards and the IETF?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ISOC"
+    },
+    {
+     "key": "B",
+     "en": "ISRO"
+    },
+    {
+     "key": "C",
+     "en": "ITU-T"
+    },
+    {
+     "key": "D",
+     "en": "IRCTC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ISOC means Internet Society.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which setting adds empty space above or below a paragraph in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Character spacing"
+    },
+    {
+     "key": "B",
+     "en": "Drop cap"
+    },
+    {
+     "key": "C",
+     "en": "Page margin"
+    },
+    {
+     "key": "D",
+     "en": "Paragraph spacing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Use the Before and After boxes under Spacing, on the Layout tab or in the Paragraph box.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which setting moves the left or right edge of a paragraph inward from the margin?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Kerning"
+    },
+    {
+     "key": "B",
+     "en": "Leader"
+    },
+    {
+     "key": "C",
+     "en": "Gutter"
+    },
+    {
+     "key": "D",
+     "en": "Indent"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An indent is the distance of a paragraph from the page margin. It can be changed on the ruler.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "A speaker wants to show only slides 2, 5 and 9 to one audience. Which feature should be used?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Outline view"
+    },
+    {
+     "key": "B",
+     "en": "Custom Slide Show"
+    },
+    {
+     "key": "C",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "D",
+     "en": "Slide Master"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Slide Show, Custom Slide Show lets you save a chosen set of slides.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What are the two kinds of custom show in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Basic and hyperlinked"
+    },
+    {
+     "key": "B",
+     "en": "Short and long"
+    },
+    {
+     "key": "C",
+     "en": "Static and animated"
+    },
+    {
+     "key": "D",
+     "en": "Local and online"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A basic custom show is a set of slides. A hyperlinked one is opened from a link in the main show.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which rule makes sure that every foreign key value exists in the parent table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Referential integrity"
+    },
+    {
+     "key": "B",
+     "en": "Data redundancy"
+    },
+    {
+     "key": "C",
+     "en": "Query caching"
+    },
+    {
+     "key": "D",
+     "en": "Table indexing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Referential integrity stops an order from pointing to a customer who does not exist.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which table type in MySQL supports foreign keys?",
+   "options": [
+    {
+     "key": "A",
+     "en": "InnoDB"
+    },
+    {
+     "key": "B",
+     "en": "MyISAM"
+    },
+    {
+     "key": "C",
+     "en": "MEMORY"
+    },
+    {
+     "key": "D",
+     "en": "CSV"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "InnoDB, the default engine, supports foreign keys and transactions.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "How many levels of heading tags does HTML have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "6"
+    },
+    {
+     "key": "C",
+     "en": "4"
+    },
+    {
+     "key": "D",
+     "en": "5"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "They are <h1> to <h6>. <h1> is the largest and <h6> the smallest.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag moves text to the next line without starting a new paragraph?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<hr>"
+    },
+    {
+     "key": "B",
+     "en": "<br>"
+    },
+    {
+     "key": "C",
+     "en": "<lb>"
+    },
+    {
+     "key": "D",
+     "en": "<p>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "<br> is an empty tag: it has no closing tag. <hr> draws a line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which character separates two declarations in a CSS block?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Full stop"
+    },
+    {
+     "key": "B",
+     "en": "Colon"
+    },
+    {
+     "key": "C",
+     "en": "Semicolon"
+    },
+    {
+     "key": "D",
+     "en": "Comma"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In color: red; margin: 0; the semicolon separates declarations. The colon joins a property to its value.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "In the CSS rule p { color: blue; }, what is p called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Value"
+    },
+    {
+     "key": "B",
+     "en": "Declaration"
+    },
+    {
+     "key": "C",
+     "en": "Selector"
+    },
+    {
+     "key": "D",
+     "en": "Property"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The selector picks the elements. color is the property and blue is the value.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "What is the full name of the Indian law known as ITA-2000?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Information Technology Act"
+    },
+    {
+     "key": "B",
+     "en": "Internet Trade Act"
+    },
+    {
+     "key": "C",
+     "en": "Indian Telegraph Act"
+    },
+    {
+     "key": "D",
+     "en": "Information Trust Act"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The Information Technology Act, 2000 gives legal status to electronic records and covers cybercrime.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "About how many bytes are there in one gigabyte?",
+   "options": [
+    {
+     "key": "A",
+     "en": "One thousand"
+    },
+    {
+     "key": "B",
+     "en": "One million"
+    },
+    {
+     "key": "C",
+     "en": "One billion"
+    },
+    {
+     "key": "D",
+     "en": "One trillion"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "KB is about a thousand, MB a million, GB a billion and TB a trillion bytes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Hackers who work for a government to attack other countries or guard their own are called what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Script kiddies"
+    },
+    {
+     "key": "B",
+     "en": "Hacktivists"
+    },
+    {
+     "key": "C",
+     "en": "State-sponsored hackers"
+    },
+    {
+     "key": "D",
+     "en": "Grey hat hackers"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Governments hire skilled hackers for spying and cyber defence.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which hacker breaks into systems for a political or social cause?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Insider"
+    },
+    {
+     "key": "B",
+     "en": "White hat"
+    },
+    {
+     "key": "C",
+     "en": "Script kiddie"
+    },
+    {
+     "key": "D",
+     "en": "Hacktivist"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A hacktivist attacks to spread a message, not mainly for money.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "basic-computer",
+   "topic": "fundamentals",
+   "stem_en": "Which file extension is used for photos saved with JPEG compression?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".bmp"
+    },
+    {
+     "key": "B",
+     "en": ".docx"
+    },
+    {
+     "key": "C",
+     "en": ".jpg"
+    },
+    {
+     "key": "D",
+     "en": ".wav"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": ".jpg and .jpeg are the same format. .bmp is usually uncompressed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which early program was the first word processor to sell widely on microcomputers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Google Docs"
+    },
+    {
+     "key": "B",
+     "en": "Open Writer"
+    },
+    {
+     "key": "C",
+     "en": "MS Word"
+    },
+    {
+     "key": "D",
+     "en": "WordStar"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "WordStar came out in 1978, before MS Word in 1983.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which series of supercomputers was made by C-DAC in India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SUMMIT"
+    },
+    {
+     "key": "B",
+     "en": "CRAY"
+    },
+    {
+     "key": "C",
+     "en": "PARAM"
+    },
+    {
+     "key": "D",
+     "en": "FUGAKU"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PARAM 8000, in 1991, was India's first supercomputer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What does the H in HTML and HTTP stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Host"
+    },
+    {
+     "key": "B",
+     "en": "Home"
+    },
+    {
+     "key": "C",
+     "en": "Hyper"
+    },
+    {
+     "key": "D",
+     "en": "High"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Both names begin with HyperText.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "How many hexadecimal digits are there in each group of an IPv6 address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "4"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An IPv6 address has eight groups of four digits: 8 × 16 = 128 bits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "How are the eight groups of an IPv6 address separated?",
+   "options": [
+    {
+     "key": "A",
+     "en": "By dots"
+    },
+    {
+     "key": "B",
+     "en": "By commas"
+    },
+    {
+     "key": "C",
+     "en": "By colons"
+    },
+    {
+     "key": "D",
+     "en": "By hyphens"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An example is 2001:0db8:0:0:0:0:0:1. IPv4 uses dots.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which unit gives the number of pixels in one inch of a screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RPM"
+    },
+    {
+     "key": "B",
+     "en": "PPI"
+    },
+    {
+     "key": "C",
+     "en": "PPM"
+    },
+    {
+     "key": "D",
+     "en": "MHz"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "PPI is pixels per inch. PPM is pages per minute, for printers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is 1 + 1 in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2"
+    },
+    {
+     "key": "B",
+     "en": "10"
+    },
+    {
+     "key": "C",
+     "en": "11"
+    },
+    {
+     "key": "D",
+     "en": "01"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "1 + 1 is 0 with a carry of 1, written 10.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which alignment does Word use in a new blank document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Justify"
+    },
+    {
+     "key": "B",
+     "en": "Centre"
+    },
+    {
+     "key": "C",
+     "en": "Left"
+    },
+    {
+     "key": "D",
+     "en": "Right"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Text lines up on the left margin until you change it. Ctrl + L brings it back.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What does DDoS stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Digital Data on Server"
+    },
+    {
+     "key": "B",
+     "en": "Direct Denial of Server"
+    },
+    {
+     "key": "C",
+     "en": "Dynamic Domain of Service"
+    },
+    {
+     "key": "D",
+     "en": "Distributed Denial of Service"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Many computers flood one target together, so real users cannot reach it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys turn All Caps on or off for selected text in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + Alt + C"
+    },
+    {
+     "key": "B",
+     "en": "Alt + Shift + A"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + Shift + U"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + Shift + A"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ctrl + Shift + A applies All Caps. Shift + F3 cycles between lower case, capitals and upper case.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What is sending the same unwanted message to a very large number of people called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sniffing"
+    },
+    {
+     "key": "B",
+     "en": "Hacking"
+    },
+    {
+     "key": "C",
+     "en": "Spamming"
+    },
+    {
+     "key": "D",
+     "en": "Spoofing"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Spam is bulk unwanted mail. It may carry adverts, fraud or harmful links.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "In which place is MICR mostly used?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bank cheques"
+    },
+    {
+     "key": "B",
+     "en": "Railway tickets"
+    },
+    {
+     "key": "C",
+     "en": "Exam answer sheets"
+    },
+    {
+     "key": "D",
+     "en": "Shop barcodes"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Banks read the magnetic ink line at the bottom of cheques. OMR reads answer sheets.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "What is the main disadvantage of MICR?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The machines are expensive"
+    },
+    {
+     "key": "B",
+     "en": "It cannot read digits"
+    },
+    {
+     "key": "C",
+     "en": "It is easy to forge"
+    },
+    {
+     "key": "D",
+     "en": "It is very slow"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "MICR is fast and secure, but readers and magnetic ink printers cost a lot and only a few characters are allowed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which brackets hold the items of a JavaScript array?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Curly { }"
+    },
+    {
+     "key": "B",
+     "en": "Round ( )"
+    },
+    {
+     "key": "C",
+     "en": "Angle < >"
+    },
+    {
+     "key": "D",
+     "en": "Square [ ]"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Example: let a = [1, 2, 3]. Curly brackets make an object.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does DOS stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data Output System"
+    },
+    {
+     "key": "B",
+     "en": "Direct Operating Software"
+    },
+    {
+     "key": "C",
+     "en": "Disk Operating System"
+    },
+    {
+     "key": "D",
+     "en": "Digital Office Suite"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "MS-DOS is a single-user operating system driven by typed commands.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which language describes a page to a printer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "VBScript"
+    },
+    {
+     "key": "B",
+     "en": "TypeScript"
+    },
+    {
+     "key": "C",
+     "en": "JavaScript"
+    },
+    {
+     "key": "D",
+     "en": "PostScript"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "PostScript (Adobe) and PCL (HP) are page description languages for printers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which protocol is made for uploading and downloading files between computers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SMTP"
+    },
+    {
+     "key": "B",
+     "en": "DNS"
+    },
+    {
+     "key": "C",
+     "en": "IMAP"
+    },
+    {
+     "key": "D",
+     "en": "FTP"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "FTP means File Transfer Protocol. It uses ports 20 and 21.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which keys move the cursor to cell A1 in Excel?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Alt + Home"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Home"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + End"
+    },
+    {
+     "key": "D",
+     "en": "Shift + Home"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl + End goes to the last used cell.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =TRIM(A1) do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletes the cell"
+    },
+    {
+     "key": "B",
+     "en": "Joins two texts"
+    },
+    {
+     "key": "C",
+     "en": "Removes extra spaces"
+    },
+    {
+     "key": "D",
+     "en": "Cuts the decimals"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "TRIM removes spaces at both ends and leaves one space between words.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which view shows all slides as small pictures so that they can be reordered?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reading View"
+    },
+    {
+     "key": "B",
+     "en": "Notes Page"
+    },
+    {
+     "key": "C",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "D",
+     "en": "Normal"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In Slide Sorter view you drag thumbnails to change their order.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "In which format should a document be saved to open directly in a web browser as a page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTML"
+    },
+    {
+     "key": "B",
+     "en": "PSD"
+    },
+    {
+     "key": "C",
+     "en": "XLSX"
+    },
+    {
+     "key": "D",
+     "en": "MDB"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Word can save a document as a web page (.htm or .html).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which JavaScript statement chooses one block from many possible values of one variable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "break"
+    },
+    {
+     "key": "B",
+     "en": "while"
+    },
+    {
+     "key": "C",
+     "en": "switch"
+    },
+    {
+     "key": "D",
+     "en": "return"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "switch compares a value with many case labels. default runs when none match.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "In MS Access, which form shows one record at a time?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Single item form"
+    },
+    {
+     "key": "B",
+     "en": "Datasheet form"
+    },
+    {
+     "key": "C",
+     "en": "Multiple items form"
+    },
+    {
+     "key": "D",
+     "en": "Split form"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A multiple items form shows many records, and a split form shows both views together.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which MS Access form shows a datasheet and a single record together?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Blank form"
+    },
+    {
+     "key": "B",
+     "en": "Split form"
+    },
+    {
+     "key": "C",
+     "en": "Modal dialog"
+    },
+    {
+     "key": "D",
+     "en": "Navigation form"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The two halves of a split form stay matched to the same record.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer gives logical addresses and chooses the route for packets?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Physical"
+    },
+    {
+     "key": "B",
+     "en": "Network"
+    },
+    {
+     "key": "C",
+     "en": "Session"
+    },
+    {
+     "key": "D",
+     "en": "Data link"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Routers and IP work at the Network layer, the third from the bottom.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "What does AutoFit Contents do to a Word table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fits column width to the text"
+    },
+    {
+     "key": "B",
+     "en": "Fixes all columns at 1 inch"
+    },
+    {
+     "key": "C",
+     "en": "Deletes empty columns"
+    },
+    {
+     "key": "D",
+     "en": "Fits the table to the page"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "AutoFit Contents changes the columns as text is typed. AutoFit Window fits the table to the page.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function returns TRUE only if two texts match, including capital letters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MATCH"
+    },
+    {
+     "key": "B",
+     "en": "SEARCH"
+    },
+    {
+     "key": "C",
+     "en": "FIND"
+    },
+    {
+     "key": "D",
+     "en": "EXACT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "=EXACT(\"Copa\",\"copa\") returns FALSE, because the case differs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function joins the text of several cells into one?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CONCATENATE"
+    },
+    {
+     "key": "B",
+     "en": "COLLECT"
+    },
+    {
+     "key": "C",
+     "en": "COMBINE"
+    },
+    {
+     "key": "D",
+     "en": "CONNECT"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "=CONCATENATE(A1,\" \",B1) joins them with a space. The & sign does the same.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "When does =AND(A1>5,B1>5) return TRUE?",
+   "options": [
+    {
+     "key": "A",
+     "en": "When only A1 is above 5"
+    },
+    {
+     "key": "B",
+     "en": "When either test is true"
+    },
+    {
+     "key": "C",
+     "en": "When both tests are false"
+    },
+    {
+     "key": "D",
+     "en": "When both tests are true"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "AND needs every test to be true. OR needs at least one.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "How do you change the colour of a sheet tab in Excel?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Right-click it, Tab Color"
+    },
+    {
+     "key": "B",
+     "en": "Insert, Sheet Color"
+    },
+    {
+     "key": "C",
+     "en": "View, Sheet Color"
+    },
+    {
+     "key": "D",
+     "en": "Data, Tab Color"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Tab Color is also under Home, Format.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "In =A1&\" \"&B1, what does the part in quotes add?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A new line"
+    },
+    {
+     "key": "B",
+     "en": "A comma"
+    },
+    {
+     "key": "C",
+     "en": "A space"
+    },
+    {
+     "key": "D",
+     "en": "A plus sign"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Text inside quotation marks is added as it is, so \" \" puts one space between the two values.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which keys open File Explorer in Windows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows + E"
+    },
+    {
+     "key": "B",
+     "en": "Windows + F"
+    },
+    {
+     "key": "C",
+     "en": "Windows + R"
+    },
+    {
+     "key": "D",
+     "en": "Windows + X"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Windows + R opens Run and Windows + X opens the quick link menu.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Into which port is a pen drive inserted?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-45"
+    },
+    {
+     "key": "B",
+     "en": "VGA"
+    },
+    {
+     "key": "C",
+     "en": "PS/2"
+    },
+    {
+     "key": "D",
+     "en": "USB"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "USB means Universal Serial Bus. VGA is for a monitor and RJ-45 for a network cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Right-clicking a file shows an option that copies it straight to a pen drive. Which option is it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Move to"
+    },
+    {
+     "key": "B",
+     "en": "Open with"
+    },
+    {
+     "key": "C",
+     "en": "Share with"
+    },
+    {
+     "key": "D",
+     "en": "Send to"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Send to lists removable drives, the desktop and other places.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Where are the header files for C programs kept in Linux?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/etc/init.d"
+    },
+    {
+     "key": "B",
+     "en": "/usr/local"
+    },
+    {
+     "key": "C",
+     "en": "/usr/include"
+    },
+    {
+     "key": "D",
+     "en": "/home/lib"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A file such as stdio.h is in /usr/include.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which Linux folder holds the configuration files of the system?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/bin"
+    },
+    {
+     "key": "B",
+     "en": "/tmp"
+    },
+    {
+     "key": "C",
+     "en": "/home"
+    },
+    {
+     "key": "D",
+     "en": "/etc"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "/etc has settings, /bin has commands, /home has users' files and /tmp has temporary files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys open a search for a word in a document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + G"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + F"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + W"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + A"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Ctrl + F opens the Navigation pane in Word. Ctrl + H opens Replace.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "In Word, after selecting a picture, which tab has Artistic Effects?",
+   "options": [
+    {
+     "key": "A",
+     "en": "References"
+    },
+    {
+     "key": "B",
+     "en": "Page Layout"
+    },
+    {
+     "key": "C",
+     "en": "Picture Format"
+    },
+    {
+     "key": "D",
+     "en": "Mailings"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The tab appears only while a picture is selected. Older versions call it Format.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which Word feature runs a recorded set of commands with one key or click?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Marker"
+    },
+    {
+     "key": "B",
+     "en": "Merge"
+    },
+    {
+     "key": "C",
+     "en": "Macro"
+    },
+    {
+     "key": "D",
+     "en": "Module"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Macros are recorded from View, Macros.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which Access control shows fixed text that tells the user what a box is for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Check box"
+    },
+    {
+     "key": "B",
+     "en": "Label"
+    },
+    {
+     "key": "C",
+     "en": "Text box"
+    },
+    {
+     "key": "D",
+     "en": "List box"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A label describes another control. A text box holds data.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "In which network does every computer act both as client and as server?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Point of sale"
+    },
+    {
+     "key": "B",
+     "en": "Client-server"
+    },
+    {
+     "key": "C",
+     "en": "Mainframe"
+    },
+    {
+     "key": "D",
+     "en": "Peer-to-peer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A peer-to-peer network has no central server. It suits small offices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which JavaScript operator checks only whether two values are equal, after converting their types?",
+   "options": [
+    {
+     "key": "A",
+     "en": "="
+    },
+    {
+     "key": "B",
+     "en": "=="
+    },
+    {
+     "key": "C",
+     "en": "!="
+    },
+    {
+     "key": "D",
+     "en": "==="
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "= assigns a value, == compares values and === compares value and type.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which loop keeps the start value, condition and step in one line?",
+   "options": [
+    {
+     "key": "A",
+     "en": "do while"
+    },
+    {
+     "key": "B",
+     "en": "while"
+    },
+    {
+     "key": "C",
+     "en": "for"
+    },
+    {
+     "key": "D",
+     "en": "if else"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Example: for (let i = 0; i < 5; i++).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which HTML tag makes a definition (description) list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<li>"
+    },
+    {
+     "key": "B",
+     "en": "<ol>"
+    },
+    {
+     "key": "C",
+     "en": "<ul>"
+    },
+    {
+     "key": "D",
+     "en": "<dl>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Inside <dl>, <dt> is the term and <dd> is its description.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which program finds and removes harmful software?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compiler"
+    },
+    {
+     "key": "B",
+     "en": "Assembler"
+    },
+    {
+     "key": "C",
+     "en": "Spreadsheet"
+    },
+    {
+     "key": "D",
+     "en": "Antivirus"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Antivirus software needs regular updates to know the newest threats.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device can work both as a bridge and as a router?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Brouter"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Modem"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A brouter routes the protocols it knows and bridges the others.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "At which OSI layer does a bridge work?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data link"
+    },
+    {
+     "key": "B",
+     "en": "Network"
+    },
+    {
+     "key": "C",
+     "en": "Session"
+    },
+    {
+     "key": "D",
+     "en": "Transport"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A bridge uses MAC addresses, which belong to the Data link layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device sends packets from one network to another by reading IP addresses?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Bridge"
+    },
+    {
+     "key": "C",
+     "en": "Router"
+    },
+    {
+     "key": "D",
+     "en": "Hub"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A router works at the Network layer. A hub only repeats signals.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Dhrupad Kendra, which teaches the dhrupad style of singing, is in which city?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bhopal"
+    },
+    {
+     "key": "B",
+     "en": "Jabalpur"
+    },
+    {
+     "key": "C",
+     "en": "Gwalior"
+    },
+    {
+     "key": "D",
+     "en": "Satna"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Dhrupad is one of the oldest styles of Hindustani classical singing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "On which date is World Hindi Day celebrated?",
+   "options": [
+    {
+     "key": "A",
+     "en": "21 February"
+    },
+    {
+     "key": "B",
+     "en": "14 September"
+    },
+    {
+     "key": "C",
+     "en": "5 June"
+    },
+    {
+     "key": "D",
+     "en": "10 January"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "14 September is Hindi Diwas in India, and 21 February is International Mother Language Day.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "Where is the National War Memorial of India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Kolkata"
+    },
+    {
+     "key": "B",
+     "en": "New Delhi"
+    },
+    {
+     "key": "C",
+     "en": "Mumbai"
+    },
+    {
+     "key": "D",
+     "en": "Pune"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It opened on 25 February 2019 near India Gate.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "india",
+   "stem_en": "In which year did Prithviraj Chauhan defeat Muhammad Ghori in the First Battle of Tarain?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1206"
+    },
+    {
+     "key": "B",
+     "en": "1175"
+    },
+    {
+     "key": "C",
+     "en": "1191"
+    },
+    {
+     "key": "D",
+     "en": "1192"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ghori won the Second Battle of Tarain in 1192.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "The melting point of a substance is which kind of property?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Biological"
+    },
+    {
+     "key": "B",
+     "en": "Chemical"
+    },
+    {
+     "key": "C",
+     "en": "Physical"
+    },
+    {
+     "key": "D",
+     "en": "Nuclear"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Melting changes the state, not the substance, so it is a physical property.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "science",
+   "stem_en": "What does DDR stand for in DDR4 RAM?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Double Data Rate"
+    },
+    {
+     "key": "B",
+     "en": "Dual Disk Reader"
+    },
+    {
+     "key": "C",
+     "en": "Digital Data RAM"
+    },
+    {
+     "key": "D",
+     "en": "Direct Data Route"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "DDR memory moves data twice in each clock cycle.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "maths-science",
+   "topic": "arithmetic",
+   "stem_en": "The ages of three brothers add up to 63 years, and each is 4 years older than the next. How old is the youngest?",
+   "options": [
+    {
+     "key": "A",
+     "en": "21 years"
+    },
+    {
+     "key": "B",
+     "en": "19 years"
+    },
+    {
+     "key": "C",
+     "en": "17 years"
+    },
+    {
+     "key": "D",
+     "en": "15 years"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "x + (x + 4) + (x + 8) = 63, so 3x = 51 and x = 17.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  },
+  {
+   "subject": "reasoning",
+   "topic": "series",
+   "stem_en": "Find the next number: 7, 32, 157, 782, ?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3127"
+    },
+    {
+     "key": "B",
+     "en": "3857"
+    },
+    {
+     "key": "C",
+     "en": "3907"
+    },
+    {
+     "key": "D",
+     "en": "3910"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each number is five times the previous one minus 3: 782 × 5 − 3 = 3907.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3,
+   "source_year": 2024
+  },
+  {
+   "subject": "reasoning",
+   "topic": "logic",
+   "stem_en": "Japan is to Tokyo as Nepal is to what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Kathmandu"
+    },
+    {
+     "key": "B",
+     "en": "Thimphu"
+    },
+    {
+     "key": "C",
+     "en": "Dhaka"
+    },
+    {
+     "key": "D",
+     "en": "Pokhara"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The second word is the capital. Thimphu is the capital of Bhutan and Dhaka of Bangladesh.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2,
+   "source_year": 2024
+  }
+ ]
+}

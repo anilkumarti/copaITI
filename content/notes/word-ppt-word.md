@@ -72,6 +72,16 @@ Mail merge in four steps:
 6. Styles build the table of contents.
 7. F12 opens Save As.
 
+## Asked in past papers
+- **Views** (View tab): Read Mode, Print Layout, Web Layout, Outline, Draft.
+- **Selecting**: double-click selects a word, triple-click selects a paragraph, Ctrl + A selects everything.
+- **Ctrl + Delete** removes the next word; **Ctrl + Backspace** removes the previous word.
+- **Ctrl + F1** hides or shows the ribbon. **Shift + F5** goes to the last edit. **Ctrl + Shift + A** applies All Caps.
+- **AutoFit**: AutoFit Contents fits table columns to the text; AutoFit Window fits the table to the page.
+- **Merge Cells** joins cells; **Split Cells** divides one. Insert Cells can shift cells right or down.
+- **OLE** (Object Linking and Embedding) places a live Excel chart or other object in a document.
+- **WordStar** (1978) was an early popular word processor. Apple's word processor is **Pages**.
+
 ## Practice questions
 **Q1 (Easy).** Which extension is a Word template?
 - A) .docx  B) .dotx  C) .docm  D) .txt

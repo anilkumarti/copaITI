@@ -73,6 +73,13 @@ This is `chmod 754 file`.
 6. `ps` and `top` show processes.
 7. `sudo` gives higher rights for a command.
 
+## Asked in past papers
+- **Folders**: `/etc` settings, `/bin` commands, `/home` users' files, `/root` root user's folder, `/tmp` temporary files.
+- `/var` holds changing files such as logs. `/usr/include` holds header files for C programs.
+- **Wildcards**: `*` any text, `?` one character, `[a-c]` any one of a, b or c.
+- Linus Torvalds released Linux in 1991 while at the University of Helsinki, Finland.
+- **Red Hat** sells an enterprise Linux with paid support.
+
 ## Practice questions
 **Q1 (Easy).** Which command prints the current folder?
 - A) cd  B) pwd  C) ls  D) man

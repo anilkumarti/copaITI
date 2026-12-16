@@ -1,0 +1,12 @@
+import { createClient } from '@/lib/supabase/server';
+
+// The database updates this version of the app needs. Add a line with every new file in supabase/migrations.
+const REQUIRED = ['0033_speed_safety', '0034_revision', '0035_plan_hindi_home'];
+
+// Names of needed updates the database has not had. Admins only: the table is hidden from students.
+export async function missingUpdates(): Promise<string[]> {
+  const { data, error } = await createClient().from('schema_updates').select('name').in('name', REQUIRED);
+  if (error) return REQUIRED;
+  const done = new Set((data ?? []).map((r) => r.name as string));
+  return REQUIRED.filter((n) => !done.has(n));
+}

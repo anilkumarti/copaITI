@@ -71,6 +71,12 @@ To put a school logo on every slide, open **View → Slide Master**, insert the 
 6. PNG supports transparency.
 7. .ppsx opens as a show.
 
+## Asked in past papers
+- **Custom Slide Show**: shows only chosen slides from a presentation. There are two kinds: **basic** and **hyperlinked**.
+- **Normal view** edits one slide with thumbnails beside it; **Slide Sorter** rearranges all slides.
+- **File tab** (Backstage view): New, Open, Save, Print. **Design tab**: themes and Slide Size.
+- **Ctrl + N** makes a new presentation; **Ctrl + M** adds a slide.
+
 ## Practice questions
 **Q1 (Easy).** Which key starts a slide show from the first slide?
 - A) F1  B) F12  C) F5  D) F7

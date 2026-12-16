@@ -46,7 +46,7 @@ export async function deleteNote(formData: FormData) {
   const topic = String(formData.get('topic_id') ?? '');
   await createClient().from('notes').delete().eq('id', id);
   revalidatePath('/notes');
-  redirect(topic ? `/notes/topic/${topic}` : '/notes');
+  redirect(topic ? `/learn/${topic}` : '/notes');
 }
 
 export async function toggleHelpful(formData: FormData) {

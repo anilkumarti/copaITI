@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getSessionUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -10,7 +11,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function toggleBookmark(questionId: string): Promise<{ ok: true; starred: boolean } | { ok: false; error: string }> {
   if (!UUID.test(questionId)) return { ok: false, error: 'Bad question' };
   const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   if (!user) return { ok: false, error: 'Please sign in' };
   const { data: existing } = await supabase.from('question_bookmarks').select('question_id').eq('user_id', user.id).eq('question_id', questionId).maybeSingle();
   if (existing) {

@@ -68,6 +68,13 @@ In a lab, three PCs connect to one switch with straight cables. The switch conne
 6. Star is the usual LAN topology.
 7. Full mesh links are n(n−1)/2.
 
+## Asked in past papers
+- **RG-58**: 50 ohm coaxial cable, used in thin Ethernet (10Base2). **RG-59**: 75 ohm, used for cable TV.
+- **Fibre connectors**: LC (Lucent Connector), SC and ST.
+- **10GBASE-LR**: 10 Gbps over single-mode fibre up to 10 km. 10GBASE-ER reaches 40 km.
+- **Brouter**: works as both bridge and router.
+- **Peer-to-peer**: all computers are equal. **Client-server**: a server keeps the files and applications.
+
 ## Practice questions
 **Q1 (Easy).** Which device sends incoming data out of all its other ports?
 - A) Switch  B) Hub  C) Router  D) Modem

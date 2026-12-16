@@ -94,7 +94,15 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     if (/^\s*[-*•]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*•]\s+/, '')); i++; }
-      add(<ul key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `li${n}`)}</li>)}</ul>, items.join('. '));
+      // An answer under a practice question stays hidden until it is tapped, so the question can be tried first.
+      add(
+        <ul key={k++}>
+          {items.map((t, n) => (/^\*\*(Answer|उत्तर)/.test(t)
+            ? <li key={n} className="nb-answer"><details><summary>{t.startsWith('**उ') ? 'उत्तर देखें' : 'Show answer'}</summary>{inline(t, `li${n}`)}</details></li>
+            : <li key={n}>{inline(t, `li${n}`)}</li>))}
+        </ul>,
+        items.join('. '),
+      );
       continue;
     }
 

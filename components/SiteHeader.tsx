@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
-import { CoachButton } from './coach/CoachProvider';
 import StreakBadge from './StreakBadge';
 import NoticesBell from './NoticesBell';
 import BackButton from './BackButton';
@@ -40,6 +39,9 @@ export default function SiteHeader({
                 {link('/admin/questions', 'Questions', pathname.startsWith('/admin/questions'))}
                 {link('/admin/new', 'New paper', pathname.startsWith('/admin/new'))}
                 {link('/admin/leaderboard', 'Students', pathname.startsWith('/admin/leaderboard'))}
+                {link('/admin/flashcards', 'Flashcards', pathname.startsWith('/admin/flashcards'))}
+                {link('/admin/hindi', 'Hindi', pathname.startsWith('/admin/hindi'))}
+                {link('/admin/sheets', 'Sheets import', pathname.startsWith('/admin/sheets'))}
                 {link('/admin/syllabus', 'Syllabus', pathname.startsWith('/admin/syllabus'))}
                 {link('/admin/notes', 'Notes', pathname.startsWith('/admin/notes'))}
                 {link('/admin/announcements', 'Announcements', pathname.startsWith('/admin/announcements'))}
@@ -55,14 +57,24 @@ export default function SiteHeader({
     );
   }
 
-  const ROOTS = ['/', '/dashboard', '/practice', '/syllabus', '/notes', '/archive', '/drills', '/leaderboard', '/more'];
+  const ROOTS = ['/', '/dashboard', '/learn', '/practice', '/revise', '/progress'];
   const onLogin = ['/login', '/signup', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p));
+  if (!account && !onLogin) {
+    return (
+      <header className="topbar">
+        <div className="topbar-inner">
+          <Link href="/" className="brand"><span className="brand-mark">CI</span><span className="brand-text" translate="no">COPA ITI Prep</span></Link>
+          <div className="topbar-right"><Link href="/login" className="signout">Sign in</Link><Link href="/signup" className="signup-btn">Sign up</Link></div>
+        </div>
+      </header>
+    );
+  }
   return (
     <>
       <header className="topbar">
         <div className="topbar-inner">
           {!onLogin && !ROOTS.includes(pathname) && <BackButton pathname={pathname} />}
-          <Link href={onLogin ? '/login' : '/dashboard'} className="brand">
+          <Link href={account ? '/dashboard' : '/'} className="brand">
             <span className="brand-mark">CI</span>
             <span className="brand-text" translate="no">COPA ITI Prep</span>
           </Link>
@@ -70,7 +82,6 @@ export default function SiteHeader({
             <div className="topbar-right">
               <StreakBadge />
               {account && !account.guest && <NoticesBell />}
-              {account && <CoachButton />}
               <Nav />
               {account?.guest ? (
                 <>

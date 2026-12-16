@@ -68,6 +68,12 @@ UPDATE student SET course_id = 3 WHERE roll = 1;
 6. TRUNCATE empties; DROP removes.
 7. 3NF removes transitive dependency.
 
+## Asked in past papers
+- **Referential integrity**: every foreign key value must exist in the parent table. In MySQL, **InnoDB** tables enforce it.
+- **MySQL** is named after My, the daughter of co-founder Michael Widenius. The official pronunciation is "My Ess Que Ell".
+- Programs use a database through an **API** (Application Programming Interface).
+- To change stored data use UPDATE. To change the table structure use ALTER.
+
 ## Practice questions
 **Q1 (Easy).** Which is a DDL statement?
 - A) INSERT  B) UPDATE  C) ALTER  D) DELETE

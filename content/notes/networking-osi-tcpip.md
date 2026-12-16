@@ -79,6 +79,15 @@ You open a web page. The browser makes an HTTP request (layer 7), HTTPS encrypts
 6. IPv4 32-bit, IPv6 128-bit, MAC 48-bit.
 7. HTTPS uses port 443.
 
+## Asked in past papers
+- **SLIP** (Serial Line Internet Protocol) carried IP over a serial line. **PPP** replaced it, with error checking and login.
+- **Subnet mask**: 32 bits; it separates the network part of an IP address from the computer part. Class C default: 255.255.255.0.
+- **IPv6**: 128 bits, eight groups of four hexadecimal digits, separated by colons.
+- **Modes**: radio is simplex, a walkie-talkie is half duplex, a telephone is full duplex.
+- **IEEE 802.3** is Ethernet and **802.11** is Wi-Fi. Ethernet was developed at Xerox PARC.
+- A **bus** needs a terminator at each end. A **tree** joins star networks through a bus.
+- **RPC** (Remote Procedure Call) runs a procedure on another computer. **Samba** shares files between Linux and Windows.
+
 ## Practice questions
 **Q1 (Easy).** A router decides where to send a packet by looking at its:
 - A) MAC address  B) IP address  C) Port number  D) File name

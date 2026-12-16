@@ -4,8 +4,13 @@ import { useRouter } from 'next/navigation';
 
 // Where "back" goes when there is no browser history to return to (page opened directly or in a new tab).
 function parentOf(path: string): string {
-  if (path.startsWith('/result/')) return '/archive';
+  if (path.startsWith('/result/')) return '/progress';
   if (path.startsWith('/practice/paper/') || /^\/practice\/[^/]+$/.test(path)) return '/practice';
+  if (/^\/(notes|syllabus)$/.test(path)) return '/learn';
+  if (path.startsWith('/notes/')) return '/notes';
+  if (/^\/(flashcards|drills|cheatsheet|saved)$/.test(path)) return '/revise';
+  if (path === '/plan') return '/dashboard';
+  if (path === '/leaderboard') return '/progress';
   if (path.startsWith('/admin/leaderboard/')) return '/admin/leaderboard';
   if (path.startsWith('/admin/')) return '/admin';
   const parts = path.split('/').filter(Boolean);

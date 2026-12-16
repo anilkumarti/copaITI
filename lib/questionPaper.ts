@@ -52,7 +52,6 @@ export const SAMPLE_PAPER = `{
       "correct": "B",
       "explanation_en": "Python uses the def keyword to define a function.",
       "marks": 1,
-      "negative_marks": 0.25,
       "difficulty": 1
     },
     {
@@ -324,7 +323,6 @@ export function promptExample(i: Pick<PromptInput, 'track' | 'subjectSlug' | 'to
       "correct": "B",
       "explanation_en": "<one or two sentences>",
       "marks": 1,
-      "negative_marks": 0.25,
       "difficulty": 1
     }
   ]

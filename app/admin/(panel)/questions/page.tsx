@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 
-type Row = { id: string; stem_en: string; status: string; withdrawn: boolean; difficulty: number; subject: string; topic: string; paper: string | null; reports: number };
-const SHOW: [string, string][] = [['all', 'All questions'], ['reported', 'Reported'], ['withdrawn', 'Withdrawn'], ['draft', 'Drafts']];
+type Row = { id: string; stem_en: string; status: string; withdrawn: boolean; difficulty: number; subject: string; topic: string; paper: string | null; reports: number; hi_status: string };
+const SHOW: [string, string][] = [['all', 'All questions'], ['reported', 'Reported'], ['withdrawn', 'Withdrawn'], ['draft', 'Drafts'], ['no_hindi', 'No Hindi yet'], ['hindi_draft', 'Hindi to check'], ['hindi_ok', 'Hindi approved']];
 const PAGE = 25;
 const UUID = /^[0-9a-f-]{36}$/i;
 
 // Find any question by its words, or work through the ones students reported.
+export const metadata = { title: 'Questions' };
+
 export default async function AdminQuestionsPage(props: { searchParams: Promise<{ q?: string; subject?: string; show?: string; page?: string }> }) {
   const sp = await props.searchParams;
   const q = (sp.q ?? '').trim().slice(0, 200);
@@ -52,7 +54,7 @@ export default async function AdminQuestionsPage(props: { searchParams: Promise<
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         {rows.length === 0 ? <div className="empty">{show === 'reported' ? 'No open reports.' : 'No questions match.'}</div> : (
           <table>
-            <thead><tr><th>Question</th><th>Topic</th><th>Level</th><th>Reports</th><th>Status</th></tr></thead>
+            <thead><tr><th>Question</th><th>Topic</th><th>Level</th><th>Reports</th><th>Hindi</th><th>Status</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>
@@ -60,6 +62,7 @@ export default async function AdminQuestionsPage(props: { searchParams: Promise<
                   <td data-label="Topic">{r.subject}<span className="muted"> / {r.topic}</span></td>
                   <td data-label="Level">{r.difficulty}</td>
                   <td data-label="Reports">{r.reports > 0 ? <span className="badge bad">{r.reports}</span> : '–'}</td>
+                  <td data-label="Hindi">{r.hi_status === 'approved' ? <span className="badge ok">Approved</span> : r.hi_status === 'draft' ? <span className="badge open">To check</span> : <span className="muted">None</span>}</td>
                   <td data-label="Status">{r.withdrawn ? <span className="badge bad">Withdrawn</span> : <span className={`badge ${r.status === 'published' ? 'ok' : 'neutral'}`}>{r.status === 'published' ? 'Published' : r.status === 'draft' ? 'Draft' : 'Unpublished'}</span>}</td>
                 </tr>
               ))}

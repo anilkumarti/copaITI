@@ -165,3 +165,25 @@ body:has(.cbt) .container { max-width: 1200px; }
   .cbt-q { height: 46px; font-size: 0.95rem; }
   .cbt-main { padding-bottom: 8px; touch-action: pan-y; }
 }
+
+/* How sure are you? Optional, after choosing an option. */
+.cbt-sure { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 2px; font-size: 0.88rem; }
+.cbt-sure > span { color: #46505e; }
+.cbt-sure button { border: 1px solid #9aa6b8; background: #fff; color: #1c2430; border-radius: 999px; padding: 6px 14px; min-height: 36px; font: inherit; cursor: pointer; }
+.cbt-sure button:hover { background: #f3f6fa; }
+.cbt-sure button.on { color: #fff; font-weight: 600; }
+.cbt-sure button.sure { background: #1a7f45; border-color: #1a7f45; }
+.cbt-sure button.unsure { background: #9a5b00; border-color: #9a5b00; }
+.cbt-sure button.guessed { background: var(--st-mark); border-color: var(--st-mark); }
+.cbt-sure small { color: #5b6776; flex-basis: 100%; }
+
+/* Two-pass coach */
+.cbt-coach { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #eef4ff; border: 1px solid #c4d4f3; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.4; }
+.cbt-coach.warn { background: #fff6e0; border-color: #efd591; }
+.cbt-coach.last { background: #fdecec; border-color: #f0b4ba; }
+.cbt-coach .cbt-btn { flex: none; background: #fff; }
+.cbt-plan { background: #f4f8ff; border: 1px solid #c4d4f3; border-radius: 8px; padding: 4px 16px 8px; margin: 14px 0; }
+.cbt-plan h3 { margin: 12px 0 4px; color: var(--cbt-blue); }
+.cbt-blank-text { background: #fff6e0; border: 1px solid #efd591; border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; margin: 10px 0 0; }
+.cbt-nohi { margin: -6px 0 10px; font-size: 0.8rem; color: #5b6776; }
+.cbt-stem .bi-hi { margin-top: 8px; }

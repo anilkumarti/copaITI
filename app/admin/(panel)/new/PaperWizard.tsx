@@ -33,7 +33,6 @@ const PLACEHOLDER = `Paste the question paper JSON here, in this format:
       "correct": "B",
       "explanation_en": "Why B is correct",
       "marks": 1,
-      "negative_marks": 0.25,
       "difficulty": 1
     }
   ]
@@ -309,7 +308,7 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
                 <b>Where it goes</b> (all optional): <code>track</code> (<code>trade</code> or <code>non_trade</code>), <code>subject</code> and <code>topic</code> names from the list below.
                 Put them on the paper to apply to every question, or on a question to override. Anything missing uses the dropdowns in step 2.
               </li>
-              <li>Optional: <code>explanation_en</code> (recommended), <code>marks</code> (default 1), <code>negative_marks</code> (default 0.25), <code>difficulty</code> 1 to 4 (1 more easy, 2 easy, 3 tough, 4 more tough; students get one batch per level), <code>source_year</code>, and Hindi text in <code>stem_hi</code>, <code>explanation_hi</code>, option <code>hi</code></li>
+              <li>Optional: <code>explanation_en</code> (recommended), <code>marks</code> (default 1), <code>negative_marks</code> (used only when a student turns on negative marking for practice; the real exam has none), <code>difficulty</code> 1 to 4 (1 more easy, 2 easy, 3 tough, 4 more tough; students get one batch per level), <code>source_year</code>, and Hindi text in <code>stem_hi</code>, <code>explanation_hi</code>, option <code>hi</code></li>
               <li>Any other field is rejected, so typos such as <code>answer</code> are caught.</li>
             </ul>
             <pre>{SAMPLE_PAPER}</pre>
@@ -403,7 +402,7 @@ export default function PaperWizard({ subjects, topics }: { subjects: Subject[];
               return (
                 <div className="review none" key={i}>
                   <div className="meta">
-                    <span>{dupMap.has(i + 1) && <span className="badge" style={{ background: '#fee2e2', color: '#991b1b', marginRight: 6 }}>Already exists: {dupMap.get(i + 1)}</span>}Question {i + 1} · +{q.marks ?? 1} / −{q.negative_marks ?? 0.25}{q.difficulty ? ` · level ${q.difficulty}` : ''}</span>
+                    <span>{dupMap.has(i + 1) && <span className="badge" style={{ background: '#fee2e2', color: '#991b1b', marginRight: 6 }}>Already exists: {dupMap.get(i + 1)}</span>}Question {i + 1} · +{q.marks ?? 1}{q.difficulty ? ` · level ${q.difficulty}` : ''}</span>
                     {where && (
                       <span className={`badge ${where.track === 'trade' ? 'trade' : 'nontrade'}`}>
                         {where.subjectName} / {where.topicName}

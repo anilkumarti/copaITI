@@ -1367,6 +1367,10 @@ A projector shows picture but no sound over VGA. Use an HDMI cable, which carrie
 4. RJ-45 for LAN.
 5. Purple keyboard, green mouse.
 
+## Asked in past papers
+- **SCSI** (Small Computer System Interface): an older fast connection for server disks, scanners and tape drives. SAS is its modern serial form.
+- **USB** is the port for a pen drive.
+
 ## Practice questions
 **Q1 (Easy).** Which carries both digital video and audio?
 - A) HDMI  B) VGA  C) RJ-11  D) PS/2
@@ -2022,6 +2026,15 @@ An SMS says your bank account will close unless you click a link and enter the O
 3. AES symmetric, RSA asymmetric.
 4. HTTPS encrypts web traffic.
 5. Backups defeat ransomware damage.
+
+## Asked in past papers
+- **Botnet**: a group of infected computers (bots or zombies) controlled by a criminal, often used for DDoS.
+- **Pharming**: sends users to a fake site even when the address is typed correctly.
+- **Man-in-the-middle**: an attacker secretly reads or changes messages between two users.
+- **Teardrop**: overlapping IP fragments crash the target.
+- **Exploit**: code that uses a weakness (vulnerability). A **patch** repairs it.
+- **Black hat** hackers steal, **white hat** hackers test with permission, **state-sponsored** hackers work for a government.
+- **Cyberstalking** is repeated threats online. **Cyber defamation** is publishing false, harmful content. **Piracy** is illegal copying.
 
 ## Practice questions
 **Q1 (Easy).** Which malware locks files and demands money?
@@ -3170,6 +3183,12 @@ UPDATE student SET course_id = 3 WHERE roll = 1;
 6. TRUNCATE empties; DROP removes.
 7. 3NF removes transitive dependency.
 
+## Asked in past papers
+- **Referential integrity**: every foreign key value must exist in the parent table. In MySQL, **InnoDB** tables enforce it.
+- **MySQL** is named after My, the daughter of co-founder Michael Widenius. The official pronunciation is "My Ess Que Ell".
+- Programs use a database through an **API** (Application Programming Interface).
+- To change stored data use UPDATE. To change the table structure use ALTER.
+
 ## Practice questions
 **Q1 (Easy).** Which is a DDL statement?
 - A) INSERT  B) UPDATE  C) ALTER  D) DELETE
@@ -3269,6 +3288,11 @@ This lists cities with more than five passing students, largest first.
 6. ORDER BY is ascending by default.
 7. Port 3306.
 
+## Asked in past papers
+- **MS Access** is a desktop database. A **single item form** shows one record, a **multiple items form** shows many, and a **split form** shows both views.
+- In an Access form, a **label** shows fixed text and a **text box** holds data.
+- A **macro** is a set of actions saved under one name.
+
 ## Practice questions
 **Q1 (Easy).** Which clause filters groups?
 - A) WHERE  B) ORDER BY  C) HAVING  D) LIMIT
@@ -3366,6 +3390,13 @@ In a lab, three PCs connect to one switch with straight cables. The switch conne
 5. 802.3 Ethernet, 802.11 Wi-Fi.
 6. Star is the usual LAN topology.
 7. Full mesh links are n(n−1)/2.
+
+## Asked in past papers
+- **RG-58**: 50 ohm coaxial cable, used in thin Ethernet (10Base2). **RG-59**: 75 ohm, used for cable TV.
+- **Fibre connectors**: LC (Lucent Connector), SC and ST.
+- **10GBASE-LR**: 10 Gbps over single-mode fibre up to 10 km. 10GBASE-ER reaches 40 km.
+- **Brouter**: works as both bridge and router.
+- **Peer-to-peer**: all computers are equal. **Client-server**: a server keeps the files and applications.
 
 ## Practice questions
 **Q1 (Easy).** Which device sends incoming data out of all its other ports?
@@ -3472,6 +3503,13 @@ ravi ──SMTP──> mail server ──SMTP──> mail server ──IMAP/POP3
 5. URL contains protocol, domain and path.
 6. BCC is hidden from other recipients.
 7. A search engine is not a browser.
+
+## Asked in past papers
+- **ICANN**, through IANA, coordinates domain names and IP address blocks.
+- **ISOC** (Internet Society, 1992) supports open internet standards.
+- **ARPANET** (1969) was the network that led to the internet.
+- **FTP** was first described by Abhay Bhushan in RFC 114 (1971).
+- A browser opens web pages; a search engine such as Google is a website that finds them.
 
 ## Practice questions
 **Q1 (Easy).** Which is a web browser?
@@ -3584,6 +3622,15 @@ You open a web page. The browser makes an HTTP request (layer 7), HTTPS encrypts
 5. Router layer 3, switch layer 2, hub layer 1.
 6. IPv4 32-bit, IPv6 128-bit, MAC 48-bit.
 7. HTTPS uses port 443.
+
+## Asked in past papers
+- **SLIP** (Serial Line Internet Protocol) carried IP over a serial line. **PPP** replaced it, with error checking and login.
+- **Subnet mask**: 32 bits; it separates the network part of an IP address from the computer part. Class C default: 255.255.255.0.
+- **IPv6**: 128 bits, eight groups of four hexadecimal digits, separated by colons.
+- **Modes**: radio is simplex, a walkie-talkie is half duplex, a telephone is full duplex.
+- **IEEE 802.3** is Ethernet and **802.11** is Wi-Fi. Ethernet was developed at Xerox PARC.
+- A **bus** needs a terminator at each end. A **tree** joins star networks through a bus.
+- **RPC** (Remote Procedure Call) runs a procedure on another computer. **Samba** shares files between Linux and Windows.
 
 ## Practice questions
 **Q1 (Easy).** A router decides where to send a packet by looking at its:
@@ -3896,6 +3943,13 @@ This is `chmod 754 file`.
 5. `man` for help, `grep` to search text.
 6. `ps` and `top` show processes.
 7. `sudo` gives higher rights for a command.
+
+## Asked in past papers
+- **Folders**: `/etc` settings, `/bin` commands, `/home` users' files, `/root` root user's folder, `/tmp` temporary files.
+- `/var` holds changing files such as logs. `/usr/include` holds header files for C programs.
+- **Wildcards**: `*` any text, `?` one character, `[a-c]` any one of a, b or c.
+- Linus Torvalds released Linux in 1991 while at the University of Helsinki, Finland.
+- **Red Hat** sells an enterprise Linux with paid support.
 
 ## Practice questions
 **Q1 (Easy).** Which command prints the current folder?
@@ -4626,6 +4680,14 @@ Prices are in `B2:B5` and the tax rate in `E1`. In `C2` type `=B2*$E$1` and drag
 6. XFD is the last column.
 7. Fill handle copies formulas.
 
+## Asked in past papers
+- **DATEDIF**: `=DATEDIF(start,end,"Y")` gives full years between two dates; "M" gives months and "D" days.
+- **EXACT** compares two texts with capital letters and returns TRUE or FALSE. **CONCATENATE** or `&` joins texts.
+- **TRIM** removes extra spaces. **PROPER** makes the first letter of each word a capital.
+- **HLOOKUP** searches the top row; **VLOOKUP** searches the first column.
+- **MOD** returns the remainder. MODULUS is not an Excel function.
+- **Ctrl + Home** goes to A1. **Ctrl + F9** minimises the workbook window.
+
 ## Practice questions
 **Q1 (Easy).** `=2+3*4` returns:
 - A) 20  B) 24  C) 14  D) 9
@@ -4822,6 +4884,12 @@ To put a school logo on every slide, open **View → Slide Master**, insert the 
 6. PNG supports transparency.
 7. .ppsx opens as a show.
 
+## Asked in past papers
+- **Custom Slide Show**: shows only chosen slides from a presentation. There are two kinds: **basic** and **hyperlinked**.
+- **Normal view** edits one slide with thumbnails beside it; **Slide Sorter** rearranges all slides.
+- **File tab** (Backstage view): New, Open, Save, Print. **Design tab**: themes and Slide Size.
+- **Ctrl + N** makes a new presentation; **Ctrl + M** adds a slide.
+
 ## Practice questions
 **Q1 (Easy).** Which key starts a slide show from the first slide?
 - A) F1  B) F12  C) F5  D) F7
@@ -4923,6 +4991,16 @@ Mail merge in four steps:
 5. Format Painter copies formatting.
 6. Styles build the table of contents.
 7. F12 opens Save As.
+
+## Asked in past papers
+- **Views** (View tab): Read Mode, Print Layout, Web Layout, Outline, Draft.
+- **Selecting**: double-click selects a word, triple-click selects a paragraph, Ctrl + A selects everything.
+- **Ctrl + Delete** removes the next word; **Ctrl + Backspace** removes the previous word.
+- **Ctrl + F1** hides or shows the ribbon. **Shift + F5** goes to the last edit. **Ctrl + Shift + A** applies All Caps.
+- **AutoFit**: AutoFit Contents fits table columns to the text; AutoFit Window fits the table to the page.
+- **Merge Cells** joins cells; **Split Cells** divides one. Insert Cells can shift cells right or down.
+- **OLE** (Object Linking and Embedding) places a live Excel chart or other object in a document.
+- **WordStar** (1978) was an early popular word processor. Apple's word processor is **Pages**.
 
 ## Practice questions
 **Q1 (Easy).** Which extension is a Word template?

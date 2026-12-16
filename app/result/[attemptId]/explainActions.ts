@@ -2,6 +2,8 @@
 
 import { createHash } from 'node:crypto';
 import { FAST_CHAIN, GroqUnavailable, groqConfigured, groqJsonAny } from '@/lib/groq';
+import { serverKey } from '@/lib/serverKey';
+import { getSessionUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
 type Opt = { key: string; en: string };
@@ -18,14 +20,26 @@ Reply with JSON only: {"why": string, "remember": string}`;
 
 const clip = (v: unknown, n: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
-// Explains one wrong answer from a submitted attempt. Saved per student, so each is generated once.
+const parse = (body: string | null | undefined): Explanation | null => {
+  try {
+    const e = JSON.parse(body ?? '') as Explanation;
+    return e?.why ? e : null;
+  } catch {
+    return null;
+  }
+};
+
+// Explains one wrong answer from a submitted attempt. Each question and wrong option is explained once and then
+// shared with every student who makes the same mistake, so most students get it at once and without using their limit.
 export async function explainMistake(attemptId: string, questionNo: number): Promise<ExplainResult> {
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   if (!user) return { ok: false, error: 'Please sign in again.' };
-  if (user.is_anonymous) return { ok: false, error: 'Sign up for a free account to get AI explanations.' };
+
+  const { data: shared } = await supabase.rpc('shared_explanation', { p_attempt: attemptId, p_position: questionNo });
+  const ready = parse(shared as string | null);
+  if (ready) return { ok: true, explanation: ready, cached: true };
+  if (user.guest) return { ok: false, error: 'Sign up for a free account to get AI explanations.' };
 
   // get_result only answers for the student's own submitted attempt, so the answer key is never exposed early.
   const { data: rows, error } = await supabase.rpc('get_result', { p_attempt: attemptId });
@@ -35,13 +49,8 @@ export async function explainMistake(attemptId: string, questionNo: number): Pro
 
   const key = createHash('sha256').update(`${row.stem_en}|${row.selected_key}|${row.correct_key}`).digest('hex').slice(0, 32);
   const { data: saved } = await supabase.from('ai_explanations').select('body').eq('user_id', user.id).eq('cache_key', key).maybeSingle();
-  if (saved) {
-    try {
-      return { ok: true, explanation: JSON.parse(saved.body) as Explanation, cached: true };
-    } catch {
-      /* fall through and regenerate */
-    }
-  }
+  const mine = parse(saved?.body);
+  if (mine) return { ok: true, explanation: mine, cached: true };
 
   if (!groqConfigured()) return { ok: false, error: 'AI explanations are not switched on yet.' };
   const { data: allowed } = await supabase.rpc('ai_take_call', { p_kind: 'explain', p_user_cap: 20, p_global_cap: 800 });
@@ -65,7 +74,9 @@ export async function explainMistake(attemptId: string, questionNo: number): Pro
       await supabase.rpc('ai_refund_call', { p_kind: 'explain' });
       return { ok: false, error: 'The AI did not give a usable answer. Try again.' };
     }
-    await supabase.from('ai_explanations').upsert({ user_id: user.id, cache_key: key, body: JSON.stringify(explanation) });
+    const body = JSON.stringify(explanation);
+    const { data: isShared } = await supabase.rpc('save_shared_explanation', { p_key: serverKey(), p_attempt: attemptId, p_position: questionNo, p_body: body });
+    if (!isShared) await supabase.from('ai_explanations').upsert({ user_id: user.id, cache_key: key, body }); // the student's own copy
     return { ok: true, explanation, cached: false };
   } catch (e) {
     console.error('[explain] Groq call failed:', e instanceof Error ? e.message : e);

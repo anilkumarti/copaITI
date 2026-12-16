@@ -75,6 +75,13 @@ ravi ──SMTP──> mail server ──SMTP──> mail server ──IMAP/POP3
 6. BCC is hidden from other recipients.
 7. A search engine is not a browser.
 
+## Asked in past papers
+- **ICANN**, through IANA, coordinates domain names and IP address blocks.
+- **ISOC** (Internet Society, 1992) supports open internet standards.
+- **ARPANET** (1969) was the network that led to the internet.
+- **FTP** was first described by Abhay Bhushan in RFC 114 (1971).
+- A browser opens web pages; a search engine such as Google is a website that finds them.
+
 ## Practice questions
 **Q1 (Easy).** Which is a web browser?
 - A) Google Search  B) Firefox  C) Gmail  D) Apache

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { updateNote } from '../../actions';
 import NoteForm from '../../NoteForm';
@@ -7,13 +8,11 @@ import NoteForm from '../../NoteForm';
 export default async function EditNotePage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await requireUser();
   const { data: note } = await supabase.from('notes').select('id, topic_id, author_id, author_name, title, body, difficulty').eq('id', params.id).maybeSingle();
   if (!note) notFound();
-  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user!.id).maybeSingle();
-  if (note.author_id !== user!.id && profile?.role !== 'admin') redirect(`/notes/${note.id}`);
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
+  if (note.author_id !== user.id && profile?.role !== 'admin') redirect(`/notes/${note.id}`);
 
   return (
     <>

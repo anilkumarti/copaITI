@@ -1,0 +1,79 @@
+# New questions on the facts asked in the COPA paper of 1 Oct 2024, shift 2.
+computer-hardware/bios-uefi-cmos-post|2|Which program checks the hardware when a computer is switched on, before the operating system starts?|BIOS|Browser|Compiler|Driver pack|BIOS runs the Power On Self Test (POST) and then loads the operating system.
+spreadsheets/basic-formulas|1|How is data arranged in an Excel worksheet?|In rows and columns|In lines and pages|In slides and notes|In files and folders|Columns have letters and rows have numbers.
+word-ppt/word|2|Which keys hide or show the ribbon in Word?|Ctrl + F1|Ctrl + F4|Alt + F1|Shift + F1|Ctrl + F1 collapses the ribbon so that only tab names show. Press it again to bring it back.
+html-css/html|1|Which character shows that a tag is a closing tag?|/|*|#|!|A closing tag has a forward slash, such as </p>.
+html-css/css|2|Which CSS selector picks one element by its id?|#menu|.menu|menu|*menu|# is for an id, . is for a class, and a plain name is for a tag.
+spreadsheets/basic-formulas|3|In =HLOOKUP(B1,A1:F4,3,FALSE), what does the 3 mean?|Take the value from row 3|Take the value from column 3|Search three rows at a time|Return three values together|HLOOKUP finds B1 in the top row and then goes down to row 3 of the table.
+spreadsheets/basic-formulas|2|What does the V in VLOOKUP stand for?|Vertical|Value|Variable|Visible|VLOOKUP looks down the first column of the table.
+cyber-security/security|3|An attacker secretly sits between two users and reads or changes their messages. Which attack is this?|Man-in-the-middle|Brute force|SQL injection|Denial of service|It is also called an eavesdropping or session hijacking attack. HTTPS and a VPN help to prevent it.
+basic-computer/fundamentals|3|Who first used the term nanotechnology, in 1974?|Norio Taniguchi|Alan Turing|Tim Berners-Lee|Charles Babbage|Richard Feynman gave the idea in a 1959 talk. Norio Taniguchi used the word in 1974.
+cyber-security/security|1|What are hackers who break into systems to steal money called?|Black hat hackers|White hat hackers|Blue team|Ethical hackers|White hat (ethical) hackers test systems with permission.
+os-hardware/dos|2|What kind of file has the extension .BAT in DOS?|Batch file|Backup file|Binary photo|Basic folder|A batch file holds DOS commands that run one after another.
+computer-hardware/data-representation-logic-gates|2|Which character code covers the letters of almost all languages?|Unicode|EBCDIC|ASCII|BCD|Unicode includes Hindi and other scripts. ASCII has only 128 characters.
+networking/osi-tcpip|2|Counting from the bottom, which is the fourth layer of the OSI model?|Transport|Network|Session|Data link|From the bottom: Physical, Data link, Network, Transport, Session, Presentation, Application.
+networking/osi-tcpip|2|Which OSI layer is at the top, closest to the user?|Application|Presentation|Physical|Session|Email, web and file transfer services work with the Application layer.
+word-ppt/word|1|Which tab of Word has Spelling & Grammar?|Review|Insert|Home|View|It is in the Proofing group of the Review tab. The shortcut is F7.
+computer-hardware/bios-uefi-cmos-post|2|In which chip is the BIOS stored on a modern motherboard?|Flash ROM|Cache RAM|Hard disk|CPU register|ROM keeps its contents without power. Flash ROM can also be updated.
+cyber-security/security|1|What guards a private network by allowing or blocking traffic according to rules?|Firewall|Antivirus|Modem|Proxy card|A firewall can be software or a separate device.
+os-hardware/linux|2|Linus Torvalds released the first Linux kernel in 1991 while studying at a university in which country?|Finland|Sweden|Norway|Germany|He was a student at the University of Helsinki in Finland.
+os-hardware/linux|3|In a Linux command, what does [a-c] match in file names?|Any one of a, b or c|Only the text a-c|All letters except a to c|Exactly three letters|Square brackets with a hyphen give a range. * matches any text and ? matches one character.
+basic-computer/fundamentals|1|What kind of software is Adobe Photoshop?|Image editing|Accounting|Operating system|Database|It edits photos and other raster images.
+networking/internet|2|Which early network, funded by the US defence department, led to the internet?|ARPANET|NICNET|INTRANET|ETHERNET|ARPANET began in 1969.
+html-css/html|2|What does PHP stand for today?|PHP: Hypertext Preprocessor|Personal Hypertext Program|Private Host Protocol|Page Handling Process|PHP first meant Personal Home Page. It is a scripting language that runs on the server.
+networking/internet|4|Which RFC, published in 1971, held the first version of File Transfer Protocol?|RFC 114|RFC 959|RFC 791|RFC 2616|Abhay Bhushan wrote RFC 114. RFC 959, from 1985, is the later standard.
+javascript/basics|1|Which sign gives a value to a variable in JavaScript?|=|==|:|->|In let x = 5; the = sign assigns 5 to x.
+javascript/basics|2|What is another name for a syntax error in JavaScript?|Parsing error|Logical error|Runtime error|Rounding error|The code breaks the rules of the language, so it cannot be read (parsed).
+javascript/basics|3|Which type of error is also called an exception and appears while the program runs?|Runtime error|Syntax error|Spelling error|Logical error|Calling a function that does not exist is a runtime error. try and catch can handle it.
+javascript/basics|3|What does Math.cos(x) return?|Cosine of x, in radians|Cosine of x, in degrees|Absolute value of x|Cube of x|JavaScript trigonometry functions use radians. Math.abs gives the absolute value.
+cyber-security/security|3|What is a piece of code that uses a weakness in software to attack it called?|Exploit|Patch|Backup|Cookie|The weakness is a vulnerability. A patch repairs it.
+os-hardware/linux|3|What does the /var folder hold in Linux?|Logs and other changing files|Commands for all users|Files of the root user|Device files|/var is for variable data such as logs and print queues. /root is the root user's folder.
+networking/osi-tcpip|1|Which transport protocol is faster than TCP but does not confirm delivery?|UDP|FTP|HTTP|ARP|UDP is used for video calls, games and DNS queries.
+networking/devices|2|Which device joins several Ethernet segments and sends each frame only where it is needed?|Switch|Hub|Repeater|Terminator|A switch learns MAC addresses. A hub sends every frame to all ports.
+computer-hardware/cpu|2|Which part of the CPU tells the ALU what to do?|Control unit|Cache memory|Clock chip|Register file|The control unit reads instructions and directs the other parts.
+cyber-security/security|4|In which attack are overlapping or broken IP fragments sent to crash a computer?|Teardrop|Smurf|Ping flood|SYN flood|The target cannot put the fragments together again and may crash.
+cyber-security/security|2|Which part of the CIA triad means that only allowed people can see information?|Confidentiality|Integrity|Availability|Authenticity|Integrity means data is not changed wrongly. Availability means it can be used when needed.
+spreadsheets/basic-formulas|1|Which function changes "mp iti copa" to "Mp Iti Copa"?|PROPER|UPPER|LOWER|TITLE|PROPER makes the first letter of each word a capital.
+computer-hardware/storage-devices|4|Which type of NAND flash stores three bits in each cell?|TLC|SLC|MLC|DLC|SLC stores one bit, MLC two, TLC three and QLC four.
+networking/internet|1|Which character must be in every email address?|@|#|&|/|It separates the user name from the domain, as in name@example.com.
+word-ppt/presentations|1|Which keys make a new presentation in PowerPoint?|Ctrl + N|Ctrl + M|Ctrl + V|Ctrl + O|Ctrl + M adds a new slide and Ctrl + O opens a file.
+word-ppt/presentations|2|Which keys add a new slide in PowerPoint?|Ctrl + M|Ctrl + N|Ctrl + D|Ctrl + S|Ctrl + N makes a new presentation. Ctrl + D duplicates the selected slide.
+os-hardware/windows|1|Which keys open Settings in Windows 10?|Windows + I|Windows + S|Windows + A|Windows + P|Windows + S opens search, A opens the action centre and P the projector options.
+os-hardware/windows|3|What does Windows + Ctrl + D do in Windows 10?|Adds a virtual desktop|Closes the desktop|Deletes a window|Shows the date|Windows + Ctrl + left or right arrow moves between virtual desktops.
+computer-hardware/data-representation-logic-gates|1|How many nibbles make one byte?|2|4|8|16|A nibble is 4 bits and a byte is 8 bits.
+os-hardware/windows|2|Which Windows tool creates, shrinks and formats disk partitions?|Disk Management|Task Manager|Device Manager|Event Viewer|It opens with diskmgmt.msc, or by right-clicking the Start button.
+os-hardware/windows|1|What shows how much of a software installation is finished?|Progress bar|Scroll bar|Title bar|Address bar|The bar fills up as the work is completed.
+word-ppt/word|3|What does Shift + F5 do in a Word document?|Goes to the last edit|Starts a slide show|Opens Find and Replace|Checks spelling|Word moves the cursor to the place you last edited. In PowerPoint, Shift + F5 starts the show from this slide.
+word-ppt/word|1|Which tool copies the formatting of one text to another?|Format Painter|Find and Replace|Clip Art|Page Setup|Double-click Format Painter to use it many times. Press Esc to stop.
+spreadsheets/advanced|2|Which chart compares separate items with upright bars?|Column|Line|Pie|Area|A column chart has vertical bars. A bar chart has horizontal bars.
+spreadsheets/basic-formulas|3|Which keys minimise the current workbook window in Excel?|Ctrl + F9|Ctrl + F4|Ctrl + F1|Ctrl + F12|Ctrl + F10 maximises or restores the window. Ctrl + F4 closes it.
+word-ppt/presentations|2|In which PowerPoint view can you edit one slide and also see small pictures of the others?|Normal|Slide Sorter|Reading View|Slide Show|Normal view has the slide, the thumbnails pane and the notes pane.
+word-ppt/presentations|2|Which PowerPoint tab has Slide Size?|Design|Home|Insert|View|Use Design, Slide Size to choose 4:3 or 16:9 and the orientation.
+word-ppt/presentations|1|Which tab has New, Open, Save and Print in PowerPoint?|File|Home|Design|Review|The File tab opens the Backstage view.
+spreadsheets/basic-formulas|2|Which range covers one row and two columns?|A1:B1|A1:A2|A1:B2|B1:B4|A1 and B1 are side by side in row 1.
+spreadsheets/basic-formulas|1|Which Excel feature shows only the rows that match a condition?|Filter|Sort|Freeze|Merge|Use Data, Filter. The other rows are hidden, not deleted.
+cyber-security/security|1|A website that looks like your bank is made to steal card details. What is it called?|Phishing site|Mirror site|Intranet site|Blog site|Check the address and the padlock before typing any details.
+cyber-security/security|1|What is copying important files to another place so that they can be restored called?|Backup|Format|Defrag|Update|Keep at least one copy away from the computer, such as in the cloud.
+cyber-security/security|1|What is changing data into a secret form before sending it called?|Encryption|Compression|Formatting|Indexing|The receiver uses a key to change it back, which is decryption.
+cyber-security/security|2|What is entering someone's computer or data without permission called?|Hacking|Hosting|Patching|Pinging|Section 66 of the IT Act covers such offences.
+networking/osi-tcpip|2|How many bits does an IPv4 subnet mask have?|32|16|64|128|An example is 255.255.255.0: four numbers of 8 bits each.
+networking/osi-tcpip|3|Which subnet mask is the default for a Class C address?|255.255.255.0|255.255.0.0|255.0.0.0|255.255.255.255|The first three numbers give the network and the last gives the computer.
+html-css/html|3|Where does PHP code run?|On the web server|In the browser|In the printer|In the router|The server runs the PHP and sends plain HTML to the browser.
+html-css/html|3|Which software receives requests from browsers and sends back web pages?|Web server|Web designer|Text editor|Word processor|Apache, Nginx and IIS are web servers.
+javascript/dom|2|Which event runs code after the whole page has loaded?|onload|onclick|onchange|onsubmit|<body onload="start()"> calls start() when loading is complete.
+computer-hardware/power-smps-ups|2|What does the SMPS in a computer do?|Turns AC into DC voltages|Turns DC into AC power|Stores power for a power cut|Cools the processor|SMPS means Switched Mode Power Supply. A UPS gives power during a cut.
+html-css/html|1|Which tag makes a hyperlink?|<a>|<link>|<href>|<url>|Example: <a href="page.html">Open</a>. <link> connects a style sheet.
+html-css/html|4|Which statement about XML is true?|Tags are case sensitive|Closing tags are optional|It has fixed, ready-made tags|Attribute values need no quotes|Every XML tag needs a closing tag, attribute values need quotes, and you make your own tags.
+os-hardware/windows|2|What should you do first before installing a new operating system on a used computer?|Back up the data|Delete all drivers|Remove the RAM|Change the monitor|Installation may erase the disk, so save important files first.
+computer-hardware/safety-first-aid-ewaste|2|Why does a technician wear an anti-static wrist strap?|To protect parts from static|To keep dust off the board|To avoid cuts on the hand|To measure the voltage|Static electricity from the body can damage chips. The strap sends it to earth.
+spreadsheets/basic-formulas|1|Which keys cut the selected cells in Excel?|Ctrl + X|Ctrl + C|Ctrl + V|Ctrl + D|Ctrl + D fills the cell above downwards.
+mysql/ddl-dml|1|Which SQL command changes data already stored in a table?|UPDATE|MODIFY|CHANGE|ALTER|UPDATE changes rows. ALTER changes the structure of the table.
+general-knowledge/india|2|By the Jal Jeevan Mission, announced on 15 August 2019, what is to reach every rural home?|Tap water|Cooking gas|Broadband|Solar lamps|Its slogan is Har Ghar Jal: piped drinking water for every rural household.
+general-knowledge/india|3|Who was the judge at Mahatma Gandhi's trial in Ahmedabad in 1922?|C. N. Broomfield|A. O. Hume|John Simon|William Bentinck|Judge Broomfield gave a sentence of six years for sedition.
+maths-science/science|2|What is the value of Avogadro's number?|6.022 × 10²³|6.626 × 10⁻³⁴|3 × 10⁸|9.8 × 10²³|It is the number of particles in one mole of a substance.
+maths-science/science|2|Tooth enamel is mainly made of which substance?|Calcium phosphate|Sodium chloride|Calcium carbonate|Potassium nitrate|It is the hardest substance in the human body. Acid in the mouth below pH 5.5 damages it.
+basic-computer/fundamentals|2|Which scientist suggested a test to judge whether a computer can think like a human?|Alan Turing|Bill Gates|John McCarthy|Blaise Pascal|The Turing Test was described in 1950.
+computer-hardware/output-devices|1|What does CRT stand for in old monitors?|Cathode Ray Tube|Colour Ray Terminal|Central Ray Tube|Computer Read Terminal|An electron beam lights up the phosphor on the glass screen.
+reasoning/logic|2|64 is to 512 as 25 is to what?|125|225|135|155|64 is 8² and 512 is 8³. In the same way 25 is 5² and 5³ is 125.
+maths-science/arithmetic|3|A can paint a wall in 20 days and B in 30 days. How long will they take together?|12 days|15 days|10 days|25 days|1/20 + 1/30 = 5/60 = 1/12, so they need 12 days.
+maths-science/arithmetic|2|After 30 years a man will be three times his present age. How old is he now?|15 years|10 years|20 years|12 years|x + 30 = 3x, so x = 15.

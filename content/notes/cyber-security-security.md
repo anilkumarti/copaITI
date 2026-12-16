@@ -61,6 +61,15 @@ An SMS says your bank account will close unless you click a link and enter the O
 4. HTTPS encrypts web traffic.
 5. Backups defeat ransomware damage.
 
+## Asked in past papers
+- **Botnet**: a group of infected computers (bots or zombies) controlled by a criminal, often used for DDoS.
+- **Pharming**: sends users to a fake site even when the address is typed correctly.
+- **Man-in-the-middle**: an attacker secretly reads or changes messages between two users.
+- **Teardrop**: overlapping IP fragments crash the target.
+- **Exploit**: code that uses a weakness (vulnerability). A **patch** repairs it.
+- **Black hat** hackers steal, **white hat** hackers test with permission, **state-sponsored** hackers work for a government.
+- **Cyberstalking** is repeated threats online. **Cyber defamation** is publishing false, harmful content. **Piracy** is illegal copying.
+
 ## Practice questions
 **Q1 (Easy).** Which malware locks files and demands money?
 - A) Ransomware  B) Spyware  C) Keylogger  D) Adware

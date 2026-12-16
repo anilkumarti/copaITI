@@ -1,0 +1,74 @@
+# New questions on the facts asked in the COPA paper of 30 Sep 2024, shift 2. Fields: topic | level | question | right | wrong | wrong | wrong | explanation
+cyber-security/security|2|A student posts false and hurtful messages about a classmate on social media. What is this offence called?|Cyber defamation|Cyber squatting|Data diddling|Email spoofing|Publishing false, harmful content about a person online is cyber defamation.
+networking/internet|1|Which protocol lets an email program download messages from the mail server to the computer?|POP3|SMTP|SNMP|ICMP|POP3 brings received mail down to the client. SMTP sends mail.
+networking/osi-tcpip|2|SLIP was an early protocol used to send IP packets over which kind of link?|Serial line|Satellite beam|Fibre ring|Infrared beam|SLIP means Serial Line Internet Protocol. PPP later replaced it.
+networking/osi-tcpip|3|Which protocol replaced SLIP because it adds error checking and login authentication?|PPP|ARP|UDP|NTP|The Point-to-Point Protocol (PPP) adds error detection and authentication, which SLIP lacks.
+word-ppt/word|2|In Word 2016, which tab holds Print Layout, Web Layout, Outline and Draft?|View|Layout|Design|Review|The Views group is on the View tab. The small buttons on the status bar do the same job.
+word-ppt/word|2|How many clicks inside a paragraph select the whole paragraph in Word?|Three|One|Two|Four|A double-click selects one word and a triple-click selects the paragraph.
+word-ppt/word|1|What does a double-click on a word do in Word?|Selects that word|Selects the line|Deletes that word|Selects the page|Double-click selects a word. Triple-click selects the paragraph.
+spreadsheets/basic-formulas|1|What is the box where a row and a column meet in Excel called?|Cell|Range|Sheet|Label|A cell is the smallest unit of a worksheet. Its address joins the column letter and row number, such as B4.
+mysql/ddl-dml|3|A program creates, reads and searches data in MySQL through a set of ready-made functions. What is this set called?|API|GUI|CPU|URL|An API (Application Programming Interface) gives programs a way to use the database.
+computer-hardware/data-representation-logic-gates|3|What is the sum of the binary numbers 110 and 1011?|10001|10011|11001|10101|110 is 6 and 1011 is 11. Their sum is 17, which is 10001 in binary.
+computer-hardware/data-representation-logic-gates|3|What is the octal equivalent of the decimal number 73?|111|101|117|91|73 = 1×64 + 1×8 + 1×1, so it is 111 in octal.
+html-css/css|1|One CSS file sets the look of all 40 pages of a site. Which kind of style sheet is it?|External|Inline|Internal|Embedded|An external .css file is linked from every page, so one change updates the whole site.
+spreadsheets/advanced|2|Which Excel tool finds the input value needed to reach a wanted result?|Goal Seek|Data Table|Text to Columns|Freeze Panes|Goal Seek is one of the What-If Analysis tools on the Data tab.
+spreadsheets/advanced|2|Goal Seek, Data Table and Scenario Manager are together called what in Excel?|What-If Analysis|Data Validation|Error Checking|Quick Analysis|They are found under Data, What-If Analysis.
+spreadsheets/basic-formulas|2|Which of these is a real Excel function that returns a remainder?|MOD|MODULUS|REMAINDER|RESIDUE|=MOD(17,5) gives 2. Excel has no MODULUS function.
+spreadsheets/basic-formulas|3|What does =DATEDIF(A1,B1,"Y") return in Excel?|Complete years between two dates|Total days between two dates|The year part of the first date|The later of the two dates|"Y" gives full years, "M" full months and "D" days.
+cyber-security/it-act|1|On which date did the Information Technology Act, 2000 come into force in India?|17 October 2000|9 June 2000|15 August 2000|26 January 2001|The Act received assent on 9 June 2000 and came into force on 17 October 2000.
+spreadsheets/basic-formulas|2|Where is New Cell Style found in Excel?|Home tab, Cell Styles|Insert tab, Styles|Data tab, Cell Styles|View tab, New Style|Use Home, Cell Styles, New Cell Style, then type a name and choose the format.
+word-ppt/word|3|Which keys delete the word to the right of the cursor in Word?|Ctrl + Delete|Ctrl + Backspace|Shift + Delete|Alt + Delete|Ctrl + Delete removes the next word. Ctrl + Backspace removes the previous word.
+spreadsheets/advanced|3|Which chart shows the relation between two sets of numbers as points on X and Y axes?|Scatter|Pie|Column|Doughnut|A scatter (XY) chart plots pairs of numbers, so it shows how one value changes with another.
+networking/devices|1|Which IEEE standard family covers wireless LAN (Wi-Fi)?|802.11|802.3|802.5|802.15|802.11 is Wi-Fi, 802.3 is Ethernet, 802.5 is token ring and 802.15 is Bluetooth.
+networking/osi-tcpip|2|IEEE 802.3 describes which type of network?|Ethernet|Wi-Fi|Bluetooth|Token ring|802.3 is wired Ethernet. 802.11 is Wi-Fi.
+networking/osi-tcpip|2|Why does a bus topology need a terminator at each end of the cable?|To stop signals reflecting back|To supply power to the cable|To give each computer an address|To convert signals into light|Without terminators the signal bounces back from the open end and disturbs other data.
+word-ppt/word|2|Which of these is the word processor made by Apple?|Pages|Keynote|Numbers|Safari|Pages is for documents, Keynote for presentations and Numbers for spreadsheets.
+computer-hardware/cpu|2|Which unit of a processor performs the calculations and runs instructions?|Core|Port|Slot|Bus|A core is the basic processing unit of a CPU. A quad-core CPU has four.
+networking/internet|1|What is the first page of a website usually called?|Home page|Web host|Landing strip|Site map|The home page opens first and links to the other pages.
+networking/osi-tcpip|2|A walkie-talkie allows talking in both directions, but one at a time. Which mode is this?|Half duplex|Full duplex|Simplex|Multiplex|In half duplex both sides can send, but not together. A telephone is full duplex.
+networking/osi-tcpip|2|A radio broadcast goes one way only. Which communication mode is it?|Simplex|Half duplex|Full duplex|Dual simplex|Simplex sends data in one direction only.
+spreadsheets/basic-formulas|1|What must be typed first to enter a formula in an Excel cell?|=|$|#|&|A formula starts with an equals sign, such as =A1+B1.
+os-hardware/linux|1|Which of these operating systems has source code that anyone may read and change?|Linux|Windows 11|MS-DOS 6|macOS|Linux is open source, under the GNU General Public License.
+word-ppt/word|2|A chart made in Excel is placed in a Word file and can still be edited in Excel. Which feature allows this?|OLE|OCR|ODBC|OSI|OLE means Object Linking and Embedding.
+word-ppt/presentations|1|Which key ends a running slide show in PowerPoint?|Esc|F5|Tab|Home|Esc closes the show. F5 starts it from the first slide.
+networking/devices|2|In which network model are files kept on a central computer that serves the others?|Client-server|Peer-to-peer|Ad hoc|Mesh link|A dedicated server centralises files and applications. In peer-to-peer, all computers are equal.
+mysql/queries|2|Which of these is a database management system?|Oracle|Photoshop|Notepad|Chrome|Oracle, MySQL and Microsoft Access are all DBMS software.
+networking/internet|3|Which body coordinates IP address blocks and domain names across the world?|ICANN|NASSCOM|UNESCO|NASA|ICANN, through IANA, gives address blocks to regional registries, which pass them to ISPs.
+networking/internet|1|Which of these is a search engine and not a web browser?|Google|Firefox|Opera|Safari|A browser opens pages. A search engine is a website that finds them.
+networking/osi-tcpip|1|In which topology does data pass from one computer to the next in a closed loop?|Ring|Star|Bus|Tree|In a ring, each computer passes data to its neighbour until it reaches the receiver.
+os-hardware/windows|2|What does Windows key + M do?|Minimises all windows|Opens My Computer|Mutes the sound|Opens the mail app|Windows + M minimises all windows. Windows + Shift + M restores them.
+os-hardware/linux|2|Which company is known for an enterprise Linux that is sold with paid support?|Red Hat|Adobe|Oracle Java|Corel|Red Hat makes Red Hat Enterprise Linux (RHEL). It became part of IBM in 2019.
+networking/devices|3|What is the impedance of RG-59 coaxial cable, used for cable TV?|75 ohm|50 ohm|25 ohm|150 ohm|RG-59 and RG-6 are 75 ohm cables for TV. RG-58 is a 50 ohm cable.
+networking/devices|3|Which coaxial cable was used in thin Ethernet (10Base2)?|RG-58|RG-59|RG-6|RG-11|10Base2 uses 50 ohm RG-58 with BNC connectors.
+cyber-security/security|2|What are infected computers that obey a criminal from far away called as a group?|Botnet|Intranet|Firewall|Subnet|Each infected computer is a bot or zombie. Together they form a botnet, often used for DDoS attacks.
+cyber-security/security|2|What is the term for copying and sharing paid software or films without permission?|Piracy|Phishing|Privacy|Pinging|Piracy breaks copyright law. Sites that offer such copies are called warez or piracy sites.
+os-hardware/linux|3|Which feature lets running processes share data and work together in an operating system?|Interprocess communication|Disk defragmentation|Memory formatting|File compression|Interprocess communication (IPC) uses pipes, message queues, semaphores and shared memory.
+networking/osi-tcpip|4|A program calls a procedure that actually runs on another computer. Which technique is this?|RPC|DMA|BCC|FAT|RPC means Remote Procedure Call.
+networking/osi-tcpip|3|Which software lets Linux or UNIX share files and printers with Windows computers?|Samba|Apache|Eclipse|MySQL|Samba uses the SMB protocol, which Windows also uses for sharing.
+basic-computer/fundamentals|1|On a standard keyboard, which keys type the percent sign (%)?|Shift + 5|Shift + 2|Shift + 4|Shift + 7|Shift + 2 gives @, Shift + 4 gives $ and Shift + 7 gives &.
+os-hardware/windows|2|Which version of Windows first had the Start button?|Windows 95|Windows 3.1|Windows 98|Windows XP|The Start button and taskbar came with Windows 95.
+os-hardware/hardware|2|A hard disk appears as drives C: and D:. What are these separate areas called?|Partitions|Platters|Clusters|Cylinders|A partition is a section of the disk that the system shows as a separate drive.
+word-ppt/word|2|Which alignment makes both the left and right edges of a paragraph straight?|Justify|Centre|Left|Right|Justify (Ctrl + J) adds space between words, so both edges line up. The last line stays short.
+word-ppt/word|2|What does Merge Cells do in a Word table?|Joins cells into one|Splits a cell into two|Deletes the cells|Adds a new column|Select the cells and choose Merge Cells on the table Layout tab.
+word-ppt/word|3|Which choice in the Insert Cells box moves the existing cells to the right?|Shift cells right|Shift cells down|Merge cells right|Split cells right|The selected cells move right and empty cells take their place.
+os-hardware/dos|2|Which DOS command shows a long text file one screen at a time?|MORE|TREE|FIND|SORT|TYPE file.txt | MORE, or MORE < file.txt, pauses after each screen.
+os-hardware/windows|1|Which keys switch between open windows?|Alt + Tab|Ctrl + Tab|Alt + F4|Shift + Tab|Hold Alt and press Tab to move between open programs.
+networking/osi-tcpip|3|Where was Ethernet developed in the 1970s?|Xerox PARC|Bell Labs|NASA|IBM India|Robert Metcalfe and his team developed Ethernet at Xerox PARC.
+networking/osi-tcpip|3|Which topology joins several star networks through one main cable?|Tree|Ring|Mesh|Bus|A tree (star-bus) topology combines star networks on a bus backbone.
+networking/devices|4|Which Ethernet standard carries 10 Gbps over single-mode fibre up to 10 km?|10GBASE-LR|10GBASE-SR|10GBASE-T|100BASE-TX|LR means long reach (10 km), SR short reach on multimode fibre, and ER extended reach (40 km).
+networking/devices|2|Which of these is a fibre-optic cable connector?|LC|RJ-45|RJ-11|BNC|LC (Lucent Connector), SC and ST are fibre connectors. RJ-45 is for twisted pair.
+networking/internet|1|Which device changes digital signals to analogue and back for a telephone line?|Modem|Switch|Repeater|Hub|Modem is short for modulator and demodulator.
+cyber-security/security|2|Sending repeated threats to a person through email or chat is called what?|Cyberstalking|Cybersquatting|Web scraping|Port scanning|Cyberstalking uses the internet to follow, threaten or frighten a person.
+cloud-sdlc/cloud|3|Which open-source framework stores and processes very large data sets on many ordinary computers?|Hadoop|WordPress|Photoshop|AutoCAD|Apache Hadoop uses HDFS for storage and MapReduce for processing.
+html-css/html|1|In which language is the structure of a web page written?|HTML|SQL|DOS|BASIC|HTML gives the structure, CSS the look and JavaScript the behaviour.
+mysql/ddl-dml|2|MySQL was named after whom?|A founder's daughter|A city in Sweden|A Greek goddess|A type of server|Co-founder Michael Widenius named it after his daughter, My.
+computer-hardware/troubleshooting|2|In troubleshooting, the same steps are repeated until the fault is gone. Which word describes this?|Iterative|Additive|Passive|Random|An iterative process repeats: test, check the result, try the next cause.
+general-knowledge/mp-history|2|In which district of Madhya Pradesh is the Khajuraho group of temples?|Chhatarpur|Rewa|Satna|Panna|Khajuraho is in Chhatarpur district. The Chandela kings built its temples.
+general-knowledge/india|2|Guru Kelucharan Mohapatra is famous for which classical dance?|Odissi|Kathak|Kuchipudi|Manipuri|He helped to revive Odissi, the classical dance of Odisha.
+general-knowledge/india|2|PSLV is a launch vehicle of which organisation?|ISRO|DRDO|HAL|BARC|The Polar Satellite Launch Vehicle is made by the Indian Space Research Organisation.
+maths-science/science|2|Rain is called acid rain when its pH falls below which value?|5.6|7.0|8.4|6.8|Normal rain is slightly acidic, about 5.6, because of dissolved carbon dioxide.
+maths-science/science|2|Which gas is burnt with oxygen in common gas welding?|Acetylene|Methane|Nitrogen|Helium|An oxy-acetylene flame reaches about 3,200 °C, hot enough to melt steel.
+maths-science/science|3|The study of tree rings to find the age of a tree is called what?|Dendrochronology|Anthropology|Ornithology|Seismology|Each ring usually stands for one year of growth.
+maths-science/arithmetic|2|The present ages of two sisters are in the ratio 4 : 5. After 6 years it will be 6 : 7. What is the difference of their ages?|3 years|2 years|4 years|6 years|(4x + 6)/(5x + 6) = 6/7 gives 28x + 42 = 30x + 36, so x = 3 and the difference is x = 3 years.
+maths-science/arithmetic|2|The average age of two friends is 45 years. One is 38. How old is the other?|52 years|50 years|48 years|54 years|Their total is 90 years, and 90 − 38 = 52.
+reasoning/series|2|Find the next term: CD, FG, IJ, LM, ?|OP|NO|PQ|OQ|Each pair moves three letters ahead: C, F, I, L, O.

@@ -1,10 +1,11 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import type { Kind } from './DrillsClient';
 
 type Res = { ok: true } | { ok: false; error: string };
 
-export async function saveDrill(input: { kind: 'typing' | 'excel' | 'dos' | 'shortcuts'; score: number; total: number; wpm: number | null; accuracy: number | null; secs: number }): Promise<Res> {
+export async function saveDrill(input: { kind: Kind; score: number; total: number; wpm: number | null; accuracy: number | null; secs: number }): Promise<Res> {
   const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : lo));
   const total = Math.round(clamp(input.total, 1, 200));
   const { error } = await createClient().rpc('save_drill', {

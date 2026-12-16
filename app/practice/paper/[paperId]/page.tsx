@@ -6,6 +6,8 @@ import { formatDate, formatDateTime } from '@/lib/format';
 import { STATUS_LABEL, loadPapers } from '@/lib/papers';
 import { createClient } from '@/lib/supabase/server';
 
+export const metadata = { title: 'Question paper' };
+
 // One paper: a card per difficulty batch, plus Mixed. Each shows its status, score and last attempt.
 export default async function PaperPage(
   props: {
@@ -34,11 +36,11 @@ export default async function PaperPage(
         <div>
           <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
             <Link href="/practice">Practice</Link>
-            {first?.subject_id && <> / <Link href={`/practice/${first.subject_id}`}>{subject?.name_en ?? 'Subject'}</Link></>}
+            {paper.past ? <> / <Link href="/practice/previous">Previous years</Link></> : first?.subject_id && <> / <Link href={`/practice/${first.subject_id}`}>{subject?.name_en ?? 'Subject'}</Link></>}
           </div>
           <h1>{paper.title}</h1>
           <div className="muted" style={{ marginTop: 4 }}>
-            {paper.total} questions · added {formatDate(paper.addedAt)}
+            {paper.past && !paper.title.startsWith('Based on') ? `${paper.past} · ` : ''}{paper.total} questions
             {paper.lastAt ? ` · last attempted ${formatDate(paper.lastAt)}` : ''}
           </div>
         </div>

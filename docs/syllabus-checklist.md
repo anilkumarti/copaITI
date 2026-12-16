@@ -12,10 +12,10 @@ Prepared 16 Dec 2026. Status key: [ ] note not written, [~] draft, [x] published
 - One paper, 100 marks, objective.
 - 75 marks: trade syllabus.
 - 25 marks: Class 10 level science and maths, general knowledge, reasoning, basic computer.
-- Negative marking and duration are not on the pages read. Not verified.
+- 2 hours, 1 mark for each right answer, no negative marking, Hindi and English (2024 exam).
 
 ## Limitations
-- No official previous-year COPA paper was found on the board's site. Third-party sites list one (23 Dec 2022, shift 2); it has not been read or verified, so no topic is marked as "asked before".
+- Three COPA papers of 2024 (30 Sep shift 2, 1 Oct shifts 1 and 2) were read. `lib/examWeights.ts` holds how often each topic was asked, and notes list the facts under "Asked in past papers".
 - The general section has only four headings. Its topic split below comes from the app, not from the board.
 - The board lists "Python / Java" but CTS 3.0 has Python only, so Java depth must come from Java documentation.
 

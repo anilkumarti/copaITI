@@ -2,29 +2,30 @@ import Link from 'next/link';
 import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDate } from '@/lib/format';
+import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } from '../actions';
-import { getFocus } from '@/lib/focus';
 import { subjectStyle } from '@/lib/subjectStyle';
 import Icon from '@/components/Icon';
 import ReminderSettings from '@/components/ReminderSettings';
 
+export const metadata = { title: 'Your profile' };
+
 export default async function ProfilePage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await requireUser();
   const [{ data: profile }, { data: stats }, { data: subjData }, focus] = await Promise.all([
-    supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user!.id).maybeSingle(),
+    supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, name_en, slug, track').order('track').order('sort_order'),
-    getFocus(supabase, user!.id),
+    getProfile(),
   ]);
-  const isGuest = !!user?.is_anonymous;
+  const isGuest = user.guest;
+  const focusSubjects = focus?.focus_subjects ?? [];
   const isAdmin = profile?.role === 'admin';
   const s = (stats ?? { tests: 0, answered: 0 }) as { tests: number; answered: number };
-  const name = profile?.display_name ?? user?.email?.split('@')[0] ?? 'Guest';
+  const name = profile?.display_name ?? user.email?.split('@')[0] ?? 'Guest';
 
   return (
     <>
@@ -58,7 +59,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
           </label>
           <label className="field">
             Email
-            <input value={user?.email ?? 'No email (guest)'} disabled readOnly />
+            <input value={user.email ?? 'No email (guest)'} disabled readOnly />
           </label>
           <label className="field">
             Phone (optional)
@@ -68,7 +69,8 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             Language
             <select name="language" defaultValue={profile?.language ?? 'en'}>
               <option value="en">English</option>
-              <option value="hi">Hindi</option>
+              <option value="both">English and Hindi together</option>
+              <option value="hi">Hindi (English where Hindi is not ready)</option>
             </select>
           </label>
           <label className="field">
@@ -82,11 +84,11 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
       <div className="card" id="focus">
         <div className="card-head"><h2>Currently studying</h2><span className="hint">Up to 3 subjects</span></div>
         <form action={updateFocus} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
-          <p className="muted" style={{ margin: 0 }}>Papers, weak topics and the daily challenge for these subjects show first.</p>
+          <p className="muted" style={{ margin: 0 }}>These subjects show first on Home, Learn and Practice, and in the daily challenge.</p>
           <div className="fp-chips">
             {((subjData ?? []) as { id: string; name_en: string; slug: string; track: string }[]).map((sj) => (
               <label key={sj.id} className="fp-chip fp-check">
-                <input type="checkbox" name="subject" value={sj.id} defaultChecked={focus.subjects.includes(sj.id)} />
+                <input type="checkbox" name="subject" value={sj.id} defaultChecked={focusSubjects.includes(sj.id)} />
                 <Icon name={subjectStyle(sj.slug).icon} size={18} />
                 <span>{sj.name_en}</span>
               </label>
@@ -94,7 +96,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
           </div>
           <label className="field">
             How often should we ask?
-            <select name="mode" defaultValue={focus.mode}>
+            <select name="mode" defaultValue={focus?.focus_mode ?? 'ask'}>
               <option value="ask">Ask me once a day when I open the site</option>
               <option value="keep">Keep my choice, don’t ask</option>
             </select>

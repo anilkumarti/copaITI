@@ -1,19 +1,22 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import { savePaperDetails } from '../../../contentActions';
 
 type Q = { id: string; withdrawn: boolean; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
 type V = { id: string; stem_en: string; options: { key: string; en: string }[] };
 type K = { question_version_id: string; correct_key: string; explanation_en: string | null };
 
 // Read-only view of a saved paper: every question with its correct answer and explanation.
-export default async function PaperDetail(props: { params: Promise<{ id: string }> }) {
+export default async function PaperDetail(props: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
+  const sp = await props.searchParams;
   const params = await props.params;
   const supabase = createClient();
   const { data: paper } = await supabase
     .from('papers')
-    .select('id, title, status, question_count, created_at')
+    .select('id, title, status, question_count, created_at, kind, exam_year, exam_shift')
     .eq('id', params.id)
     .maybeSingle();
   if (!paper) notFound();
@@ -44,6 +47,22 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
         </div>
         <Link href="/admin" className="btn secondary">Back to papers</Link>
       </div>
+
+      {sp.ok && <div className="notice ok">{sp.ok}</div>}
+      {sp.error && <div className="notice error">{sp.error}</div>}
+      <details className="card">
+        <summary><b>Paper details</b> <span className="muted">{paper.kind === 'previous_year' ? `Based on the ${paper.exam_year} paper` : 'Practice paper'}</span></summary>
+        <form action={savePaperDetails} style={{ marginTop: 12 }}>
+          <input type="hidden" name="id" value={paper.id} />
+          <label className="field">Title<input name="title" required maxLength={160} defaultValue={paper.title} /></label>
+          <div className="grid" style={{ marginTop: 10 }}>
+            <label className="field">Kind<select name="kind" defaultValue={paper.kind}><option value="practice">Practice paper</option><option value="previous_year">Based on a previous-year paper</option></select></label>
+            <label className="field">Year of the real paper<input name="year" type="number" min={1990} max={2100} defaultValue={paper.exam_year ?? ''} /></label>
+            <label className="field">Date and shift<input name="shift" maxLength={60} placeholder="30 Sep, shift 2" defaultValue={paper.exam_shift ?? ''} /></label>
+          </div>
+          <SubmitButton className="btn" pendingText="Saving…">Save details</SubmitButton>
+        </form>
+      </details>
 
       {rows.map((r, i) => {
         const v = r.current_version_id ? versionOf.get(r.current_version_id) : undefined;

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { subjectMarks, topicMarks } from '@/lib/examWeights';
 
 export type Importance = 'high' | 'medium' | 'low';
 export type Status = 'not_started' | 'in_progress' | 'done';
@@ -12,7 +13,6 @@ export type TopicView = {
   id: string;
   name: string;
   importance: Importance;
-  source: string;
   subtopics: SubtopicView[];
   status: Status; // worked out from the student's own ticks only
   estMin: number;
@@ -29,11 +29,10 @@ export type TopicView = {
   noteCount: number;
   questionCount: number;
 };
-export type SubjectView = { id: string; track: 'trade' | 'non_trade'; name: string; importance: Importance; source: string; topics: TopicView[] };
+export type SubjectView = { id: string; track: 'trade' | 'non_trade'; name: string; importance: Importance; topics: TopicView[] };
 export type Syllabus = {
   subjects: SubjectView[];
   targetDate: string | null;
-  anyEstimated: boolean;
   signedIn: boolean;
 };
 
@@ -43,8 +42,8 @@ type Row = Record<string, unknown>;
 // topic_stats and is never used to change a status.
 export async function loadSyllabus(supabase: SupabaseClient, userId: string | null, signedIn: boolean): Promise<Syllabus> {
   const [subjects, topics, subs, prog, state, stats, counts, notes, profile] = await Promise.all([
-    supabase.from('subjects').select('id, track, name_en, sort_order, importance, source').order('sort_order'),
-    supabase.from('topics').select('id, subject_id, name_en, sort_order, importance, source').order('sort_order'),
+    supabase.from('subjects').select('id, slug, track, name_en, sort_order').order('sort_order'),
+    supabase.from('topics').select('id, slug, subject_id, name_en, sort_order').order('sort_order'),
     supabase.from('syllabus_subtopics').select('id, topic_id, name_en, importance, est_minutes, sort_order').order('sort_order'),
     userId ? supabase.from('syllabus_progress').select('subtopic_id, status') : Promise.resolve({ data: [] as Row[] }),
     userId ? supabase.from('syllabus_topic_state').select('topic_id, note, minutes_logged, timer_started_at, revise_count, next_revise_at') : Promise.resolve({ data: [] as Row[] }),
@@ -72,6 +71,10 @@ export async function loadSyllabus(supabase: SupabaseClient, userId: string | nu
     subsByTopic.set(String(s.topic_id), list);
   }
 
+  // Priority follows the number of questions each topic had in the three COPA papers of 2024.
+  const slugOf = new Map(((subjects.data ?? []) as Row[]).map((s) => [String(s.id), String(s.slug)]));
+  const level = (marks: number, high: number, medium: number): Importance => (marks >= high ? 'high' : marks >= medium ? 'medium' : 'low');
+
   const now = Date.now();
   const topicsBySubject = new Map<string, TopicView[]>();
   for (const t of (topics.data ?? []) as Row[]) {
@@ -86,8 +89,7 @@ export async function loadSyllabus(supabase: SupabaseClient, userId: string | nu
     const view: TopicView = {
       id: String(t.id),
       name: String(t.name_en),
-      importance: t.importance as Importance,
-      source: String(t.source),
+      importance: level(topicMarks(slugOf.get(String(t.subject_id)) ?? '', String(t.slug)), 2, 1),
       subtopics: list,
       status: list.length > 0 && done === list.length ? 'done' : touched > 0 ? 'in_progress' : 'not_started',
       estMin: list.reduce((a, x) => a + x.minutes, 0),
@@ -113,12 +115,10 @@ export async function loadSyllabus(supabase: SupabaseClient, userId: string | nu
     id: String(s.id),
     track: s.track as 'trade' | 'non_trade',
     name: String(s.name_en),
-    importance: s.importance as Importance,
-    source: String(s.source),
+    importance: level(subjectMarks(String(s.slug)), 8, 4),
     topics: topicsBySubject.get(String(s.id)) ?? [],
   }));
-  const anyEstimated = out.some((s) => s.source !== 'official' || s.topics.some((t) => t.source !== 'official'));
-  return { subjects: out, targetDate: (profile.data as { target_date?: string } | null)?.target_date ?? null, anyEstimated, signedIn };
+  return { subjects: out, targetDate: (profile.data as { target_date?: string } | null)?.target_date ?? null, signedIn };
 }
 
 export type Totals = { topics: number; done: number; inProgress: number; estMin: number; doneMin: number; loggedMin: number; subs: number; subsDone: number };

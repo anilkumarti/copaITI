@@ -4,10 +4,12 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const items: { href: string; label: string; icon: ReactNode }[] = [
+// The same five places on every screen size. `also` lists pages that belong under an item.
+const items: { href: string; label: string; also: string[]; icon: ReactNode }[] = [
   {
     href: '/dashboard',
-    label: 'Dashboard',
+    label: 'Home',
+    also: [],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" />
@@ -15,8 +17,9 @@ const items: { href: string; label: string; icon: ReactNode }[] = [
     ),
   },
   {
-    href: '/practice',
-    label: 'Practice',
+    href: '/learn',
+    label: 'Learn',
+    also: ['/notes', '/syllabus'],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" /><path d="M4 19V5" />
@@ -24,92 +27,66 @@ const items: { href: string; label: string; icon: ReactNode }[] = [
     ),
   },
   {
-    href: '/drills',
-    label: 'Drills',
+    href: '/practice',
+    label: 'Practice',
+    also: [],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" />
+        <path d="M6 3h9l4 4v14H6z" /><path d="M9 13l2 2 4-4" />
       </svg>
     ),
   },
   {
-    href: '/leaderboard',
-    label: 'Ranks',
+    href: '/revise',
+    label: 'Revise',
+    also: ['/flashcards', '/drills', '/cheatsheet', '/saved'],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z" /><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3" />
+        <path d="M4 12a8 8 0 0114-5l2 2" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 01-14 5l-2-2" /><path d="M4 20v-5h5" />
       </svg>
     ),
   },
   {
-    href: '/syllabus',
-    label: 'Syllabus',
+    href: '/progress',
+    label: 'Progress',
+    also: ['/result', '/leaderboard'],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />
-      </svg>
-    ),
-  },
-  {
-    href: '/notes',
-    label: 'Notes',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5" /><path d="M9 13h7M9 17h5" />
-      </svg>
-    ),
-  },
-  {
-    href: '/archive',
-    label: 'Archive',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+        <path d="M4 20V4M4 20h16" /><path d="M8 16l4-5 3 3 5-7" />
       </svg>
     ),
   },
 ];
 
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+const isActive = (pathname: string, item: (typeof items)[number]) => [item.href, ...item.also].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
 // Links in the top bar (tablet and laptop).
 export function Nav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="nav-top">
-      {items.map((item) => (
-        <Link key={item.href} href={item.href} className={`nav-link${isActive(pathname, item.href) ? ' active' : ''}`}>
-          {item.label}
-        </Link>
-      ))}
+      {items.map((item) => {
+        const active = isActive(pathname, item);
+        return <Link key={item.href} href={item.href} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>{item.label}</Link>;
+      })}
     </nav>
   );
 }
 
 // Tab bar fixed to the bottom of the screen on phones.
-const bottomHrefs = ['/dashboard', '/practice', '/drills', '/syllabus'];
-const moreIcon = (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="19" cy="12" r="1.4" />
-  </svg>
-);
-
 export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="bottom-nav">
-      {items.filter((i) => bottomHrefs.includes(i.href)).map((item) => (
-        <Link key={item.href} href={item.href} className={isActive(pathname, item.href) ? 'active' : ''}>
-          {item.icon}
-          <span>{item.label}</span>
-        </Link>
-      ))}
-      <Link href="/more" className={isActive(pathname, '/more') || ['/notes', '/archive', '/leaderboard', '/profile'].some((p) => isActive(pathname, p)) ? 'active' : ''}>
-        {moreIcon}
-        <span>More</span>
-      </Link>
+      {items.map((item) => {
+        const active = isActive(pathname, item);
+        return (
+          <Link key={item.href} href={item.href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
+            {item.icon}
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

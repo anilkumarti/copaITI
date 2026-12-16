@@ -14,7 +14,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       <p className="muted">This page could not load. Your answers and progress are safe. Please try again.</p>
       <div className="state-actions">
         <button type="button" className="btn" onClick={reset}>Try again</button>
-        <Link href="/dashboard" className="btn secondary">Go to dashboard</Link>
+        <Link href="/dashboard" className="btn secondary">Go to Home</Link>
       </div>
       {error.digest && <p className="muted" style={{ fontSize: '0.78rem' }}>Reference: {error.digest}</p>}
     </div>

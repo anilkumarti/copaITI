@@ -1,17 +1,22 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type ChoiceItem, type TypedItem } from '@/lib/drills';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type TypedItem } from '@/lib/drills';
+import { comboOf, fullFormQuiz, KEYS, menuQuiz, pairQuiz, type Choice } from '@/lib/trainers';
 import { saveDrill } from './actions';
 
-type Kind = 'typing' | 'excel' | 'dos' | 'shortcuts';
+export type Kind = 'pairs' | 'menus' | 'keys' | 'fullforms' | 'shortcuts' | 'excel' | 'dos' | 'typing';
 export type Best = Partial<Record<Kind, { wpm: number | null; pct: number; runs: number }>>;
 
 const TABS: { kind: Kind; label: string; blurb: string }[] = [
-  { kind: 'typing', label: 'Typing speed', blurb: 'Type the passage as fast and as accurately as you can. Your speed is shown in words per minute.' },
+  { kind: 'pairs', label: 'Confused pairs', blurb: 'Two things that are easy to swap. Read the clue and pick the right one.' },
+  { kind: 'menus', label: 'Menus', blurb: 'Which tab of Word, Excel or PowerPoint holds the command? Based on Office 2016 and later.' },
+  { kind: 'keys', label: 'Press the keys', blurb: 'Press the real shortcut on your keyboard. On a Mac, use Control or Command for Ctrl.' },
+  { kind: 'fullforms', label: 'Full-form sprint', blurb: 'As many full forms as you can in 60 seconds.' },
+  { kind: 'shortcuts', label: 'Pick the shortcut', blurb: 'Pick the correct keyboard shortcut.' },
   { kind: 'excel', label: 'Excel formulas', blurb: 'Write the formula for each task. Case and spaces do not matter, and the leading = is optional.' },
   { kind: 'dos', label: 'DOS commands', blurb: 'Type the command for each task. Case does not matter.' },
-  { kind: 'shortcuts', label: 'Shortcuts', blurb: 'Pick the correct keyboard shortcut.' },
+  { kind: 'typing', label: 'Typing speed', blurb: 'Type the passage as fast and as accurately as you can. Your speed is shown in words per minute.' },
 ];
 
 const shuffle = <T,>(a: T[]): T[] => {
@@ -23,8 +28,15 @@ const shuffle = <T,>(a: T[]): T[] => {
   return b;
 };
 
-export default function DrillsClient({ best }: { best: Best }) {
-  const [kind, setKind] = useState<Kind>('typing');
+const shortcutQuiz = (): Choice[] => shuffle(SHORTCUTS).map((q) => {
+  const options = shuffle([...q.options]);
+  return { prompt: q.prompt, options, correct: options.indexOf(q.options[q.correct]) };
+});
+const menus = () => menuQuiz(shuffle);
+const pairs = () => pairQuiz(shuffle);
+
+export default function DrillsClient({ best, first }: { best: Best; first: Kind }) {
+  const [kind, setKind] = useState<Kind>(first);
   const [bests, setBests] = useState<Best>(best);
   const tab = TABS.find((t) => t.kind === kind)!;
   const record = useCallback((k: Kind, wpm: number | null, pct: number) => {
@@ -51,7 +63,11 @@ export default function DrillsClient({ best }: { best: Best }) {
         {kind === 'typing' ? <Typing onDone={(w, p) => record('typing', w, p)} /> : null}
         {kind === 'excel' ? <TypedQuiz key="excel" kind="excel" items={EXCEL} norm={normFormula} placeholder="=SUM(A1:A5)" onDone={(p) => record('excel', null, p)} /> : null}
         {kind === 'dos' ? <TypedQuiz key="dos" kind="dos" items={DOS} norm={normDos} placeholder="dir" onDone={(p) => record('dos', null, p)} /> : null}
-        {kind === 'shortcuts' ? <ChoiceQuiz items={SHORTCUTS} onDone={(p) => record('shortcuts', null, p)} /> : null}
+        {kind === 'shortcuts' ? <ChoiceQuiz key="shortcuts" kind="shortcuts" make={shortcutQuiz} onDone={(p) => record('shortcuts', null, p)} /> : null}
+        {kind === 'menus' ? <ChoiceQuiz key="menus" kind="menus" make={menus} onDone={(p) => record('menus', null, p)} /> : null}
+        {kind === 'pairs' ? <ChoiceQuiz key="pairs" kind="pairs" make={pairs} onDone={(p) => record('pairs', null, p)} /> : null}
+        {kind === 'fullforms' ? <Sprint onDone={(p) => record('fullforms', null, p)} /> : null}
+        {kind === 'keys' ? <PressKeys onDone={(p) => record('keys', null, p)} /> : null}
       </div>
     </>
   );
@@ -204,19 +220,18 @@ function TypedQuiz({ kind, items, norm, placeholder, onDone }: { kind: Kind; ite
   );
 }
 
-/* ---------------------------------------------------------------- multiple-choice quiz (shortcuts) */
-function ChoiceQuiz({ items, onDone }: { items: ChoiceItem[]; onDone: (pct: number) => void }) {
-  const [round, setRound] = useState(0);
-  const set = useMemo(() => shuffle(items).slice(0, 10).map((q) => {
-    const order = shuffle([0, 1, 2, 3]);
-    return { prompt: q.prompt, options: order.map((k) => q.options[k]), correct: order.indexOf(q.correct) };
-  }), [items, round]); // eslint-disable-line react-hooks/exhaustive-deps
+/* ---------------------------------------------------------------- multiple-choice quiz (pairs, menus, shortcuts) */
+// Questions are made in the browser after the page loads, because their order is random.
+function ChoiceQuiz({ kind, make, onDone }: { kind: Kind; make: () => Choice[]; onDone: (pct: number) => void }) {
+  const [set, setSet] = useState<Choice[]>([]);
   const [i, setI] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
-  const t0 = useRef(Date.now());
+  const t0 = useRef(0);
+  const restart = useCallback(() => { setSet(make().slice(0, 10)); setI(0); setPick(null); setScore(0); setDone(false); setSaved(null); t0.current = Date.now(); }, [make]);
+  useEffect(() => { restart(); }, [restart]);
   const q = set[i];
 
   const choose = (n: number) => {
@@ -228,30 +243,145 @@ function ChoiceQuiz({ items, onDone }: { items: ChoiceItem[]; onDone: (pct: numb
     if (i + 1 < set.length) { setI(i + 1); setPick(null); return; }
     setDone(true);
     onDone(Math.round((100 * score) / set.length));
-    const r = await saveDrill({ kind: 'shortcuts', score, total: set.length, wpm: null, accuracy: (100 * score) / set.length, secs: Math.max(1, Math.round((Date.now() - t0.current) / 1000)) });
+    const r = await saveDrill({ kind, score, total: set.length, wpm: null, accuracy: (100 * score) / set.length, secs: Math.max(1, Math.round((Date.now() - t0.current) / 1000)) });
     setSaved(r.ok ? 'Saved' : r.error);
   };
-  const restart = () => { setRound((r) => r + 1); setI(0); setPick(null); setScore(0); setDone(false); setSaved(null); t0.current = Date.now(); };
 
-  if (done) {
-    return (
-      <div className="drill-result" role="status">
-        <h3 style={{ margin: '0 0 6px' }}>You scored {score} of {set.length}</h3>
-        <div className="muted">{saved ?? 'Saving…'}</div>
-        <button className="btn" type="button" onClick={restart} style={{ marginTop: 10 }}>Another 10</button>
-      </div>
-    );
-  }
+  if (!q) return <div style={{ minHeight: 220 }} />;
+  if (done) return <Done title={`You scored ${score} of ${set.length}`} saved={saved} again="Another 10" onAgain={restart} />;
   return (
     <div>
       <div className="muted" style={{ marginBottom: 6 }}>Question {i + 1} of {set.length}</div>
-      <p style={{ fontSize: '1.05rem', margin: '0 0 10px' }}>{q.prompt}</p>
-      <div className="drill-options">
+      <p className="drill-q">{q.prompt}</p>
+      <div className="drill-options" translate="no">
         {q.options.map((o, n) => (
           <button key={o} type="button" className={`drill-opt${pick !== null ? (n === q.correct ? ' right' : n === pick ? ' wrong' : '') : ''}`} onClick={() => choose(n)} disabled={pick !== null}>{o}</button>
         ))}
       </div>
-      {pick !== null && <button className="btn" type="button" onClick={() => void next()} style={{ marginTop: 12 }}>{i + 1 < set.length ? 'Next' : 'Finish'}</button>}
+      {pick !== null && (
+        <div className={`drill-feedback ${pick === q.correct ? 'ok' : 'bad'}`} role="status">
+          {pick === q.correct ? 'Correct.' : `Not quite. It is ${q.options[q.correct]}.`}{q.why ? ` ${q.why}.` : ''}
+        </div>
+      )}
+      {pick !== null && <button className="btn" type="button" onClick={() => void next()} style={{ marginTop: 12 }} autoFocus>{i + 1 < set.length ? 'Next' : 'Finish'}</button>}
+    </div>
+  );
+}
+
+function Done({ title, saved, again, onAgain, children }: { title: string; saved: string | null; again: string; onAgain: () => void; children?: ReactNode }) {
+  return (
+    <div className="drill-result" role="status">
+      <h3 style={{ margin: '0 0 6px' }}>{title}</h3>
+      {children}
+      <div className="muted">{saved ?? 'Saving…'}</div>
+      <button className="btn" type="button" onClick={onAgain} style={{ marginTop: 10 }}>{again}</button>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- full forms against the clock */
+const SPRINT_SECS = 60;
+function Sprint({ onDone }: { onDone: (pct: number) => void }) {
+  const [set, setSet] = useState<Choice[]>([]);
+  const [n, setN] = useState(0);
+  const [right, setRight] = useState(0);
+  const [missed, setMissed] = useState<{ short: string; full: string }[]>([]);
+  const [left, setLeft] = useState(SPRINT_SECS);
+  const [stage, setStage] = useState<'ready' | 'on' | 'done'>('ready');
+  const [saved, setSaved] = useState<string | null>(null);
+  const ends = useRef(0);
+
+  const begin = () => { setSet(fullFormQuiz(shuffle)); setN(0); setRight(0); setMissed([]); setLeft(SPRINT_SECS); setSaved(null); ends.current = Date.now() + SPRINT_SECS * 1000; setStage('on'); };
+  useEffect(() => {
+    if (stage !== 'on') return;
+    const id = setInterval(() => {
+      const s = Math.max(0, Math.ceil((ends.current - Date.now()) / 1000));
+      setLeft(s);
+      if (s === 0) setStage('done');
+    }, 200);
+    return () => clearInterval(id);
+  }, [stage]);
+  useEffect(() => {
+    if (stage !== 'done' || n === 0) return;
+    onDone(Math.round((100 * right) / n));
+    saveDrill({ kind: 'fullforms', score: right, total: n, wpm: null, accuracy: (100 * right) / n, secs: SPRINT_SECS }).then((r) => setSaved(r.ok ? 'Saved' : r.error), () => setSaved('Not saved'));
+    // Runs once, when the clock stops.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+
+  if (stage === 'ready') return <button className="btn" type="button" onClick={begin}>Start 60 seconds</button>;
+  if (stage === 'done') {
+    return (
+      <Done title={`${right} right out of ${n}`} saved={n === 0 ? 'No answers' : saved} again="Go again" onAgain={begin}>
+        {missed.length > 0 && <ul className="drill-missed">{missed.map((m) => <li key={m.short}><b>{m.short}</b> {m.full}</li>)}</ul>}
+      </Done>
+    );
+  }
+  const q = set[n];
+  const choose = (k: number) => {
+    if (k === q.correct) setRight((r) => r + 1); else setMissed((l) => [...l, { short: q.prompt, full: q.options[q.correct] }]);
+    if (n + 1 >= set.length) { setN(n + 1); setStage('done'); } else setN(n + 1);
+  };
+  return (
+    <div>
+      <div className="drill-bar"><b className="drill-timer" aria-live="off">{left}s</b><span className="muted">{right} right</span></div>
+      <p className="drill-q" translate="no"><b>{q.prompt}</b></p>
+      <div className="drill-options" translate="no">{q.options.map((o, k) => <button key={o} type="button" className="drill-opt" onClick={() => choose(k)}>{o}</button>)}</div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- press the real shortcut */
+function PressKeys({ onDone }: { onDone: (pct: number) => void }) {
+  const [set, setSet] = useState<typeof KEYS>([]);
+  const [i, setI] = useState(0);
+  const [got, setGot] = useState<string | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
+  const t0 = useRef(0);
+  const restart = useCallback(() => { setSet(shuffle(KEYS).slice(0, 10)); setI(0); setGot(null); setScore(0); setDone(false); setSaved(null); t0.current = Date.now(); }, []);
+  useEffect(() => { restart(); }, [restart]);
+  const q = set[i];
+  const right = !!q && got === q.keys;
+
+  const next = useCallback(() => {
+    if (i + 1 < set.length) { setI(i + 1); setGot(null); return; }
+    setDone(true);
+    const pct = (100 * score) / set.length;
+    onDone(Math.round(pct));
+    saveDrill({ kind: 'keys', score, total: set.length, wpm: null, accuracy: pct, secs: Math.max(1, Math.round((Date.now() - t0.current) / 1000)) }).then((r) => setSaved(r.ok ? 'Saved' : r.error), () => setSaved('Not saved'));
+  }, [i, set.length, score, onDone]);
+
+  useEffect(() => {
+    if (!q || done) return;
+    const onKey = (e: KeyboardEvent) => {
+      const combo = comboOf(e);
+      if (!combo || combo === 'Tab' || combo === 'Shift+Tab') return;
+      if (got !== null) { if (combo === 'Enter') { e.preventDefault(); next(); } return; }
+      if (combo === 'Enter' || combo === 'Escape') return;
+      e.preventDefault(); // stops the browser from printing, saving or reloading
+      setGot(combo);
+      if (combo === q.keys) setScore((s) => s + 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [q, got, done, next]);
+
+  if (!q) return <div style={{ minHeight: 160 }} />;
+  if (done) return <Done title={`You pressed ${score} of ${set.length} correctly`} saved={saved} again="Another 10" onAgain={restart} />;
+  return (
+    <div>
+      <div className="muted" style={{ marginBottom: 6 }}>Shortcut {i + 1} of {set.length}</div>
+      <p className="drill-q"><b>{q.what}</b></p>
+      <div className={`key-box${got ? (right ? ' ok' : ' bad') : ''}`} role="status" translate="no">{got ? got.replaceAll('+', ' + ') : 'Press the keys now'}</div>
+      {got !== null && <p>{right ? 'Correct.' : <>The shortcut is <b translate="no">{q.keys.replaceAll('+', ' + ')}</b>.</>}</p>}
+      <div className="drill-bar" style={{ marginTop: 12 }}>
+        {got === null
+          ? <button className="btn secondary" type="button" onClick={() => setGot('No answer')}>Show me</button>
+          : <button className="btn" type="button" onClick={next}>{i + 1 < set.length ? 'Next (Enter)' : 'Finish'}</button>}
+      </div>
+      <p className="muted key-note">This trainer needs a real keyboard. On a phone, use “Pick the shortcut” instead.</p>
     </div>
   );
 }

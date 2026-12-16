@@ -1,0 +1,76 @@
+# Practice on the areas the 2024 papers asked about most and the bank had least of.
+word-ppt/word|1|Which keys underline the selected text in Word?|Ctrl + U|Ctrl + L|Ctrl + D|Ctrl + R|Ctrl + L aligns left, Ctrl + R aligns right and Ctrl + D opens the Font box.
+word-ppt/word|2|Which feature makes many letters with the same text but different names and addresses?|Mail Merge|Track Changes|Format Painter|Cross-reference|Mail Merge joins a main document with a data source, such as an Excel list.
+word-ppt/word|2|In Mail Merge, what is the file that holds the names and addresses called?|Data source|Main document|Merge field|Master page|The main document holds the common text. Merge fields show where the data goes.
+word-ppt/word|2|Which tab of Word has Start Mail Merge?|Mailings|References|Insert|Review|Mailings also has Envelopes and Labels.
+word-ppt/word|2|Which tab of Word adds a Table of Contents?|References|Insert|Layout|View|The table is built from text that uses heading styles.
+word-ppt/word|2|Which feature records every edit so that another person can accept or reject it?|Track Changes|AutoCorrect|Compare Views|Mail Merge|Track Changes is on the Review tab. The shortcut is Ctrl + Shift + E.
+word-ppt/word|1|Which page orientation is wider than it is tall?|Landscape|Portrait|Mirrored|Justified|Change it with Layout, Orientation.
+word-ppt/word|1|Which keys add a page break in Word?|Ctrl + Enter|Shift + Enter|Alt + Enter|Tab + Enter|Shift + Enter makes a new line in the same paragraph.
+word-ppt/word|2|What does a large first letter that covers several lines of a paragraph use?|Drop Cap|Superscript|WordArt|Small Caps|Use Insert, Drop Cap.
+word-ppt/word|2|Which format writes the 2 in H₂O below the line?|Subscript|Superscript|Strikethrough|Small Caps|Subscript is Ctrl + = and superscript is Ctrl + Shift + +.
+word-ppt/word|2|Which tab of Word has Header, Footer and Page Number?|Insert|Layout|References|View|They are in the Header & Footer group of the Insert tab.
+word-ppt/word|2|Which extension does a Word template have?|.dotx|.docx|.docm|.xltx|.docx is a document, .docm has macros and .xltx is an Excel template.
+word-ppt/word|3|What extra space is left at the side of a page for binding?|Gutter|Header|Indent|Border|Set the gutter margin in Page Setup.
+word-ppt/word|2|Which keys open Find and Replace with the Replace tab in front?|Ctrl + H|Ctrl + R|Ctrl + E|Ctrl + P|Ctrl + P prints, and Ctrl + E centres the text.
+word-ppt/word|2|A red wavy line under a word in Word means what?|Possible spelling mistake|Possible grammar mistake|A hyperlink|A comment|Grammar problems have a blue line. Right-click the word to see suggestions.
+word-ppt/presentations|1|Which key starts a slide show from the first slide?|F5|F7|F1|F12|Shift + F5 starts from the current slide.
+word-ppt/presentations|2|How do you give the same transition to all slides at once?|Choose Apply To All|Press Ctrl + A, then Enter|Use Format Painter|Save as a template|Apply To All is in the Timing group of the Transitions tab.
+word-ppt/presentations|2|What is the movement of text or a picture inside one slide called?|Animation|Transition|Rehearsal|Template|Set it on the Animations tab. Transitions are between slides.
+word-ppt/presentations|2|Where should a logo be placed once so that it shows on every slide?|Slide Master|Notes Page|Slide Sorter|Title slide|Open it with View, Slide Master.
+word-ppt/presentations|2|Which feature records how long you take on each slide during practice?|Rehearse Timings|Custom Show|Slide Zoom|Presenter View|It is on the Slide Show tab. The saved timings can run the show by themselves.
+word-ppt/presentations|2|During a slide show, which key turns the screen black?|B|K|S|H|Press B again to return. W makes the screen white.
+word-ppt/presentations|2|What is the default file extension of a PowerPoint 2016 presentation?|.pptx|.ppsx|.potx|.pdfx|.ppsx opens directly as a show and .potx is a template.
+word-ppt/presentations|2|Which view lets a speaker see the notes while the audience sees only the slide?|Presenter View|Outline View|Slide Sorter|Reading View|Presenter View needs a second display, such as a projector.
+word-ppt/presentations|1|What are the dotted boxes on a new slide, which hold a title or content, called?|Placeholders|Text frames|Gridlines|Handouts|Click a placeholder and type.
+networking/devices|1|Which connector joins a twisted pair network cable to a computer?|RJ-45|RJ-11|BNC|LC|RJ-45 has 8 pins. RJ-11 is for telephones.
+networking/devices|2|Which device makes a weak signal strong again so that it can travel further?|Repeater|Router|Gateway|Firewall|A repeater works at the Physical layer.
+networking/devices|2|Which device joins two networks that use different protocols?|Gateway|Hub|Repeater|Patch panel|A gateway translates between protocols and can work at all OSI layers.
+networking/devices|2|At which OSI layer does a hub work?|Physical|Network|Data link|Transport|A hub only repeats bits. It does not read addresses.
+networking/devices|2|Which network cable carries data as light?|Fibre optic|Coaxial|UTP|STP|Light is not affected by electrical noise, so fibre works over long distances.
+networking/osi-tcpip|2|What is the length of a MAC address?|48 bits|32 bits|64 bits|128 bits|It is written as 12 hexadecimal digits, such as 00-1A-2B-3C-4D-5E.
+networking/osi-tcpip|2|Which protocol gives IP addresses to computers automatically?|DHCP|DNS|FTP|SMTP|DHCP means Dynamic Host Configuration Protocol.
+networking/osi-tcpip|3|Which of these is a private IP address?|10.5.20.3|8.8.8.8|172.40.1.1|193.168.1.1|Private ranges are 10.x.x.x, 172.16 to 172.31, and 192.168.x.x.
+networking/osi-tcpip|3|Which protocol finds the MAC address that belongs to an IP address?|ARP|DNS|ICMP|DHCP|ARP means Address Resolution Protocol.
+networking/osi-tcpip|2|Which command tests whether another computer on the network answers?|ping|dir|cls|ipconfig|ping uses ICMP echo messages. ipconfig shows your own address.
+networking/osi-tcpip|2|Which OSI layer handles encryption and changes the format of data?|Presentation|Session|Transport|Network|The Presentation layer also does compression.
+networking/osi-tcpip|3|Which TCP/IP layer does the work of the top three OSI layers?|Application|Transport|Internet|Network Access|OSI Application, Presentation and Session together match the TCP/IP Application layer.
+networking/osi-tcpip|2|In which topology is every computer joined directly to every other one?|Mesh|Star|Ring|Bus|A full mesh of n computers needs n(n − 1)/2 links.
+networking/internet|2|Which port does Telnet use by default?|23|21|53|110|FTP uses 21, DNS 53 and POP3 110. SSH, the safe choice in place of Telnet, uses 22.
+networking/internet|2|Which protocol keeps mail on the server, so that a phone and a laptop show the same inbox?|IMAP|POP3|SMTP|SNMP|IMAP works on port 143. POP3 usually downloads mail to one computer.
+networking/internet|2|In an email, who can see the addresses typed in Bcc?|Only the sender|All receivers|Everyone in Cc|Everyone in To|Bcc means blind carbon copy.
+spreadsheets/basic-formulas|1|What does =COUNT(A1:A10) count?|Cells with numbers|Cells with text|Blank cells|All cells|COUNTA counts cells that are not empty and COUNTBLANK counts blank cells.
+spreadsheets/basic-formulas|2|Which reference stays the same when a formula is copied to any cell?|$A$1|A1|$A1|A$1|$A$1 is an absolute reference. Press F4 to add the $ signs.
+spreadsheets/basic-formulas|2|What does the error #DIV/0! mean?|The formula divides by zero|The column is too narrow|A name is spelt wrongly|A cell reference is missing|A narrow column shows #####, a wrong name #NAME? and a lost reference #REF!
+spreadsheets/basic-formulas|2|Which error appears when a function name is typed wrongly?|#NAME?|#REF!|#N/A|#NUM!|Excel does not know the name, for example =SUMM(A1:A5).
+spreadsheets/basic-formulas|2|What is the result of =ROUND(27.456,1)?|27.5|27.4|27.46|28|The second value gives the number of decimals. The next digit is 5, so 27.4 becomes 27.5.
+spreadsheets/basic-formulas|2|Which function adds only the cells that meet a condition?|SUMIF|SUM|COUNTIF|ADDIF|=SUMIF(A1:A10,">50") adds only values above 50.
+spreadsheets/basic-formulas|2|Which keys put today's date in a cell?|Ctrl + ;|Ctrl + :|Ctrl + D|Ctrl + T|Ctrl + Shift + ; enters the time. =TODAY() gives a date that updates.
+spreadsheets/basic-formulas|3|What is the result of =LEFT("COPA2024",4)?|COPA|2024|OPA2|PA20|LEFT takes characters from the start of the text and RIGHT from the end.
+spreadsheets/basic-formulas|2|What does the small square at the corner of a selected cell do when dragged?|Copies or continues a series|Changes the cell size|Deletes the cell data|Moves the sheet|It is the fill handle. It can continue dates, days and numbers.
+spreadsheets/advanced|3|What must you do to show new source data in a PivotTable?|Refresh it|Sort it|Filter it|Recolour it|Right-click the PivotTable and choose Refresh, or use PivotTable Analyze, Refresh.
+spreadsheets/advanced|2|Which feature colours cells by itself when their values meet a rule?|Conditional Formatting|Cell Styles|Format Painter|Data Validation|Use Home, Conditional Formatting.
+spreadsheets/advanced|2|Which feature allows only certain values to be typed in a cell?|Data Validation|Freeze Panes|Sort and Filter|Protect View|It can also show a drop-down list.
+spreadsheets/advanced|2|Which feature keeps the heading row in view while you scroll down?|Freeze Panes|Split Cells|Wrap Text|Group Rows|Use View, Freeze Panes, Freeze Top Row.
+spreadsheets/advanced|1|Which chart best shows the share of each part in a whole?|Pie|Line|Scatter|Radar|A pie chart shows one data series as slices of 100%.
+cyber-security/security|1|Which malware locks files and asks for money to open them?|Ransomware|Adware|Spyware|Keylogger|Keep a backup away from the computer, so that you do not need to pay.
+cyber-security/security|1|Which malware records the keys a person presses?|Keylogger|Adware|Worm|Ransomware|It can steal passwords and card numbers.
+cyber-security/security|2|Which malware spreads through a network by itself, without a host file?|Worm|Virus|Trojan horse|Adware|A virus needs a host file and a Trojan pretends to be a useful program.
+cyber-security/security|1|What does OTP mean in online banking?|One Time Password|Online Transfer Permit|Open Text Protocol|Only Trusted Person|An OTP works once and for a short time. Never share it.
+cyber-security/security|2|Getting secret information by tricking people, not by breaking software, is called what?|Social engineering|Reverse engineering|Data mining|Load balancing|Phishing calls and fake emails are common examples.
+cyber-security/security|2|In public key encryption, which key opens a message locked with your public key?|Your private key|The sender's public key|The sender's password|A session cookie|The public key can be shared. The private key must stay secret.
+cyber-security/it-act|3|Which section of the IT Act, 2000 deals with identity theft?|Section 66C|Section 66F|Section 43A|Section 67|Section 66F is cyber terrorism, 67 is obscene material and 43A is failure to protect data.
+cyber-security/it-act|3|Which section of the IT Act deals with cyber terrorism?|Section 66F|Section 66B|Section 66D|Section 65|The punishment can be imprisonment for life.
+cyber-security/it-act|3|Cheating by pretending to be someone else online comes under which section of the IT Act?|Section 66D|Section 66E|Section 67B|Section 70|66D is cheating by personation using a computer. 66E is about privacy.
+cyber-security/it-act|2|Which agency handles cyber security incidents in India under the IT Act?|CERT-In|TRAI|SEBI|NASSCOM|CERT-In is the Indian Computer Emergency Response Team.
+html-css/html|3|With which tag does a block of PHP code begin?|<?php|<php>|<%php|{php}|The block ends with ?>.
+html-css/html|3|With which character does every PHP variable name begin?|$|#|@|&|Example: $marks = 75;
+html-css/html|3|Which PHP statement shows text on the page?|echo|printer|display|write|Example: echo "Hello"; The print statement also works.
+html-css/html|3|What does XML stand for?|eXtensible Markup Language|eXtra Modern Language|eXecutable Markup Link|eXternal Media Language|XML stores and carries data. You make your own tags.
+html-css/html|3|How many root elements must an XML document have?|Exactly one|At least two|None|Any number|All other elements sit inside the single root element.
+java/basics|2|Which program changes the whole source code into machine code before it runs?|Compiler|Interpreter|Debugger|Loader|An interpreter translates and runs the code line by line.
+java/basics|2|Which of these is a valid variable name in C and Java?|total_marks|2marks|total-marks|total marks|A name may use letters, digits and underscore, but cannot start with a digit or have a space or hyphen.
+general-knowledge/mp-history|2|Which is the state bird of Madhya Pradesh?|Paradise flycatcher|Peacock|Great Indian bustard|Sarus crane|The Indian paradise flycatcher is called Dudhraj in Hindi.
+general-knowledge/mp-history|1|In which year was Madhya Pradesh formed, with Bhopal as its capital?|1956|1947|1950|2000|The state was formed on 1 November 1956. Chhattisgarh was separated on 1 November 2000.
+general-knowledge/mp-history|2|Which river starts at Amarkantak and flows west to the Arabian Sea?|Narmada|Chambal|Betwa|Son|Amarkantak is in Anuppur district. The Son also starts near there, but flows towards the Ganga.
+general-knowledge/mp-history|2|Which place in Madhya Pradesh has the Great Stupa, a World Heritage Site?|Sanchi|Orchha|Mandu|Chanderi|Sanchi is in Raisen district. Emperor Ashoka started the stupa.

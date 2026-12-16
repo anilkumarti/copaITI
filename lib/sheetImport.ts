@@ -1,12 +1,14 @@
 // Turns a pasted or uploaded spreadsheet (CSV, or tab-separated text copied from Excel / Google Sheets)
 // into the question paper JSON, so the same preview, checks and import are used for both.
-import { PAPER_FORMAT, type PaperJson, type PaperQuestion } from './questionPaper';
+import type { PaperJson, PaperQuestion } from './questionPaper';
 
-export const SHEET_COLUMNS = ['subject', 'topic', 'question', 'A', 'B', 'C', 'D', 'E', 'F', 'correct', 'explanation', 'difficulty', 'marks', 'negative_marks', 'track', 'year'];
+const FORMAT: PaperJson['format'] = 'copa-iti-questions/v1';
+
+export const SHEET_COLUMNS = ['id', 'subject', 'topic', 'question', 'A', 'B', 'C', 'D', 'E', 'F', 'correct', 'explanation', 'difficulty', 'marks', 'negative_marks', 'track', 'year'];
 
 export const SHEET_TEMPLATE =
-  'subject\ttopic\tquestion\tA\tB\tC\tD\tcorrect\texplanation\tdifficulty\tmarks\tnegative_marks\n' +
-  'python\tbasics\tWhich keyword defines a function in Python?\tfunc\tdef\tfunction\tdefine\tB\tdef starts a function definition.\t1\t1\t0.25\n';
+  'subject\ttopic\tquestion\tA\tB\tC\tD\tcorrect\texplanation\tdifficulty\tmarks\n' +
+  'python\tbasics\tWhich keyword defines a function in Python?\tfunc\tdef\tfunction\tdefine\tB\tdef starts a function definition.\t1\t1\n';
 
 // Splits text into rows of cells. Handles quoted cells that contain separators, quotes and line breaks.
 export function parseDelimited(raw: string): string[][] {
@@ -51,27 +53,30 @@ const canon = (h: string) => {
   return ['A', 'B', 'C', 'D', 'E', 'F'].includes(up) ? up : k;
 };
 
+export type SheetRow = { line: number; id: string; q: PaperQuestion };
+export type SheetRows = { rows: SheetRow[]; rejected: { line: number; text: string; why: string }[]; headerError: string | null };
 export type SheetResult = { ok: true; json: string; count: number; notes: string[] } | { ok: false; errors: string[] };
 
-export function sheetToPaperJson(raw: string, title: string): SheetResult {
+// Reads every row it can. Rows with a problem are listed with the reason, so one bad cell never stops the rest.
+export function readSheet(raw: string): SheetRows {
   const rows = parseDelimited(raw);
-  if (rows.length < 2) return { ok: false, errors: ['Paste the header row and at least one question row.'] };
+  const bad = (headerError: string): SheetRows => ({ rows: [], rejected: [], headerError });
+  if (rows.length < 2) return bad('Paste the header row and at least one question row.');
   const header = rows[0].map(canon);
   const col = (name: string) => header.indexOf(name);
   const missing = ['question', 'A', 'B', 'correct'].filter((c) => col(c) < 0);
-  if (missing.length) return { ok: false, errors: [`Missing column${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}. The header row needs: ${SHEET_COLUMNS.slice(0, 12).join(', ')}.`] };
+  if (missing.length) return bad(`Missing column${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}. The header row needs: ${SHEET_COLUMNS.slice(1, 13).join(', ')}.`);
 
-  const errors: string[] = [];
-  const notes: string[] = [];
-  const questions: PaperQuestion[] = [];
+  const out: SheetRows = { rows: [], rejected: [], headerError: null };
   rows.slice(1).forEach((r, idx) => {
     const line = idx + 2;
     const get = (name: string) => (col(name) >= 0 ? (r[col(name)] ?? '').trim() : '');
+    const reject = (why: string) => { out.rejected.push({ line, text: get('question').slice(0, 120), why }); };
     const opts = (['A', 'B', 'C', 'D', 'E', 'F'] as const).map((k) => ({ key: k, en: get(k) }));
     let last = opts.length;
     while (last > 0 && !opts[last - 1].en) last--;
     const options = opts.slice(0, last);
-    if (options.some((o) => !o.en)) { errors.push(`Row ${line}: an option is blank between filled options.`); return; }
+    if (options.some((o) => !o.en)) { reject('An option is blank between filled options.'); return; }
 
     // correct: a letter, a number 1-6, or the full text of one option
     let correct = get('correct').toUpperCase();
@@ -94,11 +99,17 @@ export function sheetToPaperJson(raw: string, title: string): SheetResult {
     const m = num('marks'); if (m !== undefined) q.marks = m;
     const n = num('negative_marks'); if (n !== undefined) q.negative_marks = n;
     const y = num('year'); if (y !== undefined) q.source_year = y;
-    if (!q.stem_en) { errors.push(`Row ${line}: the question is blank.`); return; }
-    questions.push(q);
+    if (!q.stem_en) { reject('The question is blank.'); return; }
+    out.rows.push({ line, id: get('id').toLowerCase(), q });
   });
-  if (errors.length) return { ok: false, errors };
-  const paper: PaperJson = { format: PAPER_FORMAT, title: title.trim() || 'Imported questions', questions };
-  notes.push(`${questions.length} rows read.`);
-  return { ok: true, json: JSON.stringify(paper, null, 2), count: questions.length, notes };
+  return out;
+}
+
+export function sheetToPaperJson(raw: string, title: string): SheetResult {
+  const { rows, rejected, headerError } = readSheet(raw);
+  if (headerError) return { ok: false, errors: [headerError] };
+  if (rejected.length) return { ok: false, errors: rejected.map((r) => `Row ${r.line}: ${r.why}`) };
+  const questions = rows.map((r) => r.q);
+  const paper: PaperJson = { format: FORMAT, title: title.trim() || 'Imported questions', questions };
+  return { ok: true, json: JSON.stringify(paper, null, 2), count: questions.length, notes: [`${questions.length} rows read.`] };
 }

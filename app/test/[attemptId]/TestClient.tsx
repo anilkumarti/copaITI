@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import LangSwitch from '@/components/LangSwitch';
+import { coachStep, nextOpen } from '@/lib/examCoach';
+import { Bi, type HindiQuestion, type Lang } from '@/lib/lang';
 import { createClient } from '@/lib/supabase/browser';
 import './cbt.css';
 
@@ -13,8 +16,16 @@ export type TestQuestion = {
   marks: number;
   negative: number;
   section: string;
+  hi: HindiQuestion | null;
 };
-export type Ans = { key: string | null; marked: boolean };
+export type Confidence = 'sure' | 'unsure' | 'guessed';
+export type Ans = { key: string | null; marked: boolean; confidence?: Confidence | null };
+
+const SURE: { id: Confidence; label: string }[] = [
+  { id: 'sure', label: 'Sure' },
+  { id: 'unsure', label: 'Unsure' },
+  { id: 'guessed', label: 'Guessed' },
+];
 
 type Props = {
   attemptId: string;
@@ -30,6 +41,7 @@ type Props = {
   candidateName: string;
   examLabel: string;
   negativeOn: boolean;
+  language: Lang;
 };
 
 const MAX_SPENT_MS = 10 * 60 * 1000; // a question left open longer than this says nothing about speed
@@ -48,7 +60,9 @@ export default function TestClient(props: Props) {
   const [answers, setAnswers] = useState<Record<string, Ans>>(initial);
   const [index, setIndex] = useState(0);
   const [visited, setVisited] = useState<Set<string>>(() => new Set([...Object.keys(initial), questions[0]?.vid].filter(Boolean) as string[]));
-  const [feedback, setFeedback] = useState<Record<string, { correct: string; explanation: string | null }>>({});
+  const [feedback, setFeedback] = useState<Record<string, { correct: string; explanation: string | null; explanationHi: string | null }>>({});
+  const [lang, setLang] = useState<Lang>(props.language);
+  const hasHindi = useMemo(() => questions.some((x) => x.hi), [questions]);
   // Questions whose answer has been shown. Their selected option can no longer change.
   const [locked, setLocked] = useState<Set<string>>(() => new Set(props.initialLocked));
   const [checking, setChecking] = useState(false);
@@ -126,6 +140,7 @@ export default function TestClient(props: Props) {
       user_id: userId,
       selected_key: a.key,
       marked_for_review: a.marked,
+      confidence: a.key ? a.confidence ?? null : null,
       time_spent_ms: Math.min(spent.current.get(vid) ?? 0, MAX_SPENT_MS),
       updated_at: new Date().toISOString(),
     }));
@@ -182,7 +197,9 @@ export default function TestClient(props: Props) {
   const update = (vid: string, patch: Partial<Ans>) => {
     if (locked.has(vid) && 'key' in patch) return;
     setAnswers((prev) => {
-      const next = { ...(prev[vid] ?? { key: null, marked: false }), ...patch };
+      const before = prev[vid] ?? { key: null, marked: false };
+      const next = { ...before, ...patch };
+      if ('key' in patch && patch.key !== before.key) next.confidence = null; // a new answer needs a new "how sure"
       dirty.current.set(vid, next);
       persistDirty();
       return { ...prev, [vid]: next };
@@ -279,6 +296,10 @@ export default function TestClient(props: Props) {
       } else if (k.length === 1 && k >= 'A' && k <= 'Z') {
         const opt = q.options.find((o) => o.key === k);
         if (opt) update(q.vid, { key: opt.key });
+        else if (answersRef.current[q.vid]?.key && !locked.has(q.vid)) {
+          const sure = SURE.find((c) => c.label[0] === k);
+          if (sure) update(q.vid, { confidence: sure.id });
+        }
       }
     };
     window.addEventListener('keydown', onKey);
@@ -319,13 +340,24 @@ export default function TestClient(props: Props) {
     setError(null);
     dirty.current.delete(vid);
     persistDirty();
-    setAnswers((prev) => ({ ...prev, [vid]: { key: row.locked_key ?? null, marked: prev[vid]?.marked ?? false } }));
+    setAnswers((prev) => ({ ...prev, [vid]: { key: row.locked_key ?? null, marked: prev[vid]?.marked ?? false, confidence: prev[vid]?.confidence ?? null } }));
     setLocked((prev) => new Set(prev).add(vid));
-    setFeedback((f) => ({ ...f, [vid]: { correct: row.correct_key, explanation: row.explanation_en } }));
+    setFeedback((f) => ({ ...f, [vid]: { correct: row.correct_key, explanation: row.explanation_en, explanationHi: row.explanation_hi } }));
   }
 
   const q = questions[index];
   const current: Ans = (q && answers[q.vid]) || { key: null, marked: false };
+  const blanks = counts.notAnswered + counts.notVisited + counts.marked;
+  const toReview = blanks + counts.answeredMarked;
+  // Long timed tests get the two-pass plan: easy ones first, then the marked ones, then no blanks.
+  const coached = mode === 'exam' && questions.length >= 50 && !negativeOn;
+  const coach = coached && started && remaining !== null && durationSec
+    ? coachStep({ total: questions.length, seen: visited.size, blanks, marked: counts.marked + counts.answeredMarked, remaining, duration: durationSec })
+    : null;
+  const jump = (what: 'blank' | 'open') => {
+    const i = nextOpen(questions.map((x) => answers[x.vid]), index, what);
+    if (i !== null) goTo(i);
+  };
   const fb = q ? feedback[q.vid] : undefined;
   const isLocked = !!q && locked.has(q.vid);
   // A question checked before a refresh shows its answer again when it is opened.
@@ -372,6 +404,16 @@ export default function TestClient(props: Props) {
             <li>Marks: each correct answer gives the question&apos;s marks.{negativeOn ? ' Wrong answers lose the negative marks shown on each question.' : ' There is no negative marking in this test, so answer every question.'}</li>
             <li>Your answers are saved as you go. A refresh or a dropped connection will not lose them.</li>
           </ol>
+          {coached && (
+            <div className="cbt-plan">
+              <h3>How to use your {minutes} minutes</h3>
+              <ol>
+                <li><b>First pass, about {Math.round((minutes ?? 120) * 0.62)} minutes.</b> Go through every question once. Answer the ones you know. If one needs more than a minute, mark it and move on.</li>
+                <li><b>Second pass, about {Math.round((minutes ?? 120) * 0.3)} minutes.</b> Go back to the marked and blank questions only. The bar above the question takes you to each one.</li>
+                <li><b>Last 10 minutes.</b> Fill every blank. A wrong answer costs nothing, so a guess can only gain marks.</li>
+              </ol>
+            </div>
+          )}
           <h3>Question palette colours</h3>
           <div className="legend-row">
             <span>Not visited (grey)</span>
@@ -438,8 +480,15 @@ export default function TestClient(props: Props) {
         >
           <div className="cbt-section-bar">
             <span><b>{q?.section}</b></span>
+            {hasHindi && <LangSwitch value={lang} userId={userId} onChange={setLang} />}
             <span>Question {index + 1} of {questions.length}</span>
           </div>
+          {coach && (
+            <div className={`cbt-coach ${coach.tone}`} role="status">
+              <span><b>{coach.title}</b> {coach.text}</span>
+              {coach.go && <button type="button" className="cbt-btn" onClick={() => jump(coach.go!)}>{coach.go === 'blank' ? 'Next blank' : 'Next one to review'}</button>}
+            </div>
+          )}
 
           {q ? (
             <>
@@ -450,7 +499,8 @@ export default function TestClient(props: Props) {
                   {negativeOn && <> · Negative: <b>−{q.negative}</b></>}
                 </span>
               </div>
-              <div className="cbt-stem">{q.stem}</div>
+              <div className="cbt-stem"><Bi en={q.stem} hi={q.hi?.stem} lang={lang} /></div>
+              {lang !== 'en' && !q.hi && hasHindi && <p className="cbt-nohi">This question is not in Hindi yet.</p>}
 
               {q.options.map((o) => {
                 const selected = current.key === o.key;
@@ -469,16 +519,28 @@ export default function TestClient(props: Props) {
                       onChange={() => update(q.vid, { key: o.key })}
                     />
                     <span className="k">{o.key}.</span>
-                    <span>{o.en}</span>
+                    <span><Bi en={o.en} hi={q.hi?.options[o.key]} lang={lang} /></span>
                   </label>
                 );
               })}
+
+              {current.key && !isLocked && (
+                <div className="cbt-sure" role="group" aria-label="How sure are you? Optional">
+                  <span>How sure are you?</span>
+                  {SURE.map((c) => (
+                    <button key={c.id} type="button" className={current.confidence === c.id ? `on ${c.id}` : ''} aria-pressed={current.confidence === c.id}
+                      onClick={() => update(q.vid, { confidence: current.confidence === c.id ? null : c.id })}>{c.label}</button>
+                  ))}
+                  <small>Optional. Guesses come back in your revision.</small>
+                </div>
+              )}
 
               {fb && (
                 <div className="cbt-feedback">
                   <b>Correct answer: {fb.correct}</b>
                   {!current.key && <p>You looked before answering, so this counts as not attempted.</p>}
-                  {fb.explanation && <p>{fb.explanation}</p>}
+                  {fb.explanation && <p><Bi en={fb.explanation} hi={q.hi ? fb.explanationHi : null} lang={lang} /></p>}
+                  {current.key === fb.correct && current.confidence === 'guessed' && <p>A lucky guess. It comes back tomorrow in your revision.</p>}
                 </div>
               )}
 
@@ -517,7 +579,7 @@ export default function TestClient(props: Props) {
                   </button>
                 </div>
               </div>
-              <p className="cbt-kbd">Keys: A–D or 1–4 to choose an option · ← → to move between questions</p>
+              <p className="cbt-kbd">Keys: A–D or 1–4 to choose an option · S, U or G for sure, unsure, guessed · ← → to move between questions</p>
             </>
           ) : (
             <p className="error">This attempt has no questions.</p>
@@ -584,7 +646,7 @@ export default function TestClient(props: Props) {
         <div className="cbt-modal-bg" role="dialog" aria-modal="true" aria-label="Leave test">
           <div className="cbt-modal">
             <h3>Leave this test?</h3>
-            <p>{mode === 'exam' ? 'Your answers are saved, but the timer keeps running. You can resume from the dashboard until time runs out.' : 'Your answers are saved. You can resume this test from the dashboard.'}</p>
+            <p>{mode === 'exam' ? 'Your answers are saved, but the timer keeps running. You can resume from Home until time runs out.' : 'Your answers are saved. You can resume this test from Home.'}</p>
             <div className="row">
               <button className="cbt-btn" onClick={() => setShowLeave(false)}>Stay</button>
               <button className="cbt-btn primary" onClick={() => { saveTime(); void flush(); router.push('/dashboard'); }}>Leave</button>
@@ -601,17 +663,34 @@ export default function TestClient(props: Props) {
               <tbody>
                 <tr><td>Total questions</td><td style={{ textAlign: 'right' }}><b>{questions.length}</b></td></tr>
                 <tr><td>Answered</td><td style={{ textAlign: 'right' }}><b>{counts.answered + counts.answeredMarked}</b></td></tr>
-                <tr><td>Not answered</td><td style={{ textAlign: 'right' }}><b>{counts.notAnswered + counts.notVisited}</b></td></tr>
+                <tr><td>Not answered</td><td style={{ textAlign: 'right' }}><b>{blanks}</b></td></tr>
                 <tr><td>Marked for review</td><td style={{ textAlign: 'right' }}><b>{counts.marked + counts.answeredMarked}</b></td></tr>
               </tbody>
             </table>
-            <p className="cbt-warn-text">After you submit, you cannot change your answers.</p>
-            <div className="row">
-              <button className="cbt-btn" onClick={() => setShowSubmit(false)}>Go back</button>
-              <button className="cbt-btn primary" onClick={() => { setShowSubmit(false); void submit(false); }}>
-                Yes, submit
-              </button>
-            </div>
+            {mode === 'exam' && !negativeOn && blanks > 0 ? (
+              <>
+                <p className="cbt-blank-text">
+                  <b>{blanks} {blanks === 1 ? 'question is' : 'questions are'} blank{remaining !== null && remaining >= 60 ? ` and you have ${Math.floor(remaining / 60)} minutes left` : ''}.</b>{' '}
+                  Nothing is taken off for a wrong answer, so a blank can only lose you marks.
+                </p>
+                <div className="row">
+                  <button className="cbt-btn" onClick={() => { setShowSubmit(false); void submit(false); }}>Submit anyway</button>
+                  <button className="cbt-btn primary" onClick={() => { setShowSubmit(false); jump('blank'); }}>Answer the blanks</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="cbt-warn-text">After you submit, you cannot change your answers.</p>
+                <div className="row">
+                  {mode === 'exam' && toReview > 0
+                    ? <button className="cbt-btn" onClick={() => { setShowSubmit(false); jump('open'); }}>Check marked ones</button>
+                    : <button className="cbt-btn" onClick={() => setShowSubmit(false)}>Go back</button>}
+                  <button className="cbt-btn primary" onClick={() => { setShowSubmit(false); void submit(false); }}>
+                    Yes, submit
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

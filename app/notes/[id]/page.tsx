@@ -6,6 +6,7 @@ import { formatDateTime } from '@/lib/format';
 import ReadAloud from '@/components/ReadAloud';
 import { NoteBody, noteSpeech } from '@/lib/noteMarkdown';
 import { noteLevel } from '@/lib/notes';
+import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { deleteNote, reportNote, toggleHelpful } from '../actions';
 
@@ -15,9 +16,7 @@ export default async function NotePage(
   const searchParams = await props.searchParams;
   const params = await props.params;
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await requireUser();
   const { data: note } = await supabase
     .from('notes')
     .select('id, topic_id, author_id, author_name, official, title, body, difficulty, status, created_at, updated_at, topics(name_en, subjects(name_en))')
@@ -26,21 +25,21 @@ export default async function NotePage(
   if (!note) notFound();
 
   const [{ data: profile }, { count: likes }, { data: mine }] = await Promise.all([
-    supabase.from('profiles').select('role').eq('id', user!.id).maybeSingle(),
+    supabase.from('profiles').select('role').eq('id', user.id).maybeSingle(),
     supabase.from('note_likes').select('*', { count: 'exact', head: true }).eq('note_id', note.id),
-    supabase.from('note_likes').select('note_id').eq('note_id', note.id).eq('user_id', user!.id).maybeSingle(),
+    supabase.from('note_likes').select('note_id').eq('note_id', note.id).eq('user_id', user.id).maybeSingle(),
   ]);
   const topic = note.topics as unknown as { name_en: string; subjects: { name_en: string } | null } | null;
   const isAdmin = profile?.role === 'admin';
-  const isOwner = note.author_id === user!.id;
-  const isGuest = !!user?.is_anonymous;
+  const isOwner = note.author_id === user.id;
+  const isGuest = user.guest;
 
   return (
     <>
       <div className="page-head">
         <div>
           <div className="muted" style={{ fontSize: '0.88rem' }}>
-            <Link href="/notes">Exam notes</Link> › {topic?.subjects?.name_en} › <Link href={`/notes/topic/${note.topic_id}`}>{topic?.name_en}</Link>
+            <Link href="/notes">Exam notes</Link> › {topic?.subjects?.name_en} › <Link href={`/learn/${note.topic_id}`}>{topic?.name_en}</Link>
           </div>
           <h1>{note.title}</h1>
           <div className="note-meta" style={{ marginTop: 8 }}>

@@ -5,6 +5,7 @@ import { formatDateTime } from '@/lib/format';
 import { REPORT_REASONS } from '@/lib/reports';
 import { createClient } from '@/lib/supabase/server';
 import { closeReports, withdrawQuestion } from '../../../actions';
+import { clearExplanations } from '../../../contentActions';
 import QuestionForm from './QuestionForm';
 
 type Report = { id: string; reason: string; note: string | null; status: string; created_at: string; question_version_id: string | null };
@@ -20,14 +21,18 @@ export default async function AdminQuestionPage(props: { params: Promise<{ id: s
     .maybeSingle();
   if (!q?.current_version_id || q.source === 'ai') notFound();
 
-  const [{ data: v }, { data: k }, { data: reports }, { data: subjects }, { data: topics }, { data: paper }] = await Promise.all([
+  const [{ data: v }, { data: k }, { data: reports }, { data: subjects }, { data: topics }, { data: paper }, { data: shared }] = await Promise.all([
     supabase.from('question_versions').select('id, version, stem_en, options').eq('id', q.current_version_id).single(),
     supabase.from('question_keys').select('correct_key, explanation_en').eq('question_version_id', q.current_version_id).single(),
     supabase.from('question_reports').select('id, reason, note, status, created_at, question_version_id').eq('question_id', id).order('created_at', { ascending: false }).limit(50),
     supabase.from('subjects').select('id, name_en').order('track', { ascending: false }).order('sort_order'),
     supabase.from('topics').select('id, subject_id, name_en').order('sort_order'),
     q.paper_id ? supabase.from('papers').select('id, title').eq('id', q.paper_id).maybeSingle() : Promise.resolve({ data: null }),
+    supabase.rpc('admin_question_explanations', { p_question: id }),
   ]);
+  const ai = ((shared ?? []) as { wrong_key: string; body: string }[]).map((e) => {
+    try { return { key: e.wrong_key, ...(JSON.parse(e.body) as { why: string; remember?: string }) }; } catch { return { key: e.wrong_key, why: e.body }; }
+  });
   if (!v || !k) notFound();
   const all = (reports ?? []) as Report[];
   const open = all.filter((r) => r.status === 'open');
@@ -71,6 +76,14 @@ export default async function AdminQuestionPage(props: { params: Promise<{ id: s
             </form>
           )}
         </div>
+      )}
+
+      {ai.length > 0 && (
+        <details className="card">
+          <summary><b>AI explanations students see</b> <span className="muted">{ai.length}</span></summary>
+          <ul>{ai.map((e) => <li key={e.key}><b>If they picked {e.key}:</b> {e.why} {e.remember && <i>{e.remember}</i>}</li>)}</ul>
+          <form action={clearExplanations}><input type="hidden" name="id" value={q.id} /><SubmitButton className="btn secondary" pendingText="Removing…">These are wrong: remove them</SubmitButton></form>
+        </details>
       )}
 
       <QuestionForm

@@ -1,15 +1,18 @@
 import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import StarButton from '@/components/StarButton';
+import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { startBookmarksAttempt } from './actions';
 
 // Questions the student starred while reviewing a result.
+export const metadata = { title: 'Saved questions' };
+
 export default async function SavedPage(props: { searchParams: Promise<{ error?: string }> }) {
   const searchParams = await props.searchParams;
   const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const isGuest = !!user?.is_anonymous;
+  const user = await requireUser();
+  const isGuest = user.guest;
 
   const { data: marks } = isGuest
     ? { data: [] }

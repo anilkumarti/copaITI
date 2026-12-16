@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
 type Row = {
@@ -13,14 +14,23 @@ const ago = (iso: string | null) => {
   return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`;
 };
 
+export const metadata = { title: 'Leaderboard' };
+
 export default async function LeaderboardPage(props: { searchParams: Promise<{ period?: string }> }) {
   const sp = await props.searchParams;
   const period = sp.period === 'all' ? 'all' : 'week';
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const isGuest = !!user?.is_anonymous;
+  const user = await requireUser();
+  const isGuest = user.guest;
+  const { data: ready } = await supabase.rpc('leaderboard_ready');
+  if (!ready) {
+    return (
+      <>
+        <div className="page-head"><h1>Leaderboard</h1></div>
+        <div className="card empty">Rankings open when 50 students have finished a test in the same week, so a rank means something. Until then, compare yourself with your own past mocks on <Link href="/progress">Progress</Link>.</div>
+      </>
+    );
+  }
   const { data: rows } = await supabase.rpc('leaderboard_public', { p_period: period });
   const list = (rows ?? []) as Row[];
   const min = period === 'week' ? 10 : 20;

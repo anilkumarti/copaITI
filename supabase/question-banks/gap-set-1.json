@@ -1,0 +1,2106 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Most asked areas: practice set 1",
+ "questions": [
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys underline the selected text in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + U"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + R"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + L"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + D"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + L aligns left, Ctrl + R aligns right and Ctrl + D opens the Font box.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which feature makes many letters with the same text but different names and addresses?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Track Changes"
+    },
+    {
+     "key": "B",
+     "en": "Mail Merge"
+    },
+    {
+     "key": "C",
+     "en": "Cross-reference"
+    },
+    {
+     "key": "D",
+     "en": "Format Painter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Mail Merge joins a main document with a data source, such as an Excel list.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "In Mail Merge, what is the file that holds the names and addresses called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Merge field"
+    },
+    {
+     "key": "B",
+     "en": "Data source"
+    },
+    {
+     "key": "C",
+     "en": "Master page"
+    },
+    {
+     "key": "D",
+     "en": "Main document"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The main document holds the common text. Merge fields show where the data goes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tab of Word has Start Mail Merge?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mailings"
+    },
+    {
+     "key": "B",
+     "en": "References"
+    },
+    {
+     "key": "C",
+     "en": "Review"
+    },
+    {
+     "key": "D",
+     "en": "Insert"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Mailings also has Envelopes and Labels.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tab of Word adds a Table of Contents?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Insert"
+    },
+    {
+     "key": "B",
+     "en": "View"
+    },
+    {
+     "key": "C",
+     "en": "Layout"
+    },
+    {
+     "key": "D",
+     "en": "References"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The table is built from text that uses heading styles.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which feature records every edit so that another person can accept or reject it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compare Views"
+    },
+    {
+     "key": "B",
+     "en": "AutoCorrect"
+    },
+    {
+     "key": "C",
+     "en": "Track Changes"
+    },
+    {
+     "key": "D",
+     "en": "Mail Merge"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Track Changes is on the Review tab. The shortcut is Ctrl + Shift + E.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which page orientation is wider than it is tall?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Landscape"
+    },
+    {
+     "key": "B",
+     "en": "Mirrored"
+    },
+    {
+     "key": "C",
+     "en": "Portrait"
+    },
+    {
+     "key": "D",
+     "en": "Justified"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Change it with Layout, Orientation.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys add a page break in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Alt + Enter"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Enter"
+    },
+    {
+     "key": "C",
+     "en": "Tab + Enter"
+    },
+    {
+     "key": "D",
+     "en": "Shift + Enter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Shift + Enter makes a new line in the same paragraph.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "What does a large first letter that covers several lines of a paragraph use?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Drop Cap"
+    },
+    {
+     "key": "B",
+     "en": "WordArt"
+    },
+    {
+     "key": "C",
+     "en": "Superscript"
+    },
+    {
+     "key": "D",
+     "en": "Small Caps"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Use Insert, Drop Cap.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which format writes the 2 in H₂O below the line?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Strikethrough"
+    },
+    {
+     "key": "B",
+     "en": "Small Caps"
+    },
+    {
+     "key": "C",
+     "en": "Superscript"
+    },
+    {
+     "key": "D",
+     "en": "Subscript"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Subscript is Ctrl + = and superscript is Ctrl + Shift + +.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which tab of Word has Header, Footer and Page Number?",
+   "options": [
+    {
+     "key": "A",
+     "en": "View"
+    },
+    {
+     "key": "B",
+     "en": "References"
+    },
+    {
+     "key": "C",
+     "en": "Layout"
+    },
+    {
+     "key": "D",
+     "en": "Insert"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "They are in the Header & Footer group of the Insert tab.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which extension does a Word template have?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".docx"
+    },
+    {
+     "key": "B",
+     "en": ".dotx"
+    },
+    {
+     "key": "C",
+     "en": ".docm"
+    },
+    {
+     "key": "D",
+     "en": ".xltx"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": ".docx is a document, .docm has macros and .xltx is an Excel template.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "What extra space is left at the side of a page for binding?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gutter"
+    },
+    {
+     "key": "B",
+     "en": "Header"
+    },
+    {
+     "key": "C",
+     "en": "Indent"
+    },
+    {
+     "key": "D",
+     "en": "Border"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Set the gutter margin in Page Setup.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which keys open Find and Replace with the Replace tab in front?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + R"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + P"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + E"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + H"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ctrl + P prints, and Ctrl + E centres the text.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "A red wavy line under a word in Word means what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A comment"
+    },
+    {
+     "key": "B",
+     "en": "Possible spelling mistake"
+    },
+    {
+     "key": "C",
+     "en": "Possible grammar mistake"
+    },
+    {
+     "key": "D",
+     "en": "A hyperlink"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Grammar problems have a blue line. Right-click the word to see suggestions.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which key starts a slide show from the first slide?",
+   "options": [
+    {
+     "key": "A",
+     "en": "F7"
+    },
+    {
+     "key": "B",
+     "en": "F5"
+    },
+    {
+     "key": "C",
+     "en": "F1"
+    },
+    {
+     "key": "D",
+     "en": "F12"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Shift + F5 starts from the current slide.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "How do you give the same transition to all slides at once?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Choose Apply To All"
+    },
+    {
+     "key": "B",
+     "en": "Save as a template"
+    },
+    {
+     "key": "C",
+     "en": "Press Ctrl + A, then Enter"
+    },
+    {
+     "key": "D",
+     "en": "Use Format Painter"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Apply To All is in the Timing group of the Transitions tab.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What is the movement of text or a picture inside one slide called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Animation"
+    },
+    {
+     "key": "B",
+     "en": "Template"
+    },
+    {
+     "key": "C",
+     "en": "Transition"
+    },
+    {
+     "key": "D",
+     "en": "Rehearsal"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Set it on the Animations tab. Transitions are between slides.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Where should a logo be placed once so that it shows on every slide?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Title slide"
+    },
+    {
+     "key": "B",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "C",
+     "en": "Slide Master"
+    },
+    {
+     "key": "D",
+     "en": "Notes Page"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Open it with View, Slide Master.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which feature records how long you take on each slide during practice?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slide Zoom"
+    },
+    {
+     "key": "B",
+     "en": "Presenter View"
+    },
+    {
+     "key": "C",
+     "en": "Rehearse Timings"
+    },
+    {
+     "key": "D",
+     "en": "Custom Show"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is on the Slide Show tab. The saved timings can run the show by themselves.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "During a slide show, which key turns the screen black?",
+   "options": [
+    {
+     "key": "A",
+     "en": "S"
+    },
+    {
+     "key": "B",
+     "en": "H"
+    },
+    {
+     "key": "C",
+     "en": "K"
+    },
+    {
+     "key": "D",
+     "en": "B"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Press B again to return. W makes the screen white.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What is the default file extension of a PowerPoint 2016 presentation?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".pdfx"
+    },
+    {
+     "key": "B",
+     "en": ".potx"
+    },
+    {
+     "key": "C",
+     "en": ".ppsx"
+    },
+    {
+     "key": "D",
+     "en": ".pptx"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": ".ppsx opens directly as a show and .potx is a template.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which view lets a speaker see the notes while the audience sees only the slide?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reading View"
+    },
+    {
+     "key": "B",
+     "en": "Outline View"
+    },
+    {
+     "key": "C",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "D",
+     "en": "Presenter View"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Presenter View needs a second display, such as a projector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What are the dotted boxes on a new slide, which hold a title or content, called?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Text frames"
+    },
+    {
+     "key": "B",
+     "en": "Handouts"
+    },
+    {
+     "key": "C",
+     "en": "Gridlines"
+    },
+    {
+     "key": "D",
+     "en": "Placeholders"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Click a placeholder and type.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which connector joins a twisted pair network cable to a computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-11"
+    },
+    {
+     "key": "B",
+     "en": "LC"
+    },
+    {
+     "key": "C",
+     "en": "RJ-45"
+    },
+    {
+     "key": "D",
+     "en": "BNC"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RJ-45 has 8 pins. RJ-11 is for telephones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device makes a weak signal strong again so that it can travel further?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gateway"
+    },
+    {
+     "key": "B",
+     "en": "Router"
+    },
+    {
+     "key": "C",
+     "en": "Firewall"
+    },
+    {
+     "key": "D",
+     "en": "Repeater"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A repeater works at the Physical layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device joins two networks that use different protocols?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Gateway"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Patch panel"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A gateway translates between protocols and can work at all OSI layers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "At which OSI layer does a hub work?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Transport"
+    },
+    {
+     "key": "B",
+     "en": "Network"
+    },
+    {
+     "key": "C",
+     "en": "Physical"
+    },
+    {
+     "key": "D",
+     "en": "Data link"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A hub only repeats bits. It does not read addresses.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which network cable carries data as light?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Coaxial"
+    },
+    {
+     "key": "B",
+     "en": "Fibre optic"
+    },
+    {
+     "key": "C",
+     "en": "UTP"
+    },
+    {
+     "key": "D",
+     "en": "STP"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Light is not affected by electrical noise, so fibre works over long distances.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "What is the length of a MAC address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "32 bits"
+    },
+    {
+     "key": "B",
+     "en": "64 bits"
+    },
+    {
+     "key": "C",
+     "en": "128 bits"
+    },
+    {
+     "key": "D",
+     "en": "48 bits"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It is written as 12 hexadecimal digits, such as 00-1A-2B-3C-4D-5E.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which protocol gives IP addresses to computers automatically?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SMTP"
+    },
+    {
+     "key": "B",
+     "en": "DNS"
+    },
+    {
+     "key": "C",
+     "en": "FTP"
+    },
+    {
+     "key": "D",
+     "en": "DHCP"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DHCP means Dynamic Host Configuration Protocol.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which of these is a private IP address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8.8.8.8"
+    },
+    {
+     "key": "B",
+     "en": "10.5.20.3"
+    },
+    {
+     "key": "C",
+     "en": "193.168.1.1"
+    },
+    {
+     "key": "D",
+     "en": "172.40.1.1"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Private ranges are 10.x.x.x, 172.16 to 172.31, and 192.168.x.x.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which protocol finds the MAC address that belongs to an IP address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ARP"
+    },
+    {
+     "key": "B",
+     "en": "DNS"
+    },
+    {
+     "key": "C",
+     "en": "ICMP"
+    },
+    {
+     "key": "D",
+     "en": "DHCP"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ARP means Address Resolution Protocol.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which command tests whether another computer on the network answers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ping"
+    },
+    {
+     "key": "B",
+     "en": "cls"
+    },
+    {
+     "key": "C",
+     "en": "ipconfig"
+    },
+    {
+     "key": "D",
+     "en": "dir"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ping uses ICMP echo messages. ipconfig shows your own address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer handles encryption and changes the format of data?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Session"
+    },
+    {
+     "key": "B",
+     "en": "Presentation"
+    },
+    {
+     "key": "C",
+     "en": "Transport"
+    },
+    {
+     "key": "D",
+     "en": "Network"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Presentation layer also does compression.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which TCP/IP layer does the work of the top three OSI layers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Application"
+    },
+    {
+     "key": "B",
+     "en": "Network Access"
+    },
+    {
+     "key": "C",
+     "en": "Internet"
+    },
+    {
+     "key": "D",
+     "en": "Transport"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "OSI Application, Presentation and Session together match the TCP/IP Application layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "In which topology is every computer joined directly to every other one?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mesh"
+    },
+    {
+     "key": "B",
+     "en": "Bus"
+    },
+    {
+     "key": "C",
+     "en": "Star"
+    },
+    {
+     "key": "D",
+     "en": "Ring"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A full mesh of n computers needs n(n − 1)/2 links.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which port does Telnet use by default?",
+   "options": [
+    {
+     "key": "A",
+     "en": "53"
+    },
+    {
+     "key": "B",
+     "en": "23"
+    },
+    {
+     "key": "C",
+     "en": "21"
+    },
+    {
+     "key": "D",
+     "en": "110"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "FTP uses 21, DNS 53 and POP3 110. SSH, the safe choice in place of Telnet, uses 22.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which protocol keeps mail on the server, so that a phone and a laptop show the same inbox?",
+   "options": [
+    {
+     "key": "A",
+     "en": "POP3"
+    },
+    {
+     "key": "B",
+     "en": "SNMP"
+    },
+    {
+     "key": "C",
+     "en": "IMAP"
+    },
+    {
+     "key": "D",
+     "en": "SMTP"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "IMAP works on port 143. POP3 usually downloads mail to one computer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "In an email, who can see the addresses typed in Bcc?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only the sender"
+    },
+    {
+     "key": "B",
+     "en": "Everyone in Cc"
+    },
+    {
+     "key": "C",
+     "en": "Everyone in To"
+    },
+    {
+     "key": "D",
+     "en": "All receivers"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Bcc means blind carbon copy.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =COUNT(A1:A10) count?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cells with text"
+    },
+    {
+     "key": "B",
+     "en": "All cells"
+    },
+    {
+     "key": "C",
+     "en": "Cells with numbers"
+    },
+    {
+     "key": "D",
+     "en": "Blank cells"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "COUNTA counts cells that are not empty and COUNTBLANK counts blank cells.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which reference stays the same when a formula is copied to any cell?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A$1"
+    },
+    {
+     "key": "B",
+     "en": "A1"
+    },
+    {
+     "key": "C",
+     "en": "$A$1"
+    },
+    {
+     "key": "D",
+     "en": "$A1"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "$A$1 is an absolute reference. Press F4 to add the $ signs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does the error #DIV/0! mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A name is spelt wrongly"
+    },
+    {
+     "key": "B",
+     "en": "The column is too narrow"
+    },
+    {
+     "key": "C",
+     "en": "A cell reference is missing"
+    },
+    {
+     "key": "D",
+     "en": "The formula divides by zero"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A narrow column shows #####, a wrong name #NAME? and a lost reference #REF!",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which error appears when a function name is typed wrongly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "#NAME?"
+    },
+    {
+     "key": "B",
+     "en": "#NUM!"
+    },
+    {
+     "key": "C",
+     "en": "#N/A"
+    },
+    {
+     "key": "D",
+     "en": "#REF!"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Excel does not know the name, for example =SUMM(A1:A5).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What is the result of =ROUND(27.456,1)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "27.46"
+    },
+    {
+     "key": "B",
+     "en": "27.5"
+    },
+    {
+     "key": "C",
+     "en": "27.4"
+    },
+    {
+     "key": "D",
+     "en": "28"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The second value gives the number of decimals. The next digit is 5, so 27.4 becomes 27.5.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function adds only the cells that meet a condition?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ADDIF"
+    },
+    {
+     "key": "B",
+     "en": "SUM"
+    },
+    {
+     "key": "C",
+     "en": "SUMIF"
+    },
+    {
+     "key": "D",
+     "en": "COUNTIF"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "=SUMIF(A1:A10,\">50\") adds only values above 50.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which keys put today's date in a cell?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + ;"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + :"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + T"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + D"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + Shift + ; enters the time. =TODAY() gives a date that updates.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What is the result of =LEFT(\"COPA2024\",4)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "COPA"
+    },
+    {
+     "key": "B",
+     "en": "PA20"
+    },
+    {
+     "key": "C",
+     "en": "2024"
+    },
+    {
+     "key": "D",
+     "en": "OPA2"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "LEFT takes characters from the start of the text and RIGHT from the end.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does the small square at the corner of a selected cell do when dragged?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Moves the sheet"
+    },
+    {
+     "key": "B",
+     "en": "Changes the cell size"
+    },
+    {
+     "key": "C",
+     "en": "Copies or continues a series"
+    },
+    {
+     "key": "D",
+     "en": "Deletes the cell data"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is the fill handle. It can continue dates, days and numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "What must you do to show new source data in a PivotTable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Filter it"
+    },
+    {
+     "key": "B",
+     "en": "Refresh it"
+    },
+    {
+     "key": "C",
+     "en": "Sort it"
+    },
+    {
+     "key": "D",
+     "en": "Recolour it"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Right-click the PivotTable and choose Refresh, or use PivotTable Analyze, Refresh.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which feature colours cells by itself when their values meet a rule?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cell Styles"
+    },
+    {
+     "key": "B",
+     "en": "Conditional Formatting"
+    },
+    {
+     "key": "C",
+     "en": "Format Painter"
+    },
+    {
+     "key": "D",
+     "en": "Data Validation"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Use Home, Conditional Formatting.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which feature allows only certain values to be typed in a cell?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sort and Filter"
+    },
+    {
+     "key": "B",
+     "en": "Data Validation"
+    },
+    {
+     "key": "C",
+     "en": "Protect View"
+    },
+    {
+     "key": "D",
+     "en": "Freeze Panes"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It can also show a drop-down list.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which feature keeps the heading row in view while you scroll down?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Group Rows"
+    },
+    {
+     "key": "B",
+     "en": "Split Cells"
+    },
+    {
+     "key": "C",
+     "en": "Freeze Panes"
+    },
+    {
+     "key": "D",
+     "en": "Wrap Text"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Use View, Freeze Panes, Freeze Top Row.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which chart best shows the share of each part in a whole?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Line"
+    },
+    {
+     "key": "B",
+     "en": "Pie"
+    },
+    {
+     "key": "C",
+     "en": "Radar"
+    },
+    {
+     "key": "D",
+     "en": "Scatter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A pie chart shows one data series as slices of 100%.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which malware locks files and asks for money to open them?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keylogger"
+    },
+    {
+     "key": "B",
+     "en": "Ransomware"
+    },
+    {
+     "key": "C",
+     "en": "Spyware"
+    },
+    {
+     "key": "D",
+     "en": "Adware"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Keep a backup away from the computer, so that you do not need to pay.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which malware records the keys a person presses?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ransomware"
+    },
+    {
+     "key": "B",
+     "en": "Adware"
+    },
+    {
+     "key": "C",
+     "en": "Keylogger"
+    },
+    {
+     "key": "D",
+     "en": "Worm"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It can steal passwords and card numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which malware spreads through a network by itself, without a host file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Worm"
+    },
+    {
+     "key": "B",
+     "en": "Trojan horse"
+    },
+    {
+     "key": "C",
+     "en": "Adware"
+    },
+    {
+     "key": "D",
+     "en": "Virus"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A virus needs a host file and a Trojan pretends to be a useful program.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "What does OTP mean in online banking?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Online Transfer Permit"
+    },
+    {
+     "key": "B",
+     "en": "One Time Password"
+    },
+    {
+     "key": "C",
+     "en": "Only Trusted Person"
+    },
+    {
+     "key": "D",
+     "en": "Open Text Protocol"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An OTP works once and for a short time. Never share it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Getting secret information by tricking people, not by breaking software, is called what?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Social engineering"
+    },
+    {
+     "key": "B",
+     "en": "Load balancing"
+    },
+    {
+     "key": "C",
+     "en": "Data mining"
+    },
+    {
+     "key": "D",
+     "en": "Reverse engineering"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Phishing calls and fake emails are common examples.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In public key encryption, which key opens a message locked with your public key?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The sender's password"
+    },
+    {
+     "key": "B",
+     "en": "The sender's public key"
+    },
+    {
+     "key": "C",
+     "en": "Your private key"
+    },
+    {
+     "key": "D",
+     "en": "A session cookie"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The public key can be shared. The private key must stay secret.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act, 2000 deals with identity theft?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66C"
+    },
+    {
+     "key": "B",
+     "en": "Section 66F"
+    },
+    {
+     "key": "C",
+     "en": "Section 43A"
+    },
+    {
+     "key": "D",
+     "en": "Section 67"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Section 66F is cyber terrorism, 67 is obscene material and 43A is failure to protect data.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act deals with cyber terrorism?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66B"
+    },
+    {
+     "key": "B",
+     "en": "Section 66D"
+    },
+    {
+     "key": "C",
+     "en": "Section 66F"
+    },
+    {
+     "key": "D",
+     "en": "Section 65"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The punishment can be imprisonment for life.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Cheating by pretending to be someone else online comes under which section of the IT Act?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 70"
+    },
+    {
+     "key": "B",
+     "en": "Section 67B"
+    },
+    {
+     "key": "C",
+     "en": "Section 66E"
+    },
+    {
+     "key": "D",
+     "en": "Section 66D"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "66D is cheating by personation using a computer. 66E is about privacy.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which agency handles cyber security incidents in India under the IT Act?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SEBI"
+    },
+    {
+     "key": "B",
+     "en": "TRAI"
+    },
+    {
+     "key": "C",
+     "en": "NASSCOM"
+    },
+    {
+     "key": "D",
+     "en": "CERT-In"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "CERT-In is the Indian Computer Emergency Response Team.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "With which tag does a block of PHP code begin?",
+   "options": [
+    {
+     "key": "A",
+     "en": "{php}"
+    },
+    {
+     "key": "B",
+     "en": "<%php"
+    },
+    {
+     "key": "C",
+     "en": "<?php"
+    },
+    {
+     "key": "D",
+     "en": "<php>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The block ends with ?>.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "With which character does every PHP variable name begin?",
+   "options": [
+    {
+     "key": "A",
+     "en": "@"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": "&"
+    },
+    {
+     "key": "D",
+     "en": "$"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Example: $marks = 75;",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which PHP statement shows text on the page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "echo"
+    },
+    {
+     "key": "B",
+     "en": "display"
+    },
+    {
+     "key": "C",
+     "en": "write"
+    },
+    {
+     "key": "D",
+     "en": "printer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Example: echo \"Hello\"; The print statement also works.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What does XML stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "eXecutable Markup Link"
+    },
+    {
+     "key": "B",
+     "en": "eXtensible Markup Language"
+    },
+    {
+     "key": "C",
+     "en": "eXternal Media Language"
+    },
+    {
+     "key": "D",
+     "en": "eXtra Modern Language"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "XML stores and carries data. You make your own tags.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "How many root elements must an XML document have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Exactly one"
+    },
+    {
+     "key": "B",
+     "en": "Any number"
+    },
+    {
+     "key": "C",
+     "en": "At least two"
+    },
+    {
+     "key": "D",
+     "en": "None"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "All other elements sit inside the single root element.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which program changes the whole source code into machine code before it runs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Interpreter"
+    },
+    {
+     "key": "B",
+     "en": "Loader"
+    },
+    {
+     "key": "C",
+     "en": "Debugger"
+    },
+    {
+     "key": "D",
+     "en": "Compiler"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An interpreter translates and runs the code line by line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which of these is a valid variable name in C and Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2marks"
+    },
+    {
+     "key": "B",
+     "en": "total-marks"
+    },
+    {
+     "key": "C",
+     "en": "total marks"
+    },
+    {
+     "key": "D",
+     "en": "total_marks"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A name may use letters, digits and underscore, but cannot start with a digit or have a space or hyphen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which is the state bird of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Paradise flycatcher"
+    },
+    {
+     "key": "B",
+     "en": "Peacock"
+    },
+    {
+     "key": "C",
+     "en": "Sarus crane"
+    },
+    {
+     "key": "D",
+     "en": "Great Indian bustard"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The Indian paradise flycatcher is called Dudhraj in Hindi.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "In which year was Madhya Pradesh formed, with Bhopal as its capital?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1947"
+    },
+    {
+     "key": "B",
+     "en": "1950"
+    },
+    {
+     "key": "C",
+     "en": "1956"
+    },
+    {
+     "key": "D",
+     "en": "2000"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The state was formed on 1 November 1956. Chhattisgarh was separated on 1 November 2000.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which river starts at Amarkantak and flows west to the Arabian Sea?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narmada"
+    },
+    {
+     "key": "B",
+     "en": "Son"
+    },
+    {
+     "key": "C",
+     "en": "Betwa"
+    },
+    {
+     "key": "D",
+     "en": "Chambal"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Amarkantak is in Anuppur district. The Son also starts near there, but flows towards the Ganga.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which place in Madhya Pradesh has the Great Stupa, a World Heritage Site?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Chanderi"
+    },
+    {
+     "key": "B",
+     "en": "Mandu"
+    },
+    {
+     "key": "C",
+     "en": "Sanchi"
+    },
+    {
+     "key": "D",
+     "en": "Orchha"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Sanchi is in Raisen district. Emperor Ashoka started the stupa.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}

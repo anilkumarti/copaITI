@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
-const PAGES = ['/dashboard', '/leaderboard'];
+const PAGES = ['/dashboard', '/progress', '/leaderboard'];
 const THRESHOLD = 72;
 
-// Pull down at the top of the dashboard or leaderboard to reload its data without a full page refresh.
+// Pull down at the top of Home, Progress or the leaderboard to reload its data without a full page refresh.
 export default function PullToRefresh() {
   const pathname = usePathname();
   const router = useRouter();

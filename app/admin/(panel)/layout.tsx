@@ -1,17 +1,16 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { missingUpdates } from '@/lib/dbUpdates';
+import { serverKeyFingerprint } from '@/lib/serverKey';
+import { getProfile, getSessionUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from '../actions';
 
+export const metadata = { title: { default: 'Admin', template: '%s · COPA ITI Admin' } };
+
 // Every admin page sits behind this check. The database enforces it again on every write.
 export default async function AdminPanelLayout({ children }: { children: ReactNode }) {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const { data: profile } = user
-    ? await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
-    : { data: null };
+  const [user, profile] = await Promise.all([getSessionUser(), getProfile()]);
 
   if (profile?.role !== 'admin') {
     return (
@@ -20,7 +19,7 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
           <span className="brand-mark">CI</span>
           <h1>No admin access</h1>
           <p className="lead">
-            {user?.is_anonymous ? 'Guest sessions cannot open the admin area.' : 'This account is not an admin.'} Ask the site owner to
+            {user?.guest ? 'Guest sessions cannot open the admin area.' : 'This account is not an admin.'} Ask the site owner to
             grant your account the admin role, or sign in with a different account.
           </p>
           <form action={signOutAdmin}>
@@ -33,5 +32,22 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
       </div>
     );
   }
-  return <>{children}</>;
+
+  // The database keeps the fingerprint of this server's key, so it can tell the website from a student calling it directly.
+  const key = serverKeyFingerprint();
+  const [missing] = await Promise.all([
+    missingUpdates(),
+    key ? createClient().rpc('admin_sync_server_key', { p_hash: key }) : null,
+  ]);
+  return (
+    <>
+      {missing.length > 0 && (
+        <div className="notice error" role="alert">
+          The database has not had {missing.length === 1 ? 'an update' : 'updates'} this version of the app needs: <b>{missing.join(', ')}</b>.
+          Run {missing.length === 1 ? 'that file' : 'those files, in order,'} from <code>supabase/migrations</code> in the Supabase SQL editor.
+        </div>
+      )}
+      {children}
+    </>
+  );
 }

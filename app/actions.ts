@@ -4,9 +4,13 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { istDay } from '@/lib/focus';
+import { asLang } from '@/lib/lang';
 import { allow } from '@/lib/ratelimit';
+import { requireUser } from '@/lib/session';
 
 const TOO_MANY = 'Too many attempts. Please wait a few minutes and try again.';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function signOut() {
   const supabase = createClient();
@@ -90,18 +94,14 @@ export async function resetPassword(formData: FormData) {
 export async function updateProfile(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim().slice(0, 60);
   const phoneRaw = String(formData.get('phone') ?? '').trim();
-  const language = formData.get('language') === 'hi' ? 'hi' : 'en';
+  const language = asLang(formData.get('language'));
   const targetDate = String(formData.get('target_date') ?? '') || null;
   if (!name) back('/profile', 'error', 'Name cannot be empty');
   if (phoneRaw && !/^\+?[0-9 ]{7,15}$/.test(phoneRaw)) back('/profile', 'error', 'Phone number should be 7 to 15 digits, with an optional +');
   if (targetDate && !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) back('/profile', 'error', 'Enter a valid exam date');
 
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
-  const { error } = await supabase
+  const user = await requireUser();
+  const { error } = await createClient()
     .from('profiles')
     .update({ display_name: name, phone: phoneRaw || null, language, target_date: targetDate })
     .eq('id', user.id);
@@ -193,12 +193,61 @@ export async function startAttempt(formData: FormData) {
   redirect(`/test/${data}`);
 }
 
-// Starts a practice test made of questions the user last got wrong.
-export async function startMistakesAttempt(formData?: FormData) {
-  const topic = String(formData?.get('topic') ?? '') || null;
-  const { data, error } = await createClient().rpc('start_mistakes_attempt', { p_count: 20, p_topic: topic });
-  if (error || !data) redirect(`/dashboard?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
+// The tests below are built by the database from the student's own work, then opened on the test screen.
+async function open(fn: string, args: Record<string, unknown>, onError: string): Promise<never> {
+  const { data, error } = await createClient().rpc(fn, args);
+  if (error || !data) redirect(`${onError}${onError.includes('?') ? '&' : '?'}error=${encodeURIComponent(error?.message ?? 'Could not start. Try again.')}`);
   redirect(`/test/${data}`);
+}
+const idIn = (formData: FormData | undefined, name: string) => {
+  const v = String(formData?.get(name) ?? '');
+  return UUID.test(v) ? v : null;
+};
+
+// Questions the student got wrong and has not yet got right on two different days.
+export async function startMistakesAttempt(formData?: FormData) {
+  await open('start_mistakes_attempt', { p_count: 20, p_topic: idIn(formData, 'topic') }, '/revise');
+}
+
+// Questions due for revision today, topped up from weak topics.
+export async function startReview() {
+  await open('start_review_attempt', { p_count: 10 }, '/revise');
+}
+
+// Ten questions on one topic at the level that suits the student now.
+export async function startTopicQuiz(formData: FormData) {
+  const topic = idIn(formData, 'topic');
+  if (!topic) redirect('/learn');
+  await open('start_topic_quiz', { p_topic: topic, p_count: 10 }, `/learn/${topic}`);
+}
+
+// Questions written on the facts asked in earlier papers, by topic, by subject or from all of them.
+export async function startPastQuestions(formData: FormData) {
+  await open('start_past_attempt', { p_topic: idIn(formData, 'topic'), p_subject: idIn(formData, 'subject'), p_count: 20 }, '/practice/previous');
+}
+
+// ---- Study plan ----
+// A preset (30, 60 or 90 days) or the student's own date, and the minutes they have each day.
+export async function savePlan(formData: FormData) {
+  const user = await requireUser();
+  const minutes = Number(formData.get('minutes'));
+  const preset = Number(formData.get('preset'));
+  const own = String(formData.get('target_date') ?? '');
+  const inDays = (n: number) => new Date(Date.parse(`${istDay()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  const target = [30, 60, 90].includes(preset) ? inDays(preset) : own;
+  if (![30, 45, 60, 90, 120, 180].includes(minutes)) back('/plan', 'error', 'Choose how long you can study each day');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(target) || target < istDay() || target > inDays(730)) back('/plan', 'error', 'Choose 30, 60 or 90 days, or a date in the next two years');
+  const { error } = await createClient().from('profiles').update({ plan_minutes: minutes, target_date: target, plan_started_on: istDay() }).eq('id', user.id);
+  if (error) back('/plan', 'error', 'Could not save your plan. Try again.');
+  revalidatePath('/dashboard');
+  back('/plan', 'ok', 'Your plan is ready');
+}
+
+export async function stopPlan() {
+  const user = await requireUser();
+  await createClient().from('profiles').update({ plan_minutes: null, plan_started_on: null }).eq('id', user.id);
+  revalidatePath('/dashboard');
+  back('/plan', 'ok', 'Plan removed. Your progress is unchanged.');
 }
 
 export async function setDailyGoal(formData: FormData) {
@@ -219,8 +268,6 @@ export async function startDaily() {
 }
 
 // ---- What am I studying ----
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const istToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
 async function validSubjects(ids: string[]) {
   const supabase = createClient();
@@ -233,36 +280,30 @@ async function validSubjects(ids: string[]) {
 
 // From the daily prompt: save the choice (optionally "keep it, don't ask again").
 export async function saveFocus(ids: string[], keep: boolean) {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false };
+  const user = await requireUser();
   const subjects = await validSubjects(Array.isArray(ids) ? ids.map(String) : []);
-  const patch: Record<string, unknown> = { focus_subjects: subjects, focus_asked_on: istToday() };
+  const patch: Record<string, unknown> = { focus_subjects: subjects, focus_asked_on: istDay() };
   if (subjects.length) patch.focus_mode = keep ? 'keep' : 'ask';
-  const { error } = await supabase.from('profiles').update(patch).eq('id', user.id);
+  const { error } = await createClient().from('profiles').update(patch).eq('id', user.id);
   revalidatePath('/', 'layout');
   return { ok: !error };
 }
 
 // "Skip for today": counts as asked, keeps whatever was chosen before.
 export async function skipFocus() {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false };
-  await supabase.from('profiles').update({ focus_asked_on: istToday() }).eq('id', user.id);
+  const user = await requireUser();
+  await createClient().from('profiles').update({ focus_asked_on: istDay() }).eq('id', user.id);
   revalidatePath('/', 'layout');
   return { ok: true };
 }
 
 // From the profile page.
 export async function updateFocus(formData: FormData) {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
+  const user = await requireUser();
   const subjects = await validSubjects(formData.getAll('subject').map(String));
   if (formData.getAll('subject').length > 3) back('/profile', 'error', 'Pick up to 3 subjects');
   const mode = formData.get('mode') === 'keep' ? 'keep' : 'ask';
-  const { error } = await supabase.from('profiles').update({ focus_subjects: subjects, focus_mode: mode, focus_asked_on: istToday() }).eq('id', user.id);
+  const { error } = await createClient().from('profiles').update({ focus_subjects: subjects, focus_mode: mode, focus_asked_on: istDay() }).eq('id', user.id);
   if (error) back('/profile', 'error', 'Could not save your focus subjects');
   revalidatePath('/', 'layout');
   back('/profile', 'ok', subjects.length ? 'Focus subjects saved' : 'Focus cleared');

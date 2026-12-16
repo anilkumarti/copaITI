@@ -1,0 +1,75 @@
+# New questions on the facts asked in the COPA paper of 1 Oct 2024, shift 1.
+cyber-security/security|3|Users type the right bank address but are silently sent to a fake site. Which attack is this?|Pharming|Phishing|Smishing|Vishing|Pharming changes DNS or the hosts file, so even a correct address opens a fake site.
+networking/internet|3|Which non-profit body, started in 1992, supports open internet standards and the IETF?|ISOC|ISRO|IRCTC|ITU-T|ISOC means Internet Society.
+word-ppt/word|2|Which setting adds empty space above or below a paragraph in Word?|Paragraph spacing|Character spacing|Page margin|Drop cap|Use the Before and After boxes under Spacing, on the Layout tab or in the Paragraph box.
+word-ppt/word|2|Which setting moves the left or right edge of a paragraph inward from the margin?|Indent|Gutter|Leader|Kerning|An indent is the distance of a paragraph from the page margin. It can be changed on the ruler.
+word-ppt/presentations|2|A speaker wants to show only slides 2, 5 and 9 to one audience. Which feature should be used?|Custom Slide Show|Slide Sorter|Slide Master|Outline view|Slide Show, Custom Slide Show lets you save a chosen set of slides.
+word-ppt/presentations|3|What are the two kinds of custom show in PowerPoint?|Basic and hyperlinked|Short and long|Static and animated|Local and online|A basic custom show is a set of slides. A hyperlinked one is opened from a link in the main show.
+mysql/ddl-dml|3|Which rule makes sure that every foreign key value exists in the parent table?|Referential integrity|Data redundancy|Query caching|Table indexing|Referential integrity stops an order from pointing to a customer who does not exist.
+mysql/ddl-dml|2|Which table type in MySQL supports foreign keys?|InnoDB|MyISAM|CSV|MEMORY|InnoDB, the default engine, supports foreign keys and transactions.
+html-css/html|2|How many levels of heading tags does HTML have?|6|4|5|8|They are <h1> to <h6>. <h1> is the largest and <h6> the smallest.
+html-css/html|1|Which tag moves text to the next line without starting a new paragraph?|<br>|<lb>|<hr>|<p>|<br> is an empty tag: it has no closing tag. <hr> draws a line.
+html-css/css|2|Which character separates two declarations in a CSS block?|Semicolon|Full stop|Comma|Colon|In color: red; margin: 0; the semicolon separates declarations. The colon joins a property to its value.
+html-css/css|2|In the CSS rule p { color: blue; }, what is p called?|Selector|Property|Value|Declaration|The selector picks the elements. color is the property and blue is the value.
+cyber-security/it-act|1|What is the full name of the Indian law known as ITA-2000?|Information Technology Act|Internet Trade Act|Indian Telegraph Act|Information Trust Act|The Information Technology Act, 2000 gives legal status to electronic records and covers cybercrime.
+computer-hardware/data-representation-logic-gates|1|About how many bytes are there in one gigabyte?|One billion|One million|One thousand|One trillion|KB is about a thousand, MB a million, GB a billion and TB a trillion bytes.
+cyber-security/security|3|Hackers who work for a government to attack other countries or guard their own are called what?|State-sponsored hackers|Script kiddies|Grey hat hackers|Hacktivists|Governments hire skilled hackers for spying and cyber defence.
+cyber-security/security|2|Which hacker breaks into systems for a political or social cause?|Hacktivist|White hat|Script kiddie|Insider|A hacktivist attacks to spread a message, not mainly for money.
+basic-computer/fundamentals|2|Which file extension is used for photos saved with JPEG compression?|.jpg|.bmp|.docx|.wav|.jpg and .jpeg are the same format. .bmp is usually uncompressed.
+word-ppt/word|3|Which early program was the first word processor to sell widely on microcomputers?|WordStar|Google Docs|MS Word|Open Writer|WordStar came out in 1978, before MS Word in 1983.
+computer-hardware/fundamentals|2|Which series of supercomputers was made by C-DAC in India?|PARAM|CRAY|FUGAKU|SUMMIT|PARAM 8000, in 1991, was India's first supercomputer.
+html-css/html|1|What does the H in HTML and HTTP stand for?|Hyper|High|Host|Home|Both names begin with HyperText.
+networking/osi-tcpip|3|How many hexadecimal digits are there in each group of an IPv6 address?|4|2|8|6|An IPv6 address has eight groups of four digits: 8 × 16 = 128 bits.
+networking/osi-tcpip|3|How are the eight groups of an IPv6 address separated?|By colons|By dots|By hyphens|By commas|An example is 2001:0db8:0:0:0:0:0:1. IPv4 uses dots.
+computer-hardware/output-devices|2|Which unit gives the number of pixels in one inch of a screen?|PPI|PPM|RPM|MHz|PPI is pixels per inch. PPM is pages per minute, for printers.
+computer-hardware/data-representation-logic-gates|1|What is 1 + 1 in binary?|10|11|01|2|1 + 1 is 0 with a carry of 1, written 10.
+word-ppt/word|1|Which alignment does Word use in a new blank document?|Left|Right|Centre|Justify|Text lines up on the left margin until you change it. Ctrl + L brings it back.
+cyber-security/security|2|What does DDoS stand for?|Distributed Denial of Service|Direct Denial of Server|Digital Data on Server|Dynamic Domain of Service|Many computers flood one target together, so real users cannot reach it.
+word-ppt/word|2|Which keys turn All Caps on or off for selected text in Word?|Ctrl + Shift + A|Ctrl + Shift + U|Ctrl + Alt + C|Alt + Shift + A|Ctrl + Shift + A applies All Caps. Shift + F3 cycles between lower case, capitals and upper case.
+cyber-security/security|1|What is sending the same unwanted message to a very large number of people called?|Spamming|Sniffing|Spoofing|Hacking|Spam is bulk unwanted mail. It may carry adverts, fraud or harmful links.
+computer-hardware/input-devices|2|In which place is MICR mostly used?|Bank cheques|Exam answer sheets|Shop barcodes|Railway tickets|Banks read the magnetic ink line at the bottom of cheques. OMR reads answer sheets.
+computer-hardware/input-devices|3|What is the main disadvantage of MICR?|The machines are expensive|It cannot read digits|It is easy to forge|It is very slow|MICR is fast and secure, but readers and magnetic ink printers cost a lot and only a few characters are allowed.
+javascript/basics|1|Which brackets hold the items of a JavaScript array?|Square [ ]|Round ( )|Curly { }|Angle < >|Example: let a = [1, 2, 3]. Curly brackets make an object.
+os-hardware/dos|1|What does DOS stand for?|Disk Operating System|Data Output System|Digital Office Suite|Direct Operating Software|MS-DOS is a single-user operating system driven by typed commands.
+computer-hardware/output-devices|4|Which language describes a page to a printer?|PostScript|JavaScript|VBScript|TypeScript|PostScript (Adobe) and PCL (HP) are page description languages for printers.
+networking/internet|1|Which protocol is made for uploading and downloading files between computers?|FTP|SMTP|IMAP|DNS|FTP means File Transfer Protocol. It uses ports 20 and 21.
+spreadsheets/basic-formulas|1|Which keys move the cursor to cell A1 in Excel?|Ctrl + Home|Ctrl + End|Alt + Home|Shift + Home|Ctrl + End goes to the last used cell.
+spreadsheets/basic-formulas|2|What does =TRIM(A1) do?|Removes extra spaces|Cuts the decimals|Deletes the cell|Joins two texts|TRIM removes spaces at both ends and leaves one space between words.
+word-ppt/presentations|2|Which view shows all slides as small pictures so that they can be reordered?|Slide Sorter|Normal|Notes Page|Reading View|In Slide Sorter view you drag thumbnails to change their order.
+networking/internet|2|In which format should a document be saved to open directly in a web browser as a page?|HTML|XLSX|PSD|MDB|Word can save a document as a web page (.htm or .html).
+javascript/basics|2|Which JavaScript statement chooses one block from many possible values of one variable?|switch|while|break|return|switch compares a value with many case labels. default runs when none match.
+mysql/queries|3|In MS Access, which form shows one record at a time?|Single item form|Datasheet form|Multiple items form|Split form|A multiple items form shows many records, and a split form shows both views together.
+mysql/queries|3|Which MS Access form shows a datasheet and a single record together?|Split form|Modal dialog|Blank form|Navigation form|The two halves of a split form stay matched to the same record.
+networking/osi-tcpip|2|Which OSI layer gives logical addresses and chooses the route for packets?|Network|Session|Physical|Data link|Routers and IP work at the Network layer, the third from the bottom.
+word-ppt/word|2|What does AutoFit Contents do to a Word table?|Fits column width to the text|Fits the table to the page|Fixes all columns at 1 inch|Deletes empty columns|AutoFit Contents changes the columns as text is typed. AutoFit Window fits the table to the page.
+spreadsheets/basic-formulas|3|Which function returns TRUE only if two texts match, including capital letters?|EXACT|FIND|MATCH|SEARCH|=EXACT("Copa","copa") returns FALSE, because the case differs.
+spreadsheets/basic-formulas|2|Which function joins the text of several cells into one?|CONCATENATE|COMBINE|COLLECT|CONNECT|=CONCATENATE(A1," ",B1) joins them with a space. The & sign does the same.
+spreadsheets/basic-formulas|2|When does =AND(A1>5,B1>5) return TRUE?|When both tests are true|When either test is true|When both tests are false|When only A1 is above 5|AND needs every test to be true. OR needs at least one.
+spreadsheets/basic-formulas|3|How do you change the colour of a sheet tab in Excel?|Right-click it, Tab Color|Insert, Sheet Color|Data, Tab Color|View, Sheet Color|Tab Color is also under Home, Format.
+spreadsheets/basic-formulas|2|In =A1&" "&B1, what does the part in quotes add?|A space|A comma|A plus sign|A new line|Text inside quotation marks is added as it is, so " " puts one space between the two values.
+os-hardware/windows|1|Which keys open File Explorer in Windows?|Windows + E|Windows + F|Windows + R|Windows + X|Windows + R opens Run and Windows + X opens the quick link menu.
+computer-hardware/ports-connectors|1|Into which port is a pen drive inserted?|USB|VGA|RJ-45|PS/2|USB means Universal Serial Bus. VGA is for a monitor and RJ-45 for a network cable.
+os-hardware/windows|2|Right-clicking a file shows an option that copies it straight to a pen drive. Which option is it?|Send to|Share with|Open with|Move to|Send to lists removable drives, the desktop and other places.
+os-hardware/linux|3|Where are the header files for C programs kept in Linux?|/usr/include|/etc/init.d|/usr/local|/home/lib|A file such as stdio.h is in /usr/include.
+os-hardware/linux|2|Which Linux folder holds the configuration files of the system?|/etc|/bin|/tmp|/home|/etc has settings, /bin has commands, /home has users' files and /tmp has temporary files.
+word-ppt/word|1|Which keys open a search for a word in a document?|Ctrl + F|Ctrl + A|Ctrl + W|Ctrl + G|Ctrl + F opens the Navigation pane in Word. Ctrl + H opens Replace.
+word-ppt/word|3|In Word, after selecting a picture, which tab has Artistic Effects?|Picture Format|Page Layout|References|Mailings|The tab appears only while a picture is selected. Older versions call it Format.
+word-ppt/word|2|Which Word feature runs a recorded set of commands with one key or click?|Macro|Module|Merge|Marker|Macros are recorded from View, Macros.
+mysql/queries|3|Which Access control shows fixed text that tells the user what a box is for?|Label|Text box|List box|Check box|A label describes another control. A text box holds data.
+networking/devices|2|In which network does every computer act both as client and as server?|Peer-to-peer|Client-server|Mainframe|Point of sale|A peer-to-peer network has no central server. It suits small offices.
+javascript/basics|2|Which JavaScript operator checks only whether two values are equal, after converting their types?|==|=|===|!=|= assigns a value, == compares values and === compares value and type.
+javascript/basics|2|Which loop keeps the start value, condition and step in one line?|for|while|do while|if else|Example: for (let i = 0; i < 5; i++).
+html-css/html|3|Which HTML tag makes a definition (description) list?|<dl>|<ul>|<ol>|<li>|Inside <dl>, <dt> is the term and <dd> is its description.
+cyber-security/security|1|Which program finds and removes harmful software?|Antivirus|Compiler|Spreadsheet|Assembler|Antivirus software needs regular updates to know the newest threats.
+networking/devices|3|Which device can work both as a bridge and as a router?|Brouter|Repeater|Hub|Modem|A brouter routes the protocols it knows and bridges the others.
+networking/osi-tcpip|2|At which OSI layer does a bridge work?|Data link|Transport|Network|Session|A bridge uses MAC addresses, which belong to the Data link layer.
+networking/devices|2|Which device sends packets from one network to another by reading IP addresses?|Router|Hub|Repeater|Bridge|A router works at the Network layer. A hub only repeats signals.
+general-knowledge/mp-history|2|The Dhrupad Kendra, which teaches the dhrupad style of singing, is in which city?|Bhopal|Gwalior|Satna|Jabalpur|Dhrupad is one of the oldest styles of Hindustani classical singing.
+general-knowledge/india|1|On which date is World Hindi Day celebrated?|10 January|14 September|21 February|5 June|14 September is Hindi Diwas in India, and 21 February is International Mother Language Day.
+general-knowledge/india|2|Where is the National War Memorial of India?|New Delhi|Mumbai|Kolkata|Pune|It opened on 25 February 2019 near India Gate.
+general-knowledge/india|2|In which year did Prithviraj Chauhan defeat Muhammad Ghori in the First Battle of Tarain?|1191|1192|1206|1175|Ghori won the Second Battle of Tarain in 1192.
+maths-science/science|1|The melting point of a substance is which kind of property?|Physical|Chemical|Nuclear|Biological|Melting changes the state, not the substance, so it is a physical property.
+maths-science/science|2|What does DDR stand for in DDR4 RAM?|Double Data Rate|Dual Disk Reader|Direct Data Route|Digital Data RAM|DDR memory moves data twice in each clock cycle.
+maths-science/arithmetic|2|The ages of three brothers add up to 63 years, and each is 4 years older than the next. How old is the youngest?|17 years|19 years|21 years|15 years|x + (x + 4) + (x + 8) = 63, so 3x = 51 and x = 17.
+reasoning/series|3|Find the next number: 7, 32, 157, 782, ?|3907|3910|3127|3857|Each number is five times the previous one minus 3: 782 × 5 − 3 = 3907.
+reasoning/logic|2|Japan is to Tokyo as Nepal is to what?|Kathmandu|Pokhara|Thimphu|Dhaka|The second word is the capital. Thimphu is the capital of Bhutan and Dhaka of Bangladesh.

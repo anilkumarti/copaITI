@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1>We could not find that page</h1>
       <p className="muted">The link may be old or mistyped.</p>
       <div className="state-actions">
-        <Link href="/dashboard" className="btn">Go to dashboard</Link>
+        <Link href="/dashboard" className="btn">Go to Home</Link>
         <Link href="/practice" className="btn secondary">Browse practice</Link>
       </div>
     </div>
