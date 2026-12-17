@@ -8,7 +8,7 @@ const PUBLIC_PREFIXES = ['/login', '/signup', '/forgot-password', '/admin/login'
 // Refreshes the Supabase session on each request and keeps signed-out users on /login.
 // getClaims() checks the token's signature here instead of asking the sign-in server on every request.
 // It only decides where to send people: every query is checked again by the database.
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -17,7 +17,7 @@ export function createClient() {
             const store = await cookies();
             cookiesToSet.forEach(({ name, value, options }) => store.set(name, value, options));
           } catch {
-            // Called from a Server Component: the middleware refreshes the session instead.
+            // Called from a Server Component: proxy.ts refreshes the session instead.
           }
         },
       },

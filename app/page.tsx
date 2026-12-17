@@ -25,7 +25,7 @@ const HELPS = [
   ['Every answer explained', 'See why the right option is right and where you went wrong.'],
 ];
 
-// The public home page. Signed-in students are sent to their own home by the middleware.
+// The public home page. Signed-in students are sent to their own home by proxy.ts.
 export default function HomePage() {
   return (
     <div className="landing">

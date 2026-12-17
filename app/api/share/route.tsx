@@ -1,7 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
-
 const clamp = (v: string | null, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
 
 // A public score card image. It only carries the numbers in the link: no name, no account details.
