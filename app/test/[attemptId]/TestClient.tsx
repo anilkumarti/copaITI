@@ -495,7 +495,7 @@ export default function TestClient(props: Props) {
               <div className="cbt-qhead">
                 <span className="qno">Question {index + 1}</span>
                 <span className="marks">
-                  Marks for correct: <b>+{q.marks}</b>
+                  {q.marks > 0 ? <>Marks for correct: <b>+{q.marks}</b></> : <b>Not scored</b>}
                   {negativeOn && <> · Negative: <b>−{q.negative}</b></>}
                 </span>
               </div>

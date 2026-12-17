@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { startMistakesAttempt, startReview } from '@/app/actions';
+import { retryWrong, startMistakesAttempt, startReview } from '@/app/actions';
 import Celebrate from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import LangSwitch from '@/components/LangSwitch';
@@ -11,6 +11,7 @@ import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { approvedHindi, asLang, Bi } from '@/lib/lang';
 import { mockHeadline, summariseMocks, type Mock } from '@/lib/mocks';
+import { ANSWER_BADGE, languageNote, paperLabel, sourceLink, type OfficialInfo } from '@/lib/official';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import ExplainMistake from './ExplainMistake';
@@ -52,14 +53,14 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at, purpose, batch, papers(title), topics(name_en), subjects(name_en)')
+    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at, purpose, batch, papers(title, exam_ref), topics(name_en), subjects(name_en)')
     .eq('id', attemptId)
     .maybeSingle();
   if (!attempt) notFound();
   if (attempt.status !== 'submitted') redirect(`/test/${attempt.id}`);
   const isMock = attempt.track === 'full';
 
-  const [result, aiPos, places, answers, stars, daily, mockData, profile] = await Promise.all([
+  const [result, aiPos, places, answers, stars, daily, mockData, profile, official] = await Promise.all([
     supabase.rpc('get_result', { p_attempt: attempt.id }),
     supabase.rpc('ai_attempt_positions', { p_attempt: attempt.id }),
     supabase.from('attempt_questions').select('position, topic_id, subjects(name_en, track), question_versions(question_id, hi_status)').eq('attempt_id', attempt.id),
@@ -68,12 +69,15 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
     attempt.daily_day ? supabase.rpc('daily_status') : null,
     isMock ? supabase.rpc('my_mocks', { p_limit: 12 }) : null,
     getProfile(),
+    supabase.rpc('attempt_official_info', { p_attempt: attempt.id }),
   ]);
   if (result.error) throw new Error(result.error.message);
 
   const items = (result.data ?? []) as Row[];
   const aiSet = new Set((aiPos.data ?? []) as number[]);
   const placeOf = new Map(((places.data ?? []) as unknown as Place[]).map((p) => [p.position, p]));
+  const realOf = new Map(((official.data ?? []) as OfficialInfo[]).map((o) => [o.question_no, o]));
+  const notScored = (no: number) => { const o = realOf.get(no); return !!o && (o.cancelled || o.answer_status === 'unverified'); };
   const answerOf = new Map(((answers.data ?? []) as Answer[]).map((a) => [a.question_version_id, a]));
   const starred = new Set(((stars?.data ?? []) as { question_id: string }[]).map((r) => r.question_id));
   const streak = (daily?.data as { streak?: number } | null)?.streak ?? 0;
@@ -92,11 +96,16 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   });
   const speechLabels = items.map((r) => `Question ${r.question_no}`);
 
-  // A full mock is reported by section and subject, like a marks sheet.
+  const isReal = attempt.purpose === 'official';
+  const examRef = (attempt.papers as unknown as { exam_ref: string | null } | null)?.exam_ref ?? null;
+  const unscored = items.filter((r) => notScored(r.question_no)).length;
+
+  // A full mock and an original paper are reported by section and subject, like a marks sheet.
   type Line = { name: string; track: string; total: number; correct: number; wrong: number; ms: number; timed: number };
   const lines = new Map<string, Line>();
-  if (isMock) {
+  if (isMock || isReal) {
     for (const r of items) {
+      if (notScored(r.question_no)) continue;
       const s = placeOf.get(r.question_no)?.subjects;
       if (!s) continue;
       const l = lines.get(s.name_en) ?? { name: s.name_en, track: s.track, total: 0, correct: 0, wrong: 0, ms: 0, timed: 0 };
@@ -141,7 +150,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const missed = new Map<string, { id: string; name: string; n: number; wrong: number }>();
   for (const r of items) {
     const id = placeOf.get(r.question_no)?.topic_id;
-    if (r.is_correct || !id) continue;
+    if (r.is_correct || !id || notScored(r.question_no)) continue;
     const cur = missed.get(id) ?? { id, name: r.topic_name_en, n: 0, wrong: 0 };
     cur.n += 1;
     if (r.selected_key) cur.wrong += 1;
@@ -179,7 +188,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           <h1>{title}</h1>
           <div className="sub"><span className={`badge ${attempt.mode === 'exam' ? 'exam' : 'practice'}`}>{attempt.mode === 'exam' ? 'Timed exam' : 'Practice'}</span></div>
         </div>
-        <Link href="/practice" className="btn secondary">Practise again</Link>
+        <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>
       </div>
 
       <div className="grid">
@@ -191,12 +200,14 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         <div className="card stat"><div className="label">Time taken</div><div className="value">{minutes}</div></div>
       </div>
 
-      {isMock && (
+      {unscored > 0 && <div className="notice info">{unscored} {unscored === 1 ? 'question is' : 'questions are'} not in the score, because the board cancelled {unscored === 1 ? 'it' : 'them'} or the answer could not be verified. {unscored === 1 ? 'It is' : 'They are'} marked in the review.</div>}
+
+      {(isMock || isReal) && sections.some((s) => s.subjects.length > 0) && (
         <div className="card">
           <div className="card-head"><h2>Marks by section</h2><span className="hint">Weakest subject first. You have about 72 s a question.</span></div>
           <table>
             <thead><tr><th>Subject</th><th>Marks</th><th>Wrong</th><th>Blank</th><th>Time each</th></tr></thead>
-            {sections.map((s) => (
+            {sections.filter((s) => s.subjects.length > 0).map((s) => (
               <tbody key={s.name}>
                 <tr style={{ fontWeight: 700 }}><td data-label="Section">{s.name}</td>{lineCells(s.sum)}</tr>
                 {s.subjects.map((l) => <tr key={l.name}><td data-label="Subject">{l.name}</td>{lineCells(l)}</tr>)}
@@ -205,7 +216,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           </table>
           {attempt.unattempted > 0 && <p className="muted">You left {attempt.unattempted} blank. The real exam has no negative marking, so answer every question, even if you must guess.</p>}
           {mocks && <p style={{ marginBottom: 8 }}><b>{mockHeadline(mocks)}</b>{mocks.average !== null ? ' out of 100.' : mocks.scores.length === 1 ? ' out of 100. One test can be luck, so take a second one to see a real average.' : '. This one does not count yet, because fewer than 50 questions were answered.'} <Link href="/progress">See your progress</Link></p>}
-          <MockNote />
+          {isMock && <MockNote />}
         </div>
       )}
 
@@ -221,7 +232,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         </div>
         <div className="next-actions">
           {attempt.incorrect > 0 && (
-            <form action={startMistakesAttempt}>
+            <form action={isReal ? retryWrong : startMistakesAttempt}>
+              <input type="hidden" name="attempt" value={attempt.id} />
               <SubmitButton className="btn light" pendingText="Starting…">Retry my mistakes</SubmitButton>
             </form>
           )}
@@ -249,7 +261,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
       {goodScore ? <>{shareEl}{reviseEl}</> : <>{reviseEl}{shareEl}</>}
 
       {attempt.incorrect > 0 && (
-        <form action={startMistakesAttempt} className="sticky-retry">
+        <form action={isReal ? retryWrong : startMistakesAttempt} className="sticky-retry">
+          <input type="hidden" name="attempt" value={attempt.id} />
           <SubmitButton className="btn" pendingText="Starting…">Retry {attempt.incorrect} {attempt.incorrect === 1 ? 'mistake' : 'mistakes'}</SubmitButton>
         </form>
       )}
@@ -264,8 +277,10 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
             const questionId = place?.question_versions?.question_id;
             const hi = hindiOf.get(r.question_no);
             const confidence = r.selected_key ? answerOf.get(r.question_version_id)?.confidence : null;
-            const state = r.selected_key === null ? 'none' : r.is_correct ? 'right' : 'wrong';
-            const label = state === 'right' ? 'Correct' : state === 'wrong' ? 'Incorrect' : 'Not answered';
+            const real = realOf.get(r.question_no);
+            const free = notScored(r.question_no);
+            const state = r.selected_key === null || free ? 'none' : r.is_correct ? 'right' : 'wrong';
+            const label = free ? 'Not scored' : state === 'right' ? 'Correct' : state === 'wrong' ? 'Incorrect' : 'Not answered';
             const badge = state === 'right' ? 'ok' : state === 'wrong' ? 'bad' : 'neutral';
             return (
               <div className={`review ${state}`} key={r.question_no} data-ra={idx}>
@@ -273,6 +288,15 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
                   <span>Question {r.question_no} · {r.topic_name_en}{aiSet.has(r.question_no) && <> <span className="badge neutral">AI-written</span></>}</span>
                   <span>{confidence && confidence !== 'sure' && <span className="badge neutral">{CONFIDENCE[confidence]}</span>} <span className={`badge ${badge}`}>{label}</span></span>
                 </div>
+                {real && (
+                  <div className="pyq-line">
+                    <span className="badge exam">PYQ {real.exam_year}</span>
+                    <span>{paperLabel(real)} · Q{real.pyq_no}</span>
+                    {real.cancelled ? <span className="badge bad">Cancelled by the board</span> : <span className={`badge ${ANSWER_BADGE[real.answer_status].cls}`}>{ANSWER_BADGE[real.answer_status].label}</span>}
+                    <span className="muted">{languageNote(real.original_language, real.translated)}</span>
+                    <a href={sourceLink(real)} target="_blank" rel="noreferrer">Source</a>
+                  </div>
+                )}
                 <p style={{ fontSize: '1rem', color: 'var(--text)' }}><Bi en={r.stem_en} hi={hi?.stem} lang={language} /></p>
                 <ul>
                   {r.options.map((o) => {

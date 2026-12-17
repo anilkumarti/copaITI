@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { startBatchAttempt } from '@/app/actions';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDate, formatDateTime } from '@/lib/format';
@@ -19,7 +19,12 @@ export default async function PaperPage(
   const params = await props.params;
   const supabase = createClient();
   const [paper] = await loadPapers(supabase, { paperId: params.paperId });
-  if (!paper) notFound();
+  if (!paper) {
+    // Original papers have their own page, with the source and the official order.
+    const { data: real } = await supabase.from('papers').select('exam_ref').eq('id', params.paperId).not('exam_ref', 'is', null).maybeSingle();
+    if (real) redirect(`/practice/pyq/${real.exam_ref}`);
+    notFound();
+  }
 
   const { data: first } = await supabase
     .from('questions')
@@ -36,7 +41,7 @@ export default async function PaperPage(
         <div>
           <div className="muted" style={{ fontSize: '0.85rem', marginBottom: 4 }}>
             <Link href="/practice">Practice</Link>
-            {paper.past ? <> / <Link href="/practice/previous">Previous years</Link></> : first?.subject_id && <> / <Link href={`/practice/${first.subject_id}`}>{subject?.name_en ?? 'Subject'}</Link></>}
+            {paper.past ? <> / <Link href="/practice/previous">Based on past papers</Link></> : first?.subject_id && <> / <Link href={`/practice/${first.subject_id}`}>{subject?.name_en ?? 'Subject'}</Link></>}
           </div>
           <h1>{paper.title}</h1>
           <div className="muted" style={{ marginTop: 4 }}>

@@ -147,7 +147,7 @@ export async function savePaperDetails(formData: FormData) {
   const shift = String(formData.get('shift') ?? '').trim().slice(0, 60);
   if (!title || title.length > 160) go('error', 'The title needs 1 to 160 characters');
   if (past && !(Number.isInteger(year) && year >= 1990 && year <= 2100)) go('error', 'Enter the year of the real paper');
-  const { error } = await createClient().from('papers').update({ title, kind: past ? 'previous_year' : 'practice', exam_year: past ? year : null, exam_shift: past ? shift || null : null }).eq('id', id);
+  const { error } = await createClient().from('papers').update({ title, kind: past ? 'previous_year' : 'practice', exam_year: past ? year : null, exam_shift: past ? shift || null : null }).eq('id', id).neq('kind', 'official');
   if (error) go('error', clean(error.message));
   revalidatePath('/admin');
   go('ok', 'Paper details saved');

@@ -5,7 +5,7 @@ import { formatDateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import { savePaperDetails } from '../../../contentActions';
 
-type Q = { id: string; withdrawn: boolean; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
+type Q = { id: string; withdrawn: boolean; pyq_no: number | null; answer_status: string | null; cancelled: boolean; current_version_id: string | null; topics: { name_en: string; subjects: { name_en: string } | null } | null };
 type V = { id: string; stem_en: string; options: { key: string; en: string }[] };
 type K = { question_version_id: string; correct_key: string; explanation_en: string | null };
 
@@ -16,16 +16,16 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
   const supabase = createClient();
   const { data: paper } = await supabase
     .from('papers')
-    .select('id, title, status, question_count, created_at, kind, exam_year, exam_shift')
+    .select('id, title, status, question_count, created_at, kind, exam_year, exam_shift, exam_ref')
     .eq('id', params.id)
     .maybeSingle();
   if (!paper) notFound();
 
   const { data: qs } = await supabase
     .from('questions')
-    .select('id, withdrawn, current_version_id, topics(name_en, subjects(name_en))')
+    .select('id, withdrawn, current_version_id, pyq_no, answer_status, cancelled, topics(name_en, subjects(name_en))')
     .eq('paper_id', paper.id)
-    .order('created_at');
+    .order('pyq_no').order('created_at');
   const rows = (qs ?? []) as unknown as Q[];
   const vids = rows.map((r) => r.current_version_id).filter(Boolean) as string[];
 
@@ -50,7 +50,7 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
 
       {sp.ok && <div className="notice ok">{sp.ok}</div>}
       {sp.error && <div className="notice error">{sp.error}</div>}
-      <details className="card">
+      {paper.kind === 'official' ? <div className="notice info">Original paper. Its source, date and answer checks are under <Link href="/admin/pyq">PYQ papers</Link>.</div> : <details className="card">
         <summary><b>Paper details</b> <span className="muted">{paper.kind === 'previous_year' ? `Based on the ${paper.exam_year} paper` : 'Practice paper'}</span></summary>
         <form action={savePaperDetails} style={{ marginTop: 12 }}>
           <input type="hidden" name="id" value={paper.id} />
@@ -62,7 +62,7 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
           </div>
           <SubmitButton className="btn" pendingText="Saving…">Save details</SubmitButton>
         </form>
-      </details>
+      </details>}
 
       {rows.map((r, i) => {
         const v = r.current_version_id ? versionOf.get(r.current_version_id) : undefined;
@@ -70,7 +70,7 @@ export default async function PaperDetail(props: { params: Promise<{ id: string 
         return (
           <div key={r.id} className="card" style={{ marginBottom: 12 }}>
             <div className="muted" style={{ fontSize: '0.85rem' }}>
-              Question {i + 1}{r.topics ? ` · ${r.topics.subjects?.name_en ?? ''} / ${r.topics.name_en}` : ''}{r.withdrawn && <> · <b>Withdrawn</b></>} · <Link href={`/admin/questions/${r.id}`}>Edit</Link>
+              Question {r.pyq_no ?? i + 1}{r.answer_status && ` · ${r.answer_status} answer`}{r.cancelled && ' · cancelled by the board'}{r.topics ? ` · ${r.topics.subjects?.name_en ?? ''} / ${r.topics.name_en}` : ''}{r.withdrawn && <> · <b>Withdrawn</b></>} · <Link href={`/admin/questions/${r.id}`}>Edit</Link>
             </div>
             <p style={{ fontWeight: 600 }}>{v?.stem_en}</p>
             {v?.options.map((o) => (

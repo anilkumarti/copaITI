@@ -63,6 +63,7 @@ export function readSheet(raw: string): SheetRows {
   const bad = (headerError: string): SheetRows => ({ rows: [], rejected: [], headerError });
   if (rows.length < 2) return bad('Paste the header row and at least one question row.');
   const header = rows[0].map(canon);
+  if (header.includes('question_id') && header.includes('exam_year')) return bad('This tab holds previous-year questions. Import it from Admin, PYQ papers, so they keep their source.');
   const col = (name: string) => header.indexOf(name);
   const missing = ['question', 'A', 'B', 'correct'].filter((c) => col(c) < 0);
   if (missing.length) return bad(`Missing column${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}. The header row needs: ${SHEET_COLUMNS.slice(1, 13).join(', ')}.`);

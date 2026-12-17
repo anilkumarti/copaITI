@@ -34,6 +34,15 @@ The product plan lives in a Claude Doc: "MP ITI TO COPA Prep Platform - Product 
 - `content/past-papers` holds one question per line. Run `node content/past-papers/build.mjs` to check them and build the question banks. Hindi drafts are in `content/hindi`.
 - Admins can also import from a Google Sheet at `/admin/sheets`, check Hindi at `/admin/hindi` and edit cards at `/admin/flashcards`.
 
+### Previous Year Questions
+
+Two things are kept apart on purpose:
+
+- **Original papers** (`papers.kind = 'official'`, Practice > Previous Year Questions): real questions with their source. `exam_papers` holds one source record per shift and `exam_paper_keys` the official answer letters, for the 12 COPA shifts MPESB has published (2016, 2022, 2024). The question text is not in this repository.
+- **Based on past papers** (`papers.kind = 'previous_year'`): new questions on the same facts. Never import these as originals.
+
+Admins add the original text under `/admin/pyq`: "Copy rows to fill" gives a `PYQ` sheet tab with everything except the questions, and the tab, a CSV or JSON can then be imported. Each answer is checked against the official key, and a question number is never added twice. Cancelled questions and unverified answers are shown but not scored, and other tests never use them. Check that you may republish the board's text before you publish it.
+
 ## Before a release
 
 Run new migrations in the database first, then push the app. Check with:

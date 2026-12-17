@@ -8,7 +8,7 @@ import { loadPapers } from '@/lib/papers';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 
-export const metadata = { title: 'Previous years' };
+export const metadata = { title: 'Based on past papers' };
 
 // Questions written on the facts asked in past papers: by paper (year and shift) or by topic.
 export default async function PreviousYearsPage(props: { searchParams: Promise<{ error?: string }> }) {
@@ -27,9 +27,9 @@ export default async function PreviousYearsPage(props: { searchParams: Promise<{
     <>
       <div className="page-head">
         <div>
-          <div className="crumbs"><Link href="/practice">Practice</Link> › Previous years</div>
-          <h1>Previous years</h1>
-          <div className="sub">New questions on the same facts the real COPA papers asked. They are not copies of the official papers.</div>
+          <div className="crumbs"><Link href="/practice">Practice</Link> › Based on past papers</div>
+          <h1>Based on past papers</h1>
+          <div className="sub">New questions on the same facts the real COPA papers asked. They are not the original questions: those are under <Link href="/practice/pyq">Previous Year Questions</Link>.</div>
         </div>
       </div>
       {error && <div className="notice error" role="alert">{error}</div>}

@@ -1486,3 +1486,18 @@ main:focus { outline: none; }
 .cbt-modal table tr { display: flex; justify-content: space-between; padding: 0; border: 0; border-bottom: 1px solid var(--border); background: none; box-shadow: none; margin: 0; border-radius: 0; }
 .cbt-modal table td { padding: 9px 0; border: 0; }
 .cbt-head .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---- original previous-year papers */
+.pyq-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.86rem; margin: 0 0 8px; }
+.pyq-years { display: flex; flex-wrap: wrap; gap: 8px 18px; border: 0; margin: 0; padding: 0; }
+.pyq-years legend { float: left; margin-right: 14px; padding: 0; font-weight: 600; font-size: 0.86rem; color: var(--muted); }
+.pyq-years .check { min-height: 32px; }
+.pyq-filter { display: grid; gap: 14px; }
+.pyq-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.pyq-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pyq-facts { display: grid; gap: 8px; margin: 0; }
+.pyq-facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.pyq-facts dt { color: var(--muted); font-size: 0.88rem; }
+.pyq-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pyq-admin td small { display: block; color: var(--muted); }
+@media (max-width: 560px) { .pyq-facts > div { grid-template-columns: 1fr; gap: 2px; } }

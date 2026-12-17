@@ -51,7 +51,8 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
       <MockNote />
 
       <div className="tool-grid">
-        <Link href="/practice/previous" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous years</b><span className="muted">Facts the 2024 papers asked, by shift or topic</span></Link>
+        <Link href="/practice/pyq" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous Year Questions</b><span className="muted">The real COPA papers, by year, shift, subject or topic</span></Link>
+        <Link href="/practice/previous" className="card tool-card"><Icon name="compass" size={22} /><b>Based on past papers</b><span className="muted">New questions on the facts the 2024 papers asked</span></Link>
         <Link href="/revise" className="card tool-card"><Icon name="repeat" size={22} /><b>Your mistakes</b><span className="muted">Questions you got wrong, when they are due</span></Link>
       </div>
 

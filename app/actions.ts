@@ -226,6 +226,30 @@ export async function startPastQuestions(formData: FormData) {
   await open('start_past_attempt', { p_topic: idIn(formData, 'topic'), p_subject: idIn(formData, 'subject'), p_count: 20 }, '/practice/previous');
 }
 
+// ---- Original previous-year papers ----
+const REF = /^[a-z0-9-]{3,60}$/;
+export async function startOfficialPaper(formData: FormData) {
+  const ref = String(formData.get('ref') ?? '');
+  if (!REF.test(ref)) redirect('/practice/pyq');
+  await open('start_official_paper', { p_ref: ref, p_timed: formData.get('mode') === 'exam' }, `/practice/pyq/${ref}`);
+}
+
+// Untimed practice from any mix of years, papers, subject and topic.
+export async function startOfficialMix(formData: FormData) {
+  const years = formData.getAll('year').map(Number).filter((y) => Number.isInteger(y) && y > 1989 && y < 2101);
+  const ref = String(formData.get('ref') ?? '');
+  await open('start_official_mix', {
+    p_years: years.length ? years : null, p_refs: REF.test(ref) ? [ref] : null,
+    p_subject: idIn(formData, 'subject'), p_topic: idIn(formData, 'topic'), p_count: Number(formData.get('count')) || 20,
+  }, '/practice/pyq');
+}
+
+export async function retryWrong(formData: FormData) {
+  const id = idIn(formData, 'attempt');
+  if (!id) redirect('/progress');
+  await open('start_retry_wrong', { p_attempt: id }, '/practice/pyq');
+}
+
 // ---- Study plan ----
 // A preset (30, 60 or 90 days) or the student's own date, and the minutes they have each day.
 export async function savePlan(formData: FormData) {
