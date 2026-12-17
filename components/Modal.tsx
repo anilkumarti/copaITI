@@ -15,6 +15,8 @@ export default function Modal({
   children,
   size = 'md',
   footer,
+  headerAction,
+  className = '',
 }: {
   open: boolean;
   onClose: () => void;
@@ -22,6 +24,8 @@ export default function Modal({
   children: ReactNode;
   size?: 'sm' | 'md' | 'lg';
   footer?: ReactNode;
+  headerAction?: ReactNode; // sits beside the X
+  className?: string; // on the backdrop
 }) {
   const [mounted, setMounted] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -74,7 +78,7 @@ export default function Modal({
   if (!mounted || !open) return null;
   return createPortal(
     <div
-      className="modal-backdrop"
+      className={`modal-backdrop ${className}`}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -82,6 +86,7 @@ export default function Modal({
       <div ref={panel} className={`modal-panel modal-${size}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <div className="modal-head">
           <h2 id={titleId}>{title}</h2>
+          {headerAction}
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close" data-autofocus>
             ×
           </button>

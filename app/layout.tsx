@@ -5,8 +5,10 @@ import SiteHeader from '@/components/SiteHeader';
 import PwaRegister from '@/components/PwaRegister';
 import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
+import DailyPopup from '@/components/DailyPopup';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { istDay } from '@/lib/focus';
+import { asLang } from '@/lib/lang';
 import { getProfile, getSessionUser, nameOf } from '@/lib/session';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
@@ -51,6 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {account && <ReminderWatcher />}
         <PullToRefresh />
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
+        {user && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} />
       </body>

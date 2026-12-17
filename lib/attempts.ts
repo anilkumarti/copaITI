@@ -18,6 +18,7 @@ export function attemptTitle(a: AttemptKind): string {
   if (a.daily_day) return 'Daily challenge';
   if (a.purpose === 'review') return "Today's revision";
   if (a.purpose === 'mistakes') return a.topic ? `Mistakes: ${a.topic}` : 'Mistakes';
+  if (a.purpose === 'bonus') return 'Bonus question';
   if (a.purpose === 'saved') return 'Saved questions';
   if (a.purpose === 'past') return `Based on past papers${a.topic ?? a.subject ? `: ${a.topic ?? a.subject}` : ''}`;
   if (a.purpose === 'official') return a.paper ? `PYQ: ${a.paper}` : `Previous year questions${a.topic ?? a.subject ? `: ${a.topic ?? a.subject}` : ''}`;

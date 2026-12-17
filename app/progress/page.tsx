@@ -111,6 +111,7 @@ async function Tests({ all }: { all: boolean }) {
   const { data } = await createClient()
     .from('attempts')
     .select('id, mode, track, status, purpose, batch, daily_day, score, max_score, started_at, submitted_at, papers(title), topics(name_en), subjects(name_en)')
+    .or('purpose.is.null,purpose.neq.bonus') // one-question popups would bury the real tests
     .order('started_at', { ascending: false })
     .limit(all ? 300 : PER_PAGE + 1);
   const rows = (data ?? []) as unknown as Test[];

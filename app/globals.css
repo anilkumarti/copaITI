@@ -1509,3 +1509,26 @@ main:focus { outline: none; }
 .topbar.admin .nav-link { flex: none; white-space: nowrap; }
 .topbar.admin .brand, .topbar.admin .signout { flex: none; white-space: nowrap; }
 @media (max-width: 1500px) { .topbar.admin .brand-text { display: none; } .topbar.admin .nav-link { padding: 7px 9px; font-size: 0.88rem; } }
+
+/* ---- daily question popup */
+.dp-blur { background: rgba(15, 23, 42, 0.4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.dp-off { margin-left: auto; border: 0; background: none; padding: 8px 4px; min-height: 40px; font: inherit; font-size: 0.85rem; color: var(--muted); text-align: right; cursor: pointer; }
+.dp-off:hover { color: var(--text); text-decoration: underline; }
+.dp { outline: none; }
+.dp-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+.dp-meta b { color: var(--brand); }
+.dp-stem { font-size: 1.08rem; font-weight: 600; line-height: 1.5; margin-bottom: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp-options { display: grid; gap: 8px; }
+.dp-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 14px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; }
+.dp-opt > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dp-opt > i { font-style: normal; font-size: 0.8rem; font-weight: 700; }
+.dp-opt:hover:not(:disabled) { border-color: var(--brand-600); background: #f5f8ff; }
+.dp-opt:disabled { cursor: default; }
+.dp-opt.picked { border-color: var(--brand-600); background: #e8f0ff; }
+.dp-opt.right { border-color: #15803d; background: #e7f6ec; } .dp-opt.right > i { color: #166534; }
+.dp-opt.wrong { border-color: #b91c1c; background: #fdeaec; } .dp-opt.wrong > i { color: #991b1b; }
+.dp-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fdf1f2; }
+.dp-feedback.right { background: #eef9f1; }
+.dp-feedback p { margin: 4px 0 0; line-height: 1.5; }
+.dp-done { margin: 12px 0 0; }
+.dp-blur .modal-head h2, .dp-off { white-space: nowrap; }
