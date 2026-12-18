@@ -234,16 +234,18 @@ test('home_data and topic_overview show only the student’s own work', async ()
   const [own] = await t.owner(`select attempted, correct from topic_stats where user_id = $1 and topic_id = $2`, [student.id, net.topic]);
   assert.deepEqual([mine.attempted, mine.correct, mine.available, mine.cards], [own.attempted, own.correct, 30, 2]);
   assert.ok(mine.seen > 0 && mine.seen <= 30);
-  assert.equal(h.board_ready, false);
+  assert.equal(h.board_ready, true, 'this student has finished tests, so rankings are open');
   const [{ e }] = await t.as(await t.user('newcomer'), `select home_data() as e`);
   assert.deepEqual([e.today_answered, e.open_attempt, e.review.scheduled, e.mocks.n, e.topics.every((x) => x.attempted === 0)], [0, null, 0, 0, true]);
 });
 
-test('rankings open once 10 registered students have finished a test in a week', async () => {
+test('rankings open once one registered student has finished a test in a week', async () => {
+  await t.owner(`update attempts set submitted_at = submitted_at - interval '8 days' where submitted_at is not null`);
+  assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, false, 'nothing this week');
   await t.owner(`with u as (insert into auth.users (email, is_anonymous) select 'lb' || g || '@example.test', g > 60 from generate_series(1, 70) g returning id, is_anonymous)
     insert into attempts (user_id, mode, track, status, submitted_at) select id, 'practice', 'trade', 'submitted', now() from u where is_anonymous`);
   assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, false, 'guests do not count');
-  await t.owner(`insert into attempts (user_id, mode, track, status, submitted_at) select id, 'practice', 'trade', 'submitted', now() from auth.users where email like 'lb%' and not is_anonymous`);
+  await t.owner(`insert into attempts (user_id, mode, track, status, submitted_at) select id, 'practice', 'trade', 'submitted', now() from auth.users where email = 'lb1@example.test'`);
   assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, true);
 });
 

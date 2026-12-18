@@ -29,7 +29,7 @@ const study = async (u, n, right, sec, daysAgo = 0) => {
 const compare = async (u, period = 'week') => (await t.as(u, `select my_compare($1) as c`, [period]))[0].c;
 const board = (u, period = 'week') => t.as(u, `select * from leaderboard_public($1)`, [period]);
 
-test('before rankings open, a student sees only their own numbers and the average, with no names', async () => {
+test('a student sees their own numbers and the average, with no names', async () => {
   await study(me, 20, 15, 30);
   await study(guest, 30, 30, 10);
   let c = await compare(me);
@@ -45,8 +45,10 @@ test('before rankings open, a student sees only their own numbers and the averag
   assert.equal(c.top, null, 'with 3 students the top 10% would be one student');
   assert.ok(!JSON.stringify(c).includes('named') && !JSON.stringify(c).includes('Student'));
 
-  assert.deepEqual(await board(me), [], 'no rankings yet');
-  assert.equal((await t.as(me, `select my_rank() as r`))[0].r, null);
+  const early = await board(me);
+  assert.equal(early.length, 3, 'rankings show from the first student');
+  assert.ok(early.every((r) => /^Student [0-9a-f]{4}$/.test(r.name)), 'no names until a student chooses');
+  assert.equal((await t.as(me, `select my_rank() as r`))[0].r.of, 3);
   await assert.rejects(t.as(me, `select * from lb_stats('week')`), /permission denied/);
 });
 
@@ -59,7 +61,7 @@ test('study time counts at most five minutes per question, and only the chosen p
   assert.deepEqual([all.study_min, all.answered, all.days_active, all.per_day], [60, 20, 2, 10]);
 });
 
-test('rankings open at 10 students; names show only when chosen and weak subjects stay private', async () => {
+test('names show only when chosen and weak subjects stay private', async () => {
   for (let i = people.length; i < 9; i++) {
     const u = await t.user(`p${i}`);
     people.push(u);

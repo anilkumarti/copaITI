@@ -50,7 +50,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         </div>
         {chips}
         {isGuest ? <div className="notice info">You are using a guest session. <Link href="/signup">Create a free account</Link> to compare yourself with other students.</div> : compareCard}
-        <div className="card empty">Rankings open when 10 students have finished a test in the same week. Until then you can see your numbers next to the average student above.</div>
+        <div className="card empty">Rankings appear once a student finishes a test this week. Finish a test or the daily challenge to start them.</div>
       </>
     );
   }
