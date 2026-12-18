@@ -42,6 +42,7 @@ test('before rankings open, a student sees only their own numbers and the averag
   c = await compare(me);
   assert.equal(c.students, 3, 'guests are not counted');
   assert.deepEqual(c.avg, { answered: 20, accuracy: 75, study_min: 10, per_day: 20, avg_sec: 37, days_active: 1 });
+  assert.equal(c.top, null, 'with 3 students the top 10% would be one student');
   assert.ok(!JSON.stringify(c).includes('named') && !JSON.stringify(c).includes('Student'));
 
   assert.deepEqual(await board(me), [], 'no rankings yet');
