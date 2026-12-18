@@ -1532,3 +1532,18 @@ main:focus { outline: none; }
 .dp-feedback p { margin: 4px 0 0; line-height: 1.5; }
 .dp-done { margin: 12px 0 0; }
 .dp-blur .modal-head h2, .dp-off { white-space: nowrap; }
+
+/* Leaderboard: how you compare */
+.cmp { display: grid; margin: 4px 0 10px; }
+.cmp-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 1.2fr 1fr; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.cmp.top .cmp-row { grid-template-columns: minmax(0, 1.6fr) 1.2fr 1fr 1fr; }
+.cmp-head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; padding-top: 0; }
+.cmp-label { color: var(--text-2); }
+.cmp-row .badge { margin-left: 6px; font-size: 0.7rem; padding: 1px 7px; }
+@media (max-width: 640px) {
+  .cmp-row { font-size: 0.84rem; gap: 6px; }
+  .cmp-row .badge { display: block; width: fit-content; margin: 3px 0 0; }
+}
+.dash-rank { margin: 10px 0 0; font-size: 0.9rem; }
+#ranking.check { align-items: flex-start; }
+.lb-scroll td { white-space: nowrap; }

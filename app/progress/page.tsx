@@ -96,7 +96,7 @@ async function Practice({ mocksDone }: { mocksDone: number }) {
         </>
       )}
       <Badges list={badges} />
-      {ready === true && <p><Link href="/leaderboard">See this week&apos;s rankings</Link></p>}
+      <p><Link href="/leaderboard">{ready === true ? 'See this week’s rankings' : 'See how you compare with other students'}</Link></p>
     </>
   );
 }

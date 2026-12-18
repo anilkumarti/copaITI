@@ -6,7 +6,12 @@ import { createClient } from '@/lib/supabase/server';
 type Row = {
   rank: number; name: string; answered: number; correct: number; accuracy: number; tests: number; best_pct: number | null; streak: number;
   strongest: string | null; weakest: string | null; avg_sec: number | null; days_active: number; last_active: string | null; is_me: boolean;
+  study_min: number; per_day: number; named: boolean;
 };
+type Nums = { answered: number; accuracy: number | null; study_min: number; per_day: number; avg_sec: number | null; days_active: number };
+type Compare = { students: number; me: Nums | null; avg: Nums | null; top: { answered: number; study_min: number } | null };
+
+const hours = (m: number | null | undefined) => (m == null ? '–' : m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m % 60}m`);
 
 const ago = (iso: string | null) => {
   if (!iso) return '–';
@@ -22,12 +27,30 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
   const supabase = createClient();
   const user = await requireUser();
   const isGuest = user.guest;
-  const { data: ready } = await supabase.rpc('leaderboard_ready');
+  const [{ data: ready }, { data: cmp }] = await Promise.all([
+    supabase.rpc('leaderboard_ready'),
+    supabase.rpc('my_compare', { p_period: period }),
+  ]);
+  const compare = cmp as Compare | null;
+  const chips = (
+    <div className="chips" role="group" aria-label="Period">
+      <Link href="/leaderboard" className={`chip${period === 'week' ? ' on' : ''}`}>This week</Link>
+      <Link href="/leaderboard?period=all" className={`chip${period === 'all' ? ' on' : ''}`}>All time</Link>
+    </div>
+  );
+  const compareCard = !isGuest && <CompareCard c={compare} period={period} />;
   if (!ready) {
     return (
       <>
-        <div className="page-head"><h1>Leaderboard</h1></div>
-        <div className="card empty">Rankings open when 50 students have finished a test in the same week, so a rank means something. Until then, compare yourself with your own past mocks on <Link href="/progress">Progress</Link>.</div>
+        <div className="page-head">
+          <div>
+            <h1>Leaderboard</h1>
+            <div className="sub">How your effort compares with other students. No names are shown.</div>
+          </div>
+        </div>
+        {chips}
+        {isGuest ? <div className="notice info">You are using a guest session. <Link href="/signup">Create a free account</Link> to compare yourself with other students.</div> : compareCard}
+        <div className="card empty">Rankings open when 10 students have finished a test in the same week. Until then you can see your numbers next to the average student above.</div>
       </>
     );
   }
@@ -46,7 +69,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       <div className="page-head">
         <div>
           <h1>Leaderboard</h1>
-          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Real results; emails are never shown.</div>
+          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Names show only for students who chose to show them; others appear as &ldquo;Student&rdquo; and a code.</div>
         </div>
       </div>
 
@@ -54,23 +77,25 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       {!isGuest && (
         <div className="notice info">
           {meRow ? <>You are <b>#{meRow.rank}</b> of {list.length} with {meRow.accuracy}% accuracy over {meRow.answered} questions attempted.</> : <>You are not ranked yet: answer {min}+ questions {period === 'week' ? 'in the last 7 days' : 'in total'}.</>}
+          {meRow && !meRow.named && <> Others see you as <b>{meRow.name}</b>. <Link href="/profile#ranking">Show my name</Link></>}
         </div>
       )}
+
+      {chips}
+      {compareCard}
 
       <div className="grid lb-stats">
         <div className="card stat"><div className="label">Students ranked</div><div className="value">{list.length}</div></div>
         <div className="card stat success"><div className="label">Questions attempted</div><div className="value">{totalAnswered}</div></div>
         <div className="card stat"><div className="label">Average accuracy</div><div className="value">{avgAcc}%</div></div>
+        <div className="card stat"><div className="label">Study time, all students</div><div className="value">{hours(list.reduce((a, r) => a + r.study_min, 0))}</div></div>
         <div className="card stat warn"><div className="label">Most active</div><div className="value" style={{ fontSize: '1.15rem' }}>{mostActive ? `${mostActive.name}` : '–'}</div></div>
       </div>
 
       <div className="card">
-        <div className="chips" role="group" aria-label="Period">
-          <Link href="/leaderboard" className={`chip${period === 'week' ? ' on' : ''}`}>This week</Link>
-          <Link href="/leaderboard?period=all" className={`chip${period === 'all' ? ' on' : ''}`}>All time</Link>
-        </div>
+        <div className="card-head"><h2>Rankings</h2></div>
         {list.length === 0 ? (
-          <div className="empty" style={{ marginTop: 14 }}>No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}.</div>
+          <div className="empty">No one has answered {min}+ questions {period === 'week' ? 'this week' : 'yet'}.</div>
         ) : (
           <>
           <div className="lb-cards">
@@ -86,6 +111,8 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                   <div><b>{r.correct}</b><small>correct</small></div>
                   <div><b>{r.tests}</b><small>tests</small></div>
                   <div><b>{r.best_pct == null ? '–' : `${r.best_pct}%`}</b><small>best test</small></div>
+                  <div><b>{hours(r.study_min)}</b><small>study time</small></div>
+                  <div><b>{r.per_day}</b><small>per active day</small></div>
                   <div><b>{r.days_active}</b><small>active days</small></div>
                   <div><b>{r.streak > 0 ? <span className="streak-inline"><Icon name="flame" size={14} filled /> {r.streak}</span> : '–'}</b><small>streak</small></div>
                 </div>
@@ -102,7 +129,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
           <div className="lb-scroll">
             <table style={{ marginTop: 12 }}>
               <thead>
-                <tr><th>#</th><th>Student</th><th>Accuracy</th><th>Attempted</th><th>Correct</th><th>Tests</th><th>Best test</th><th>Strongest</th><th>Needs work</th><th>Avg time</th><th>Active days</th><th>Streak</th><th>Last active</th></tr>
+                <tr><th>#</th><th>Student</th><th>Accuracy</th><th>Attempted</th><th>Correct</th><th>Tests</th><th>Best test</th><th>Study time</th><th>Per active day</th><th>Strongest</th><th>Needs work</th><th>Avg time</th><th>Active days</th><th>Streak</th><th>Last active</th></tr>
               </thead>
               <tbody>
                 {list.map((r) => (
@@ -114,8 +141,10 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                     <td data-label="Correct">{r.correct}</td>
                     <td data-label="Tests">{r.tests}</td>
                     <td data-label="Best test">{r.best_pct == null ? '–' : `${r.best_pct}%`}</td>
+                    <td data-label="Study time">{hours(r.study_min)}</td>
+                    <td data-label="Per active day">{r.per_day}</td>
                     <td data-label="Strongest">{r.strongest ? <span className="badge ok">{r.strongest}</span> : '–'}</td>
-                    <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : '–'}</td>
+                    <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : r.is_me ? '–' : <span className="muted">Private</span>}</td>
                     <td data-label="Avg time">{r.avg_sec ? `${r.avg_sec}s` : '–'}</td>
                     <td data-label="Active days">{r.days_active}</td>
                     <td data-label="Streak">{r.streak > 0 ? <span className="streak-inline"><Icon name="flame" size={14} filled /> {r.streak}</span> : '–'}</td>
@@ -129,5 +158,43 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         )}
       </div>
     </>
+  );
+}
+
+function CompareCard({ c, period }: { c: Compare | null; period: 'week' | 'all' }) {
+  const me = c?.me ?? null;
+  const avg = c?.avg ?? null;
+  const when = period === 'week' ? 'in the last 7 days' : 'so far';
+  if (!me) {
+    return <div className="card"><div className="card-head"><h2>How you compare</h2></div><p className="muted" style={{ margin: 0 }}>Answer a few questions {period === 'week' ? 'this week' : ''} to see your numbers next to the average student.</p></div>;
+  }
+  const rows: { label: string; you: string; them: string; top?: string; better: number | null }[] = [
+    { label: 'Questions answered', you: `${me.answered}`, them: avg ? `${avg.answered}` : '–', top: c?.top ? `${c.top.answered}` : undefined, better: avg ? me.answered - avg.answered : null },
+    { label: 'Questions per active day', you: `${me.per_day}`, them: avg ? `${avg.per_day}` : '–', better: avg ? me.per_day - avg.per_day : null },
+    { label: 'Accuracy', you: me.accuracy == null ? '–' : `${me.accuracy}%`, them: avg?.accuracy == null ? '–' : `${avg.accuracy}%`, better: avg?.accuracy != null && me.accuracy != null ? me.accuracy - avg.accuracy : null },
+    { label: 'Study time', you: hours(me.study_min), them: avg ? hours(avg.study_min) : '–', top: c?.top ? hours(c.top.study_min) : undefined, better: avg ? me.study_min - avg.study_min : null },
+    { label: 'Days studied', you: `${me.days_active}`, them: avg ? `${avg.days_active}` : '–', better: avg ? me.days_active - avg.days_active : null },
+    { label: 'Time per question', you: me.avg_sec ? `${me.avg_sec}s` : '–', them: avg?.avg_sec ? `${avg.avg_sec}s` : '–', better: null },
+  ];
+  const showTop = !!c?.top;
+  return (
+    <div className="card">
+      <div className="card-head"><h2>How you compare</h2><span className="hint">{c?.students ?? 0} students {when}</span></div>
+      {!avg && <p className="muted" style={{ marginTop: 0 }}>The average appears once 3 or more students have studied {when}.</p>}
+      <div className={`cmp${showTop ? ' top' : ''}`} role="table" aria-label="Your numbers and the average student">
+        <div className="cmp-row cmp-head" role="row">
+          <span role="columnheader"></span><span role="columnheader">You</span><span role="columnheader">Average</span>{showTop && <span role="columnheader">Top 10%</span>}
+        </div>
+        {rows.map((r) => (
+          <div key={r.label} className="cmp-row" role="row">
+            <span role="rowheader" className="cmp-label">{r.label}</span>
+            <span role="cell"><b>{r.you}</b>{r.better !== null && <span className={`badge ${r.better > 0 ? 'ok' : r.better < 0 ? 'open' : 'neutral'}`}>{r.better > 0 ? 'Above' : r.better < 0 ? 'Below' : 'Same'}</span>}</span>
+            <span role="cell">{r.them}</span>
+            {showTop && <span role="cell">{r.top ?? '–'}</span>}
+          </div>
+        ))}
+      </div>
+      <p className="muted" style={{ marginBottom: 0, fontSize: '.85rem' }}>Study time counts time spent on questions, at most 5 minutes per question. Averages never show any single student.</p>
+    </div>
   );
 }

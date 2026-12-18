@@ -13,13 +13,15 @@ import { asLang, Bi, biText, type Lang } from '@/lib/lang';
 import { getHome, pctOf, progressText, type TopicRow } from '@/lib/overview';
 import { LAST_WEEK_PLAN } from '@/lib/plan';
 import { getProfile, nameOf, requireUser } from '@/lib/session';
+import { createClient } from '@/lib/supabase/server';
 
 export const metadata = { title: 'Home' };
 
 export default async function HomePage(props: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await props.searchParams;
   const user = await requireUser();
-  const [home, profile] = await Promise.all([getHome(), getProfile()]);
+  const [home, profile, { data: rankData }] = await Promise.all([getHome(), getProfile(), createClient().rpc('my_rank')]);
+  const rank = rankData as { rank: number; of: number; accuracy: number } | null;
   if (!home) return null;
   const language = asLang(profile?.language);
   const focus = profile?.focus_subjects ?? [];
@@ -52,6 +54,12 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       <div className="card">
         <div className="card-head"><h2>Today</h2><Link href="/plan" className="hint">{plan ? 'See your plan' : 'Make a study plan'}</Link></div>
         <Goal done={home.today_answered} goal={goal} days={home.days} today={home.today} streak={streak} />
+        {!user.guest && (
+          <p className="dash-rank muted">
+            {rank ? <>Your rank this week: <b>#{rank.rank}</b> of {rank.of} · {rank.accuracy}% accuracy. </> : null}
+            <Link href="/leaderboard">{rank ? 'Leaderboard' : 'See how you compare with other students'}</Link>
+          </p>
+        )}
         <ul className="todo">
           <Todo done={revisionDone(home.review) && home.review.done_today > 0} title="Revise" sub={home.review.due_questions + home.review.due_cards > 0 ? `${home.review.due_questions + home.review.due_cards} due` : home.review.done_today > 0 ? 'Done for today' : 'Nothing due yet'} href="/revise" />
           {plan?.today.map((p) => {

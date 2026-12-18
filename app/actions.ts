@@ -103,7 +103,7 @@ export async function updateProfile(formData: FormData) {
   const user = await requireUser();
   const { error } = await createClient()
     .from('profiles')
-    .update({ display_name: name, phone: phoneRaw || null, language, target_date: targetDate })
+    .update({ display_name: name, phone: phoneRaw || null, language, target_date: targetDate, ...(user.guest ? {} : { lb_show_name: formData.get('lb_show_name') === 'on' }) })
     .eq('id', user.id);
   if (error) back('/profile', 'error', 'Could not save your changes');
   back('/profile', 'ok', 'Profile saved');
