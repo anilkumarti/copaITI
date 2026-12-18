@@ -10,6 +10,7 @@ async function call(fn: string, args: Record<string, unknown>): Promise<Res> {
   const { error } = await createClient().rpc(fn, args);
   if (error) return { ok: false, error: error.message };
   revalidatePath('/syllabus');
+  revalidatePath('/dashboard');
   return { ok: true };
 }
 
@@ -21,12 +22,6 @@ export async function setTopicStatus(id: string, status: string) {
 }
 export async function saveTopicNote(id: string, note: string) {
   return call('syllabus_save_note', { p_topic: id, p_note: note.slice(0, 500) });
-}
-export async function addStudyMinutes(id: string, minutes: number) {
-  return call('syllabus_add_minutes', { p_topic: id, p_minutes: Math.round(minutes) });
-}
-export async function timerAction(id: string, action: 'start' | 'stop') {
-  return call('syllabus_timer', { p_topic: id, p_action: action });
 }
 export async function markRevised(id: string) {
   return call('syllabus_mark_revised', { p_topic: id });

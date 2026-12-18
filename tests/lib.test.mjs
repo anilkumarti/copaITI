@@ -8,13 +8,13 @@ import { buildPlan } from '../lib/plan.ts';
 import { coachStep, nextOpen } from '../lib/examCoach.ts';
 
 test('exam weights add up to 100 and match the full mock', () => {
-  const sql = readFileSync(new URL('../supabase/migrations/0032_scoring_mock_reports.sql', import.meta.url), 'utf8');
+  const sql = readFileSync(new URL('../supabase/migrations/0041_exam_weights.sql', import.meta.url), 'utf8');
   const plan = {};
   for (const [, slug, n] of sql.matchAll(/\(\s*\d+,\s*'(?:trade|non_trade)',\s*'([a-z-]+)',\s*(?:null|'[a-z-]+'),\s*(\d+)\)/g)) plan[slug] = (plan[slug] ?? 0) + Number(n);
   assert.equal(Object.values(plan).reduce((a, b) => a + b, 0), 100);
   for (const [slug, n] of Object.entries(plan)) assert.equal(subjectMarks(slug), n, slug);
   assert.equal(Math.round(Object.keys(TOPIC_MARKS).reduce((a, s) => a + subjectMarks(s), 0)), 100);
-  assert.equal(topicMarks('word-ppt', 'word'), 7.5);
+  assert.equal(topicMarks('word-ppt', 'word'), 9);
   assert.equal(marksLabel(0), 'Not in the syllabus');
   assert.equal(marksLabel(1.2), 'About 1 mark');
 });

@@ -6,7 +6,7 @@ import Icon from '@/components/Icon';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { topicCards } from '@/lib/cards';
-import { marksLabel, topicMarks } from '@/lib/examWeights';
+import { isOptional, shareKey, syllabusProgress, weightText } from '@/lib/examWeights';
 import { greetingNow } from '@/lib/format';
 import { doNow, nextTopic, planFor, revisionDone, weakTopics, type Now } from '@/lib/home';
 import { asLang, Bi, biText, type Lang } from '@/lib/lang';
@@ -64,7 +64,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
           <Todo done={revisionDone(home.review) && home.review.done_today > 0} title="Revise" sub={home.review.due_questions + home.review.due_cards > 0 ? `${home.review.due_questions + home.review.due_cards} due` : home.review.done_today > 0 ? 'Done for today' : 'Nothing due yet'} href="/revise" />
           {plan?.today.map((p) => {
             const t = byId.get(p.id);
-            return t && <Todo key={p.id} done={p.done} title={biText(t.name_en, t.name_hi, language)} sub={`${marksLabel(topicMarks(t.subject_slug, t.topic_slug))} · notes, cards and a quiz`} href={`/learn/${t.topic_id}`} />;
+            return t && <Todo key={p.id} done={p.done} title={biText(t.name_en, t.name_hi, language)} sub={`${weightText(t.subject_slug, t.topic_slug)} · notes, cards and a quiz`} href={`/learn/${t.topic_id}`} />;
           })}
           {plan?.stage === 'last-week' && LAST_WEEK_PLAN.filter((d) => d.day === plan.daysLeft).map((d) => <Todo key={d.day} done={false} title={d.what} sub="Last 7 days: no new topics" href={d.href} />)}
           {plan && plan.mock !== 'done' && plan.stage !== 'last-week' && <Todo done={false} title="Full mock this week" sub="2 hours. Any day before Sunday ends" href="/practice#mock" />}
@@ -80,13 +80,15 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         </ul>
       </div>
 
+      {!user.guest && <SyllabusCard topics={home.topics} language={language} />}
+
       {weak.length > 0 && (
         <div className="card">
           <div className="card-head"><h2>Weak topics</h2><Link href="/progress#weak" className="hint">All weak topics</Link></div>
           <div className="mini-list">
             {weak.map((t) => (
               <div key={t.topic_id} className="mini-row">
-                <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{pctOf(t.correct, t.attempted)}% right in {t.attempted} answers · {marksLabel(topicMarks(t.subject_slug, t.topic_slug)).toLowerCase()}</small></Link>
+                <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{pctOf(t.correct, t.attempted)}% right in {t.attempted} answers · {weightText(t.subject_slug, t.topic_slug).toLowerCase()}</small></Link>
                 <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic_id} /><SubmitButton className="btn secondary" pendingText="…">Quiz</SubmitButton></form>
               </div>
             ))}
@@ -117,7 +119,7 @@ function DoNow({ now, language }: { now: Now; language: Lang }) {
   } else {
     const t = now.topic;
     title = biText(t.name_en, t.name_hi, language);
-    body = `${now.planned ? 'Next in your plan' : t.attempted >= 10 ? 'Your biggest chance to gain marks' : 'A good topic to study next'}. ${marksLabel(topicMarks(t.subject_slug, t.topic_slug))} in the exam. ${progressText(t)}.`;
+    body = `${now.planned ? 'Next in your plan' : t.attempted >= 10 ? 'Your biggest chance to gain marks' : 'A good topic to study next'}. ${weightText(t.subject_slug, t.topic_slug)}. ${progressText(t)}.`;
     action = <Link href={`/learn/${t.topic_id}`} className="btn light">Open topic</Link>;
   }
   return (
@@ -176,5 +178,51 @@ async function QuickFacts({ topic, language, day }: { topic: TopicRow; language:
       <dl>{five.map((c) => <div key={c.id}><dt><Bi en={c.front_en} hi={c.front_hi} lang={language} /></dt><dd><Bi en={c.back_en} hi={c.back_hi} lang={language} /></dd></div>)}</dl>
       <Link href={`/flashcards/${topic.topic_id}`}>Practise these as cards</Link>
     </details>
+  );
+}
+
+// Weighted syllabus completion from the student's own ticks (same rule as the Syllabus tracker).
+function SyllabusCard({ topics, language }: { topics: TopicRow[]; language: Lang }) {
+  const done = (t: TopicRow) => t.subtopics > 0 && t.subtopics_done === t.subtopics;
+  const p = syllabusProgress(topics.map((t) => ({ subject: t.subject_slug, topic: t.topic_slug, done: done(t) })));
+  const subjects = [...new Map(topics.filter((t) => !isOptional(t.subject_slug)).sort((a, b) => Number(b.track === 'trade') - Number(a.track === 'trade') || a.subject_order - b.subject_order).map((t) => [t.subject_slug, t])).values()];
+  const next = topics
+    .filter((t) => !isOptional(t.subject_slug) && !done(t))
+    .sort((a, b) => (p.shares.get(shareKey(b.subject_slug, b.topic_slug))?.share ?? 0) - (p.shares.get(shareKey(a.subject_slug, a.topic_slug))?.share ?? 0))
+    .slice(0, 3);
+  return (
+    <div className="card dash-syl">
+      <div className="card-head"><h2>Syllabus progress</h2><Link href="/syllabus" className="hint">Open tracker</Link></div>
+      <div className="dash-syl-top">
+        <b className="dash-syl-pct">{p.pct}%</b>
+        <span className="muted">completed · {100 - p.pct}% remaining<br />{p.completed} of {p.topics} topics done · {p.topics - p.completed} to go</span>
+      </div>
+      <div className={`bar ${p.pct === 100 ? 'good' : ''}`} role="progressbar" aria-label="Syllabus completed" aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${p.pct}%` }} /></div>
+      {next.length > 0 && (
+        <div className="mini-list">
+          <small className="muted">Not done yet, biggest first</small>
+          {next.map((t) => (
+            <div key={t.topic_id} className="mini-row">
+              <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{biText(t.subject_en, t.subject_hi, language)} · {weightText(t.subject_slug, t.topic_slug).toLowerCase()}</small></Link>
+            </div>
+          ))}
+        </div>
+      )}
+      <details className="dash-syl-subjects">
+        <summary>Subject-wise progress</summary>
+        <ul>
+          {subjects.map((t) => {
+            const b = p.bySubject.get(t.subject_slug);
+            return (
+              <li key={t.subject_slug}>
+                <span>{biText(t.subject_en, t.subject_hi, language)}</span>
+                <span className="bar" aria-hidden="true"><span style={{ width: `${b?.pct ?? 0}%` }} /></span>
+                <span className="muted">{b?.pct ?? 0}%</span>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    </div>
   );
 }

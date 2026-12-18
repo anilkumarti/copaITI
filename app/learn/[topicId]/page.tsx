@@ -5,7 +5,8 @@ import CopyPrompt from '@/components/CopyPrompt';
 import LangSwitch from '@/components/LangSwitch';
 import ReadAloud from '@/components/ReadAloud';
 import SubmitButton from '@/components/SubmitButton';
-import { isOptional, marksLabel, topicMarks } from '@/lib/examWeights';
+import { weightOf } from '@/lib/examWeights';
+import WeightBadge from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
 import { NoteBody, noteSpeech } from '@/lib/noteMarkdown';
 import { loadTopic, topicPrompt, type NoteRow } from '@/lib/notes';
@@ -56,7 +57,6 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
   const language = asLang(profile?.language);
   const hindi = note?.hi_status === 'approved' && note.body_hi ? note.body_hi : null;
   const body = language !== 'en' && hindi ? hindi : note?.body ?? '';
-  const marks = topicMarks(t.subject_slug, t.topic_slug);
 
   return (
     <>
@@ -64,7 +64,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
         <div>
           <div className="crumbs"><Link href="/learn">Learn</Link> › <Link href={`/practice/${t.subject_id}`}>{biText(t.subject_en, t.subject_hi, language)}</Link></div>
           <h1>{biText(t.name_en, t.name_hi, language)}</h1>
-          <div className="sub">{isOptional(t.subject_slug) ? 'Optional. Not in the exam syllabus' : `${marksLabel(marks)} in the exam (estimate)`}</div>
+          <div className="sub">Expected weightage: <WeightBadge w={weightOf(t.subject_slug, t.topic_slug)} info /> <span className="muted">· subject</span> <WeightBadge w={weightOf(t.subject_slug)} info /></div>
         </div>
       </div>
       {error && <div className="notice error" role="alert">{error}</div>}

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { savePlan, stopPlan } from '@/app/actions';
 import SubmitButton from '@/components/SubmitButton';
-import { marksLabel, topicMarks } from '@/lib/examWeights';
+import { weightText } from '@/lib/examWeights';
 import { planFor } from '@/lib/home';
 import { asLang, biText } from '@/lib/lang';
 import { getHome, progressText, type TopicRow } from '@/lib/overview';
@@ -94,7 +94,7 @@ function Topics({ list, language, empty }: { list: { id: string; done: boolean; 
     <div className="mini-list">
       {list.map(({ id, done, topic: t }) => t && (
         <div className="mini-row" key={id}>
-          <Link href={`/learn/${id}`}><b>{done && '✓ '}{biText(t.name_en, t.name_hi, language)}</b><small>{marksLabel(topicMarks(t.subject_slug, t.topic_slug))} · {done ? 'studied today' : progressText(t).toLowerCase()}</small></Link>
+          <Link href={`/learn/${id}`}><b>{done && '✓ '}{biText(t.name_en, t.name_hi, language)}</b><small>{weightText(t.subject_slug, t.topic_slug)} · {done ? 'studied today' : progressText(t).toLowerCase()}</small></Link>
         </div>
       ))}
     </div>

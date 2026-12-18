@@ -4,8 +4,8 @@ import { createDb } from './db.mjs';
 
 let t, student, other, guest, admin, subject;
 const BLUEPRINT = {
-  'os-hardware': 11, 'computer-hardware': 7, networking: 12, 'word-ppt': 11, spreadsheets: 8, 'cyber-security': 8, 'html-css': 4,
-  mysql: 4, javascript: 3, python: 2, 'cloud-sdlc': 2, ecommerce: 2, 'general-knowledge': 6, 'basic-computer': 6, reasoning: 6,
+  'os-hardware': 9, 'computer-hardware': 8, networking: 13, 'word-ppt': 13, spreadsheets: 9, 'cyber-security': 7, 'html-css': 3,
+  mysql: 4, javascript: 2, python: 2, 'cloud-sdlc': 2, ecommerce: 1, 'general-knowledge': 6, 'basic-computer': 6, reasoning: 6,
 };
 
 before(async () => {
@@ -106,7 +106,7 @@ test('keys stay hidden during exams and from other students', async () => {
 });
 
 test('full mock: 75 trade then 25 general in 2 hours, split as planned', async () => {
-  // Java has no questions here, so its one place is filled by another trade subject.
+  // Java has no questions here, so its two places are filled by another trade subject.
   const mock = async () => (await t.as(student, `select start_full_mock() as id`))[0].id;
   const a = await mock();
   const [row] = await t.owner(`select mode, track, negative_marks, duration_sec, deadline from attempts where id = $1`, [a]);

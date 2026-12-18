@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { isOptional, marksLabel, subjectMarks, topicMarks } from '@/lib/examWeights';
+import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
+import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import Icon from '@/components/Icon';
 import { asLang, biText } from '@/lib/lang';
 import { bySubject, getTopics, progressText, progressTone, pctOf, FEW } from '@/lib/overview';
@@ -32,13 +33,13 @@ export default async function LearnPage() {
             <summary>
               <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(g.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(g.slug).icon} size={20} /></span>
               <span className="subj-name">{biText(g.name_en, g.name_hi, language)}{focus.includes(g.id) && <span className="badge exam">Studying</span>}</span>
-              <span className="subj-stats">{isOptional(g.slug) ? 'Optional. Not in the exam syllabus' : `${marksLabel(subjectMarks(g.slug))} · ${g.topics.length} ${g.topics.length === 1 ? 'topic' : 'topics'}`}</span>
+              <span className="subj-stats"><WeightBadge w={weightOf(g.slug)} /> {g.topics.length} {g.topics.length === 1 ? 'topic' : 'topics'}</span>
             </summary>
             <div className="topic-list">
               {g.topics.map((t) => (
                 <Link key={t.topic_id} href={`/learn/${t.topic_id}`} className="topic-row topic-link-row">
                   <span className="topic-name">{biText(t.name_en, t.name_hi, language)}</span>
-                  <span className="muted topic-stats">{isOptional(g.slug) ? '' : `${marksLabel(topicMarks(g.slug, t.topic_slug))} · `}{progressText(t)}</span>
+                  <span className="muted topic-stats">{!isOptional(g.slug) && <WeightBadge w={weightOf(g.slug, t.topic_slug)} />} {progressText(t)}</span>
                   {t.attempted >= FEW && <span className={`bar ${progressTone(t)}`} aria-hidden="true"><span style={{ width: `${pctOf(t.correct, t.attempted)}%` }} /></span>}
                 </Link>
               ))}
@@ -46,7 +47,7 @@ export default async function LearnPage() {
           </details>
         ))}
       </div>
-      <p className="muted">Marks are estimates. They follow the three COPA papers of 2024 and the official syllabus, so the next exam may differ.</p>
+      <WeightNote />
     </>
   );
 }

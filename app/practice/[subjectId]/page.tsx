@@ -4,7 +4,8 @@ import { startAttempt, startTopicQuiz } from '@/app/actions';
 import PaperCard from '@/components/PaperCard';
 import SubmitButton from '@/components/SubmitButton';
 import ChallengeTest from './ChallengeTest';
-import { isOptional, marksLabel, subjectMarks } from '@/lib/examWeights';
+import { weightOf } from '@/lib/examWeights';
+import WeightBadge from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
 import { bySubject, getTopics, progressText } from '@/lib/overview';
 import { loadPapers } from '@/lib/papers';
@@ -33,7 +34,7 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
         <div>
           <div className="crumbs"><Link href="/practice">Practice</Link> › {subject.track === 'trade' ? 'Trade' : 'General'}</div>
           <h1>{biText(subject.name_en, subject.name_hi, language)}</h1>
-          <div className="sub">{isOptional(subject.slug) ? 'Optional. Not in the exam syllabus' : `${marksLabel(subjectMarks(subject.slug))} in the exam (estimate)`}</div>
+          <div className="sub">Expected weightage: <WeightBadge w={weightOf(subject.slug)} info /></div>
         </div>
       </div>
 

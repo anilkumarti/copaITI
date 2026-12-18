@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import WeightBadge from '@/components/WeightBadge';
+import { weightOf } from '@/lib/examWeights';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { NOTE_LEVELS, withCopa, type NoteRow } from '@/lib/notes';
 import NoteCard from './NoteCard';
 
 type Search = { q?: string; subject?: string; difficulty?: string; kind?: string };
-type SubjectRow = { id: string; name_en: string; track: string; sort_order: number; topics: { id: string; name_en: string; sort_order: number }[] };
+type SubjectRow = { id: string; slug: string; name_en: string; track: string; sort_order: number; topics: { id: string; slug: string; name_en: string; sort_order: number }[] };
 
 export const metadata = { title: 'All notes' };
 
@@ -21,7 +23,7 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
 
   const [{ data: exam }, { data: subjectData }, { data: filtered }, { data: all }] = await Promise.all([
     supabase.from('exams').select('name').limit(1).maybeSingle(),
-    supabase.from('subjects').select('id, name_en, track, sort_order, topics(id, name_en, sort_order)').order('track').order('sort_order'),
+    supabase.from('subjects').select('id, slug, name_en, track, sort_order, topics(id, slug, name_en, sort_order)').order('track').order('sort_order'),
     filtering
       ? supabase.rpc('list_notes', { p_subject: subject, p_topic: null, p_difficulty: difficulty, p_q: q || null, p_kind: kind, p_limit: 100 })
       : Promise.resolve({ data: [] as NoteRow[] }),
@@ -87,7 +89,7 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
                 <details key={s.id} className="subj">
                   <summary>
                     <span className="subj-name">{s.name_en}</span>
-                    <span className="subj-stats">{total} {total === 1 ? 'note' : 'notes'}</span>
+                    <span className="subj-stats"><WeightBadge w={weightOf(s.slug)} /> {total} {total === 1 ? 'note' : 'notes'}</span>
                   </summary>
                   <div className="topic-list">
                     {s.topics.sort((a, b) => a.sort_order - b.sort_order).map((t) => {
@@ -96,6 +98,7 @@ export default async function NotesPage(props: { searchParams: Promise<Search> }
                         <Link key={t.id} href={`/learn/${t.id}`} className="topic-row topic-link-row">
                           <span className="topic-name">{t.name_en}</span>
                           <span className="muted topic-stats">
+                            <WeightBadge w={weightOf(s.slug, t.slug)} />{' '}
                             {c.admin > 0 && <span className="badge exam" style={{ marginRight: 6 }}>{c.admin} admin</span>}
                             {c.community} community
                           </span>

@@ -3,7 +3,8 @@ import { startFullMock } from '@/app/actions';
 import Icon from '@/components/Icon';
 import MockNote from '@/components/MockNote';
 import SubmitButton from '@/components/SubmitButton';
-import { isOptional, marksLabel, subjectMarks } from '@/lib/examWeights';
+import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
+import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
 import { mockHeadline, summariseMocks } from '@/lib/mocks';
 import { bySubject, getMocks, getTopics } from '@/lib/overview';
@@ -57,6 +58,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
       </div>
 
       <h2 className="block-title">By subject</h2>
+      <WeightNote />
       <div className="tiles">
         {subjects.map((s) => {
           const n = papersIn.get(s.id)?.size ?? 0;
@@ -67,7 +69,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
                 {focus.includes(s.id) && <span className="badge exam">Studying</span>}
               </span>
               <span className="name">{biText(s.name_en, s.name_hi, language)}</span>
-              <span className="meta" style={{ marginTop: 'auto' }}>{isOptional(s.slug) ? 'Optional' : marksLabel(subjectMarks(s.slug))} · {n === 0 ? 'no papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'}`}</span>
+              <span className="meta" style={{ marginTop: 'auto' }}><WeightBadge w={weightOf(s.slug)} /> {n === 0 ? 'no papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'}`}</span>
             </Link>
           );
         })}

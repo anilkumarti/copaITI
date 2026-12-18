@@ -1,0 +1,900 @@
+paper,qno,label,cancelled
+01 Oct 2024 Shift 1,1,cyber-security/security,False
+01 Oct 2024 Shift 1,2,networking/internet,False
+01 Oct 2024 Shift 1,3,os-hardware/windows,False
+01 Oct 2024 Shift 1,4,word-ppt/word,False
+01 Oct 2024 Shift 1,5,word-ppt/word,False
+01 Oct 2024 Shift 1,6,word-ppt/presentations,False
+01 Oct 2024 Shift 1,7,word-ppt/presentations,False
+01 Oct 2024 Shift 1,8,mysql/ddl-dml,False
+01 Oct 2024 Shift 1,9,mysql/ddl-dml,False
+01 Oct 2024 Shift 1,10,html-css/html,False
+01 Oct 2024 Shift 1,11,html-css/html,False
+01 Oct 2024 Shift 1,12,html-css/css,False
+01 Oct 2024 Shift 1,13,cyber-security/it-act,False
+01 Oct 2024 Shift 1,14,computer-hardware/data-representation-logic-gates,False
+01 Oct 2024 Shift 1,15,cyber-security/security,False
+01 Oct 2024 Shift 1,16,word-ppt/presentations,False
+01 Oct 2024 Shift 1,17,word-ppt/word,False
+01 Oct 2024 Shift 1,18,computer-hardware/fundamentals,False
+01 Oct 2024 Shift 1,19,html-css/html,False
+01 Oct 2024 Shift 1,20,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,21,os-hardware/windows,False
+01 Oct 2024 Shift 1,22,word-ppt/presentations,False
+01 Oct 2024 Shift 1,23,computer-hardware/data-representation-logic-gates,False
+01 Oct 2024 Shift 1,24,word-ppt/word,False
+01 Oct 2024 Shift 1,25,computer-hardware/fundamentals,False
+01 Oct 2024 Shift 1,26,cyber-security/security,False
+01 Oct 2024 Shift 1,27,word-ppt/word,False
+01 Oct 2024 Shift 1,28,cyber-security/security,False
+01 Oct 2024 Shift 1,29,computer-hardware/input-devices,False
+01 Oct 2024 Shift 1,30,computer-hardware/fundamentals,False
+01 Oct 2024 Shift 1,31,javascript/basics,False
+01 Oct 2024 Shift 1,32,os-hardware/dos,False
+01 Oct 2024 Shift 1,33,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,34,other/unclear,False
+01 Oct 2024 Shift 1,35,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,36,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,37,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,38,computer-hardware/cpu,False
+01 Oct 2024 Shift 1,39,word-ppt/presentations,False
+01 Oct 2024 Shift 1,40,os-hardware/linux,False
+01 Oct 2024 Shift 1,41,word-ppt/word,False
+01 Oct 2024 Shift 1,42,javascript/basics,False
+01 Oct 2024 Shift 1,43,mysql/ddl-dml,False
+01 Oct 2024 Shift 1,44,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,45,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,46,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,47,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,48,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,49,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,50,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,51,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,52,os-hardware/windows,False
+01 Oct 2024 Shift 1,53,computer-hardware/ports-connectors,False
+01 Oct 2024 Shift 1,54,os-hardware/windows,False
+01 Oct 2024 Shift 1,55,os-hardware/windows,False
+01 Oct 2024 Shift 1,56,os-hardware/windows,False
+01 Oct 2024 Shift 1,57,os-hardware/linux,False
+01 Oct 2024 Shift 1,58,programming/concepts,False
+01 Oct 2024 Shift 1,59,word-ppt/word,False
+01 Oct 2024 Shift 1,60,word-ppt/word,False
+01 Oct 2024 Shift 1,61,word-ppt/word,False
+01 Oct 2024 Shift 1,62,word-ppt/word,False
+01 Oct 2024 Shift 1,63,word-ppt/presentations,False
+01 Oct 2024 Shift 1,64,spreadsheets/advanced,False
+01 Oct 2024 Shift 1,65,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 1,66,networking/osi-tcpip,False
+01 Oct 2024 Shift 1,67,programming/concepts,False
+01 Oct 2024 Shift 1,68,programming/concepts,False
+01 Oct 2024 Shift 1,69,html-css/html,False
+01 Oct 2024 Shift 1,70,cyber-security/security,False
+01 Oct 2024 Shift 1,71,other/unclear,False
+01 Oct 2024 Shift 1,72,networking/devices,False
+01 Oct 2024 Shift 1,73,networking/devices,False
+01 Oct 2024 Shift 1,74,networking/devices,False
+01 Oct 2024 Shift 1,75,networking/devices,False
+01 Oct 2024 Shift 2,1,os-hardware/windows,False
+01 Oct 2024 Shift 2,2,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,3,word-ppt/word,False
+01 Oct 2024 Shift 2,4,mysql/ddl-dml,False
+01 Oct 2024 Shift 2,5,html-css/html,False
+01 Oct 2024 Shift 2,6,html-css/css,False
+01 Oct 2024 Shift 2,7,spreadsheets/advanced,False
+01 Oct 2024 Shift 2,8,cyber-security/security,False
+01 Oct 2024 Shift 2,9,other/unclear,False
+01 Oct 2024 Shift 2,10,cyber-security/security,False
+01 Oct 2024 Shift 2,11,os-hardware/dos,False
+01 Oct 2024 Shift 2,12,computer-hardware/fundamentals,False
+01 Oct 2024 Shift 2,13,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,14,word-ppt/word,False
+01 Oct 2024 Shift 2,15,computer-hardware/bios-uefi-cmos-post,False
+01 Oct 2024 Shift 2,16,cyber-security/security,False
+01 Oct 2024 Shift 2,17,os-hardware/linux,False
+01 Oct 2024 Shift 2,18,os-hardware/linux,False
+01 Oct 2024 Shift 2,19,word-ppt/presentations,False
+01 Oct 2024 Shift 2,20,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,21,html-css/html,False
+01 Oct 2024 Shift 2,22,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,23,computer-hardware/bios-uefi-cmos-post,False
+01 Oct 2024 Shift 2,24,javascript/basics,False
+01 Oct 2024 Shift 2,25,programming/concepts,False
+01 Oct 2024 Shift 2,26,javascript/basics,False
+01 Oct 2024 Shift 2,27,cyber-security/security,False
+01 Oct 2024 Shift 2,28,os-hardware/linux,False
+01 Oct 2024 Shift 2,29,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,30,networking/devices,False
+01 Oct 2024 Shift 2,31,programming/concepts,False
+01 Oct 2024 Shift 2,32,computer-hardware/cpu,False
+01 Oct 2024 Shift 2,33,cyber-security/security,False
+01 Oct 2024 Shift 2,34,cyber-security/security,False
+01 Oct 2024 Shift 2,35,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,36,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,37,computer-hardware/storage-devices,False
+01 Oct 2024 Shift 2,38,networking/internet,False
+01 Oct 2024 Shift 2,39,word-ppt/presentations,False
+01 Oct 2024 Shift 2,40,word-ppt/presentations,False
+01 Oct 2024 Shift 2,41,os-hardware/windows,False
+01 Oct 2024 Shift 2,42,os-hardware/windows,False
+01 Oct 2024 Shift 2,43,computer-hardware/data-representation-logic-gates,False
+01 Oct 2024 Shift 2,44,os-hardware/windows,False
+01 Oct 2024 Shift 2,45,os-hardware/windows,False
+01 Oct 2024 Shift 2,46,os-hardware/windows,False
+01 Oct 2024 Shift 2,47,word-ppt/word,False
+01 Oct 2024 Shift 2,48,word-ppt/word,False
+01 Oct 2024 Shift 2,49,spreadsheets/advanced,False
+01 Oct 2024 Shift 2,50,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,51,word-ppt/presentations,False
+01 Oct 2024 Shift 2,52,word-ppt/presentations,False
+01 Oct 2024 Shift 2,53,word-ppt/presentations,False
+01 Oct 2024 Shift 2,54,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,55,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,56,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,57,cyber-security/security,False
+01 Oct 2024 Shift 2,58,os-hardware/linux,False
+01 Oct 2024 Shift 2,59,cyber-security/security,False
+01 Oct 2024 Shift 2,60,cyber-security/security,False
+01 Oct 2024 Shift 2,61,cyber-security/security,False
+01 Oct 2024 Shift 2,62,cyber-security/security,False
+01 Oct 2024 Shift 2,63,cyber-security/security,False
+01 Oct 2024 Shift 2,64,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,65,networking/osi-tcpip,False
+01 Oct 2024 Shift 2,66,html-css/html,False
+01 Oct 2024 Shift 2,67,javascript/basics,False
+01 Oct 2024 Shift 2,68,computer-hardware/power-smps-ups,False
+01 Oct 2024 Shift 2,69,html-css/html,False
+01 Oct 2024 Shift 2,70,html-css/html,False
+01 Oct 2024 Shift 2,71,os-hardware/windows,False
+01 Oct 2024 Shift 2,72,computer-hardware/safety-first-aid-ewaste,False
+01 Oct 2024 Shift 2,73,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,74,spreadsheets/basic-formulas,False
+01 Oct 2024 Shift 2,75,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,1,programming/concepts,False
+03 Oct 2024 Shift 1,2,spreadsheets/advanced,False
+03 Oct 2024 Shift 1,3,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,4,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,5,cyber-security/security,False
+03 Oct 2024 Shift 1,6,cyber-security/security,False
+03 Oct 2024 Shift 1,7,cyber-security/security,False
+03 Oct 2024 Shift 1,8,spreadsheets/advanced,False
+03 Oct 2024 Shift 1,9,networking/internet,False
+03 Oct 2024 Shift 1,10,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,11,os-hardware/linux,False
+03 Oct 2024 Shift 1,12,os-hardware/linux,False
+03 Oct 2024 Shift 1,13,other/unclear,False
+03 Oct 2024 Shift 1,14,os-hardware/linux,False
+03 Oct 2024 Shift 1,15,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,16,word-ppt/word,False
+03 Oct 2024 Shift 1,17,spreadsheets/advanced,False
+03 Oct 2024 Shift 1,18,word-ppt/word,False
+03 Oct 2024 Shift 1,19,spreadsheets/advanced,False
+03 Oct 2024 Shift 1,20,cyber-security/security,False
+03 Oct 2024 Shift 1,21,cyber-security/security,False
+03 Oct 2024 Shift 1,22,cyber-security/security,False
+03 Oct 2024 Shift 1,23,networking/devices,False
+03 Oct 2024 Shift 1,24,networking/internet,False
+03 Oct 2024 Shift 1,25,cyber-security/it-act,False
+03 Oct 2024 Shift 1,26,cyber-security/security,False
+03 Oct 2024 Shift 1,27,other/unclear,False
+03 Oct 2024 Shift 1,28,word-ppt/presentations,False
+03 Oct 2024 Shift 1,29,word-ppt/presentations,False
+03 Oct 2024 Shift 1,30,word-ppt/presentations,False
+03 Oct 2024 Shift 1,31,word-ppt/presentations,False
+03 Oct 2024 Shift 1,32,computer-hardware/storage-devices,False
+03 Oct 2024 Shift 1,33,computer-hardware/storage-devices,False
+03 Oct 2024 Shift 1,34,os-hardware/dos,False
+03 Oct 2024 Shift 1,35,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,36,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,37,javascript/basics,False
+03 Oct 2024 Shift 1,38,networking/internet,False
+03 Oct 2024 Shift 1,39,javascript/basics,False
+03 Oct 2024 Shift 1,40,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,41,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,42,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,43,networking/internet,False
+03 Oct 2024 Shift 1,44,networking/internet,False
+03 Oct 2024 Shift 1,45,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,46,networking/devices,False
+03 Oct 2024 Shift 1,47,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,48,cyber-security/security,False
+03 Oct 2024 Shift 1,49,cyber-security/security,False
+03 Oct 2024 Shift 1,50,cyber-security/security,False
+03 Oct 2024 Shift 1,51,networking/devices,False
+03 Oct 2024 Shift 1,52,networking/devices,False
+03 Oct 2024 Shift 1,53,networking/devices,False
+03 Oct 2024 Shift 1,54,html-css/html,False
+03 Oct 2024 Shift 1,55,word-ppt/presentations,False
+03 Oct 2024 Shift 1,56,networking/osi-tcpip,False
+03 Oct 2024 Shift 1,57,word-ppt/word,False
+03 Oct 2024 Shift 1,58,computer-hardware/bios-uefi-cmos-post,False
+03 Oct 2024 Shift 1,59,os-hardware/windows,False
+03 Oct 2024 Shift 1,60,computer-hardware/fundamentals,False
+03 Oct 2024 Shift 1,61,os-hardware/windows,False
+03 Oct 2024 Shift 1,62,os-hardware/windows,False
+03 Oct 2024 Shift 1,63,os-hardware/windows,False
+03 Oct 2024 Shift 1,64,word-ppt/word,False
+03 Oct 2024 Shift 1,65,word-ppt/word,False
+03 Oct 2024 Shift 1,66,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,67,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,68,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,69,spreadsheets/basic-formulas,False
+03 Oct 2024 Shift 1,70,mysql/ddl-dml,False
+03 Oct 2024 Shift 1,71,mysql/queries,False
+03 Oct 2024 Shift 1,72,computer-hardware/fundamentals,False
+03 Oct 2024 Shift 1,73,networking/devices,False
+03 Oct 2024 Shift 1,74,cloud-sdlc/cloud,False
+03 Oct 2024 Shift 1,75,cloud-sdlc/cloud,False
+30 Sep 2024 Shift 1,1,javascript/basics,False
+30 Sep 2024 Shift 1,2,javascript/basics,False
+30 Sep 2024 Shift 1,3,ecommerce/basics,False
+30 Sep 2024 Shift 1,4,word-ppt/word,False
+30 Sep 2024 Shift 1,5,os-hardware/linux,False
+30 Sep 2024 Shift 1,6,networking/internet,False
+30 Sep 2024 Shift 1,7,os-hardware/windows,False
+30 Sep 2024 Shift 1,8,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,9,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,10,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,11,word-ppt/word,False
+30 Sep 2024 Shift 1,12,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,13,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,14,mysql/ddl-dml,False
+30 Sep 2024 Shift 1,15,networking/devices,False
+30 Sep 2024 Shift 1,16,os-hardware/dos,False
+30 Sep 2024 Shift 1,17,networking/devices,False
+30 Sep 2024 Shift 1,18,networking/devices,False
+30 Sep 2024 Shift 1,19,networking/devices,False
+30 Sep 2024 Shift 1,20,os-hardware/windows,False
+30 Sep 2024 Shift 1,21,html-css/html,False
+30 Sep 2024 Shift 1,22,html-css/css,False
+30 Sep 2024 Shift 1,23,python/basics,False
+30 Sep 2024 Shift 1,24,cyber-security/security,False
+30 Sep 2024 Shift 1,25,cyber-security/security,False
+30 Sep 2024 Shift 1,26,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,27,other/unclear,False
+30 Sep 2024 Shift 1,28,cloud-sdlc/cloud,False
+30 Sep 2024 Shift 1,29,javascript/basics,False
+30 Sep 2024 Shift 1,30,javascript/basics,False
+30 Sep 2024 Shift 1,31,javascript/basics,False
+30 Sep 2024 Shift 1,32,os-hardware/linux,False
+30 Sep 2024 Shift 1,33,computer-hardware/storage-devices,False
+30 Sep 2024 Shift 1,34,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,35,java/basics,False
+30 Sep 2024 Shift 1,36,cloud-sdlc/cloud,False
+30 Sep 2024 Shift 1,37,cyber-security/security,False
+30 Sep 2024 Shift 1,38,computer-hardware/data-representation-logic-gates,False
+30 Sep 2024 Shift 1,39,networking/internet,False
+30 Sep 2024 Shift 1,40,html-css/html,False
+30 Sep 2024 Shift 1,41,mysql/ddl-dml,False
+30 Sep 2024 Shift 1,42,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,43,networking/internet,False
+30 Sep 2024 Shift 1,44,networking/internet,False
+30 Sep 2024 Shift 1,45,html-css/html,False
+30 Sep 2024 Shift 1,46,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,47,networking/devices,False
+30 Sep 2024 Shift 1,48,cyber-security/security,False
+30 Sep 2024 Shift 1,49,cyber-security/security,False
+30 Sep 2024 Shift 1,50,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 1,51,word-ppt/word,False
+30 Sep 2024 Shift 1,52,cyber-security/security,False
+30 Sep 2024 Shift 1,53,cyber-security/security,False
+30 Sep 2024 Shift 1,54,cyber-security/security,False
+30 Sep 2024 Shift 1,55,cyber-security/security,False
+30 Sep 2024 Shift 1,56,computer-hardware/fundamentals,False
+30 Sep 2024 Shift 1,57,computer-hardware/input-devices,False
+30 Sep 2024 Shift 1,58,networking/internet,False
+30 Sep 2024 Shift 1,59,os-hardware/windows,False
+30 Sep 2024 Shift 1,60,os-hardware/windows,False
+30 Sep 2024 Shift 1,61,word-ppt/word,False
+30 Sep 2024 Shift 1,62,word-ppt/word,False
+30 Sep 2024 Shift 1,63,word-ppt/word,False
+30 Sep 2024 Shift 1,64,word-ppt/word,False
+30 Sep 2024 Shift 1,65,word-ppt/word,False
+30 Sep 2024 Shift 1,66,mysql/ddl-dml,False
+30 Sep 2024 Shift 1,67,mysql/ddl-dml,False
+30 Sep 2024 Shift 1,68,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,69,networking/osi-tcpip,False
+30 Sep 2024 Shift 1,70,computer-hardware/fundamentals,False
+30 Sep 2024 Shift 1,71,networking/internet,False
+30 Sep 2024 Shift 1,72,cyber-security/security,False
+30 Sep 2024 Shift 1,73,cyber-security/security,False
+30 Sep 2024 Shift 1,74,os-hardware/linux,False
+30 Sep 2024 Shift 1,75,computer-hardware/memory,False
+30 Sep 2024 Shift 2,1,cyber-security/security,False
+30 Sep 2024 Shift 2,2,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,3,os-hardware/windows,False
+30 Sep 2024 Shift 2,4,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,5,word-ppt/word,False
+30 Sep 2024 Shift 2,6,word-ppt/word,False
+30 Sep 2024 Shift 2,7,programming/concepts,False
+30 Sep 2024 Shift 2,8,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 2,9,mysql/ddl-dml,False
+30 Sep 2024 Shift 2,10,mysql/ddl-dml,False
+30 Sep 2024 Shift 2,11,computer-hardware/data-representation-logic-gates,False
+30 Sep 2024 Shift 2,12,computer-hardware/troubleshooting,False
+30 Sep 2024 Shift 2,13,html-css/css,False
+30 Sep 2024 Shift 2,14,spreadsheets/advanced,False
+30 Sep 2024 Shift 2,15,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 2,16,spreadsheets/advanced,False
+30 Sep 2024 Shift 2,17,cyber-security/it-act,False
+30 Sep 2024 Shift 2,18,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 2,19,word-ppt/word,False
+30 Sep 2024 Shift 2,20,spreadsheets/advanced,False
+30 Sep 2024 Shift 2,21,programming/concepts,False
+30 Sep 2024 Shift 2,22,networking/devices,False
+30 Sep 2024 Shift 2,23,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,24,networking/devices,False
+30 Sep 2024 Shift 2,25,word-ppt/word,False
+30 Sep 2024 Shift 2,26,networking/internet,False
+30 Sep 2024 Shift 2,27,computer-hardware/cpu,False
+30 Sep 2024 Shift 2,28,networking/internet,False
+30 Sep 2024 Shift 2,29,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,30,spreadsheets/basic-formulas,False
+30 Sep 2024 Shift 2,31,os-hardware/windows,False
+30 Sep 2024 Shift 2,32,word-ppt/word,False
+30 Sep 2024 Shift 2,33,word-ppt/presentations,False
+30 Sep 2024 Shift 2,34,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,35,mysql/ddl-dml,False
+30 Sep 2024 Shift 2,36,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,37,networking/internet,False
+30 Sep 2024 Shift 2,38,networking/devices,False
+30 Sep 2024 Shift 2,39,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,40,networking/devices,False
+30 Sep 2024 Shift 2,41,os-hardware/windows,False
+30 Sep 2024 Shift 2,42,os-hardware/linux,False
+30 Sep 2024 Shift 2,43,networking/devices,False
+30 Sep 2024 Shift 2,44,cyber-security/security,False
+30 Sep 2024 Shift 2,45,cyber-security/security,False
+30 Sep 2024 Shift 2,46,cyber-security/security,False
+30 Sep 2024 Shift 2,47,networking/internet,False
+30 Sep 2024 Shift 2,48,os-hardware/windows,False
+30 Sep 2024 Shift 2,49,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,50,os-hardware/linux,False
+30 Sep 2024 Shift 2,51,computer-hardware/fundamentals,False
+30 Sep 2024 Shift 2,52,computer-hardware/input-devices,False
+30 Sep 2024 Shift 2,53,os-hardware/linux,False
+30 Sep 2024 Shift 2,54,os-hardware/windows,False
+30 Sep 2024 Shift 2,55,computer-hardware/storage-devices,False
+30 Sep 2024 Shift 2,56,word-ppt/word,False
+30 Sep 2024 Shift 2,57,word-ppt/word,False
+30 Sep 2024 Shift 2,58,word-ppt/word,False
+30 Sep 2024 Shift 2,59,word-ppt/word,False
+30 Sep 2024 Shift 2,60,word-ppt/word,False
+30 Sep 2024 Shift 2,61,word-ppt/word,False
+30 Sep 2024 Shift 2,62,os-hardware/dos,False
+30 Sep 2024 Shift 2,63,os-hardware/windows,False
+30 Sep 2024 Shift 2,64,networking/devices,False
+30 Sep 2024 Shift 2,65,networking/devices,False
+30 Sep 2024 Shift 2,66,networking/osi-tcpip,False
+30 Sep 2024 Shift 2,67,networking/devices,False
+30 Sep 2024 Shift 2,68,networking/devices,False
+30 Sep 2024 Shift 2,69,networking/devices,False
+30 Sep 2024 Shift 2,70,cyber-security/security,False
+30 Sep 2024 Shift 2,71,computer-hardware/data-representation-logic-gates,False
+30 Sep 2024 Shift 2,72,networking/internet,False
+30 Sep 2024 Shift 2,73,computer-hardware/cpu,False
+30 Sep 2024 Shift 2,74,cloud-sdlc/cloud,False
+30 Sep 2024 Shift 2,75,html-css/html,False
+23 Dec 2022 Shift 1,26,os-hardware/windows,False
+23 Dec 2022 Shift 1,27,os-hardware/windows,False
+23 Dec 2022 Shift 1,28,os-hardware/dos,False
+23 Dec 2022 Shift 1,29,os-hardware/windows,False
+23 Dec 2022 Shift 1,30,cyber-security/security,False
+23 Dec 2022 Shift 1,31,cyber-security/security,False
+23 Dec 2022 Shift 1,32,os-hardware/windows,False
+23 Dec 2022 Shift 1,33,computer-hardware/memory,False
+23 Dec 2022 Shift 1,34,word-ppt/word,False
+23 Dec 2022 Shift 1,35,word-ppt/word,False
+23 Dec 2022 Shift 1,36,word-ppt/word,False
+23 Dec 2022 Shift 1,37,word-ppt/word,False
+23 Dec 2022 Shift 1,38,word-ppt/word,False
+23 Dec 2022 Shift 1,39,word-ppt/word,False
+23 Dec 2022 Shift 1,40,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,41,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,42,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,43,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,44,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,45,word-ppt/presentations,False
+23 Dec 2022 Shift 1,46,word-ppt/presentations,False
+23 Dec 2022 Shift 1,47,word-ppt/presentations,False
+23 Dec 2022 Shift 1,48,word-ppt/presentations,False
+23 Dec 2022 Shift 1,49,word-ppt/presentations,False
+23 Dec 2022 Shift 1,50,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,51,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,52,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,53,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,54,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,55,networking/osi-tcpip,False
+23 Dec 2022 Shift 1,56,networking/devices,False
+23 Dec 2022 Shift 1,57,other/banking,False
+23 Dec 2022 Shift 1,58,computer-hardware/output-devices,False
+23 Dec 2022 Shift 1,59,spreadsheets/advanced,False
+23 Dec 2022 Shift 1,60,computer-hardware/data-representation-logic-gates,False
+23 Dec 2022 Shift 1,61,networking/osi-tcpip,False
+23 Dec 2022 Shift 1,62,computer-hardware/fundamentals,False
+23 Dec 2022 Shift 1,63,word-ppt/word,False
+23 Dec 2022 Shift 1,64,word-ppt/word,False
+23 Dec 2022 Shift 1,65,mysql/ddl-dml,False
+23 Dec 2022 Shift 1,66,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 1,67,other/banking,False
+23 Dec 2022 Shift 1,68,os-hardware/windows,False
+23 Dec 2022 Shift 1,69,networking/internet,False
+23 Dec 2022 Shift 1,70,word-ppt/presentations,False
+23 Dec 2022 Shift 1,71,computer-hardware/fundamentals,False
+23 Dec 2022 Shift 1,72,word-ppt/presentations,False
+23 Dec 2022 Shift 1,73,computer-hardware/memory,False
+23 Dec 2022 Shift 1,74,networking/internet,False
+23 Dec 2022 Shift 1,75,word-ppt/word,False
+23 Dec 2022 Shift 1,76,other/banking,False
+23 Dec 2022 Shift 1,77,spreadsheets/advanced,False
+23 Dec 2022 Shift 1,78,old/tally-vba,False
+23 Dec 2022 Shift 1,79,networking/osi-tcpip,False
+23 Dec 2022 Shift 1,80,word-ppt/word,False
+23 Dec 2022 Shift 1,81,computer-hardware/input-devices,False
+23 Dec 2022 Shift 1,82,networking/devices,False
+23 Dec 2022 Shift 1,83,networking/internet,False
+23 Dec 2022 Shift 1,84,html-css/html,False
+23 Dec 2022 Shift 1,85,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,86,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,87,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,88,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,89,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,90,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,91,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,92,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 1,93,python/basics,False
+23 Dec 2022 Shift 1,94,python/basics,False
+23 Dec 2022 Shift 1,95,python/basics,False
+23 Dec 2022 Shift 1,96,python/basics,False
+23 Dec 2022 Shift 1,97,python/basics,False
+23 Dec 2022 Shift 1,98,java/basics,False
+23 Dec 2022 Shift 1,99,python/basics,False
+23 Dec 2022 Shift 1,100,java/basics,False
+23 Dec 2022 Shift 2,26,os-hardware/windows,False
+23 Dec 2022 Shift 2,27,os-hardware/windows,False
+23 Dec 2022 Shift 2,28,os-hardware/linux,False
+23 Dec 2022 Shift 2,29,os-hardware/windows,False
+23 Dec 2022 Shift 2,30,os-hardware/windows,False
+23 Dec 2022 Shift 2,31,os-hardware/linux,False
+23 Dec 2022 Shift 2,32,os-hardware/linux,False
+23 Dec 2022 Shift 2,33,word-ppt/word,False
+23 Dec 2022 Shift 2,34,word-ppt/word,False
+23 Dec 2022 Shift 2,35,word-ppt/word,False
+23 Dec 2022 Shift 2,36,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 2,37,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 2,38,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 2,39,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 2,40,word-ppt/word,False
+23 Dec 2022 Shift 2,41,programming/concepts,False
+23 Dec 2022 Shift 2,42,word-ppt/presentations,False
+23 Dec 2022 Shift 2,43,word-ppt/presentations,False
+23 Dec 2022 Shift 2,44,word-ppt/presentations,False
+23 Dec 2022 Shift 2,45,word-ppt/presentations,False
+23 Dec 2022 Shift 2,46,word-ppt/presentations,False
+23 Dec 2022 Shift 2,47,mysql/ddl-dml,False
+23 Dec 2022 Shift 2,48,mysql/ddl-dml,False
+23 Dec 2022 Shift 2,49,mysql/ddl-dml,False
+23 Dec 2022 Shift 2,50,mysql/ddl-dml,False
+23 Dec 2022 Shift 2,51,networking/osi-tcpip,False
+23 Dec 2022 Shift 2,52,networking/osi-tcpip,False
+23 Dec 2022 Shift 2,53,networking/devices,False
+23 Dec 2022 Shift 2,54,word-ppt/presentations,False
+23 Dec 2022 Shift 2,55,os-hardware/windows,False
+23 Dec 2022 Shift 2,56,networking/internet,False
+23 Dec 2022 Shift 2,57,spreadsheets/advanced,False
+23 Dec 2022 Shift 2,58,word-ppt/word,False
+23 Dec 2022 Shift 2,59,computer-hardware/fundamentals,False
+23 Dec 2022 Shift 2,60,word-ppt/word,False
+23 Dec 2022 Shift 2,61,computer-hardware/storage-devices,False
+23 Dec 2022 Shift 2,62,computer-hardware/fundamentals,False
+23 Dec 2022 Shift 2,63,computer-hardware/input-devices,False
+23 Dec 2022 Shift 2,64,word-ppt/word,False
+23 Dec 2022 Shift 2,65,word-ppt/word,False
+23 Dec 2022 Shift 2,66,spreadsheets/basic-formulas,False
+23 Dec 2022 Shift 2,67,word-ppt/word,False
+23 Dec 2022 Shift 2,68,other/banking,False
+23 Dec 2022 Shift 2,69,networking/devices,False
+23 Dec 2022 Shift 2,70,word-ppt/word,False
+23 Dec 2022 Shift 2,71,spreadsheets/advanced,False
+23 Dec 2022 Shift 2,72,word-ppt/word,False
+23 Dec 2022 Shift 2,73,word-ppt/word,False
+23 Dec 2022 Shift 2,74,os-hardware/windows,False
+23 Dec 2022 Shift 2,75,os-hardware/windows,False
+23 Dec 2022 Shift 2,76,mysql/ddl-dml,False
+23 Dec 2022 Shift 2,77,networking/internet,False
+23 Dec 2022 Shift 2,78,computer-hardware/data-representation-logic-gates,False
+23 Dec 2022 Shift 2,79,networking/internet,False
+23 Dec 2022 Shift 2,80,word-ppt/word,False
+23 Dec 2022 Shift 2,81,computer-hardware/cpu,False
+23 Dec 2022 Shift 2,82,cyber-security/security,False
+23 Dec 2022 Shift 2,83,os-hardware/windows,False
+23 Dec 2022 Shift 2,84,os-hardware/windows,False
+23 Dec 2022 Shift 2,85,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,86,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,87,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,88,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,89,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,90,cloud-sdlc/cloud,False
+23 Dec 2022 Shift 2,91,python/basics,False
+23 Dec 2022 Shift 2,92,python/basics,False
+23 Dec 2022 Shift 2,93,java/basics,False
+23 Dec 2022 Shift 2,94,java/basics,False
+23 Dec 2022 Shift 2,95,java/basics,False
+23 Dec 2022 Shift 2,96,java/basics,False
+23 Dec 2022 Shift 2,97,java/basics,False
+23 Dec 2022 Shift 2,98,spreadsheets/advanced,False
+23 Dec 2022 Shift 2,99,networking/internet,False
+23 Dec 2022 Shift 2,100,cyber-security/security,False
+24 Dec 2022 Shift 1,26,mysql/ddl-dml,False
+24 Dec 2022 Shift 1,27,computer-hardware/input-devices,False
+24 Dec 2022 Shift 1,28,computer-hardware/input-devices,False
+24 Dec 2022 Shift 1,29,word-ppt/word,False
+24 Dec 2022 Shift 1,30,computer-hardware/storage-devices,False
+24 Dec 2022 Shift 1,31,word-ppt/word,False
+24 Dec 2022 Shift 1,32,networking/osi-tcpip,False
+24 Dec 2022 Shift 1,33,networking/internet,False
+24 Dec 2022 Shift 1,34,cloud-sdlc/sdlc,False
+24 Dec 2022 Shift 1,35,os-hardware/windows,False
+24 Dec 2022 Shift 1,36,mysql/ddl-dml,False
+24 Dec 2022 Shift 1,37,os-hardware/linux,False
+24 Dec 2022 Shift 1,38,word-ppt/word,False
+24 Dec 2022 Shift 1,39,word-ppt/word,False
+24 Dec 2022 Shift 1,40,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 1,41,other/banking,False
+24 Dec 2022 Shift 1,42,html-css/html,False
+24 Dec 2022 Shift 1,43,os-hardware/windows,False
+24 Dec 2022 Shift 1,44,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 1,45,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 1,46,os-hardware/windows,False
+24 Dec 2022 Shift 1,47,computer-hardware/input-devices,False
+24 Dec 2022 Shift 1,48,cyber-security/security,False
+24 Dec 2022 Shift 1,49,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,50,word-ppt/presentations,False
+24 Dec 2022 Shift 1,51,spreadsheets/advanced,False
+24 Dec 2022 Shift 1,52,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,53,networking/internet,False
+24 Dec 2022 Shift 1,54,os-hardware/windows,False
+24 Dec 2022 Shift 1,55,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,56,networking/internet,False
+24 Dec 2022 Shift 1,57,os-hardware/windows,False
+24 Dec 2022 Shift 1,58,computer-hardware/memory,False
+24 Dec 2022 Shift 1,59,cyber-security/security,False
+24 Dec 2022 Shift 1,60,word-ppt/word,False
+24 Dec 2022 Shift 1,61,networking/devices,False
+24 Dec 2022 Shift 1,62,networking/internet,False
+24 Dec 2022 Shift 1,63,networking/osi-tcpip,False
+24 Dec 2022 Shift 1,64,html-css/html,False
+24 Dec 2022 Shift 1,65,html-css/html,False
+24 Dec 2022 Shift 1,66,html-css/html,False
+24 Dec 2022 Shift 1,67,javascript/basics,False
+24 Dec 2022 Shift 1,68,javascript/basics,False
+24 Dec 2022 Shift 1,69,programming/concepts,False
+24 Dec 2022 Shift 1,70,javascript/basics,False
+24 Dec 2022 Shift 1,71,programming/concepts,False
+24 Dec 2022 Shift 1,72,javascript/basics,False
+24 Dec 2022 Shift 1,73,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,74,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,75,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,76,spreadsheets/advanced,False
+24 Dec 2022 Shift 1,77,spreadsheets/power-query,False
+24 Dec 2022 Shift 1,78,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 1,79,ecommerce/basics,False
+24 Dec 2022 Shift 1,80,ecommerce/basics,False
+24 Dec 2022 Shift 1,81,ecommerce/basics,False
+24 Dec 2022 Shift 1,82,cyber-security/security,False
+24 Dec 2022 Shift 1,83,cyber-security/security,False
+24 Dec 2022 Shift 1,84,cyber-security/security,False
+24 Dec 2022 Shift 1,85,cloud-sdlc/cloud,False
+24 Dec 2022 Shift 1,86,java/basics,False
+24 Dec 2022 Shift 1,87,os-hardware/windows,False
+24 Dec 2022 Shift 1,88,mysql/ddl-dml,False
+24 Dec 2022 Shift 1,89,computer-hardware/output-devices,False
+24 Dec 2022 Shift 1,90,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 1,91,programming/concepts,False
+24 Dec 2022 Shift 1,92,word-ppt/presentations,False
+24 Dec 2022 Shift 1,93,computer-hardware/storage-devices,False
+24 Dec 2022 Shift 1,94,computer-hardware/fundamentals,False
+24 Dec 2022 Shift 1,95,networking/internet,False
+24 Dec 2022 Shift 1,96,networking/devices,False
+24 Dec 2022 Shift 1,97,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 1,98,computer-hardware/output-devices,False
+24 Dec 2022 Shift 1,99,word-ppt/word,False
+24 Dec 2022 Shift 1,100,networking/internet,False
+24 Dec 2022 Shift 2,26,computer-hardware/cpu,False
+24 Dec 2022 Shift 2,27,mysql/ddl-dml,False
+24 Dec 2022 Shift 2,28,computer-hardware/fundamentals,False
+24 Dec 2022 Shift 2,29,programming/concepts,False
+24 Dec 2022 Shift 2,30,computer-hardware/input-devices,False
+24 Dec 2022 Shift 2,31,computer-hardware/fundamentals,False
+24 Dec 2022 Shift 2,32,os-hardware/windows,False
+24 Dec 2022 Shift 2,33,computer-hardware/storage-devices,False
+24 Dec 2022 Shift 2,34,computer-hardware/fundamentals,False
+24 Dec 2022 Shift 2,35,networking/internet,False
+24 Dec 2022 Shift 2,36,cloud-sdlc/sdlc,False
+24 Dec 2022 Shift 2,37,computer-hardware/storage-devices,False
+24 Dec 2022 Shift 2,38,networking/devices,False
+24 Dec 2022 Shift 2,39,computer-hardware/output-devices,False
+24 Dec 2022 Shift 2,40,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,41,word-ppt/word,False
+24 Dec 2022 Shift 2,42,computer-hardware/memory,False
+24 Dec 2022 Shift 2,43,word-ppt/word,False
+24 Dec 2022 Shift 2,44,other/banking,False
+24 Dec 2022 Shift 2,45,other/banking,False
+24 Dec 2022 Shift 2,46,word-ppt/word,False
+24 Dec 2022 Shift 2,47,computer-hardware/fundamentals,False
+24 Dec 2022 Shift 2,48,other/unclear,False
+24 Dec 2022 Shift 2,49,other/banking,False
+24 Dec 2022 Shift 2,50,networking/internet,False
+24 Dec 2022 Shift 2,51,networking/devices,False
+24 Dec 2022 Shift 2,52,networking/devices,False
+24 Dec 2022 Shift 2,53,html-css/html,False
+24 Dec 2022 Shift 2,54,html-css/html,False
+24 Dec 2022 Shift 2,55,html-css/html,False
+24 Dec 2022 Shift 2,56,html-css/html,False
+24 Dec 2022 Shift 2,57,html-css/html,False
+24 Dec 2022 Shift 2,58,javascript/basics,False
+24 Dec 2022 Shift 2,59,javascript/basics,False
+24 Dec 2022 Shift 2,60,javascript/basics,False
+24 Dec 2022 Shift 2,61,programming/concepts,False
+24 Dec 2022 Shift 2,62,javascript/basics,False
+24 Dec 2022 Shift 2,63,programming/concepts,False
+24 Dec 2022 Shift 2,64,javascript/basics,False
+24 Dec 2022 Shift 2,65,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,66,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,67,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,68,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,69,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,70,cyber-security/security,False
+24 Dec 2022 Shift 2,71,cyber-security/security,False
+24 Dec 2022 Shift 2,72,ecommerce/basics,False
+24 Dec 2022 Shift 2,73,other/unclear,False
+24 Dec 2022 Shift 2,74,cyber-security/security,False
+24 Dec 2022 Shift 2,75,cyber-security/security,False
+24 Dec 2022 Shift 2,76,networking/internet,False
+24 Dec 2022 Shift 2,77,cyber-security/security,False
+24 Dec 2022 Shift 2,78,cyber-security/security,False
+24 Dec 2022 Shift 2,79,os-hardware/windows,False
+24 Dec 2022 Shift 2,80,networking/osi-tcpip,False
+24 Dec 2022 Shift 2,81,computer-hardware/data-representation-logic-gates,False
+24 Dec 2022 Shift 2,82,word-ppt/word,False
+24 Dec 2022 Shift 2,83,word-ppt/word,False
+24 Dec 2022 Shift 2,84,word-ppt/word,False
+24 Dec 2022 Shift 2,85,word-ppt/presentations,False
+24 Dec 2022 Shift 2,86,os-hardware/windows,False
+24 Dec 2022 Shift 2,87,os-hardware/windows,False
+24 Dec 2022 Shift 2,88,cyber-security/security,False
+24 Dec 2022 Shift 2,89,os-hardware/windows,False
+24 Dec 2022 Shift 2,90,os-hardware/windows,False
+24 Dec 2022 Shift 2,91,word-ppt/word,False
+24 Dec 2022 Shift 2,92,word-ppt/word,False
+24 Dec 2022 Shift 2,93,word-ppt/presentations,False
+24 Dec 2022 Shift 2,94,word-ppt/presentations,False
+24 Dec 2022 Shift 2,95,spreadsheets/basic-formulas,False
+24 Dec 2022 Shift 2,96,programming/concepts,False
+24 Dec 2022 Shift 2,97,programming/concepts,False
+24 Dec 2022 Shift 2,98,ecommerce/basics,False
+24 Dec 2022 Shift 2,99,programming/concepts,False
+24 Dec 2022 Shift 2,100,cyber-security/security,False
+2016 Shift1,1,javascript/basics,False
+2016 Shift1,2,os-hardware/windows,False
+2016 Shift1,3,computer-hardware/storage-devices,False
+2016 Shift1,4,mysql/ddl-dml,False
+2016 Shift1,5,os-hardware/windows,False
+2016 Shift1,6,networking/devices,False
+2016 Shift1,7,javascript/basics,False
+2016 Shift1,8,cyber-security/security,False
+2016 Shift1,9,ecommerce/basics,True
+2016 Shift1,10,word-ppt/presentations,False
+2016 Shift1,11,os-hardware/windows,False
+2016 Shift1,12,html-css/html,False
+2016 Shift1,13,cyber-security/security,False
+2016 Shift1,14,word-ppt/word,False
+2016 Shift1,15,os-hardware/windows,False
+2016 Shift1,16,networking/devices,False
+2016 Shift1,17,networking/osi-tcpip,False
+2016 Shift1,18,spreadsheets/basic-formulas,True
+2016 Shift1,19,word-ppt/word,False
+2016 Shift1,20,os-hardware/windows,False
+2016 Shift1,21,computer-hardware/fundamentals,False
+2016 Shift1,22,spreadsheets/basic-formulas,False
+2016 Shift1,23,spreadsheets/basic-formulas,False
+2016 Shift1,24,computer-hardware/power-smps-ups,False
+2016 Shift1,25,os-hardware/windows,False
+2016 Shift1,27,os-hardware/windows,False
+2016 Shift1,28,computer-hardware/fundamentals,False
+2016 Shift1,29,networking/osi-tcpip,False
+2016 Shift1,30,word-ppt/word,False
+2016 Shift1,31,word-ppt/presentations,False
+2016 Shift1,32,os-hardware/windows,False
+2016 Shift1,33,old/tally-vba,False
+2016 Shift1,34,computer-hardware/data-representation-logic-gates,False
+2016 Shift1,35,spreadsheets/basic-formulas,False
+2016 Shift1,36,computer-hardware/storage-devices,False
+2016 Shift1,37,networking/devices,False
+2016 Shift1,38,networking/devices,False
+2016 Shift1,39,os-hardware/windows,False
+2016 Shift1,40,computer-hardware/storage-devices,False
+2016 Shift1,41,mysql/ddl-dml,False
+2016 Shift1,42,os-hardware/linux,False
+2016 Shift1,43,html-css/html,True
+2016 Shift1,44,computer-hardware/output-devices,False
+2016 Shift1,45,networking/osi-tcpip,False
+2016 Shift1,46,programming/concepts,False
+2016 Shift1,47,html-css/html,False
+2016 Shift1,48,os-hardware/dos,False
+2016 Shift1,49,computer-hardware/fundamentals,False
+2016 Shift1,50,old/tally-vba,False
+2016 Shift1,51,computer-hardware/storage-devices,False
+2016 Shift1,52,spreadsheets/basic-formulas,False
+2016 Shift1,53,networking/osi-tcpip,False
+2016 Shift1,54,os-hardware/windows,False
+2016 Shift1,55,mysql/ddl-dml,False
+2016 Shift1,56,programming/concepts,False
+2016 Shift1,57,old/tally-vba,False
+2016 Shift1,58,networking/internet,False
+2016 Shift1,59,networking/osi-tcpip,False
+2016 Shift1,60,old/tally-vba,False
+2016 Shift1,61,javascript/basics,False
+2016 Shift1,62,spreadsheets/basic-formulas,False
+2016 Shift1,63,ecommerce/basics,False
+2016 Shift1,64,html-css/html,False
+2016 Shift1,65,os-hardware/dos,False
+2016 Shift1,66,mysql/ddl-dml,False
+2016 Shift1,67,cloud-sdlc/sdlc,False
+2016 Shift1,68,word-ppt/word,False
+2016 Shift1,69,word-ppt/word,False
+2016 Shift1,70,computer-hardware/output-devices,False
+2016 Shift1,71,word-ppt/word,False
+2016 Shift1,72,computer-hardware/fundamentals,False
+2016 Shift1,73,computer-hardware/storage-devices,False
+2016 Shift1,74,computer-hardware/fundamentals,False
+2016 Shift1,75,networking/devices,False
+2016 Shift2,1,html-css/html,False
+2016 Shift2,2,networking/devices,False
+2016 Shift2,3,mysql/ddl-dml,False
+2016 Shift2,4,html-css/html,False
+2016 Shift2,5,networking/osi-tcpip,True
+2016 Shift2,6,mysql/ddl-dml,False
+2016 Shift2,7,computer-hardware/data-representation-logic-gates,False
+2016 Shift2,8,html-css/html,False
+2016 Shift2,9,old/tally-vba,False
+2016 Shift2,10,os-hardware/linux,False
+2016 Shift2,11,networking/internet,False
+2016 Shift2,12,computer-hardware/input-devices,False
+2016 Shift2,13,computer-hardware/power-smps-ups,False
+2016 Shift2,14,word-ppt/word,False
+2016 Shift2,15,ecommerce/basics,False
+2016 Shift2,16,networking/osi-tcpip,False
+2016 Shift2,17,spreadsheets/basic-formulas,False
+2016 Shift2,18,computer-hardware/fundamentals,False
+2016 Shift2,19,word-ppt/word,False
+2016 Shift2,20,old/tally-vba,False
+2016 Shift2,21,,True
+2016 Shift2,22,computer-hardware/fundamentals,False
+2016 Shift2,23,computer-hardware/memory,False
+2016 Shift2,24,spreadsheets/basic-formulas,False
+2016 Shift2,25,word-ppt/word,False
+2016 Shift2,26,computer-hardware/fundamentals,False
+2016 Shift2,27,computer-hardware/storage-devices,False
+2016 Shift2,28,computer-hardware/motherboard,False
+2016 Shift2,29,networking/osi-tcpip,False
+2016 Shift2,30,computer-hardware/cpu,False
+2016 Shift2,31,spreadsheets/basic-formulas,False
+2016 Shift2,32,computer-hardware/fundamentals,False
+2016 Shift2,33,os-hardware/windows,False
+2016 Shift2,34,computer-hardware/fundamentals,False
+2016 Shift2,35,cloud-sdlc/sdlc,False
+2016 Shift2,36,old/tally-vba,False
+2016 Shift2,37,spreadsheets/basic-formulas,False
+2016 Shift2,38,os-hardware/windows,False
+2016 Shift2,39,old/tally-vba,False
+2016 Shift2,40,cyber-security/security,False
+2016 Shift2,41,word-ppt/presentations,False
+2016 Shift2,42,computer-hardware/input-devices,False
+2016 Shift2,43,mysql/ddl-dml,False
+2016 Shift2,44,networking/osi-tcpip,False
+2016 Shift2,45,cyber-security/security,True
+2016 Shift2,46,os-hardware/windows,False
+2016 Shift2,47,computer-hardware/storage-devices,False
+2016 Shift2,48,cyber-security/security,False
+2016 Shift2,49,computer-hardware/data-representation-logic-gates,False
+2016 Shift2,50,spreadsheets/basic-formulas,False
+2016 Shift2,51,html-css/html,False
+2016 Shift2,52,os-hardware/dos,False
+2016 Shift2,53,word-ppt/presentations,False
+2016 Shift2,54,networking/internet,True
+2016 Shift2,55,computer-hardware/data-representation-logic-gates,False
+2016 Shift2,56,os-hardware/linux,False
+2016 Shift2,57,computer-hardware/memory,False
+2016 Shift2,58,computer-hardware/fundamentals,False
+2016 Shift2,59,cyber-security/security,False
+2016 Shift2,60,javascript/basics,False
+2016 Shift2,61,ecommerce/basics,False
+2016 Shift2,62,javascript/basics,False
+2016 Shift2,63,spreadsheets/basic-formulas,False
+2016 Shift2,64,os-hardware/windows,False
+2016 Shift2,65,networking/osi-tcpip,False
+2016 Shift2,66,word-ppt/word,False
+2016 Shift2,67,word-ppt/word,False
+2016 Shift2,68,computer-hardware/fundamentals,False
+2016 Shift2,69,os-hardware/dos,False
+2016 Shift2,70,ecommerce/basics,False
+2016 Shift2,71,os-hardware/windows,False
+2016 Shift2,72,html-css/html,False
+2016 Shift2,73,computer-hardware/fundamentals,False
+2016 Shift2,74,word-ppt/word,False
+2016 Shift2,75,computer-hardware/cpu,False
+2016 Shift3,1,cyber-security/security,False
+2016 Shift3,2,computer-hardware/data-representation-logic-gates,False
+2016 Shift3,3,ecommerce/basics,False
+2016 Shift3,4,networking/devices,False
+2016 Shift3,5,os-hardware/windows,False
+2016 Shift3,6,mysql/ddl-dml,False
+2016 Shift3,7,computer-hardware/output-devices,False
+2016 Shift3,8,os-hardware/windows,False
+2016 Shift3,9,computer-hardware/fundamentals,False
+2016 Shift3,10,os-hardware/linux,False
+2016 Shift3,11,html-css/html,False
+2016 Shift3,12,computer-hardware/memory,False
+2016 Shift3,13,html-css/html,False
+2016 Shift3,14,computer-hardware/data-representation-logic-gates,False
+2016 Shift3,15,word-ppt/word,False
+2016 Shift3,16,computer-hardware/ports-connectors,False
+2016 Shift3,17,spreadsheets/basic-formulas,False
+2016 Shift3,18,word-ppt/word,False
+2016 Shift3,19,networking/devices,False
+2016 Shift3,20,mysql/ddl-dml,False
+2016 Shift3,21,javascript/basics,False
+2016 Shift3,22,old/tally-vba,False
+2016 Shift3,23,computer-hardware/cpu,False
+2016 Shift3,24,spreadsheets/basic-formulas,False
+2016 Shift3,25,cyber-security/security,False
+2016 Shift3,26,spreadsheets/basic-formulas,False
+2016 Shift3,27,computer-hardware/input-devices,False
+2016 Shift3,28,os-hardware/dos,True
+2016 Shift3,29,os-hardware/windows,False
+2016 Shift3,30,computer-hardware/memory,False
+2016 Shift3,31,computer-hardware/input-devices,False
+2016 Shift3,32,networking/osi-tcpip,True
+2016 Shift3,33,cyber-security/security,False
+2016 Shift3,34,word-ppt/word,False
+2016 Shift3,35,mysql/ddl-dml,False
+2016 Shift3,36,spreadsheets/basic-formulas,False
+2016 Shift3,37,networking/internet,False
+2016 Shift3,38,spreadsheets/basic-formulas,False
+2016 Shift3,39,networking/devices,False
+2016 Shift3,40,html-css/html,False
+2016 Shift3,41,networking/osi-tcpip,False
+2016 Shift3,42,networking/devices,False
+2016 Shift3,43,computer-hardware/fundamentals,False
+2016 Shift3,44,computer-hardware/storage-devices,False
+2016 Shift3,45,os-hardware/windows,False
+2016 Shift3,46,javascript/basics,False
+2016 Shift3,47,cyber-security/security,False
+2016 Shift3,48,computer-hardware/fundamentals,False
+2016 Shift3,49,word-ppt/word,False
+2016 Shift3,50,computer-hardware/fundamentals,False
+2016 Shift3,51,networking/osi-tcpip,False
+2016 Shift3,52,cyber-security/security,False
+2016 Shift3,53,os-hardware/windows,False
+2016 Shift3,54,spreadsheets/advanced,False
+2016 Shift3,55,computer-hardware/data-representation-logic-gates,False
+2016 Shift3,56,computer-hardware/storage-devices,False
+2016 Shift3,57,mysql/ddl-dml,False
+2016 Shift3,58,os-hardware/linux,False
+2016 Shift3,59,computer-hardware/ports-connectors,False
+2016 Shift3,60,old/tally-vba,False
+2016 Shift3,61,,True
+2016 Shift3,62,os-hardware/windows,False
+2016 Shift3,63,word-ppt/presentations,False
+2016 Shift3,64,word-ppt/word,False
+2016 Shift3,65,html-css/html,False
+2016 Shift3,66,programming/concepts,False
+2016 Shift3,67,computer-hardware/fundamentals,False
+2016 Shift3,68,,True
+2016 Shift3,69,computer-hardware/input-devices,False
+2016 Shift3,70,word-ppt/presentations,False
+2016 Shift3,71,computer-hardware/output-devices,False
+2016 Shift3,72,computer-hardware/memory,False
+2016 Shift3,73,spreadsheets/basic-formulas,False
+2016 Shift3,74,word-ppt/word,False
+2016 Shift3,75,computer-hardware/fundamentals,False
