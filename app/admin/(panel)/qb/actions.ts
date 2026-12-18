@@ -4,7 +4,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { subjectMarks } from '@/lib/examWeights';
 import { COACH_CHAIN, GroqUnavailable, groqConfigured, groqJsonAny } from '@/lib/groq';
 import {
-  DEFAULT_CRITERIA, ITEM_COLS, SOURCE_COLS, fetchPaper, getCriteria, itemKey, papersFor, questionOf, splitKey,
+  DEFAULT_CRITERIA, ITEM_COLS, SOURCE_COLS, fetchPaper, fetchSource, getCriteria, itemKey, papersFor, questionOf, splitKey,
   type Criteria, type Item, type Source,
 } from '@/lib/qb';
 import {
@@ -54,7 +54,7 @@ export async function addSource(link: string): Promise<Res> {
   const { data: existing } = await supabase.from('qb_sources').select(SOURCE_COLS).eq('paper_id', info.paper_id).maybeSingle();
   if (existing) {
     const old = (existing as Source);
-    const prev = await fetchPaper(old.drive_id);
+    const prev = await fetchSource(old);
     const { data: its } = await supabase.from('qb_items').select('qno, status').eq('source_id', old.id);
     const approved = new Set((its ?? []).filter((i) => i.status === 'approved').map((i) => i.qno as number));
     let changed = 0, changedApproved = 0, added = 0;
@@ -66,7 +66,9 @@ export async function addSource(link: string): Promise<Res> {
         if (approved.has(q.pyq.no)) changedApproved++;
       }
     }
-    const summary = `${added} new, ${changed} changed (${changedApproved} of them approved). Admin decisions are kept.`;
+    const summary = prev.ok
+      ? `${added} new, ${changed} changed (${changedApproved} of them approved). Admin decisions are kept.`
+      : `The old file could not be read to compare (it may have been edited in Drive), so every approved question will be marked "changed since approval" for a second look. Admin decisions are kept.`;
     const { error } = await supabase.from('qb_sources').update({ pending_drive_id: id, pending_sha256: f.sha256, pending_summary: summary }).eq('id', old.id);
     if (error) return { ok: false, error: error.message };
     refresh();
@@ -102,7 +104,7 @@ export async function confirmReplace(sourceId: string, accept: boolean): Promise
     refresh();
     return { ok: true, message: 'The newer file was set aside. The paper keeps its current file.' };
   }
-  const [next, prev] = await Promise.all([fetchPaper(s.pending_drive_id, true), fetchPaper(s.drive_id)]);
+  const [next, prev] = await Promise.all([fetchPaper(s.pending_drive_id, true), fetchSource(s)]);
   if (!next.ok) return { ok: false, error: next.error };
   const { data: its } = await supabase.from('qb_items').select('qno, status').eq('source_id', sourceId);
   const have = new Map((its ?? []).map((i) => [i.qno as number, i.status as string]));
@@ -188,8 +190,8 @@ export async function updateItem(sourceId: string, qno: number, patch: ItemPatch
   if (!cur) return { ok: false, error: 'Question not found.' };
   let base: QbQuestion | undefined;
   if (patch.text || patch.status === 'approved') {
-    const { data: s } = await supabase.from('qb_sources').select('drive_id').eq('id', sourceId).single();
-    const f = s ? await fetchPaper(s.drive_id) : null;
+    const { data: s } = await supabase.from('qb_sources').select('drive_id, file_sha256').eq('id', sourceId).single();
+    const f = s ? await fetchSource(s) : null;
     base = f?.ok ? questionOf(f.paper, qno) : undefined;
     if (!base) return { ok: false, error: 'Could not read the paper file to compare the text.' };
   }
@@ -227,10 +229,10 @@ export async function bulkStatus(keys: string[], status: string): Promise<Res> {
     if (status === 'approved') {
       // Only questions that are complete as students would see them: text, four options, an answer among them.
       const [{ data: s }, { data: ov }] = await Promise.all([
-        supabase.from('qb_sources').select('drive_id').eq('id', sourceId).single(),
+        supabase.from('qb_sources').select('drive_id, file_sha256').eq('id', sourceId).single(),
         supabase.from('qb_items').select('qno, override').eq('source_id', sourceId).in('qno', all),
       ]);
-      const f = s ? await fetchPaper(s.drive_id) : null;
+      const f = s ? await fetchSource(s) : null;
       if (!f?.ok) return { ok: false, error: f?.error ?? 'Paper not found.' };
       const over = new Map((ov ?? []).map((x) => [x.qno as number, x.override as QbOverride | null]));
       qnos = all.filter((n) => { const b = questionOf(f.paper, n); return !!b && isComplete(effective(b, over.get(n))); });
@@ -265,10 +267,10 @@ export async function findRepeatsAll(): Promise<Res> {
   if (!(await isAdmin())) return NOT_ADMIN;
   const supabase = createClient();
   const [{ data: srcs }, { data: its }] = await Promise.all([
-    supabase.from('qb_sources').select('id, drive_id, title, paper_id'),
+    supabase.from('qb_sources').select('id, drive_id, file_sha256, title, paper_id'),
     supabase.from('qb_items').select('source_id, qno, repeat_papers, similar_keys, dup_of'),
   ]);
-  const sources = (srcs ?? []) as Pick<Source, 'id' | 'drive_id' | 'title' | 'paper_id'>[];
+  const sources = (srcs ?? []) as Pick<Source, 'id' | 'drive_id' | 'file_sha256' | 'title' | 'paper_id'>[];
   const { map, failed } = await papersFor(sources);
   if (failed.length) return { ok: false, error: `Could not read: ${failed.join(', ')}.` };
   const paperOf = new Map(sources.map((s) => [s.id, s.paper_id]));
@@ -314,16 +316,16 @@ export async function analyseBatch(sourceId: string, redo = false): Promise<Res 
   const supabase = createClient();
   const criteria = await getCriteria();
   const [{ data: s }, { data: its }, { data: subs }, { data: tops }] = await Promise.all([
-    supabase.from('qb_sources').select('drive_id, title').eq('id', sourceId).single(),
+    supabase.from('qb_sources').select('drive_id, file_sha256, title').eq('id', sourceId).single(),
     supabase.from('qb_items').select(ITEM_COLS).eq('source_id', sourceId).order('qno'),
     supabase.from('subjects').select('id, slug, name_en'),
     supabase.from('topics').select('slug, name_en, subject_id'),
   ]);
   if (!s) return { ok: false, error: 'Paper not found.' };
-  const f = await fetchPaper(s.drive_id);
+  const f = await fetchSource(s);
   if (!f.ok) return { ok: false, error: f.error };
   const all = (its ?? []) as Item[];
-  const todo = all.filter((i) => (redo ? true : !i.ai)).slice(0, 12);
+  const todo = all.filter((i) => (redo ? true : !i.ai)).slice(0, 6); // small batches stay inside Groq's free per-minute limit
   if (!todo.length) return { ok: true, message: 'Every question in this paper has been analysed.', left: 0 };
 
   const subjects = (subs ?? []) as { id: string; slug: string; name_en: string }[];
@@ -357,7 +359,7 @@ Reply with JSON only: {"items":[{"n":1,...}]}, one item per question, same n.`;
 
   let raw: { items?: AiOut[] };
   try {
-    raw = (await groqJsonAny(COACH_CHAIN, system, JSON.stringify(payload), 4000, { temperature: 0.1, timeoutMs: 55000 })) as { items?: AiOut[] };
+    raw = (await groqJsonAny(COACH_CHAIN, system, JSON.stringify(payload), 1800, { temperature: 0.1, timeoutMs: 50000 })) as { items?: AiOut[] };
   } catch (e) {
     console.error('[qb analyse] Groq call failed:', e instanceof Error ? e.message : 'error');
     return { ok: false, error: e instanceof GroqUnavailable ? 'The AI is busy right now. Try again in a minute.' : 'Something went wrong. Try again.' };
@@ -429,8 +431,8 @@ export async function importSheet(text: string): Promise<Res & { notes?: string[
     const qno = Number(get('q_no'));
     if (!/^[0-9a-f-]{36}$/i.test(sourceId) || !Number.isInteger(qno)) { notes.push(`Line ${line}: no source or question number, skipped.`); continue; }
     if (!files.has(sourceId)) {
-      const { data: s } = await supabase.from('qb_sources').select('drive_id').eq('id', sourceId).maybeSingle();
-      const f = s ? await fetchPaper(s.drive_id) : null;
+      const { data: s } = await supabase.from('qb_sources').select('drive_id, file_sha256').eq('id', sourceId).maybeSingle();
+      const f = s ? await fetchSource(s) : null;
       files.set(sourceId, f?.ok ? f.paper : null);
     }
     const paper = files.get(sourceId);

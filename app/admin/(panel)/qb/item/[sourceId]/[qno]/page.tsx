@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ITEM_COLS, SOURCE_COLS, loadQuestions, paperLabel, splitKey, type Item, type Source } from '@/lib/qb';
 import { IMPORTANCE_LABEL, QTYPE_LABEL, effective, frequencyLabel, type Importance, type QbQuestion, type QType } from '@/lib/qbCore';
-import { fetchPaper, questionOf } from '@/lib/qb';
+import { fetchSource, questionOf } from '@/lib/qb';
 import { createClient } from '@/lib/supabase/server';
 import { ItemEditor } from '../../../QbAdmin';
 
@@ -39,7 +39,7 @@ export default async function QbItemPage(props: { params: Promise<{ sourceId: st
   if (!s || !it) notFound();
   const source = s as Source;
   const item = it as Item;
-  const f = await fetchPaper(source.drive_id);
+  const f = await fetchSource(source);
   const base = f.ok ? questionOf(f.paper, qno) : undefined;
   const q = base ? effective(base, item.override) : null;
   const similar = item.similar_keys.length ? (await loadQuestions(item.similar_keys.slice(0, 6), { admin: true })).list : [];

@@ -60,7 +60,7 @@ export function VisibleToggle({ sourceId, visible }: { sourceId: string; visible
   );
 }
 
-/** Runs the AI over a paper in batches of 12 until it is done or something fails. */
+/** Runs the AI over a paper in small batches until it is done, waiting when Groq's per-minute limit is reached. */
 export function AnalyseButton({ sourceId, left }: { sourceId: string; left: number }) {
   const [state, setState] = useState('');
   const [running, setRunning] = useState(false);
@@ -68,10 +68,16 @@ export function AnalyseButton({ sourceId, left }: { sourceId: string; left: numb
   const run = async (redo: boolean) => {
     setRunning(true);
     let done = 0;
-    for (let i = 0; i < 40; i++) {
+    let tries = 0;
+    for (let i = 0; i < 60; i++) {
       setState(`Analysing… ${done} done`);
       const r = await analyseBatch(sourceId, redo && i === 0);
-      if (!r.ok) { setState(r.error); break; }
+      if (!r.ok) {
+        // Groq's free tier allows only so much per minute: wait and carry on, a few times.
+        if (/busy/i.test(r.error) && tries < 4) { tries++; setState(`AI busy, waiting a minute… ${done} done`); await new Promise((ok) => setTimeout(ok, 60000)); continue; }
+        setState(r.error); break;
+      }
+      tries = 0;
       done += Number(r.message.match(/^(\d+)/)?.[1] ?? 0);
       if (!r.left || redo) { setState(`${done} analysed.`); break; }
     }

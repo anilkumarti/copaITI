@@ -53,13 +53,25 @@ export async function fetchPaper(driveId: string, fresh = false): Promise<Fetche
   return { ok: true, paper: c.paper, sha256: createHash('sha256').update(text).digest('hex'), warnings: c.warnings };
 }
 
-/** Paper files for these sources, fetched in parallel. A file that cannot be read is left out and named in `failed`. */
-export async function papersFor(sources: Pick<Source, 'id' | 'drive_id' | 'title'>[]) {
+/**
+ * The file of a paper already added. A file whose contents changed in Drive after it was added is refused:
+ * anyone who can edit the Drive file could otherwise change questions students see. A new version goes
+ * through "add file" again, which compares it and waits for the admin to confirm.
+ */
+export async function fetchSource(s: { drive_id: string; file_sha256: string }, fresh = false): Promise<Fetched> {
+  const f = await fetchPaper(s.drive_id, fresh);
+  if (f.ok && f.sha256 !== s.file_sha256) return { ok: false, error: 'This file was changed in Drive after it was added, so it is not used. Add the new version as a file again to compare and confirm it, or restore the old version in Drive.' };
+  return f;
+}
+
+/** Paper files for these sources, fetched in parallel. A file that cannot be read, or was changed in Drive, is left out and named in `failed`. */
+export async function papersFor(sources: Pick<Source, 'id' | 'drive_id' | 'title' | 'file_sha256'>[]) {
   const map = new Map<string, QbPaper>();
   const failed: string[] = [];
   await Promise.all(sources.map(async (s) => {
-    const f = await fetchPaper(s.drive_id);
-    if (f.ok) map.set(s.id, f.paper); else failed.push(s.title);
+    const f = await fetchSource(s);
+    if (f.ok) map.set(s.id, f.paper);
+    else failed.push(/changed in Drive/.test(f.error) ? `${s.title} (changed in Drive since it was added)` : s.title);
   }));
   return { map, failed };
 }
