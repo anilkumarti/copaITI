@@ -7,6 +7,7 @@
     "build": "next build && node scripts/check-build.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "qb:extract": "node --experimental-strip-types --no-warnings scripts/qb-extract.mjs",
     "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs"
   },
   "dependencies": {

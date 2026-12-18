@@ -42,6 +42,7 @@ export default function SiteHeader({
                 {link('/admin/flashcards', 'Flashcards', pathname.startsWith('/admin/flashcards'))}
                 {link('/admin/hindi', 'Hindi', pathname.startsWith('/admin/hindi'))}
                 {link('/admin/pyq', 'PYQ papers', pathname.startsWith('/admin/pyq'))}
+                {link('/admin/qb', 'PYQ Bank', pathname.startsWith('/admin/qb'))}
                 {link('/admin/sheets', 'Sheets import', pathname.startsWith('/admin/sheets'))}
                 {link('/admin/syllabus', 'Syllabus', pathname.startsWith('/admin/syllabus'))}
                 {link('/admin/notes', 'Notes', pathname.startsWith('/admin/notes'))}

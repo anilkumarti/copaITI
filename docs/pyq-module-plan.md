@@ -108,3 +108,42 @@ Prepared 19 Dec 2026. No code has been written for this module yet.
 6. Tests for each step, including one showing that existing practice statistics are unchanged.
 
 Each step is tested locally, and anything that touches the live database waits for your go-ahead.
+
+## 6. Built (first version): how to use it
+
+**Admin, once per PDF**
+1. `npm run qb:extract -- ~/Downloads/ITITO_2024.pdf ~/Downloads/copa-qb`
+   - Needs poppler (`brew install poppler`).
+   - Reads 40 pages at a time.
+   - Writes one `qb-<date>-s<shift>.json` per COPA paper, plus a `report.txt` listing questions with missing answers, low extraction confidence or warnings.
+   - On the 2024 file: 5 papers, 500 questions, every answer present, 27 flagged for review (mostly options that are pictures in the PDF).
+2. Upload the JSON files to the Drive folder and share each one as "Anyone with the link can view".
+3. Admin > **PYQ Bank** > paste each file's link. The questions start as "pending", or as "needs correction" when text is missing.
+   - Adding the same file again is refused.
+   - A newer file for the same paper waits until you confirm it. Your decisions are kept, and approved questions whose text changed are marked "changed since approval".
+4. "Analyse" runs the AI in batches. It only suggests categories, keeps fields you set by hand, and never changes a status or an answer.
+5. "Find repeats across papers" counts exact copies and close matches. Questions whose options are pictures are never matched.
+6. Review: search, filters, sorting, bulk approve or reject, and a detail page.
+   - The detail page has English and Hindi side by side, the source PDF page, the AI's reasons, similar questions and the change history.
+   - Approval needs the question text, four options and an official or verified answer.
+7. Spreadsheet round trip: "Download all (CSV)", edit it in Excel or Google Sheets, then "Import an edited sheet".
+8. Export the approved questions as JSON (`copa-iti-questions/v1`, plus a `pyq` block on each question).
+
+**Students:** **PYQ Bank** in the main menu has these sections:
+- Previous year papers
+- Important, Subject-wise, Topic-wise and Exam-wise questions
+- Archive and Bookmarks
+- PYQ performance
+
+The tests have practice and test modes, a question palette, mark for review, and English, Hindi or both. There is no negative marking by default; −0.25 is an option labelled as not the exam rule.
+
+**Separation:** the module has its own tables (`qb_*`, migration 0043), its own routes (`/qb`, `/admin/qb`, `/api/qb/export`) and its own components. To remove it:
+- drop those tables and the function `qb_audit_row`
+- delete the routes, `lib/qb.ts`, `lib/qbCore.ts` and `scripts/qb-extract.mjs`
+- remove the menu items in `components/Nav.tsx` and `components/SiteHeader.tsx`
+
+**Not in this version:**
+- OCR for scanned PDFs (the 2016 Hindi papers and the coaching-site scans)
+- native `.xlsx` files (CSV opens in Excel)
+- a live Google Sheets link
+- automatic listing of the Drive folder (each file's link is added once)

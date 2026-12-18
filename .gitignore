@@ -7,3 +7,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# PYQ extractor output: paper text goes to Google Drive, never into this public repository
+qb-out/

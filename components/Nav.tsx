@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-// The same five places on every screen size. `also` lists pages that belong under an item.
+// The same six places on every screen size. `also` lists pages that belong under an item.
 const items: { href: string; label: string; also: string[]; icon: ReactNode }[] = [
   {
     href: '/dashboard',
@@ -33,6 +33,16 @@ const items: { href: string; label: string; also: string[]; icon: ReactNode }[] 
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M6 3h9l4 4v14H6z" /><path d="M9 13l2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    href: '/qb',
+    label: 'PYQ Bank',
+    also: [],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M7 3h10v18H7z" /><path d="M4 6v15h10" /><path d="M10 8h4M10 12h4" />
       </svg>
     ),
   },
