@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { itemKey, loadQuestions, paperLabel } from '@/lib/qb';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import AiReviewPrompt from '@/components/AiReviewPrompt';
+import { DIFFICULTY_LABEL } from '@/lib/qbCore';
+import { buildReviewPrompts, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
 import { BookmarkButton, Player, type PlayerQ } from '../../QbClient';
 
 export const metadata = { title: 'PYQ test' };
@@ -40,6 +43,44 @@ export default async function QbTestPage(props: { params: Promise<{ id: string }
   const total = (att.correct ?? 0) + (att.wrong ?? 0) + (att.skipped ?? 0);
   const pct = total ? Math.round(((att.correct ?? 0) / total) * 100) : 0;
   const tried = (att.correct ?? 0) + (att.wrong ?? 0);
+
+  // "Copy AI Review Prompt" for this PYQ test. Topic names come from the syllabus; questions not yet
+  // given a topic are grouped under their subject, or as "Not categorised yet".
+  const [{ data: subs }, { data: tops }] = await Promise.all([
+    supabase.from('subjects').select('slug, name_en'),
+    supabase.from('topics').select('slug, name_en, subjects(slug)'),
+  ]);
+  const subjName = new Map((subs ?? []).map((s) => [s.slug as string, s.name_en as string]));
+  const topicName = new Map((tops ?? []).map((t) => [`${(t.subjects as unknown as { slug: string } | null)?.slug}/${t.slug}`, t.name_en as string]));
+  const promptInput: PromptInput = {
+    title: `PYQ Bank: ${att.title}`,
+    date: att.submitted_at ? new Date(att.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null,
+    total, correct: att.correct ?? 0, incorrect: att.wrong ?? 0, unattempted: att.skipped ?? 0,
+    score: Number(att.score), maxScore: total, accuracy: tried ? ((att.correct ?? 0) * 100) / tried : null, timeSec: att.seconds ?? null,
+    negative: Number(att.negative) || 0,
+    tracksConfidence: false,
+    language: lang === 'hi' ? 'hi' : 'en',
+    questions: list.map((x) => {
+      const a = mine.get(x.key);
+      const subject = x.item.subject ? subjName.get(x.item.subject) ?? x.item.subject : null;
+      return {
+        no: list.indexOf(x) + 1,
+        id: x.item.official_id ? `MPESB ${x.item.official_id}` : null,
+        stem: x.q.stem_en,
+        options: x.q.options.map((o) => ({ key: o.key, text: o.en })),
+        selected: a?.choice ?? null,
+        correct: x.q.correct,
+        isCorrect: !!a?.is_correct,
+        explanation: x.q.explanation_en ?? null,
+        subject,
+        topic: x.item.subject && x.item.topic ? topicName.get(`${x.item.subject}/${x.item.topic}`) ?? x.item.topic : subject ?? 'Not categorised yet',
+        difficulty: x.item.difficulty ? DIFFICULTY_LABEL[x.item.difficulty] ?? null : null,
+        source: tag(x),
+      };
+    }),
+  };
+  const promptParts = buildReviewPrompts(promptInput);
+  const weakPrompt = buildWeakTopicsPrompt(promptInput);
   return (
     <>
       <div className="page-head">
@@ -54,6 +95,7 @@ export default async function QbTestPage(props: { params: Promise<{ id: string }
         <div><b>{tried ? Math.round(((att.correct ?? 0) / tried) * 100) : 0}%</b><span>accuracy</span></div>
       </div>
       <p className="muted">{pct}% of all questions right{att.seconds ? ` in ${Math.round(att.seconds / 60)} min` : ''}. {Number(att.negative) ? 'Negative marking was your practice choice; the MPESB exam has none.' : 'No negative marking, as in the MPESB exam.'} These results count only in PYQ performance.</p>
+      <AiReviewPrompt parts={promptParts} weak={weakPrompt} />
       <h2 className="qb-h2">Review</h2>
       <div className="qb-list">
         {list.map((x, n) => {

@@ -18,6 +18,9 @@ import ExplainMistake from './ExplainMistake';
 import ReportAi from './ReportAi';
 import ReportQuestion from './ReportQuestion';
 import ShareCard from './ShareCard';
+import AiReviewPrompt from '@/components/AiReviewPrompt';
+import { levelName } from '@/lib/papers';
+import { buildReviewPrompts, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
 
 export const metadata = { title: 'Test result' };
 
@@ -74,6 +77,20 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   if (result.error) throw new Error(result.error.message);
 
   const items = (result.data ?? []) as Row[];
+
+  // For the AI review prompt: each question's difficulty, earlier wrong answers to the same questions, and
+  // all-time accuracy in these topics. All read with the student's own access; nothing is stored.
+  const placeRows = (places.data ?? []) as unknown as Place[];
+  const qids = [...new Set(placeRows.map((p) => p.question_versions?.question_id).filter(Boolean))] as string[];
+  const vids = items.map((r) => r.question_version_id);
+  const tids = [...new Set(placeRows.map((p) => p.topic_id))];
+  const [levels, pastWrong, topicStats] = user.guest
+    ? [null, null, null]
+    : await Promise.all([
+        qids.length ? supabase.from('questions').select('id, difficulty').in('id', qids) : null,
+        vids.length ? supabase.from('attempt_answers').select('question_version_id').eq('user_id', user.id).eq('is_correct', false).neq('attempt_id', attempt.id).in('question_version_id', vids) : null,
+        tids.length ? supabase.from('topic_stats').select('topic_id, attempted, correct').eq('user_id', user.id).in('topic_id', tids) : null,
+      ]);
   const aiSet = new Set((aiPos.data ?? []) as number[]);
   const placeOf = new Map(((places.data ?? []) as unknown as Place[]).map((p) => [p.position, p]));
   const realOf = new Map(((official.data ?? []) as OfficialInfo[]).map((o) => [o.question_no, o]));
@@ -175,6 +192,54 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
     <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
   );
   const goodScore = Number(attempt.accuracy ?? 0) >= 70 || !!attempt.daily_day;
+
+  const levelOf = new Map(((levels?.data ?? []) as { id: string; difficulty: number }[]).map((x) => [x.id, x.difficulty]));
+  const wrongBefore = new Map<string, number>();
+  for (const w of (pastWrong?.data ?? []) as { question_version_id: string }[]) wrongBefore.set(w.question_version_id, (wrongBefore.get(w.question_version_id) ?? 0) + 1);
+  const topicName = new Map(items.map((r) => [placeOf.get(r.question_no)?.topic_id, r.topic_name_en]));
+  const promptInput: PromptInput = {
+    title,
+    date: attempt.submitted_at ? new Date(attempt.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null,
+    total: items.length,
+    correct: Number(attempt.correct ?? 0),
+    incorrect: Number(attempt.incorrect ?? 0),
+    unattempted: Number(attempt.unattempted ?? 0),
+    score: Number(attempt.score ?? 0),
+    maxScore: Number(attempt.max_score ?? 0),
+    accuracy: attempt.accuracy !== null ? Number(attempt.accuracy) : null,
+    timeSec: attempt.time_taken_sec ?? null,
+    tracksConfidence: (answers.data ?? []).some((a) => (a as Answer).confidence),
+    language: language === 'hi' ? 'hi' : 'en',
+    history: ((topicStats?.data ?? []) as { topic_id: string; attempted: number; correct: number }[])
+      .filter((t) => topicName.has(t.topic_id))
+      .map((t) => ({ topic: topicName.get(t.topic_id)!, attempted: t.attempted, correct: t.correct })),
+    questions: items.map((r) => {
+      const place = placeOf.get(r.question_no);
+      const real = realOf.get(r.question_no);
+      const level = place?.question_versions?.question_id ? levelOf.get(place.question_versions.question_id) : undefined;
+      return {
+        no: r.question_no,
+        id: place?.question_versions?.question_id ?? null,
+        stem: r.stem_en,
+        options: r.options.map((o) => ({ key: o.key, text: o.en })),
+        selected: r.selected_key,
+        correct: r.correct_key,
+        isCorrect: r.is_correct,
+        explanation: r.explanation_en,
+        subject: place?.subjects?.name_en ?? null,
+        topic: r.topic_name_en,
+        difficulty: level ? levelName(level) : null,
+        confidence: r.selected_key ? answerOf.get(r.question_version_id)?.confidence ?? null : null,
+        source: real && !real.cancelled && real.answer_status !== 'unverified' ? `MPESB ${real.exam_year} · ${paperLabel(real)} · Q${real.pyq_no}` : null,
+        aiWritten: aiSet.has(r.question_no),
+        unscored: notScored(r.question_no),
+        pastWrong: wrongBefore.get(r.question_version_id) ?? 0,
+      };
+    }),
+  };
+  const promptParts = buildReviewPrompts(promptInput);
+  const weakPrompt = buildWeakTopicsPrompt(promptInput);
+  const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} />;
   const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
 
   return (
@@ -259,6 +324,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
       )}
 
       {goodScore ? <>{shareEl}{reviseEl}</> : <>{reviseEl}{shareEl}</>}
+      {promptEl}
 
       {attempt.incorrect > 0 && (
         <form action={isReal ? retryWrong : startMistakesAttempt} className="sticky-retry">
@@ -270,6 +336,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
       <details className="review-fold">
         <summary><span>Question review</span><small>{items.length} questions · tap to open</small></summary>
         {hasHindi && <div style={{ marginBottom: 12 }}><LangSwitch value={language} userId={user.id} /></div>}
+        <AiReviewPrompt parts={promptParts} weak={weakPrompt} compact />
         <ReadAloud segments={speech} labels={speechLabels} containerId="review-reader" title="Listen to the explanations" sticky={false} />
         <div id="review-reader">
           {items.map((r, idx) => {

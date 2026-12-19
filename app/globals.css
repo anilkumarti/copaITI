@@ -1697,3 +1697,8 @@ main:focus { outline: none; }
   .qb-perf li .bar { grid-column: 1 / -1; grid-row: 2; }
   .bottom-nav a { font-size: 0.66rem; }
 }
+
+/* Copy AI Review Prompt (result page) */
+.ai-prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ai-prompt.compact { margin: 4px 0 14px; }
+.ai-prompt .btn { white-space: normal; text-align: center; }
