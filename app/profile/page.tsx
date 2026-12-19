@@ -16,7 +16,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
   const supabase = createClient();
   const user = await requireUser();
   const [{ data: profile }, { data: stats }, { data: subjData }, focus] = await Promise.all([
-    supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at, lb_show_name').eq('id', user.id).maybeSingle(),
+    supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, name_en, slug, track').order('track').order('sort_order'),
     getProfile(),
@@ -77,12 +77,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             Exam date (optional)
             <input name="target_date" type="date" defaultValue={profile?.target_date ?? ''} />
           </label>
-          {!isGuest && (
-            <label className="check" id="ranking">
-              <input type="checkbox" name="lb_show_name" defaultChecked={!!profile?.lb_show_name} />
-              <span>Show my name on the leaderboard. When off, others see you as &ldquo;Student&rdquo; and a short code.</span>
-            </label>
-          )}
+          {!isGuest && <p className="muted" id="ranking" style={{ margin: 0 }}>Your name is shown to other students on the leaderboard.</p>}
           <div><SubmitButton pendingText="Saving…">Save changes</SubmitButton></div>
         </form>
       </div>

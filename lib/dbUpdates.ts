@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 
 // The database updates this version of the app needs. Add a line with every new file in supabase/migrations.
-const REQUIRED = ['0033_speed_safety', '0034_revision', '0035_plan_hindi_home', '0036_official_papers', '0037_daily_popup', '0038_rankings_privacy', '0039_compare_top', '0040_rankings_open', '0041_exam_weights', '0042_syllabus_checklist', '0043_question_bank'];
+const REQUIRED = ['0033_speed_safety', '0034_revision', '0035_plan_hindi_home', '0036_official_papers', '0037_daily_popup', '0038_rankings_privacy', '0039_compare_top', '0040_rankings_open', '0041_exam_weights', '0042_syllabus_checklist', '0043_question_bank', '0044_leaderboard_real_names'];
 
 // Names of needed updates the database has not had. Admins only: the table is hidden from students.
 export async function missingUpdates(): Promise<string[]> {

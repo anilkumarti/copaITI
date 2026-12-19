@@ -45,7 +45,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         <div className="page-head">
           <div>
             <h1>Leaderboard</h1>
-            <div className="sub">How your effort compares with other students. No names are shown.</div>
+            <div className="sub">How your effort compares with other students.</div>
           </div>
         </div>
         {chips}
@@ -69,7 +69,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       <div className="page-head">
         <div>
           <h1>Leaderboard</h1>
-          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Names show only for students who chose to show them; others appear as &ldquo;Student&rdquo; and a code.</div>
+          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Students are shown by their profile name.</div>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       {!isGuest && (
         <div className="notice info">
           {meRow ? <>You are <b>#{meRow.rank}</b> of {list.length} with {meRow.accuracy}% accuracy over {meRow.answered} questions attempted.</> : <>You are not ranked yet: answer {min}+ questions {period === 'week' ? 'in the last 7 days' : 'in total'}.</>}
-          {meRow && !meRow.named && <> Others see you as <b>{meRow.name}</b>. <Link href="/profile#ranking">Show my name</Link></>}
+          {meRow && !meRow.named && <> Others see you as <b>{meRow.name}</b> because your profile has no name. <Link href="/profile">Add your name</Link></>}
         </div>
       )}
 

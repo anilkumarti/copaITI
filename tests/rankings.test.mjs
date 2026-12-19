@@ -47,7 +47,13 @@ test('a student sees their own numbers and the average, with no names', async ()
 
   const early = await board(me);
   assert.equal(early.length, 3, 'rankings show from the first student');
-  assert.ok(early.every((r) => /^Student [0-9a-f]{4}$/.test(r.name)), 'no names until a student chooses');
+  const profileNames = (await t.owner(`select btrim(display_name) as n from profiles where id = any($1)`, [[me.id, named.id, people[0].id]])).map((r) => r.n).sort();
+  assert.deepEqual(early.map((r) => r.name).sort(), profileNames, 'students are shown by their profile name');
+  assert.ok(early.every((r) => r.named));
+  await t.owner(`update profiles set display_name = '  ' where id = $1`, [people[0].id]);
+  const blank = (await board(me)).find((r) => r.answered === 10);
+  assert.match(blank.name, /^Student [0-9a-f]{4}$/, 'a student with no profile name appears as Student and a code');
+  assert.equal(blank.named, false);
   assert.equal((await t.as(me, `select my_rank() as r`))[0].r.of, 3);
   await assert.rejects(t.as(me, `select * from lb_stats('week')`), /permission denied/);
 });
@@ -70,13 +76,7 @@ test('names show only when chosen and weak subjects stay private', async () => {
   assert.equal((await t.as(me, `select leaderboard_ready() as r`))[0].r, true);
 
   await t.owner(`update profiles set display_name = 'Asha Verma' where id = $1`, [named.id]);
-  let rows = await board(me);
-  const other = rows.find((r) => r.answered === 30);
-  assert.match(other.name, /^Student [0-9a-f]{4}$/, 'a name is hidden until the student chooses to show it');
-  assert.equal(other.named, false);
-
-  await t.as(named, `update profiles set lb_show_name = true where id = $1`, [named.id]);
-  rows = await board(me);
+  const rows = await board(me);
   const shown = rows.find((r) => r.answered === 30);
   assert.deepEqual([shown.name, shown.named, shown.weakest], ['Asha Verma', true, null]);
   assert.ok(rows.every((r) => r.is_me || r.weakest === null), 'no one sees another student’s weak subject');
