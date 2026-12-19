@@ -17,7 +17,7 @@ export default function PullToRefresh() {
 
   useEffect(() => {
     if (!active) return;
-    document.body.classList.add('ptr-on');
+    document.documentElement.classList.add('ptr-on');
     const onStart = (e: TouchEvent) => { startY.current = window.scrollY <= 0 ? e.touches[0].clientY : null; };
     const onMove = (e: TouchEvent) => {
       if (startY.current === null) return;
@@ -39,7 +39,7 @@ export default function PullToRefresh() {
     window.addEventListener('touchend', onEnd);
     window.addEventListener('touchcancel', onEnd);
     return () => {
-      document.body.classList.remove('ptr-on');
+      document.documentElement.classList.remove('ptr-on');
       window.removeEventListener('touchstart', onStart);
       window.removeEventListener('touchmove', onMove);
       window.removeEventListener('touchend', onEnd);

@@ -1001,7 +1001,9 @@ tbody tr:hover td { background: #f7faff; }
 /* ===================== Mobile friendliness ===================== */
 .lb-cards { display: none; }
 @media (max-width: 640px) {
-  html, body { overflow-x: hidden; }
+  /* Clip sideways overflow without making <body> a scroll box: a scrolling body traps swipes on Android. */
+  html { overflow-x: hidden; }
+  @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
   .topbar { padding-top: env(safe-area-inset-top); }
   .container { margin-top: 14px; }
   .page-head { margin-bottom: 16px; }
@@ -1193,7 +1195,8 @@ tbody tr:hover td { background: #f7faff; }
 .ptr { position: fixed; left: 50%; top: 0; z-index: 70; width: 40px; height: 40px; margin-top: -40px; border-radius: 50%; background: #fff; color: var(--brand-600); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15,23,42,0.25); pointer-events: none; transition: transform 0.15s ease-out; }
 .ptr-spin { animation: ptr-spin 0.8s linear infinite; }
 @keyframes ptr-spin { to { transform: rotate(360deg); } }
-body.ptr-on { overscroll-behavior-y: contain; }
+/* On the root it applies to the page's own scrolling; on <body> it blocked swipes from reaching the page. */
+html.ptr-on { overscroll-behavior-y: contain; }
 
 /* Keyboard focus: a strong ring everywhere, white on dark surfaces. */
 :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; border-radius: 6px; }
