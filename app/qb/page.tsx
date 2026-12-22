@@ -88,7 +88,7 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
                 <div key={s.id} className="card qb-paper">
                   <span className="qb-pyq-tag">PYQ · MPESB</span>
                   <h3>{paperLabel(s)}</h3>
-                  <p className="muted qb-src">{paperTrade(s.title)} · {/response|sheet/i.test(s.source_file ?? '') || /Paper [A-Z]/.test(s.title) ? 'MPESB response sheet, official key' : 'MPESB question bank, official key'}</p>
+                  <p className="muted qb-src">{paperTrade(s.title)} · {/unofficial/i.test(s.title) ? 'Unofficial copy of the paper; answers checked by this app, not the MPESB key' : /response|sheet/i.test(s.source_file ?? '') || /Paper [A-Z]/.test(s.title) ? 'MPESB response sheet, official key' : 'MPESB question bank, official key'}</p>
                   <p className="muted">{qs.length} questions · {t} attempted · {qs.length - t} not attempted</p>
                   <div className="bar" aria-hidden="true"><span style={{ width: `${qs.length ? (t / qs.length) * 100 : 0}%` }} /></div>
                   <p className="qb-status">{!qs.length ? 'Being reviewed' : t === 0 ? 'Not started' : t === qs.length ? 'Completed' : 'In progress'}</p>
