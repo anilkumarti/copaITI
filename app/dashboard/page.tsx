@@ -56,7 +56,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         <Goal done={home.today_answered} goal={goal} days={home.days} today={home.today} streak={streak} />
         {!user.guest && (
           <p className="dash-rank muted">
-            {rank ? <>Your rank this week: <b>#{rank.rank}</b> of {rank.of} · {rank.accuracy}% accuracy. </> : null}
+            {rank ? <>Your rank: <b>#{rank.rank}</b> of {rank.of} · {rank.accuracy}% accuracy. </> : null}
             <Link href="/leaderboard">{rank ? 'Leaderboard' : 'See how you compare with other students'}</Link>
           </p>
         )}

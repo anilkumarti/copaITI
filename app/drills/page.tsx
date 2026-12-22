@@ -5,14 +5,14 @@ import DrillsClient, { type Best, type Kind } from './DrillsClient';
 
 export const metadata = { title: 'Trainers' };
 
-const KINDS: Kind[] = ['pairs', 'menus', 'keys', 'fullforms', 'shortcuts', 'excel', 'dos', 'typing'];
+const KINDS: Kind[] = ['speed', 'pairs', 'menus', 'keys', 'fullforms', 'shortcuts', 'excel', 'dos', 'typing'];
 
 export default async function DrillsPage(props: { searchParams: Promise<{ kind?: string }> }) {
   const { kind } = await props.searchParams;
   await requireUser();
   const { data } = await createClient().rpc('my_drills');
   const best = ((data as { best?: Best } | null)?.best ?? {}) as Best;
-  const first = KINDS.find((k) => k === kind) ?? 'pairs';
+  const first = KINDS.find((k) => k === kind) ?? 'speed';
   return (
     <>
       <div className="page-head">

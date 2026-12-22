@@ -239,14 +239,12 @@ test('home_data and topic_overview show only the student’s own work', async ()
   assert.deepEqual([e.today_answered, e.open_attempt, e.review.scheduled, e.mocks.n, e.topics.every((x) => x.attempted === 0)], [0, null, 0, 0, true]);
 });
 
-test('rankings open once one registered student has finished a test in a week', async () => {
-  await t.owner(`update attempts set submitted_at = submitted_at - interval '8 days' where submitted_at is not null`);
-  assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, false, 'nothing this week');
-  await t.owner(`with u as (insert into auth.users (email, is_anonymous) select 'lb' || g || '@example.test', g > 60 from generate_series(1, 70) g returning id, is_anonymous)
-    insert into attempts (user_id, mode, track, status, submitted_at) select id, 'practice', 'trade', 'submitted', now() from u where is_anonymous`);
-  assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, false, 'guests do not count');
-  await t.owner(`insert into attempts (user_id, mode, track, status, submitted_at) select id, 'practice', 'trade', 'submitted', now() from auth.users where email = 'lb1@example.test'`);
-  assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, true);
+test('rankings are lifetime: they open once a registered student has finished any test, and old tests count', async () => {
+  await t.owner(`update attempts set submitted_at = submitted_at - interval '400 days' where submitted_at is not null`);
+  assert.equal((await t.as(student, `select leaderboard_ready() as r`))[0].r, true, 'a test from long ago still counts');
+  const [{ n }] = await t.owner(`select count(*)::int as n from attempts a join auth.users u on u.id = a.user_id where a.status = 'submitted' and not coalesce(u.is_anonymous, false)`);
+  assert.ok(n > 0);
+  await t.owner(`update attempts set submitted_at = submitted_at + interval '400 days' where submitted_at is not null`);
 });
 
 test('previous-year practice uses only those papers', async () => {

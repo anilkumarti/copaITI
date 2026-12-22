@@ -54,7 +54,7 @@ test('a student sees their own numbers and the average, with no names', async ()
   const blank = (await board(me)).find((r) => r.answered === 10);
   assert.match(blank.name, /^Student [0-9a-f]{4}$/, 'a student with no profile name appears as Student and a code');
   assert.equal(blank.named, false);
-  assert.equal((await t.as(me, `select my_rank() as r`))[0].r.of, 3);
+  assert.equal((await t.as(me, `select my_rank() as r`))[0].r.of, 2, 'lifetime rank needs 20+ answers, so the 10-answer student is not ranked yet');
   await assert.rejects(t.as(me, `select * from lb_stats('week')`), /permission denied/);
 });
 
@@ -76,7 +76,7 @@ test('names show only when chosen and weak subjects stay private', async () => {
   assert.equal((await t.as(me, `select leaderboard_ready() as r`))[0].r, true);
 
   await t.owner(`update profiles set display_name = 'Asha Verma' where id = $1`, [named.id]);
-  const rows = await board(me);
+  const rows = await board(me, 'all');
   const shown = rows.find((r) => r.answered === 30);
   assert.deepEqual([shown.name, shown.named, shown.weakest], ['Asha Verma', true, null]);
   assert.ok(rows.every((r) => r.is_me || r.weakest === null), 'no one sees another student’s weak subject');
@@ -84,7 +84,7 @@ test('names show only when chosen and weak subjects stay private', async () => {
   assert.deepEqual([mine.answered, mine.study_min, mine.per_day], [20, 10, 20]);
 
   const [{ r }] = await t.as(me, `select my_rank() as r`);
-  assert.deepEqual(r, { rank: mine.rank, of: rows.length, accuracy: 75 });
+  assert.deepEqual(r, { rank: mine.rank, of: rows.length, accuracy: 75 }, 'Home rank matches the lifetime leaderboard');
   assert.ok((await board(guest)).every((x) => !x.is_me), 'a guest is never ranked');
 });
 

@@ -22,8 +22,9 @@ const ago = (iso: string | null) => {
 export const metadata = { title: 'Leaderboard' };
 
 export default async function LeaderboardPage(props: { searchParams: Promise<{ period?: string }> }) {
-  const sp = await props.searchParams;
-  const period = sp.period === 'all' ? 'all' : 'week';
+  await props.searchParams;
+  // Rankings are lifetime: every answer ever counts. (Older links with ?period=week land here too.)
+  const period = 'all' as 'week' | 'all';
   const supabase = createClient();
   const user = await requireUser();
   const isGuest = user.guest;
@@ -32,12 +33,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
     supabase.rpc('my_compare', { p_period: period }),
   ]);
   const compare = cmp as Compare | null;
-  const chips = (
-    <div className="chips" role="group" aria-label="Period">
-      <Link href="/leaderboard" className={`chip${period === 'week' ? ' on' : ''}`}>This week</Link>
-      <Link href="/leaderboard?period=all" className={`chip${period === 'all' ? ' on' : ''}`}>All time</Link>
-    </div>
-  );
+  const chips = null;
   const compareCard = !isGuest && <CompareCard c={compare} period={period} />;
   if (!ready) {
     return (
@@ -50,7 +46,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         </div>
         {chips}
         {isGuest ? <div className="notice info">You are using a guest session. <Link href="/signup">Create a free account</Link> to compare yourself with other students.</div> : compareCard}
-        <div className="card empty">Rankings appear once a student finishes a test this week. Finish a test or the daily challenge to start them.</div>
+        <div className="card empty">Rankings appear once a student finishes a test. Finish a test or the daily challenge to start them.</div>
       </>
     );
   }
@@ -69,7 +65,7 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       <div className="page-head">
         <div>
           <h1>Leaderboard</h1>
-          <div className="sub">Ranked by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Students are shown by their profile name.</div>
+          <div className="sub">Lifetime ranking, by accuracy. Students need {min}+ answered questions {period === 'week' ? 'in the last 7 days' : 'in total'}. Students are shown by their profile name.</div>
         </div>
       </div>
 

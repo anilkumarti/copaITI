@@ -801,6 +801,12 @@ select:hover { border-color: #b6c2d2; }
 /* Drills */
 .drill-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
 .drill-timer { font-size: 1.4rem; min-width: 56px; }
+.drill-last { font-size: 0.9rem; }
+.drill-last.ok { color: var(--success); }
+.drill-last.bad { color: var(--danger); }
+.drill-key { display: inline-grid; vertical-align: 1px; place-items: center; width: 1.4em; height: 1.4em; margin-right: 8px; border-radius: 6px;
+  border: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); flex: none; }
+@media (hover: none) { .drill-key { display: none; } }
 .typing-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.15rem; line-height: 1.9; padding: 14px 16px; background: #f7f9fd; border: 1px solid var(--border, #dbe2ef); border-radius: 10px; margin-bottom: 10px; user-select: none; }
 .typing-text .ok { color: #15803d; }
 .typing-text .bad { color: #b91c1c; background: #fee2e2; }

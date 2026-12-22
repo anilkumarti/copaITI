@@ -3,12 +3,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type TypedItem } from '@/lib/drills';
 import { comboOf, fullFormQuiz, KEYS, menuQuiz, pairQuiz, type Choice } from '@/lib/trainers';
+import { CHEATSHEET } from '@/lib/cheatsheet';
+import { SPEED_SETS, speedQuiz } from '@/lib/speedDrill';
 import { saveDrill } from './actions';
 
-export type Kind = 'pairs' | 'menus' | 'keys' | 'fullforms' | 'shortcuts' | 'excel' | 'dos' | 'typing';
-export type Best = Partial<Record<Kind, { wpm: number | null; pct: number; runs: number }>>;
+export type Kind = 'speed' | 'pairs' | 'menus' | 'keys' | 'fullforms' | 'shortcuts' | 'excel' | 'dos' | 'typing';
+export type Best = Partial<Record<Kind, { wpm: number | null; pct: number; top?: number; runs: number }>>;
 
 const TABS: { kind: Kind; label: string; blurb: string }[] = [
+  { kind: 'speed', label: 'Speed drill', blurb: 'As many as you can in 60 seconds: commands, shortcuts, ports and more. Pick a topic, then tap fast, or press 1 to 4.' },
   { kind: 'pairs', label: 'Confused pairs', blurb: 'Two things that are easy to swap. Read the clue and pick the right one.' },
   { kind: 'menus', label: 'Menus', blurb: 'Which tab of Word, Excel or PowerPoint holds the command? Based on Office 2016 and later.' },
   { kind: 'keys', label: 'Press the keys', blurb: 'Press the real shortcut on your keyboard. On a Mac, use Control or Command for Ctrl.' },
@@ -34,17 +37,20 @@ const shortcutQuiz = (): Choice[] => shuffle(SHORTCUTS).map((q) => {
 });
 const menus = () => menuQuiz(shuffle);
 const pairs = () => pairQuiz(shuffle);
+const fullForms = () => fullFormQuiz(shuffle);
 
 export default function DrillsClient({ best, first }: { best: Best; first: Kind }) {
   const [kind, setKind] = useState<Kind>(first);
   const [bests, setBests] = useState<Best>(best);
   const tab = TABS.find((t) => t.kind === kind)!;
-  const record = useCallback((k: Kind, wpm: number | null, pct: number) => {
+  const record = useCallback((k: Kind, wpm: number | null, pct: number, top = 0) => {
     setBests((b) => {
       const cur = b[k];
-      return { ...b, [k]: { wpm: Math.max(cur?.wpm ?? 0, wpm ?? 0) || null, pct: Math.max(cur?.pct ?? 0, pct), runs: (cur?.runs ?? 0) + 1 } };
+      return { ...b, [k]: { wpm: Math.max(cur?.wpm ?? 0, wpm ?? 0) || null, pct: Math.max(cur?.pct ?? 0, pct), top: Math.max(cur?.top ?? 0, top), runs: (cur?.runs ?? 0) + 1 } };
     });
   }, []);
+  const [speedSet, setSpeedSet] = useState('mixed');
+  const makeSpeed = useCallback(() => speedQuiz(CHEATSHEET, speedSet, shuffle), [speedSet]);
   return (
     <>
       <div className="chips" role="tablist" aria-label="Drill type" style={{ marginBottom: 14 }}>
@@ -56,7 +62,7 @@ export default function DrillsClient({ best, first }: { best: Best; first: Kind 
         <div className="card-head">
           <h2>{tab.label}</h2>
           <span className="hint">
-            {bests[kind] ? (kind === 'typing' ? `Best ${bests[kind]!.wpm ?? 0} WPM` : `Best ${bests[kind]!.pct}%`) + ` · ${bests[kind]!.runs} ${bests[kind]!.runs === 1 ? 'run' : 'runs'}` : 'No runs yet'}
+            {bests[kind] ? (kind === 'typing' ? `Best ${bests[kind]!.wpm ?? 0} WPM` : kind === 'speed' ? `Best ${bests[kind]!.top ?? 0} right in 60s` : `Best ${bests[kind]!.pct}%`) + ` · ${bests[kind]!.runs} ${bests[kind]!.runs === 1 ? 'run' : 'runs'}` : 'No runs yet'}
           </span>
         </div>
         <p className="muted" style={{ marginTop: 0 }}>{tab.blurb}</p>
@@ -66,7 +72,15 @@ export default function DrillsClient({ best, first }: { best: Best; first: Kind 
         {kind === 'shortcuts' ? <ChoiceQuiz key="shortcuts" kind="shortcuts" make={shortcutQuiz} onDone={(p) => record('shortcuts', null, p)} /> : null}
         {kind === 'menus' ? <ChoiceQuiz key="menus" kind="menus" make={menus} onDone={(p) => record('menus', null, p)} /> : null}
         {kind === 'pairs' ? <ChoiceQuiz key="pairs" kind="pairs" make={pairs} onDone={(p) => record('pairs', null, p)} /> : null}
-        {kind === 'fullforms' ? <Sprint onDone={(p) => record('fullforms', null, p)} /> : null}
+        {kind === 'speed' ? (
+          <>
+            <div className="chips" role="group" aria-label="Topic" style={{ marginBottom: 12 }}>
+              {SPEED_SETS.map((x) => <button key={x.id} type="button" className={`chip${speedSet === x.id ? ' on' : ''}`} aria-pressed={speedSet === x.id} onClick={() => setSpeedSet(x.id)}>{x.label}</button>)}
+            </div>
+            <Sprint key={speedSet} kind="speed" make={makeSpeed} onDone={(p, top) => record('speed', null, p, top)} />
+          </>
+        ) : null}
+        {kind === 'fullforms' ? <Sprint kind="fullforms" make={fullForms} onDone={(p, top) => record('fullforms', null, p, top)} /> : null}
         {kind === 'keys' ? <PressKeys onDone={(p) => record('keys', null, p)} /> : null}
       </div>
     </>
@@ -279,9 +293,9 @@ function Done({ title, saved, again, onAgain, children }: { title: string; saved
   );
 }
 
-/* ---------------------------------------------------------------- full forms against the clock */
+/* ---------------------------------------------------------------- 60 seconds against the clock (full forms, speed drill) */
 const SPRINT_SECS = 60;
-function Sprint({ onDone }: { onDone: (pct: number) => void }) {
+function Sprint({ kind, make, onDone }: { kind: Kind; make: () => Choice[]; onDone: (pct: number, top: number) => void }) {
   const [set, setSet] = useState<Choice[]>([]);
   const [n, setN] = useState(0);
   const [right, setRight] = useState(0);
@@ -289,9 +303,10 @@ function Sprint({ onDone }: { onDone: (pct: number) => void }) {
   const [left, setLeft] = useState(SPRINT_SECS);
   const [stage, setStage] = useState<'ready' | 'on' | 'done'>('ready');
   const [saved, setSaved] = useState<string | null>(null);
+  const [last, setLast] = useState<{ ok: boolean; answer: string } | null>(null);
   const ends = useRef(0);
 
-  const begin = () => { setSet(fullFormQuiz(shuffle)); setN(0); setRight(0); setMissed([]); setLeft(SPRINT_SECS); setSaved(null); ends.current = Date.now() + SPRINT_SECS * 1000; setStage('on'); };
+  const begin = () => { setSet(make()); setN(0); setRight(0); setMissed([]); setLeft(SPRINT_SECS); setSaved(null); setLast(null); ends.current = Date.now() + SPRINT_SECS * 1000; setStage('on'); };
   useEffect(() => {
     if (stage !== 'on') return;
     const id = setInterval(() => {
@@ -303,8 +318,8 @@ function Sprint({ onDone }: { onDone: (pct: number) => void }) {
   }, [stage]);
   useEffect(() => {
     if (stage !== 'done' || n === 0) return;
-    onDone(Math.round((100 * right) / n));
-    saveDrill({ kind: 'fullforms', score: right, total: n, wpm: null, accuracy: (100 * right) / n, secs: SPRINT_SECS }).then((r) => setSaved(r.ok ? 'Saved' : r.error), () => setSaved('Not saved'));
+    onDone(Math.round((100 * right) / n), right);
+    saveDrill({ kind, score: right, total: n, wpm: null, accuracy: (100 * right) / n, secs: SPRINT_SECS }).then((r) => setSaved(r.ok ? 'Saved' : r.error), () => setSaved('Not saved'));
     // Runs once, when the clock stops.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
@@ -317,16 +332,33 @@ function Sprint({ onDone }: { onDone: (pct: number) => void }) {
       </Done>
     );
   }
-  const q = set[n];
-  const choose = (k: number) => {
-    if (k === q.correct) setRight((r) => r + 1); else setMissed((l) => [...l, { short: q.prompt, full: q.options[q.correct] }]);
+  return <SprintRound q={set[n]} left={left} right={right} last={last} onChoose={(k) => {
+    const q = set[n];
+    const ok = k === q.correct;
+    if (ok) setRight((r) => r + 1); else setMissed((l) => [...l, { short: q.prompt, full: q.options[q.correct] }]);
+    setLast({ ok, answer: q.options[q.correct] });
     if (n + 1 >= set.length) { setN(n + 1); setStage('done'); } else setN(n + 1);
-  };
+  }} />;
+}
+
+function SprintRound({ q, left, right, last, onChoose }: { q: Choice; left: number; right: number; last: { ok: boolean; answer: string } | null; onChoose: (k: number) => void }) {
+  // Keys 1 to 4 answer, for speed on a computer.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = Number(e.key) - 1;
+      if (k >= 0 && k < q.options.length) { e.preventDefault(); onChoose(k); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [q, onChoose]);
   return (
     <div>
-      <div className="drill-bar"><b className="drill-timer" aria-live="off">{left}s</b><span className="muted">{right} right</span></div>
+      <div className="drill-bar"><b className="drill-timer" aria-live="off">{left}s</b><span className="muted">{right} right</span>
+        {last && <span className={`drill-last ${last.ok ? 'ok' : 'bad'}`} role="status">{last.ok ? '✓ Correct' : <>✗ It was <b translate="no">{last.answer}</b></>}</span>}
+      </div>
       <p className="drill-q" translate="no"><b>{q.prompt}</b></p>
-      <div className="drill-options" translate="no">{q.options.map((o, k) => <button key={o} type="button" className="drill-opt" onClick={() => choose(k)}>{o}</button>)}</div>
+      <div className="drill-options" translate="no">{q.options.map((o, k) => <button key={o} type="button" className="drill-opt" onClick={() => onChoose(k)}><span className="drill-key" aria-hidden="true">{k + 1}</span>{o}</button>)}</div>
     </div>
   );
 }
