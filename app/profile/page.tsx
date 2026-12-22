@@ -85,7 +85,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
       <div className="card" id="focus">
         <div className="card-head"><h2>Currently studying</h2><span className="hint">Up to 3 subjects</span></div>
         <form action={updateFocus} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
-          <p className="muted" style={{ margin: 0 }}>These subjects show first on Home, Learn and Practice, and in the daily challenge.</p>
+          <p className="muted" style={{ margin: 0 }}>These subjects show first on Home, Learn and Practice, and the daily challenge takes all its questions from them. With none chosen, it uses what you practised most last week.</p>
           <div className="fp-chips">
             {((subjData ?? []) as { id: string; name_en: string; slug: string; track: string }[]).map((sj) => (
               <label key={sj.id} className="fp-chip fp-check">

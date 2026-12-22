@@ -49,6 +49,20 @@ To install Windows from a pen drive: enter setup, set **USB** first in boot orde
 4. Del or F2 opens setup.
 5. Change boot order to install an OS.
 
+## More exam facts
+| BIOS + MBR | UEFI + GPT |
+| --- | --- |
+| Disks up to 2 TB | Disks far larger than 2 TB |
+| 4 primary partitions | 128 partitions in Windows |
+| Text setup screen | Graphical setup, mouse support |
+| No Secure Boot | Secure Boot |
+
+- **Cold boot**: start from power off. **Warm boot**: restart with power on (Ctrl + Alt + Del / Restart).
+- Boot sequence: power on > POST > BIOS/UEFI finds the boot device (boot order) > boot loader > operating system.
+- Common setup keys: **Del**, **F2**, F10 or Esc (varies by maker).
+- **Flashing** the BIOS means updating its firmware. Do not switch off during it.
+- Beep codes vary by maker; repeated long beeps often mean a RAM fault.
+
 ## Practice questions
 **Q1 (Easy).** What keeps the system clock running when the PC is off?
 - A) RAM  B) CMOS battery  C) SMPS fan  D) Hard disk

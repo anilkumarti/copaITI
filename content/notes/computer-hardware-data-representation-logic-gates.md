@@ -56,6 +56,23 @@ Answer: 11001
 4. 2's complement = flip bits, add 1.
 5. 1 hex digit = 4 bits.
 
+## More exam facts
+| Gate | Output is 1 when |
+| --- | --- |
+| AND | all inputs are 1 |
+| OR | any input is 1 |
+| NOT | input is 0 (inverter) |
+| NAND | not all inputs are 1 |
+| NOR | all inputs are 0 |
+| XOR | inputs differ |
+| XNOR | inputs are the same |
+
+- **NAND** and **NOR** are universal gates: any circuit can be built from either one.
+- Conversions: decimal to binary by repeated division by 2; binary to hex by groups of 4 bits; binary to octal by groups of 3.
+- 8 bits give 2^8 = 256 values (0 to 255). n bits give 2^n values.
+- **BCD** uses 4 bits per decimal digit: 59 = 0101 1001.
+- **1's complement**: flip every bit. **2's complement**: 1's complement + 1 (used for negative numbers).
+
 ## Practice questions
 **Q1 (Easy).** Binary 1101 equals which decimal number?
 - A) 14  B) 12  C) 11  D) 13

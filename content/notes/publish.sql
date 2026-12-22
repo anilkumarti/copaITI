@@ -458,6 +458,20 @@ To install Windows from a pen drive: enter setup, set **USB** first in boot orde
 4. Del or F2 opens setup.
 5. Change boot order to install an OS.
 
+## More exam facts
+| BIOS + MBR | UEFI + GPT |
+| --- | --- |
+| Disks up to 2 TB | Disks far larger than 2 TB |
+| 4 primary partitions | 128 partitions in Windows |
+| Text setup screen | Graphical setup, mouse support |
+| No Secure Boot | Secure Boot |
+
+- **Cold boot**: start from power off. **Warm boot**: restart with power on (Ctrl + Alt + Del / Restart).
+- Boot sequence: power on > POST > BIOS/UEFI finds the boot device (boot order) > boot loader > operating system.
+- Common setup keys: **Del**, **F2**, F10 or Esc (varies by maker).
+- **Flashing** the BIOS means updating its firmware. Do not switch off during it.
+- Beep codes vary by maker; repeated long beeps often mean a RAM fault.
+
 ## Practice questions
 **Q1 (Easy).** What keeps the system clock running when the PC is off?
 - A) RAM  B) CMOS battery  C) SMPS fan  D) Hard disk
@@ -540,6 +554,21 @@ A CPU runs hot and slows down. Clean the dust from the fan, apply fresh thermal 
 3. L1 is the fastest cache.
 4. x86 is CISC, ARM is RISC.
 5. Speed is measured in GHz.
+
+## More exam facts
+| Register | Holds |
+| --- | --- |
+| Program Counter (PC) | address of the next instruction |
+| Instruction Register (IR) | the current instruction |
+| MAR | address to read or write |
+| MDR | data being read or written |
+| Accumulator | results of the ALU |
+
+- **Cache**: L1 (smallest, fastest, per core) < L2 < L3 (largest, shared).
+- **CISC** (x86: Intel, AMD) has many complex instructions; **RISC** (ARM in phones) has fewer simple ones.
+- **Hyper-Threading / SMT**: one core runs two threads.
+- **Overclocking** raises clock speed and heat; **throttling** slows a hot CPU.
+- Clock speed is in **GHz**; 1 GHz = 1000 million cycles per second.
 
 ## Practice questions
 **Q1 (Easy).** Which register holds the address of the next instruction?
@@ -626,6 +655,23 @@ Answer: 11001
 4. 2's complement = flip bits, add 1.
 5. 1 hex digit = 4 bits.
 
+## More exam facts
+| Gate | Output is 1 when |
+| --- | --- |
+| AND | all inputs are 1 |
+| OR | any input is 1 |
+| NOT | input is 0 (inverter) |
+| NAND | not all inputs are 1 |
+| NOR | all inputs are 0 |
+| XOR | inputs differ |
+| XNOR | inputs are the same |
+
+- **NAND** and **NOR** are universal gates: any circuit can be built from either one.
+- Conversions: decimal to binary by repeated division by 2; binary to hex by groups of 4 bits; binary to octal by groups of 3.
+- 8 bits give 2^8 = 256 values (0 to 255). n bits give 2^n values.
+- **BCD** uses 4 bits per decimal digit: 59 = 0101 1001.
+- **1's complement**: flip every bit. **2's complement**: 1's complement + 1 (used for negative numbers).
+
 ## Practice questions
 **Q1 (Easy).** Binary 1101 equals which decimal number?
 - A) 14  B) 12  C) 11  D) 13
@@ -710,6 +756,21 @@ A marks list: typed marks are **data**, the computer adds them (**processing**),
 4. Babbage is linked with the first computer design.
 5. Supercomputers are the fastest.
 
+## More exam facts
+| Generation | Technology | Example |
+| --- | --- | --- |
+| First (1940s-50s) | Vacuum tubes | ENIAC, UNIVAC |
+| Second (1950s-60s) | Transistors | IBM 1401 |
+| Third (1960s-70s) | Integrated circuits | IBM 360 |
+| Fourth (1970s-now) | Microprocessors (VLSI) | Personal computers |
+| Fifth (now and future) | AI, parallel processing | Expert systems |
+
+- **Charles Babbage**: Father of the Computer (Analytical Engine). **Ada Lovelace**: first programmer.
+- **Analog** computers measure continuous values; **digital** computers count 0 and 1; **hybrid** computers do both (ICU monitors).
+- By size: supercomputer > mainframe > minicomputer > microcomputer (PC).
+- India's supercomputers: **PARAM** (C-DAC, 1991), **Pratyush** and **Mihir** (weather).
+- Characteristics: speed, accuracy, diligence, storage, versatility. Limitation: no own intelligence (GIGO).
+
 ## Practice questions
 **Q1 (Easy).** Which technology marked the second generation of computers?
 - A) Microprocessors  B) Integrated circuits  C) Vacuum tubes  D) Transistors
@@ -791,6 +852,21 @@ A school scans answer sheets with **OMR**, and uses **OCR** to turn a printed ci
 4. Fingerprint reader is biometric.
 5. F1 to F12 are function keys.
 
+## More exam facts
+| Device | Reads |
+| --- | --- |
+| OMR | pencil/pen marks on answer sheets |
+| OCR | printed text into editable text |
+| MICR | magnetic ink numbers on cheques |
+| Barcode reader | barcodes on products |
+| Magnetic stripe reader | stripe on debit/credit cards |
+| Biometric scanner | fingerprint, iris, face |
+
+- Pointing devices: mouse, touchpad, trackball, joystick, light pen, stylus.
+- **Optical mouse**: LED and sensor. Old **mechanical mouse**: rubber ball.
+- **Graphics tablet**: drawing with a stylus.
+- A touchscreen is both an input and an output device.
+
 ## Practice questions
 **Q1 (Easy).** Which is a biometric input device?
 - A) Projector  B) Plotter  C) Speaker  D) Fingerprint reader
@@ -869,6 +945,21 @@ A laptop shows a dim picture only with a torch: the display works but the **back
 3. IMEI is 15 digits.
 4. NFC works over a few centimetres.
 5. Keep laptop vents open.
+
+## More exam facts
+| Feature | What it does |
+| --- | --- |
+| Fn key | volume, brightness, Wi-Fi with F-keys |
+| SO-DIMM | laptop RAM |
+| Docking station | one cable to monitors, network, power |
+| Bluetooth | short-range wireless (earphones) |
+| NFC | tap-to-pay, a few cm range |
+| GPS / NavIC | location from satellites |
+| Accelerometer | screen rotation, motion |
+| SoC | CPU + GPU + modem on one chip |
+
+- Mobile operating systems: **Android** (Google, Linux kernel), **iOS** (Apple).
+- Laptop batteries: lithium-ion, rated in **mAh** or **Wh**.
 
 ## Practice questions
 **Q1 (Easy).** The IMEI number of a phone has how many digits?
@@ -958,6 +1049,21 @@ A PC is slow with many browser tabs and the disk light stays on. The system is s
 4. EPROM: UV erase.
 5. DDR4 desktop modules have 288 pins.
 
+## More exam facts
+| Type | Erased by | Writable |
+| --- | --- | --- |
+| ROM (mask) | cannot be erased | no |
+| PROM | cannot be erased | once |
+| EPROM | ultraviolet light | many times |
+| EEPROM / Flash | electricity | many times |
+
+- BIOS/UEFI firmware lives in a **flash** chip.
+- Desktops use **DIMM**; laptops use **SO-DIMM**.
+- **Dual channel**: two matching modules in matching slots double the bandwidth.
+- **SRAM** (cache) is fast and costly; **DRAM** (main RAM) needs refreshing.
+- DDR generations: DDR3 1.5 V, DDR4 1.2 V, DDR5 1.1 V. Notches differ, so they do not fit each other's slots.
+- **Access time** is the delay to get data; lower is better.
+
 ## Practice questions
 **Q1 (Easy).** Which memory needs periodic refreshing?
 - A) SRAM  B) Flash  C) ROM  D) DRAM
@@ -1036,6 +1142,14 @@ Adding a graphics card: switch off, unplug, open the case, seat the card in PCIe
 3. Southbridge: slow devices.
 4. CMOS battery is on the board.
 5. Use standoffs.
+
+## More exam facts
+- **Buses**: address bus (one way, CPU to memory), data bus (two way), control bus (read, write, interrupt signals).
+- The **CMOS battery** is usually a 3 V **CR2032** coin cell.
+- **M.2** slot: NVMe/SATA SSDs and Wi-Fi cards. **DIMM** slots: RAM. **PCIe x1** slots: small cards.
+- **VRM** (voltage regulator module) supplies steady low voltage to the CPU; it has heat sinks.
+- Rear I/O panel ports are fixed on the board; the cabinet's **I/O shield** covers the gap.
+- Form factor sizes: E-ATX > ATX > Micro-ATX > Mini-ITX.
 
 ## Practice questions
 **Q1 (Easy).** Which slot is used by modern graphics cards?
@@ -1119,6 +1233,20 @@ A far room has weak Wi-Fi. Add an access point there, connected to the switch by
 4. PoE sends power on the cable.
 5. 5 GHz is faster, 2.4 GHz reaches farther.
 
+## More exam facts
+| Device | OSI layer | Sends data by |
+| --- | --- | --- |
+| Hub / repeater | 1 Physical | to all ports |
+| Switch / bridge | 2 Data link | MAC address |
+| Router | 3 Network | IP address |
+| Gateway | many layers | translating protocols |
+
+- **UTP** cable: up to **100 m** per run. Cat5e: 1 Gbps; Cat6: 1 Gbps (10 Gbps short runs).
+- **Straight-through** (same standard both ends): PC to switch. **Crossover** (T568A one end, T568B other): PC to PC (older devices).
+- Fibre: **single-mode** for long distance, **multimode** for short. Connectors SC, LC, ST.
+- **BNC** for coaxial. **Access point** joins Wi-Fi devices to a wired LAN.
+- MAC address: 48 bits, 12 hex digits.
+
 ## Practice questions
 **Q1 (Easy).** A MAC address is how many bits long?
 - A) 48  B) 128  C) 32  D) 64
@@ -1201,6 +1329,20 @@ A shop bill needs a carbon copy: use a **dot matrix** printer. A card receipt co
 4. Plotter for large drawings.
 5. dpi = quality.
 
+## More exam facts
+| Impact printers | Non-impact printers |
+| --- | --- |
+| Dot-matrix, daisy wheel, line | Laser, inkjet, thermal |
+| Noisy, can print carbon copies | Quiet, better quality |
+| Speed in CPS | Speed in PPM |
+
+- **Thermal printers**: billing and ATM receipts, no ink.
+- **Plotter**: large drawings and maps.
+- Monitor refresh rate in **Hz**; screen size measured diagonally in inches.
+- **OLED** pixels make their own light (no backlight); LCD needs a backlight.
+- Colour models: screens use **RGB** (additive); printers use **CMYK** (subtractive).
+- Printer resolution in **DPI**; projector brightness in **lumens**.
+
 ## Practice questions
 **Q1 (Easy).** Which printer is an impact printer?
 - A) Inkjet  B) Dot matrix  C) Laser  D) Thermal
@@ -1280,6 +1422,19 @@ After assembly there is no display. Recheck the RAM seating, the 8-pin CPU power
 3. Use standoffs.
 4. 24-pin and CPU power both needed.
 5. Test with POST.
+
+## More exam facts
+**Usual order of assembly**
+1. Ground yourself (wrist strap), switch off and unplug.
+2. Fit CPU, thermal paste, cooler and RAM on the motherboard.
+3. Fit standoffs and I/O shield, then the motherboard in the cabinet.
+4. Fit the SMPS, drives and expansion cards.
+5. Connect 24-pin, CPU 4/8-pin, SATA data and power, front panel and fan cables.
+6. Tie the cables for airflow, close the case.
+7. Power on, enter BIOS/UEFI to check all parts are detected, then install the OS and drivers.
+
+- A SATA drive needs a 7-pin data cable and a 15-pin power cable.
+- The CPU fan goes on the **CPU_FAN** header.
 
 ## Practice questions
 **Q1 (Easy).** The lever-operated CPU socket is called:
@@ -1371,6 +1526,27 @@ A projector shows picture but no sound over VGA. Use an HDMI cable, which carrie
 - **SCSI** (Small Computer System Interface): an older fast connection for server disks, scanners and tape drives. SAS is its modern serial form.
 - **USB** is the port for a pen drive.
 
+## More exam facts
+| USB version | Speed |
+| --- | --- |
+| 1.1 | 12 Mbps |
+| 2.0 | 480 Mbps |
+| 3.0 / 3.2 Gen 1 (blue) | 5 Gbps |
+| 3.1 / 3.2 Gen 2 | 10 Gbps |
+| USB4 / Thunderbolt 4 | 40 Gbps |
+
+| Connector | Use |
+| --- | --- |
+| RJ-45 | Ethernet LAN |
+| RJ-11 | telephone line |
+| DB-9 | serial COM port |
+| DB-25 | old parallel printer port |
+| BNC | coaxial cable |
+| HDMI, DisplayPort | digital video + audio |
+| DVI | digital video only |
+
+- Audio jacks: **green** line out, **pink** mic, **light blue** line in.
+
 ## Practice questions
 **Q1 (Easy).** Which carries both digital video and audio?
 - A) HDMI  B) VGA  C) RJ-11  D) PS/2
@@ -1454,6 +1630,26 @@ Lights flicker and the PC restarts. A UPS keeps it running long enough to save w
 4. 24-pin main connector.
 5. Never open an SMPS casually.
 
+## More exam facts
+| ATX wire | Voltage / signal |
+| --- | --- |
+| Yellow | +12 V |
+| Red | +5 V |
+| Orange | +3.3 V |
+| Black | Ground |
+| Green | PS_ON (turns the SMPS on) |
+| Purple | +5 V standby |
+| Grey | Power Good |
+
+| UPS type | Transfer time |
+| --- | --- |
+| Offline (standby) | a few ms; switches on a cut |
+| Line-interactive | short; has AVR |
+| Online (double conversion) | zero; always on the inverter |
+
+- UPS capacity is in **VA / kVA**. Power: **P = V x I**.
+- A **surge protector** stops spikes but gives no backup.
+
 ## Practice questions
 **Q1 (Easy).** The yellow wire of a PC power supply carries:
 - A) ground  B) +5 V  C) +3.3 V  D) +12 V
@@ -1531,6 +1727,20 @@ A lab PC takes backups every day: a full one on Monday and incrementals after. R
 3. Defragment HDD only.
 4. Update regularly.
 5. Test that backups restore.
+
+## More exam facts
+| Task | How often (typical) |
+| --- | --- |
+| Antivirus and OS updates | automatic, weekly check |
+| Backup | daily or weekly (3-2-1 rule) |
+| Dust cleaning inside | every 3 to 6 months |
+| Disk check, cleanup | monthly |
+| UPS battery check | every few months |
+
+- Lab: 20 to 25 °C, dry, dust-free, stable power, earthing.
+- Do **not** defragment SSDs; Windows uses **TRIM** for them.
+- Keep a **maintenance log** of repairs and part changes.
+- Clean keyboards with compressed air and a barely damp lint-free cloth, power off.
 
 ## Practice questions
 **Q1 (Easy).** In the 3-2-1 rule, the 1 means:
@@ -1612,6 +1822,26 @@ A classmate is getting a shock. Switch off the supply first. If you cannot, pull
 3. Blue circle: must do.
 4. PASS for extinguishers.
 5. E-waste to authorised recyclers.
+
+## More exam facts
+| Fire class | Burning material | Extinguisher |
+| --- | --- | --- |
+| A | wood, paper, cloth | water, foam |
+| B | oil, petrol | foam, CO2, dry powder |
+| C | gases | dry powder |
+| D | metals | special dry powder |
+| E | electrical | CO2, dry powder, never water |
+
+| Sign | Meaning |
+| --- | --- |
+| Red circle with bar | prohibition |
+| Yellow triangle | warning |
+| Blue circle | mandatory |
+| Green | safe condition, first aid |
+
+- Electric shock: switch off the power first.
+- Minor burn: cool running water 10 to 20 minutes.
+- India: **E-Waste (Management) Rules** with **Extended Producer Responsibility (EPR)**.
 
 ## Practice questions
 **Q1 (Easy).** A yellow triangular sign indicates:
@@ -1699,6 +1929,25 @@ A 1 TB drive shows about 931 GB in Windows: the maker counts 1 TB as 1,000,000,0
 4. MBR limit about 2 TB.
 5. NVMe runs over PCIe.
 
+## More exam facts
+| Medium | Typical capacity |
+| --- | --- |
+| Floppy disk (3.5 inch) | 1.44 MB |
+| CD | 700 MB |
+| DVD (single layer) | 4.7 GB |
+| Blu-ray (single layer) | 25 GB |
+
+| RAID | Method | Disks (min) |
+| --- | --- | --- |
+| 0 | striping, no safety | 2 |
+| 1 | mirroring | 2 |
+| 5 | striping + parity | 3 |
+| 10 | mirror + stripe | 4 |
+
+- Magnetic: HDD, tape. Optical: CD, DVD, Blu-ray. Flash: pen drive, SSD, memory card.
+- **NVMe** SSDs use PCIe and are much faster than SATA SSDs.
+- HDD speed is in **RPM** (5400, 7200). **Partitioning** creates sections; **formatting** creates the file system.
+
 ## Practice questions
 **Q1 (Easy).** A single-layer Blu-ray disc holds about:
 - A) 700 MB  B) 25 GB  C) 1 TB  D) 4.7 GB
@@ -1778,6 +2027,21 @@ A new LAN cable does not link. A cable tester shows wire 3 open. Cut the plug an
 4. Resistance only with power off.
 5. ESD strap for safety.
 
+## More exam facts
+| Tool | Use |
+| --- | --- |
+| Crimping tool | fix RJ-45 on UTP |
+| Punch-down tool | wires into patch panels |
+| LAN cable tester | check each pair |
+| PSU tester | read SMPS voltages |
+| POST card | show start-up error codes |
+| Multimeter | V, A, ohm, continuity |
+| Soldering iron / desoldering pump | join / remove solder |
+| ESD wrist strap and mat | stop static damage |
+| Torx screwdriver | star-shaped screws |
+
+- Continuity test: meter beeps for an unbroken path; always with power off.
+
 ## Practice questions
 **Q1 (Easy).** Which tool attaches an RJ-45 plug to a cable?
 - A) Multimeter  B) Crimping tool  C) Punch-down tool  D) Soldering iron
@@ -1853,6 +2117,21 @@ A printer stops after a driver update. Check Device Manager, then **roll back** 
 3. Back up a clicking disk immediately.
 4. Safe Mode isolates driver problems.
 5. Record the fix.
+
+## More exam facts
+**Six steps of troubleshooting**
+1. Identify the problem. 2. Find a likely cause. 3. Test the cause. 4. Plan and fix. 5. Check it works fully. 6. Document it.
+
+| Symptom | First check |
+| --- | --- |
+| Shuts down after some minutes | CPU fan, dust, overheating |
+| Faded laser prints | toner level |
+| No Internet, 169.254.x.x address | DHCP / cable / switch port |
+| Yellow mark in Device Manager | driver |
+| Picture only when cable is pressed | video cable |
+| Disk errors | run **chkdsk** |
+
+- Useful commands: **ipconfig**, **ping**, **chkdsk**, **sfc /scannow**, **tasklist**.
 
 ## Practice questions
 **Q1 (Easy).** Which Windows tool shows devices with driver problems?
@@ -3840,6 +4119,13 @@ A PC shows the wrong date after every power cut. The CMOS battery is weak. Repla
 5. Registers are the fastest storage.
 6. POST runs at start-up.
 7. CO2 for electrical fires.
+
+## More exam facts
+- **Input**: keyboard, mouse, scanner, microphone, webcam. **Output**: monitor, printer, speaker, projector.
+- **Primary memory**: RAM (volatile), ROM. **Secondary storage**: hard disk, SSD, pen drive, DVD.
+- 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB.
+- A **device driver** lets the operating system use a device. **Plug and Play** sets it up automatically.
+- Network speed is in **bps** (kbps, Mbps, Gbps); CPU speed in **GHz**.
 
 ## Practice questions
 **Q1 (Easy).** How many nibbles are in 2 bytes?

@@ -50,6 +50,21 @@ A new LAN cable does not link. A cable tester shows wire 3 open. Cut the plug an
 4. Resistance only with power off.
 5. ESD strap for safety.
 
+## More exam facts
+| Tool | Use |
+| --- | --- |
+| Crimping tool | fix RJ-45 on UTP |
+| Punch-down tool | wires into patch panels |
+| LAN cable tester | check each pair |
+| PSU tester | read SMPS voltages |
+| POST card | show start-up error codes |
+| Multimeter | V, A, ohm, continuity |
+| Soldering iron / desoldering pump | join / remove solder |
+| ESD wrist strap and mat | stop static damage |
+| Torx screwdriver | star-shaped screws |
+
+- Continuity test: meter beeps for an unbroken path; always with power off.
+
 ## Practice questions
 **Q1 (Easy).** Which tool attaches an RJ-45 plug to a cable?
 - A) Multimeter  B) Crimping tool  C) Punch-down tool  D) Soldering iron

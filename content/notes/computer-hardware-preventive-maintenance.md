@@ -49,6 +49,20 @@ A lab PC takes backups every day: a full one on Monday and incrementals after. R
 4. Update regularly.
 5. Test that backups restore.
 
+## More exam facts
+| Task | How often (typical) |
+| --- | --- |
+| Antivirus and OS updates | automatic, weekly check |
+| Backup | daily or weekly (3-2-1 rule) |
+| Dust cleaning inside | every 3 to 6 months |
+| Disk check, cleanup | monthly |
+| UPS battery check | every few months |
+
+- Lab: 20 to 25 °C, dry, dust-free, stable power, earthing.
+- Do **not** defragment SSDs; Windows uses **TRIM** for them.
+- Keep a **maintenance log** of repairs and part changes.
+- Clean keyboards with compressed air and a barely damp lint-free cloth, power off.
+
 ## Practice questions
 **Q1 (Easy).** In the 3-2-1 rule, the 1 means:
 - A) one hard disk only  B) one password  C) one copy kept off site  D) one backup per year

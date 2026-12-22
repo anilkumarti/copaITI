@@ -53,6 +53,26 @@ Lights flicker and the PC restarts. A UPS keeps it running long enough to save w
 4. 24-pin main connector.
 5. Never open an SMPS casually.
 
+## More exam facts
+| ATX wire | Voltage / signal |
+| --- | --- |
+| Yellow | +12 V |
+| Red | +5 V |
+| Orange | +3.3 V |
+| Black | Ground |
+| Green | PS_ON (turns the SMPS on) |
+| Purple | +5 V standby |
+| Grey | Power Good |
+
+| UPS type | Transfer time |
+| --- | --- |
+| Offline (standby) | a few ms; switches on a cut |
+| Line-interactive | short; has AVR |
+| Online (double conversion) | zero; always on the inverter |
+
+- UPS capacity is in **VA / kVA**. Power: **P = V x I**.
+- A **surge protector** stops spikes but gives no backup.
+
 ## Practice questions
 **Q1 (Easy).** The yellow wire of a PC power supply carries:
 - A) ground  B) +5 V  C) +3.3 V  D) +12 V

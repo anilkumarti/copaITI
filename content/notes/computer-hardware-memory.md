@@ -59,6 +59,21 @@ A PC is slow with many browser tabs and the disk light stays on. The system is s
 4. EPROM: UV erase.
 5. DDR4 desktop modules have 288 pins.
 
+## More exam facts
+| Type | Erased by | Writable |
+| --- | --- | --- |
+| ROM (mask) | cannot be erased | no |
+| PROM | cannot be erased | once |
+| EPROM | ultraviolet light | many times |
+| EEPROM / Flash | electricity | many times |
+
+- BIOS/UEFI firmware lives in a **flash** chip.
+- Desktops use **DIMM**; laptops use **SO-DIMM**.
+- **Dual channel**: two matching modules in matching slots double the bandwidth.
+- **SRAM** (cache) is fast and costly; **DRAM** (main RAM) needs refreshing.
+- DDR generations: DDR3 1.5 V, DDR4 1.2 V, DDR5 1.1 V. Notches differ, so they do not fit each other's slots.
+- **Access time** is the delay to get data; lower is better.
+
 ## Practice questions
 **Q1 (Easy).** Which memory needs periodic refreshing?
 - A) SRAM  B) Flash  C) ROM  D) DRAM

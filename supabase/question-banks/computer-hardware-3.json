@@ -1,0 +1,3647 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Computer Hardware - Practice Set 3 (All Topics) - 130 Questions",
+ "track": "trade",
+ "questions": [
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which component of a computer is called its \"brain\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CPU"
+    },
+    {
+     "key": "B",
+     "en": "Monitor"
+    },
+    {
+     "key": "C",
+     "en": "Hard disk"
+    },
+    {
+     "key": "D",
+     "en": "Keyboard"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The CPU processes every instruction, so it is called the brain of the computer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "The physical parts of a computer that can be touched are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Software"
+    },
+    {
+     "key": "B",
+     "en": "Hardware"
+    },
+    {
+     "key": "C",
+     "en": "Firmware"
+    },
+    {
+     "key": "D",
+     "en": "Freeware"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Hardware is the physical equipment; software is the set of programs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Integrated Circuits (ICs) were the main technology of which generation of computers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "First generation"
+    },
+    {
+     "key": "B",
+     "en": "Second generation"
+    },
+    {
+     "key": "C",
+     "en": "Third generation"
+    },
+    {
+     "key": "D",
+     "en": "Fifth generation"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "First: vacuum tubes, second: transistors, third: ICs, fourth: microprocessors (VLSI), fifth: AI.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A computer that works on continuously varying physical quantities such as voltage or temperature is a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Digital computer"
+    },
+    {
+     "key": "B",
+     "en": "Hybrid computer"
+    },
+    {
+     "key": "C",
+     "en": "Micro computer"
+    },
+    {
+     "key": "D",
+     "en": "Analog computer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Analog computers measure continuous values; digital computers work on discrete digits (0 and 1).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Who is known as the \"Father of the Computer\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Charles Babbage"
+    },
+    {
+     "key": "B",
+     "en": "Alan Turing"
+    },
+    {
+     "key": "C",
+     "en": "Blaise Pascal"
+    },
+    {
+     "key": "D",
+     "en": "John von Neumann"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Charles Babbage designed the Difference Engine and the Analytical Engine.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "ENIAC, one of the first electronic general-purpose computers, used:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Transistors"
+    },
+    {
+     "key": "B",
+     "en": "Vacuum tubes"
+    },
+    {
+     "key": "C",
+     "en": "Microprocessors"
+    },
+    {
+     "key": "D",
+     "en": "Integrated circuits"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "ENIAC (1946) was a first-generation computer built with about 18,000 vacuum tubes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which type of computer is the most powerful and is used for weather forecasting and scientific simulations?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mainframe"
+    },
+    {
+     "key": "B",
+     "en": "Minicomputer"
+    },
+    {
+     "key": "C",
+     "en": "Supercomputer"
+    },
+    {
+     "key": "D",
+     "en": "Workstation"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Supercomputers such as PARAM and Pratyush are used for weather and scientific modelling.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "The input-process-output cycle ends with:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Input"
+    },
+    {
+     "key": "B",
+     "en": "Processing"
+    },
+    {
+     "key": "C",
+     "en": "Booting"
+    },
+    {
+     "key": "D",
+     "en": "Output"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Data is input, processed by the CPU, then produced as output (and may be stored).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the binary equivalent of the decimal number 25?",
+   "options": [
+    {
+     "key": "A",
+     "en": "11001"
+    },
+    {
+     "key": "B",
+     "en": "10101"
+    },
+    {
+     "key": "C",
+     "en": "11010"
+    },
+    {
+     "key": "D",
+     "en": "10011"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "25 = 16 + 8 + 1, so the binary is 11001.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "The octal number 17 is equal to which decimal number?",
+   "options": [
+    {
+     "key": "A",
+     "en": "17"
+    },
+    {
+     "key": "B",
+     "en": "15"
+    },
+    {
+     "key": "C",
+     "en": "13"
+    },
+    {
+     "key": "D",
+     "en": "21"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "1 x 8 + 7 = 15.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "Which two logic gates are called universal gates?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AND and OR"
+    },
+    {
+     "key": "B",
+     "en": "XOR and XNOR"
+    },
+    {
+     "key": "C",
+     "en": "NAND and NOR"
+    },
+    {
+     "key": "D",
+     "en": "NOT and AND"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Any logic circuit can be built using only NAND gates or only NOR gates.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "A NOT gate is also called a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Buffer"
+    },
+    {
+     "key": "B",
+     "en": "Adder"
+    },
+    {
+     "key": "C",
+     "en": "Comparator"
+    },
+    {
+     "key": "D",
+     "en": "Inverter"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A NOT gate inverts its single input: 0 becomes 1 and 1 becomes 0.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "The output of an AND gate is 1 only when:",
+   "options": [
+    {
+     "key": "A",
+     "en": "All inputs are 1"
+    },
+    {
+     "key": "B",
+     "en": "Any one input is 1"
+    },
+    {
+     "key": "C",
+     "en": "All inputs are 0"
+    },
+    {
+     "key": "D",
+     "en": "The inputs are different"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "AND gives 1 only if every input is 1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the hexadecimal equivalent of binary 1111 1010?",
+   "options": [
+    {
+     "key": "A",
+     "en": "F9"
+    },
+    {
+     "key": "B",
+     "en": "FA"
+    },
+    {
+     "key": "C",
+     "en": "AF"
+    },
+    {
+     "key": "D",
+     "en": "EA"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "1111 = F and 1010 = A, so the result is FA.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "How many different values can be represented with 8 bits?",
+   "options": [
+    {
+     "key": "A",
+     "en": "128"
+    },
+    {
+     "key": "B",
+     "en": "255"
+    },
+    {
+     "key": "C",
+     "en": "256"
+    },
+    {
+     "key": "D",
+     "en": "512"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "2 to the power 8 = 256 values (0 to 255).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "Which code represents each decimal digit by its own 4-bit binary group?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ASCII"
+    },
+    {
+     "key": "B",
+     "en": "Gray code"
+    },
+    {
+     "key": "C",
+     "en": "EBCDIC"
+    },
+    {
+     "key": "D",
+     "en": "BCD"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Binary Coded Decimal uses 4 bits for each decimal digit, for example 59 = 0101 1001.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which CPU register holds the address of the next instruction to be executed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Program Counter"
+    },
+    {
+     "key": "B",
+     "en": "Accumulator"
+    },
+    {
+     "key": "C",
+     "en": "Instruction Register"
+    },
+    {
+     "key": "D",
+     "en": "Memory Data Register"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The Program Counter (PC) points to the next instruction to fetch.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which register holds the instruction currently being decoded and executed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Program Counter"
+    },
+    {
+     "key": "B",
+     "en": "Instruction Register"
+    },
+    {
+     "key": "C",
+     "en": "Stack Pointer"
+    },
+    {
+     "key": "D",
+     "en": "Memory Address Register"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Instruction Register (IR) keeps the current instruction while it is decoded.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which register holds the memory address of the data to be read or written?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Memory Data Register (MDR)"
+    },
+    {
+     "key": "B",
+     "en": "Accumulator"
+    },
+    {
+     "key": "C",
+     "en": "Memory Address Register (MAR)"
+    },
+    {
+     "key": "D",
+     "en": "Program Counter"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "MAR holds the address; MDR holds the data being moved to or from that address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Hyper-Threading technology allows one physical core to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run at double clock speed"
+    },
+    {
+     "key": "B",
+     "en": "Use twice the RAM"
+    },
+    {
+     "key": "C",
+     "en": "Work without a heatsink"
+    },
+    {
+     "key": "D",
+     "en": "Run two threads at the same time"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Simultaneous multithreading lets one core work on two threads, so it appears as two logical processors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "The full form of CISC is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Complex Instruction Set Computer"
+    },
+    {
+     "key": "B",
+     "en": "Compact Instruction Set Computer"
+    },
+    {
+     "key": "C",
+     "en": "Complete Integrated System Chip"
+    },
+    {
+     "key": "D",
+     "en": "Complex Integrated Signal Circuit"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CISC processors (such as x86) have many complex instructions; RISC processors use fewer, simpler ones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Running a CPU faster than its rated clock speed is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Underclocking"
+    },
+    {
+     "key": "B",
+     "en": "Overclocking"
+    },
+    {
+     "key": "C",
+     "en": "Throttling"
+    },
+    {
+     "key": "D",
+     "en": "Pipelining"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Overclocking raises the clock speed and produces more heat; throttling slows the CPU when it gets too hot.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which cache level is the smallest and fastest?",
+   "options": [
+    {
+     "key": "A",
+     "en": "L2 cache"
+    },
+    {
+     "key": "B",
+     "en": "L3 cache"
+    },
+    {
+     "key": "C",
+     "en": "L1 cache"
+    },
+    {
+     "key": "D",
+     "en": "Virtual memory"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "L1 is inside each core and is the fastest; L2 is larger, and L3 is the largest and is shared by cores.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "RAM stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read Access Memory"
+    },
+    {
+     "key": "B",
+     "en": "Rapid Action Memory"
+    },
+    {
+     "key": "C",
+     "en": "Random Allocation Memory"
+    },
+    {
+     "key": "D",
+     "en": "Random Access Memory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "RAM is the main working memory; its contents are lost when the power goes off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Which memory holds the start-up instructions permanently and cannot normally be changed by the user?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ROM"
+    },
+    {
+     "key": "B",
+     "en": "RAM"
+    },
+    {
+     "key": "C",
+     "en": "Cache"
+    },
+    {
+     "key": "D",
+     "en": "Registers"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Read Only Memory keeps its contents without power and holds firmware such as the BIOS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A desktop RAM module is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "SO-DIMM"
+    },
+    {
+     "key": "B",
+     "en": "DIMM"
+    },
+    {
+     "key": "C",
+     "en": "SIMM socket"
+    },
+    {
+     "key": "D",
+     "en": "ZIF"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Desktops use DIMMs; laptops use the shorter SO-DIMMs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Using two identical RAM modules in matching slots to double the memory bandwidth is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Interleaving the cache"
+    },
+    {
+     "key": "B",
+     "en": "Virtual memory"
+    },
+    {
+     "key": "C",
+     "en": "Dual-channel mode"
+    },
+    {
+     "key": "D",
+     "en": "Memory refresh"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In dual-channel mode the memory controller reads from two modules at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "On modern motherboards the BIOS/UEFI firmware is stored in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Magnetic tape"
+    },
+    {
+     "key": "B",
+     "en": "A CD-ROM"
+    },
+    {
+     "key": "C",
+     "en": "Cache memory"
+    },
+    {
+     "key": "D",
+     "en": "Flash memory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Firmware sits in a flash (EEPROM-type) chip, so it keeps its contents without power and can be updated.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A memory that can be written only once, by the user, with a special programmer is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "PROM"
+    },
+    {
+     "key": "B",
+     "en": "EPROM"
+    },
+    {
+     "key": "C",
+     "en": "EEPROM"
+    },
+    {
+     "key": "D",
+     "en": "SRAM"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Programmable ROM is blank when made and can be programmed only one time.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "The time taken to read data from memory after a request is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Seek time"
+    },
+    {
+     "key": "B",
+     "en": "Access time"
+    },
+    {
+     "key": "C",
+     "en": "Refresh time"
+    },
+    {
+     "key": "D",
+     "en": "Boot time"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Access time is the delay between asking for data and getting it; lower is better.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "An M.2 NVMe SSD connects to the computer through which interface?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SATA"
+    },
+    {
+     "key": "B",
+     "en": "IDE"
+    },
+    {
+     "key": "C",
+     "en": "PCI Express"
+    },
+    {
+     "key": "D",
+     "en": "USB 2.0"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "NVMe drives use PCIe lanes, which are much faster than SATA.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "The rotation speed of a hard disk is measured in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "MHz"
+    },
+    {
+     "key": "B",
+     "en": "DPI"
+    },
+    {
+     "key": "C",
+     "en": "Mbps"
+    },
+    {
+     "key": "D",
+     "en": "RPM"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Hard disks spin at speeds such as 5400 or 7200 revolutions per minute.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "A CD usually holds about:",
+   "options": [
+    {
+     "key": "A",
+     "en": "700 MB"
+    },
+    {
+     "key": "B",
+     "en": "4.7 GB"
+    },
+    {
+     "key": "C",
+     "en": "25 GB"
+    },
+    {
+     "key": "D",
+     "en": "1.44 MB"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CD about 700 MB, single-layer DVD 4.7 GB, single-layer Blu-ray 25 GB, floppy 1.44 MB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "In RAID 0, data is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mirrored on two disks"
+    },
+    {
+     "key": "B",
+     "en": "Striped across disks with no redundancy"
+    },
+    {
+     "key": "C",
+     "en": "Striped with single parity"
+    },
+    {
+     "key": "D",
+     "en": "Stored on one disk only"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "RAID 0 is fast but if one disk fails all data is lost; RAID 1 mirrors, RAID 5 uses parity.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which of these is a magnetic storage device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DVD"
+    },
+    {
+     "key": "B",
+     "en": "Pen drive"
+    },
+    {
+     "key": "C",
+     "en": "Hard disk drive"
+    },
+    {
+     "key": "D",
+     "en": "Blu-ray disc"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "HDDs and magnetic tapes are magnetic; CDs and DVDs are optical; pen drives and SSDs are flash.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Dividing a hard disk into separate logical sections such as C: and D: is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Formatting"
+    },
+    {
+     "key": "B",
+     "en": "Defragmenting"
+    },
+    {
+     "key": "C",
+     "en": "Mirroring"
+    },
+    {
+     "key": "D",
+     "en": "Partitioning"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Partitioning creates sections; formatting then creates a file system in a partition.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which storage medium is still widely used for long-term backup in data centres?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Magnetic tape"
+    },
+    {
+     "key": "B",
+     "en": "Floppy disk"
+    },
+    {
+     "key": "C",
+     "en": "CD-ROM"
+    },
+    {
+     "key": "D",
+     "en": "Zip disk"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Tape is cheap per GB and is used for archives, though it is accessed sequentially.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The small coin-shaped battery on a motherboard is usually of type:",
+   "options": [
+    {
+     "key": "A",
+     "en": "AA"
+    },
+    {
+     "key": "B",
+     "en": "CR2032"
+    },
+    {
+     "key": "C",
+     "en": "AAA"
+    },
+    {
+     "key": "D",
+     "en": "9 V PP3"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A 3 V CR2032 lithium cell keeps the CMOS settings and the clock running.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The RAM slots on a desktop motherboard are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "PCIe slots"
+    },
+    {
+     "key": "B",
+     "en": "SATA ports"
+    },
+    {
+     "key": "C",
+     "en": "DIMM slots"
+    },
+    {
+     "key": "D",
+     "en": "AGP slots"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RAM modules (DIMMs) sit in DIMM slots near the CPU socket.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which of these is the smallest motherboard form factor?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ATX"
+    },
+    {
+     "key": "B",
+     "en": "Micro-ATX"
+    },
+    {
+     "key": "C",
+     "en": "E-ATX"
+    },
+    {
+     "key": "D",
+     "en": "Mini-ITX"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Mini-ITX is 170 x 170 mm; Micro-ATX is 244 x 244 mm; ATX is 305 x 244 mm.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The set of parallel wires that carries data between the CPU, memory and devices is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bus"
+    },
+    {
+     "key": "B",
+     "en": "Port"
+    },
+    {
+     "key": "C",
+     "en": "Jumper"
+    },
+    {
+     "key": "D",
+     "en": "Socket"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The system bus has address, data and control lines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which bus carries signals such as read, write and interrupt?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data bus"
+    },
+    {
+     "key": "B",
+     "en": "Control bus"
+    },
+    {
+     "key": "C",
+     "en": "Address bus"
+    },
+    {
+     "key": "D",
+     "en": "USB bus"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The control bus carries commands and timing; the address bus is one-way; the data bus is two-way.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "An M.2 slot on a motherboard is mainly used for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "RAM modules"
+    },
+    {
+     "key": "B",
+     "en": "CPU coolers"
+    },
+    {
+     "key": "C",
+     "en": "SSDs and Wi-Fi cards"
+    },
+    {
+     "key": "D",
+     "en": "Power supply"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "M.2 is a small card slot, mostly used for NVMe/SATA SSDs and wireless cards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "What is the main job of the heat sinks fitted on a motherboard chipset and VRM?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To store data"
+    },
+    {
+     "key": "B",
+     "en": "To boost the voltage"
+    },
+    {
+     "key": "C",
+     "en": "To hold the board in place"
+    },
+    {
+     "key": "D",
+     "en": "To remove heat"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Heat sinks spread heat into the air so the chips stay within safe temperatures.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "BIOS stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Basic Input Output System"
+    },
+    {
+     "key": "B",
+     "en": "Binary Input Output System"
+    },
+    {
+     "key": "C",
+     "en": "Basic Integrated Operating System"
+    },
+    {
+     "key": "D",
+     "en": "Boot Input Output Software"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "BIOS is firmware that tests the hardware and starts the operating system.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "CMOS stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Central Memory Operating System"
+    },
+    {
+     "key": "B",
+     "en": "Complementary Metal Oxide Semiconductor"
+    },
+    {
+     "key": "C",
+     "en": "Computer Main Output Signal"
+    },
+    {
+     "key": "D",
+     "en": "Complementary Memory Output Storage"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "CMOS memory stores the BIOS settings and is kept alive by the coin battery.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Starting a computer from the power-off state is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Warm booting"
+    },
+    {
+     "key": "B",
+     "en": "Hibernating"
+    },
+    {
+     "key": "C",
+     "en": "Cold booting"
+    },
+    {
+     "key": "D",
+     "en": "Logging off"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Cold boot: from power off. Warm boot: restart while the power stays on.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "The order in which the BIOS checks drives for an operating system is set in the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Device Manager"
+    },
+    {
+     "key": "B",
+     "en": "Task Manager"
+    },
+    {
+     "key": "C",
+     "en": "Disk Cleanup"
+    },
+    {
+     "key": "D",
+     "en": "Boot order (boot priority)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Boot priority in the BIOS/UEFI setup decides whether the PC starts from the SSD, a USB drive or the network.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Which partition style is used by legacy BIOS and supports disks only up to 2 TB?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MBR"
+    },
+    {
+     "key": "B",
+     "en": "GPT"
+    },
+    {
+     "key": "C",
+     "en": "NTFS"
+    },
+    {
+     "key": "D",
+     "en": "FAT32"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "MBR supports 2 TB and 4 primary partitions; GPT (used with UEFI) supports much larger disks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Updating the BIOS firmware with a newer version is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Formatting the BIOS"
+    },
+    {
+     "key": "B",
+     "en": "Flashing the BIOS"
+    },
+    {
+     "key": "C",
+     "en": "Booting the BIOS"
+    },
+    {
+     "key": "D",
+     "en": "Clearing the CMOS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The firmware sits in flash memory, so an update is called flashing. Never switch off during it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Continuous long beeps at start-up on many motherboards most often point to a problem with the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keyboard"
+    },
+    {
+     "key": "B",
+     "en": "Mouse"
+    },
+    {
+     "key": "C",
+     "en": "RAM"
+    },
+    {
+     "key": "D",
+     "en": "Speaker"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Repeated long beeps usually mean a memory error; reseat or replace the RAM. Codes vary by BIOS maker.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Which program runs first when a computer is switched on?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The web browser"
+    },
+    {
+     "key": "B",
+     "en": "Disk Cleanup"
+    },
+    {
+     "key": "C",
+     "en": "The antivirus"
+    },
+    {
+     "key": "D",
+     "en": "POST"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Power-On Self Test checks CPU, RAM and video before the boot loader starts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "An SMPS converts:",
+   "options": [
+    {
+     "key": "A",
+     "en": "AC mains to low-voltage DC"
+    },
+    {
+     "key": "B",
+     "en": "DC to AC"
+    },
+    {
+     "key": "C",
+     "en": "Low-voltage DC to high-voltage AC"
+    },
+    {
+     "key": "D",
+     "en": "AC to higher-voltage AC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The PC parts need DC (+12 V, +5 V, +3.3 V); the SMPS makes this from 230 V AC.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "On an ATX power supply, the yellow wire carries:",
+   "options": [
+    {
+     "key": "A",
+     "en": "+5 V"
+    },
+    {
+     "key": "B",
+     "en": "+12 V"
+    },
+    {
+     "key": "C",
+     "en": "+3.3 V"
+    },
+    {
+     "key": "D",
+     "en": "Ground"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Yellow +12 V, red +5 V, orange +3.3 V, black ground, green PS_ON.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Which ATX wire, when shorted to ground, switches on the power supply?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Grey (Power Good)"
+    },
+    {
+     "key": "B",
+     "en": "Purple (+5 V standby)"
+    },
+    {
+     "key": "C",
+     "en": "Green (PS_ON)"
+    },
+    {
+     "key": "D",
+     "en": "Red (+5 V)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Shorting the green PS_ON wire to a black ground wire is the usual paper-clip test of an SMPS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "The capacity of a UPS is usually given in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "RPM"
+    },
+    {
+     "key": "B",
+     "en": "dB"
+    },
+    {
+     "key": "C",
+     "en": "Hz"
+    },
+    {
+     "key": "D",
+     "en": "VA (volt-ampere)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "UPS ratings are in VA or kVA, for example a 600 VA UPS for one desktop.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "In an online (double-conversion) UPS, the load is powered:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Always from the inverter, with no switching time"
+    },
+    {
+     "key": "B",
+     "en": "From mains, and switches to battery only during a cut"
+    },
+    {
+     "key": "C",
+     "en": "Only by the battery charger"
+    },
+    {
+     "key": "D",
+     "en": "Directly from the mains with no battery"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Online UPS always runs the load through the inverter, so there is zero transfer time; it is used for servers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Which device gives protection only against sudden voltage spikes, not against power cuts?",
+   "options": [
+    {
+     "key": "A",
+     "en": "UPS"
+    },
+    {
+     "key": "B",
+     "en": "Surge protector"
+    },
+    {
+     "key": "C",
+     "en": "Inverter with battery"
+    },
+    {
+     "key": "D",
+     "en": "Generator"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A surge protector absorbs spikes; only a UPS or inverter gives backup power.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Power in watts is calculated as:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Voltage / Current"
+    },
+    {
+     "key": "B",
+     "en": "Current / Resistance"
+    },
+    {
+     "key": "C",
+     "en": "Voltage x Current"
+    },
+    {
+     "key": "D",
+     "en": "Voltage + Current"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "P = V x I. For example 12 V x 5 A = 60 W.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which device is used to draw on the computer with a pen-like stylus?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plotter"
+    },
+    {
+     "key": "B",
+     "en": "Joystick"
+    },
+    {
+     "key": "C",
+     "en": "Barcode reader"
+    },
+    {
+     "key": "D",
+     "en": "Graphics tablet"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A graphics (digitiser) tablet turns pen strokes into input for drawing software.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A device that reads the magnetic stripe on a debit card is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Magnetic stripe reader"
+    },
+    {
+     "key": "B",
+     "en": "OMR"
+    },
+    {
+     "key": "C",
+     "en": "MICR"
+    },
+    {
+     "key": "D",
+     "en": "OCR scanner"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Card swipe machines read the magnetic stripe; MICR reads magnetic ink on cheques.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which input device is mainly used for playing games and controlling flight simulators?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Scanner"
+    },
+    {
+     "key": "B",
+     "en": "Joystick"
+    },
+    {
+     "key": "C",
+     "en": "Light pen"
+    },
+    {
+     "key": "D",
+     "en": "Trackball printer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A joystick gives direction and fire buttons for games and simulators.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which input device converts sound into electrical signals?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Speaker"
+    },
+    {
+     "key": "B",
+     "en": "Plotter"
+    },
+    {
+     "key": "C",
+     "en": "Microphone"
+    },
+    {
+     "key": "D",
+     "en": "Projector"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A microphone takes sound in; speakers give sound out.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A fingerprint scanner used for attendance is an example of a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pointing device"
+    },
+    {
+     "key": "B",
+     "en": "Output device"
+    },
+    {
+     "key": "C",
+     "en": "Storage device"
+    },
+    {
+     "key": "D",
+     "en": "Biometric input device"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Biometric devices read body features such as fingerprint, iris or face.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which mouse type uses an LED and a sensor to track movement?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Optical mouse"
+    },
+    {
+     "key": "B",
+     "en": "Mechanical ball mouse"
+    },
+    {
+     "key": "C",
+     "en": "Trackball only"
+    },
+    {
+     "key": "D",
+     "en": "Light pen"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Optical mice track the surface with an LED and a small camera sensor; old mice used a rubber ball.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which of these is an impact printer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Laser printer"
+    },
+    {
+     "key": "B",
+     "en": "Dot-matrix printer"
+    },
+    {
+     "key": "C",
+     "en": "Inkjet printer"
+    },
+    {
+     "key": "D",
+     "en": "Thermal printer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Impact printers strike a ribbon onto the paper; dot-matrix can print on carbon copies.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Billing machines in shops that print receipts on special heat-sensitive paper use a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dot-matrix printer"
+    },
+    {
+     "key": "B",
+     "en": "Plotter"
+    },
+    {
+     "key": "C",
+     "en": "Thermal printer"
+    },
+    {
+     "key": "D",
+     "en": "Laser printer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Thermal printers heat special paper to form text, so they need no ink.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Refresh rate of a monitor is measured in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "DPI"
+    },
+    {
+     "key": "B",
+     "en": "PPM"
+    },
+    {
+     "key": "C",
+     "en": "Lumens"
+    },
+    {
+     "key": "D",
+     "en": "Hertz (Hz)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A 60 Hz monitor redraws the screen 60 times a second.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The four ink colours used in most colour printers are:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cyan, Magenta, Yellow and Black"
+    },
+    {
+     "key": "B",
+     "en": "Red, Green, Blue and White"
+    },
+    {
+     "key": "C",
+     "en": "Red, Yellow, Blue and Black"
+    },
+    {
+     "key": "D",
+     "en": "Cyan, Green, Red and Black"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Printers use the subtractive CMYK model; screens use additive RGB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which display technology does not need a backlight because each pixel produces its own light?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LCD"
+    },
+    {
+     "key": "B",
+     "en": "OLED"
+    },
+    {
+     "key": "C",
+     "en": "LED-backlit LCD"
+    },
+    {
+     "key": "D",
+     "en": "TFT LCD"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "OLED pixels emit light, giving true black; LCD panels need a backlight.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The speed of a laser printer is usually given in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Characters per second (CPS)"
+    },
+    {
+     "key": "B",
+     "en": "Lines per inch"
+    },
+    {
+     "key": "C",
+     "en": "Pages per minute (PPM)"
+    },
+    {
+     "key": "D",
+     "en": "Frames per second"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Laser and inkjet printers are rated in PPM; dot-matrix printers in CPS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "HDMI stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "High Data Media Input"
+    },
+    {
+     "key": "B",
+     "en": "Hybrid Digital Monitor Interface"
+    },
+    {
+     "key": "C",
+     "en": "High-Density Memory Interface"
+    },
+    {
+     "key": "D",
+     "en": "High-Definition Multimedia Interface"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "HDMI carries digital video and audio in one cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which video connector is digital and has no audio in its standard form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DVI"
+    },
+    {
+     "key": "B",
+     "en": "HDMI"
+    },
+    {
+     "key": "C",
+     "en": "DisplayPort"
+    },
+    {
+     "key": "D",
+     "en": "USB-C with DP Alt Mode"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "DVI carries video only (DVI-I also has analogue pins); HDMI and DisplayPort also carry audio.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which connector is used for a telephone line with a dial-up modem?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-45"
+    },
+    {
+     "key": "B",
+     "en": "RJ-11"
+    },
+    {
+     "key": "C",
+     "en": "BNC"
+    },
+    {
+     "key": "D",
+     "en": "DB-9"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "RJ-11 is the small 4/6-position phone connector; RJ-45 is the larger 8-pin network connector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The theoretical speed of USB 3.0 (SuperSpeed, USB 3.2 Gen 1) is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "480 Mbps"
+    },
+    {
+     "key": "B",
+     "en": "12 Mbps"
+    },
+    {
+     "key": "C",
+     "en": "5 Gbps"
+    },
+    {
+     "key": "D",
+     "en": "40 Gbps"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "USB 1.1: 12 Mbps, USB 2.0: 480 Mbps, USB 3.0: 5 Gbps, USB 3.1 Gen 2: 10 Gbps.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "A blue-coloured USB port usually indicates:",
+   "options": [
+    {
+     "key": "A",
+     "en": "USB 1.1"
+    },
+    {
+     "key": "B",
+     "en": "A charging-only port"
+    },
+    {
+     "key": "C",
+     "en": "A PS/2 port"
+    },
+    {
+     "key": "D",
+     "en": "USB 3.x"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Blue inserts mark USB 3.0 / 3.x SuperSpeed ports; USB 2.0 ports are usually black or white.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The green 3.5 mm audio jack on a PC is for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Speakers or headphones (line out)"
+    },
+    {
+     "key": "B",
+     "en": "Microphone"
+    },
+    {
+     "key": "C",
+     "en": "Line in"
+    },
+    {
+     "key": "D",
+     "en": "Network"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Green is line out, pink is microphone and light blue is line in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which older connector is a 9-pin D-shaped port used for serial communication?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DB-25 parallel port"
+    },
+    {
+     "key": "B",
+     "en": "DB-9 (COM port)"
+    },
+    {
+     "key": "C",
+     "en": "VGA DE-15"
+    },
+    {
+     "key": "D",
+     "en": "RJ-45"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Serial COM ports use DB-9; the old printer parallel port used DB-25.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which network device works at the Physical layer and sends incoming data to all its ports?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Switch"
+    },
+    {
+     "key": "B",
+     "en": "Router"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Bridge"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A hub repeats signals to every port; a switch sends frames only to the right port by MAC address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "The maximum recommended length of a single run of Cat5e/Cat6 UTP cable is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "10 metres"
+    },
+    {
+     "key": "B",
+     "en": "500 metres"
+    },
+    {
+     "key": "C",
+     "en": "2 kilometres"
+    },
+    {
+     "key": "D",
+     "en": "100 metres"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ethernet over twisted pair is limited to 100 m per segment.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A cable with the same wiring standard (T568B to T568B) on both ends is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Straight-through cable"
+    },
+    {
+     "key": "B",
+     "en": "Crossover cable"
+    },
+    {
+     "key": "C",
+     "en": "Rollover cable"
+    },
+    {
+     "key": "D",
+     "en": "Coaxial cable"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Straight-through connects unlike devices (PC to switch); crossover has T568A on one end and T568B on the other.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which device connects two different network types or protocols, for example a LAN to a mainframe?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Gateway"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Switch"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A gateway translates between different protocols or networks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A Wi-Fi access point is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Block all wireless signals"
+    },
+    {
+     "key": "B",
+     "en": "Convert AC to DC"
+    },
+    {
+     "key": "C",
+     "en": "Let wireless devices join a wired network"
+    },
+    {
+     "key": "D",
+     "en": "Store files for the network"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An access point bridges wireless clients onto the wired LAN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "UTP stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Universal Transfer Protocol"
+    },
+    {
+     "key": "B",
+     "en": "Unified Twisted Port"
+    },
+    {
+     "key": "C",
+     "en": "Unshielded Transmission Path"
+    },
+    {
+     "key": "D",
+     "en": "Unshielded Twisted Pair"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "UTP cables have twisted pairs with no metal shield; STP has a shield.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which connector is used with thin coaxial (10Base2) cable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "BNC"
+    },
+    {
+     "key": "B",
+     "en": "RJ-45"
+    },
+    {
+     "key": "C",
+     "en": "RJ-11"
+    },
+    {
+     "key": "D",
+     "en": "SC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "BNC is a bayonet connector for coaxial cable; SC and LC are fibre connectors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "Before installing a graphics card, you should first:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Install the driver"
+    },
+    {
+     "key": "B",
+     "en": "Switch off and unplug the PC"
+    },
+    {
+     "key": "C",
+     "en": "Format the hard disk"
+    },
+    {
+     "key": "D",
+     "en": "Remove the CMOS battery"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Always power off and unplug before fitting any card; install the driver after the card is in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "A SATA drive needs which two cables?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only a USB cable"
+    },
+    {
+     "key": "B",
+     "en": "A 24-pin cable and a VGA cable"
+    },
+    {
+     "key": "C",
+     "en": "A SATA data cable and a SATA power cable"
+    },
+    {
+     "key": "D",
+     "en": "An IDE ribbon and a Molex cable"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SATA drives take a 7-pin data cable and a 15-pin SATA power cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "After assembling a new PC, which step comes first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Install applications"
+    },
+    {
+     "key": "B",
+     "en": "Copy user data"
+    },
+    {
+     "key": "C",
+     "en": "Install printer drivers"
+    },
+    {
+     "key": "D",
+     "en": "Enter the BIOS/UEFI setup to check that all parts are detected"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Check in setup that CPU, RAM and drives are detected, then install the operating system and drivers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "Which part is fixed to the CPU to remove heat?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Heat sink and fan (CPU cooler)"
+    },
+    {
+     "key": "B",
+     "en": "SMPS"
+    },
+    {
+     "key": "C",
+     "en": "Graphics card"
+    },
+    {
+     "key": "D",
+     "en": "Optical drive"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The cooler sits on the CPU with thermal paste in between.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "Cable management inside a cabinet mainly helps to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Increase the CPU speed"
+    },
+    {
+     "key": "B",
+     "en": "Improve airflow and make repairs easier"
+    },
+    {
+     "key": "C",
+     "en": "Reduce the RAM size"
+    },
+    {
+     "key": "D",
+     "en": "Change the BIOS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Tied, routed cables let air flow freely and make the inside easy to work on.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "What is the first step of the standard troubleshooting process?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Replace the motherboard"
+    },
+    {
+     "key": "B",
+     "en": "Format the disk"
+    },
+    {
+     "key": "C",
+     "en": "Identify the problem"
+    },
+    {
+     "key": "D",
+     "en": "Document the solution"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Identify the problem, find a likely cause, test it, make a plan, fix it, check it works, then document it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A PC shuts down by itself after a few minutes of use and the CPU fan is not spinning. The likely cause is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A virus in a document"
+    },
+    {
+     "key": "B",
+     "en": "A loose keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Low screen brightness"
+    },
+    {
+     "key": "D",
+     "en": "Overheating"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Without the cooler working, the CPU overheats and the PC shuts down to protect itself.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "If a printer prints faded pages on a laser printer, the first thing to check is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Toner cartridge level"
+    },
+    {
+     "key": "B",
+     "en": "Network cable"
+    },
+    {
+     "key": "C",
+     "en": "Monitor cable"
+    },
+    {
+     "key": "D",
+     "en": "CMOS battery"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Low toner gives faded prints; shaking or replacing the cartridge usually fixes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A computer has no Internet but other PCs on the same switch work. Which command shows if it got an IP address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "chkdsk"
+    },
+    {
+     "key": "B",
+     "en": "ipconfig"
+    },
+    {
+     "key": "C",
+     "en": "format"
+    },
+    {
+     "key": "D",
+     "en": "tasklist"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "ipconfig shows the IP address; an address starting with 169.254 means DHCP did not answer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "Which Windows tool shows hardware with a yellow warning sign when its driver has a problem?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Disk Cleanup"
+    },
+    {
+     "key": "B",
+     "en": "Notepad"
+    },
+    {
+     "key": "C",
+     "en": "Device Manager"
+    },
+    {
+     "key": "D",
+     "en": "Paint"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Device Manager lists all hardware and flags devices with driver problems.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A monitor shows a picture only when the cable is pressed. The likely fault is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A bad CPU"
+    },
+    {
+     "key": "B",
+     "en": "A full hard disk"
+    },
+    {
+     "key": "C",
+     "en": "Wrong date and time"
+    },
+    {
+     "key": "D",
+     "en": "A loose or damaged video cable"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An intermittent picture that depends on the cable means the cable or its connector is faulty.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "Which Windows tool checks a disk for file system errors and bad sectors?",
+   "options": [
+    {
+     "key": "A",
+     "en": "chkdsk"
+    },
+    {
+     "key": "B",
+     "en": "ping"
+    },
+    {
+     "key": "C",
+     "en": "ipconfig"
+    },
+    {
+     "key": "D",
+     "en": "cls"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "chkdsk (Check Disk) scans the drive and can repair errors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "What is the main aim of preventive maintenance?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To repair a PC after it fails"
+    },
+    {
+     "key": "B",
+     "en": "To reduce breakdowns before they happen"
+    },
+    {
+     "key": "C",
+     "en": "To increase the electricity bill"
+    },
+    {
+     "key": "D",
+     "en": "To replace parts every week"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Regular cleaning, checks and updates stop many faults from happening.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "A suitable room temperature for a computer lab is about:",
+   "options": [
+    {
+     "key": "A",
+     "en": "40 to 45 °C"
+    },
+    {
+     "key": "B",
+     "en": "0 to 5 °C"
+    },
+    {
+     "key": "C",
+     "en": "20 to 25 °C"
+    },
+    {
+     "key": "D",
+     "en": "50 to 60 °C"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Computers work best in a cool, dry, dust-free room.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Which software maintenance task should be done regularly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deleting system files"
+    },
+    {
+     "key": "B",
+     "en": "Disabling the firewall"
+    },
+    {
+     "key": "C",
+     "en": "Removing all drivers"
+    },
+    {
+     "key": "D",
+     "en": "Updating the operating system and antivirus"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Updates fix security holes and bugs; antivirus signatures must be kept current.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Why should you not defragment an SSD regularly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It adds needless writes and does not improve speed"
+    },
+    {
+     "key": "B",
+     "en": "It erases the SSD"
+    },
+    {
+     "key": "C",
+     "en": "SSDs have no files"
+    },
+    {
+     "key": "D",
+     "en": "It needs a special cable"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "SSDs have no moving heads, so defragmenting gives no benefit and uses up write cycles; Windows runs TRIM instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Keeping a written record of all repairs and parts changed in a lab is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Boot log"
+    },
+    {
+     "key": "B",
+     "en": "Maintenance log"
+    },
+    {
+     "key": "C",
+     "en": "Error message"
+    },
+    {
+     "key": "D",
+     "en": "Device driver"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A maintenance log helps track repeated faults and service dates.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Which item should be used to clean a computer keyboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A wet sponge dripping water"
+    },
+    {
+     "key": "B",
+     "en": "Petrol"
+    },
+    {
+     "key": "C",
+     "en": "Compressed air and a slightly damp lint-free cloth"
+    },
+    {
+     "key": "D",
+     "en": "Sandpaper"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Blow out dust and wipe keys with a barely damp cloth or isopropyl alcohol wipe while the PC is off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which tool checks that each wire in a network cable is connected correctly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Soldering iron"
+    },
+    {
+     "key": "B",
+     "en": "Hex key"
+    },
+    {
+     "key": "C",
+     "en": "Hot-air gun"
+    },
+    {
+     "key": "D",
+     "en": "LAN cable tester"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A cable tester lights LEDs for each pin pair to show opens, shorts and crossed wires.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which tool is used to join electronic components with molten metal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Soldering iron"
+    },
+    {
+     "key": "B",
+     "en": "Crimping tool"
+    },
+    {
+     "key": "C",
+     "en": "Wire stripper"
+    },
+    {
+     "key": "D",
+     "en": "Punch-down tool"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A soldering iron melts solder (tin-lead or lead-free) to join wires and components.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "A mat placed on the workbench to safely discharge static electricity is a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mouse pad"
+    },
+    {
+     "key": "B",
+     "en": "ESD (anti-static) mat"
+    },
+    {
+     "key": "C",
+     "en": "Rubber floor mat"
+    },
+    {
+     "key": "D",
+     "en": "Yoga mat"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An ESD mat is grounded and used with a wrist strap to protect components.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which multimeter setting is used to test whether a fuse or wire is broken?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AC voltage"
+    },
+    {
+     "key": "B",
+     "en": "DC current"
+    },
+    {
+     "key": "C",
+     "en": "Continuity (buzzer) test"
+    },
+    {
+     "key": "D",
+     "en": "Frequency"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In continuity mode the meter beeps if there is an unbroken path; do it with the power off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "A Torx screwdriver has a tip shaped like a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plus sign"
+    },
+    {
+     "key": "B",
+     "en": "Single flat blade"
+    },
+    {
+     "key": "C",
+     "en": "Square"
+    },
+    {
+     "key": "D",
+     "en": "Six-pointed star"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Torx (star) screws are common in laptops and hard drives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which diagnostic card fits in a motherboard slot and shows start-up error codes on a small display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "POST card"
+    },
+    {
+     "key": "B",
+     "en": "LAN tester"
+    },
+    {
+     "key": "C",
+     "en": "Sound card"
+    },
+    {
+     "key": "D",
+     "en": "Loopback plug"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A POST (diagnostic) card shows the code of the last test the BIOS reached, which helps find a dead part.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which tool is used to read the output of an SMPS without connecting it to a motherboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LAN tester"
+    },
+    {
+     "key": "B",
+     "en": "PSU tester"
+    },
+    {
+     "key": "C",
+     "en": "POST card"
+    },
+    {
+     "key": "D",
+     "en": "Loopback plug"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A PSU tester plugs into the 24-pin and other connectors and shows each voltage.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Which class of fire involves electrical equipment (as per the common Indian/IS classification used in ITIs)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Class A"
+    },
+    {
+     "key": "B",
+     "en": "Class B"
+    },
+    {
+     "key": "C",
+     "en": "Class E"
+    },
+    {
+     "key": "D",
+     "en": "Class D"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A: ordinary solids, B: liquids, C: gases, D: metals, E: electrical. Use CO2 or dry powder, never water.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "A green safety sign usually indicates:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Prohibition"
+    },
+    {
+     "key": "B",
+     "en": "Warning"
+    },
+    {
+     "key": "C",
+     "en": "Fire equipment"
+    },
+    {
+     "key": "D",
+     "en": "Safe condition or first aid"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Red circle: prohibition, yellow triangle: warning, blue circle: mandatory, green: safe condition.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "The first aid for a minor burn is to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hold the burn under cool running water"
+    },
+    {
+     "key": "B",
+     "en": "Apply ice directly for an hour"
+    },
+    {
+     "key": "C",
+     "en": "Burst the blisters"
+    },
+    {
+     "key": "D",
+     "en": "Apply butter"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Cool the burn with clean running water for about 10 to 20 minutes and cover it loosely.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "The Indian rules that govern the safe collection and recycling of electronic waste are the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Motor Vehicles Rules"
+    },
+    {
+     "key": "B",
+     "en": "E-Waste (Management) Rules"
+    },
+    {
+     "key": "C",
+     "en": "Right to Information Rules"
+    },
+    {
+     "key": "D",
+     "en": "Consumer Protection Rules"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "India notified the E-Waste (Management) Rules, with Extended Producer Responsibility for makers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Under Extended Producer Responsibility (EPR), who is responsible for collecting e-waste of a product?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only the end user"
+    },
+    {
+     "key": "B",
+     "en": "The electricity board"
+    },
+    {
+     "key": "C",
+     "en": "The producer (manufacturer or brand owner)"
+    },
+    {
+     "key": "D",
+     "en": "No one"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "EPR makes the producer responsible for the end-of-life collection and recycling of its products.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "What should you do first if you see someone receiving an electric shock?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pull them with your bare hands"
+    },
+    {
+     "key": "B",
+     "en": "Pour water on them"
+    },
+    {
+     "key": "C",
+     "en": "Call them by name and wait"
+    },
+    {
+     "key": "D",
+     "en": "Switch off the power supply"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Cut the power first, or move them away with a dry non-conducting object, then give first aid.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "GPS, used in phones to find location, stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Global Positioning System"
+    },
+    {
+     "key": "B",
+     "en": "General Packet Service"
+    },
+    {
+     "key": "C",
+     "en": "Global Phone System"
+    },
+    {
+     "key": "D",
+     "en": "Geo Position Sensor"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "GPS works out the position from satellite signals; India also has its own system, NavIC.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which mobile operating system is developed by Google?",
+   "options": [
+    {
+     "key": "A",
+     "en": "iOS"
+    },
+    {
+     "key": "B",
+     "en": "Android"
+    },
+    {
+     "key": "C",
+     "en": "Windows 11"
+    },
+    {
+     "key": "D",
+     "en": "macOS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Android is from Google and is based on the Linux kernel; iOS is from Apple.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "The short-range wireless technology used to connect earphones to a phone is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ethernet"
+    },
+    {
+     "key": "B",
+     "en": "VGA"
+    },
+    {
+     "key": "C",
+     "en": "Bluetooth"
+    },
+    {
+     "key": "D",
+     "en": "Infrared only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Bluetooth uses the 2.4 GHz band for short-range connections such as headsets.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which technology lets a phone make payments by tapping on a card reader?",
+   "options": [
+    {
+     "key": "A",
+     "en": "GPS"
+    },
+    {
+     "key": "B",
+     "en": "FM radio"
+    },
+    {
+     "key": "C",
+     "en": "HDMI"
+    },
+    {
+     "key": "D",
+     "en": "NFC"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Near Field Communication works within a few centimetres and is used for contactless payment.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "A docking station for a laptop is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Connect many desk devices through one connection"
+    },
+    {
+     "key": "B",
+     "en": "Charge only the phone"
+    },
+    {
+     "key": "C",
+     "en": "Cool the CPU with water"
+    },
+    {
+     "key": "D",
+     "en": "Replace the keyboard keys"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A dock connects monitors, keyboard, network and power to a laptop through one cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which part of a smartphone detects whether the phone is held upright or sideways?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Proximity sensor"
+    },
+    {
+     "key": "B",
+     "en": "Accelerometer"
+    },
+    {
+     "key": "C",
+     "en": "Ambient light sensor"
+    },
+    {
+     "key": "D",
+     "en": "Microphone"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The accelerometer (with the gyroscope) senses orientation and movement and rotates the screen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "Which of the following is a pointing device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printer"
+    },
+    {
+     "key": "B",
+     "en": "Speaker"
+    },
+    {
+     "key": "C",
+     "en": "Mouse"
+    },
+    {
+     "key": "D",
+     "en": "Monitor"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A mouse moves the pointer on the screen; printers, speakers and monitors are output devices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "Which of these is an output device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Scanner"
+    },
+    {
+     "key": "B",
+     "en": "Keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Microphone"
+    },
+    {
+     "key": "D",
+     "en": "Speaker"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Speakers give sound output; scanners, keyboards and microphones are input devices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "1 kilobyte (KB) is equal to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "1024 bytes"
+    },
+    {
+     "key": "B",
+     "en": "1000 bits"
+    },
+    {
+     "key": "C",
+     "en": "1024 bits"
+    },
+    {
+     "key": "D",
+     "en": "100 bytes"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In binary units 1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "Which of these is a secondary storage device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RAM"
+    },
+    {
+     "key": "B",
+     "en": "Hard disk"
+    },
+    {
+     "key": "C",
+     "en": "Cache"
+    },
+    {
+     "key": "D",
+     "en": "CPU register"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Secondary storage keeps data permanently; RAM, cache and registers are primary or internal memory.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "The software that lets the operating system talk to a hardware device is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compiler"
+    },
+    {
+     "key": "B",
+     "en": "Spreadsheet"
+    },
+    {
+     "key": "C",
+     "en": "Device driver"
+    },
+    {
+     "key": "D",
+     "en": "Browser"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each device such as a printer or graphics card needs a driver.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "Plug and Play (PnP) means a device:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Needs the PC to be rebuilt"
+    },
+    {
+     "key": "B",
+     "en": "Works only after formatting"
+    },
+    {
+     "key": "C",
+     "en": "Can be used only once"
+    },
+    {
+     "key": "D",
+     "en": "Is detected and set up automatically when connected"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "With PnP, Windows finds the device and installs its driver automatically.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "Which unit is used to measure the speed of data transfer on a network?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bits per second (bps)"
+    },
+    {
+     "key": "B",
+     "en": "Hertz"
+    },
+    {
+     "key": "C",
+     "en": "Pixels"
+    },
+    {
+     "key": "D",
+     "en": "Watts"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Network speed is given in bps, kbps, Mbps or Gbps.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "hardware",
+   "stem_en": "A monitor and a printer are examples of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Input devices"
+    },
+    {
+     "key": "B",
+     "en": "Output devices"
+    },
+    {
+     "key": "C",
+     "en": "Storage devices"
+    },
+    {
+     "key": "D",
+     "en": "Processing devices"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "They show or print the results of processing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  }
+ ]
+}

@@ -53,6 +53,20 @@ A far room has weak Wi-Fi. Add an access point there, connected to the switch by
 4. PoE sends power on the cable.
 5. 5 GHz is faster, 2.4 GHz reaches farther.
 
+## More exam facts
+| Device | OSI layer | Sends data by |
+| --- | --- | --- |
+| Hub / repeater | 1 Physical | to all ports |
+| Switch / bridge | 2 Data link | MAC address |
+| Router | 3 Network | IP address |
+| Gateway | many layers | translating protocols |
+
+- **UTP** cable: up to **100 m** per run. Cat5e: 1 Gbps; Cat6: 1 Gbps (10 Gbps short runs).
+- **Straight-through** (same standard both ends): PC to switch. **Crossover** (T568A one end, T568B other): PC to PC (older devices).
+- Fibre: **single-mode** for long distance, **multimode** for short. Connectors SC, LC, ST.
+- **BNC** for coaxial. **Access point** joins Wi-Fi devices to a wired LAN.
+- MAC address: 48 bits, 12 hex digits.
+
 ## Practice questions
 **Q1 (Easy).** A MAC address is how many bits long?
 - A) 48  B) 128  C) 32  D) 64

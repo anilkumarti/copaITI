@@ -55,6 +55,21 @@ A marks list: typed marks are **data**, the computer adds them (**processing**),
 4. Babbage is linked with the first computer design.
 5. Supercomputers are the fastest.
 
+## More exam facts
+| Generation | Technology | Example |
+| --- | --- | --- |
+| First (1940s-50s) | Vacuum tubes | ENIAC, UNIVAC |
+| Second (1950s-60s) | Transistors | IBM 1401 |
+| Third (1960s-70s) | Integrated circuits | IBM 360 |
+| Fourth (1970s-now) | Microprocessors (VLSI) | Personal computers |
+| Fifth (now and future) | AI, parallel processing | Expert systems |
+
+- **Charles Babbage**: Father of the Computer (Analytical Engine). **Ada Lovelace**: first programmer.
+- **Analog** computers measure continuous values; **digital** computers count 0 and 1; **hybrid** computers do both (ICU monitors).
+- By size: supercomputer > mainframe > minicomputer > microcomputer (PC).
+- India's supercomputers: **PARAM** (C-DAC, 1991), **Pratyush** and **Mihir** (weather).
+- Characteristics: speed, accuracy, diligence, storage, versatility. Limitation: no own intelligence (GIGO).
+
 ## Practice questions
 **Q1 (Easy).** Which technology marked the second generation of computers?
 - A) Microprocessors  B) Integrated circuits  C) Vacuum tubes  D) Transistors

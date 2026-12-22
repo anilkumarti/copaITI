@@ -56,6 +56,25 @@ A 1 TB drive shows about 931 GB in Windows: the maker counts 1 TB as 1,000,000,0
 4. MBR limit about 2 TB.
 5. NVMe runs over PCIe.
 
+## More exam facts
+| Medium | Typical capacity |
+| --- | --- |
+| Floppy disk (3.5 inch) | 1.44 MB |
+| CD | 700 MB |
+| DVD (single layer) | 4.7 GB |
+| Blu-ray (single layer) | 25 GB |
+
+| RAID | Method | Disks (min) |
+| --- | --- | --- |
+| 0 | striping, no safety | 2 |
+| 1 | mirroring | 2 |
+| 5 | striping + parity | 3 |
+| 10 | mirror + stripe | 4 |
+
+- Magnetic: HDD, tape. Optical: CD, DVD, Blu-ray. Flash: pen drive, SSD, memory card.
+- **NVMe** SSDs use PCIe and are much faster than SATA SSDs.
+- HDD speed is in **RPM** (5400, 7200). **Partitioning** creates sections; **formatting** creates the file system.
+
 ## Practice questions
 **Q1 (Easy).** A single-layer Blu-ray disc holds about:
 - A) 700 MB  B) 25 GB  C) 1 TB  D) 4.7 GB

@@ -61,6 +61,27 @@ A projector shows picture but no sound over VGA. Use an HDMI cable, which carrie
 - **SCSI** (Small Computer System Interface): an older fast connection for server disks, scanners and tape drives. SAS is its modern serial form.
 - **USB** is the port for a pen drive.
 
+## More exam facts
+| USB version | Speed |
+| --- | --- |
+| 1.1 | 12 Mbps |
+| 2.0 | 480 Mbps |
+| 3.0 / 3.2 Gen 1 (blue) | 5 Gbps |
+| 3.1 / 3.2 Gen 2 | 10 Gbps |
+| USB4 / Thunderbolt 4 | 40 Gbps |
+
+| Connector | Use |
+| --- | --- |
+| RJ-45 | Ethernet LAN |
+| RJ-11 | telephone line |
+| DB-9 | serial COM port |
+| DB-25 | old parallel printer port |
+| BNC | coaxial cable |
+| HDMI, DisplayPort | digital video + audio |
+| DVI | digital video only |
+
+- Audio jacks: **green** line out, **pink** mic, **light blue** line in.
+
 ## Practice questions
 **Q1 (Easy).** Which carries both digital video and audio?
 - A) HDMI  B) VGA  C) RJ-11  D) PS/2

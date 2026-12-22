@@ -50,6 +50,14 @@ Adding a graphics card: switch off, unplug, open the case, seat the card in PCIe
 4. CMOS battery is on the board.
 5. Use standoffs.
 
+## More exam facts
+- **Buses**: address bus (one way, CPU to memory), data bus (two way), control bus (read, write, interrupt signals).
+- The **CMOS battery** is usually a 3 V **CR2032** coin cell.
+- **M.2** slot: NVMe/SATA SSDs and Wi-Fi cards. **DIMM** slots: RAM. **PCIe x1** slots: small cards.
+- **VRM** (voltage regulator module) supplies steady low voltage to the CPU; it has heat sinks.
+- Rear I/O panel ports are fixed on the board; the cabinet's **I/O shield** covers the gap.
+- Form factor sizes: E-ATX > ATX > Micro-ATX > Mini-ITX.
+
 ## Practice questions
 **Q1 (Easy).** Which slot is used by modern graphics cards?
 - A) ISA  B) AGP  C) PCIe x16  D) PCI

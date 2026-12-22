@@ -52,6 +52,26 @@ A classmate is getting a shock. Switch off the supply first. If you cannot, pull
 4. PASS for extinguishers.
 5. E-waste to authorised recyclers.
 
+## More exam facts
+| Fire class | Burning material | Extinguisher |
+| --- | --- | --- |
+| A | wood, paper, cloth | water, foam |
+| B | oil, petrol | foam, CO2, dry powder |
+| C | gases | dry powder |
+| D | metals | special dry powder |
+| E | electrical | CO2, dry powder, never water |
+
+| Sign | Meaning |
+| --- | --- |
+| Red circle with bar | prohibition |
+| Yellow triangle | warning |
+| Blue circle | mandatory |
+| Green | safe condition, first aid |
+
+- Electric shock: switch off the power first.
+- Minor burn: cool running water 10 to 20 minutes.
+- India: **E-Waste (Management) Rules** with **Extended Producer Responsibility (EPR)**.
+
 ## Practice questions
 **Q1 (Easy).** A yellow triangular sign indicates:
 - A) prohibition  B) mandatory action  C) safe exit  D) warning

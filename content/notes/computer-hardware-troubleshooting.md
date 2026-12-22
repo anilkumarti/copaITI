@@ -47,6 +47,21 @@ A printer stops after a driver update. Check Device Manager, then **roll back** 
 4. Safe Mode isolates driver problems.
 5. Record the fix.
 
+## More exam facts
+**Six steps of troubleshooting**
+1. Identify the problem. 2. Find a likely cause. 3. Test the cause. 4. Plan and fix. 5. Check it works fully. 6. Document it.
+
+| Symptom | First check |
+| --- | --- |
+| Shuts down after some minutes | CPU fan, dust, overheating |
+| Faded laser prints | toner level |
+| No Internet, 169.254.x.x address | DHCP / cable / switch port |
+| Yellow mark in Device Manager | driver |
+| Picture only when cable is pressed | video cable |
+| Disk errors | run **chkdsk** |
+
+- Useful commands: **ipconfig**, **ping**, **chkdsk**, **sfc /scannow**, **tasklist**.
+
 ## Practice questions
 **Q1 (Easy).** Which Windows tool shows devices with driver problems?
 - A) Device Manager  B) Calculator  C) Paint  D) Notepad

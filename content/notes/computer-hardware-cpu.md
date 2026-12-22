@@ -54,6 +54,21 @@ A CPU runs hot and slows down. Clean the dust from the fan, apply fresh thermal 
 4. x86 is CISC, ARM is RISC.
 5. Speed is measured in GHz.
 
+## More exam facts
+| Register | Holds |
+| --- | --- |
+| Program Counter (PC) | address of the next instruction |
+| Instruction Register (IR) | the current instruction |
+| MAR | address to read or write |
+| MDR | data being read or written |
+| Accumulator | results of the ALU |
+
+- **Cache**: L1 (smallest, fastest, per core) < L2 < L3 (largest, shared).
+- **CISC** (x86: Intel, AMD) has many complex instructions; **RISC** (ARM in phones) has fewer simple ones.
+- **Hyper-Threading / SMT**: one core runs two threads.
+- **Overclocking** raises clock speed and heat; **throttling** slows a hot CPU.
+- Clock speed is in **GHz**; 1 GHz = 1000 million cycles per second.
+
 ## Practice questions
 **Q1 (Easy).** Which register holds the address of the next instruction?
 - A) Status flag  B) Program Counter  C) Accumulator  D) Instruction Register

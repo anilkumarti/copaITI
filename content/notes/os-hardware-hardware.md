@@ -73,6 +73,13 @@ A PC shows the wrong date after every power cut. The CMOS battery is weak. Repla
 6. POST runs at start-up.
 7. CO2 for electrical fires.
 
+## More exam facts
+- **Input**: keyboard, mouse, scanner, microphone, webcam. **Output**: monitor, printer, speaker, projector.
+- **Primary memory**: RAM (volatile), ROM. **Secondary storage**: hard disk, SSD, pen drive, DVD.
+- 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB.
+- A **device driver** lets the operating system use a device. **Plug and Play** sets it up automatically.
+- Network speed is in **bps** (kbps, Mbps, Gbps); CPU speed in **GHz**.
+
 ## Practice questions
 **Q1 (Easy).** How many nibbles are in 2 bytes?
 - A) 2  B) 8  C) 4  D) 16

@@ -51,6 +51,19 @@ After assembly there is no display. Recheck the RAM seating, the 8-pin CPU power
 4. 24-pin and CPU power both needed.
 5. Test with POST.
 
+## More exam facts
+**Usual order of assembly**
+1. Ground yourself (wrist strap), switch off and unplug.
+2. Fit CPU, thermal paste, cooler and RAM on the motherboard.
+3. Fit standoffs and I/O shield, then the motherboard in the cabinet.
+4. Fit the SMPS, drives and expansion cards.
+5. Connect 24-pin, CPU 4/8-pin, SATA data and power, front panel and fan cables.
+6. Tie the cables for airflow, close the case.
+7. Power on, enter BIOS/UEFI to check all parts are detected, then install the OS and drivers.
+
+- A SATA drive needs a 7-pin data cable and a 15-pin power cable.
+- The CPU fan goes on the **CPU_FAN** header.
+
 ## Practice questions
 **Q1 (Easy).** The lever-operated CPU socket is called:
 - A) SATA  B) AGP  C) ZIF  D) DIMM

@@ -50,6 +50,21 @@ A laptop shows a dim picture only with a torch: the display works but the **back
 4. NFC works over a few centimetres.
 5. Keep laptop vents open.
 
+## More exam facts
+| Feature | What it does |
+| --- | --- |
+| Fn key | volume, brightness, Wi-Fi with F-keys |
+| SO-DIMM | laptop RAM |
+| Docking station | one cable to monitors, network, power |
+| Bluetooth | short-range wireless (earphones) |
+| NFC | tap-to-pay, a few cm range |
+| GPS / NavIC | location from satellites |
+| Accelerometer | screen rotation, motion |
+| SoC | CPU + GPU + modem on one chip |
+
+- Mobile operating systems: **Android** (Google, Linux kernel), **iOS** (Apple).
+- Laptop batteries: lithium-ion, rated in **mAh** or **Wh**.
+
 ## Practice questions
 **Q1 (Easy).** The IMEI number of a phone has how many digits?
 - A) 10  B) 15  C) 48  D) 12

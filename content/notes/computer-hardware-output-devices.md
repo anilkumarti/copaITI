@@ -52,6 +52,20 @@ A shop bill needs a carbon copy: use a **dot matrix** printer. A card receipt co
 4. Plotter for large drawings.
 5. dpi = quality.
 
+## More exam facts
+| Impact printers | Non-impact printers |
+| --- | --- |
+| Dot-matrix, daisy wheel, line | Laser, inkjet, thermal |
+| Noisy, can print carbon copies | Quiet, better quality |
+| Speed in CPS | Speed in PPM |
+
+- **Thermal printers**: billing and ATM receipts, no ink.
+- **Plotter**: large drawings and maps.
+- Monitor refresh rate in **Hz**; screen size measured diagonally in inches.
+- **OLED** pixels make their own light (no backlight); LCD needs a backlight.
+- Colour models: screens use **RGB** (additive); printers use **CMYK** (subtractive).
+- Printer resolution in **DPI**; projector brightness in **lumens**.
+
 ## Practice questions
 **Q1 (Easy).** Which printer is an impact printer?
 - A) Inkjet  B) Dot matrix  C) Laser  D) Thermal

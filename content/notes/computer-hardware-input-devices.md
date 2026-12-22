@@ -52,6 +52,21 @@ A school scans answer sheets with **OMR**, and uses **OCR** to turn a printed ci
 4. Fingerprint reader is biometric.
 5. F1 to F12 are function keys.
 
+## More exam facts
+| Device | Reads |
+| --- | --- |
+| OMR | pencil/pen marks on answer sheets |
+| OCR | printed text into editable text |
+| MICR | magnetic ink numbers on cheques |
+| Barcode reader | barcodes on products |
+| Magnetic stripe reader | stripe on debit/credit cards |
+| Biometric scanner | fingerprint, iris, face |
+
+- Pointing devices: mouse, touchpad, trackball, joystick, light pen, stylus.
+- **Optical mouse**: LED and sensor. Old **mechanical mouse**: rubber ball.
+- **Graphics tablet**: drawing with a stylus.
+- A touchscreen is both an input and an output device.
+
 ## Practice questions
 **Q1 (Easy).** Which is a biometric input device?
 - A) Projector  B) Plotter  C) Speaker  D) Fingerprint reader
