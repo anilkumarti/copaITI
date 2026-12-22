@@ -13,7 +13,10 @@ import { getProfile, getSessionUser, nameOf } from '@/lib/session';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from './admin/actions';
+import { Inter } from 'next/font/google';
 import './globals.css';
+
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://copaitiexam.vercel.app'),
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1d3a72',
+  themeColor: '#ffffff',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -45,7 +48,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     };
   }
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader account={account} signOutAdminAction={signOutAdmin} />

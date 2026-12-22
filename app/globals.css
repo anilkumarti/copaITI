@@ -1711,3 +1711,132 @@ main:focus { outline: none; }
 .ai-prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .ai-prompt.compact { margin: 4px 0 14px; }
 .ai-prompt .btn { white-space: normal; text-align: center; }
+
+/* =====================================================================
+   Bright and clean theme: white header, bright blue, soft tinted tiles,
+   flat surfaces. Kept last so it sets the look without changing markup.
+   ===================================================================== */
+:root {
+  --brand: #2563eb;
+  --brand-600: #1d4ed8;
+  --brand-700: #1e40af;
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --bg: #f8fafc;
+  --surface-2: #f8fafc;
+  --border: #e5e9f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #5b6678;
+  --accent: #2563eb;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --ring: 0 0 0 4px rgba(37, 99, 235, 0.18);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-lift: 0 2px 6px rgba(15, 23, 42, 0.06), 0 10px 24px rgba(15, 23, 42, 0.08);
+  --font: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+body { background: var(--bg); }
+::selection { background: rgba(37, 99, 235, 0.18); }
+h1 { font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-weight: 650; }
+
+/* Header: white, with dark text (the staff header keeps its dark bar) */
+.topbar:not(.admin) { background: rgba(255, 255, 255, 0.96); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: none; backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+.topbar:not(.admin) .brand { color: var(--text); }
+.brand-mark { background: var(--brand); color: #fff; border-radius: 50%; box-shadow: none; }
+.topbar:not(.admin) .nav-link { color: var(--muted); }
+.topbar:not(.admin) .nav-link:hover { color: var(--text); background: #f1f5f9; }
+.topbar:not(.admin) .nav-link.active { color: var(--brand-600); background: var(--brand-50); box-shadow: none; }
+.topbar:not(.admin) .signout { color: var(--text-2); border-color: var(--border-strong); }
+.topbar:not(.admin) .signout:hover { background: #f1f5f9; }
+.topbar:not(.admin) .profile-chip { color: var(--text); }
+.topbar:not(.admin) .profile-chip:hover { background: #f1f5f9; }
+.topbar:not(.admin) .avatar { background: var(--brand-50); color: var(--brand-600); }
+.topbar:not(.admin) .signup-btn { background: var(--brand); color: #fff; }
+.topbar:not(.admin) .signup-btn:hover { background: var(--brand-600); }
+.topbar:not(.admin) .streak-badge { background: #ffedd5; color: #c2410c; }
+.topbar:not(.admin) .coach-pill { background: var(--brand-50); color: var(--brand-600); border-color: var(--brand-100); }
+.topbar:not(.admin) .coach-pill:hover { background: var(--brand-100); }
+.topbar:not(.admin) .notices-btn, .topbar:not(.admin) .back-btn { background: #fff; color: var(--text-2); border-color: var(--border); }
+.topbar:not(.admin) .notices-btn:hover, .topbar:not(.admin) .back-btn:hover { background: #f1f5f9; }
+.topbar:not(.admin) :focus-visible, .topbar:not(.admin) .notices-btn:focus-visible, .topbar:not(.admin) .back-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; box-shadow: none; }
+.streak-toast { background: var(--text); }
+
+/* Cards and tiles */
+.card, .tile, .review { border-color: var(--border); box-shadow: var(--shadow-sm); }
+a.card:hover, .tile:hover { box-shadow: var(--shadow-lift); }
+.tile:hover { border-color: var(--brand-100); }
+.tile-icon { background: hsl(var(--h) 90% 95%); border-color: hsl(var(--h) 70% 88%); box-shadow: none; }
+.card-head h2::before { background: var(--brand); }
+.hero-card { background: #fff; }
+.empty { background: var(--surface-2); border-color: var(--border-strong); }
+
+/* Stat tiles: a soft colour each instead of a top stripe */
+.stat { background: #eff6ff; border-color: #dbeafe; padding-top: 18px; }
+.stat::before { display: none; }
+.stat .value { color: #1d4ed8; font-weight: 700; }
+.stat .label { color: #475569; text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 600; }
+.stat.success { background: #ecfdf5; border-color: #bbf7d0; }
+.stat.success .value { color: #047857; }
+.stat.warn { background: #fff7ed; border-color: #fed7aa; }
+.stat.warn .value { color: #c2410c; }
+.stat.danger { background: #fef2f2; border-color: #fecaca; }
+.stat.danger .value { color: #b91c1c; }
+.grid > .stat:nth-child(4n+2):not(.success):not(.warn):not(.danger) { background: #f5f3ff; border-color: #e4defd; }
+.grid > .stat:nth-child(4n+2):not(.success):not(.warn):not(.danger) .value { color: #6d28d9; }
+
+/* Highlight cards */
+.next-step { background: var(--brand); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22); }
+.next-step::after { background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%); }
+.daily-card { background: #eff6ff; border-color: #dbeafe; color: var(--text); box-shadow: none; }
+.daily-card h2 { color: var(--text); }
+.daily-card .muted { color: #475569; }
+.daily-card .eyebrow { color: #1d4ed8; }
+.btn.light { color: var(--brand-600); }
+
+/* Buttons and chips: flat bright blue */
+.btn { background: var(--brand); border-color: var(--brand); box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25); }
+.btn:hover { background: var(--brand-600); border-color: var(--brand-600); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+.btn:active { box-shadow: none; }
+.btn.secondary { background: #fff; color: var(--text-2); border-color: var(--border-strong); box-shadow: none; }
+.btn.secondary:hover { background: #f8fafc; border-color: #94a3b8; box-shadow: none; }
+.btn.ghost, .btn.ghost:hover { box-shadow: none; }
+.btn.light { background: #fff; border-color: #fff; }
+.btn.light:hover { background: var(--brand-50); border-color: var(--brand-50); }
+.chip.on, .chip.on:hover { background: var(--brand); border-color: var(--brand); box-shadow: none; }
+.lang-switch button.on { background: var(--brand); }
+
+/* Forms, tables, bars */
+input, select, textarea { border-color: var(--border-strong); }
+th { background: #f8fafc; }
+tbody tr:hover td { background: #f8fafc; }
+.bar { background: #e8edf5; }
+.bar > span { background: var(--brand); }
+.lb-row-me td, .notices-list li.unread, .fc-card.flipped, .fc-topic:hover { background: var(--brand-50); }
+.lb-card.me { background: var(--brand-50); border-color: var(--brand-100); }
+.install-banner { background: var(--brand-50); border-color: var(--brand-100); box-shadow: none; }
+
+/* Sign in */
+.auth-wrap { background: none; }
+.auth-hero { background: var(--brand); }
+.auth-hero .brand-mark { background: #fff; color: var(--brand); }
+.auth-card .brand-mark { background: var(--brand); box-shadow: none; }
+
+/* Phone bottom bar */
+@media (max-width: 640px) {
+  .bottom-nav { background: rgba(255, 255, 255, 0.96); border-top-color: var(--border); box-shadow: none; }
+  .bottom-nav a.active { color: var(--brand); }
+  .bottom-nav a.active::before { background: var(--brand); }
+}
+
+/* Footer: light, to match the white header */
+.site-footer { background: #fff; color: var(--muted); border-top: 1px solid var(--border); }
+.foot-logo, .foot-col h3 { color: var(--text); }
+.foot-col h3 { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+.foot-logo .brand-mark { background: var(--brand); color: #fff; }
+.foot-col a { color: var(--text-2); }
+.foot-col a:hover { color: var(--brand-600); }
+.foot-bottom { border-top-color: var(--border); }
