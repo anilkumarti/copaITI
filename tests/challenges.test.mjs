@@ -180,3 +180,22 @@ test('a rematch is a new challenge between the same two students', async () => {
   const [row] = await t.owner(`select created_by, opponent_id, rematch_of, status from challenges where id = $1`, [r]);
   assert.deepEqual(row, { created_by: ben.id, opponent_id: ana.id, rematch_of: done.id, status: 'pending' });
 });
+
+test('students pick an opponent from a list of everyone signed up, without guests or themselves', async () => {
+  // A student with no username is still on the list and can be challenged.
+  const dan = await t.user('dan');
+  const list = await one(ana, `select challenge_students()`);
+  const ids = list.map((s) => s.id);
+  assert.ok(ids.includes(ben.id) && ids.includes(dan.id));
+  assert.ok(!ids.includes(ana.id), 'not yourself');
+  assert.ok(!ids.includes(guest.id), 'no guests');
+  assert.equal(list.find((s) => s.id === ben.id).username, 'ben_01');
+
+  const c = await one(ana, `select create_challenge_vs('paper', $1, $2, 0, null, false)`, [dan.id, paper]);
+  assert.equal((await one(dan, `select challenge_invites_count()`)), 1);
+  await one(dan, `select respond_challenge($1, false)`, [c]);
+
+  await assert.rejects(t.as(ana, `select create_challenge_vs('paper', $1, $2, 0, null, false)`, [ana.id, paper]), /yourself/);
+  await assert.rejects(t.as(ana, `select create_challenge_vs('paper', $1, $2, 0, null, false)`, [guest.id, paper]), /Choose a student/);
+  await assert.rejects(t.as(guest, `select challenge_students()`), /free account/);
+});

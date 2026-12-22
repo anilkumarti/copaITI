@@ -1,9 +1,7 @@
 import Link from 'next/link';
-import SubmitButton from '@/components/SubmitButton';
 import { isOpen, outcome, record, STATUS_TEXT, testName, timeLeft, type ChallengeRow } from '@/lib/challenges';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
-import { rematch } from './actions';
 import UsernameForm from './UsernameForm';
 import './challenges.css';
 
@@ -88,9 +86,7 @@ export default async function ChallengesPage(props: { searchParams: Promise<{ ta
               <li key={o.person.id}>
                 <div><b>{o.person.name}</b>{o.person.username && <small className="muted"> @{o.person.username}</small>}
                   <div className="muted small">You {o.won} · {o.person.name.split(' ')[0]} {o.lost}{o.draw ? ` · ${o.draw} drawn` : ''}</div></div>
-                {o.person.username
-                  ? <Link className="btn light" href={`/challenges/new?username=${encodeURIComponent(o.person.username)}`}>Challenge again</Link>
-                  : <form action={rematch}><input type="hidden" name="id" value={o.lastId} /><SubmitButton className="btn light">Rematch</SubmitButton></form>}
+                <Link className="btn light" href={`/challenges/new?opponent=${o.person.id}`}>Challenge again</Link>
               </li>
             ))}
           </ul>

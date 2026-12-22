@@ -2,7 +2,10 @@
 .ch-me { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .ch-username b { margin: 0 6px; }
 .ch-link { background: none; border: 0; padding: 0; color: var(--brand); font: inherit; font-weight: 600; cursor: pointer; }
-.ch-username-form { display: grid; grid-template-columns: minmax(0, 280px) auto; align-items: end; gap: 6px 10px; flex: 1; }
+.ch-username-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; flex: 1; }
+.ch-username-form .field { flex: 0 1 280px; margin: 0; }
+.ch-username-form .btn { width: auto; flex: none; }
+.ch-username-form > div { flex-basis: 100%; }
 .ch-stats { margin-top: 14px; }
 .ch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .ch-item { padding: 0; }
@@ -85,7 +88,8 @@
 .ch-bar i { display: block; height: 100%; border-radius: 4px; }
 
 @media (max-width: 640px) {
-  .ch-username-form, .ch-row { grid-template-columns: 1fr; }
+  .ch-row { grid-template-columns: 1fr; }
+  .ch-username-form .field { flex: 1 1 100%; }
   .ch-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .ch-barcol { display: none; }
   .ch-h2h th, .ch-h2h td, .ch-topics th, .ch-topics td { padding: 7px 6px; font-size: 0.9rem; }
@@ -118,3 +122,20 @@
   .ch-topics th[scope='row'] { font-size: 0.86rem; }
 }
 @media (max-width: 640px) { .ch-topics th.ch-barcol, .ch-topics td.ch-barcol { display: none; } }
+
+/* Choosing an opponent from the list of students. */
+.ch-filter { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+.ch-students { list-style: none; margin: 0; padding: 4px; display: grid; gap: 4px; max-height: 340px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; }
+.ch-students label { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; }
+.ch-students label:hover { background: #f8fafc; }
+.ch-students label.on { background: color-mix(in srgb, var(--brand) 9%, transparent); outline: 1.5px solid var(--brand); }
+.ch-students input { margin: 0; accent-color: var(--brand); }
+.ch-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: #e0e7ff; color: #3730a3; }
+.ch-sname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+  .ch-students label { grid-template-columns: auto auto minmax(0, 1fr); }
+  .ch-students label > small { grid-column: 3; margin-top: -8px; }
+  .ch-username-form .btn { width: 100%; }
+}
+.ch-check { align-items: flex-start; }
+.ch-check input, .ch-students input { min-height: 0; width: 18px; height: 18px; flex: none; margin-top: 2px; }

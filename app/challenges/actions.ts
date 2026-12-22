@@ -21,25 +21,23 @@ export async function setUsername(_: unknown, f: FormData): Promise<{ ok: boolea
   return { ok: true, username: data as string };
 }
 
-export async function findStudent(username: string): Promise<{ name: string; username: string } | null> {
-  const { data } = await createClient().rpc('find_student', { p_username: username.slice(0, 30) });
-  return (data as { name: string; username: string } | null) ?? null;
-}
-
-// p_kind full_mock | paper | official. An empty username makes an invite-link challenge.
+// p_kind full_mock | paper | official. With no opponent chosen it makes an invite-link challenge.
 export async function createChallenge(f: FormData) {
   const kind = str(f, 'kind');
   const test = str(f, 'test'); // paper id with ":batch", or an official ref
   const [paper, batch] = test.split(':');
+  const opponent = str(f, 'opponent');
+  if (str(f, 'how') === 'list' && !UUID.test(opponent)) back('/challenges/new', 'Choose a student from the list first.');
   const args = {
     p_kind: kind,
-    p_username: str(f, 'username').slice(0, 30) || null,
     p_paper: kind === 'paper' && UUID.test(paper) ? paper : null,
     p_batch: kind === 'paper' ? Math.min(4, Math.max(0, Number(batch) || 0)) : 0,
     p_ref: kind === 'official' ? test.slice(0, 60) : null,
     p_negative: f.get('negative') === 'on',
   };
-  const { data, error } = await createClient().rpc('create_challenge', args);
+  const { data, error } = UUID.test(opponent)
+    ? await createClient().rpc('create_challenge_vs', { ...args, p_opponent: opponent })
+    : await createClient().rpc('create_challenge', { ...args, p_username: null });
   if (error || !data) back('/challenges/new', error?.message ?? 'Could not create the challenge');
   redirect(`/challenges/${data}?sent=1`);
 }
