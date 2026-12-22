@@ -1,0 +1,60 @@
+/* Score forecast on Home (components/ForecastCard.tsx). */
+.fcast-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fcast-now, .fcast-goal { display: grid; align-content: start; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); }
+.fcast-now { background: color-mix(in srgb, var(--brand) 6%, transparent); border-color: color-mix(in srgb, var(--brand) 25%, transparent); }
+.fcast-goal.met { background: color-mix(in srgb, var(--success, #15803d) 7%, transparent); border-color: color-mix(in srgb, var(--success, #15803d) 30%, transparent); }
+.fcast-goal.unset { border-style: dashed; }
+.fcast-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.fcast-big { font-size: 2.2rem; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fcast-big small { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.fcast-range { font-size: 0.88rem; }
+.fcast-status { font-weight: 700; font-size: 0.9rem; color: var(--warning, #b45309); }
+.fcast-goal.met .fcast-status { color: var(--success, #15803d); }
+.fcast-set { justify-self: start; margin-top: 6px; }
+.fcast-link { justify-self: start; background: none; border: 0; padding: 0; margin-top: 4px; cursor: pointer; color: var(--brand); font: inherit; font-size: 0.88rem; font-weight: 600; }
+
+.fcast-scale { margin: 18px 0 4px; }
+.fcast-track { position: relative; height: 10px; border-radius: 6px; background: #eef2f7; }
+.fcast-band { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: color-mix(in srgb, var(--brand) 30%, transparent); }
+.fcast-mark { position: absolute; top: -4px; width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: var(--brand); box-shadow: 0 0 0 2px #fff; }
+.fcast-target { position: absolute; top: -7px; width: 2px; height: 24px; margin-left: -1px; background: #0f172a; }
+.fcast-target::before { content: ''; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #0f172a; box-shadow: 0 0 0 2px #fff; }
+.fcast-ticks { position: relative; height: 18px; margin-top: 6px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fcast-ticks span { position: absolute; transform: translateX(-50%); }
+.fcast-ticks span:first-child { transform: none; }
+.fcast-ticks span:last-child { transform: translateX(-100%); }
+.fcast-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--muted); }
+.fcast-key i { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.fcast-k-mark { width: 5px; height: 12px; border-radius: 2px; background: var(--brand); }
+.fcast-k-band { width: 16px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--brand) 30%, transparent); }
+.fcast-k-target { width: 8px; height: 8px; border-radius: 50%; background: #0f172a; }
+
+.fcast-edit { margin-top: 14px; padding: 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); display: grid; gap: 10px; }
+.fcast-edit .chips { margin: 0; }
+.fcast-edit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcast-input input { width: 170px; font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.fcast-edit-row .btn { width: auto; }
+.fcast-edit p { margin: 0; }
+.fcast-error { color: var(--danger, #b91c1c); font-size: 0.88rem; font-weight: 600; }
+
+.fcast-gap { margin: 16px 0 8px; font-weight: 600; }
+.fcast-gains { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fcast-gains a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: inherit; text-decoration: none; }
+.fcast-gains a:hover { border-color: var(--brand); }
+.fcast-gname { display: grid; min-width: 0; }
+.fcast-gname small { color: var(--muted); }
+.fcast-pct { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.fcast-plus { font-weight: 800; color: var(--success, #15803d); white-space: nowrap; min-width: 34px; text-align: right; }
+.fcast-note { margin: 8px 0 0; font-size: 0.82rem; }
+.fcast-progress { height: 8px; border-radius: 4px; background: #eef2f7; margin-top: 12px; overflow: hidden; }
+.fcast-progress i { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
+
+@media (max-width: 640px) {
+  .fcast-big { font-size: 1.8rem; }
+  .fcast-now, .fcast-goal { padding: 10px 12px; }
+  .fcast-gains a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .fcast-pct { grid-column: 1; grid-row: 2; }
+  .fcast-plus { grid-row: 1 / span 2; grid-column: 2; }
+  .fcast-input { flex: 1 1 100%; }
+  .fcast-input input { width: 100%; min-height: 44px; }
+}

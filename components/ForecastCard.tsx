@@ -3,8 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { closeGap, MIN_ANSWERS, type Forecast } from '@/lib/forecast';
+import './ForecastCard.css';
 
 const KEY = 'copa-target-score';
+const QUICK = [60, 70, 80, 90];
 
 // The expected score against the student's own target. The target stays in this browser.
 // MPESB has not published the 2026 COPA cut-off, so the app does not pretend to know it.
@@ -12,27 +14,37 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
   const [target, setTarget] = useState<number | null>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const v = Number(localStorage.getItem(KEY));
     if (v >= 1 && v <= 100) setTarget(v);
   }, []);
 
+  const keep = (v: number) => {
+    localStorage.setItem(KEY, String(v));
+    setTarget(v);
+    setEditing(false);
+    setError('');
+  };
   const save = () => {
     const v = Math.round(Number(draft));
-    if (v >= 1 && v <= 100) {
-      localStorage.setItem(KEY, String(v));
-      setTarget(v);
-      setEditing(false);
-    }
+    if (!draft.trim() || !(v >= 1 && v <= 100)) { setError('Enter a score from 1 to 100.'); return; }
+    keep(v);
   };
+  const clear = () => { localStorage.removeItem(KEY); setTarget(null); setEditing(false); setError(''); };
+  const open = () => { setDraft(String(target ?? '')); setError(''); setEditing(true); };
 
   if (!f.ready) {
+    const left = Math.max(0, MIN_ANSWERS - answered);
     return (
-      <div className="card forecast">
-        <div className="card-head"><h2>Score forecast</h2></div>
-        <p className="muted">Answer {MIN_ANSWERS - answered} more questions, or take a full mock, to see the score you can expect in the exam.</p>
-      </div>
+      <section className="card fcast" aria-labelledby="fcast-title">
+        <div className="card-head"><h2 id="fcast-title">Score forecast</h2></div>
+        <p className="muted" style={{ margin: 0 }}>
+          Answer {left} more {left === 1 ? 'question' : 'questions'}, or take a full mock, to see the score you can expect in the exam.
+        </p>
+        <div className="fcast-progress" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * answered) / MIN_ANSWERS)}%` }} /></div>
+      </section>
     );
   }
 
@@ -41,63 +53,97 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
   const show = target === null || needed <= 0 ? f.gains.slice(0, 3) : plan.topics;
 
   return (
-    <div className="card forecast">
+    <section className="card fcast" aria-labelledby="fcast-title">
       <div className="card-head">
-        <h2>Score forecast</h2>
-        <button type="button" className="hint fcst-link" onClick={() => { setDraft(String(target ?? '')); setEditing((e) => !e); }}>
-          {target === null ? 'Set your target' : `Target ${target}`}
-        </button>
+        <h2 id="fcast-title">Score forecast</h2>
+        <span className="hint">{f.mock !== null ? 'From your full mocks and practice' : 'From your practice so far'}</span>
       </div>
 
-      <div className="fcst-row">
-        <div className="fcst-score"><b>{f.score}</b><span>/100 expected</span></div>
-        <div className="fcst-bar" aria-hidden="true">
-          <div className="fcst-range" style={{ left: `${f.low}%`, width: `${f.high - f.low}%` }} />
-          <div className="fcst-mark" style={{ left: `${f.score}%` }} />
-          {target !== null && <div className="fcst-target" style={{ left: `${target}%` }} title={`Target ${target}`} />}
+      <div className="fcast-top">
+        <div className="fcast-now">
+          <span className="fcast-label">Expected score</span>
+          <span className="fcast-big">{f.score}<small>/100</small></span>
+          <span className="muted fcast-range">Likely {f.low} to {f.high}</span>
         </div>
-        <div className="muted fcst-sub">
-          Likely between {f.low} and {f.high}.
-          {f.mock !== null ? ` Based on your full mocks and your practice.` : ' Based on your practice. A full mock makes it more accurate.'}
+        <div className={`fcast-goal${target === null ? ' unset' : needed <= 0 ? ' met' : ''}`}>
+          <span className="fcast-label">Your target</span>
+          {target === null ? (
+            <>
+              <span className="muted fcast-range">Not set yet</span>
+              {!editing && <button type="button" className="btn secondary fcast-set" onClick={open}>Set a target</button>}
+            </>
+          ) : (
+            <>
+              <span className="fcast-big">{target}<small>/100</small></span>
+              <span className="fcast-status">{needed <= 0 ? 'On track' : `${needed} ${needed === 1 ? 'mark' : 'marks'} to go`}</span>
+              {!editing && <button type="button" className="fcast-link" onClick={open}>Change</button>}
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="fcast-scale" aria-hidden="true">
+        <div className="fcast-track">
+          <div className="fcast-band" style={{ left: `${f.low}%`, width: `${Math.max(1, f.high - f.low)}%` }} />
+          <div className="fcast-mark" style={{ left: `${f.score}%` }} />
+          {target !== null && <div className="fcast-target" style={{ left: `${target}%` }} />}
+        </div>
+        <div className="fcast-ticks">{[0, 25, 50, 75, 100].map((n) => <span key={n} style={{ left: `${n}%` }}>{n}</span>)}</div>
+        <div className="fcast-key">
+          <span><i className="fcast-k-mark" /> Expected</span>
+          <span><i className="fcast-k-band" /> Likely range</span>
+          {target !== null && <span><i className="fcast-k-target" /> Target</span>}
         </div>
       </div>
 
       {editing && (
-        <form className="fcst-edit" onSubmit={(e) => { e.preventDefault(); save(); }}>
-          <label className="field">
-            Your target score (out of 100)
-            <input type="number" min={1} max={100} inputMode="numeric" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus />
-          </label>
-          <button className="btn" type="submit">Save</button>
-          <p className="muted small">
-            MPESB has not published the 2026 COPA cut-off. Coaching websites estimate roughly 70 to 90, depending on category; these are guesses, not official figures. Pick the score you are aiming for.
+        <form className="fcast-edit" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
+          <div className="fcast-edit-head"><b>What score are you aiming for?</b></div>
+          <div className="chips" role="group" aria-label="Quick targets">
+            {QUICK.map((v) => (
+              <button key={v} type="button" className={`chip${target === v ? ' on' : ''}`} onClick={() => keep(v)}>{v}</button>
+            ))}
+          </div>
+          <div className="fcast-edit-row">
+            <label className="fcast-input">
+              <span className="sr-only">Your own target, out of 100</span>
+              <input type="number" min={1} max={100} inputMode="numeric" placeholder="Or type, e.g. 75" value={draft}
+                onChange={(e) => { setDraft(e.target.value); setError(''); }} autoFocus />
+            </label>
+            <button className="btn" type="submit">Save</button>
+            <button className="btn light" type="button" onClick={() => setEditing(false)}>Cancel</button>
+            {target !== null && <button className="fcast-link" type="button" onClick={clear}>Remove target</button>}
+          </div>
+          {error && <p className="fcast-error" role="alert">{error}</p>}
+          <p className="muted fcast-note">
+            MPESB has not published the 2026 COPA cut-off. Coaching websites guess about 70 to 90 depending on category; those are not official figures.
           </p>
         </form>
       )}
 
-      {target !== null && (
-        <p className="fcst-gap">
-          {needed <= 0
-            ? <>You are at or above your target of {target}. Keep it there with mocks and revision.</>
-            : <>You are <b>{needed} {needed === 1 ? 'mark' : 'marks'}</b> short of {target}. {plan.covers ? 'These topics can close the gap:' : 'These topics win the most marks:'}</>}
-        </p>
-      )}
-      {target === null && show.length > 0 && <p className="fcst-gap">Where you can win the most marks:</p>}
-
       {show.length > 0 && (
-        <ul className="fcst-gains">
-          {show.map((g) => (
-            <li key={g.topicId}>
-              <Link href={`/learn/${g.topicId}`}>
-                <b>{g.name}</b>
-                <small>{g.subject} · about {g.marks} {g.marks === 1 ? 'question' : 'questions'} in the exam · {g.pct === null ? 'not practised yet' : `${g.pct}% right now`}</small>
-              </Link>
-              <span className="fcst-plus">+{g.gain}</span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="fcast-gap">
+            {target !== null && needed > 0
+              ? (plan.covers ? `These ${plan.topics.length === 1 ? 'topic closes' : 'topics close'} the gap of ${needed} ${needed === 1 ? 'mark' : 'marks'}:` : 'These topics win you the most marks:')
+              : 'Where you can win the most marks:'}
+          </p>
+          <ul className="fcast-gains">
+            {show.map((g) => (
+              <li key={g.topicId}>
+                <Link href={`/learn/${g.topicId}`}>
+                  <span className="fcast-gname"><b>{g.name}</b><small>{g.subject} · about {Math.max(1, Math.round(g.marks))} {Math.round(g.marks) <= 1 ? 'question' : 'questions'} in the exam</small></span>
+                  <span className="fcast-pct">{g.pct === null ? 'Not practised' : `${g.pct}% right`}</span>
+                  <span className="fcast-plus">+{g.gain >= 1 ? Math.round(g.gain) : g.gain}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="muted fcast-note">+ marks you could add by getting each topic to about 85% right.</p>
+        </>
       )}
-      {f.unpractised >= 5 && <p className="muted small">About {Math.round(f.unpractised)} marks of the paper are in topics you haven&apos;t practised; they are counted as guesses.</p>}
-    </div>
+      {target !== null && needed <= 0 && <p className="fcast-gap">You are at or above your target. Keep it there with full mocks and revision.</p>}
+      {f.unpractised >= 5 && <p className="muted fcast-note">About {Math.round(f.unpractised)} marks of the paper are in topics you haven&apos;t practised yet; they are counted as guesses.</p>}
+    </section>
   );
 }

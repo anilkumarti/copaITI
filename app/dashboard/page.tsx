@@ -59,8 +59,6 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
 
       <DoNow now={doNow(home, plan, focus)} language={language} />
 
-      <ForecastCard f={fc} answered={answered} />
-
       <div className="card">
         <div className="card-head"><h2>Today</h2><Link href="/plan" className="hint">{plan ? 'See your plan' : 'Make a study plan'}</Link></div>
         <Goal done={home.today_answered} goal={goal} days={home.days} today={home.today} streak={streak} />
@@ -107,6 +105,8 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       )}
 
       {factsTopic && factsTopic.cards > 0 && <Suspense fallback={null}><QuickFacts topic={factsTopic} language={language} day={home.today} /></Suspense>}
+
+      <ForecastCard f={fc} answered={answered} />
     </div>
   );
 }
