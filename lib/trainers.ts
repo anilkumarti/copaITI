@@ -149,6 +149,31 @@ export const PAIRS: Pair[] = [
   p('Encryption', 'Firewall', 'Changes data so that only a person with the key can read it', 'Allows or blocks network traffic by rules'),
   p('Volatile memory', 'Non-volatile memory', 'Cache memory is this type', 'A pen drive is this type'),
   p('Inline CSS', 'External CSS', 'Written in the style attribute of one tag', 'Written in a separate .css file'),
+  p('IDS', 'IPS', 'Watches traffic and raises an alert, but does not stop the attack', 'Sits in the traffic path and blocks the attack as well'),
+  p('Symmetric encryption', 'Asymmetric encryption', 'One shared secret key encrypts and decrypts, as in AES', 'Uses a public key and a private key, as in RSA'),
+  p('Hashing', 'Encryption', 'One-way: makes a fixed-length digest that cannot be turned back, used to check integrity', 'Two-way: data can be read again by someone with the key'),
+  p('Integrity', 'Non-repudiation', 'Proves the data was not changed on the way, using a hash', 'Proves who sent it, so the sender cannot deny it, using a digital signature'),
+  p('Phishing', 'Pharming', 'A fake email or SMS tricks you into clicking a link', 'You type the correct address but poisoned DNS sends you to a fake site'),
+  p('Switch', 'Router', 'Connects devices inside one LAN using MAC addresses', 'Connects different networks, such as a LAN to the internet, using IP addresses'),
+  p('IPv4', 'IPv6', 'A 32-bit address written as four decimal numbers, such as 192.168.1.10', 'A 128-bit address written in hexadecimal with colons, such as 2001:db8::1'),
+  p('DNS', 'DHCP', 'Turns a website name into its IP address', 'Gives a computer its IP address, subnet mask and gateway automatically'),
+  p('POP3', 'IMAP', 'Downloads mail to one device and usually removes it from the server', 'Keeps mail on the server and syncs it on every device'),
+  p('HDD', 'SSD', 'Spinning magnetic platters; its speed is given in RPM', 'Flash memory with no moving parts; much faster'),
+  p('MBR', 'GPT', 'Up to 4 primary partitions and disks up to 2 TB, used with legacy BIOS', 'Up to 128 partitions and disks over 2 TB, used with UEFI'),
+  p('Sleep', 'Hibernate', 'Keeps your work in RAM on low power and wakes in seconds', 'Saves your work to the disk and switches off completely'),
+  p('Cold boot', 'Warm boot', 'Starting the computer from power off', 'Restarting without switching the power off'),
+  p('chmod', 'chown', 'Changes a Linux file\'s permissions, such as chmod 755', 'Changes a Linux file\'s owner'),
+  p('SUMIF', 'SUMIFS', 'Adds cells that meet one condition', 'Adds cells that meet several conditions; the sum range comes first'),
+  p('VLOOKUP', 'HLOOKUP', 'Searches down the first column of a table', 'Searches across the first row of a table'),
+  p('Relative reference (A1)', 'Absolute reference ($A$1)', 'Changes when the formula is copied to another cell', 'Stays fixed when the formula is copied; F4 adds the $ signs'),
+  p('Ctrl + ;', 'Ctrl + Shift + ;', 'In Excel, enters today\'s date', 'In Excel, enters the current time'),
+  p('F5', 'Shift + F5', 'Starts the slide show from the first slide', 'Starts the slide show from the current slide'),
+  p('Ctrl + G', 'Ctrl + Shift + G', 'Groups the selected objects in PowerPoint', 'Ungroups the selected objects in PowerPoint'),
+  p('Page break', 'Section break', 'Moves the next text to a new page; formatting stays the same', 'Starts a part that can have its own orientation, margins and headers'),
+  p('Track Changes', 'Comments', 'Records each insertion and deletion so it can be accepted or rejected', 'Adds a note in the margin without changing the text'),
+  p('GET', 'POST', 'Sends form data in the URL, where it can be seen and bookmarked', 'Sends form data in the request body, as for logins and uploads'),
+  p('let', 'const', 'A JavaScript variable that can be given a new value', 'A JavaScript name that cannot be reassigned'),
+  p('IaaS', 'PaaS', 'You rent virtual machines and manage the operating system yourself', 'You upload your code and the provider runs the platform for you'),
 ];
 
 export type Choice = { prompt: string; options: string[]; correct: number; why?: string };
@@ -163,8 +188,8 @@ export const menuQuiz = (mix: Shuffle): Choice[] =>
   mix(MENUS).map((x) => ask(`${x.app}: which tab has “${x.what}”?`, x.tab, mix(TABS_OF[x.app].filter((t) => t !== x.tab)).slice(0, 3), mix, `${x.tab} tab, ${x.group} group`));
 export const fullFormQuiz = (mix: Shuffle): Choice[] =>
   mix(FULL_FORMS).map(([s, f]) => ask(s, f, nearest(s, f, mix), mix));
-export const pairQuiz = (mix: Shuffle): Choice[] =>
-  mix(PAIRS.flatMap((x) => [
+export const pairQuiz = (mix: Shuffle, only?: Pair[]): Choice[] =>
+  mix((only?.length ? only : PAIRS).flatMap((x) => [
     { prompt: x.clueA, options: [x.a, x.b], correct: 0, why: `${x.b}: ${x.clueB.charAt(0).toLowerCase()}${x.clueB.slice(1)}` },
     { prompt: x.clueB, options: [x.a, x.b], correct: 1, why: `${x.a}: ${x.clueA.charAt(0).toLowerCase()}${x.clueA.slice(1)}` },
   ]));

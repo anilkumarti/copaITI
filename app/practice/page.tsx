@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { startFullMock } from '@/app/actions';
+import { startFullMock, startScenarioAttempt } from '@/app/actions';
 import Icon from '@/components/Icon';
 import MockNote from '@/components/MockNote';
 import SubmitButton from '@/components/SubmitButton';
@@ -18,10 +18,14 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const { error } = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [topics, profile, mocks, { data: counts }, { data: openRows }] = await Promise.all([
+  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }] = await Promise.all([
     getTopics(), getProfile(), getMocks(), supabase.rpc('paper_batch_counts'),
     supabase.from('attempts').select('id, deadline').eq('user_id', user.id).eq('track', 'full').eq('status', 'in_progress').order('started_at', { ascending: false }).limit(1),
+    supabase.rpc('scenario_counts'),
   ]);
+  // Scenario questions per trade subject; empty until migration 0048 has run.
+  const scenarioIn = new Map(((scen ?? []) as { subject_id: string; n: number }[]).map((r) => [r.subject_id, r.n]));
+  const scenarioTotal = [...scenarioIn.values()].reduce((a, b) => a + b, 0);
   const open = openRows?.[0];
   const mockOpen = !!open && (!open.deadline || Date.parse(open.deadline) > Date.now());
   const focus = profile?.focus_subjects ?? [];
@@ -56,6 +60,35 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
         <Link href="/practice/previous" className="card tool-card"><Icon name="compass" size={22} /><b>Based on past papers</b><span className="muted">New questions on the facts the 2024 papers asked</span></Link>
         <Link href="/revise" className="card tool-card"><Icon name="repeat" size={22} /><b>Your mistakes</b><span className="muted">Questions you got wrong, when they are due</span></Link>
       </div>
+
+      {scenarioTotal > 0 && (
+        <div className="card scenario-card" id="scenarios">
+          <div className="card-head"><h2>Scenario practice</h2><span className="hint">{scenarioTotal} questions</span></div>
+          <p className="muted" style={{ marginTop: 0 }}>
+            The 2026 COPA papers asked more questions like &ldquo;A technician finds&hellip; what should be done first?&rdquo; than plain definitions. Practise that style here.
+          </p>
+          <form action={startScenarioAttempt} className="subject-form">
+            <label className="field">
+              Subject
+              <select name="subject" defaultValue="">
+                <option value="">All trade subjects</option>
+                {subjects.filter((s) => s.track === 'trade' && (scenarioIn.get(s.id) ?? 0) >= 5).map((s) => (
+                  <option key={s.id} value={s.id}>{s.name_en} ({scenarioIn.get(s.id)})</option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              Questions
+              <select name="count" defaultValue="20">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+              </select>
+            </label>
+            <div className="actions"><SubmitButton className="btn" pendingText="Opening…">Start scenario practice</SubmitButton></div>
+          </form>
+        </div>
+      )}
 
       <h2 className="block-title">By subject</h2>
       <WeightNote />

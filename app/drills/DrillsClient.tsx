@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type TypedItem } from '@/lib/drills';
-import { comboOf, fullFormQuiz, KEYS, menuQuiz, pairQuiz, type Choice } from '@/lib/trainers';
+import { comboOf, fullFormQuiz, KEYS, menuQuiz, PAIRS, pairQuiz, type Choice } from '@/lib/trainers';
 import { CHEATSHEET } from '@/lib/cheatsheet';
 import { SPEED_SETS, speedQuiz } from '@/lib/speedDrill';
 import { saveDrill } from './actions';
 
 export type Kind = 'speed' | 'pairs' | 'menus' | 'keys' | 'fullforms' | 'shortcuts' | 'excel' | 'dos' | 'typing';
+export type MixUp = { key: string; a: string; b: string; times: number };
 export type Best = Partial<Record<Kind, { wpm: number | null; pct: number; top?: number; runs: number }>>;
 
 const TABS: { kind: Kind; label: string; blurb: string }[] = [
@@ -39,7 +40,7 @@ const menus = () => menuQuiz(shuffle);
 const pairs = () => pairQuiz(shuffle);
 const fullForms = () => fullFormQuiz(shuffle);
 
-export default function DrillsClient({ best, first }: { best: Best; first: Kind }) {
+export default function DrillsClient({ best, first, mixups = [] }: { best: Best; first: Kind; mixups?: MixUp[] }) {
   const [kind, setKind] = useState<Kind>(first);
   const [bests, setBests] = useState<Best>(best);
   const tab = TABS.find((t) => t.kind === kind)!;
@@ -71,7 +72,7 @@ export default function DrillsClient({ best, first }: { best: Best; first: Kind 
         {kind === 'dos' ? <TypedQuiz key="dos" kind="dos" items={DOS} norm={normDos} placeholder="dir" onDone={(p) => record('dos', null, p)} /> : null}
         {kind === 'shortcuts' ? <ChoiceQuiz key="shortcuts" kind="shortcuts" make={shortcutQuiz} onDone={(p) => record('shortcuts', null, p)} /> : null}
         {kind === 'menus' ? <ChoiceQuiz key="menus" kind="menus" make={menus} onDone={(p) => record('menus', null, p)} /> : null}
-        {kind === 'pairs' ? <ChoiceQuiz key="pairs" kind="pairs" make={pairs} onDone={(p) => record('pairs', null, p)} /> : null}
+        {kind === 'pairs' ? <PairsTab mixups={mixups} onDone={(p) => record('pairs', null, p)} /> : null}
         {kind === 'speed' ? (
           <>
             <div className="chips" role="group" aria-label="Topic" style={{ marginBottom: 12 }}>
@@ -231,6 +232,42 @@ function TypedQuiz({ kind, items, norm, placeholder, onDone }: { kind: Kind; ite
         </div>
       )}
     </div>
+  );
+}
+
+/* ---------------------------------------------------------------- confused pairs: own mix-ups, all pairs, and the differences */
+function PairsTab({ mixups, onDone }: { mixups: MixUp[]; onDone: (pct: number) => void }) {
+  const [only, setOnly] = useState(false);
+  const mine = useMemo(() => PAIRS.filter((p) => mixups.some((m) => m.a === p.a && m.b === p.b)), [mixups]);
+  const makeMine = useCallback(() => pairQuiz(shuffle, mine), [mine]);
+  return (
+    <>
+      {mixups.length > 0 && (
+        <div className="mixups">
+          <b>Your mix-ups</b>
+          <span className="muted"> · from questions you got wrong, where you picked one of these instead of the other</span>
+          <ul>
+            {mixups.map((m) => <li key={m.key}><span translate="no">{m.a}</span> <span className="muted">vs</span> <span translate="no">{m.b}</span> <small className="muted">{m.times}×</small></li>)}
+          </ul>
+          <div className="chips" role="group" aria-label="Which pairs">
+            <button type="button" className={`chip${only ? ' on' : ''}`} aria-pressed={only} onClick={() => setOnly(true)}>Practise my mix-ups</button>
+            <button type="button" className={`chip${!only ? ' on' : ''}`} aria-pressed={!only} onClick={() => setOnly(false)}>All pairs</button>
+          </div>
+        </div>
+      )}
+      {only ? <ChoiceQuiz key="pairs-mine" kind="pairs" make={makeMine} onDone={onDone} /> : <ChoiceQuiz key="pairs" kind="pairs" make={pairs} onDone={onDone} />}
+      <details className="pair-diffs">
+        <summary>All differences ({PAIRS.length} pairs)</summary>
+        <div className="pair-list">
+          {PAIRS.map((p) => (
+            <div key={`${p.a}|${p.b}`} className="pair-row">
+              <div><b translate="no">{p.a}</b><span>{p.clueA}</span></div>
+              <div><b translate="no">{p.b}</b><span>{p.clueB}</span></div>
+            </div>
+          ))}
+        </div>
+      </details>
+    </>
   );
 }
 

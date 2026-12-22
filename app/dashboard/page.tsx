@@ -2,15 +2,18 @@ import Link from 'next/link';
 import { Suspense, type ReactNode } from 'react';
 import { setDailyGoal, startDaily, startFullMock, startTopicQuiz } from '@/app/actions';
 import Celebrate from '@/components/Celebrate';
+import ForecastCard from '@/components/ForecastCard';
 import Icon from '@/components/Icon';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { topicCards } from '@/lib/cards';
-import { isOptional, shareKey, syllabusProgress, weightText } from '@/lib/examWeights';
+import { isOptional, shareKey, syllabusProgress, TOPIC_MARKS, weightText } from '@/lib/examWeights';
+import { forecast } from '@/lib/forecast';
+import { summariseMocks } from '@/lib/mocks';
 import { greetingNow } from '@/lib/format';
 import { doNow, nextTopic, planFor, revisionDone, weakTopics, type Now } from '@/lib/home';
 import { asLang, Bi, biText, type Lang } from '@/lib/lang';
-import { getHome, pctOf, progressText, type TopicRow } from '@/lib/overview';
+import { getHome, getMocks, pctOf, progressText, type TopicRow } from '@/lib/overview';
 import { LAST_WEEK_PLAN } from '@/lib/plan';
 import { getProfile, nameOf, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -20,7 +23,7 @@ export const metadata = { title: 'Home' };
 export default async function HomePage(props: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await props.searchParams;
   const user = await requireUser();
-  const [home, profile, { data: rankData }] = await Promise.all([getHome(), getProfile(), createClient().rpc('my_rank')]);
+  const [home, profile, { data: rankData }, mocks] = await Promise.all([getHome(), getProfile(), createClient().rpc('my_rank'), getMocks()]);
   const rank = rankData as { rank: number; of: number; accuracy: number } | null;
   if (!home) return null;
   const language = asLang(profile?.language);
@@ -33,6 +36,9 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
   const byId = new Map(home.topics.map((t) => [t.topic_id, t]));
   const factsTopic = plan?.today[0] ? byId.get(plan.today[0].id) : nextTopic(home.topics.filter((t) => t.cards > 0), focus);
   const daily = home.daily;
+  const ms = summariseMocks(mocks);
+  const fc = forecast(home.topics, TOPIC_MARKS, { average: ms.average ?? ms.scores.at(-1)?.score ?? null, count: ms.scores.length });
+  const answered = home.topics.reduce((a, t) => a + t.attempted, 0);
 
   return (
     <div className="dash">
@@ -50,6 +56,8 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       {milestone && <Celebrate id={`streak-${milestone}`} message={`${milestone}-day streak!`} />}
 
       <DoNow now={doNow(home, plan, focus)} language={language} />
+
+      <ForecastCard f={fc} answered={answered} />
 
       <div className="card">
         <div className="card-head"><h2>Today</h2><Link href="/plan" className="hint">{plan ? 'See your plan' : 'Make a study plan'}</Link></div>

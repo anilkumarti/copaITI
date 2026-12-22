@@ -209,6 +209,12 @@ export async function startMistakesAttempt(formData?: FormData) {
   await open('start_mistakes_attempt', { p_count: 20, p_topic: idIn(formData, 'topic') }, '/revise');
 }
 
+// Questions that describe a real situation, from one trade subject or all of them.
+export async function startScenarioAttempt(formData?: FormData) {
+  const n = Number(formData?.get('count'));
+  await open('start_scenario_attempt', { p_subject: idIn(formData, 'subject'), p_count: [10, 20, 30].includes(n) ? n : 20 }, '/practice');
+}
+
 // Questions due for revision today, topped up from weak topics.
 export async function startReview() {
   await open('start_review_attempt', { p_count: 10 }, '/revise');
