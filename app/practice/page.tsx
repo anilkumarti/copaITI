@@ -26,6 +26,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   // Scenario questions per trade subject; empty until migration 0048 has run.
   const scenarioIn = new Map(((scen ?? []) as { subject_id: string; n: number }[]).map((r) => [r.subject_id, r.n]));
   const scenarioTotal = [...scenarioIn.values()].reduce((a, b) => a + b, 0);
+  const { data: invites } = user.guest ? { data: 0 } : await supabase.rpc('challenge_invites_count');
   const open = openRows?.[0];
   const mockOpen = !!open && (!open.deadline || Date.parse(open.deadline) > Date.now());
   const focus = profile?.focus_subjects ?? [];
@@ -51,6 +52,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
         </div>
         <div className="next-actions">
           <form action={startFullMock}><SubmitButton className="btn light" pendingText="Opening…">{mockOpen ? 'Continue mock' : 'Start a mock'}</SubmitButton></form>
+          <Link href="/challenges/new" className="btn outline-light">Challenge a friend</Link>
         </div>
       </section>
       <MockNote />
@@ -59,6 +61,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
         <Link href="/practice/pyq" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous Year Questions</b><span className="muted">The real COPA papers, by year, shift, subject or topic</span></Link>
         <Link href="/practice/previous" className="card tool-card"><Icon name="compass" size={22} /><b>Based on past papers</b><span className="muted">New questions on the facts the 2024 papers asked</span></Link>
         <Link href="/revise" className="card tool-card"><Icon name="repeat" size={22} /><b>Your mistakes</b><span className="muted">Questions you got wrong, when they are due</span></Link>
+        <Link href="/challenges" className="card tool-card"><Icon name="trophy" size={22} /><b>Challenges{Number(invites) > 0 ? ` · ${invites} new` : ''}</b><span className="muted">Take the same test as a friend and compare every answer</span></Link>
       </div>
 
       {scenarioTotal > 0 && (

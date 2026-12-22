@@ -56,7 +56,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at, purpose, batch, papers(title, exam_ref), topics(name_en), subjects(name_en)')
+    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at, purpose, batch, challenge_id, papers(title, exam_ref), topics(name_en), subjects(name_en)')
     .eq('id', attemptId)
     .maybeSingle();
   if (!attempt) notFound();
@@ -253,7 +253,9 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           <h1>{title}</h1>
           <div className="sub"><span className={`badge ${attempt.mode === 'exam' ? 'exam' : 'practice'}`}>{attempt.mode === 'exam' ? 'Timed exam' : 'Practice'}</span></div>
         </div>
-        <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>
+        {attempt.challenge_id
+          ? <Link href={`/challenges/${attempt.challenge_id}`} className="btn">See the head-to-head</Link>
+          : <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>}
       </div>
 
       <div className="grid">

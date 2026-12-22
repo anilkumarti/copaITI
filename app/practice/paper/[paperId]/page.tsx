@@ -49,7 +49,10 @@ export default async function PaperPage(
             {paper.lastAt ? ` · last attempted ${formatDate(paper.lastAt)}` : ''}
           </div>
         </div>
-        <span className={`badge ${st.cls}`}>{st.label}</span>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className={`badge ${st.cls}`}>{st.label}</span>
+          <Link href={`/challenges/new?kind=paper&test=${paper.id}:0`} className="btn light">Challenge a friend</Link>
+        </div>
       </div>
 
       {searchParams.error && <div className="notice error">{searchParams.error}</div>}

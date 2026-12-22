@@ -29,7 +29,7 @@ const items: { href: string; label: string; also: string[]; icon: ReactNode }[] 
   {
     href: '/practice',
     label: 'Practice',
-    also: [],
+    also: ['/challenges'],
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M6 3h9l4 4v14H6z" /><path d="M9 13l2 2 4-4" />

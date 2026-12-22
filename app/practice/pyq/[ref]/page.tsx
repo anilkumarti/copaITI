@@ -39,6 +39,7 @@ export default async function PyqPaperPage(props: { params: Promise<{ ref: strin
           <h1>{paperLabel(p)}</h1>
           <div className="sub">{p.name} · {l.n < p.question_count ? `${l.n} of ${p.question_count} questions added so far` : `${l.n} questions`}, in the order of the paper</div>
         </div>
+        <Link href={`/challenges/new?kind=official&test=${encodeURIComponent(ref)}`} className="btn light">Challenge a friend</Link>
       </div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
