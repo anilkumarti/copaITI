@@ -1840,3 +1840,5 @@ tbody tr:hover td { background: #f8fafc; }
 .foot-col a { color: var(--text-2); }
 .foot-col a:hover { color: var(--brand-600); }
 .foot-bottom { border-top-color: var(--border); }
+.qb-years { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.qb-src { font-size: 0.82rem; margin: 2px 0 6px; }

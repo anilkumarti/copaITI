@@ -8,6 +8,9 @@ import { BookmarkButton, QbPrefs, StartForm } from './QbClient';
 
 export const metadata = { title: 'PYQ & Question Bank' };
 
+// "… · Paper F (COPA)" in a 2026 title names the trade; the older question-bank papers are all COPA papers.
+const paperTrade = (title: string) => `Trade: ${title.match(/Paper [A-Z]{1,2} \(([^)]+)\)/)?.[1] ?? (/Paper [A-Z]/.test(title) ? 'not confirmed' : 'COPA')}`;
+
 type Meta = { source_id: string; qno: number; subject: string | null; topic: string | null; importance: string | null; difficulty: number | null };
 const TABS = [
   ['papers', 'Previous year papers'], ['important', 'Important questions'], ['subjects', 'Subject-wise'], ['topics', 'Topic-wise'],
@@ -15,14 +18,14 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
-export default async function QbPage(props: { searchParams: Promise<{ tab?: string; page?: string; empty?: string; error?: string }> }) {
+export default async function QbPage(props: { searchParams: Promise<{ tab?: string; page?: string; empty?: string; error?: string; year?: string }> }) {
   const sp = await props.searchParams;
   await requireUser();
   const supabase = createClient();
   const [criteria, profile, { data: srcs }, meta, { data: ans }, { data: bms }, { data: subs }, { data: tops }] = await Promise.all([
     getCriteria(),
     getProfile(),
-    supabase.from('qb_sources').select('id, paper_id, title, exam, year, exam_date, shift').eq('visible', true).order('exam_date', { ascending: false }),
+    supabase.from('qb_sources').select('id, paper_id, title, exam, year, exam_date, shift, source_file').eq('visible', true).order('exam_date', { ascending: false }),
     (async () => {
       const out: Meta[] = [];
       for (let from = 0; ; from += 1000) {
@@ -37,7 +40,7 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
     supabase.from('subjects').select('slug, name_en, track, sort_order').order('sort_order'),
     supabase.from('topics').select('slug, name_en, subject_id, subjects(slug)'),
   ]);
-  const sources = (srcs ?? []) as Pick<Source, 'id' | 'paper_id' | 'title' | 'exam' | 'year' | 'exam_date' | 'shift'>[];
+  const sources = (srcs ?? []) as Pick<Source, 'id' | 'paper_id' | 'title' | 'exam' | 'year' | 'exam_date' | 'shift' | 'source_file'>[];
   const tried = new Set((ans ?? []).map((a) => itemKey(a.source_id, a.qno)));
   const marks = new Set((bms ?? []).map((b) => itemKey(b.source_id, b.qno)));
   const subjName = new Map((subs ?? []).map((s) => [s.slug as string, s.name_en as string]));
@@ -58,9 +61,17 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
   let body: ReactNode = null;
   if (tab === 'papers' || tab === 'exams') {
     const byYear = new Map<string, typeof sources>();
-    sources.forEach((s) => byYear.set(String(s.year ?? 'Other'), [...(byYear.get(String(s.year ?? 'Other')) ?? []), s]));
+    const years = [...new Set(sources.map((s) => String(s.year ?? 'Other')))];
+    const pickYear = sp.year && years.includes(sp.year) ? sp.year : null;
+    sources.filter((s) => !pickYear || String(s.year ?? 'Other') === pickYear).forEach((s) => byYear.set(String(s.year ?? 'Other'), [...(byYear.get(String(s.year ?? 'Other')) ?? []), s]));
     const bySource = group((m) => m.source_id);
-    body = [...byYear.entries()].map(([year, list]) => {
+    const yearChips = years.length > 1 ? (
+      <nav className="chips qb-years" aria-label="Year">
+        <Link className={`chip${pickYear ? '' : ' on'}`} href={`/qb?tab=${tab}`}>All years</Link>
+        {years.map((y) => <Link key={y} className={`chip${pickYear === y ? ' on' : ''}`} href={`/qb?tab=${tab}&year=${y}`}>{y}</Link>)}
+      </nav>
+    ) : null;
+    const cards = [...byYear.entries()].map(([year, list]) => {
       const yearQs = list.flatMap((s) => bySource.get(s.id) ?? []);
       return (
         <section key={year} className="qb-year">
@@ -77,6 +88,7 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
                 <div key={s.id} className="card qb-paper">
                   <span className="qb-pyq-tag">PYQ · MPESB</span>
                   <h3>{paperLabel(s)}</h3>
+                  <p className="muted qb-src">{paperTrade(s.title)} · {/response|sheet/i.test(s.source_file ?? '') || /Paper [A-Z]/.test(s.title) ? 'MPESB response sheet, official key' : 'MPESB question bank, official key'}</p>
                   <p className="muted">{qs.length} questions · {t} attempted · {qs.length - t} not attempted</p>
                   <div className="bar" aria-hidden="true"><span style={{ width: `${qs.length ? (t / qs.length) * 100 : 0}%` }} /></div>
                   <p className="qb-status">{!qs.length ? 'Being reviewed' : t === 0 ? 'Not started' : t === qs.length ? 'Completed' : 'In progress'}</p>
@@ -91,6 +103,7 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
         </section>
       );
     });
+    body = <>{yearChips}{cards}</>;
     if (!sources.length) body = <div className="empty">No papers yet. They appear here once reviewed.</div>;
   } else if (tab === 'important') {
     const by = group((m) => m.importance);

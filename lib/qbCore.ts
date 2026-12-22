@@ -43,6 +43,8 @@ export type QbPaperInfo = {
   pages: [number, number] | null;
   extracted_at: string;
   extractor: string;
+  /** Response sheets carry the board's provisional key; the final key can change a few answers after objections. */
+  answer_key?: 'provisional' | 'final';
 };
 export type QbPaper = { format: typeof QB_FORMAT; title: string; pyq_paper: QbPaperInfo; questions: QbQuestion[] };
 
@@ -220,7 +222,199 @@ export function sectionHint(section: string | null): { track: 'trade' | 'non_tra
   return section ? { track: 'non_trade' } : { track: 'trade' };
 }
 
-export const isCopaPaper = (p: QbPaper) => p.questions.some((q) => COPA_SECTION.test(q.pyq.section ?? ''));
+export const isCopaPaper = (p: QbPaper) => p.questions.some((q) => COPA_SECTION.test(q.pyq.section ?? '') || /COPA trade/.test(q.pyq.section ?? ''));
+
+// ---------- Extraction from a candidate response sheet (2026 onwards) ----------
+// MPESB's online exams give each candidate a "Candidate Response Sheet": every question with its Question ID,
+// the four options with their Option IDs, the candidate's own answer and the board's correct answer.
+// Only the questions and the board's answers are kept. The candidate's name, roll number and own answers are dropped.
+
+/** MPESB paper codes whose trade is confirmed. 2026: Paper F was COPA (15 and 16 March). */
+export const PAPER_TRADES: Record<string, string> = { F: 'COPA' };
+
+export const isResponseSheet = (text: string) => /Candidate Response Sheet/i.test(text) || /Question ID\s*:-/i.test(text);
+
+const RS_JUNK = [
+  /PLEASE DO NOT REFRESH/i, /\(?Candidate Response Sheet\)?/i, /^ITI\s*TO\s*RT\b/i, /^Roll Number\b/i, /^Name of the\b/i, /^Candidate\b/i,
+  /^Examination Name\b/i, /^Exam Date & Time\b/i, /^Options\s*:-?$/i, /^Page \d+( of \d+)?$/i,
+];
+
+/** "SSD / एसएसडी" → English and Hindi. Text with no Devanagari on the right (code, numbers) is the same in both. */
+export function splitSlash(raw: string): { en: string; hi: string; clean: boolean } {
+  const t = raw.replace(/\s+/g, ' ').trim();
+  const parts = t.split(' / ');
+  if (parts.length >= 2) {
+    // The longest English part that has no Devanagari, so "a / b / ए / बी" splits in the middle.
+    for (let i = parts.length - 1; i >= 1; i--) {
+      const left = parts.slice(0, i).join(' / '), right = parts.slice(i).join(' / ');
+      if (!DEV.test(left) && DEV.test(right)) return { en: left, hi: right, clean: true };
+    }
+    if (parts.length % 2 === 0) {
+      const h = parts.length / 2, left = parts.slice(0, h).join(' / '), right = parts.slice(h).join(' / ');
+      if (left === right) return { en: left, hi: right, clean: true };
+    }
+  }
+  if (!DEV.test(t)) return { en: t, hi: '', clean: true };
+  return { en: '', hi: t, clean: false };
+}
+
+export type SheetOpts = ExtractOpts & { trade?: string; ocr?: boolean };
+
+// Text read from pictures: watermarks and the Hindi lines (which the reader cannot read) come out as noise.
+const OCR_NOISE = [/a?dda ?247/i, /GET IT ON/i, /Google Play/i, /^[*•·\-–—_.,|]+$/];
+/** Lines worth keeping from picture text: no watermark, no letters the reader invented for Hindi (à, ộ, ...). */
+export function ocrKeep(line: string): boolean {
+  const t = line.trim();
+  if (!t || OCR_NOISE.some((r) => r.test(t))) return false;
+  if (/[\u00C0-\u024F\u1E00-\u1EFF]/.test(t)) return false;
+  if (/^[A-Za-z]$/.test(t)) return false;
+  return true;
+}
+/** "decrease / Te+i" read from a picture: the part after the slash was Hindi, so only the English is kept. */
+export function ocrEnglish(text: string): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  // The sheet writes "English / Hindi" with spaces; the reader sometimes drops one of them.
+  const spaced = t.search(/ \/|\/ /);
+  if (spaced > 0) return t.slice(0, spaced).trim();
+  // "14.55% profit/14.55% लाभ": an unspaced slash splits only when the Hindi side repeats the English start (numbers, symbols).
+  const i = t.lastIndexOf('/');
+  if (i > 0) {
+    const left = t.slice(0, i).trim(), right = t.slice(i + 1).trim();
+    if (right && left.split(' ')[0] === right.split(' ')[0]) return left;
+  }
+  return t; // "TCP/IP"
+}
+
+/** Reads one response sheet: one paper, one shift. Returns no paper when the header cannot be read. */
+export function extractResponseSheet(pages: string[], opts: SheetOpts): Extracted {
+  const problems: string[] = [];
+  let text = pages.join('\n');
+  // The candidate's own details: found once, then scrubbed from every line before anything else is read.
+  const personal: string[] = [];
+  const roll = text.match(/Roll Number\s*[:\-]?\s*(\d{6,})/i)?.[1];
+  if (roll) personal.push(roll);
+  const name = text.match(/Name of the\s*\n?\s*Candidate\s*[:\-]?\s*([^\n]+)/i)?.[1]?.trim();
+  if (name && /[A-Za-z\u0900-\u097F]{2}/.test(name) && !/Examination Name/i.test(name)) personal.push(name);
+  const name2 = text.match(/Name of the\s+(?!Candidate)([^\n]+)\n\s*Candidate\b/i)?.[1]?.trim();
+  if (name2 && /[A-Za-z\u0900-\u097F]{2}/.test(name2)) personal.push(name2);
+  for (const v of personal) text = text.split(v).join(' ');
+
+  const exam = text.match(/ITITO\s+(\d{4})\s+Paper\s+([A-Z]{1,2})\s+(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})\s+S(\d)/i);
+  const dt = text.match(/(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})/);
+  const code = exam?.[2]?.toUpperCase() ?? null;
+  const date = exam ? isoDate(exam[3]) : dt ? `${dt[3]}-${dt[2]}-${dt[1]}` : null;
+  const shiftNo = exam?.[4] ?? (dt ? (Number(dt[4]) < 12 ? '1' : '2') : null);
+  if (!date) { problems.push('The exam date was not found in the sheet header.'); return { papers: [], problems }; }
+  const year = Number(date.slice(0, 4));
+  const trade = opts.trade ?? (code ? PAPER_TRADES[code] : undefined);
+  if (!trade) problems.push(`Paper ${code ?? '?'}: its trade is not confirmed, so its questions are kept as "trade" without naming COPA.`);
+
+  const lines = text.split('\n').map((l) => l.trim()).filter((l) => l && !RS_JUNK.some((r) => r.test(l)) && (!opts.ocr || ocrKeep(l)));
+  const qs: QbQuestion[] = [];
+  let section: string | null = null;
+  let cur: { id: string; section: string | null; body: string[] } | null = null;
+  const flush = () => { if (cur) { qs.push(parseSheetBlock(qs.length + 1, cur.id, cur.section, cur.body, year, trade, !!opts.ocr)); cur = null; } };
+  for (const l of lines) {
+    const sec = l.match(/^Section\s*:\s*([^,]+),?/i);
+    if (sec) { flush(); section = sec[1].trim(); continue; }
+    const qid = l.match(/^Question ID\s*:-?\s*(\d+)/i);
+    if (qid) { flush(); cur = { id: qid[1], section, body: [] }; continue; }
+    if (cur) cur.body.push(l);
+  }
+  flush();
+  if (!qs.length) problems.push('No "Question ID" found: this does not look like a candidate response sheet.');
+  const ids = new Set(qs.map((q) => q.pyq.official_id));
+  if (ids.size !== qs.length) problems.push('Some Question IDs appear twice in the sheet.');
+  const shift = shiftNo ? `Shift ${shiftNo}` : null;
+  const paperId = `${date}-${shiftNo ? `s${shiftNo}` : 'x'}${code ? `-${code.toLowerCase()}` : ''}`;
+  const label = `${Number(date.slice(8))} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(date.slice(5, 7)) - 1]} ${year}`;
+  return {
+    papers: qs.length ? [{
+      format: QB_FORMAT,
+      title: `MPESB ITI Training Officer ${year} · ${label}${shift ? ` ${shift}` : ''}${code ? ` · Paper ${code}${trade ? ` (${trade})` : ''}` : ''}`,
+      pyq_paper: {
+        paper_id: paperId, exam: opts.exam ?? 'MP ITI Training Officer (MPESB)', year, exam_date: date, shift,
+        source_file: opts.file, source_sha256: opts.sha256 ?? null, pages: null,
+        extracted_at: opts.now ?? new Date().toISOString(), extractor: `${QB_EXTRACTOR} response-sheet`, answer_key: 'provisional',
+      },
+      questions: qs,
+    }] : [],
+    problems,
+  };
+}
+
+function parseSheetBlock(no: number, id: string, section: string | null, body: string[], year: number, trade?: string, ocr = false): QbQuestion {
+  const flags: string[] = ocr ? ['ocr_text'] : [];
+  const optIdRe = /^,?\s*Option ID\s*:\s*-?\s*(\d+),?$/i;
+  const givenAt = body.findIndex((l) => /^Answer Given by Candidate/i.test(l));
+  const correctAt = body.findIndex((l) => /^Correct Answer\s*:?-?/i.test(l));
+  const main = body.slice(0, givenAt >= 0 ? givenAt : correctAt >= 0 ? correctAt : body.length);
+  // The board's answer is named by its Option ID, which is matched to one of the four options.
+  const keyId = correctAt >= 0 ? body.slice(correctAt).map((l) => l.match(/Option ID\s*:\s*-?\s*(\d+)/i)?.[1]).find(Boolean) ?? null : null;
+
+  const BULLET = /^[▪■•●]\s*/;
+  const optEnds = main.map((l, i) => (optIdRe.test(l) ? i : -1)).filter((i) => i >= 0);
+  const stemLines: string[] = [];
+  const optionTexts: { id: string; text: string }[] = [];
+  if (optEnds.length) {
+    const firstEnd = optEnds[0];
+    const pre = main.slice(0, firstEnd);
+    // Each option starts with a bullet mark. Without one, the first option starts at the first "English / हिंदी" line,
+    // or else is the one line just before its Option ID.
+    let stemEnd = pre.findIndex((l) => BULLET.test(l));
+    if (stemEnd < 0) {
+      const slash = pre.findIndex((l, i) => i > 0 && / \/ /.test(l) && DEV.test(l));
+      stemEnd = slash > 0 ? slash : Math.max(1, pre.length - 1);
+    }
+    stemLines.push(...pre.slice(0, stemEnd));
+    let start = stemEnd;
+    optEnds.forEach((end) => {
+      const text = main.slice(start, end).map((l) => l.replace(BULLET, '')).filter(Boolean).join(' ');
+      optionTexts.push({ id: main[end].match(optIdRe)![1], text });
+      start = end + 1;
+    });
+  } else stemLines.push(...main.map((l) => l.replace(BULLET, '')).filter(Boolean));
+
+  const stem = ocr ? { en: stemLines.join(' ').replace(/\s+/g, ' ').trim(), hi: '', clean: true } : splitEnHi(stemLines);
+  if (!stem.clean) flags.push('stem_unclear');
+  const letters = ['A', 'B', 'C', 'D'];
+  const options: QbOption[] = optionTexts.slice(0, 4).map((o, k) => {
+    const sp = ocr ? { en: ocrEnglish(o.text), hi: '', clean: true } : splitSlash(o.text);
+    if (!sp.clean) flags.push(`option_${letters[k]}_unclear`);
+    return { key: letters[k], en: sp.en, ...(sp.hi ? { hi: sp.hi } : {}) };
+  });
+  const k = keyId ? optionTexts.slice(0, 4).findIndex((o) => o.id === keyId) : -1;
+  const correct = k >= 0 ? letters[k] : '';
+  if (!keyId) flags.push('answer_missing'); else if (k < 0) flags.push('answer_unclear');
+  if (optionTexts.length !== 4) flags.push('options_missing');
+  if (options.length === 4 && options.every((o) => !o.en)) flags.push('options_are_images');
+  else if (options.some((o) => !o.en)) flags.push('option_text_missing');
+  if (!ocr && options.length === 4 && options.some((o) => !o.hi)) flags.push('option_hindi_missing');
+  if (!stem.en) flags.push('no_english');
+  if (!stem.hi) flags.push('no_hindi');
+
+  let c = 1;
+  if (['options_missing', 'option_text_missing', 'options_are_images', 'no_english'].some((f) => flags.includes(f))) c -= 0.5;
+  if (flags.includes('no_hindi')) c -= 0.15;
+  if (flags.includes('option_hindi_missing')) c -= 0.1;
+  if (flags.some((f) => /_unclear$/.test(f))) c -= 0.2;
+  if (!correct) c -= 0.3;
+  if (ocr) c -= 0.15;
+  // Section A is the 25 general questions; Section B the 75 trade questions.
+  const isTrade = /\bB\b/.test(section ?? '');
+  const sectionName = section ? `${section}${isTrade ? (trade ? ` · ${trade} trade` : ' · trade') : ' · general'}` : null;
+  return {
+    track: isTrade ? 'trade' : 'non_trade',
+    stem_en: stem.en,
+    ...(stem.hi ? { stem_hi: stem.hi } : {}),
+    options,
+    correct,
+    marks: 1,
+    negative_marks: 0,
+    source_year: year || undefined,
+    pyq: { no, official_id: id, page: null, section: sectionName, confidence: Math.max(0, Math.round(c * 100) / 100), flags, answer_status: correct ? 'official' : 'unverified' },
+  };
+}
 
 // ---------- Checking a paper file ----------
 
