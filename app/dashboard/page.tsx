@@ -1,3 +1,4 @@
+import QuickFactsList from '@/components/QuickFactsList';
 import Link from 'next/link';
 import { Suspense, type ReactNode } from 'react';
 import { setDailyGoal, startDaily, startFullMock, startTopicQuiz } from '@/app/actions';
@@ -177,17 +178,15 @@ function Goal({ done, goal, days, today, streak }: { done: number; goal: number;
   );
 }
 
-// Five facts from the shared cards of one topic, opened only when the student wants them. They change each day.
-async function QuickFacts({ topic, language, day }: { topic: TopicRow; language: Lang; day: string }) {
+// The topic's shared cards for Quick revision; the list shows five at a time and moves on each time it is opened.
+async function QuickFacts({ topic, language }: { topic: TopicRow; language: Lang; day: string }) {
   const cards = await topicCards(topic.topic_id, topic.name_en);
-  const start = (Number(day.slice(-2)) * 5) % Math.max(1, cards.length);
-  const five = [...cards.slice(start), ...cards.slice(0, start)].slice(0, 5);
   return (
-    <details className="card facts">
-      <summary><span><b>Quick revision</b><small>5 facts on {biText(topic.name_en, topic.name_hi, language)}</small></span></summary>
-      <dl>{five.map((c) => <div key={c.id}><dt><Bi en={c.front_en} hi={c.front_hi} lang={language} /></dt><dd><Bi en={c.back_en} hi={c.back_hi} lang={language} /></dd></div>)}</dl>
-      <Link href={`/flashcards/${topic.topic_id}`}>Practise these as cards</Link>
-    </details>
+    <QuickFactsList
+      topicId={topic.topic_id}
+      title={`Facts on ${biText(topic.name_en, topic.name_hi, language)}`}
+      facts={cards.map((c) => ({ id: c.id, front: <Bi en={c.front_en} hi={c.front_hi} lang={language} />, back: <Bi en={c.back_en} hi={c.back_hi} lang={language} /> }))}
+    />
   );
 }
 

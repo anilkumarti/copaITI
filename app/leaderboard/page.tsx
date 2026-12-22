@@ -7,7 +7,17 @@ type Row = {
   rank: number; name: string; answered: number; correct: number; accuracy: number; tests: number; best_pct: number | null; streak: number;
   strongest: string | null; weakest: string | null; avg_sec: number | null; days_active: number; last_active: string | null; is_me: boolean;
   study_min: number; per_day: number; named: boolean;
+  today_n?: number; today_acc?: number | null; week_n?: number; week_acc?: number | null;
 };
+
+// Today's accuracy, or a dash when the student has not answered today.
+const todayText = (r: Row) => (r.today_n ? `${r.today_acc}%` : '–');
+// Last 7 days against lifetime accuracy: an arrow when it moved by 3 points or more.
+function Trend({ r }: { r: Row }) {
+  if (!r.week_n || r.week_acc == null) return <>–</>;
+  const d = r.week_acc - r.accuracy;
+  return <span className={`lb-trend${d >= 3 ? ' up' : d <= -3 ? ' down' : ''}`}>{r.week_acc}%{d >= 3 ? ' ▲' : d <= -3 ? ' ▼' : ''}</span>;
+}
 type Nums = { answered: number; accuracy: number | null; study_min: number; per_day: number; avg_sec: number | null; days_active: number };
 type Compare = { students: number; me: Nums | null; avg: Nums | null; top: { answered: number; study_min: number } | null };
 
@@ -59,6 +69,9 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
   const totalCorrect = list.reduce((a, r) => a + r.correct, 0);
   const avgAcc = totalAnswered ? Math.round((100 * totalCorrect) / totalAnswered) : 0;
   const mostActive = [...list].sort((a, b) => b.answered - a.answered)[0];
+  const studiedToday = list.filter((r) => (r.today_n ?? 0) > 0);
+  const bestToday = studiedToday.filter((r) => (r.today_n ?? 0) >= 10).sort((a, b) => (b.today_acc ?? 0) - (a.today_acc ?? 0) || (b.today_n ?? 0) - (a.today_n ?? 0))[0];
+  const improved = list.filter((r) => (r.week_n ?? 0) >= 20 && r.week_acc != null && r.week_acc - r.accuracy >= 3).sort((a, b) => (b.week_acc! - b.accuracy) - (a.week_acc! - a.accuracy))[0];
 
   return (
     <>
@@ -86,6 +99,9 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
         <div className="card stat"><div className="label">Average accuracy</div><div className="value">{avgAcc}%</div></div>
         <div className="card stat"><div className="label">Study time, all students</div><div className="value">{hours(list.reduce((a, r) => a + r.study_min, 0))}</div></div>
         <div className="card stat warn"><div className="label">Most active</div><div className="value" style={{ fontSize: '1.15rem' }}>{mostActive ? `${mostActive.name}` : '–'}</div></div>
+        <div className="card stat"><div className="label">Studied today</div><div className="value">{studiedToday.length}</div><div className="stat-sub">{studiedToday.reduce((a, r) => a + (r.today_n ?? 0), 0)} questions answered today</div></div>
+        <div className="card stat success"><div className="label">Best accuracy today</div><div className="value" style={{ fontSize: '1.15rem' }}>{bestToday ? `${bestToday.name} · ${bestToday.today_acc}%` : '–'}</div><div className="stat-sub">{bestToday ? `over ${bestToday.today_n} questions` : 'needs 10+ answers today'}</div></div>
+        <div className="card stat"><div className="label">Most improved this week</div><div className="value" style={{ fontSize: '1.15rem' }}>{improved ? improved.name : '–'}</div><div className="stat-sub">{improved ? `${improved.week_acc}% in the last 7 days, ${improved.accuracy}% overall` : 'no one is 3+ points above their average yet'}</div></div>
       </div>
 
       <div className="card">
@@ -106,7 +122,8 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                   <div><b>{r.answered}</b><small>attempted</small></div>
                   <div><b>{r.correct}</b><small>correct</small></div>
                   <div><b>{r.tests}</b><small>tests</small></div>
-                  <div><b>{r.best_pct == null ? '–' : `${r.best_pct}%`}</b><small>best test</small></div>
+                  <div><b>{todayText(r)}</b><small>today{r.today_n ? ` (${r.today_n})` : ''}</small></div>
+                  <div><b><Trend r={r} /></b><small>last 7 days</small></div>
                   <div><b>{hours(r.study_min)}</b><small>study time</small></div>
                   <div><b>{r.per_day}</b><small>per active day</small></div>
                   <div><b>{r.days_active}</b><small>active days</small></div>
@@ -118,14 +135,14 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                     {r.weakest && <span className="badge bad">Needs work: {r.weakest}</span>}
                   </div>
                 )}
-                <div className="lb-last muted">Last active: {ago(r.last_active)}{r.avg_sec ? ` · ${r.avg_sec}s per question` : ''}</div>
+                <div className="lb-last muted">Last active: {ago(r.last_active)}</div>
               </div>
             ))}
           </div>
           <div className="lb-scroll">
             <table style={{ marginTop: 12 }}>
               <thead>
-                <tr><th>#</th><th>Student</th><th>Accuracy</th><th>Attempted</th><th>Correct</th><th>Tests</th><th>Best test</th><th>Study time</th><th>Per active day</th><th>Strongest</th><th>Needs work</th><th>Avg time</th><th>Active days</th><th>Streak</th><th>Last active</th></tr>
+                <tr><th>#</th><th>Student</th><th>Accuracy</th><th>Today</th><th>Last 7 days</th><th>Attempted</th><th>Correct</th><th>Tests</th><th>Study time</th><th>Per active day</th><th>Strongest</th><th>Needs work</th><th>Active days</th><th>Streak</th><th>Last active</th></tr>
               </thead>
               <tbody>
                 {list.map((r) => (
@@ -133,15 +150,15 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
                     <td data-label="#">{medal(r.rank)}</td>
                     <td data-label="Student"><b>{r.name}</b>{r.is_me && <span className="badge ok" style={{ marginLeft: 8 }}>You</span>}</td>
                     <td data-label="Accuracy"><b>{r.accuracy}%</b></td>
+                    <td data-label="Today">{todayText(r)}{r.today_n ? <small className="muted"> ({r.today_n})</small> : null}</td>
+                    <td data-label="Last 7 days"><Trend r={r} /></td>
                     <td data-label="Attempted">{r.answered}</td>
                     <td data-label="Correct">{r.correct}</td>
                     <td data-label="Tests">{r.tests}</td>
-                    <td data-label="Best test">{r.best_pct == null ? '–' : `${r.best_pct}%`}</td>
                     <td data-label="Study time">{hours(r.study_min)}</td>
                     <td data-label="Per active day">{r.per_day}</td>
                     <td data-label="Strongest">{r.strongest ? <span className="badge ok">{r.strongest}</span> : '–'}</td>
-                    <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : r.is_me ? '–' : <span className="muted">Private</span>}</td>
-                    <td data-label="Avg time">{r.avg_sec ? `${r.avg_sec}s` : '–'}</td>
+                    <td data-label="Needs work">{r.weakest ? <span className="badge bad">{r.weakest}</span> : '–'}</td>
                     <td data-label="Active days">{r.days_active}</td>
                     <td data-label="Streak">{r.streak > 0 ? <span className="streak-inline"><Icon name="flame" size={14} filled /> {r.streak}</span> : '–'}</td>
                     <td data-label="Last active">{ago(r.last_active)}</td>

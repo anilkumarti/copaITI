@@ -67,7 +67,7 @@ test('study time counts at most five minutes per question, and only the chosen p
   assert.deepEqual([all.study_min, all.answered, all.days_active, all.per_day], [60, 20, 2, 10]);
 });
 
-test('names show only when chosen and weak subjects stay private', async () => {
+test('names show only when chosen; today and last-7-days accuracy are shown for everyone', async () => {
   for (let i = people.length; i < 9; i++) {
     const u = await t.user(`p${i}`);
     people.push(u);
@@ -78,8 +78,10 @@ test('names show only when chosen and weak subjects stay private', async () => {
   await t.owner(`update profiles set display_name = 'Asha Verma' where id = $1`, [named.id]);
   const rows = await board(me, 'all');
   const shown = rows.find((r) => r.answered === 30);
-  assert.deepEqual([shown.name, shown.named, shown.weakest], ['Asha Verma', true, null]);
-  assert.ok(rows.every((r) => r.is_me || r.weakest === null), 'no one sees another student’s weak subject');
+  assert.deepEqual([shown.name, shown.named], ['Asha Verma', true]);
+  assert.deepEqual([shown.today_n, shown.today_acc, shown.week_n, shown.week_acc], [30, 67, 30, 67]);
+  const slow = rows.find((r) => r.answered === 20 && !r.is_me);
+  assert.deepEqual([slow.today_n, slow.today_acc, slow.week_n, slow.week_acc], [10, 50, 10, 50], 'the 20-day-old test counts for lifetime only');
   const mine = rows.find((r) => r.is_me);
   assert.deepEqual([mine.answered, mine.study_min, mine.per_day], [20, 10, 20]);
 
