@@ -6,6 +6,7 @@ import PwaRegister from '@/components/PwaRegister';
 import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
 import DailyPopup from '@/components/DailyPopup';
+import ChallengeBanner, { type BannerChallenge } from '@/components/ChallengeBanner';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { istDay } from '@/lib/focus';
 import { asLang } from '@/lib/lang';
@@ -47,11 +48,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       current: profile.focus_subjects ?? [],
     };
   }
+  // Challenges this student still has to take, shown as a banner at the top.
+  const banner = user && !user.guest ? ((await createClient().rpc('challenge_banner')).data ?? []) as BannerChallenge[] : [];
   return (
     <html lang="en" className={inter.variable}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
+        {banner.length > 0 && <ChallengeBanner items={banner} />}
         <PwaRegister signedIn={!!account} />
         {account && <ReminderWatcher />}
         <PullToRefresh />

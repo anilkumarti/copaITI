@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ChallengeFriendButton from '@/components/ChallengeFriendButton';
 import { notFound, redirect } from 'next/navigation';
 import { retryWrong, startMistakesAttempt, startReview } from '@/app/actions';
 import Celebrate from '@/components/Celebrate';
@@ -159,8 +160,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const sure = feel.find((f) => f.c === 'sure');
 
   const named = (v: unknown) => (v as Named)?.name_en ?? null;
-  // "Challenge a friend" never re-uses these questions: a full mock gets a new mock, anything else
-  // a new set from the subject most of these questions came from.
+  // "Challenge a friend" sends these same questions; the pop-up also links to the old form for an invite link or
+  // new questions (a full mock gets a new mock, anything else a new set from the subject most of these came from).
   const subjectCount = new Map<string, number>();
   for (const q of (places.data ?? []) as { subject_id: string | null }[]) if (q.subject_id) subjectCount.set(q.subject_id, (subjectCount.get(q.subject_id) ?? 0) + 1);
   const mainSubject = [...subjectCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -263,7 +264,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           ? <Link href={`/challenges/${attempt.challenge_id}`} className="btn">See the head-to-head</Link>
           : (
             <div className="result-actions">
-              {!user.guest && challengeHref && <Link href={challengeHref} className="btn">Challenge a friend</Link>}
+              {!user.guest && <ChallengeFriendButton attemptId={attempt.id} score={`${attempt.score}/${attempt.max_score}`} otherHref={challengeHref} />}
               <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>
             </div>
           )}

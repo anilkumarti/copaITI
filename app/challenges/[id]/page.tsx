@@ -55,8 +55,8 @@ export default async function ChallengePage(props: { params: Promise<{ id: strin
 
       {c.status === 'pending' && c.role === 'received' && (
         <div className="card ch-invite">
-          <p style={{ marginTop: 0 }}><b>{oppName}</b> has challenged you. Reply within {timeLeft(c.accept_by).replace(' left', '')}.</p>
-          <p className="muted small">Neither of you sees the other&apos;s answers or score until you have both finished.</p>
+          <p style={{ marginTop: 0 }}><b>{oppName}</b> has challenged you{c.target ? <> to beat <b>{c.target.score}/{c.target.max}</b> on the same questions they took</> : ''}. Reply within {timeLeft(c.accept_by).replace(' left', '')}.</p>
+          <p className="muted small">{c.target ? 'You see their answers once you have finished.' : 'Neither of you sees the other\'s answers or score until you have both finished.'}</p>
           <div className="ch-actions">
             <form action={respondChallenge}>{hidden}<input type="hidden" name="accept" value="1" /><SubmitButton className="btn">Accept</SubmitButton></form>
             <form action={respondChallenge}>{hidden}<input type="hidden" name="accept" value="0" /><SubmitButton className="btn light">Decline</SubmitButton></form>
@@ -133,7 +133,7 @@ export default async function ChallengePage(props: { params: Promise<{ id: strin
         </>
       )}
 
-      {!open && c.status !== 'pending' && c.opponent && (
+      {!open && c.status !== 'pending' && c.opponent && c.kind !== 'result' && (
         <form action={rematch} style={{ marginTop: 16 }}>{hidden}
           <SubmitButton className="btn" pendingText="Preparing…">Rematch {c.opponent.name.split(' ')[0]}</SubmitButton>
           <span className="muted small" style={{ marginLeft: 10 }}>{c.kind === 'full_mock' ? 'A new full mock with new questions.' : c.kind === 'subject' ? 'New questions from the same subject.' : 'The same paper again.'}</span>

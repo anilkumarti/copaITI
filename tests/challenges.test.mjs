@@ -225,3 +225,37 @@ test('a subject challenge builds new questions from one subject, ones neither st
   assert.deepEqual([re.kind, re.question_count, re.subject_id], ['subject', 10, subject], 'a rematch is the same subject and size');
   await assert.rejects(t.as(ana, `select create_challenge('subject', 'ben_01', null, 10, 'not-a-subject', false)`), /Choose a subject/);
 });
+
+test('"beat my score": a finished test is sent to friends with the same questions, and the sender does not retake it', async () => {
+  // Ana finishes an 8-question practice set from the paper: 5 right, 3 wrong.
+  const [{ id: done }] = await t.owner(`insert into attempts (user_id, mode, track, status, submitted_at, score, max_score, correct, incorrect, unattempted, time_taken_sec)
+    values ($1, 'practice', 'trade', 'submitted', now(), 5, 8, 5, 3, 0, 300) returning id`, [ana.id]);
+  await t.owner(`insert into attempt_questions (attempt_id, position, question_version_id, topic_id, subject_id)
+    select $1, i, qv.id, q.topic_id, q.subject_id from unnest($2::uuid[]) with ordinality v(id, i)
+    join question_versions qv on qv.id = v.id join questions q on q.id = qv.question_id`, [done, vids.slice(0, 8).reverse()]);
+
+  await assert.rejects(t.as(cal, `select create_result_challenge($1, $2::uuid[])`, [done, [ben.id]]), /Test not found/, 'only your own test');
+  await assert.rejects(t.as(guest, `select create_result_challenge($1, $2::uuid[])`, [done, [ben.id]]), /free account/);
+  await assert.rejects(t.as(ana, `select create_result_challenge($1, $2::uuid[])`, [done, [ana.id]]), /Choose a student/);
+  assert.equal(await one(ana, `select create_result_challenge($1, $2::uuid[])`, [done, [ben.id, cal.id, ben.id]]), 2);
+  assert.equal(await one(ana, `select create_result_challenge($1, $2::uuid[])`, [done, [ben.id]]), 0, 'not sent twice');
+
+  const [{ id: c }] = await t.owner(`select id from challenges where source_attempt_id = $1 and opponent_id = $2`, [done, ben.id]);
+  const [row] = await t.owner(`select kind, question_count, duration_sec from challenges where id = $1`, [c]);
+  assert.deepEqual([row.kind, row.question_count, row.duration_sec], ['result', 8, 576]);
+
+  const banner = await one(ben, `select challenge_banner()`);
+  assert.deepEqual(banner.find((b) => b.id === c).target, { score: 5, max: 8 }, 'the friend sees the score to beat');
+  assert.ok((await one(cal, `select challenge_banner()`)).some((b) => b.kind === 'result'), 'each friend gets their own');
+
+  await assert.rejects(t.as(ana, `select start_challenge_attempt($1)`, [c]), /already submitted/, 'the sender does not retake it');
+  await one(ben, `select respond_challenge($1, true)`, [c]);
+  const a = await take(ben, c, 6, 2);
+  assert.deepEqual(await order(a), vids.slice(0, 8).reverse(), 'same questions in the same order');
+  const s = await status(c);
+  assert.deepEqual([s.status, s.winner_id, s.decided_by], ['completed', ben.id, 'score']);
+  const view = await one(ana, `select challenge_view($1)`, [c]);
+  assert.equal(view.result.me.score, 5);
+  assert.equal(view.result.them.score, 6);
+  assert.ok(!(await one(ben, `select challenge_banner()`)).some((b) => b.id === c), 'a finished challenge leaves the banner');
+});

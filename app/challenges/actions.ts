@@ -78,3 +78,34 @@ export async function rematch(f: FormData) {
   if (error || !data) back(`/challenges/${id}`, error?.message ?? 'Could not start a rematch');
   redirect(`/challenges/${data}?sent=1`);
 }
+
+// "Challenge a friend" on a result page: the students to choose from, then the same test sent to the chosen ones.
+export type PickStudent = { id: string; name: string; username: string | null; active: string | null };
+export async function studentsToChallenge(): Promise<PickStudent[]> {
+  const { data } = await createClient().rpc('challenge_students');
+  return ((data ?? []) as PickStudent[]).slice(0, 500);
+}
+
+export async function sendResultChallenge(attemptId: string, ids: string[]): Promise<{ ok: true; sent: number } | { ok: false; error: string }> {
+  const opponents = ids.filter((x) => UUID.test(x)).slice(0, 10);
+  if (!UUID.test(attemptId) || !opponents.length) return { ok: false, error: 'Choose a student from the list.' };
+  const { data, error } = await createClient().rpc('create_result_challenge', { p_attempt: attemptId, p_opponents: opponents });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath('/challenges');
+  return { ok: true, sent: Number(data) || 0 };
+}
+
+// From the banner: accept (if not yet) and open the test in one tap.
+export async function acceptAndStart(f: FormData) {
+  const id = idOf(f);
+  const supabase = createClient();
+  const { data: c } = await supabase.from('challenges').select('status').eq('id', id).maybeSingle();
+  if (c?.status === 'pending') {
+    const { error } = await supabase.rpc('respond_challenge', { p_challenge: id, p_accept: true });
+    if (error) back(`/challenges/${id}`, error.message);
+  }
+  const { data, error } = await supabase.rpc('start_challenge_attempt', { p_challenge: id });
+  if (error || !data) back(`/challenges/${id}`, error?.message ?? 'Could not start');
+  revalidatePath('/', 'layout');
+  redirect(`/test/${data}`);
+}

@@ -5,7 +5,7 @@ export type Person = { id: string; name: string; username: string | null };
 export type ChallengeStatus = 'pending' | 'accepted' | 'declined' | 'in_progress' | 'completed' | 'expired' | 'cancelled';
 export type Side = { attempt?: string; state: 'opened' | 'started' | 'finished' | 'not started'; score: number | null; max?: number | null };
 export type ChallengeRow = {
-  id: string; kind: 'full_mock' | 'paper' | 'official' | 'subject'; title: string; batch: number | null; questions: number; duration_sec: number;
+  id: string; kind: 'full_mock' | 'paper' | 'official' | 'subject' | 'result'; target?: { score: number; max: number } | null; title: string; batch: number | null; questions: number; duration_sec: number;
   negative_marks: boolean; status: ChallengeStatus; role: 'sent' | 'received'; opponent: Person | null; invite_code: string | null;
   created_at: string; accept_by: string; finish_by: string; completed_at: string | null;
   decided_by: 'score' | 'correct' | 'time' | 'draw' | 'walkover' | null; won: boolean | null; rematch_of: string | null;
