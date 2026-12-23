@@ -52,7 +52,7 @@ export default async function VIChapterPage(props: { params: Promise<{ slug: str
       <h2 className="vin-notes-head">Notes</h2>
       <ReadAloud segments={noteSpeech(c.notes)} containerId="note-reader" title="Listen to these notes" resumeKey={`vinote-${c.slug}`} />
       <NoteToc text={c.notes} />
-      <div className="card" id="note-reader"><NoteBody text={c.notes} reader /></div>
+      <div className="card vin-notes" id="note-reader"><NoteBody text={c.notes} reader /></div>
       <p><Link href="/learn/vinotes" className="btn secondary">All VInotes chapters</Link></p>
     </>
   );

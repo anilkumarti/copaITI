@@ -2,9 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const { CONNECTED_WORLD, CONNECTED_WORLD_QUESTIONS } = await import('../lib/vinotes/connected-world.ts');
+const { CLOUD_COMPUTING, CLOUD_COMPUTING_QUESTIONS } = await import('../lib/vinotes/cloud-computing.ts');
+const { MS_WORD, MS_WORD_QUESTIONS } = await import('../lib/vinotes/ms-word.ts');
 const { TOPIC_MARKS } = await import('../lib/examWeights.ts');
 
-const chapters = [{ ...CONNECTED_WORLD, questions: CONNECTED_WORLD_QUESTIONS }];
+const chapters = [
+  { ...CONNECTED_WORLD, questions: CONNECTED_WORLD_QUESTIONS },
+  { ...CLOUD_COMPUTING, questions: CLOUD_COMPUTING_QUESTIONS },
+  { ...MS_WORD, questions: MS_WORD_QUESTIONS },
+];
 const headings = (notes) => notes.split('\n').filter((l) => /^##\s+/.test(l)).map((l) => l.replace(/^##\s+(\d+\.\s*)?/, '').trim());
 
 test('vinotes: every chapter names real syllabus topics', () => {
@@ -54,4 +60,12 @@ test('vinotes: key facts in the Connected World answers', () => {
   assert.equal(answer('What is the maximum usable hop count in RIP'), '15');
   assert.equal(answer('Which DNS record maps a name to an IPv6'), 'AAAA');
   assert.equal(answer('What is the correct order of DHCP'), 'Discover, Offer, Request, Acknowledge');
+});
+
+test('vinotes: key facts in the Cloud Computing and MS Word answers', () => {
+  const answer = (list, start) => { const q = list.find((x) => x.q.startsWith(start)); assert.ok(q, start); return q.o[q.a]; };
+  assert.equal(answer(CLOUD_COMPUTING_QUESTIONS, 'Which OpenStack service provides object storage'), 'Swift');
+  assert.equal(answer(CLOUD_COMPUTING_QUESTIONS, 'Which maintenance type'), 'Adaptive');
+  assert.equal(answer(MS_WORD_QUESTIONS, 'Which key opens the Save As'), 'F12');
+  assert.equal(answer(MS_WORD_QUESTIONS, 'How do you type the Indian Rupee'), 'Type 20B9 and press Alt + X');
 });

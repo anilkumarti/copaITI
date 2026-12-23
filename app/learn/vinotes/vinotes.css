@@ -80,3 +80,13 @@
 @media (prefers-reduced-motion: reduce) {
   .card.vin-chapter, .card.vin-promo, .vin-progress span { transition: none; }
 }
+/* Phones: globals.css turns every table into stacked flex cards, which splits a cell's bold and plain words
+   into separate columns. Note tables stay real tables here and scroll sideways inside .nb-table instead. */
+@media (max-width: 640px) {
+  .vin-notes .nb-table table { display: table; width: 100%; min-width: 0; }
+  .vin-notes .nb-table thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .vin-notes .nb-table tbody { display: table-row-group; }
+  .vin-notes .nb-table tr { display: table-row; padding: 0; }
+  .vin-notes .nb-table th, .vin-notes .nb-table td { display: table-cell; text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 0.9rem; word-break: normal; overflow-wrap: normal; hyphens: none; }
+  .vin-notes .nb-table td::before { content: none; }
+}

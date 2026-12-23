@@ -1,6 +1,8 @@
 // VInotes: the user's own brand of chapter notes and practice questions, kept apart from the main
 // notes and question bank. Each chapter lives in its own file; add new ones to VI_CHAPTERS, newest first.
+import { CLOUD_COMPUTING, CLOUD_COMPUTING_QUESTIONS } from '@/lib/vinotes/cloud-computing';
 import { CONNECTED_WORLD, CONNECTED_WORLD_QUESTIONS, type VIQuestion } from '@/lib/vinotes/connected-world';
+import { MS_WORD, MS_WORD_QUESTIONS } from '@/lib/vinotes/ms-word';
 
 export type { VIQuestion };
 
@@ -15,6 +17,8 @@ export type VIChapter = {
 };
 
 export const VI_CHAPTERS: VIChapter[] = [
+  { ...MS_WORD, questions: MS_WORD_QUESTIONS },
+  { ...CLOUD_COMPUTING, questions: CLOUD_COMPUTING_QUESTIONS },
   { ...CONNECTED_WORLD, questions: CONNECTED_WORLD_QUESTIONS },
 ];
 
