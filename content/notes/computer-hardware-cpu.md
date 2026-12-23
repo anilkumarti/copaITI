@@ -1,98 +1,158 @@
-## Concept explanation
-The **CPU** (processor) runs instructions in a cycle: **fetch, decode, execute, store**.
+> **Exam focus:** About **1 of the 100 questions** is on the CPU. The papers asked **which part tells the ALU what to do (control unit)** and **which unit runs instructions (core)**. Also learn **registers**, **clock speed (GHz)**, **cache levels** and **the machine cycle**.
+
+## 1. Understand the topic
+The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It carries out the instructions of programs. On a PC it is a single chip called the **microprocessor**, fitted into the **socket** on the motherboard under a **heat sink and fan**.
 
 ```
- [Control Unit] -> directs
- [ALU]          -> calculates
- [Registers]    -> hold current values
- [Cache]        -> keeps frequent data close
+            ┌──────────────── CPU ────────────────┐
+ Input ──▶  │  Control Unit  ──directs──▶  ALU     │ ──▶ Output
+            │        ▲                    ▲        │
+            │        └── Registers, Cache ┘        │
+            └──────────────────────────────────────┘
+                         ▲ buses ▼
+                     Main memory (RAM)
 ```
 
-## Important definitions
-- **Clock speed**: cycles per second, in GHz.
-- **Core**: an independent processing unit inside one chip.
-- **Thread**: a stream of instructions; some cores run two.
-- **Bus**: wires carrying data, address and control signals.
+## 2. Parts of the CPU
+| Part | Job |
+| --- | --- |
+| **ALU** (Arithmetic Logic Unit) | Does **arithmetic** (+ − × ÷) and **logic** (compare: >, <, =; AND, OR) |
+| **CU** (Control Unit) | **Reads and decodes instructions** and **tells the ALU, memory and devices what to do**; it does not calculate |
+| **Registers** | The **fastest, smallest** storage, inside the CPU |
+| **Cache** | Fast memory between the registers and RAM |
+| Clock | Sends timing pulses that keep every step in step |
 
-## Important facts for the exam
+**Important registers**
 | Register | Holds |
 | --- | --- |
-| Program Counter | Address of the next instruction |
-| Instruction Register | Current instruction |
-| Accumulator | Results of ALU work |
+| **PC** (Program Counter) | Address of the **next instruction** |
+| **IR** (Instruction Register) | The instruction being carried out now |
+| **MAR** (Memory Address Register) | Address to read or write in memory |
+| **MDR / MBR** (Memory Data / Buffer Register) | Data going to or coming from memory |
+| **Accumulator (AC)** | Results of ALU work |
 
-- Cache levels: **L1** smallest and fastest, then L2, then L3.
-- **Intel 4004** (1971) is known as the first commercial microprocessor.
+## 3. Machine cycle
+```
+ Fetch ──▶ Decode ──▶ Execute ──▶ Store ──┐
+   ▲                                       │
+   └───────────────────────────────────────┘
+```
 
-## Comparisons and differences
-| RISC | CISC |
+- **Fetch**: get the instruction from memory (address in the PC).
+- **Decode**: the control unit works out what it means.
+- **Execute**: the ALU or other part does it.
+- **Store**: write the result back.
+
+## 4. Performance terms
+| Term | Meaning |
 | --- | --- |
-| Few, simple instructions | Many, complex instructions |
-| ARM | x86 |
+| **Clock speed** | Cycles per second, in **GHz** (1 GHz = 1 billion cycles a second) |
+| **Core** | A **complete processing unit** that runs instructions; dual-core = 2, **quad-core = 4**, octa-core = 8 |
+| **Thread** | A stream of instructions; **Hyper-Threading** (Intel) lets one core run 2 threads |
+| **Cache L1, L2, L3** | L1 is smallest and fastest (in each core); L3 is largest and shared |
+| **Word size** | 32-bit or **64-bit**: bits handled at once; a 64-bit CPU can use far more RAM |
+| **MIPS** | Million instructions per second |
+| **TDP** | Heat the cooler must remove, in watts |
+| Overclocking | Running above the rated speed (more heat) |
 
-| Data bus | Address bus |
+**Buses** carry signals: **data bus** (data, two-way), **address bus** (addresses, one-way from the CPU), **control bus** (control signals).
+
+## 5. CISC and RISC; makers
+| CISC | RISC |
 | --- | --- |
-| Two-way | One-way from CPU |
+| Complex Instruction Set Computer | Reduced Instruction Set Computer |
+| Many complex instructions | Few simple instructions, each in about one cycle |
+| **Intel and AMD x86** PCs | **ARM** in phones and tablets; Apple M chips |
 
-## Practical example
-A CPU runs hot and slows down. Clean the dust from the fan, apply fresh thermal paste and check the fan speed.
-
-## Important exam points
-- A wider data bus moves more bits at once.
-- n address lines can address 2 to the power n locations.
-- A **GPU** specialises in graphics and parallel work.
-- Sockets: **LGA** has pins on the board, **PGA** on the processor.
-
-## Commonly confused
-- **Core vs clock**: number of workers versus speed of each.
-- **32-bit vs 64-bit**: 64-bit can address far more memory.
-
-## Quick revision
-1. CPU = ALU + CU + registers.
-2. Fetch, decode, execute.
-3. L1 is the fastest cache.
-4. x86 is CISC, ARM is RISC.
-5. Speed is measured in GHz.
-
-## More exam facts
-| Register | Holds |
+| Maker | Processors |
 | --- | --- |
-| Program Counter (PC) | address of the next instruction |
-| Instruction Register (IR) | the current instruction |
-| MAR | address to read or write |
-| MDR | data being read or written |
-| Accumulator | results of the ALU |
+| **Intel** | Core i3, i5, i7, i9; Core Ultra; Celeron, Pentium; Xeon (servers) |
+| **AMD** | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
+| ARM-based | Qualcomm Snapdragon, MediaTek, Apple M series |
 
-- **Cache**: L1 (smallest, fastest, per core) < L2 < L3 (largest, shared).
-- **CISC** (x86: Intel, AMD) has many complex instructions; **RISC** (ARM in phones) has fewer simple ones.
-- **Hyper-Threading / SMT**: one core runs two threads.
-- **Overclocking** raises clock speed and heat; **throttling** slows a hot CPU.
-- Clock speed is in **GHz**; 1 GHz = 1000 million cycles per second.
+- **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.
+- India's own processors: **SHAKTI** (IIT Madras) and **AJIT** (IIT Bombay).
+- **GPU** (Graphics Processing Unit) handles graphics and AI work with thousands of small cores.
 
-## Practice questions
-**Q1 (Easy).** Which register holds the address of the next instruction?
-- A) Status flag  B) Program Counter  C) Accumulator  D) Instruction Register
+## 6. Asked in past papers
+- The **control unit** tells the ALU what to do.
+- A **core** is the unit that performs calculations and runs instructions; a quad-core CPU has four.
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **ALU vs CU** | Calculates and compares vs directs and decodes |
+| **Register vs cache** | Inside the CPU, fastest, tiny vs between CPU and RAM |
+| **L1 vs L3 cache** | Smallest and fastest vs largest and shared |
+| **Core vs thread** | Physical unit vs a stream of work |
+| **PC vs IR** | Next instruction's address vs current instruction |
+| **CISC vs RISC** | x86 PCs vs ARM phones |
+| **CPU vs GPU** | Few strong cores vs thousands of small cores |
+| **Data bus vs address bus** | Two-way data vs one-way addresses |
+
+> **Trap:** The control unit does **no calculation**. If the question asks which part adds or compares, the answer is the **ALU**.
+
+## 8. Memory aids
+- **"CU is the Conductor, ALU is the orchestra."**
+- **"Fetch, Decode, Execute, Store: FDES."**
+- **"PC Points to the next instruction."**
+- **"L1 is Little and Lightning-fast."**
+
+## 9. One-minute revision
+1. CPU = brain; ALU + CU + registers.
+2. ALU: arithmetic and logic; CU: reads, decodes, directs.
+3. Registers are the fastest memory; PC holds the next address.
+4. Machine cycle: fetch, decode, execute, store.
+5. Clock speed in GHz.
+6. Cores: dual 2, quad 4, octa 8.
+7. Cache L1 < L2 < L3 in size; L1 fastest.
+8. CISC = x86 (Intel, AMD); RISC = ARM.
+9. Intel 4004 (1971) first microprocessor.
+10. Buses: data, address, control.
+
+## 10. Practice questions
+**Q1 (Easy).** Which part of the CPU tells the ALU what to do?
+- A) Register  B) Control unit  C) Cache  D) Clock
 - **Answer: B.**
 
-**Q2 (Easy).** Which cache level is usually the smallest and fastest?
-- A) L4  B) L3  C) L1  D) L2
+**Q2 (Easy).** Which part of the CPU does addition and comparison?
+- A) CU  B) ALU  C) MAR  D) Bus
+- **Answer: B.**
+
+**Q3 (Easy).** How many cores does a quad-core processor have?
+- A) 2  B) 4  C) 6  D) 8
+- **Answer: B.**
+
+**Q4 (Medium).** Which is the fastest memory in a computer?
+- A) RAM  B) Cache  C) Registers  D) SSD
 - **Answer: C.**
 
-**Q3 (Medium).** Which processor family is a RISC design?
-- A) ARM  B) x86  C) Neither has instructions  D) Both are CISC
+**Q5 (Medium).** Which register holds the address of the next instruction?
+- A) Accumulator  B) Program Counter  C) MDR  D) IR
+- **Answer: B.**
+
+**Q6 (Medium).** In which unit is processor clock speed measured today?
+- A) MB  B) GHz  C) dpi  D) rpm
+- **Answer: B.**
+
+**Q7 (Medium).** What is the correct order of the machine cycle?
+- A) Decode, fetch, execute  B) Fetch, decode, execute  C) Execute, fetch, decode  D) Fetch, execute, decode
+- **Answer: B.**
+
+**Q8 (Medium).** Which unit of a processor performs the calculations and runs instructions?
+- A) Core  B) Socket  C) Heat sink  D) Chipset
 - **Answer: A.**
 
-**Q4 (Medium).** Which bus carries signals only from the CPU outward?
-- A) SATA  B) Address bus  C) USB  D) Data bus
+**Q9 (Hard).** ARM processors in mobile phones follow which design?
+- A) CISC  B) RISC  C) EPIC  D) VLIW
 - **Answer: B.**
 
-**Q5 (Medium).** In an LGA socket, the pins are on the:
-- A) processor  B) RAM module  C) motherboard socket  D) heat sink
-- **Answer: C.**
-
-**Q6 (Hard).** With 16 address lines, the number of addressable locations is:
-- A) 16  B) 32000  C) 1024  D) 65536
-- **Answer: D.** 2 to the power 16.
+**Q10 (Hard).** Which bus carries signals in one direction only, from the CPU?
+- A) Data bus  B) Address bus  C) USB  D) PCIe
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Intel processor specifications: https://www.intel.com/content/www/us/en/products/details/processors.html
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.

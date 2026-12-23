@@ -1,94 +1,145 @@
-## Concept explanation
-A technician needs the right tool for each job.
+> **Exam focus:** Tools give **under 1 of the 100 questions**. Learn **which tool does which job**, **how to use a multimeter** (voltage, continuity, resistance), and **the safety tools** of a hardware lab.
 
-```
- Open: screwdrivers   Cable: stripper, crimper, punch-down
- Test: multimeter, cable tester   Safety: ESD strap
-```
+## 1. Understand the topic
+A computer hardware lab needs tools to **open, fit, test and repair** PCs and networks, and equipment to keep people and parts **safe**.
 
-## Important definitions
-- **Multimeter**: measures voltage, current and resistance.
-- **Crimper**: fixes a connector onto a cable.
-- **Punch-down tool**: seats wires in a patch panel or I/O box.
-- **Loopback plug**: sends a port's output back to its input for testing.
-
-## Important facts for the exam
-| Tool | Use |
+## 2. Hand tools
+| Tool | Job |
 | --- | --- |
-| Phillips screwdriver | Cross-head screws |
-| Wire stripper | Removes insulation |
-| RJ-45 crimper | Makes patch cords |
+| **Phillips (+) screwdriver** | Most PC screws (No. 1 and No. 2 sizes) |
+| Flat (−) screwdriver | Slotted screws, prying gently |
+| Torx (star) screwdriver | Laptops, hard disks |
+| **Precision screwdriver set** | Small screws in laptops and phones |
+| **Nut driver** | Hex nuts and standoffs |
+| **Tweezers** | Picking up small screws and jumpers |
+| **Part retriever** (3-prong pick-up tool) | Grabs screws dropped inside the case |
+| **Needle-nose pliers** | Holding and bending small parts |
+| **Wire cutter / stripper** | Cutting and removing cable insulation |
+| **Spudger / plastic pry tool** | Opening laptop and phone cases without scratches |
+| Flashlight (torch) | Seeing inside the cabinet |
+| Cable ties | Tidy cables |
+
+## 3. Testing equipment
+| Tool | Job |
+| --- | --- |
+| **Multimeter** (digital: DMM) | Measures **voltage (V)**, **current (A)** and **resistance (Ω)**; checks **continuity** (beeps when a wire is unbroken) |
+| **PSU tester** | Checks the SMPS output voltages quickly |
+| **POST card** (diagnostic card) | Shows POST codes when a PC will not start |
+| **Loopback plug** | Tests a port by sending its output back to its input (network, serial) |
+| **LAN cable tester** | Checks the 8 wires of a network cable (lights 1-8) |
+| **Tone generator and probe** (fox and hound) | Traces a cable through walls or a bundle |
+| Wi-Fi analyser | Finds signal strength and crowded channels |
+| Thermal camera / temperature probe | Finds hot spots |
+
+**Using a multimeter**
+- **Black lead** in **COM**; **red lead** in **VΩ** (or the A socket for current).
+- Choose **DC volts** (V with a straight line) for PC supplies; **AC volts** (V~) for mains.
+- **Voltage** is measured **across** (parallel); **current** is measured **in series**.
+- **Resistance and continuity** are checked **with power off**.
+- Start on a **higher range** if the meter is not auto-ranging.
+
+## 4. Network tools
+| Tool | Job |
+| --- | --- |
+| **Crimping tool** | Fixes **RJ-45** (and RJ-11) plugs on cables |
+| **Punch-down tool** | Presses wires into patch panels and keystone jacks |
+| **Cable stripper** | Removes outer insulation without cutting wires |
 | Cable tester | Checks wiring order and breaks |
-| Soldering iron | Joins parts with solder |
-| Solder sucker | Removes solder |
-| PSU tester | Checks supply voltages |
+| Fibre splicer | Joins optical fibres (in big networks) |
 
-## Comparisons and differences
-| Crimper | Punch-down tool |
+## 5. Soldering and safety equipment
+| Item | Job |
 | --- | --- |
-| Plug on a cable | Wires into a jack or panel |
+| **Soldering iron** (25-60 W) | Joins components with **solder** (tin-lead or lead-free) |
+| **Desoldering pump / wick** | Removes solder |
+| Flux | Helps solder flow |
+| **Anti-static wrist strap** | Grounds the technician to stop **ESD** |
+| **Anti-static (ESD) mat** | Safe work surface |
+| **Anti-static bags** | Store boards and RAM |
+| Safety goggles, gloves | Protect eyes and hands |
+| **Fire extinguisher (CO₂ or Class C)** | Electrical fires; **never water** |
+| First-aid box | Cuts and burns |
 
-| Voltage measurement | Resistance measurement |
+## 6. Software tools
+- **Diagnostic tools**: Windows Memory Diagnostic, chkdsk, **Device Manager**, Event Viewer.
+- **Bootable USB** with OS installers and recovery tools.
+- **Benchmark and monitoring**: CPU-Z, HWMonitor (temperatures and voltages).
+
+## 7. Asked in past papers
+- No question so far has been only about tools. The anti-static strap appears under safety.
+
+## 8. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Power on, meter in parallel | Power off |
+| **Crimper vs punch-down tool** | RJ-45 plugs vs patch panels |
+| **Multimeter vs PSU tester** | Measures any circuit vs only SMPS outputs |
+| **Cable tester vs tone probe** | Checks wiring vs finds where a cable runs |
+| **Loopback plug vs POST card** | Tests a port vs shows start-up codes |
+| **Voltage vs current measuring** | Across (parallel) vs in series |
+| **Wrist strap vs ESD mat** | Grounds the person vs grounds the work surface |
+| **CO₂ vs water extinguisher** | Safe on electrical fires vs dangerous |
 
-## Practical example
-A new LAN cable does not link. A cable tester shows wire 3 open. Cut the plug and crimp again.
+> **Trap:** Never measure **resistance or continuity on a powered circuit**. Switch off and unplug first, or the meter (and the circuit) can be damaged.
 
-## Important exam points
-- Measure current with the meter **in series**, voltage **in parallel**.
-- Never measure resistance on a live circuit.
-- Magnetised screwdrivers help hold screws; keep them away from magnetic media.
+## 9. Memory aids
+- **"Black to COM, Red to the reading."**
+- **"Volts across, Amps along (in series)."**
+- **"Crimp the plug, punch the panel."**
+- **"Fox (tone) and hound (probe) find the cable."**
 
-## Commonly confused
-- **Stripper vs cutter**: removes the jacket versus cuts the whole wire.
+## 10. One-minute revision
+1. Phillips screwdriver for most PC screws; Torx for laptops and disks.
+2. Part retriever for dropped screws; spudger for opening cases.
+3. Multimeter: volts, amps, ohms, continuity.
+4. Black lead in COM; red in VΩ.
+5. DC volts for PCs; AC volts for mains.
+6. Resistance and continuity with power off.
+7. Crimper for RJ-45; punch-down for patch panels.
+8. Loopback plug tests ports; POST card shows codes.
+9. ESD strap, mat and bags protect parts.
+10. CO₂ extinguisher for electrical fires, never water.
 
-## Quick revision
-1. Crimper for RJ-45.
-2. Punch-down for panels.
-3. Multimeter: V, A, ohm.
-4. Resistance only with power off.
-5. ESD strap for safety.
-
-## More exam facts
-| Tool | Use |
-| --- | --- |
-| Crimping tool | fix RJ-45 on UTP |
-| Punch-down tool | wires into patch panels |
-| LAN cable tester | check each pair |
-| PSU tester | read SMPS voltages |
-| POST card | show start-up error codes |
-| Multimeter | V, A, ohm, continuity |
-| Soldering iron / desoldering pump | join / remove solder |
-| ESD wrist strap and mat | stop static damage |
-| Torx screwdriver | star-shaped screws |
-
-- Continuity test: meter beeps for an unbroken path; always with power off.
-
-## Practice questions
-**Q1 (Easy).** Which tool attaches an RJ-45 plug to a cable?
-- A) Multimeter  B) Crimping tool  C) Punch-down tool  D) Soldering iron
+## 11. Practice questions
+**Q1 (Easy).** Which screwdriver fits most screws in a desktop PC?
+- A) Flat  B) Phillips  C) Torx  D) Allen
 - **Answer: B.**
 
-**Q2 (Easy).** Which instrument measures voltage and resistance?
-- A) Crimper  B) Solder sucker  C) Stripper  D) Multimeter
-- **Answer: D.**
+**Q2 (Easy).** Which instrument measures voltage, current and resistance?
+- A) Thermometer  B) Multimeter  C) Barometer  D) Oscilloscope only
+- **Answer: B.**
 
-**Q3 (Medium).** Wires are fixed into a patch panel with a:
-- A) punch-down tool  B) screwdriver  C) crimper  D) PSU tester
+**Q3 (Easy).** Which tool fixes an RJ-45 plug to a cable?
+- A) Crimping tool  B) Soldering iron  C) Tweezers  D) Nut driver
 - **Answer: A.**
 
-**Q4 (Medium).** To measure voltage, a meter is connected:
-- A) in parallel  B) in series  C) to earth only  D) not at all
+**Q4 (Medium).** Which tool picks up a screw dropped inside a cabinet?
+- A) Spudger  B) Part retriever  C) Punch-down tool  D) Multimeter
+- **Answer: B.**
+
+**Q5 (Medium).** Which multimeter setting checks whether a wire is unbroken?
+- A) AC volts  B) Continuity  C) Current  D) Frequency
+- **Answer: B.**
+
+**Q6 (Medium).** Which device tests a port by sending its signal back to it?
+- A) Loopback plug  B) POST card  C) Tone probe  D) PSU tester
 - **Answer: A.**
 
-**Q5 (Medium).** A loopback plug is used to:
-- A) charge a battery  B) add memory  C) cool a port  D) test a port
-- **Answer: D.**
+**Q7 (Medium).** Which tool presses network wires into a patch panel?
+- A) Crimper  B) Punch-down tool  C) Wire stripper  D) Pliers
+- **Answer: B.**
 
-**Q6 (Hard).** Resistance should be measured when the circuit is:
-- A) live at 230 V  B) under load  C) switched off  D) wet
-- **Answer: C.**
+**Q8 (Medium).** Which fire extinguisher is used on electrical fires?
+- A) Water  B) CO₂  C) Foam only  D) Sand bucket only
+- **Answer: B.**
+
+**Q9 (Hard).** How is current measured with a multimeter?
+- A) Across the load  B) In series with the load  C) With power off  D) On the resistance setting
+- **Answer: B.**
+
+**Q10 (Hard).** Which tool helps find one cable among many in a wall?
+- A) Loopback plug  B) Tone generator and probe  C) PSU tester  D) Crimper
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- DGT COPA CTS 3.0, list of tools and equipment: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Fluke, how to use a digital multimeter: https://www.fluke.com/en-in/learn/blog/digital-multimeters/how-to-use-a-digital-multimeter

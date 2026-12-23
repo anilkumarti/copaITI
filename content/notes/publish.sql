@@ -853,1759 +853,2646 @@ For a school fee app: collect needs from the clerk (analysis), draw screens and 
 
 ## Sources
 - DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'bios-uefi-cmos-post', 'BIOS, UEFI, CMOS and POST: exam notes', $n$## Concept explanation
-**Firmware** on the motherboard starts the computer before the operating system.
+    ('computer-hardware', 'bios-uefi-cmos-post', 'BIOS, UEFI, CMOS and POST: exam notes', $n$> **Exam focus:** This topic gives **under 1 of the 100 questions**. The papers asked **where the BIOS is stored (flash ROM)** and **which program checks the hardware at start-up (BIOS, through POST)**. Also learn **CMOS and its battery**, **beep codes**, **UEFI vs legacy BIOS** and **the boot order**.
+
+## 1. Understand the topic
+When you press the power button, a small program in a chip on the motherboard starts the computer before the operating system loads.
 
 ```
- Power on -> POST -> find boot device -> boot loader -> OS
+ Power on → SMPS sends "Power Good" → CPU runs BIOS/UEFI from flash ROM
+   → POST checks hardware → settings read from CMOS
+   → boot device found (boot order) → boot loader → operating system
 ```
 
-## Important definitions
-- **BIOS**: basic input output system.
-- **UEFI**: modern firmware that replaces legacy BIOS.
-- **CMOS**: small memory holding settings and clock, kept by a battery.
-- **POST**: power on self test.
-- **Flashing**: updating firmware.
+- **Cold boot**: starting from power off (power button). **Warm boot**: restart without switching off (**Ctrl + Alt + Del**, Restart).
 
-## Important facts for the exam
-- The usual CMOS battery is a **CR2032, 3 V** coin cell.
-- Setup keys vary: **Del, F2, F10, Esc**.
-- **Boot order** decides which device is tried first.
-- Beep codes differ between BIOS makers.
+## 2. BIOS
+**BIOS** = **Basic Input Output System**.
+- It is **firmware** stored in a **flash ROM (EEPROM) chip** on the motherboard, so it stays without power and can be **updated (flashed)**.
+- Jobs: run **POST**, set up basic devices, read settings, find a boot device and hand over to the **boot loader**.
+- Makers: **AMI**, **Award**, **Phoenix**, Insyde.
+- **BIOS setup** is opened by a key at start-up: usually **Del**, **F2**, F10 or Esc (it depends on the maker).
+- Settings: date and time, **boot order**, passwords, enabling devices, virtualisation, fan speeds.
 
-## Comparisons and differences
+## 3. POST
+**POST** = **Power On Self Test**: the BIOS checks the CPU, RAM, graphics and keyboard before loading the OS.
+
+- **One short beep** usually means POST passed.
+- Other **beep codes** report a fault (they differ by maker). Common: repeated long beeps = **RAM problem**; one long and two or three short = **graphics card problem**.
+- Newer boards show **POST codes** on a small display or debug LEDs.
+- Errors such as "Keyboard error, press F1 to continue" or "CMOS checksum error" appear on screen.
+
+## 4. CMOS and the battery
+**CMOS** = **Complementary Metal Oxide Semiconductor**.
+- A small memory that **stores the BIOS settings** (date, time, boot order).
+- It is kept alive by a **coin cell battery**, usually **CR2032 (3 volts, lithium)**.
+- **Signs of a dead CMOS battery**: the **date and time reset** every start, "CMOS checksum error" or "CMOS battery low" messages, settings lost.
+- **Clearing CMOS** (a jumper or removing the battery for a minute) resets settings to default and removes a forgotten BIOS password.
+- The **RTC** (real-time clock) keeps time with the same battery.
+
+## 5. UEFI
+**UEFI** = **Unified Extensible Firmware Interface**: the modern replacement for BIOS.
+
 | Legacy BIOS | UEFI |
 | --- | --- |
-| Text screens, keyboard | Graphical, mouse possible |
-| MBR disks | GPT disks |
-| No Secure Boot | Secure Boot |
+| 16-bit, text screens, keyboard only | 32/64-bit, graphical, mouse works |
+| **MBR** disks: up to **2 TB**, 4 primary partitions | **GPT** disks: very large drives, up to 128 partitions |
+| Slower boot | **Faster boot** |
+| No Secure Boot | **Secure Boot**: only signed boot loaders run (stops boot malware) |
 
-| Cold boot | Warm boot |
+- **Windows 11 needs UEFI with Secure Boot and TPM 2.0** (Trusted Platform Module).
+- **CSM** (Compatibility Support Module) lets UEFI boot old BIOS-style systems.
+
+## 6. Boot order and flashing
+- **Boot order (boot sequence)** is the list of devices checked for an OS: for example, USB, then SSD, then network (PXE). To install Windows from a pen drive, put USB first, or use the **one-time boot menu** (F12, F11 or Esc).
+- **Flashing the BIOS** updates it from the maker's file. A power cut during flashing can **brick** the board; use a UPS. Some boards have **dual BIOS**.
+- The **MBR** (Master Boot Record) is the first sector of a disk and holds the boot loader and partition table.
+
+## 7. Asked in past papers
+- The BIOS is stored in **flash ROM** on a modern motherboard.
+- The **BIOS** checks the hardware (through **POST**) before the operating system starts.
+
+## 8. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| From power off | Restart |
+| **BIOS vs CMOS** | The program (in flash ROM) vs the memory that keeps its settings |
+| **BIOS vs POST** | The firmware vs the self-test it runs |
+| **BIOS vs UEFI** | Old, MBR, 2 TB vs new, GPT, Secure Boot |
+| **MBR vs GPT** | 2 TB, 4 partitions vs huge disks, 128 partitions |
+| **Cold vs warm boot** | From power off vs restart |
+| **Clear CMOS vs flash BIOS** | Resets settings vs updates the firmware |
 
-## Practical example
-To install Windows from a pen drive: enter setup, set **USB** first in boot order, save with F10 and restart.
+> **Trap:** The CMOS battery does **not** power the computer or store the BIOS program. It only keeps the **settings and clock** alive.
 
-## Important exam points
-- **Secure Boot** allows only signed boot software.
-- Removing the CMOS battery usually resets settings.
-- A supervisor password can lock BIOS setup.
-- Do not switch off during a firmware update.
+## 9. Memory aids
+- **"BIOS Boots, POST Checks, CMOS Remembers."**
+- **"Time keeps resetting? Change the coin cell (CR2032)."**
+- **"UEFI: Unified, Extensible, Fast, Secure."**
+- **"Del or F2 to enter setup; F12 for the boot menu."**
 
-## Commonly confused
-- **BIOS vs CMOS**: the program versus the memory for its settings.
-- **POST vs boot**: testing versus loading the OS.
+## 10. One-minute revision
+1. BIOS = Basic Input Output System; firmware in flash ROM.
+2. POST = Power On Self Test; one short beep = OK.
+3. Beep codes show RAM or graphics faults.
+4. CMOS stores settings; CR2032 3 V coin battery.
+5. Dead battery: date and time reset, CMOS errors.
+6. Clearing CMOS resets settings and BIOS passwords.
+7. UEFI: GPT, Secure Boot, faster, mouse support.
+8. Windows 11 needs UEFI, Secure Boot, TPM 2.0.
+9. Boot order decides which drive starts first.
+10. Cold boot from off; warm boot = restart.
 
-## Quick revision
-1. POST runs first.
-2. CR2032 keeps the clock.
-3. UEFI supports GPT and Secure Boot.
-4. Del or F2 opens setup.
-5. Change boot order to install an OS.
-
-## More exam facts
-| BIOS + MBR | UEFI + GPT |
-| --- | --- |
-| Disks up to 2 TB | Disks far larger than 2 TB |
-| 4 primary partitions | 128 partitions in Windows |
-| Text setup screen | Graphical setup, mouse support |
-| No Secure Boot | Secure Boot |
-
-- **Cold boot**: start from power off. **Warm boot**: restart with power on (Ctrl + Alt + Del / Restart).
-- Boot sequence: power on > POST > BIOS/UEFI finds the boot device (boot order) > boot loader > operating system.
-- Common setup keys: **Del**, **F2**, F10 or Esc (varies by maker).
-- **Flashing** the BIOS means updating its firmware. Do not switch off during it.
-- Beep codes vary by maker; repeated long beeps often mean a RAM fault.
-
-## Practice questions
-**Q1 (Easy).** What keeps the system clock running when the PC is off?
-- A) RAM  B) CMOS battery  C) SMPS fan  D) Hard disk
-- **Answer: B.**
-
-**Q2 (Easy).** Which runs first when a PC is switched on?
-- A) POST  B) Web browser  C) Desktop  D) Antivirus
+## 11. Practice questions
+**Q1 (Easy).** What does BIOS stand for?
+- A) Basic Input Output System  B) Binary Integrated Operating System  C) Basic Internal Operating Software  D) Boot Input Output Setup
 - **Answer: A.**
 
-**Q3 (Medium).** Secure Boot is a feature of:
-- A) the RAM  B) legacy BIOS only  C) UEFI  D) the SMPS
-- **Answer: C.**
+**Q2 (Easy).** Which program checks the hardware when the computer is switched on, before the OS starts?
+- A) Device Manager  B) BIOS  C) Task Manager  D) Antivirus
+- **Answer: B.** It runs POST.
 
-**Q4 (Medium).** The voltage of a CR2032 cell is:
-- A) 9 V  B) 3 V  C) 12 V  D) 1.5 V
+**Q3 (Easy).** In which chip is the BIOS stored on a modern motherboard?
+- A) RAM  B) Flash ROM  C) Cache  D) Hard disk
 - **Answer: B.**
 
-**Q5 (Medium).** To boot from a pen drive you change the:
-- A) screen resolution  B) mouse speed  C) file system of C:  D) boot order
-- **Answer: D.**
-
-**Q6 (Hard).** Updating the firmware on the BIOS chip is called:
-- A) flashing  B) defragmenting  C) formatting  D) partitioning
+**Q4 (Medium).** What does POST stand for?
+- A) Power On Self Test  B) Program Operating System Test  C) Power Output System Test  D) Primary Online Start Test
 - **Answer: A.**
+
+**Q5 (Medium).** The date and time reset every time a PC starts. What should be replaced?
+- A) SMPS  B) CMOS battery  C) RAM  D) Hard disk
+- **Answer: B.**
+
+**Q6 (Medium).** Which battery is usually used for CMOS?
+- A) AA 1.5 V  B) CR2032 3 V  C) 9 V  D) 12 V lead-acid
+- **Answer: B.**
+
+**Q7 (Medium).** Which firmware supports Secure Boot and GPT disks?
+- A) Legacy BIOS  B) UEFI  C) CMOS  D) POST
+- **Answer: B.**
+
+**Q8 (Medium).** What is a restart without switching off called?
+- A) Cold boot  B) Warm boot  C) Hard boot  D) Safe boot
+- **Answer: B.**
+
+**Q9 (Hard).** An MBR disk can be used up to about:
+- A) 32 GB  B) 2 TB  C) 16 TB  D) No limit
+- **Answer: B.**
+
+**Q10 (Hard).** A user forgot the BIOS setup password. What is the usual fix?
+- A) Format the hard disk  B) Clear the CMOS  C) Reinstall Windows  D) Replace the SMPS
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'cpu', 'CPU: exam notes', $n$## Concept explanation
-The **CPU** (processor) runs instructions in a cycle: **fetch, decode, execute, store**.
+- UEFI Forum specifications: https://uefi.org/specifications
+- Microsoft, Windows 11 system requirements: https://www.microsoft.com/windows/windows-11-specifications
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'cpu', 'CPU: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on the CPU. The papers asked **which part tells the ALU what to do (control unit)** and **which unit runs instructions (core)**. Also learn **registers**, **clock speed (GHz)**, **cache levels** and **the machine cycle**.
+
+## 1. Understand the topic
+The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It carries out the instructions of programs. On a PC it is a single chip called the **microprocessor**, fitted into the **socket** on the motherboard under a **heat sink and fan**.
 
 ```
- [Control Unit] -> directs
- [ALU]          -> calculates
- [Registers]    -> hold current values
- [Cache]        -> keeps frequent data close
+            ┌──────────────── CPU ────────────────┐
+ Input ──▶  │  Control Unit  ──directs──▶  ALU     │ ──▶ Output
+            │        ▲                    ▲        │
+            │        └── Registers, Cache ┘        │
+            └──────────────────────────────────────┘
+                         ▲ buses ▼
+                     Main memory (RAM)
 ```
 
-## Important definitions
-- **Clock speed**: cycles per second, in GHz.
-- **Core**: an independent processing unit inside one chip.
-- **Thread**: a stream of instructions; some cores run two.
-- **Bus**: wires carrying data, address and control signals.
+## 2. Parts of the CPU
+| Part | Job |
+| --- | --- |
+| **ALU** (Arithmetic Logic Unit) | Does **arithmetic** (+ − × ÷) and **logic** (compare: >, <, =; AND, OR) |
+| **CU** (Control Unit) | **Reads and decodes instructions** and **tells the ALU, memory and devices what to do**; it does not calculate |
+| **Registers** | The **fastest, smallest** storage, inside the CPU |
+| **Cache** | Fast memory between the registers and RAM |
+| Clock | Sends timing pulses that keep every step in step |
 
-## Important facts for the exam
+**Important registers**
 | Register | Holds |
 | --- | --- |
-| Program Counter | Address of the next instruction |
-| Instruction Register | Current instruction |
-| Accumulator | Results of ALU work |
+| **PC** (Program Counter) | Address of the **next instruction** |
+| **IR** (Instruction Register) | The instruction being carried out now |
+| **MAR** (Memory Address Register) | Address to read or write in memory |
+| **MDR / MBR** (Memory Data / Buffer Register) | Data going to or coming from memory |
+| **Accumulator (AC)** | Results of ALU work |
 
-- Cache levels: **L1** smallest and fastest, then L2, then L3.
-- **Intel 4004** (1971) is known as the first commercial microprocessor.
+## 3. Machine cycle
+```
+ Fetch ──▶ Decode ──▶ Execute ──▶ Store ──┐
+   ▲                                       │
+   └───────────────────────────────────────┘
+```
 
-## Comparisons and differences
-| RISC | CISC |
+- **Fetch**: get the instruction from memory (address in the PC).
+- **Decode**: the control unit works out what it means.
+- **Execute**: the ALU or other part does it.
+- **Store**: write the result back.
+
+## 4. Performance terms
+| Term | Meaning |
 | --- | --- |
-| Few, simple instructions | Many, complex instructions |
-| ARM | x86 |
+| **Clock speed** | Cycles per second, in **GHz** (1 GHz = 1 billion cycles a second) |
+| **Core** | A **complete processing unit** that runs instructions; dual-core = 2, **quad-core = 4**, octa-core = 8 |
+| **Thread** | A stream of instructions; **Hyper-Threading** (Intel) lets one core run 2 threads |
+| **Cache L1, L2, L3** | L1 is smallest and fastest (in each core); L3 is largest and shared |
+| **Word size** | 32-bit or **64-bit**: bits handled at once; a 64-bit CPU can use far more RAM |
+| **MIPS** | Million instructions per second |
+| **TDP** | Heat the cooler must remove, in watts |
+| Overclocking | Running above the rated speed (more heat) |
 
-| Data bus | Address bus |
+**Buses** carry signals: **data bus** (data, two-way), **address bus** (addresses, one-way from the CPU), **control bus** (control signals).
+
+## 5. CISC and RISC; makers
+| CISC | RISC |
 | --- | --- |
-| Two-way | One-way from CPU |
+| Complex Instruction Set Computer | Reduced Instruction Set Computer |
+| Many complex instructions | Few simple instructions, each in about one cycle |
+| **Intel and AMD x86** PCs | **ARM** in phones and tablets; Apple M chips |
 
-## Practical example
-A CPU runs hot and slows down. Clean the dust from the fan, apply fresh thermal paste and check the fan speed.
-
-## Important exam points
-- A wider data bus moves more bits at once.
-- n address lines can address 2 to the power n locations.
-- A **GPU** specialises in graphics and parallel work.
-- Sockets: **LGA** has pins on the board, **PGA** on the processor.
-
-## Commonly confused
-- **Core vs clock**: number of workers versus speed of each.
-- **32-bit vs 64-bit**: 64-bit can address far more memory.
-
-## Quick revision
-1. CPU = ALU + CU + registers.
-2. Fetch, decode, execute.
-3. L1 is the fastest cache.
-4. x86 is CISC, ARM is RISC.
-5. Speed is measured in GHz.
-
-## More exam facts
-| Register | Holds |
+| Maker | Processors |
 | --- | --- |
-| Program Counter (PC) | address of the next instruction |
-| Instruction Register (IR) | the current instruction |
-| MAR | address to read or write |
-| MDR | data being read or written |
-| Accumulator | results of the ALU |
+| **Intel** | Core i3, i5, i7, i9; Core Ultra; Celeron, Pentium; Xeon (servers) |
+| **AMD** | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
+| ARM-based | Qualcomm Snapdragon, MediaTek, Apple M series |
 
-- **Cache**: L1 (smallest, fastest, per core) < L2 < L3 (largest, shared).
-- **CISC** (x86: Intel, AMD) has many complex instructions; **RISC** (ARM in phones) has fewer simple ones.
-- **Hyper-Threading / SMT**: one core runs two threads.
-- **Overclocking** raises clock speed and heat; **throttling** slows a hot CPU.
-- Clock speed is in **GHz**; 1 GHz = 1000 million cycles per second.
+- **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.
+- India's own processors: **SHAKTI** (IIT Madras) and **AJIT** (IIT Bombay).
+- **GPU** (Graphics Processing Unit) handles graphics and AI work with thousands of small cores.
 
-## Practice questions
-**Q1 (Easy).** Which register holds the address of the next instruction?
-- A) Status flag  B) Program Counter  C) Accumulator  D) Instruction Register
+## 6. Asked in past papers
+- The **control unit** tells the ALU what to do.
+- A **core** is the unit that performs calculations and runs instructions; a quad-core CPU has four.
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **ALU vs CU** | Calculates and compares vs directs and decodes |
+| **Register vs cache** | Inside the CPU, fastest, tiny vs between CPU and RAM |
+| **L1 vs L3 cache** | Smallest and fastest vs largest and shared |
+| **Core vs thread** | Physical unit vs a stream of work |
+| **PC vs IR** | Next instruction's address vs current instruction |
+| **CISC vs RISC** | x86 PCs vs ARM phones |
+| **CPU vs GPU** | Few strong cores vs thousands of small cores |
+| **Data bus vs address bus** | Two-way data vs one-way addresses |
+
+> **Trap:** The control unit does **no calculation**. If the question asks which part adds or compares, the answer is the **ALU**.
+
+## 8. Memory aids
+- **"CU is the Conductor, ALU is the orchestra."**
+- **"Fetch, Decode, Execute, Store: FDES."**
+- **"PC Points to the next instruction."**
+- **"L1 is Little and Lightning-fast."**
+
+## 9. One-minute revision
+1. CPU = brain; ALU + CU + registers.
+2. ALU: arithmetic and logic; CU: reads, decodes, directs.
+3. Registers are the fastest memory; PC holds the next address.
+4. Machine cycle: fetch, decode, execute, store.
+5. Clock speed in GHz.
+6. Cores: dual 2, quad 4, octa 8.
+7. Cache L1 < L2 < L3 in size; L1 fastest.
+8. CISC = x86 (Intel, AMD); RISC = ARM.
+9. Intel 4004 (1971) first microprocessor.
+10. Buses: data, address, control.
+
+## 10. Practice questions
+**Q1 (Easy).** Which part of the CPU tells the ALU what to do?
+- A) Register  B) Control unit  C) Cache  D) Clock
 - **Answer: B.**
 
-**Q2 (Easy).** Which cache level is usually the smallest and fastest?
-- A) L4  B) L3  C) L1  D) L2
+**Q2 (Easy).** Which part of the CPU does addition and comparison?
+- A) CU  B) ALU  C) MAR  D) Bus
+- **Answer: B.**
+
+**Q3 (Easy).** How many cores does a quad-core processor have?
+- A) 2  B) 4  C) 6  D) 8
+- **Answer: B.**
+
+**Q4 (Medium).** Which is the fastest memory in a computer?
+- A) RAM  B) Cache  C) Registers  D) SSD
 - **Answer: C.**
 
-**Q3 (Medium).** Which processor family is a RISC design?
-- A) ARM  B) x86  C) Neither has instructions  D) Both are CISC
+**Q5 (Medium).** Which register holds the address of the next instruction?
+- A) Accumulator  B) Program Counter  C) MDR  D) IR
+- **Answer: B.**
+
+**Q6 (Medium).** In which unit is processor clock speed measured today?
+- A) MB  B) GHz  C) dpi  D) rpm
+- **Answer: B.**
+
+**Q7 (Medium).** What is the correct order of the machine cycle?
+- A) Decode, fetch, execute  B) Fetch, decode, execute  C) Execute, fetch, decode  D) Fetch, execute, decode
+- **Answer: B.**
+
+**Q8 (Medium).** Which unit of a processor performs the calculations and runs instructions?
+- A) Core  B) Socket  C) Heat sink  D) Chipset
 - **Answer: A.**
 
-**Q4 (Medium).** Which bus carries signals only from the CPU outward?
-- A) SATA  B) Address bus  C) USB  D) Data bus
+**Q9 (Hard).** ARM processors in mobile phones follow which design?
+- A) CISC  B) RISC  C) EPIC  D) VLIW
 - **Answer: B.**
 
-**Q5 (Medium).** In an LGA socket, the pins are on the:
-- A) processor  B) RAM module  C) motherboard socket  D) heat sink
-- **Answer: C.**
-
-**Q6 (Hard).** With 16 address lines, the number of addressable locations is:
-- A) 16  B) 32000  C) 1024  D) 65536
-- **Answer: D.** 2 to the power 16.
+**Q10 (Hard).** Which bus carries signals in one direction only, from the CPU?
+- A) Data bus  B) Address bus  C) USB  D) PCIe
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'data-representation-logic-gates', 'Number systems and logic gates: exam notes', $n$## Concept explanation
-Computers work with two states, so they use **binary** (base 2). Logic gates are tiny circuits that take binary inputs and give one output.
+- Intel processor specifications: https://www.intel.com/content/www/us/en/products/details/processors.html
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'data-representation-logic-gates', 'Number systems and logic gates: exam notes', $n$> **Exam focus:** About **1 to 2 of the 100 questions** are on number systems, data units, codes and logic gates. The papers asked **decimal 73 to octal (111)**, **binary addition (1 + 1 = 10; 110 + 1011 = 10001)**, **nibbles in a byte (2)**, **bytes in a gigabyte (about a billion)** and **Unicode**. Practise conversions until they take under a minute.
+
+## 1. Understand the topic
+A computer stores everything as **bits**: **0 and 1** (off and on). Number systems, codes and logic gates all describe how those bits are grouped and used.
+
+| System | Base | Digits | Example |
+| --- | --- | --- | --- |
+| **Binary** | 2 | 0, 1 | 1011₂ |
+| **Octal** | 8 | 0-7 | 17₈ |
+| **Decimal** | 10 | 0-9 | 25₁₀ |
+| **Hexadecimal** | 16 | 0-9, **A=10, B=11, C=12, D=13, E=14, F=15** | 2F₁₆ |
+
+## 2. Data units
+| Unit | Size |
+| --- | --- |
+| **Bit** | 0 or 1 (binary digit) |
+| **Nibble** | **4 bits** |
+| **Byte** | **8 bits** = **2 nibbles** (one character) |
+| Word | Bits the CPU handles at once (32 or 64) |
+| **KB** | 1024 bytes (about a thousand) |
+| **MB** | 1024 KB (about a **million** bytes) |
+| **GB** | 1024 MB (about a **billion** bytes) |
+| **TB** | 1024 GB (about a **trillion** bytes) |
+| PB, EB, ZB, YB | Each 1024 times the one before |
+
+- Order: **bit < nibble < byte < KB < MB < GB < TB < PB < EB < ZB < YB**.
+- Network speeds use bits (Mbps); file sizes use bytes (MB). 1 byte = 8 bits.
+
+## 3. Conversions
+**Decimal to any base: divide repeatedly, read remainders from the bottom up.**
+```
+ 73 ÷ 8 = 9  r 1
+  9 ÷ 8 = 1  r 1
+  1 ÷ 8 = 0  r 1      → 73₁₀ = 111₈
+
+ 25 ÷ 2 = 12 r 1
+ 12 ÷ 2 = 6  r 0
+  6 ÷ 2 = 3  r 0
+  3 ÷ 2 = 1  r 1
+  1 ÷ 2 = 0  r 1      → 25₁₀ = 11001₂
+```
+
+**Any base to decimal: multiply each digit by its place value and add.**
+- 1011₂ = 8 + 0 + 2 + 1 = **11**
+- 111₈ = 64 + 8 + 1 = **73**
+- 2F₁₆ = 2 × 16 + 15 = **47**
+
+**Binary place values:** 128, 64, 32, 16, 8, 4, 2, 1.
+
+**Binary ↔ octal: groups of 3 bits. Binary ↔ hex: groups of 4 bits.**
+```
+ 1001001₂ → 001 001 001 → 1 1 1  → 111₈   (= 73)
+ 10101111₂ → 1010 1111  → A F    → AF₁₆   (= 175)
+```
+
+## 4. Binary arithmetic
+| Sum | Result |
+| --- | --- |
+| 0 + 0 | 0 |
+| 0 + 1 | 1 |
+| **1 + 1** | **10** (0, carry 1) |
+| 1 + 1 + 1 | 11 (1, carry 1) |
 
 ```
- Place values:  8  4  2  1
- Binary 1011 =  8 +0 +2 +1 = 11
+   0110   (6)
+ + 1011   (11)
+ ------
+  10001   (17)
 ```
 
-## Important definitions
-- **Bit**: 0 or 1. **Byte**: 8 bits.
-- **ASCII**: 7-bit character code (128 characters).
-- **Unicode**: code covering the world's scripts.
-- **Truth table**: all inputs with their outputs.
+- Subtraction: 1010 − 0011 = **0111** (10 − 3 = 7).
+- **1's complement**: flip every bit (1010 → 0101).
+- **2's complement**: 1's complement + 1 (1010 → 0110). Computers use 2's complement for negative numbers.
+- Largest number in n bits = 2ⁿ − 1 (8 bits: 255). n bits give **2ⁿ** different values.
 
-## Important facts for the exam
-| System | Base | Digits |
+## 5. Character codes
+| Code | Bits | Characters | Note |
+| --- | --- | --- | --- |
+| **ASCII** | 7 | **128** | American Standard Code for Information Interchange; **A = 65, a = 97, 0 = 48** |
+| Extended ASCII | 8 | 256 | |
+| **EBCDIC** | 8 | 256 | Extended Binary Coded Decimal Interchange Code; **IBM mainframes** |
+| **Unicode** | 8 to 32 (UTF-8, UTF-16) | Over 1 lakh | **Almost all languages**, including **Hindi** and emoji |
+| **BCD** | 4 per decimal digit | 0-9 | Binary Coded Decimal: 25 = 0010 0101 |
+
+## 6. Logic gates
+| Gate | Output is 1 when | Expression |
 | --- | --- | --- |
-| Binary | 2 | 0, 1 |
-| Octal | 8 | 0-7 |
-| Decimal | 10 | 0-9 |
-| Hexadecimal | 16 | 0-9, A-F |
+| **AND** | **All** inputs are 1 | A·B |
+| **OR** | **Any** input is 1 | A + B |
+| **NOT** | Input is 0 (it inverts; one input) | A' (A bar) |
+| **NAND** | Not all inputs are 1 (AND then NOT) | (A·B)' |
+| **NOR** | All inputs are 0 (OR then NOT) | (A + B)' |
+| **XOR** | Inputs are **different** | A ⊕ B |
+| **XNOR** | Inputs are **the same** | (A ⊕ B)' |
 
-- ASCII codes: A = 65, a = 97, 0 = 48.
-- **1's complement** flips every bit. **2's complement** is 1's complement plus 1.
+**Truth table (two inputs)**
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-## Comparisons and differences
-| Gate | Output is 1 when |
+- **NAND and NOR are universal gates**: any circuit can be built from either alone.
+- A gate with n inputs has **2ⁿ rows** in its truth table.
+- **Half adder** adds 2 bits (Sum = XOR, Carry = AND); a **full adder** adds 3 bits.
+- **De Morgan's laws**: (A·B)' = A' + B' and (A + B)' = A'·B'. Boolean algebra is named after **George Boole**.
+
+## 7. Asked in past papers
+- Decimal **73 = 111 in octal**.
+- In binary, **1 + 1 = 10**; **110 + 1011 = 10001**.
+- **2 nibbles** make a byte.
+- A gigabyte is about **one billion** bytes.
+- **Unicode** covers the letters of almost all languages.
+
+## 8. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| AND | all inputs are 1 |
-| OR | any input is 1 |
-| NOT | input is 0 |
-| NAND | not all inputs are 1 |
-| NOR | all inputs are 0 |
-| XOR | inputs differ |
+| **Bit vs byte** | One 0/1 vs 8 bits |
+| **Nibble vs byte** | 4 bits vs 8 bits |
+| **Octal vs hex grouping** | 3 bits vs 4 bits |
+| **ASCII vs Unicode** | 128 English characters vs nearly all languages |
+| **ASCII vs EBCDIC** | PCs (7-bit) vs IBM mainframes (8-bit) |
+| **NAND vs NOR** | 0 only when all are 1 vs 1 only when all are 0 |
+| **XOR vs XNOR** | 1 when different vs 1 when same |
+| **1's vs 2's complement** | Flip bits vs flip bits and add 1 |
 
-## Practical example
-Decimal 25 to binary: divide by 2 and read remainders upward.
-```
-25/2=12 r1, 12/2=6 r0, 6/2=3 r0, 3/2=1 r1, 1/2=0 r1
-Answer: 11001
-```
+> **Trap:** In binary, **10 means two**, not ten. And **1 + 1 + 1 = 11** (three).
 
-## Important exam points
-- **NAND and NOR are universal gates**: any circuit can be built from either.
-- One hex digit equals 4 bits; one octal digit equals 3 bits.
-- n inputs give 2 to the power n rows in a truth table.
+## 9. Memory aids
+- **"Nibble is a small bite: half a byte."**
+- **"Octal 3, Hex 4"**: bits per group.
+- **"AND is strict (all), OR is easy (any)."**
+- **"XOR = eXclusive: one or the other, not both."**
+- **"NAND and NOR can build everything."**
+- **"ASCII A is 65, small a is 97."**
 
-## Commonly confused
-- **OR vs XOR**: XOR gives 0 when both inputs are 1.
-- **ASCII vs Unicode**: small English set versus all scripts.
+## 10. One-minute revision
+1. Bases: binary 2, octal 8, decimal 10, hex 16 (A-F = 10-15).
+2. Nibble 4 bits; byte 8 bits; KB, MB, GB, TB each ×1024.
+3. Decimal to base: divide, remainders bottom up.
+4. Binary to octal: groups of 3; to hex: groups of 4.
+5. 1 + 1 = 10; 1 + 1 + 1 = 11.
+6. 2's complement = flip + 1.
+7. ASCII 7-bit, 128 characters; Unicode for all languages; EBCDIC for IBM.
+8. AND all, OR any, NOT inverts.
+9. NAND and NOR are universal gates.
+10. XOR: 1 when inputs differ.
 
-## Quick revision
-1. Binary base 2, hex base 16.
-2. A=65, a=97.
-3. NAND and NOR are universal.
-4. 2's complement = flip bits, add 1.
-5. 1 hex digit = 4 bits.
-
-## More exam facts
-| Gate | Output is 1 when |
-| --- | --- |
-| AND | all inputs are 1 |
-| OR | any input is 1 |
-| NOT | input is 0 (inverter) |
-| NAND | not all inputs are 1 |
-| NOR | all inputs are 0 |
-| XOR | inputs differ |
-| XNOR | inputs are the same |
-
-- **NAND** and **NOR** are universal gates: any circuit can be built from either one.
-- Conversions: decimal to binary by repeated division by 2; binary to hex by groups of 4 bits; binary to octal by groups of 3.
-- 8 bits give 2^8 = 256 values (0 to 255). n bits give 2^n values.
-- **BCD** uses 4 bits per decimal digit: 59 = 0101 1001.
-- **1's complement**: flip every bit. **2's complement**: 1's complement + 1 (used for negative numbers).
-
-## Practice questions
-**Q1 (Easy).** Binary 1101 equals which decimal number?
-- A) 14  B) 12  C) 11  D) 13
-- **Answer: D.** 8 + 4 + 0 + 1.
-
-**Q2 (Easy).** Which is a universal gate?
-- A) XOR  B) OR  C) NAND  D) AND
-- **Answer: C.**
-
-**Q3 (Medium).** Hexadecimal 2F equals decimal:
-- A) 47  B) 32  C) 29  D) 215
-- **Answer: A.** 2 x 16 + 15.
-
-**Q4 (Medium).** An XOR gate gets inputs 1 and 1. The output is:
-- A) 0  B) 1  C) undefined  D) 2
-- **Answer: A.**
-
-**Q5 (Medium).** The 2's complement of the 4-bit number 0101 is:
-- A) 0110  B) 1010  C) 1011  D) 1101
-- **Answer: C.**
-
-**Q6 (Hard).** How many rows does a truth table with 4 inputs have?
-- A) 4  B) 16  C) 8  D) 32
+## 11. Practice questions
+**Q1 (Easy).** How many bits make a nibble?
+- A) 2  B) 4  C) 8  D) 16
 - **Answer: B.**
 
+**Q2 (Easy).** What is 1 + 1 in binary?
+- A) 2  B) 11  C) 10  D) 01
+- **Answer: C.**
+
+**Q3 (Easy).** Which code covers the letters of almost all languages?
+- A) ASCII  B) EBCDIC  C) Unicode  D) BCD
+- **Answer: C.**
+
+**Q4 (Medium).** What is decimal 73 in octal?
+- A) 111  B) 101  C) 117  D) 91
+- **Answer: A.** 73 = 64 + 8 + 1.
+
+**Q5 (Medium).** What is the sum of binary 110 and 1011?
+- A) 10001  B) 10101  C) 11001  D) 1111
+- **Answer: A.** 6 + 11 = 17 = 10001.
+
+**Q6 (Medium).** What is binary 11001 in decimal?
+- A) 19  B) 25  C) 27  D) 21
+- **Answer: B.** 16 + 8 + 1.
+
+**Q7 (Medium).** Which gate gives 1 only when both inputs are 1?
+- A) OR  B) AND  C) XOR  D) NOR
+- **Answer: B.**
+
+**Q8 (Medium).** Which are called universal gates?
+- A) AND and OR  B) NAND and NOR  C) XOR and XNOR  D) NOT and AND
+- **Answer: B.**
+
+**Q9 (Hard).** What is hexadecimal 2F in decimal?
+- A) 32  B) 45  C) 47  D) 215
+- **Answer: C.** 2 × 16 + 15.
+
+**Q10 (Hard).** What is the 2's complement of 1010?
+- A) 0101  B) 0110  C) 1011  D) 1001
+- **Answer: B.** Flip to 0101, then add 1.
+
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'fundamentals', 'Computer fundamentals: exam notes', $n$## Concept explanation
-A **computer** is an electronic machine that takes input, processes it using stored instructions, stores data and gives output. It is fast and accurate but does only what its instructions say.
+- The Unicode Standard: https://home.unicode.org/
+- NCERT Computer Science Class 11, chapter on encoding and number systems: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'fundamentals', 'Computer fundamentals: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test hardware basics: **the parts of a computer and the IPO cycle**, **types of computer** (analog, digital, hybrid; super, mainframe, mini, micro), **generations** and **Indian supercomputers** (the papers asked **PARAM by C-DAC**).
+
+## 1. Understand the topic
+A **computer** is an electronic machine that takes **input**, **processes** it by a stored program, **stores** it and gives **output**. Hardware is the part you can touch; software is the set of programs.
 
 ```
- Input -> Process -> Output
-            |
-         Storage
+ Input ──▶ [ CPU: Control Unit + ALU + registers ] ──▶ Output
+                  ▲                │
+                  └──── Memory ◀───┘ (primary: RAM, ROM; secondary: SSD, HDD)
 ```
 
-## Important definitions
-- **Data**: raw facts. **Information**: processed, meaningful data.
-- **Program**: set of instructions.
-- **Firmware**: software stored in a chip of a device.
-- **GIGO**: garbage in, garbage out.
+- **IPO cycle**: Input → Process → Output (with Storage, it is **IPOS**).
+- **Von Neumann architecture** (stored-program design, 1945): program and data are kept in the **same memory**.
+- **GIGO**: Garbage In, Garbage Out (wrong input gives wrong output).
+- **Charles Babbage** is the **father of the computer** (Difference Engine, **Analytical Engine**); **Ada Lovelace** was the first programmer.
 
-## Important facts for the exam
-| Generation | Main technology |
+## 2. Characteristics
+| Feature | Meaning |
 | --- | --- |
-| First | Vacuum tubes |
-| Second | Transistors |
-| Third | Integrated circuits |
-| Fourth | Microprocessors |
-| Fifth | Artificial intelligence |
+| Speed | Millions of instructions per second (MIPS); times in nanoseconds |
+| Accuracy | Errors come from wrong data or programs, not the machine |
+| Diligence | Works for hours without tiredness |
+| Versatility | Does many kinds of work |
+| Storage | Keeps huge amounts of data |
+| No IQ | Cannot think or decide on its own |
 
-- **Charles Babbage** designed the Analytical Engine.
-- The **Von Neumann** design stores program and data in the same memory.
-- **ENIAC** was an early electronic computer.
-
-## Comparisons and differences
-| Hardware | Software |
-| --- | --- |
-| Physical parts | Programs |
-| Keyboard, CPU | Windows, Word |
-
-| Analog | Digital |
-| --- | --- |
-| Continuous values | Discrete values 0 and 1 |
-
-## Practical example
-A marks list: typed marks are **data**, the computer adds them (**processing**), and the printed rank list is **information**.
-
-## Important exam points
-- Types by size: supercomputer, mainframe, server or mini, microcomputer.
-- PARAM is an Indian supercomputer series made by C-DAC.
-- Laptops, desktops and smartphones are microcomputers.
-
-## Commonly confused
-- **Data vs information**: raw versus processed.
-- **Microprocessor vs microcomputer**: the CPU chip versus the whole small computer.
-
-## Quick revision
-1. Input, process, output, storage.
-2. Tubes, transistors, ICs, microprocessors, AI.
-3. Data becomes information after processing.
-4. Babbage is linked with the first computer design.
-5. Supercomputers are the fastest.
-
-## More exam facts
-| Generation | Technology | Example |
+## 3. Types by working
+| Type | Works with | Example |
 | --- | --- | --- |
-| First (1940s-50s) | Vacuum tubes | ENIAC, UNIVAC |
-| Second (1950s-60s) | Transistors | IBM 1401 |
-| Third (1960s-70s) | Integrated circuits | IBM 360 |
-| Fourth (1970s-now) | Microprocessors (VLSI) | Personal computers |
-| Fifth (now and future) | AI, parallel processing | Expert systems |
+| **Analog** | **Continuous** quantities (voltage, temperature, speed) | Speedometer, thermometer, seismograph |
+| **Digital** | **Discrete** values, **0 and 1** | PC, laptop, calculator |
+| **Hybrid** | Both | ICU patient monitor, petrol pump, aircraft systems |
 
-- **Charles Babbage**: Father of the Computer (Analytical Engine). **Ada Lovelace**: first programmer.
-- **Analog** computers measure continuous values; **digital** computers count 0 and 1; **hybrid** computers do both (ICU monitors).
-- By size: supercomputer > mainframe > minicomputer > microcomputer (PC).
-- India's supercomputers: **PARAM** (C-DAC, 1991), **Pratyush** and **Mihir** (weather).
-- Characteristics: speed, accuracy, diligence, storage, versatility. Limitation: no own intelligence (GIGO).
-
-## Practice questions
-**Q1 (Easy).** Which technology marked the second generation of computers?
-- A) Microprocessors  B) Integrated circuits  C) Vacuum tubes  D) Transistors
-- **Answer: D.**
-
-**Q2 (Easy).** Processed data that has meaning is called:
-- A) Noise  B) Input  C) Information  D) Firmware
-- **Answer: C.**
-
-**Q3 (Medium).** Which pair is correctly matched?
-- A) First generation - transistors  B) Third generation - integrated circuits  C) Fourth generation - vacuum tubes  D) Second generation - AI
-- **Answer: B.**
-
-**Q4 (Medium).** Who designed the Analytical Engine?
-- A) Charles Babbage  B) Alan Turing  C) Tim Berners-Lee  D) Bill Gates
-- **Answer: A.**
-
-**Q5 (Medium).** PARAM computers are associated with which organisation?
-- A) ISRO  B) C-DAC  C) TRAI  D) NPCI
-- **Answer: B.**
-
-**Q6 (Hard).** "Garbage in, garbage out" means:
-- A) Wrong input gives wrong output  B) Computers correct all errors  C) Deleted files are recycled  D) Old hardware must be discarded
-- **Answer: A.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'input-devices', 'Input devices: exam notes', $n$## Concept explanation
-**Input devices** send data and commands into the computer.
-
-```
- Keyboard, mouse, scanner, mic, camera -> CPU
-```
-
-## Important definitions
-- **Pointing device**: moves the pointer (mouse, touchpad, trackball, joystick).
-- **OCR**: reads printed text into editable text.
-- **OMR**: reads marks. **MICR**: reads magnetic ink.
-- **Biometric**: identifies a person by body features.
-
-## Important facts for the exam
-| Device | Reads |
-| --- | --- |
-| Scanner | Images and pages |
-| Barcode reader | Bar codes |
-| QR scanner | 2D codes |
-| MICR reader | Cheque numbers |
-| OMR reader | Filled bubbles |
-| Light pen | Points on a screen |
-
-- A standard full keyboard has about **101 to 104 keys** and **F1 to F12**.
-- **Douglas Engelbart** invented the mouse.
-
-## Comparisons and differences
-| OCR | OMR |
-| --- | --- |
-| Recognises characters | Detects marks |
-
-| Optical mouse | Mechanical mouse |
-| --- | --- |
-| Light sensor | Rolling ball |
-
-## Practical example
-A school scans answer sheets with **OMR**, and uses **OCR** to turn a printed circular into an editable document.
-
-## Important exam points
-- Caps Lock, Num Lock and Scroll Lock are **toggle keys**.
-- Ctrl, Alt and Shift are **modifier keys**.
-- **DPI** of a mouse or scanner shows sensitivity or detail.
-
-## Commonly confused
-- **Scanner vs printer**: input versus output.
-- **Barcode vs QR**: one-dimensional versus two-dimensional.
-
-## Quick revision
-1. OMR reads marks.
-2. OCR reads characters.
-3. MICR is for cheques.
-4. Fingerprint reader is biometric.
-5. F1 to F12 are function keys.
-
-## More exam facts
-| Device | Reads |
-| --- | --- |
-| OMR | pencil/pen marks on answer sheets |
-| OCR | printed text into editable text |
-| MICR | magnetic ink numbers on cheques |
-| Barcode reader | barcodes on products |
-| Magnetic stripe reader | stripe on debit/credit cards |
-| Biometric scanner | fingerprint, iris, face |
-
-- Pointing devices: mouse, touchpad, trackball, joystick, light pen, stylus.
-- **Optical mouse**: LED and sensor. Old **mechanical mouse**: rubber ball.
-- **Graphics tablet**: drawing with a stylus.
-- A touchscreen is both an input and an output device.
-
-## Practice questions
-**Q1 (Easy).** Which is a biometric input device?
-- A) Projector  B) Plotter  C) Speaker  D) Fingerprint reader
-- **Answer: D.**
-
-**Q2 (Easy).** Which technology turns a printed page into editable text?
-- A) OMR  B) MICR  C) GPS  D) OCR
-- **Answer: D.**
-
-**Q3 (Medium).** Who invented the computer mouse?
-- A) Charles Babbage  B) James Gosling  C) Linus Torvalds  D) Douglas Engelbart
-- **Answer: D.**
-
-**Q4 (Medium).** Which is a modifier key?
-- A) Ctrl  B) Caps Lock  C) Esc  D) Enter
-- **Answer: A.**
-
-**Q5 (Medium).** A QR code is different from a barcode because it stores data in:
-- A) one dimension  B) two dimensions  C) magnetic ink  D) sound
-- **Answer: B.**
-
-**Q6 (Hard).** A trackball is best described as:
-- A) a storage drive  B) a type of monitor  C) a pointing device whose ball is rolled by hand  D) a printer part
-- **Answer: C.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'laptops-mobile', 'Laptops and mobiles: exam notes', $n$## Concept explanation
-**Portable computers** put the whole system in one small battery-powered unit.
-
-```
- Screen - keyboard - touchpad - battery - SSD - Wi-Fi
-```
-
-## Important definitions
-- **SoC**: system on a chip (CPU, GPU and more together), used in phones.
-- **SO-DIMM**: laptop memory module.
-- **Docking station**: adds ports and screens to a laptop.
-- **IMEI**: 15-digit identity number of a mobile phone.
-
-## Important facts for the exam
-| Item | Laptop | Phone |
+## 4. Types by size and power
+| Type | Features | Examples |
 | --- | --- | --- |
-| Processor | Mobile CPU | SoC, mostly ARM |
-| Storage | SSD or HDD | eMMC or UFS |
-| OS | Windows, Linux, macOS | Android, iOS |
-| Battery | Li-ion or Li-polymer | Li-ion or Li-polymer |
+| **Supercomputer** | Fastest; measured in **FLOPS**; weather, nuclear, space research | **PARAM** (C-DAC), **Pratyush**, **Mihir**; Frontier, El Capitan (USA) |
+| **Mainframe** | Many users at once; banks, railways, census | IBM zSeries |
+| **Minicomputer** | Mid-size; a department or small firm | PDP-11 |
+| **Microcomputer** | Uses a **microprocessor**; one user | Desktop, laptop, tablet, smartphone |
+| Workstation | Powerful single-user machine | Design and graphics |
+| Server | Gives services to other computers | Web, file, mail servers |
 
-- Dial `*#06#` to see the IMEI.
+**Indian supercomputers**
+| Name | Fact |
+| --- | --- |
+| **PARAM 8000** | **India's first supercomputer, 1991**, by **C-DAC** Pune (led by **Vijay Bhatkar**) |
+| PARAM Siddhi-AI, PARAM Rudra | Later PARAM machines under the **National Supercomputing Mission** (2015) |
+| **Pratyush** | IITM Pune, weather and climate (2018) |
+| **Mihir** | NCMRWF Noida, weather (2018) |
+| Anupam | BARC series |
 
-## Comparisons and differences
+- **C-DAC** = Centre for Development of Advanced Computing, **Pune** (1988).
+
+## 5. Generations
+| Gen | Years (about) | Technology | Language | Examples |
+| --- | --- | --- | --- | --- |
+| **1st** | 1940-56 | **Vacuum tubes** | Machine language | **ENIAC**, EDVAC, UNIVAC |
+| **2nd** | 1956-63 | **Transistors** | Assembly; early FORTRAN, COBOL | IBM 1401 |
+| **3rd** | 1964-71 | **Integrated circuits (IC)** | High-level languages | IBM 360 |
+| **4th** | 1971-now | **Microprocessor (VLSI)** | C, C++, GUIs | PCs; Intel 4004 (1971) |
+| **5th** | Present and future | **Artificial intelligence (ULSI)** | Python, natural language | AI systems, robots |
+
+- **ENIAC** (1946) was the first general-purpose electronic digital computer.
+- The transistor was invented at **Bell Labs (1947)**; the IC by **Jack Kilby** (1958).
+- **Intel 4004** (1971) was the first microprocessor.
+
+## 6. Hardware, software and firmware
+| Term | Meaning | Example |
+| --- | --- | --- |
+| **Hardware** | Physical parts | Keyboard, CPU, RAM |
+| **Software** | Programs | Windows, MS Word |
+| **Firmware** | Software stored permanently in hardware (ROM) | BIOS |
+| **Peripheral** | A device connected outside the main unit | Printer, scanner |
+| Liveware / humanware | People using the computer | Users |
+
+## 7. Asked in past papers
+- **PARAM** is the series of supercomputers made by **C-DAC**; **PARAM 8000 (1991)** was India's first supercomputer.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Analog vs digital** | Continuous vs 0 and 1 |
+| **Mainframe vs supercomputer** | Many users, business records vs fastest calculations |
+| **Transistor vs IC** | 2nd generation vs 3rd generation |
+| **IC vs microprocessor** | 3rd vs 4th generation |
+| **Firmware vs software** | Stored in ROM vs installed on a drive |
+| **ENIAC vs UNIVAC** | First general-purpose electronic (1946) vs first commercial (1951) |
+| **PARAM vs Pratyush** | C-DAC series vs IITM weather machine |
+
+> **Trap:** Supercomputer speed is measured in **FLOPS** (floating-point operations per second), not MIPS or GHz.
+
+## 9. Memory aids
+- Generations: **"Very Tired Insects Make Art"**: Vacuum tube, Transistor, IC, Microprocessor, AI.
+- **"PARAM from Pune"**: C-DAC Pune, 1991.
+- **"Analog flows, digital counts."**
+
+## 10. One-minute revision
+1. IPO: input, process, output; plus storage.
+2. Babbage: father of the computer; Ada Lovelace: first programmer.
+3. Analog = continuous; digital = 0/1; hybrid = both (ICU monitor).
+4. Super > mainframe > mini > micro.
+5. Supercomputer speed in FLOPS.
+6. PARAM 8000 (1991) by C-DAC Pune; Pratyush and Mihir for weather.
+7. Generations: vacuum tube, transistor, IC, microprocessor, AI.
+8. ENIAC 1946; Intel 4004 1971.
+9. Firmware = software in ROM (BIOS).
+10. GIGO: garbage in, garbage out.
+
+## 11. Practice questions
+**Q1 (Easy).** Which series of supercomputers was made by C-DAC?
+- A) Cray  B) PARAM  C) Summit  D) Tianhe
+- **Answer: B.**
+
+**Q2 (Easy).** Who is called the father of the computer?
+- A) Alan Turing  B) Charles Babbage  C) John von Neumann  D) Bill Gates
+- **Answer: B.**
+
+**Q3 (Easy).** A computer that works with continuous quantities such as temperature is:
+- A) Digital  B) Analog  C) Micro  D) Mainframe
+- **Answer: B.**
+
+**Q4 (Medium).** Which technology was used in second-generation computers?
+- A) Vacuum tubes  B) Transistors  C) ICs  D) Microprocessors
+- **Answer: B.**
+
+**Q5 (Medium).** An ICU monitor that measures body signals and shows numbers is a:
+- A) Analog computer  B) Digital computer  C) Hybrid computer  D) Supercomputer
+- **Answer: C.**
+
+**Q6 (Medium).** Supercomputer speed is measured in:
+- A) MIPS  B) FLOPS  C) PPM  D) BPS
+- **Answer: B.**
+
+**Q7 (Medium).** In which year was India's first supercomputer, PARAM 8000, built?
+- A) 1981  B) 1991  C) 2001  D) 1998
+- **Answer: B.**
+
+**Q8 (Medium).** BIOS stored in ROM is an example of:
+- A) Application software  B) Firmware  C) Freeware  D) Shareware
+- **Answer: B.**
+
+**Q9 (Hard).** Which was the first general-purpose electronic digital computer?
+- A) UNIVAC  B) ENIAC  C) IBM 360  D) EDSAC
+- **Answer: B.**
+
+**Q10 (Hard).** Banks and railways that need many users at once mainly use:
+- A) Microcomputers  B) Mainframes  C) Analog computers  D) Workstations
+- **Answer: B.**
+
+## Sources
+- C-DAC, PARAM supercomputers: https://www.cdac.in/index.aspx?id=hpc
+- National Supercomputing Mission: https://nsmindia.in/
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'input-devices', 'Input devices: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on input devices. The papers asked **where MICR is used (bank cheques)** and **its main drawback (costly machines)**. Learn **MICR vs OMR vs OCR**, **barcode and QR readers**, **biometric devices** and **keyboard and mouse facts**.
+
+## 1. Understand the topic
+An **input device** sends data or commands **into** the computer. It changes what we do (press, point, speak, show) into **digital signals**.
+
+| Group | Devices |
+| --- | --- |
+| Typing | Keyboard |
+| Pointing | Mouse, touchpad, trackball, joystick, light pen, stylus, touch screen |
+| Scanning and reading | Scanner, **MICR**, **OMR**, **OCR**, barcode reader, QR scanner |
+| Audio and video | Microphone, webcam, digital camera |
+| Identity | **Biometric** devices (fingerprint, iris, face) |
+| Others | Graphics tablet (digitizer), sensors, smart card reader |
+
+## 2. Keyboard
+- The common layout is **QWERTY** (first six letters of the top row), designed by **Christopher Sholes**. Others: Dvorak, AZERTY (French).
+- A standard keyboard has about **104 keys** (Indian Windows keyboards may have 105).
+- Key groups: **alphanumeric**, **function keys F1-F12**, **numeric keypad**, **cursor (arrow) keys**, **modifier keys** (Shift, Ctrl, Alt), toggle keys (**Caps Lock, Num Lock, Scroll Lock**).
+- Home row keys: **A S D F** and **J K L ;** (F and J have small bumps).
+- Connection: **USB**, **PS/2** (purple port, old), wireless (Bluetooth or a USB receiver).
+- Indian scripts: **InScript** keyboard layout (Government of India standard).
+
+## 3. Pointing devices
+| Device | Fact |
+| --- | --- |
+| **Mouse** | Invented by **Douglas Engelbart** (1960s); **optical/laser** mice use light, old mice used a ball |
+| Mouse actions | Click, double-click, right-click (context menu), drag, scroll |
+| Mouse resolution | **DPI** (dots per inch) or CPI: higher = more sensitive |
+| **Touchpad** | Laptop pointing surface |
+| **Trackball** | A ball on top rolled by the thumb; the body stays still |
+| **Joystick** | Games, flight simulators, cranes |
+| **Light pen** | Points directly on a screen (old CRT) |
+| **Stylus / digitizer** | Drawing tablets, CAD |
+| **Touch screen** | Both input and output; **resistive** (pressure) or **capacitive** (finger's charge, phones) |
+
+## 4. Reading machines
+| Device | Full form | Reads | Used for |
+| --- | --- | --- | --- |
+| **MICR** | **Magnetic Ink Character Recognition** | Characters printed in **magnetic ink** (E-13B font) | **Bank cheques**: cheque number, bank code, account |
+| **OMR** | **Optical Mark Recognition (Reader)** | **Filled bubbles or marks** | **Exam answer sheets**, surveys |
+| **OCR** | **Optical Character Recognition** | **Printed or typed text** from an image, into editable text | Digitising books, scanning documents |
+| **Barcode reader** | | Black and white **bars** (1-D) | Shops, libraries (UPC, EAN codes) |
+| **QR code scanner** | Quick Response code | **2-D square** codes | UPI payments, tickets |
+| **RFID reader** | Radio Frequency Identification | Tags by radio, no line of sight | **FASTag** on highways |
+| **Smart card reader** | | Chip cards | ATM/debit cards, metro cards |
+
+**MICR in detail**
+- **Advantages:** fast, accurate, hard to forge, can be read even if overwritten or stamped.
+- **Disadvantages:** **readers and magnetic ink printers are expensive**, and only a few characters (digits and 4 symbols) can be used.
+- Cheques in India have a 9-digit MICR code (city, bank, branch).
+
+## 5. Scanners, biometrics and others
+| Device | Fact |
+| --- | --- |
+| **Flatbed scanner** | Paper lies on glass; resolution in **DPI** |
+| Sheet-fed / handheld scanner | Paper is fed in / moved by hand |
+| **Biometric devices** | Fingerprint, **iris**, face, voice; used in **Aadhaar** authentication and attendance |
+| **Webcam** | Video input; resolution 720p, 1080p |
+| **Microphone** | Sound input; used with speech recognition |
+| Digital camera | Image sensor (CCD or CMOS); resolution in megapixels |
+| Graphics tablet | Drawing with a pen for designers |
+| Sensors | Temperature, motion, light: inputs for IoT |
+
+## 6. Asked in past papers
+- **MICR** is mostly used on **bank cheques**.
+- The main disadvantage of MICR is that **the machines are expensive** (and only a few characters are allowed).
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **MICR vs OMR vs OCR** | Magnetic ink on cheques vs filled bubbles vs printed text into editable text |
+| **Barcode vs QR code** | 1-D bars vs 2-D square, holds more |
+| **Barcode vs RFID** | Needs line of sight vs radio, no line of sight |
+| **Trackball vs mouse** | Body stays still vs whole device moves |
+| **Resistive vs capacitive touch** | Pressure, works with any object vs finger's charge |
+| **Scanner vs OCR** | Makes an image vs turns the image into text |
+| **Caps Lock vs Shift** | Stays on vs works while held |
+
+> **Trap:** A **touch screen** is both an **input and output** device. So are a modem and a headset with microphone.
+
+## 8. Memory aids
+- **"MICR = Money (cheques), OMR = Marks (bubbles), OCR = Characters (text)."**
+- **"QWERTY: the first six letters on the top row."**
+- **"FASTag is RFID."**
+- **"F and J have bumps for your index fingers."**
+
+## 9. One-minute revision
+1. Input devices turn actions into digital signals.
+2. Keyboard: QWERTY, about 104 keys, F1-F12, toggle keys.
+3. Mouse: Douglas Engelbart; sensitivity in DPI.
+4. MICR: bank cheques, magnetic ink, costly readers.
+5. OMR: answer sheets with bubbles.
+6. OCR: printed text to editable text.
+7. Barcode 1-D; QR 2-D (UPI).
+8. RFID: FASTag, no line of sight.
+9. Biometric: fingerprint, iris, face (Aadhaar).
+10. Touch screen: input and output; capacitive in phones.
+
+## 10. Practice questions
+**Q1 (Easy).** In which place is MICR mostly used?
+- A) Answer sheets  B) Bank cheques  C) Libraries  D) Shops
+- **Answer: B.**
+
+**Q2 (Easy).** Which device reads filled bubbles on exam answer sheets?
+- A) OCR  B) MICR  C) OMR  D) Barcode reader
+- **Answer: C.**
+
+**Q3 (Easy).** Who invented the computer mouse?
+- A) Charles Babbage  B) Douglas Engelbart  C) Tim Berners-Lee  D) Steve Jobs
+- **Answer: B.**
+
+**Q4 (Medium).** What is the main disadvantage of MICR?
+- A) It is slow  B) The machines are expensive  C) It is easy to forge  D) It cannot read numbers
+- **Answer: B.**
+
+**Q5 (Medium).** Which technology turns a scanned page of printed text into editable text?
+- A) OMR  B) OCR  C) MICR  D) RFID
+- **Answer: B.**
+
+**Q6 (Medium).** FASTag on Indian highways uses:
+- A) Barcode  B) QR code  C) RFID  D) MICR
+- **Answer: C.**
+
+**Q7 (Medium).** Which touch screen works by sensing the electric charge of a finger?
+- A) Resistive  B) Capacitive  C) Infrared  D) Optical
+- **Answer: B.**
+
+**Q8 (Medium).** Which device is used mainly for games and flight simulators?
+- A) Light pen  B) Joystick  C) Trackball  D) Digitizer
+- **Answer: B.**
+
+**Q9 (Hard).** Which of these is both an input and an output device?
+- A) Scanner  B) Touch screen  C) Printer  D) Microphone
+- **Answer: B.**
+
+**Q10 (Hard).** Which code can store more data and is used for UPI payments?
+- A) 1-D barcode  B) QR code  C) MICR line  D) Morse code
+- **Answer: B.**
+
+## Sources
+- Reserve Bank of India, cheque standards (CTS-2010): https://www.rbi.org.in/
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'laptops-mobile', 'Laptops and mobiles: exam notes', $n$> **Exam focus:** Laptops and mobiles give **under 1 of the 100 questions**. Learn **how a laptop differs from a desktop**, **battery types and care**, **mobile operating systems**, **SoC** and **wireless terms (Bluetooth, NFC, 5G)**.
+
+## 1. Understand the topic
+A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and motherboard into one portable unit. **Mobiles** (smartphones and tablets) go further: almost everything sits on one **SoC** chip.
+
 | Laptop | Desktop |
 | --- | --- |
-| Portable, has battery | Needs constant mains |
-| Hard to upgrade | Easy to upgrade |
+| Portable, runs on a battery | Fixed, needs mains power |
+| Parts are small and often **soldered** (CPU, sometimes RAM) | Parts are standard and easy to upgrade |
+| **SO-DIMM** RAM, M.2 or 2.5-inch drives | DIMM RAM, 3.5-inch drives |
+| Power **adapter** (charger) changes AC to DC outside | SMPS inside the cabinet |
+| Costlier to repair | Cheaper to repair |
 
-| Bluetooth | NFC |
+## 2. Laptop parts
+| Part | Fact |
 | --- | --- |
-| About 10 m | A few centimetres |
+| Display | LCD/LED or OLED; **hinges** and a display cable (eDP) through the hinge |
+| **Touchpad** | Pointing device; gestures (two-finger scroll) |
+| Keyboard | Often with an **Fn key** for brightness, volume, Wi-Fi |
+| Battery | **Lithium-ion (Li-ion)** or **lithium-polymer (Li-Po)** |
+| Charger | Rated in **watts**; output usually 19-20 V DC; **USB-C PD** in newer laptops |
+| Webcam, microphones | In the screen frame |
+| Cooling | Small fan and **heat pipes** |
+| Kinds | **Ultrabook** (thin), 2-in-1 / convertible (touch, folds), Chromebook |
 
-## Practical example
-A laptop shows a dim picture only with a torch: the display works but the **backlight** has failed. An external monitor confirms the graphics chip is fine.
+**Battery care**
+- Avoid heat; do not keep it at **100% on the charger all day** for months.
+- Battery capacity is in **mAh** or **Wh**; life falls after many **charge cycles**.
+- A **swollen battery** is dangerous: stop using it and replace it.
+- Old nickel batteries (NiCd) had a **memory effect**; lithium batteries do not.
 
-## Important exam points
-- Battery capacity is given in **Wh** or **mAh**.
-- Keep vents clear; do not use on bedding.
-- A **Kensington lock** slot secures a laptop physically.
-
-## Commonly confused
-- **GPS vs Wi-Fi location**: satellites versus nearby networks.
-- **Charger vs battery fault**: test with a known good adapter.
-
-## Quick revision
-1. SO-DIMM in laptops.
-2. Phones use SoCs.
-3. IMEI is 15 digits.
-4. NFC works over a few centimetres.
-5. Keep laptop vents open.
-
-## More exam facts
-| Feature | What it does |
+## 3. Mobile devices
+| Term | Meaning |
 | --- | --- |
-| Fn key | volume, brightness, Wi-Fi with F-keys |
-| SO-DIMM | laptop RAM |
-| Docking station | one cable to monitors, network, power |
-| Bluetooth | short-range wireless (earphones) |
-| NFC | tap-to-pay, a few cm range |
-| GPS / NavIC | location from satellites |
-| Accelerometer | screen rotation, motion |
-| SoC | CPU + GPU + modem on one chip |
+| **SoC** | **System on a Chip**: CPU, GPU, modem and more on one chip (Snapdragon, MediaTek Dimensity, Apple A series) |
+| **ARM** | The RISC design used in almost all phone processors |
+| **Mobile OS** | **Android** (Google, Linux kernel, 2008) and **iOS** (Apple, iPhone 2007); **iPadOS** for iPads |
+| App stores | Google Play Store; Apple App Store |
+| **IMEI** | **15-digit** number that identifies a phone; dial **`*#06#`** to see it |
+| SIM / eSIM | Card or built-in chip that identifies you to the mobile network |
+| Storage | Internal flash (UFS), microSD card |
+| Screen | Capacitive touch; AMOLED or LCD |
+| Sensors | **Accelerometer** (tilt), **gyroscope** (rotation), proximity (turns screen off in calls), ambient light, GPS, fingerprint |
 
-- Mobile operating systems: **Android** (Google, Linux kernel), **iOS** (Apple).
-- Laptop batteries: lithium-ion, rated in **mAh** or **Wh**.
+## 4. Wireless terms
+| Term | Fact |
+| --- | --- |
+| **Bluetooth** | Short range (about 10 m); earphones, watches; a PAN |
+| **Wi-Fi** | Wireless LAN (802.11); Wi-Fi 6 / 6E / 7 |
+| **NFC** | Near Field Communication: a few cm; tap-to-pay, card reading |
+| **Hotspot / tethering** | Sharing a phone's mobile data with other devices |
+| **GPS** | Location from satellites; India's own system is **NavIC** (IRNSS) |
+| Generations | **4G LTE**; **5G** (launched in India on **1 October 2022**) |
+| Airplane mode | Turns off all radios |
 
-## Practice questions
-**Q1 (Easy).** The IMEI number of a phone has how many digits?
-- A) 10  B) 15  C) 48  D) 12
+## 5. Asked in past papers
+- No question so far has been only about laptops and mobiles.
+
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **SO-DIMM vs DIMM** | Laptop RAM vs desktop RAM |
+| **Adapter vs SMPS** | Laptop's external charger vs desktop's internal supply |
+| **Android vs iOS** | Google, open source, many makers vs Apple only |
+| **Bluetooth vs NFC** | About 10 m vs a few cm |
+| **IMEI vs SIM number** | Identifies the phone vs the subscriber |
+| **Accelerometer vs gyroscope** | Tilt and movement vs rotation |
+| **SoC vs CPU** | Whole system on one chip vs only the processor |
+
+> **Trap:** Lithium-ion batteries have **no memory effect**. You do not need to drain them fully before charging; deep discharges actually wear them out faster.
+
+## 7. Memory aids
+- **"Star hash zero six hash shows the IMEI."**
+- **"NFC = Near: just tap."**
+- **"SO-DIMM = Small Outline for Small laptops."**
+- **"SoC = the whole computer on one chip."**
+
+## 8. One-minute revision
+1. Laptops: portable, battery, SO-DIMM, external adapter.
+2. Batteries: Li-ion or Li-Po; capacity in mAh or Wh.
+3. Avoid heat; replace swollen batteries.
+4. Fn key controls brightness, volume, Wi-Fi.
+5. SoC holds CPU, GPU and modem; ARM design.
+6. Android (Google, Linux kernel) and iOS (Apple).
+7. IMEI: 15 digits; *#06#.
+8. Bluetooth about 10 m; NFC a few cm.
+9. NavIC is India's navigation system.
+10. 5G launched in India on 1 October 2022.
+
+## 9. Practice questions
+**Q1 (Easy).** Which RAM module is used in laptops?
+- A) DIMM  B) SO-DIMM  C) SIMM  D) RIMM
 - **Answer: B.**
 
-**Q2 (Easy).** Which memory module is used in most upgradable laptops?
-- A) SIMM  B) DIMM  C) DIP  D) SO-DIMM
-- **Answer: D.**
+**Q2 (Easy).** Which battery type is used in most laptops and phones?
+- A) Lead-acid  B) Lithium-ion  C) Nickel-cadmium  D) Zinc-carbon
+- **Answer: B.**
 
-**Q3 (Medium).** Which works only over a very short distance, for tap payments?
-- A) Wi-Fi  B) Ethernet  C) NFC  D) Satellite
-- **Answer: C.**
-
-**Q4 (Medium).** A chip combining CPU, GPU and other parts is called a:
-- A) SoC  B) SMPS  C) NIC  D) PSU
+**Q3 (Easy).** Which code shows a phone's IMEI?
+- A) *#06#  B) *123#  C) #99#  D) *#21#
 - **Answer: A.**
 
-**Q5 (Medium).** Which is an operating system for phones?
-- A) Photoshop  B) BIOS  C) Oracle  D) Android
-- **Answer: D.**
+**Q4 (Medium).** What does SoC stand for?
+- A) System on a Chip  B) Speed of CPU  C) Software of Control  D) Serial over Cable
+- **Answer: A.**
 
-**Q6 (Hard).** A laptop image is very faint but visible with a torch. The likely fault is the:
-- A) Wi-Fi card  B) backlight  C) hard disk  D) RAM
+**Q5 (Medium).** Android is built on which kernel?
+- A) Windows NT  B) Linux  C) Unix BSD  D) DOS
 - **Answer: B.**
 
+**Q6 (Medium).** Which wireless technology is used for tap-to-pay at a few centimetres?
+- A) Bluetooth  B) Wi-Fi  C) NFC  D) GPS
+- **Answer: C.**
+
+**Q7 (Medium).** Which sensor turns the screen off when the phone is held to the ear?
+- A) Gyroscope  B) Proximity sensor  C) Accelerometer  D) Light sensor
+- **Answer: B.**
+
+**Q8 (Medium).** How many digits does an IMEI number have?
+- A) 10  B) 12  C) 15  D) 16
+- **Answer: C.**
+
+**Q9 (Hard).** What is India's own satellite navigation system called?
+- A) GLONASS  B) Galileo  C) NavIC  D) BeiDou
+- **Answer: C.**
+
+**Q10 (Hard).** A laptop battery has swollen. What should be done?
+- A) Keep using it on the charger  B) Press it flat  C) Stop using it and replace it  D) Put it in a fridge
+- **Answer: C.**
+
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'memory', 'Memory: exam notes', $n$## Concept explanation
-Memory holds data the computer is using or must keep. Faster memory is smaller and costlier.
+- Department of Telecommunications, 5G launch (1 October 2022): https://dot.gov.in/
+- ISRO, NavIC: https://www.isro.gov.in/IRNSS_Programme.html
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'memory', 'Memory: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on memory. Expect **RAM vs ROM**, **SRAM vs DRAM**, **types of ROM**, **cache**, **the memory hierarchy** and **DDR**. (The general science paper also asked that **DDR = Double Data Rate**.)
+
+## 1. Understand the topic
+**Memory** holds data and instructions. The CPU can work directly only with **primary memory**; **secondary storage** keeps data for the long term.
 
 ```
- Registers  (fastest, smallest)
- Cache
- RAM
- SSD / HDD  (slowest, largest)
+        Registers      fastest, smallest, costliest per byte
+          Cache
+       RAM (main)
+     SSD / Hard disk
+ Optical, tape, cloud  slowest, largest, cheapest per byte
 ```
 
-## Important definitions
-- **Volatile**: loses data without power.
-- **Virtual memory**: disk space used as extra RAM.
-- **Refresh**: recharging DRAM cells.
-- **DIMM**: desktop memory module. **SO-DIMM**: laptop module.
-
-## Important facts for the exam
-| Type | Feature |
+| Primary memory | Secondary storage |
 | --- | --- |
-| SRAM | Fast, costly, used for cache |
-| DRAM | Needs refreshing, main memory |
-| PROM | Written once |
-| EPROM | Erased with ultraviolet light |
-| EEPROM | Erased electrically |
-| Flash | Block-erasable EEPROM |
+| RAM, ROM, cache | HDD, SSD, pen drive, DVD |
+| CPU reaches it directly | Data must be loaded into RAM first |
+| Fast, smaller, costlier | Slower, larger, cheaper |
+| RAM is volatile | Non-volatile |
 
-| DDR | Desktop DIMM pins |
+- **Volatile** = loses its data when power goes off (RAM). **Non-volatile** = keeps data (ROM, SSD).
+
+## 2. RAM
+**RAM** = **Random Access Memory**: the main working memory. Programs and open files sit here while you use them. More RAM lets more programs run smoothly.
+
+| SRAM (Static RAM) | DRAM (Dynamic RAM) |
 | --- | --- |
-| DDR3 | 240 |
-| DDR4 | 288 |
-| DDR5 | 288 (different notch) |
+| Made of flip-flops (about 6 transistors per bit) | One transistor and one **capacitor** per bit |
+| **No refresh** needed | Must be **refreshed** thousands of times a second |
+| **Faster**, costlier, less dense | Slower, cheaper, more dense |
+| Used for **cache** | Used for **main memory** |
 
-## Comparisons and differences
-| RAM | ROM |
+**SDRAM and DDR**
+| Type | Fact |
 | --- | --- |
-| Volatile | Non-volatile |
-| Read and write | Mainly read |
+| SDRAM | Synchronous DRAM: works in step with the system clock |
+| **DDR** | **Double Data Rate**: transfers data **twice per clock cycle** (on the rising and falling edges) |
+| DDR2, DDR3, DDR4, **DDR5** | Each generation is faster and uses less voltage; slots are keyed so they do not mix |
+| SO-DIMM | Smaller memory module for **laptops** |
+| DIMM | Memory module for **desktops** (older: SIMM) |
+| GDDR | Graphics memory on graphics cards |
+| LPDDR | Low-power DDR for phones and laptops |
 
-| SRAM | DRAM |
-| --- | --- |
-| No refresh | Refresh needed |
+## 3. ROM
+**ROM** = **Read Only Memory**: **non-volatile**; holds **firmware** such as the **BIOS/UEFI** start-up program.
 
-## Practical example
-A PC is slow with many browser tabs and the disk light stays on. The system is swapping to virtual memory. Adding RAM helps.
-
-## Important exam points
-- DDR generations are **not** interchangeable.
-- Using two matched modules enables **dual channel**.
-- A 32-bit Windows can use only about 4 GB of RAM.
-
-## Commonly confused
-- **Memory vs storage**: RAM versus disk.
-- **EPROM vs EEPROM**: UV light versus electricity.
-
-## Quick revision
-1. RAM is volatile.
-2. Cache uses SRAM.
-3. Main memory uses DRAM.
-4. EPROM: UV erase.
-5. DDR4 desktop modules have 288 pins.
-
-## More exam facts
-| Type | Erased by | Writable |
+| Type | Full form | Can it be changed? |
 | --- | --- | --- |
-| ROM (mask) | cannot be erased | no |
-| PROM | cannot be erased | once |
-| EPROM | ultraviolet light | many times |
-| EEPROM / Flash | electricity | many times |
+| **ROM / MROM** | Mask ROM | Written at the factory, never changed |
+| **PROM** | Programmable ROM | Written **once** by the user (one-time programmable) |
+| **EPROM** | Erasable PROM | Erased with **ultraviolet (UV) light**, then rewritten |
+| **EEPROM** | Electrically Erasable PROM | Erased **electrically**, byte by byte |
+| **Flash** | A fast kind of EEPROM | Erased in blocks; used for **BIOS chips**, pen drives, SSDs |
 
-- BIOS/UEFI firmware lives in a **flash** chip.
-- Desktops use **DIMM**; laptops use **SO-DIMM**.
-- **Dual channel**: two matching modules in matching slots double the bandwidth.
-- **SRAM** (cache) is fast and costly; **DRAM** (main RAM) needs refreshing.
-- DDR generations: DDR3 1.5 V, DDR4 1.2 V, DDR5 1.1 V. Notches differ, so they do not fit each other's slots.
-- **Access time** is the delay to get data; lower is better.
+## 4. Cache and other memory terms
+- **Cache** is small, very fast SRAM between the CPU and RAM. It keeps data the CPU used recently. Levels **L1, L2, L3**.
+- **Cache hit** = data found in cache; **cache miss** = it must come from RAM.
+- **Virtual memory** uses part of the disk (Windows **page file**, Linux **swap**) as extra RAM when RAM is full. It is much slower.
+- **Buffer** holds data briefly while it moves between devices (printer buffer).
+- **Access time** is measured in **nanoseconds (ns)**; lower is faster.
+- **CMOS** memory keeps BIOS settings, powered by a small **coin battery** (CR2032).
 
-## Practice questions
-**Q1 (Easy).** Which memory needs periodic refreshing?
-- A) SRAM  B) Flash  C) ROM  D) DRAM
-- **Answer: D.**
+## 5. Asked in past papers
+- **DDR** stands for **Double Data Rate**.
+- RAM is volatile; ROM keeps its contents without power.
 
-**Q2 (Easy).** Which memory can be rewritten electrically without removing it?
-- A) EPROM  B) EEPROM  C) Mask ROM  D) PROM
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **RAM vs ROM** | Volatile working memory vs non-volatile firmware |
+| **SRAM vs DRAM** | Cache, no refresh, fast vs main memory, refreshed, cheaper |
+| **EPROM vs EEPROM** | Erased by UV light vs erased electrically |
+| **PROM vs EPROM** | Written once vs erasable and rewritable |
+| **Cache vs virtual memory** | Fast SRAM near the CPU vs slow disk space used as RAM |
+| **DIMM vs SO-DIMM** | Desktop vs laptop |
+| **Primary vs secondary** | CPU reaches directly vs must be loaded first |
+
+> **Trap:** "Random access" does not mean the data is random. It means **any location can be reached in the same time**, unlike tape, which is **sequential access**.
+
+## 7. Memory aids
+- **"Static Stays (no refresh), Dynamic Drains (needs refresh)."**
+- **"EPROM sees the light (UV); EEPROM gets a shock (electric)."**
+- **"RAM Runs, ROM Remains."**
+- **"DDR = Double Data Rate: twice per tick."**
+
+## 8. One-minute revision
+1. Primary: RAM, ROM, cache; secondary: HDD, SSD, DVD.
+2. RAM volatile; ROM non-volatile.
+3. SRAM = cache, no refresh; DRAM = main memory, refreshed.
+4. DDR = Double Data Rate; DDR5 is the newest desktop type.
+5. DIMM for desktops; SO-DIMM for laptops.
+6. ROM types: PROM (once), EPROM (UV), EEPROM (electric), flash.
+7. BIOS is stored in flash ROM.
+8. Hierarchy: registers > cache > RAM > disk in speed.
+9. Virtual memory = disk used as RAM (page file, swap).
+10. Access time in nanoseconds.
+
+## 9. Practice questions
+**Q1 (Easy).** Which memory loses its data when the power goes off?
+- A) ROM  B) RAM  C) SSD  D) DVD
 - **Answer: B.**
 
-**Q3 (Medium).** Laptop RAM modules are usually:
-- A) SIMM  B) PGA  C) full-size DIMM  D) SO-DIMM
-- **Answer: D.**
-
-**Q4 (Medium).** Which lists memory from fastest to slowest?
-- A) Cache, SSD, RAM  B) RAM, cache, SSD  C) Cache, RAM, SSD  D) SSD, RAM, cache
-- **Answer: C.**
-
-**Q5 (Medium).** A DDR4 module in a DDR3 slot will:
-- A) not fit, because the notch differs  B) run at half speed  C) run normally  D) fit after a BIOS update
-- **Answer: A.**
-
-**Q6 (Hard).** Using disk space as an extension of RAM is called:
-- A) cache memory  B) virtual memory  C) register memory  D) flash memory
+**Q2 (Easy).** What does DDR stand for?
+- A) Dual Data RAM  B) Double Data Rate  C) Direct Drive Read  D) Dynamic Data Register
 - **Answer: B.**
+
+**Q3 (Easy).** Which type of RAM is used for cache?
+- A) DRAM  B) SRAM  C) EPROM  D) Flash
+- **Answer: B.**
+
+**Q4 (Medium).** Which memory chip is erased with ultraviolet light?
+- A) PROM  B) EPROM  C) EEPROM  D) DRAM
+- **Answer: B.**
+
+**Q5 (Medium).** Which memory must be refreshed many times a second?
+- A) SRAM  B) DRAM  C) ROM  D) Cache
+- **Answer: B.**
+
+**Q6 (Medium).** A laptop uses which kind of memory module?
+- A) DIMM  B) SO-DIMM  C) SIMM  D) RIMM
+- **Answer: B.**
+
+**Q7 (Medium).** Which is the correct order from fastest to slowest?
+- A) RAM, cache, registers  B) Registers, cache, RAM  C) Cache, registers, RAM  D) RAM, registers, cache
+- **Answer: B.**
+
+**Q8 (Medium).** Disk space used as extra RAM is called:
+- A) Cache  B) Virtual memory  C) Buffer  D) ROM
+- **Answer: B.**
+
+**Q9 (Hard).** A ROM that the user can write only once is:
+- A) Mask ROM  B) PROM  C) EEPROM  D) Flash
+- **Answer: B.**
+
+**Q10 (Hard).** DDR memory moves data how many times per clock cycle?
+- A) Once  B) Twice  C) Four times  D) Eight times
+- **Answer: B.** On both the rising and falling edges of the clock.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'motherboard', 'Motherboard: exam notes', $n$## Concept explanation
-The **motherboard** is the main printed circuit board. Every part connects to it.
+- JEDEC memory standards (DDR4, DDR5): https://www.jedec.org/standards-documents
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'motherboard', 'Motherboard: exam notes', $n$> **Exam focus:** The motherboard gives **under 1 of the 100 questions**. Expect **which part sits where** (CPU socket, RAM slots, chipset, CMOS battery), **form factors (ATX, Micro-ATX)**, **expansion slots** and **front-panel connectors**.
+
+## 1. Understand the topic
+The **motherboard** (**mainboard**, **system board**) is the main **printed circuit board (PCB)**. Every other part plugs into it, and it carries signals between them through **buses**.
 
 ```
- CPU socket - RAM slots - chipset
- PCIe slots - SATA/M.2  - BIOS chip
- Power connectors - rear I/O ports
+ ┌───────────────────── Motherboard (ATX) ─────────────────────┐
+ │ [Back panel I/O]   [CPU socket + cooler]   [RAM slots x4]   │
+ │ [VRM]              [M.2 slot]              [24-pin power]    │
+ │ [PCIe x16 slot]    [Chipset under heatsink] [SATA ports]     │
+ │ [PCIe x1 slot]     [CMOS battery] [BIOS chip] [Front panel]  │
+ └──────────────────────────────────────────────────────────────┘
 ```
 
-## Important definitions
-- **Chipset**: chips that manage data flow.
-- **Form factor**: standard size and hole layout.
-- **Jumper**: small cap that sets an option.
-- **Expansion slot**: socket for add-on cards.
-
-## Important facts for the exam
-| Form factor | Size |
+## 2. Main parts
+| Part | Job |
 | --- | --- |
-| ATX | 305 x 244 mm |
-| Micro-ATX | 244 x 244 mm |
-| Mini-ITX | 170 x 170 mm |
+| **CPU socket** | Holds the processor: **LGA** (pins on the board, Intel and newer AMD AM5) or **PGA** (pins on the CPU, older AMD AM4) |
+| **RAM slots (DIMM)** | Hold memory; fill **matching colours** for **dual channel** |
+| **Chipset** | Controls data between CPU, memory and devices; once **northbridge** (fast: RAM, graphics) and **southbridge** (slow: USB, SATA); today mostly a single **PCH** (Platform Controller Hub) |
+| **VRM** | Voltage regulator module: steady power for the CPU |
+| **BIOS/UEFI chip** | Flash ROM holding firmware |
+| **CMOS battery** | CR2032 coin cell for settings and clock |
+| **PCIe slots** | Graphics cards (x16), network and sound cards (x1) |
+| **M.2 slots** | NVMe SSDs |
+| **SATA ports** | Hard disks, SSDs, DVD drives |
+| **24-pin and 8-pin power** | From the SMPS to the board and CPU |
+| **Back panel I/O** | USB, HDMI, LAN (RJ-45), audio jacks |
+| **Front panel header** | Power switch, reset switch, power LED, HDD LED |
+| Fan headers | CPU fan (CPU_FAN), case fans |
+| Jumpers | Small pins to change settings, such as **Clear CMOS** |
 
-- **Northbridge** handled fast parts (RAM, graphics); **southbridge** handled slow parts (USB, SATA). Modern CPUs include most northbridge functions.
+- An **onboard (integrated)** device is built into the board: sound, LAN, sometimes graphics.
+- The **Front Side Bus (FSB)** linked the CPU and northbridge in older boards.
 
-## Comparisons and differences
-| PCI | PCIe |
-| --- | --- |
-| Older, shared parallel bus | Serial point-to-point lanes |
-
-| AGP | PCIe x16 |
-| --- | --- |
-| Old graphics slot | Current graphics slot |
-
-## Practical example
-Adding a graphics card: switch off, unplug, open the case, seat the card in PCIe x16, screw it down, connect its power cable and install the driver.
-
-## Important exam points
-- The BIOS chip and CMOS battery are on the motherboard.
-- Front panel switches connect to the **F_PANEL** header.
-- Standoffs stop the board touching the metal case.
-
-## Commonly confused
-- **Slot vs socket**: cards and RAM versus the CPU.
-- **SATA vs M.2**: cable drive versus card-style drive on the board.
-
-## Quick revision
-1. ATX is the common desktop size.
-2. PCIe x16 for graphics.
-3. Southbridge: slow devices.
-4. CMOS battery is on the board.
-5. Use standoffs.
-
-## More exam facts
-- **Buses**: address bus (one way, CPU to memory), data bus (two way), control bus (read, write, interrupt signals).
-- The **CMOS battery** is usually a 3 V **CR2032** coin cell.
-- **M.2** slot: NVMe/SATA SSDs and Wi-Fi cards. **DIMM** slots: RAM. **PCIe x1** slots: small cards.
-- **VRM** (voltage regulator module) supplies steady low voltage to the CPU; it has heat sinks.
-- Rear I/O panel ports are fixed on the board; the cabinet's **I/O shield** covers the gap.
-- Form factor sizes: E-ATX > ATX > Micro-ATX > Mini-ITX.
-
-## Practice questions
-**Q1 (Easy).** Which slot is used by modern graphics cards?
-- A) ISA  B) AGP  C) PCIe x16  D) PCI
-- **Answer: C.**
-
-**Q2 (Easy).** The smallest of these form factors is:
-- A) Mini-ITX  B) ATX  C) Extended ATX  D) Micro-ATX
-- **Answer: A.**
-
-**Q3 (Medium).** In the older two-chip design, USB and SATA were handled by the:
-- A) ALU  B) SMPS  C) southbridge  D) northbridge
-- **Answer: C.**
-
-**Q4 (Medium).** PCIe differs from PCI mainly because it uses:
-- A) wireless links  B) serial point-to-point lanes  C) a shared parallel bus  D) optical fibre
-- **Answer: B.**
-
-**Q5 (Medium).** Where is the CPU installed?
-- A) Socket  B) SATA port  C) DIMM slot  D) PCI slot
-- **Answer: A.**
-
-**Q6 (Hard).** A jumper on a motherboard is used to:
-- A) convert AC to DC  B) store the BIOS  C) cool the chipset  D) set a hardware option by closing pins
-- **Answer: D.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'network-hardware', 'Network hardware: exam notes', $n$## Concept explanation
-**Network hardware** lets computers share data and the Internet.
-
-```
- PC (NIC) - switch - router - modem/ONT - ISP
-              |
-         access point ~~ phone
-```
-
-## Important definitions
-- **NIC**: network interface card with a MAC address.
-- **Modem**: modulator-demodulator.
-- **Access point**: gives Wi-Fi access to a wired LAN.
-- **Patch panel**: fixed termination point for cables.
-
-## Important facts for the exam
-| Device | Job |
-| --- | --- |
-| Hub | Repeats to all ports |
-| Switch | Forwards by MAC address |
-| Router | Forwards by IP address |
-| Repeater | Regenerates signals |
-| Modem | Converts signals for the line |
-
-- A MAC address is **48 bits**, written as 12 hex digits.
-- UTP segments: up to **100 m**.
-
-## Comparisons and differences
-| Managed switch | Unmanaged switch |
-| --- | --- |
-| Can be configured | Plug and play |
-
-| 2.4 GHz Wi-Fi | 5 GHz Wi-Fi |
-| --- | --- |
-| Longer range | Faster, shorter range |
-
-## Practical example
-A far room has weak Wi-Fi. Add an access point there, connected to the switch by cable.
-
-## Important exam points
-- Link lights on a port show a physical connection.
-- **PoE** powers devices such as cameras through the network cable.
-- A home 'Wi-Fi router' often combines router, switch and access point.
-
-## Commonly confused
-- **Access point vs router**: wireless bridge versus network-to-network forwarding.
-- **MAC vs IP**: hardware address versus logical address.
-
-## Quick revision
-1. Switch uses MAC, router uses IP.
-2. MAC is 48 bits.
-3. UTP limit 100 m.
-4. PoE sends power on the cable.
-5. 5 GHz is faster, 2.4 GHz reaches farther.
-
-## More exam facts
-| Device | OSI layer | Sends data by |
+## 3. Form factors
+| Form factor | Size | Use |
 | --- | --- | --- |
-| Hub / repeater | 1 Physical | to all ports |
-| Switch / bridge | 2 Data link | MAC address |
-| Router | 3 Network | IP address |
-| Gateway | many layers | translating protocols |
+| **ATX** | 12 × 9.6 inches (305 × 244 mm) | Standard desktops; up to 7 slots |
+| **Micro-ATX (mATX)** | 9.6 × 9.6 inches | Smaller desktops; up to 4 slots |
+| **Mini-ITX** | 6.7 × 6.7 inches | Very small PCs; 1 slot |
+| E-ATX | Larger than ATX | Workstations |
+| AT | Old | Replaced by ATX (Intel, **1995**) |
 
-- **UTP** cable: up to **100 m** per run. Cat5e: 1 Gbps; Cat6: 1 Gbps (10 Gbps short runs).
-- **Straight-through** (same standard both ends): PC to switch. **Crossover** (T568A one end, T568B other): PC to PC (older devices).
-- Fibre: **single-mode** for long distance, **multimode** for short. Connectors SC, LC, ST.
-- **BNC** for coaxial. **Access point** joins Wi-Fi devices to a wired LAN.
-- MAC address: 48 bits, 12 hex digits.
+- **ATX** = **Advanced Technology eXtended**. It brought **soft power-off** (the OS can switch off the PC) and the back I/O panel.
 
-## Practice questions
-**Q1 (Easy).** A MAC address is how many bits long?
-- A) 48  B) 128  C) 32  D) 64
-- **Answer: A.**
+## 4. Makers and choosing a board
+- Makers: **ASUS, Gigabyte, MSI, ASRock, Intel**.
+- The CPU, socket and **chipset must match** (an Intel LGA 1700 CPU needs an LGA 1700 board).
+- The board decides the **RAM type** (DDR4 or DDR5) and **maximum RAM**.
+- **BIOS updates** may be needed for newer CPUs.
 
-**Q2 (Easy).** Which device forwards data using IP addresses?
-- A) Repeater  B) Router  C) Patch panel  D) Hub
+## 5. Asked in past papers
+- No question so far has been only about the motherboard. Questions about its parts (BIOS chip, CMOS battery, slots, ports) come up under those topics.
+
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Northbridge vs southbridge** | Fast devices (RAM, graphics) vs slow devices (USB, SATA) |
+| **LGA vs PGA** | Pins on the board vs pins on the CPU |
+| **ATX vs Micro-ATX** | 12 × 9.6 in, 7 slots vs 9.6 × 9.6 in, 4 slots |
+| **PCIe x16 vs x1** | Graphics card vs small cards |
+| **Chipset vs CPU** | Traffic controller vs processor |
+| **Onboard vs add-on card** | Built in vs fitted in a slot |
+| **Jumper vs header** | Setting pins vs connector pins |
+
+> **Trap:** The motherboard is also called the **system board** or **mainboard**, not the "main memory".
+
+## 7. Memory aids
+- **"North is near the CPU (fast), South serves slow devices."**
+- **"LGA: Lands on the CPU, pins on the board."**
+- **"ATX = Advanced Technology eXtended, 1995."**
+- **"Same colour slots = dual channel."**
+
+## 8. One-minute revision
+1. Motherboard = mainboard = system board (PCB).
+2. CPU socket: LGA (Intel, AM5) or PGA (old AMD).
+3. Chipset: northbridge + southbridge, now PCH.
+4. RAM in DIMM slots; matching colours for dual channel.
+5. PCIe x16 for graphics; M.2 for NVMe SSDs.
+6. SATA ports for drives; 24-pin + 8-pin power.
+7. Front panel: power switch, reset, LEDs.
+8. ATX 12 × 9.6 in; Micro-ATX 9.6 × 9.6; Mini-ITX 6.7 × 6.7.
+9. Clear CMOS jumper resets settings.
+10. CPU, socket and chipset must match.
+
+## 9. Practice questions
+**Q1 (Easy).** The main circuit board of a computer is the:
+- A) Daughterboard  B) Motherboard  C) Keyboard  D) Dashboard
 - **Answer: B.**
 
-**Q3 (Medium).** PoE stands for:
-- A) Packet on Error  B) Port of Entry  C) Protocol of Exchange  D) Power over Ethernet
-- **Answer: D.**
+**Q2 (Easy).** Which slot is used for a graphics card?
+- A) PCIe x16  B) DIMM  C) SATA  D) M.2 only
+- **Answer: A.**
 
-**Q4 (Medium).** Which Wi-Fi band usually reaches farther through walls?
-- A) 6 GHz  B) 2.4 GHz  C) 60 GHz  D) 5 GHz
+**Q3 (Easy).** Which is the standard desktop motherboard form factor?
+- A) ATX  B) PCB  C) BGA  D) DDR
+- **Answer: A.**
+
+**Q4 (Medium).** In older boards, which chip handled fast links to RAM and graphics?
+- A) Southbridge  B) Northbridge  C) BIOS  D) VRM
 - **Answer: B.**
 
-**Q5 (Medium).** Which device is used to add wireless access to a wired LAN?
-- A) Crimper  B) Repeater for UTP  C) Access point  D) UPS
-- **Answer: C.**
+**Q5 (Medium).** Which socket type has the pins on the motherboard?
+- A) PGA  B) LGA  C) ZIF  D) DIP
+- **Answer: B.**
 
-**Q6 (Hard).** The first 24 bits of a MAC address usually identify the:
-- A) manufacturer  B) port number  C) network number  D) user account
-- **Answer: A.**
+**Q6 (Medium).** What are the dimensions of a Micro-ATX board?
+- A) 12 × 9.6 in  B) 9.6 × 9.6 in  C) 6.7 × 6.7 in  D) 13 × 12 in
+- **Answer: B.**
+
+**Q7 (Medium).** Where do the power switch and reset switch wires from the case connect?
+- A) SATA port  B) Front panel header  C) PCIe slot  D) Fan header
+- **Answer: B.**
+
+**Q8 (Medium).** A sound card built into the motherboard is called:
+- A) Add-on  B) Onboard  C) External  D) Plug-in
+- **Answer: B.**
+
+**Q9 (Hard).** RAM sticks in matching-colour slots run in:
+- A) Single channel  B) Dual channel  C) Parity mode  D) ECC mode
+- **Answer: B.**
+
+**Q10 (Hard).** Which part gives steady power to the CPU on the motherboard?
+- A) PCH  B) VRM  C) RTC  D) BIOS
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- IEEE standards: https://standards.ieee.org/$n$),
-    ('computer-hardware', 'output-devices', 'Output devices: exam notes', $n$## Concept explanation
-**Output devices** present results to people.
+- Intel ATX specification: https://www.intel.com/content/www/us/en/content-details/336521/atx-version-3-multi-rail-desktop-platform-power-supply-design-guide.html
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'network-hardware', 'Network hardware: exam notes', $n$> **Exam focus:** This topic gives **under 1 of the 100 questions** on its own; the networking subject covers devices in more depth. Learn **NIC and MAC address**, **cable types and categories**, **RJ-45 crimping (T-568A/B)**, **straight vs crossover cables** and **cable testers**.
+
+## 1. Understand the topic
+**Network hardware** is the physical equipment that joins computers: cards, cables, connectors and boxes such as switches and routers.
 
 ```
- Soft copy: monitor, projector, speaker
- Hard copy: printer, plotter
+ PC (NIC) ──Cat 6 cable (RJ-45)──▶ Switch ──▶ Router ──▶ Modem / ONT ──▶ ISP (internet)
+                                       ▲
+                     Laptop ── Wi-Fi ── Access point
 ```
 
-## Important definitions
-- **Resolution**: number of pixels, for example 1920 x 1080.
-- **Pixel**: smallest picture element.
-- **Refresh rate**: screen updates per second (Hz).
-- **PPM**: printer speed in pages per minute.
+## 2. NIC and MAC address
+- **NIC** = **Network Interface Card** (network adapter, LAN card). Most motherboards have one **onboard** with an **RJ-45** port; Wi-Fi adapters are wireless NICs.
+- Every NIC has a **MAC address** (Media Access Control): a **48-bit** (6-byte) hardware address written in **hexadecimal**, such as `3C-52-82-1A-7F-09`. The first half identifies the maker (OUI).
+- See it in Windows with **`ipconfig /all`** (Physical Address) or `getmac`.
+- **IP address** = logical address (can change); **MAC** = physical address (burned in).
+- Link lights on the port: green = link, blinking = activity.
 
-## Important facts for the exam
-| Printer | Method |
+## 3. Cables
+| Cable | Fact |
 | --- | --- |
-| Dot matrix | Pins strike a ribbon |
-| Inkjet | Sprays ink drops |
-| Laser | Toner on a drum, fixed by heat |
-| Thermal | Heat on special paper |
+| **Twisted pair (UTP)** | 4 pairs (8 wires) twisted to cut interference; **100 m** maximum per run; RJ-45 |
+| STP | Shielded twisted pair for noisy places |
+| **Coaxial** | Copper core with a shield; cable TV; **BNC** or F connector |
+| **Optical fibre** | Light through glass; fastest, longest, immune to electrical noise; **single-mode** (long distance, laser) and **multi-mode** (short, LED) |
 
-- **dpi** measures print quality.
-- Colour printers use **CMYK**; screens use **RGB**.
-
-## Comparisons and differences
-| Impact | Non-impact |
+**Twisted pair categories**
+| Category | Speed |
 | --- | --- |
-| Dot matrix, line printer | Inkjet, laser, thermal |
-| Noisy, can make carbon copies | Quiet |
+| Cat 5 | 100 Mbps |
+| **Cat 5e** | **1 Gbps** |
+| **Cat 6** | 1 Gbps (10 Gbps up to about 55 m) |
+| Cat 6a | 10 Gbps up to 100 m |
+| Cat 7 / Cat 8 | 10 Gbps / 25-40 Gbps (short data-centre links) |
 
-| LCD | OLED |
+## 4. Crimping an RJ-45 cable
+**Colour order T-568B** (pins 1 to 8): **white-orange, orange, white-green, blue, white-blue, green, white-brown, brown**.
+**T-568A**: white-green, green, white-orange, blue, white-blue, orange, white-brown, brown (orange and green pairs swap).
+
+| Cable | Ends | Joins |
+| --- | --- | --- |
+| **Straight-through** | **Same** standard on both ends (B-B) | **Different devices**: PC to switch, switch to router |
+| **Crossover** | **A on one end, B on the other** | **Same devices**: PC to PC, switch to switch |
+| Rollover (console) | Order reversed | PC to a router's console port |
+
+- Modern ports with **Auto-MDIX** work with either cable.
+- Tools: **crimping tool**, **wire stripper**, **punch-down tool** (for patch panels and wall jacks), **LAN cable tester** (lights 1-8 on both ends).
+
+## 5. Network devices (quick table)
+| Device | Layer | Job |
+| --- | --- | --- |
+| **Hub** | 1 (physical) | Sends data to **every** port |
+| **Repeater** | 1 | Boosts the signal over distance |
+| **Switch** | 2 (data link) | Sends data only to the right port using **MAC addresses** |
+| **Bridge** | 2 | Joins two LAN segments |
+| **Router** | 3 (network) | Joins **different networks**, uses **IP addresses** |
+| **Modem** | | Modulates and demodulates: digital ↔ analog (phone/cable lines) |
+| **ONT / ONU** | | Fibre modem for FTTH broadband |
+| **Access point** | 2 | Gives Wi-Fi to a wired network |
+| **Gateway** | Up to 7 | Joins networks with **different protocols** |
+| **Firewall** | | Allows or blocks traffic by rules |
+| **Patch panel** | | Neat termination point for many cables in a rack |
+
+- **PoE** (Power over Ethernet) sends power through the LAN cable to cameras and access points.
+
+## 6. Asked in past papers
+- No hardware-only question so far; device questions appear in the networking subject.
+
+## 7. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Needs backlight | Pixels emit light |
+| **MAC vs IP address** | Physical, 48-bit, fixed vs logical, can change |
+| **Straight vs crossover** | Different devices vs same devices |
+| **T-568A vs T-568B** | Green pair first vs orange pair first |
+| **Hub vs switch** | Everyone gets the data vs only the right port |
+| **Switch vs router** | MAC, one network vs IP, between networks |
+| **Single-mode vs multi-mode fibre** | Long distance, laser vs short, LED |
+| **Crimper vs punch-down tool** | RJ-45 plugs vs patch panels and keystone jacks |
+| **Cat 5e vs Cat 6a** | 1 Gbps vs 10 Gbps at 100 m |
 
-## Practical example
-A shop bill needs a carbon copy: use a **dot matrix** printer. A card receipt comes from a **thermal** printer.
+> **Trap:** A twisted-pair Ethernet run must be **100 metres or less**. Longer runs need a switch in between, or fibre.
 
-## Important exam points
-- A **plotter** draws large maps and engineering drawings.
-- Screen size is measured **diagonally**.
-- A **touch screen** is both input and output.
+## 8. Memory aids
+- **"B is for Brown at the end, Orange at the start: WO-O-WG-B-WB-G-WBr-Br."**
+- **"Same devices cross, different devices go straight."**
+- **"Hub shouts, switch whispers, router directs."**
+- **"MAC is 48 bits, written in hex."**
 
-## Commonly confused
-- **Soft vs hard copy**: screen versus paper.
-- **ppm vs dpi**: speed versus detail.
+## 9. One-minute revision
+1. NIC connects a PC to a network.
+2. MAC address: 48-bit, hex, physical; ipconfig /all shows it.
+3. UTP: 4 pairs, 100 m max, RJ-45.
+4. Cat 5e 1 Gbps; Cat 6a 10 Gbps.
+5. Fibre: fastest; single-mode long, multi-mode short.
+6. T-568B: WO, O, WG, B, WB, G, WBr, Br.
+7. Straight = different devices; crossover = same devices.
+8. Tools: crimper, stripper, punch-down, cable tester.
+9. Hub layer 1; switch layer 2 (MAC); router layer 3 (IP).
+10. Modem: digital to analog and back.
 
-## Quick revision
-1. Laser uses toner and a drum.
-2. Dot matrix is impact.
-3. CMYK for print, RGB for screens.
-4. Plotter for large drawings.
-5. dpi = quality.
+## 10. Practice questions
+**Q1 (Easy).** What does NIC stand for?
+- A) Network Interface Card  B) New Internet Connection  C) Network Internal Cable  D) Node Interface Chip
+- **Answer: A.**
 
-## More exam facts
+**Q2 (Easy).** Which connector is used on an Ethernet cable?
+- A) RJ-11  B) RJ-45  C) BNC  D) VGA
+- **Answer: B.**
+
+**Q3 (Easy).** How long is a MAC address?
+- A) 32 bits  B) 48 bits  C) 64 bits  D) 128 bits
+- **Answer: B.**
+
+**Q4 (Medium).** Which cable joins a PC directly to another PC (without Auto-MDIX)?
+- A) Straight-through  B) Crossover  C) Rollover  D) Coaxial
+- **Answer: B.**
+
+**Q5 (Medium).** What is the maximum length of one twisted-pair Ethernet run?
+- A) 10 m  B) 50 m  C) 100 m  D) 500 m
+- **Answer: C.**
+
+**Q6 (Medium).** Which tool fixes an RJ-45 plug onto a cable?
+- A) Punch-down tool  B) Crimping tool  C) Soldering iron  D) Multimeter
+- **Answer: B.**
+
+**Q7 (Medium).** Which device forwards data using MAC addresses?
+- A) Hub  B) Switch  C) Repeater  D) Modem
+- **Answer: B.**
+
+**Q8 (Medium).** In T-568B, which colour is pin 1?
+- A) White-green  B) White-orange  C) Blue  D) Brown
+- **Answer: B.**
+
+**Q9 (Hard).** Which fibre type is used for long distances with a laser source?
+- A) Multi-mode  B) Single-mode  C) Coaxial  D) STP
+- **Answer: B.**
+
+**Q10 (Hard).** Which Windows command shows the MAC (physical) address?
+- A) ping  B) ipconfig /all  C) tracert  D) chkdsk
+- **Answer: B.**
+
+## Sources
+- IEEE 802.3 Ethernet standards: https://standards.ieee.org/ieee/802.3/10422/
+- DGT COPA CTS 3.0 (networking module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'output-devices', 'Output devices: exam notes', $n$> **Exam focus:** Output devices give **under 1 of the 100 questions**, but the facts repeat. The papers asked **CRT = Cathode Ray Tube**, **PPI = pixels per inch** and **PostScript** (a page description language for printers). Also learn **impact vs non-impact printers**, **printer speed units** and **display types**.
+
+## 1. Understand the topic
+An **output device** shows or gives the results of processing to the user.
+
+| Kind | Devices |
+| --- | --- |
+| **Soft copy** (on screen, temporary) | Monitor, projector |
+| **Hard copy** (on paper, permanent) | Printer, plotter |
+| Sound | Speakers, headphones |
+| Others | 3-D printer, braille embosser |
+
+## 2. Monitors and displays
+| Type | Full form | Fact |
+| --- | --- | --- |
+| **CRT** | **Cathode Ray Tube** | Old, bulky; an **electron beam** lights **phosphor** dots on the glass |
+| **LCD** | Liquid Crystal Display | Liquid crystals need a **backlight** |
+| **LED** | Light Emitting Diode | LCD with an LED backlight; thin, less power |
+| **OLED** | Organic LED | Each pixel makes its own light; **true black**, no backlight; phones |
+| Plasma | | Old large TVs |
+
+**Display terms**
+| Term | Meaning |
+| --- | --- |
+| **Pixel** | Smallest dot of a picture (picture element) |
+| **Resolution** | Pixels across × down: **HD 1280×720**, **Full HD 1920×1080**, **4K 3840×2160** |
+| **PPI** | **Pixels per inch**: sharpness of a screen |
+| **Refresh rate** | Times the screen redraws per second, in **Hz** (60, 120, 144 Hz) |
+| Response time | How fast a pixel changes colour, in ms |
+| Aspect ratio | Width : height, usually **16:9** |
+| Screen size | Measured **diagonally** in inches |
+| Colour | **RGB** (red, green, blue) for screens |
+| Graphics standards | VGA 640×480; SVGA 800×600; XGA 1024×768 |
+
+## 3. Printers
 | Impact printers | Non-impact printers |
 | --- | --- |
-| Dot-matrix, daisy wheel, line | Laser, inkjet, thermal |
-| Noisy, can print carbon copies | Quiet, better quality |
-| Speed in CPS | Speed in PPM |
+| Strike the paper through a ribbon | No striking: ink, toner or heat |
+| Noisy, cheaper to run, **carbon copies** possible | Quiet, better quality |
+| **Dot matrix**, **daisy wheel**, **line printer** | **Inkjet**, **laser**, **thermal** |
 
-- **Thermal printers**: billing and ATM receipts, no ink.
-- **Plotter**: large drawings and maps.
-- Monitor refresh rate in **Hz**; screen size measured diagonally in inches.
-- **OLED** pixels make their own light (no backlight); LCD needs a backlight.
-- Colour models: screens use **RGB** (additive); printers use **CMYK** (subtractive).
-- Printer resolution in **DPI**; projector brightness in **lumens**.
-
-## Practice questions
-**Q1 (Easy).** Which printer is an impact printer?
-- A) Inkjet  B) Dot matrix  C) Laser  D) Thermal
-- **Answer: B.**
-
-**Q2 (Easy).** Printer speed is commonly given in:
-- A) rpm  B) VA  C) ppm  D) GHz
-- **Answer: C.**
-
-**Q3 (Medium).** The colour model used by colour printers is:
-- A) CMYK  B) RGB only  C) HTML  D) ASCII
-- **Answer: A.**
-
-**Q4 (Medium).** Which display gives each pixel its own light?
-- A) LCD  B) Plotter  C) OLED  D) Dot matrix
-- **Answer: C.**
-
-**Q5 (Medium).** Toner is used in a:
-- A) thermal printer  B) dot matrix printer  C) plotter pen  D) laser printer
-- **Answer: D.**
-
-**Q6 (Hard).** A 1920 x 1080 screen has about how many pixels?
-- A) 20 million  B) 2 million  C) 3000  D) 200 thousand
-- **Answer: B.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'pc-assembly', 'PC assembly: exam notes', $n$## Concept explanation
-Assembling a PC means fitting the parts in a safe order.
-
-```
- 1 CPU  2 cooler  3 RAM   (on the board)
- 4 board into case   5 SMPS   6 drives
- 7 cards   8 cables   9 test
-```
-
-## Important definitions
-- **ESD**: electrostatic discharge that can damage chips.
-- **ZIF socket**: zero insertion force CPU socket with a lever.
-- **Standoff**: spacer under the motherboard.
-- **Thermal paste**: fills gaps between CPU and cooler.
-
-## Important facts for the exam
-| Cable | Connects |
-| --- | --- |
-| 24-pin ATX | SMPS to board |
-| 4 or 8-pin | CPU power |
-| SATA data (7-pin) | Drive to board |
-| SATA power (15-pin) | SMPS to drive |
-| Front panel wires | Switches and LEDs |
-
-- Match the **triangle mark** on the CPU with the socket.
-
-## Comparisons and differences
-| Pin 1 aid | Where |
-| --- | --- |
-| Triangle | CPU and socket |
-| Notch | RAM and slot |
-| Keyed shape | SATA and ATX plugs |
-
-## Practical example
-After assembly there is no display. Recheck the RAM seating, the 8-pin CPU power and the monitor cable.
-
-## Important exam points
-- Unplug power and wear an anti-static strap.
-- Never force a part: check its orientation.
-- The CPU cooler fan goes on the **CPU_FAN** header.
-- After assembly: check BIOS, then install the OS.
-
-## Commonly confused
-- **CPU power vs PCIe power**: similar plugs, not interchangeable.
-- **Case fan header vs CPU_FAN**: the board watches CPU_FAN.
-
-## Quick revision
-1. ESD protection first.
-2. CPU, cooler, RAM, then board into case.
-3. Use standoffs.
-4. 24-pin and CPU power both needed.
-5. Test with POST.
-
-## More exam facts
-**Usual order of assembly**
-1. Ground yourself (wrist strap), switch off and unplug.
-2. Fit CPU, thermal paste, cooler and RAM on the motherboard.
-3. Fit standoffs and I/O shield, then the motherboard in the cabinet.
-4. Fit the SMPS, drives and expansion cards.
-5. Connect 24-pin, CPU 4/8-pin, SATA data and power, front panel and fan cables.
-6. Tie the cables for airflow, close the case.
-7. Power on, enter BIOS/UEFI to check all parts are detected, then install the OS and drivers.
-
-- A SATA drive needs a 7-pin data cable and a 15-pin power cable.
-- The CPU fan goes on the **CPU_FAN** header.
-
-## Practice questions
-**Q1 (Easy).** The lever-operated CPU socket is called:
-- A) SATA  B) AGP  C) ZIF  D) DIMM
-- **Answer: C.**
-
-**Q2 (Easy).** What protects parts from static charge while assembling?
-- A) Anti-static wrist strap  B) Jumper  C) Thermal paste  D) Cable tie
-- **Answer: A.**
-
-**Q3 (Medium).** The SATA data connector has how many pins?
-- A) 40  B) 15  C) 24  D) 7
-- **Answer: D.**
-
-**Q4 (Medium).** The CPU cooler fan should be plugged into:
-- A) F_PANEL  B) the audio header  C) a USB header  D) CPU_FAN
-- **Answer: D.**
-
-**Q5 (Medium).** The triangle mark on a CPU helps to:
-- A) measure heat  B) align it correctly in the socket  C) count its cores  D) show its speed
-- **Answer: B.**
-
-**Q6 (Hard).** Which is normally done first?
-- A) Close the side panel  B) Fit the CPU to the motherboard  C) Connect the printer  D) Install the operating system
-- **Answer: B.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'ports-connectors', 'Ports and connectors: exam notes', $n$## Concept explanation
-A **port** is a socket where a device connects; the **connector** is the plug that fits it.
-
-```
- Rear panel: PS/2 | VGA | HDMI | USB | RJ-45 | Audio
-```
-
-## Important definitions
-- **Serial**: bits sent one after another.
-- **Parallel**: many bits at once.
-- **Hot swappable**: can be plugged in while running (USB).
-
-## Important facts for the exam
-| Port | Pins or speed | Use |
+| Printer | How it works | Speed unit |
 | --- | --- | --- |
-| VGA | 15 pins | Analog video |
-| HDMI | 19 pins | Video and audio |
-| Serial (DB9) | 9 pins | Old devices |
-| Parallel (DB25) | 25 pins | Old printers |
-| RJ-45 | 8 pins | LAN |
-| RJ-11 | telephone | Phone line |
-| SATA III | 6 Gbps | Drives |
+| **Dot matrix** | Pins (9 or 24) strike an inked ribbon | **CPS** (characters per second) |
+| Daisy wheel | A wheel of letter shapes; letter quality, no graphics | CPS |
+| **Line printer** | Prints a whole line at once (drum or chain) | **LPM** (lines per minute) |
+| **Inkjet** | Sprays tiny drops of ink | **PPM** (pages per minute) |
+| **Laser** | **Toner** powder fused by heat onto paper; uses a **drum** | **PPM** |
+| **Thermal** | Heat on special paper | Bills, ATM slips, receipts |
+| **Plotter** | Pens draw lines | Large maps, engineering drawings (CAD) |
+| **3-D printer** | Builds objects layer by layer (additive manufacturing) | |
 
-| USB | Top speed |
+- **Print quality**: **DPI** (dots per inch).
+- **Printer colours**: **CMYK** (Cyan, Magenta, Yellow, Black).
+- **Page description languages**: **PostScript** (Adobe) and **PCL** (Printer Command Language, HP).
+- Printer connections: USB, Wi-Fi, Ethernet; old printers used the **parallel (LPT)** port.
+- A **print spooler** queues print jobs so the computer can keep working.
+
+## 4. Other output devices
+| Device | Fact |
 | --- | --- |
-| 1.1 | 12 Mbps |
-| 2.0 | 480 Mbps |
-| 3.0 (3.2 Gen 1) | 5 Gbps |
-| 3.2 Gen 2 | 10 Gbps |
+| **Projector** | Shows the screen on a wall; brightness in **lumens**; DLP or LCD types |
+| Speakers, headphones | Sound through the **sound card** (green 3.5 mm jack) |
+| Braille embosser | Raised dots for blind readers |
+| Haptic devices | Output by touch or vibration |
 
-## Comparisons and differences
-| HDMI | VGA |
+## 5. Asked in past papers
+- **CRT** stands for **Cathode Ray Tube**.
+- **PostScript** is a language that describes a page to a printer.
+- **PPI** gives the number of pixels in one inch of a screen; **PPM** is pages per minute for printers.
+
+## 6. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Digital | Analog |
-| Video and audio | Video only |
+| **PPI vs DPI vs PPM** | Screen pixels per inch vs print dots per inch vs printer pages per minute |
+| **CPS vs LPM** | Dot matrix speed vs line printer speed |
+| **Impact vs non-impact** | Strikes a ribbon vs ink, toner or heat |
+| **Laser vs inkjet** | Toner and drum vs liquid ink drops |
+| **LCD vs OLED** | Needs a backlight vs pixels make light |
+| **RGB vs CMYK** | Screen colours vs printer colours |
+| **Printer vs plotter** | Pages vs large drawings with pens |
+| **Soft copy vs hard copy** | On screen vs on paper |
 
-| PS/2 purple | PS/2 green |
-| --- | --- |
-| Keyboard | Mouse |
+> **Trap:** An **LED monitor** is really an **LCD** with an LED backlight. **OLED** is the one where each pixel makes its own light.
 
-## Practical example
-A projector shows picture but no sound over VGA. Use an HDMI cable, which carries both.
+## 7. Memory aids
+- **"Dot matrix Dots and strikes; Laser Loves toner."**
+- **"Screens mix RGB light; printers mix CMYK ink."**
+- **"PPI Pixels, DPI Dots, PPM Pages."**
+- **"Plotter Plots plans."**
 
-## Important exam points
-- USB can supply **power** as well as data.
-- **USB-C** is reversible; it is a connector shape, not a speed.
-- **3.5 mm jacks**: pink for microphone, green for speaker.
+## 8. One-minute revision
+1. Soft copy on screen; hard copy on paper.
+2. CRT = Cathode Ray Tube; LCD needs backlight; OLED self-lit.
+3. Resolution: Full HD 1920×1080; 4K 3840×2160.
+4. PPI = pixels per inch; refresh rate in Hz.
+5. Impact: dot matrix, daisy wheel, line; non-impact: inkjet, laser, thermal.
+6. Dot matrix in CPS; line printer in LPM; laser and inkjet in PPM.
+7. Laser uses toner and a drum.
+8. Print quality in DPI; colours CMYK.
+9. PostScript (Adobe) and PCL (HP) describe pages.
+10. Plotter for large drawings; thermal for receipts.
 
-## Commonly confused
-- **USB-C vs USB4**: shape versus standard.
-- **RJ-11 vs RJ-45**: telephone versus network.
-
-## Quick revision
-1. HDMI carries audio and video.
-2. VGA is analog, 15 pins.
-3. USB 2.0 is 480 Mbps.
-4. RJ-45 for LAN.
-5. Purple keyboard, green mouse.
-
-## Asked in past papers
-- **SCSI** (Small Computer System Interface): an older fast connection for server disks, scanners and tape drives. SAS is its modern serial form.
-- **USB** is the port for a pen drive.
-
-## More exam facts
-| USB version | Speed |
-| --- | --- |
-| 1.1 | 12 Mbps |
-| 2.0 | 480 Mbps |
-| 3.0 / 3.2 Gen 1 (blue) | 5 Gbps |
-| 3.1 / 3.2 Gen 2 | 10 Gbps |
-| USB4 / Thunderbolt 4 | 40 Gbps |
-
-| Connector | Use |
-| --- | --- |
-| RJ-45 | Ethernet LAN |
-| RJ-11 | telephone line |
-| DB-9 | serial COM port |
-| DB-25 | old parallel printer port |
-| BNC | coaxial cable |
-| HDMI, DisplayPort | digital video + audio |
-| DVI | digital video only |
-
-- Audio jacks: **green** line out, **pink** mic, **light blue** line in.
-
-## Practice questions
-**Q1 (Easy).** Which carries both digital video and audio?
-- A) HDMI  B) VGA  C) RJ-11  D) PS/2
-- **Answer: A.**
-
-**Q2 (Easy).** The top speed of USB 2.0 is:
-- A) 6 Gbps  B) 480 Mbps  C) 12 Mbps  D) 5 Gbps
+## 9. Practice questions
+**Q1 (Easy).** What does CRT stand for?
+- A) Colour Ray Tube  B) Cathode Ray Tube  C) Central Raster Terminal  D) Crystal Ray Technology
 - **Answer: B.**
 
-**Q3 (Medium).** A VGA connector has how many pins?
-- A) 15  B) 25  C) 9  D) 8
-- **Answer: A.**
-
-**Q4 (Medium).** The pink audio jack is for the:
-- A) network  B) monitor  C) microphone  D) speaker
+**Q2 (Easy).** Which is an impact printer?
+- A) Laser  B) Inkjet  C) Dot matrix  D) Thermal
 - **Answer: C.**
 
-**Q5 (Medium).** Which statement about USB-C is correct?
-- A) It is a video card  B) It always runs at 40 Gbps  C) It is a reversible connector shape  D) It carries power only
-- **Answer: C.**
-
-**Q6 (Hard).** Which sends data one bit after another over a single data path?
-- A) Spooling  B) Parallel transmission  C) Refreshing  D) Serial transmission
-- **Answer: D.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- USB Implementers Forum: https://www.usb.org/$n$),
-    ('computer-hardware', 'power-smps-ups', 'Power supply, SMPS and UPS: exam notes', $n$## Concept explanation
-The **SMPS** converts mains AC (230 V, 50 Hz in India) into low DC voltages. A **UPS** gives battery power when the mains fails.
-
-```
- AC mains -> SMPS -> +3.3 V, +5 V, +12 V DC -> parts
-```
-
-## Important definitions
-- **AC**: alternating current. **DC**: direct current.
-- **Wattage**: power capacity of a supply.
-- **Inverter**: converts DC to AC.
-- **Surge**: sudden rise in voltage.
-
-## Important facts for the exam
-| Wire colour | Output |
-| --- | --- |
-| Orange | +3.3 V |
-| Red | +5 V |
-| Yellow | +12 V |
-| Black | Ground |
-| Purple | +5 V standby |
-| Green | Power-on signal |
-
-- The main ATX connector has **24 pins** (older boards 20).
-
-## Comparisons and differences
-| UPS type | Change to battery |
-| --- | --- |
-| Offline (standby) | Short delay |
-| Line-interactive | Short delay, regulates voltage |
-| Online (double conversion) | No delay |
-
-| UPS | Stabiliser |
-| --- | --- |
-| Backup and protection | Voltage regulation only |
-
-## Practical example
-Lights flicker and the PC restarts. A UPS keeps it running long enough to save work and shut down properly.
-
-## Important exam points
-- An SMPS holds charge in capacitors even after unplugging: **do not open it**.
-- UPS capacity is rated in **VA**.
-- Earthing protects people and equipment.
-
-## Commonly confused
-- **Watt vs VA**: real power versus apparent power.
-- **UPS vs inverter for home**: instant computer backup versus longer household backup.
-
-## Quick revision
-1. SMPS: AC to DC.
-2. Yellow is 12 V, red is 5 V.
-3. Online UPS has no switching delay.
-4. 24-pin main connector.
-5. Never open an SMPS casually.
-
-## More exam facts
-| ATX wire | Voltage / signal |
-| --- | --- |
-| Yellow | +12 V |
-| Red | +5 V |
-| Orange | +3.3 V |
-| Black | Ground |
-| Green | PS_ON (turns the SMPS on) |
-| Purple | +5 V standby |
-| Grey | Power Good |
-
-| UPS type | Transfer time |
-| --- | --- |
-| Offline (standby) | a few ms; switches on a cut |
-| Line-interactive | short; has AVR |
-| Online (double conversion) | zero; always on the inverter |
-
-- UPS capacity is in **VA / kVA**. Power: **P = V x I**.
-- A **surge protector** stops spikes but gives no backup.
-
-## Practice questions
-**Q1 (Easy).** The yellow wire of a PC power supply carries:
-- A) ground  B) +5 V  C) +3.3 V  D) +12 V
-- **Answer: D.**
-
-**Q2 (Easy).** Which gives battery backup during a power cut?
-- A) UPS  B) SMPS  C) Stabiliser  D) Modem
-- **Answer: A.**
-
-**Q3 (Medium).** Which UPS type has no transfer delay?
-- A) Standby  B) Online  C) Offline  D) Surge strip
+**Q3 (Easy).** Which printer uses toner?
+- A) Inkjet  B) Laser  C) Daisy wheel  D) Thermal
 - **Answer: B.**
 
-**Q4 (Medium).** An SMPS mainly converts:
-- A) voice to data  B) DC to AC  C) AC to low-voltage DC  D) digital to analog
-- **Answer: C.**
-
-**Q5 (Medium).** The main ATX power connector on current boards has:
-- A) 24 pins  B) 15 pins  C) 4 pins  D) 40 pins
-- **Answer: A.**
-
-**Q6 (Hard).** UPS capacity is normally stated in:
-- A) dpi  B) GHz  C) rpm  D) VA
-- **Answer: D.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'preventive-maintenance', 'Preventive maintenance: exam notes', $n$## Concept explanation
-**Preventive maintenance** is regular care that stops faults before they happen.
-
-```
- Daily: proper shutdown
- Weekly: scan, updates
- Monthly: clean, check disk space, verify backup
-```
-
-## Important definitions
-- **Backup**: separate copy of data.
-- **Defragmentation**: rearranging file pieces on an HDD.
-- **Disk Cleanup**: removes temporary files.
-- **Antivirus definitions**: data used to recognise malware.
-
-## Important facts for the exam
-| Task | Tool |
-| --- | --- |
-| Remove dust | Soft brush, air blower |
-| Clean screen | Microfibre cloth, mild cleaner |
-| Free space | Disk Cleanup, Storage Sense |
-| Speed up HDD | Defragment |
-| Protect power | UPS, surge protector |
-
-- **3-2-1 backup**: 3 copies, 2 media types, 1 off site.
-
-## Comparisons and differences
-| Full backup | Incremental | Differential |
-| --- | --- | --- |
-| Everything | Changes since the last backup | Changes since the last full backup |
-| Slow to make | Quick to make | In between |
-
-## Practical example
-A lab PC takes backups every day: a full one on Monday and incrementals after. Restoring Thursday needs Monday plus Tuesday, Wednesday and Thursday.
-
-## Important exam points
-- Do not defragment an SSD; Windows uses **TRIM** for it.
-- Clean only with power off and unplugged.
-- Keep the OS and apps updated.
-
-## Commonly confused
-- **Incremental vs differential**: since last backup versus since last full.
-- **Sleep vs shutdown** before cleaning: always shut down and unplug.
-
-## Quick revision
-1. Dust causes heat.
-2. 3-2-1 backup rule.
-3. Defragment HDD only.
-4. Update regularly.
-5. Test that backups restore.
-
-## More exam facts
-| Task | How often (typical) |
-| --- | --- |
-| Antivirus and OS updates | automatic, weekly check |
-| Backup | daily or weekly (3-2-1 rule) |
-| Dust cleaning inside | every 3 to 6 months |
-| Disk check, cleanup | monthly |
-| UPS battery check | every few months |
-
-- Lab: 20 to 25 °C, dry, dust-free, stable power, earthing.
-- Do **not** defragment SSDs; Windows uses **TRIM** for them.
-- Keep a **maintenance log** of repairs and part changes.
-- Clean keyboards with compressed air and a barely damp lint-free cloth, power off.
-
-## Practice questions
-**Q1 (Easy).** In the 3-2-1 rule, the 1 means:
-- A) one hard disk only  B) one password  C) one copy kept off site  D) one backup per year
-- **Answer: C.**
-
-**Q2 (Easy).** Which drive should not be defragmented?
-- A) SSD  B) HDD  C) Both must be  D) Neither exists
-- **Answer: A.**
-
-**Q3 (Medium).** Which backup copies changes since the last full backup?
-- A) Mirror image of RAM  B) Differential  C) Incremental  D) Full
+**Q4 (Medium).** Which unit gives the number of pixels in one inch of a screen?
+- A) PPM  B) PPI  C) CPS  D) Hz
 - **Answer: B.**
 
-**Q4 (Medium).** Which is safest for removing dust inside a cabinet?
-- A) Air blower with power off  B) Water spray  C) Wet cloth  D) Metal brush while on
-- **Answer: A.**
+**Q5 (Medium).** Which language describes a page to a printer?
+- A) HTML  B) PostScript  C) SQL  D) COBOL
+- **Answer: B.**
 
-**Q5 (Medium).** Which backup type is usually quickest to make?
-- A) Differential on the first day only  B) Full  C) System image  D) Incremental
-- **Answer: D.**
+**Q6 (Medium).** The speed of a dot matrix printer is measured in:
+- A) PPM  B) CPS  C) DPI  D) rpm
+- **Answer: B.**
 
-**Q6 (Hard).** Full backup Sunday, differential daily. To restore Wednesday you need:
-- A) only Sunday full  B) Sunday full and Wednesday differential  C) all four backups  D) only Wednesday differential
+**Q7 (Medium).** Which device is best for large engineering drawings?
+- A) Inkjet printer  B) Plotter  C) Thermal printer  D) Projector
+- **Answer: B.**
+
+**Q8 (Medium).** Which display does not need a backlight?
+- A) LCD  B) LED-backlit LCD  C) OLED  D) TFT
+- **Answer: C.**
+
+**Q9 (Hard).** What is the resolution of Full HD?
+- A) 1280×720  B) 1920×1080  C) 2560×1440  D) 3840×2160
+- **Answer: B.**
+
+**Q10 (Hard).** Printers mix which colours?
+- A) RGB  B) CMYK  C) HSV  D) YUV
 - **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'safety-first-aid-ewaste', 'Safety, first aid and e-waste: exam notes', $n$## Concept explanation
-Safety protects people first, then equipment. Old electronics must be disposed of properly.
+- Adobe, PostScript language: https://www.adobe.com/products/postscript.html
+- NCERT Computer Science Class 11, Computer System chapter: https://ncert.nic.in/textbook.php
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'pc-assembly', 'PC assembly: exam notes', $n$> **Exam focus:** PC assembly gives **under 1 of the 100 questions**, but it is the core of the COPA practical. Expect **the order of steps**, **anti-static precautions**, **thermal paste**, **standoffs**, **which cable goes where** and **what to check if the PC does not start**.
 
-```
- Fire: raise alarm -> cut power -> right extinguisher -> evacuate
-```
+## 1. Understand the topic
+**Assembling** a PC means fitting the parts into the **cabinet (case)** and connecting them so the computer starts and passes **POST**.
 
-## Important definitions
-- **Earthing**: safe path for fault current.
-- **PPE**: personal protective equipment.
-- **E-waste**: discarded electrical and electronic equipment.
-- **First aid**: immediate help before medical treatment.
+**Parts list:** cabinet, **SMPS**, motherboard, **CPU** and **cooler**, **RAM**, **SSD/HDD**, graphics card (optional), keyboard, mouse, monitor, cables.
 
-## Important facts for the exam
-| Safety sign | Meaning |
+**Before you start**
+- Work on a clean, dry, **non-conductive** table with good light.
+- Switch off and **unplug** mains power.
+- Wear an **anti-static wrist strap** clipped to bare metal of the case (or touch the metal case first).
+- Keep parts in their **anti-static bags** until fitted. Hold boards by the **edges**.
+- Tools: **Phillips (+) screwdriver**, cable ties, thermal paste, torch.
+
+## 2. Assembly steps (usual order)
+1. **Prepare the case**: open the side panels; fit the SMPS (fan facing out or down to a vent).
+2. **Fit the CPU** on the motherboard (outside the case): lift the socket lever, match the **golden triangle** (pin 1) mark, place it gently with **zero force** (**ZIF** socket), close the lever.
+3. **Apply thermal paste** (a pea-sized dot) if the cooler has none, then fit the **cooler/heat sink** and connect its fan to **CPU_FAN**.
+4. **Fit the RAM**: open the clips, match the **notch**, press straight down until both clips click.
+5. **Fit the M.2 SSD** if any (at about 30°, then screw it flat).
+6. **Fit the I/O shield** in the case, then the **standoffs** (brass spacers) where the board's holes are.
+7. **Mount the motherboard** on the standoffs and screw it in.
+8. **Fit drives** (2.5 or 3.5 inch) in their bays; connect **SATA data** to the board and **SATA power** from the SMPS.
+9. **Fit the graphics card** in the PCIe x16 slot; screw the bracket; connect PCIe power if needed.
+10. **Connect power**: **24-pin ATX** to the board, **4/8-pin EPS** to the CPU.
+11. **Front panel**: power switch, reset switch, power LED (+/−), HDD LED, front USB and audio headers (see the board manual).
+12. **Tidy cables** with ties for airflow; close the case.
+13. Connect monitor, keyboard, mouse and power; switch on; enter **BIOS setup** (Del or F2) to check that the CPU, RAM and drives are detected.
+14. Install the **operating system** and then the **drivers** (chipset first, then graphics, sound, LAN).
+
+## 3. Key points
+| Point | Why |
 | --- | --- |
-| Red circle with bar | Prohibition |
-| Yellow triangle | Warning |
-| Blue circle | Mandatory action |
-| Green rectangle | Safe condition, first aid, exit |
+| **Thermal paste** (thermal compound) | Fills tiny gaps between CPU and heat sink so heat flows out |
+| **Standoffs** | Keep the board off the metal case so it does not **short-circuit** |
+| **Anti-static strap** | **ESD** (electrostatic discharge) can kill chips without a visible spark |
+| Notches and keys | RAM, CPU and connectors fit only one way; never force them |
+| Airflow | Front fans pull cool air in; rear and top fans push hot air out |
+| Monitor cable | Plug into the **graphics card** if one is fitted, not the board's port |
 
-- Extinguisher use: **PASS** (pull, aim, squeeze, sweep).
-- India's **E-Waste (Management) Rules, 2022** took effect on 1 April 2023.
-
-## Comparisons and differences
-| Fire | Suitable extinguisher |
+## 4. First-start problems
+| Symptom | Check |
 | --- | --- |
-| Electrical equipment | CO2 or dry powder |
-| Paper, wood | Water |
+| Nothing happens | Mains switch, SMPS switch on the back, **front panel power switch wires** |
+| Fans spin, no display | RAM seated? Monitor cable on the right port? CPU power (8-pin) connected? |
+| Continuous long beeps | **RAM** not seated |
+| CPU overheats and shuts down | Cooler not tight, no thermal paste, fan not connected |
+| Drive not detected | SATA data and power cables, BIOS settings |
+| Restarts again and again | Short circuit (missing standoff), weak SMPS, overheating |
 
-| Reduce | Reuse | Recycle |
-| --- | --- | --- |
-| Buy less | Use again | Recover material |
+## 5. Asked in past papers
+- No question so far has been only about assembly. Questions on anti-static straps, SMPS and BIOS come up under those topics.
 
-## Practical example
-A classmate is getting a shock. Switch off the supply first. If you cannot, pull them away with a dry non-conducting object. Then call for help.
-
-## Important exam points
-- Never use water on an electrical fire.
-- Keep exits and cables clear.
-- Give e-waste to **authorised** recyclers; do not burn it.
-- Sit with the screen at or slightly below eye level and take breaks.
-
-## Commonly confused
-- **Warning vs prohibition sign**: yellow triangle versus red circle.
-- **CO2 vs water**: electrical versus ordinary fire.
-
-## Quick revision
-1. CO2 for electrical fires.
-2. Cut power before touching a shock victim.
-3. Blue circle: must do.
-4. PASS for extinguishers.
-5. E-waste to authorised recyclers.
-
-## More exam facts
-| Fire class | Burning material | Extinguisher |
-| --- | --- | --- |
-| A | wood, paper, cloth | water, foam |
-| B | oil, petrol | foam, CO2, dry powder |
-| C | gases | dry powder |
-| D | metals | special dry powder |
-| E | electrical | CO2, dry powder, never water |
-
-| Sign | Meaning |
+## 6. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Red circle with bar | prohibition |
-| Yellow triangle | warning |
-| Blue circle | mandatory |
-| Green | safe condition, first aid |
+| **Thermal paste vs heat sink** | Fills gaps vs carries heat away |
+| **Standoff vs screw** | Spacer under the board vs fixes the board |
+| **24-pin vs 8-pin** | Motherboard vs CPU power |
+| **SATA data vs SATA power** | 7-pin to the board vs 15-pin from the SMPS |
+| **CPU_FAN vs case fan header** | CPU cooler (checked at start) vs cabinet fans |
+| **Chipset driver vs graphics driver** | Install first vs after |
 
-- Electric shock: switch off the power first.
-- Minor burn: cool running water 10 to 20 minutes.
-- India: **E-Waste (Management) Rules** with **Extended Producer Responsibility (EPR)**.
+> **Trap:** Install the CPU, cooler and RAM on the motherboard **before** putting it into the case. It is easier and safer.
 
-## Practice questions
-**Q1 (Easy).** A yellow triangular sign indicates:
-- A) prohibition  B) mandatory action  C) safe exit  D) warning
-- **Answer: D.**
+## 7. Memory aids
+- **"Triangle to triangle"** for the CPU.
+- **"Pea of paste, not a plate."**
+- **"Standoffs stand the board off the metal."**
+- **"Strap first, touch later."**
 
-**Q2 (Easy).** Which extinguisher suits an electrical fire?
-- A) Foam with water jet  B) Water  C) CO2  D) Wet cloth soaked in water
-- **Answer: C.**
+## 8. One-minute revision
+1. Unplug, work on a dry table, wear an anti-static strap.
+2. CPU: match the triangle; ZIF socket, no force.
+3. Pea-sized thermal paste; cooler fan to CPU_FAN.
+4. RAM: match the notch; clips click.
+5. Standoffs stop short circuits.
+6. 24-pin to board; 8-pin to CPU; SATA data + power to drives.
+7. Front panel: power, reset, LEDs.
+8. Check detection in BIOS; then OS; then drivers (chipset first).
+9. Long beeps usually = RAM.
+10. Monitor cable to the graphics card if fitted.
 
-**Q3 (Medium).** In PASS, the first S stands for:
-- A) squeeze  B) spray water  C) stop  D) shout
-- **Answer: A.**
-
-**Q4 (Medium).** A blue circular sign means:
-- A) the action is banned  B) first aid post  C) danger of fire  D) you must do the action
-- **Answer: D.**
-
-**Q5 (Medium).** First step for a person still touching a live wire:
-- A) hold them with bare hands  B) switch off the supply  C) give them food  D) pour water
+## 9. Practice questions
+**Q1 (Easy).** Why is an anti-static wrist strap worn during assembly?
+- A) To keep hands clean  B) To protect parts from static electricity  C) To hold screws  D) To measure voltage
 - **Answer: B.**
 
-**Q6 (Hard).** The E-Waste (Management) Rules, 2022 came into force on:
-- A) 1 April 2023  B) 26 January 1950  C) 17 October 2000  D) 1 January 2000
+**Q2 (Easy).** What is applied between the CPU and the heat sink?
+- A) Glue  B) Thermal paste  C) Oil  D) Tape
+- **Answer: B.**
+
+**Q3 (Easy).** Which tool is most used in PC assembly?
+- A) Hammer  B) Phillips screwdriver  C) Soldering iron  D) Spanner
+- **Answer: B.**
+
+**Q4 (Medium).** What do standoffs do?
+- A) Cool the CPU  B) Keep the motherboard from touching the metal case  C) Hold the RAM  D) Connect the SMPS
+- **Answer: B.**
+
+**Q5 (Medium).** How is the CPU lined up in its socket?
+- A) By colour  B) By the triangle (pin 1) mark  C) By size only  D) Any way
+- **Answer: B.**
+
+**Q6 (Medium).** Which connector powers the CPU?
+- A) 24-pin ATX  B) 4/8-pin EPS  C) SATA power  D) Molex
+- **Answer: B.**
+
+**Q7 (Medium).** After assembly, where do you first check that RAM and drives are detected?
+- A) Word  B) BIOS/UEFI setup  C) Control Panel  D) Browser
+- **Answer: B.**
+
+**Q8 (Medium).** A new PC gives continuous long beeps. What should be checked first?
+- A) Mouse  B) RAM  C) Speaker  D) Printer
+- **Answer: B.**
+
+**Q9 (Hard).** Which driver is usually installed first after the OS?
+- A) Printer  B) Chipset  C) Graphics  D) Webcam
+- **Answer: B.**
+
+**Q10 (Hard).** The monitor shows nothing although a graphics card is fitted and fans spin. What is a likely cause?
+- A) The monitor cable is in the motherboard's video port  B) The keyboard is unplugged  C) The DVD drive is empty  D) The mouse is wireless
 - **Answer: A.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- E-waste rules, Central Pollution Control Board: https://cpcb.nic.in/$n$),
-    ('computer-hardware', 'storage-devices', 'Storage devices: exam notes', $n$## Concept explanation
-**Secondary storage** keeps data when power is off.
+- Intel, how to build a PC: https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html
+- DGT COPA CTS 3.0 (computer hardware module and practicals): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'ports-connectors', 'Ports and connectors: exam notes', $n$> **Exam focus:** Ports give **under 1 of the 100 questions**. The papers asked **which port takes a pen drive (USB)**. Learn **what each port connects**, **USB versions and speeds**, **video ports** and **the network jack (RJ-45)**.
 
-```
- Magnetic : HDD, tape
- Optical  : CD, DVD, Blu-ray
- Flash    : SSD, pen drive, memory card
-```
+## 1. Understand the topic
+A **port** is a socket on the computer where a device's cable plugs in. A **connector** is the plug on the cable.
 
-## Important definitions
-- **Platter**: magnetic disk inside an HDD.
-- **Track and sector**: circle on a disk and its segments.
-- **Partition**: a division of a drive.
-- **Formatting**: preparing a drive with a file system.
+- **Serial** ports send bits one after another; **parallel** ports send several bits at once. Modern fast ports (USB, SATA, PCIe) are all serial.
+- **Male** connectors have pins; **female** connectors have holes.
+- **Hot-swappable** (hot-pluggable) ports can be plugged in while the computer is on: USB, HDMI, SATA (with support).
 
-## Important facts for the exam
-| Media | Typical capacity |
-| --- | --- |
-| Floppy 3.5 inch | 1.44 MB |
-| CD | 700 MB |
-| DVD single layer | 4.7 GB |
-| DVD dual layer | 8.5 GB |
-| Blu-ray single layer | 25 GB |
+## 2. USB
+**USB** = **Universal Serial Bus** (1996). One port type for pen drives, keyboards, mice, printers, phones and more; it also gives power.
 
-- HDD speeds: 5400 or 7200 rpm.
-- SATA III: 6 Gbps. **NVMe** SSDs use PCIe and are faster.
-
-## Comparisons and differences
-| HDD | SSD |
-| --- | --- |
-| Moving parts | No moving parts |
-| Cheaper per GB | Faster |
-| Benefits from defragmentation | Do not defragment |
-
-| RAID 0 | RAID 1 | RAID 5 |
+| Version | Speed | Common name |
 | --- | --- | --- |
-| Striping, no safety | Mirroring | Striping with parity |
+| USB 1.1 | 12 Mbps | Full speed |
+| **USB 2.0** | **480 Mbps** | High speed (black inside) |
+| **USB 3.0** (3.2 Gen 1) | **5 Gbps** | SuperSpeed (**blue** inside) |
+| USB 3.2 Gen 2 | 10 Gbps | |
+| USB4 | 40 Gbps (USB4 v2: 80) | Uses the Type-C connector |
 
-## Practical example
-A 1 TB drive shows about 931 GB in Windows: the maker counts 1 TB as 1,000,000,000,000 bytes, Windows divides by 1024.
-
-## Important exam points
-- **Seek time**: moving the head to a track.
-- **Latency**: waiting for the sector to rotate under the head.
-- RAID 5 needs at least 3 disks; RAID 0 and 1 need at least 2.
-- **GPT** supports larger disks than **MBR** (about 2 TB limit).
-
-## Commonly confused
-- **Partition vs format**: divide versus prepare.
-- **CD-R vs CD-RW**: write once versus rewritable.
-
-## Quick revision
-1. DVD 4.7 GB, CD 700 MB.
-2. SSD has no moving parts.
-3. RAID 1 mirrors.
-4. MBR limit about 2 TB.
-5. NVMe runs over PCIe.
-
-## More exam facts
-| Medium | Typical capacity |
+| Connector | Fact |
 | --- | --- |
-| Floppy disk (3.5 inch) | 1.44 MB |
-| CD | 700 MB |
-| DVD (single layer) | 4.7 GB |
-| Blu-ray (single layer) | 25 GB |
+| **Type-A** | Flat rectangle on computers |
+| Type-B | Square-ish; printers |
+| Micro-USB | Older phones |
+| **Type-C** | Small, **reversible**; phones and laptops; carries data, video and power (USB Power Delivery) |
 
-| RAID | Method | Disks (min) |
+- One USB host controller can support up to **127 devices** (with hubs).
+- **Thunderbolt** (Intel and Apple) uses the Type-C shape at 40 Gbps or more.
+
+## 3. Video and audio ports
+| Port | Carries | Note |
 | --- | --- | --- |
-| 0 | striping, no safety | 2 |
-| 1 | mirroring | 2 |
-| 5 | striping + parity | 3 |
-| 10 | mirror + stripe | 4 |
+| **VGA** | **Analog video** | Blue, **15-pin** D-sub (3 rows); older monitors and projectors |
+| **DVI** | Digital (and sometimes analog) video | White; no audio |
+| **HDMI** | **Digital video + audio** | TVs, monitors, projectors |
+| **DisplayPort** | Digital video + audio | Monitors; high refresh rates |
+| **Audio 3.5 mm jacks** | Sound | **Green = speakers/headphones out**, **pink = microphone**, **blue = line in** |
+| S/PDIF | Digital audio | Optical (Toslink) or coaxial |
 
-- Magnetic: HDD, tape. Optical: CD, DVD, Blu-ray. Flash: pen drive, SSD, memory card.
-- **NVMe** SSDs use PCIe and are much faster than SATA SSDs.
-- HDD speed is in **RPM** (5400, 7200). **Partitioning** creates sections; **formatting** creates the file system.
+## 4. Network, storage and old ports
+| Port | Connects | Note |
+| --- | --- | --- |
+| **RJ-45** | **Ethernet network cable** | 8 pins; LAN |
+| **RJ-11** | **Telephone line**, DSL modem | 4 or 6 pins; smaller than RJ-45 |
+| **SATA** | Hard disks, SSDs, DVD drives | 7-pin data; 15-pin power |
+| eSATA | External SATA drives | |
+| **PS/2** | Old keyboard (**purple**) and mouse (**green**) | 6-pin round |
+| **Serial (COM)** | Old modems, devices | 9-pin male **DB-9** |
+| **Parallel (LPT)** | Old printers | 25-pin female **DB-25** |
+| Firewire (IEEE 1394) | Old video cameras | Apple |
+| Card reader slot | SD cards | |
 
-## Practice questions
-**Q1 (Easy).** A single-layer Blu-ray disc holds about:
-- A) 700 MB  B) 25 GB  C) 1 TB  D) 4.7 GB
+**Inside the PC (expansion slots)**
+- **PCIe** (PCI Express) slots: x1, x4, **x16 (graphics cards)**.
+- **M.2** slot for NVMe SSDs and Wi-Fi cards.
+- Older: PCI, **AGP** (old graphics), ISA.
+
+## 5. Wireless connections
+| Type | Range and use |
+| --- | --- |
+| **Bluetooth** | About 10 m; earphones, mice; a **PAN** |
+| **Wi-Fi** | Wireless LAN (IEEE 802.11) |
+| **NFC** | A few cm; tap-to-pay |
+| **IrDA** (infrared) | Line of sight; old remotes and phones |
+
+## 6. Asked in past papers
+- A pen drive goes into the **USB** port. (VGA is for a monitor; RJ-45 is for a network cable.)
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **VGA vs HDMI** | Analog video only vs digital video and audio |
+| **RJ-45 vs RJ-11** | Network (8 pins) vs telephone (4 or 6 pins) |
+| **USB 2.0 vs 3.0** | 480 Mbps, black vs 5 Gbps, blue |
+| **Type-A vs Type-C** | Flat, one way vs small, reversible |
+| **Serial vs parallel port** | DB-9 male vs DB-25 female |
+| **PS/2 purple vs green** | Keyboard vs mouse |
+| **Green vs pink audio jack** | Speakers out vs microphone in |
+
+> **Trap:** In USB, the **S** stands for **Serial**, not "System" or "Speed": Universal **Serial** Bus.
+
+## 8. Memory aids
+- **"VGA: old, blue, analog."**
+- **"RJ-45 for the LAN, RJ-11 for the phone (11 is smaller)."**
+- **"Pink for the mic (lips), green for the ears."**
+- **"Purple keyboard, green mouse."**
+- **"USB 3 is blue, USB 2 is black."**
+
+## 9. One-minute revision
+1. USB = Universal Serial Bus; hot-swappable; up to 127 devices.
+2. USB 2.0 480 Mbps; 3.0 5 Gbps (blue); USB4 40 Gbps.
+3. Type-C is reversible and carries power and video.
+4. VGA analog 15-pin; HDMI digital video + audio.
+5. RJ-45 Ethernet; RJ-11 telephone.
+6. SATA for drives; PCIe x16 for graphics cards.
+7. PS/2 purple keyboard, green mouse.
+8. Serial DB-9; parallel DB-25 (old printers).
+9. Audio: green out, pink mic, blue line in.
+10. Bluetooth about 10 m; NFC a few cm.
+
+## 10. Practice questions
+**Q1 (Easy).** Into which port is a pen drive inserted?
+- A) VGA  B) USB  C) RJ-45  D) PS/2
 - **Answer: B.**
 
-**Q2 (Easy).** Which drive has no moving parts?
-- A) HDD  B) Floppy drive  C) SSD  D) CD drive
+**Q2 (Easy).** What does USB stand for?
+- A) Universal System Bus  B) Universal Serial Bus  C) Unified Storage Bus  D) Ultra Speed Bus
+- **Answer: B.**
+
+**Q3 (Easy).** Which port carries both digital video and audio to a TV?
+- A) VGA  B) HDMI  C) PS/2  D) RJ-11
+- **Answer: B.**
+
+**Q4 (Medium).** An Ethernet LAN cable uses which connector?
+- A) RJ-11  B) RJ-45  C) DB-9  D) BNC only
+- **Answer: B.**
+
+**Q5 (Medium).** What is the speed of USB 2.0?
+- A) 12 Mbps  B) 480 Mbps  C) 5 Gbps  D) 10 Gbps
+- **Answer: B.**
+
+**Q6 (Medium).** Which USB connector can be plugged in either way up?
+- A) Type-A  B) Type-B  C) Type-C  D) Micro-B
 - **Answer: C.**
 
-**Q3 (Medium).** Time for the required sector to rotate under the head is:
-- A) boot time  B) seek time  C) refresh time  D) latency
-- **Answer: D.**
+**Q7 (Medium).** A pink 3.5 mm jack is for:
+- A) Speakers  B) Microphone  C) Line in  D) Network
+- **Answer: B.**
 
-**Q4 (Medium).** The minimum number of disks for RAID 5 is:
-- A) 2  B) 1  C) 3  D) 5
+**Q8 (Medium).** Which port carries only analog video?
+- A) HDMI  B) DisplayPort  C) VGA  D) USB-C
 - **Answer: C.**
 
-**Q5 (Medium).** NVMe SSDs communicate over:
-- A) PCIe  B) RS-232  C) PS/2  D) VGA
+**Q9 (Hard).** Old parallel printer ports used which connector?
+- A) DB-9  B) DB-25  C) RJ-45  D) DIN-6
+- **Answer: B.**
+
+**Q10 (Hard).** Which slot is used for a modern graphics card?
+- A) PCIe x16  B) PCIe x1  C) ISA  D) SATA
 - **Answer: A.**
 
-**Q6 (Hard).** Which partition scheme is needed for a 4 TB boot disk on a UEFI system?
-- A) NTFS only  B) MBR  C) FAT16  D) GPT
+## Sources
+- USB Implementers Forum: https://www.usb.org/
+- HDMI Licensing Administrator: https://www.hdmi.org/
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'power-smps-ups', 'Power supply, SMPS and UPS: exam notes', $n$> **Exam focus:** Power supply gives **under 1 of the 100 questions**. The papers asked **what the SMPS does (turns AC into DC voltages)**. Learn **SMPS output voltages and wire colours**, **online vs offline UPS**, **VA and watts** and **surge protection**.
+
+## 1. Understand the topic
+Mains power in India is **AC (alternating current) at 230 V, 50 Hz**. Computer chips need low, steady **DC (direct current)**. The **SMPS** inside the cabinet makes that DC; a **UPS** outside keeps power flowing during a cut.
+
+```
+ Mains 230 V AC ─▶ Stabiliser / Surge protector ─▶ UPS ─▶ SMPS ─▶ +12 V, +5 V, +3.3 V DC ─▶ motherboard, drives
+```
+
+## 2. SMPS
+**SMPS** = **Switched Mode Power Supply**. It **converts AC into the DC voltages** a PC needs by switching very fast, so it is **small, light and efficient** compared with an old linear transformer supply.
+
+| Output | Wire colour | Powers |
+| --- | --- | --- |
+| **+12 V** | **Yellow** | CPU (through the 4/8-pin EPS), graphics card, fans, drive motors |
+| **+5 V** | **Red** | USB, older chips, drives |
+| **+3.3 V** | **Orange** | RAM, chipset, M.2 |
+| −12 V | Blue | Old serial ports |
+| Ground | **Black** | Return path |
+| **PS_ON** | **Green** | Turns the SMPS on when shorted to ground |
+| Power Good | Grey | Tells the board power is stable |
+| +5 V standby | Purple | Keeps wake-up features alive when "off" |
+
+**Connectors**
+| Connector | Goes to |
+| --- | --- |
+| **24-pin ATX** | Main motherboard power (older: 20-pin) |
+| **4 or 8-pin EPS / ATX12V** | CPU power |
+| **6 or 8-pin PCIe** (and 12V-2x6 / 12VHPWR) | Graphics card |
+| **SATA power (15-pin)** | SSDs, hard disks, DVD drives |
+| Molex (4-pin) | Old drives and fans |
+
+- Rated in **watts** (450 W, 650 W). **80 PLUS** ratings (Bronze, Silver, Gold, Platinum, Titanium) show efficiency.
+- **Paper-clip test**: joining the **green wire to a black wire** on the 24-pin plug starts an SMPS on the bench to check its fan.
+- The SMPS fan also cools the cabinet. Never open an SMPS: its **capacitors hold a dangerous charge** after unplugging.
+
+## 3. UPS
+**UPS** = **Uninterruptible Power Supply**: gives **battery power during a cut**, so you can save work and shut down safely. Batteries are usually **sealed lead-acid (SMF), 12 V**.
+
+| Type | How it works | Switch-over |
+| --- | --- | --- |
+| **Offline (standby)** | Mains goes straight to the PC; the inverter starts only when power fails | A few milliseconds (**transfer time**) |
+| **Line-interactive** | Like offline, plus **AVR** (automatic voltage regulation) for low or high voltage | Short |
+| **Online (double conversion)** | AC → DC (charges battery) → AC **all the time** | **Zero**: best protection, for servers and hospitals |
+
+- UPS size is in **VA** (volt-amperes); **watts = VA × power factor** (a 600 VA UPS with power factor 0.6 gives about 360 W).
+- **Backup time** depends on battery size and load.
+- An **inverter** is for home backup over longer times; a UPS switches faster.
+
+## 4. Other power devices and problems
+| Device | Job |
+| --- | --- |
+| **Surge protector / spike buster** | Blocks sudden **voltage spikes** (lightning, switching) |
+| **Voltage stabiliser** | Keeps voltage steady during low or high supply |
+| **CVT** (constant voltage transformer) | Steady voltage for sensitive equipment |
+| Earthing | Sends leakage current safely to the ground |
+
+| Problem | Meaning |
+| --- | --- |
+| **Blackout** | Total power loss |
+| **Brownout** (sag) | Voltage drops low for a while |
+| **Spike / surge** | Sudden very high voltage |
+| Noise | Electrical interference on the line |
+
+## 5. Asked in past papers
+- The **SMPS** turns **AC into DC voltages**; a **UPS** gives power during a cut.
+
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **SMPS vs UPS** | AC to DC inside the PC vs backup during a cut, outside |
+| **Online vs offline UPS** | Always on the inverter, zero switch-over vs switches when power fails |
+| **VA vs watts** | Apparent power vs real power (VA × power factor) |
+| **Surge protector vs stabiliser** | Blocks spikes vs evens out low or high voltage |
+| **Blackout vs brownout** | No power vs low voltage |
+| **Yellow vs red wire** | +12 V vs +5 V |
+| **24-pin vs 8-pin EPS** | Motherboard vs CPU |
+
+> **Trap:** The SMPS does **not** store power. If the mains fails, a PC without a UPS shuts down at once.
+
+## 7. Memory aids
+- **"Yellow 12, Red 5, Orange 3.3, Black ground, Green go."**
+- **"Online = always on the battery path; offline = waits for failure."**
+- **"Watts = VA × PF."**
+
+## 8. One-minute revision
+1. India's mains: 230 V AC, 50 Hz.
+2. SMPS = Switched Mode Power Supply: AC to DC.
+3. Outputs +12 V (yellow), +5 V (red), +3.3 V (orange).
+4. 24-pin ATX to motherboard; 8-pin EPS to CPU; SATA power to drives.
+5. Green PS_ON + black ground starts an SMPS.
+6. UPS = Uninterruptible Power Supply.
+7. Online UPS: zero transfer time; offline: short switch-over.
+8. UPS rated in VA; watts = VA × power factor.
+9. Surge protector blocks spikes; stabiliser evens voltage.
+10. Blackout = no power; brownout = low voltage.
+
+## 9. Practice questions
+**Q1 (Easy).** What does the SMPS in a computer do?
+- A) Stores backup power  B) Turns AC into DC voltages  C) Cools the CPU  D) Boosts the internet
+- **Answer: B.**
+
+**Q2 (Easy).** What does UPS stand for?
+- A) Universal Power System  B) Uninterruptible Power Supply  C) Unit Power Switch  D) Ultra Power Source
+- **Answer: B.**
+
+**Q3 (Easy).** Which wire colour carries +12 V in a PC power supply?
+- A) Red  B) Orange  C) Yellow  D) Black
+- **Answer: C.**
+
+**Q4 (Medium).** Which UPS has zero switch-over time?
+- A) Offline  B) Standby  C) Online (double conversion)  D) Line-interactive
+- **Answer: C.**
+
+**Q5 (Medium).** The main motherboard power connector has how many pins?
+- A) 4  B) 8  C) 15  D) 24
 - **Answer: D.**
 
+**Q6 (Medium).** UPS capacity is usually given in:
+- A) Hz  B) VA  C) rpm  D) dB
+- **Answer: B.**
+
+**Q7 (Medium).** A sudden very high voltage on the line is a:
+- A) Brownout  B) Blackout  C) Spike or surge  D) Sag
+- **Answer: C.**
+
+**Q8 (Medium).** Which wire is joined to ground to switch on an SMPS for testing?
+- A) Red  B) Green (PS_ON)  C) Yellow  D) Purple
+- **Answer: B.**
+
+**Q9 (Hard).** A 1000 VA UPS has a power factor of 0.6. About how many watts can it supply?
+- A) 1000 W  B) 600 W  C) 1600 W  D) 400 W
+- **Answer: B.** 1000 × 0.6.
+
+**Q10 (Hard).** Which connector powers a SATA SSD?
+- A) 4-pin Molex  B) 15-pin SATA power  C) 24-pin ATX  D) 6-pin PCIe
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'tools-lab-equipment', 'Tools and lab equipment: exam notes', $n$## Concept explanation
-A technician needs the right tool for each job.
+- Intel ATX power supply design guide: https://www.intel.com/content/www/us/en/content-details/336521/atx-version-3-multi-rail-desktop-platform-power-supply-design-guide.html
+- Bureau of Indian Standards (230 V, 50 Hz supply): https://www.bis.gov.in/
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'preventive-maintenance', 'Preventive maintenance: exam notes', $n$> **Exam focus:** Preventive maintenance gives **under 1 of the 100 questions**. Learn **what preventive maintenance means**, **how to clean each part**, **software upkeep (updates, backups, disk tools)** and **the 3-2-1 backup rule**.
 
-```
- Open: screwdrivers   Cable: stripper, crimper, punch-down
- Test: multimeter, cable tester   Safety: ESD strap
-```
+## 1. Understand the topic
+**Preventive maintenance** is regular care done **before** a fault happens, so that the computer lasts longer, runs faster and loses no data. **Corrective (breakdown) maintenance** is repair **after** a fault.
 
-## Important definitions
-- **Multimeter**: measures voltage, current and resistance.
-- **Crimper**: fixes a connector onto a cable.
-- **Punch-down tool**: seats wires in a patch panel or I/O box.
-- **Loopback plug**: sends a port's output back to its input for testing.
-
-## Important facts for the exam
-| Tool | Use |
+| Preventive | Corrective |
 | --- | --- |
-| Phillips screwdriver | Cross-head screws |
-| Wire stripper | Removes insulation |
-| RJ-45 crimper | Makes patch cords |
+| Planned, on a schedule | After a failure |
+| Cleaning, updates, backups, checks | Replacing failed parts, recovering data |
+| Less downtime and cost | More downtime and cost |
+
+**Enemies of a computer:** **dust**, **heat**, moisture, **power problems** (spikes, cuts), **static**, **malware**, rough handling.
+
+## 2. Hardware care
+| Part | How to clean or care |
+| --- | --- |
+| Inside the cabinet | **Compressed air** or a blower; hold fans still while blowing; do it with power **unplugged** |
+| CPU cooler | Clean dust from fins; replace **thermal paste** every few years or if temperatures rise |
+| Keyboard | Turn over and tap; compressed air; wipe keys with **isopropyl alcohol (IPA)** |
+| Mouse | Wipe the sensor and feet |
+| **Monitor screen** | **Lint-free (microfibre) cloth**, slightly damp; **never spray liquid directly** on the screen; no ammonia cleaners |
+| Contacts (RAM, cards) | Clean gold contacts with IPA or a pencil eraser |
+| Optical drive | Lens-cleaning disc |
+| Printer | Clean heads (inkjet tool), remove paper dust, use proper paper |
+| Cables | Check for cuts, loose plugs; tidy for airflow |
+
+- Use **isopropyl alcohol**, not water or household cleaners, on electronics.
+- Do not use a household **vacuum cleaner** inside a PC: it builds up static.
+- Keep the PC off the floor, in a **cool, dry, dust-free** place with space around vents.
+- Use a **UPS**, **surge protector** and proper **earthing**.
+
+## 3. Software care
+| Task | Tool (Windows) |
+| --- | --- |
+| **OS and driver updates** | Windows Update, Device Manager |
+| **Antivirus updates and scans** | Windows Security (Defender) |
+| Free disk space | **Disk Cleanup**, Storage Sense |
+| **Defragment** an HDD (not SSD) | **Optimize Drives** (defrag) |
+| Check disk errors | **chkdsk** (`chkdsk C: /f`), Error checking |
+| Repair system files | **sfc /scannow** |
+| Remove unused programs and start-up items | Settings → Apps; **Task Manager → Startup** |
+| Restore points | **System Restore** |
+| **Backups** | File History, Windows Backup, external drive, cloud |
+
+## 4. Backups
+| Type | Copies |
+| --- | --- |
+| **Full** | Everything, each time (slow, simplest to restore) |
+| **Incremental** | Only what changed since the **last backup of any kind** (fastest; restore needs every piece) |
+| **Differential** | Everything changed since the **last full backup** |
+
+- **3-2-1 rule**: **3 copies** of data, on **2 different media**, with **1 copy off-site** (or in the cloud).
+- Test that backups can actually be restored.
+
+## 5. A simple maintenance schedule
+| How often | Task |
+| --- | --- |
+| Daily | Shut down properly; save work; keep the antivirus on |
+| Weekly | Antivirus scan; empty temporary files; back up work |
+| Monthly | Updates; Disk Cleanup; check disk health |
+| Every 3-6 months | Clean dust inside; check fans and cables |
+| Yearly | Thermal paste check; replace UPS batteries when weak (often 2-3 years) |
+
+Keep a **maintenance log** of what was done and when.
+
+## 6. Asked in past papers
+- No question so far has been only about maintenance.
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Preventive vs corrective** | Before a fault vs after a fault |
+| **Incremental vs differential** | Since the last backup vs since the last full backup |
+| **Disk Cleanup vs defrag** | Deletes junk files vs rearranges file pieces |
+| **chkdsk vs sfc** | Disk errors vs Windows system files |
+| **IPA vs water** | Safe for electronics, dries fast vs can short circuits |
+| **HDD vs SSD upkeep** | Defrag helps vs never defrag (TRIM) |
+
+> **Trap:** **Never spray cleaner directly on a monitor** or inside a PC. Spray the cloth, and only with power off.
+
+## 8. Memory aids
+- **"Prevent, don't repair."**
+- **"3-2-1: three copies, two media, one away."**
+- **"Dust, heat, water: the three enemies."**
+- **"Incremental = since last any; Differential = since last full."**
+
+## 9. One-minute revision
+1. Preventive = before faults; corrective = after.
+2. Enemies: dust, heat, moisture, power problems, static, malware.
+3. Compressed air inside; power unplugged; hold fans.
+4. Screens: microfibre cloth, no direct spray.
+5. Isopropyl alcohol for contacts and keys.
+6. Updates, antivirus, Disk Cleanup, defrag (HDD only).
+7. chkdsk for disk errors; sfc /scannow for system files.
+8. Full, incremental, differential backups.
+9. 3-2-1 backup rule.
+10. Keep a maintenance log.
+
+## 10. Practice questions
+**Q1 (Easy).** Maintenance done before a fault happens is called:
+- A) Corrective  B) Preventive  C) Breakdown  D) Emergency
+- **Answer: B.**
+
+**Q2 (Easy).** What is best for cleaning dust inside a cabinet?
+- A) Wet cloth  B) Compressed air  C) Household vacuum  D) Water spray
+- **Answer: B.**
+
+**Q3 (Easy).** Which liquid is used to clean electronic contacts?
+- A) Water  B) Isopropyl alcohol  C) Petrol  D) Soap solution
+- **Answer: B.**
+
+**Q4 (Medium).** How should a monitor screen be cleaned?
+- A) Spray cleaner directly  B) Microfibre cloth, slightly damp  C) Paper towel and ammonia  D) Sandpaper
+- **Answer: B.**
+
+**Q5 (Medium).** Which Windows command checks a disk for errors?
+- A) ipconfig  B) chkdsk  C) ping  D) format
+- **Answer: B.**
+
+**Q6 (Medium).** Which backup copies only data changed since the last full backup?
+- A) Full  B) Incremental  C) Differential  D) Mirror
+- **Answer: C.**
+
+**Q7 (Medium).** In the 3-2-1 rule, the "1" means:
+- A) One full backup  B) One copy off-site  C) One hard disk  D) One day
+- **Answer: B.**
+
+**Q8 (Medium).** Which drive should not be defragmented?
+- A) HDD  B) SSD  C) External HDD  D) Floppy
+- **Answer: B.**
+
+**Q9 (Hard).** Which command repairs damaged Windows system files?
+- A) sfc /scannow  B) chkdsk /r  C) defrag C:  D) tracert
+- **Answer: A.**
+
+**Q10 (Hard).** Why is a household vacuum cleaner avoided inside a PC?
+- A) It is too slow  B) It can build up static electricity  C) It removes thermal paste  D) It cools parts too much
+- **Answer: B.**
+
+## Sources
+- Microsoft, Back up your Windows PC: https://support.microsoft.com/windows/back-up-your-windows-pc-87a81f8a-78fa-456e-b521-ac0560e32338
+- CISA, data backup options: https://www.cisa.gov/resources-tools/resources/data-backup-options
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+    ('computer-hardware', 'safety-first-aid-ewaste', 'Safety, first aid and e-waste: exam notes', $n$> **Exam focus:** Safety gives **under 1 of the 100 questions**. The papers asked **why a technician wears an anti-static wrist strap (to protect parts from static)**. Learn **electrical safety**, **fire classes and extinguishers**, **first aid for shock and burns**, **ergonomics** and **e-waste rules**.
+
+## 1. Understand the topic
+A COPA lab mixes **electricity, heat, heavy equipment and chemicals**. Safety protects **people**, **equipment** and the **environment**.
+
+| Hazard | Example |
+| --- | --- |
+| Electrical | Shock from mains, SMPS capacitors, CRT monitors |
+| **ESD** (electrostatic discharge) | Static from the body kills chips |
+| Fire | Overloaded sockets, short circuits, batteries |
+| Physical | Lifting heavy UPS, sharp case edges, cables on the floor |
+| Chemical | Toner dust, battery acid, cleaning solvents |
+| Health | Bad posture, eye strain |
+
+## 2. Electrical safety and ESD
+- **Switch off and unplug** before opening a PC. Pressing the power button once after unplugging drains leftover charge.
+- **Never open an SMPS or CRT monitor**: their **capacitors hold dangerous charge** long after unplugging.
+- Use **earthed (3-pin)** sockets; do not overload extension boards.
+- Do not touch electrical parts with **wet hands**; keep liquids away.
+- Remove watches and rings when working inside equipment.
+- **ESD**: a static spark of a few thousand volts can damage chips without you feeling it. Use an **anti-static wrist strap** clipped to bare metal, an **ESD mat**, and **anti-static bags**; hold boards by their edges.
+- Low humidity (dry air) increases static.
+
+## 3. Fire safety
+| Class (Indian/European) | Fuel | Extinguisher |
+| --- | --- | --- |
+| **A** | Ordinary solids: paper, wood, cloth | Water, foam, ABC powder |
+| **B** | Flammable liquids: petrol, oil | Foam, CO₂, dry powder |
+| **C** | Flammable gases: LPG | Dry powder |
+| D | Metals | Special dry powder |
+| **Electrical** (Class C in the USA; "E" in some charts) | Live electrical equipment | **CO₂** or dry powder; **never water or foam** |
+| K / F | Cooking oil | Wet chemical |
+
+- **PASS** method: **Pull** the pin, **Aim** at the base of the fire, **Squeeze** the handle, **Sweep** side to side.
+- First **cut the power** if it is safe. Fire service in India: **101**; national emergency number **112**.
+
+## 4. First aid
+| Situation | What to do |
+| --- | --- |
+| **Electric shock** | **Do not touch** the person while they are in contact; **switch off the supply** or push them away with a **dry non-conducting object** (wooden stick); check breathing; start **CPR** if needed; call **108** (ambulance) |
+| **Burns** | Cool under **running water for 10-20 minutes**; do not apply ice, butter or toothpaste; cover with a clean cloth |
+| Cuts | Press with a clean cloth to stop bleeding; clean; bandage |
+| Fainting | Lay flat, raise the legs, loosen tight clothes, fresh air |
+| Eye contact with chemicals | Rinse with clean water for 15 minutes |
+
+- **CPR**: **30 chest compressions to 2 rescue breaths**, about 100-120 compressions a minute.
+- Keep a **first-aid box** in every lab and know where it is.
+
+## 5. Ergonomics (healthy computer use)
+- Top of the monitor at or slightly below **eye level**, about **an arm's length** (50-70 cm) away.
+- Feet flat, knees and elbows at about **90°**, wrists straight, back supported.
+- **20-20-20 rule**: every 20 minutes, look at something 20 feet away for 20 seconds.
+- Risks of poor posture: **RSI** (repetitive strain injury), **carpal tunnel syndrome**, back pain, **computer vision syndrome**.
+
+## 6. E-waste
+**E-waste** is discarded electrical and electronic equipment: old PCs, monitors, phones, batteries, cables.
+
+- It contains **toxic substances**: **lead** (CRT glass, solder), **mercury** (old screens, lamps), **cadmium** (batteries), brominated flame retardants. It also contains valuable gold, copper and silver.
+- **Never burn** or dump it with household rubbish; give it to an **authorised recycler** or collection centre.
+- India's rules: **E-Waste (Management) Rules, 2022** (in force from 1 April 2023, replacing the 2016 rules), under the Environment Ministry and the **CPCB** (Central Pollution Control Board).
+- **EPR** (**Extended Producer Responsibility**): makers must collect back and recycle their products.
+- The **3 Rs**: **Reduce, Reuse, Recycle**. Wipe data before giving away a device.
+- The **crossed-out wheelie bin** symbol means "do not throw in normal waste".
+- India's first e-waste clinic was set up in **Bhopal** (2019).
+
+## 7. Asked in past papers
+- A technician wears an **anti-static wrist strap** **to protect parts from static**; the strap sends the charge to earth.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Wrist strap vs rubber gloves** | Protects parts from static vs protects you from shock |
+| **CO₂ vs water extinguisher** | Electrical fires vs paper and wood |
+| **Class A vs B** | Solids vs liquids |
+| **108 vs 101 vs 112** | Ambulance vs fire vs national emergency |
+| **Burn: water vs ice** | Cool running water vs ice (harms skin) |
+| **Reuse vs recycle** | Use again as it is vs break down into materials |
+| **E-waste rules 2016 vs 2022** | Old rules vs current rules with EPR targets |
+
+> **Trap:** In an electric shock, **pulling the person with bare hands** makes you a second victim. Cut the power or use a dry wooden stick first.
+
+## 9. Memory aids
+- **"PASS: Pull, Aim, Squeeze, Sweep."**
+- **"Strap saves the chip, not you."**
+- **"Water on wiring? Never."**
+- **"Cool a burn for twenty."**
+- **"Lead, Mercury, Cadmium: the toxic three of e-waste."**
+
+## 10. One-minute revision
+1. Unplug before opening; never open SMPS or CRT.
+2. ESD: wrist strap, mat, anti-static bags.
+3. Electrical fires: CO₂ or dry powder, never water.
+4. PASS method for extinguishers.
+5. Shock: cut power, use a dry stick, CPR, call 108.
+6. Burns: cool running water 10-20 minutes.
+7. CPR: 30 compressions to 2 breaths.
+8. Ergonomics: eye level, arm's length, 20-20-20 rule.
+9. E-waste: lead, mercury, cadmium; authorised recyclers.
+10. E-Waste (Management) Rules 2022; EPR; 3 Rs.
+
+## 11. Practice questions
+**Q1 (Easy).** Why does a technician wear an anti-static wrist strap?
+- A) For comfort  B) To protect parts from static  C) To measure voltage  D) To avoid cuts
+- **Answer: B.**
+
+**Q2 (Easy).** Which extinguisher is used on an electrical fire?
+- A) Water  B) CO₂  C) Foam  D) Wet chemical
+- **Answer: B.**
+
+**Q3 (Easy).** What is the ambulance number in India?
+- A) 100  B) 101  C) 108  D) 1930
+- **Answer: C.**
+
+**Q4 (Medium).** What is the first step when someone gets an electric shock?
+- A) Pull them with your hands  B) Pour water on them  C) Switch off the supply or use a dry wooden stick  D) Give them a drink
+- **Answer: C.**
+
+**Q5 (Medium).** What does the S at the end of PASS stand for?
+- A) Spray  B) Sweep  C) Stop  D) Shake
+- **Answer: B.**
+
+**Q6 (Medium).** How should a minor burn be treated first?
+- A) Ice  B) Butter  C) Cool running water  D) Toothpaste
+- **Answer: C.**
+
+**Q7 (Medium).** Which toxic metal is found in old CRT glass and solder?
+- A) Gold  B) Lead  C) Copper  D) Aluminium
+- **Answer: B.**
+
+**Q8 (Medium).** EPR in e-waste rules means:
+- A) Electronic Product Recycling  B) Extended Producer Responsibility  C) Energy Power Reduction  D) E-waste Processing Rule
+- **Answer: B.**
+
+**Q9 (Hard).** In the 20-20-20 rule, how long should you look away?
+- A) 20 minutes  B) 20 seconds  C) 2 minutes  D) 20 feet
+- **Answer: B.** Every 20 minutes, look 20 feet away for 20 seconds.
+
+**Q10 (Hard).** India's current e-waste rules are the:
+- A) E-Waste Rules 2011  B) E-Waste (Management) Rules 2016  C) E-Waste (Management) Rules 2022  D) IT Act 2000
+- **Answer: C.**
+
+## Sources
+- E-Waste (Management) Rules, 2022, Ministry of Environment, Forest and Climate Change: https://moef.gov.in/
+- Central Pollution Control Board, e-waste: https://cpcb.nic.in/e-waste/
+- DGT COPA CTS 3.0 (safety module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'storage-devices', 'Storage devices: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on storage. The papers asked **NAND flash cell types** (**TLC stores 3 bits** per cell). Also learn **HDD parts**, **SSD types (SATA, NVMe, M.2)**, **CD/DVD/Blu-ray capacities** and **file systems**.
+
+## 1. Understand the topic
+**Secondary storage** keeps data permanently (**non-volatile**). It is slower than RAM but much larger and cheaper.
+
+| Kind | How it stores | Examples |
+| --- | --- | --- |
+| **Magnetic** | Magnetised spots | Hard disk (HDD), magnetic tape, floppy (old) |
+| **Optical** | Laser reads pits and lands | CD, DVD, Blu-ray |
+| **Solid state (flash)** | Electric charge in NAND cells, no moving parts | SSD, pen drive, memory card |
+
+- **Sequential access**: read in order (tape). **Direct/random access**: jump to any place (disk, SSD).
+
+## 2. Hard disk drive (HDD)
+```
+ Platter (spinning disk) → divided into tracks (circles)
+ Track → divided into sectors (usually 512 bytes or 4 KB)
+ Same track on all platters → a cylinder
+ Read/write head on an actuator arm floats over the surface
+```
+
+| Term | Meaning |
+| --- | --- |
+| **Platter** | Metal or glass disk with a magnetic coat |
+| **Spindle speed** | 5400 or **7200 rpm** (desktops); 10,000-15,000 rpm (servers) |
+| **Seek time** | Time to move the head to the track |
+| **Rotational latency** | Time for the sector to come under the head |
+| Access time | Seek time + latency |
+| Interface | **SATA** today; **IDE/PATA** (40-pin ribbon cable) in old PCs |
+| Form factor | 3.5-inch (desktop), 2.5-inch (laptop) |
+
+- **Formatting**: low-level (tracks, sectors at the factory) and high-level (file system by the OS).
+- **Fragmentation** scatters file parts; **defragmentation** puts them together (for HDDs only; not needed for SSDs).
+- The first hard disk was **IBM 350 RAMAC (1956)**, about 5 MB.
+
+## 3. Solid state drive (SSD) and flash
+| Type | Fact |
+| --- | --- |
+| **SATA SSD** | 2.5-inch, up to about **600 MB/s** |
+| **NVMe SSD** | Uses **PCIe** lanes; several **GB/s** |
+| **M.2** | A small **form factor** (slot); can be SATA or NVMe |
+| Pen drive | USB flash drive |
+| SD, microSD card | Cameras, phones |
+
+**NAND flash cells**
+| Cell | Bits per cell | Speed and life |
+| --- | --- | --- |
+| **SLC** | **1** | Fastest, longest life, costliest |
+| **MLC** | **2** | |
+| **TLC** | **3** | Common in consumer SSDs |
+| **QLC** | **4** | Cheapest, slowest, shortest life |
+
+- **TRIM** tells the SSD which blocks are free; **wear levelling** spreads writes evenly.
+- SSD advantages: fast start-up, silent, shock-proof, less power. Drawbacks: costlier per GB, limited write cycles.
+
+## 4. Optical discs
+| Disc | Capacity | Laser |
+| --- | --- | --- |
+| **CD** | **700 MB** (80 minutes audio) | Infrared, 780 nm |
+| **DVD** | **4.7 GB** single layer; 8.5 GB dual layer | Red, 650 nm |
+| **Blu-ray** | **25 GB** single layer; 50 GB dual layer | **Blue-violet, 405 nm** |
+
+- **ROM** = read only; **-R** = write once; **-RW** / RE = rewritable.
+- Shorter laser wavelength → smaller pits → more data.
+
+## 5. Other storage terms
+| Term | Meaning |
+| --- | --- |
+| **RAID** | Several disks working as one: RAID 0 (striping, speed), RAID 1 (mirroring, safety), RAID 5 (striping with parity) |
+| **NAS** | Network Attached Storage: a file server on the network |
+| **SAN** | Storage Area Network for data centres |
+| Cloud storage | Google Drive, OneDrive, DigiLocker |
+| Magnetic tape | Cheap long-term backup; sequential access |
+| **File systems** | **FAT32** (max **4 GB per file**), **NTFS** (Windows), **exFAT** (pen drives), ext4 (Linux) |
+| **Partition** | A logical part of a disk (C:, D:); MBR (up to 2 TB, 4 primary) or **GPT** (larger disks, with UEFI) |
+
+## 6. Asked in past papers
+- **TLC** NAND flash stores **three bits** in each cell (SLC 1, MLC 2, TLC 3, QLC 4).
+
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **HDD vs SSD** | Spinning platters vs flash chips, no moving parts |
+| **SATA SSD vs NVMe** | About 600 MB/s vs several GB/s over PCIe |
+| **M.2 vs NVMe** | A slot shape vs a protocol |
+| **Track vs sector** | Circle vs a slice of the circle |
+| **Seek time vs latency** | Moving the head vs waiting for the spin |
+| **CD vs DVD vs Blu-ray** | 700 MB vs 4.7 GB vs 25 GB |
+| **SLC vs QLC** | 1 bit, fastest, longest life vs 4 bits, cheapest |
+| **RAID 0 vs RAID 1** | Speed (no safety) vs a mirror copy |
+| **FAT32 vs NTFS** | 4 GB file limit vs large files and permissions |
+
+> **Trap:** Do **not** defragment an SSD. It gives no speed gain and uses up its write life.
+
+## 8. Memory aids
+- **"S-M-T-Q = 1-2-3-4"**: Single, Multi, Triple, Quad bits per cell.
+- **"CD 7, DVD 4.7, Blu 25"** (700 MB, 4.7 GB, 25 GB).
+- **"Blue is short, so Blu-ray holds more."**
+- **"RAID 1 = 1 copy more (mirror)."**
+
+## 9. One-minute revision
+1. Magnetic (HDD, tape), optical (CD, DVD), solid state (SSD, pen drive).
+2. HDD: platters, tracks, sectors, cylinders, heads; 7200 rpm.
+3. Access time = seek time + rotational latency.
+4. SSD: no moving parts; SATA (600 MB/s) or NVMe (PCIe).
+5. SLC 1, MLC 2, TLC 3, QLC 4 bits per cell.
+6. CD 700 MB; DVD 4.7 GB; Blu-ray 25 GB (405 nm blue laser).
+7. R = write once; RW = rewritable.
+8. RAID 0 striping; RAID 1 mirroring.
+9. FAT32 max 4 GB file; NTFS for Windows.
+10. Tape: sequential, cheap backup.
+
+## 10. Practice questions
+**Q1 (Easy).** Which storage device has no moving parts?
+- A) HDD  B) SSD  C) DVD drive  D) Tape drive
+- **Answer: B.**
+
+**Q2 (Easy).** What is the usual capacity of a single-layer DVD?
+- A) 700 MB  B) 4.7 GB  C) 25 GB  D) 1.44 MB
+- **Answer: B.**
+
+**Q3 (Easy).** Which storage gives only sequential access?
+- A) SSD  B) Hard disk  C) Magnetic tape  D) Pen drive
+- **Answer: C.**
+
+**Q4 (Medium).** Which type of NAND flash stores three bits in each cell?
+- A) SLC  B) MLC  C) TLC  D) QLC
+- **Answer: C.**
+
+**Q5 (Medium).** Concentric circles on a hard disk platter are called:
+- A) Sectors  B) Tracks  C) Clusters  D) Cylinders
+- **Answer: B.**
+
+**Q6 (Medium).** Which laser colour does Blu-ray use?
+- A) Red  B) Infrared  C) Blue-violet  D) Green
+- **Answer: C.**
+
+**Q7 (Medium).** What is the largest single file that FAT32 can hold?
+- A) 2 GB  B) 4 GB  C) 16 GB  D) No limit
+- **Answer: B.**
+
+**Q8 (Medium).** NVMe SSDs connect through:
+- A) IDE  B) PCIe  C) VGA  D) PS/2
+- **Answer: B.**
+
+**Q9 (Hard).** RAID 1 is also called:
+- A) Striping  B) Mirroring  C) Parity  D) Spanning
+- **Answer: B.**
+
+**Q10 (Hard).** Access time of a hard disk is:
+- A) Seek time + rotational latency  B) Only seek time  C) Spindle speed × tracks  D) Transfer rate ÷ sectors
+- **Answer: A.**
+
+## Sources
+- SNIA, solid state storage basics: https://www.snia.org/education/what-is-flash-memory
+- Blu-ray Disc Association, format specifications: https://blu-raydisc.info/
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('computer-hardware', 'tools-lab-equipment', 'Tools and lab equipment: exam notes', $n$> **Exam focus:** Tools give **under 1 of the 100 questions**. Learn **which tool does which job**, **how to use a multimeter** (voltage, continuity, resistance), and **the safety tools** of a hardware lab.
+
+## 1. Understand the topic
+A computer hardware lab needs tools to **open, fit, test and repair** PCs and networks, and equipment to keep people and parts **safe**.
+
+## 2. Hand tools
+| Tool | Job |
+| --- | --- |
+| **Phillips (+) screwdriver** | Most PC screws (No. 1 and No. 2 sizes) |
+| Flat (−) screwdriver | Slotted screws, prying gently |
+| Torx (star) screwdriver | Laptops, hard disks |
+| **Precision screwdriver set** | Small screws in laptops and phones |
+| **Nut driver** | Hex nuts and standoffs |
+| **Tweezers** | Picking up small screws and jumpers |
+| **Part retriever** (3-prong pick-up tool) | Grabs screws dropped inside the case |
+| **Needle-nose pliers** | Holding and bending small parts |
+| **Wire cutter / stripper** | Cutting and removing cable insulation |
+| **Spudger / plastic pry tool** | Opening laptop and phone cases without scratches |
+| Flashlight (torch) | Seeing inside the cabinet |
+| Cable ties | Tidy cables |
+
+## 3. Testing equipment
+| Tool | Job |
+| --- | --- |
+| **Multimeter** (digital: DMM) | Measures **voltage (V)**, **current (A)** and **resistance (Ω)**; checks **continuity** (beeps when a wire is unbroken) |
+| **PSU tester** | Checks the SMPS output voltages quickly |
+| **POST card** (diagnostic card) | Shows POST codes when a PC will not start |
+| **Loopback plug** | Tests a port by sending its output back to its input (network, serial) |
+| **LAN cable tester** | Checks the 8 wires of a network cable (lights 1-8) |
+| **Tone generator and probe** (fox and hound) | Traces a cable through walls or a bundle |
+| Wi-Fi analyser | Finds signal strength and crowded channels |
+| Thermal camera / temperature probe | Finds hot spots |
+
+**Using a multimeter**
+- **Black lead** in **COM**; **red lead** in **VΩ** (or the A socket for current).
+- Choose **DC volts** (V with a straight line) for PC supplies; **AC volts** (V~) for mains.
+- **Voltage** is measured **across** (parallel); **current** is measured **in series**.
+- **Resistance and continuity** are checked **with power off**.
+- Start on a **higher range** if the meter is not auto-ranging.
+
+## 4. Network tools
+| Tool | Job |
+| --- | --- |
+| **Crimping tool** | Fixes **RJ-45** (and RJ-11) plugs on cables |
+| **Punch-down tool** | Presses wires into patch panels and keystone jacks |
+| **Cable stripper** | Removes outer insulation without cutting wires |
 | Cable tester | Checks wiring order and breaks |
-| Soldering iron | Joins parts with solder |
-| Solder sucker | Removes solder |
-| PSU tester | Checks supply voltages |
+| Fibre splicer | Joins optical fibres (in big networks) |
 
-## Comparisons and differences
-| Crimper | Punch-down tool |
+## 5. Soldering and safety equipment
+| Item | Job |
 | --- | --- |
-| Plug on a cable | Wires into a jack or panel |
+| **Soldering iron** (25-60 W) | Joins components with **solder** (tin-lead or lead-free) |
+| **Desoldering pump / wick** | Removes solder |
+| Flux | Helps solder flow |
+| **Anti-static wrist strap** | Grounds the technician to stop **ESD** |
+| **Anti-static (ESD) mat** | Safe work surface |
+| **Anti-static bags** | Store boards and RAM |
+| Safety goggles, gloves | Protect eyes and hands |
+| **Fire extinguisher (CO₂ or Class C)** | Electrical fires; **never water** |
+| First-aid box | Cuts and burns |
 
-| Voltage measurement | Resistance measurement |
+## 6. Software tools
+- **Diagnostic tools**: Windows Memory Diagnostic, chkdsk, **Device Manager**, Event Viewer.
+- **Bootable USB** with OS installers and recovery tools.
+- **Benchmark and monitoring**: CPU-Z, HWMonitor (temperatures and voltages).
+
+## 7. Asked in past papers
+- No question so far has been only about tools. The anti-static strap appears under safety.
+
+## 8. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Power on, meter in parallel | Power off |
+| **Crimper vs punch-down tool** | RJ-45 plugs vs patch panels |
+| **Multimeter vs PSU tester** | Measures any circuit vs only SMPS outputs |
+| **Cable tester vs tone probe** | Checks wiring vs finds where a cable runs |
+| **Loopback plug vs POST card** | Tests a port vs shows start-up codes |
+| **Voltage vs current measuring** | Across (parallel) vs in series |
+| **Wrist strap vs ESD mat** | Grounds the person vs grounds the work surface |
+| **CO₂ vs water extinguisher** | Safe on electrical fires vs dangerous |
 
-## Practical example
-A new LAN cable does not link. A cable tester shows wire 3 open. Cut the plug and crimp again.
+> **Trap:** Never measure **resistance or continuity on a powered circuit**. Switch off and unplug first, or the meter (and the circuit) can be damaged.
 
-## Important exam points
-- Measure current with the meter **in series**, voltage **in parallel**.
-- Never measure resistance on a live circuit.
-- Magnetised screwdrivers help hold screws; keep them away from magnetic media.
+## 9. Memory aids
+- **"Black to COM, Red to the reading."**
+- **"Volts across, Amps along (in series)."**
+- **"Crimp the plug, punch the panel."**
+- **"Fox (tone) and hound (probe) find the cable."**
 
-## Commonly confused
-- **Stripper vs cutter**: removes the jacket versus cuts the whole wire.
+## 10. One-minute revision
+1. Phillips screwdriver for most PC screws; Torx for laptops and disks.
+2. Part retriever for dropped screws; spudger for opening cases.
+3. Multimeter: volts, amps, ohms, continuity.
+4. Black lead in COM; red in VΩ.
+5. DC volts for PCs; AC volts for mains.
+6. Resistance and continuity with power off.
+7. Crimper for RJ-45; punch-down for patch panels.
+8. Loopback plug tests ports; POST card shows codes.
+9. ESD strap, mat and bags protect parts.
+10. CO₂ extinguisher for electrical fires, never water.
 
-## Quick revision
-1. Crimper for RJ-45.
-2. Punch-down for panels.
-3. Multimeter: V, A, ohm.
-4. Resistance only with power off.
-5. ESD strap for safety.
+## 11. Practice questions
+**Q1 (Easy).** Which screwdriver fits most screws in a desktop PC?
+- A) Flat  B) Phillips  C) Torx  D) Allen
+- **Answer: B.**
 
-## More exam facts
+**Q2 (Easy).** Which instrument measures voltage, current and resistance?
+- A) Thermometer  B) Multimeter  C) Barometer  D) Oscilloscope only
+- **Answer: B.**
+
+**Q3 (Easy).** Which tool fixes an RJ-45 plug to a cable?
+- A) Crimping tool  B) Soldering iron  C) Tweezers  D) Nut driver
+- **Answer: A.**
+
+**Q4 (Medium).** Which tool picks up a screw dropped inside a cabinet?
+- A) Spudger  B) Part retriever  C) Punch-down tool  D) Multimeter
+- **Answer: B.**
+
+**Q5 (Medium).** Which multimeter setting checks whether a wire is unbroken?
+- A) AC volts  B) Continuity  C) Current  D) Frequency
+- **Answer: B.**
+
+**Q6 (Medium).** Which device tests a port by sending its signal back to it?
+- A) Loopback plug  B) POST card  C) Tone probe  D) PSU tester
+- **Answer: A.**
+
+**Q7 (Medium).** Which tool presses network wires into a patch panel?
+- A) Crimper  B) Punch-down tool  C) Wire stripper  D) Pliers
+- **Answer: B.**
+
+**Q8 (Medium).** Which fire extinguisher is used on electrical fires?
+- A) Water  B) CO₂  C) Foam only  D) Sand bucket only
+- **Answer: B.**
+
+**Q9 (Hard).** How is current measured with a multimeter?
+- A) Across the load  B) In series with the load  C) With power off  D) On the resistance setting
+- **Answer: B.**
+
+**Q10 (Hard).** Which tool helps find one cable among many in a wall?
+- A) Loopback plug  B) Tone generator and probe  C) PSU tester  D) Crimper
+- **Answer: B.**
+
+## Sources
+- DGT COPA CTS 3.0, list of tools and equipment: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Fluke, how to use a digital multimeter: https://www.fluke.com/en-in/learn/blog/digital-multimeters/how-to-use-a-digital-multimeter$n$),
+    ('computer-hardware', 'troubleshooting', 'Troubleshooting: exam notes', $n$> **Exam focus:** Troubleshooting gives **under 1 of the 100 questions**. The papers asked that troubleshooting is **iterative** (the steps repeat until the fault is gone). Learn **the six-step method**, **common symptoms and causes**, and **Windows tools for fixing problems**.
+
+## 1. Understand the topic
+**Troubleshooting** is a step-by-step way to **find the cause of a fault and fix it**. Good technicians do not guess: they test one idea at a time.
+
+**The six-step method (CompTIA model)**
+1. **Identify the problem**: ask the user, note error messages, ask "what changed?", back up data.
+2. **Establish a theory** of probable cause (start with the **simple and obvious**).
+3. **Test the theory**: if it is wrong, form a **new theory** and test again.
+4. **Plan and carry out** the fix.
+5. **Verify** the whole system works, and take steps to **prevent** it happening again.
+6. **Document** the problem, the cause and the fix.
+
+- The process is **iterative**: test, check the result, try the next cause, until it is solved.
+- Work **from the simple to the complex**: power cable before motherboard.
+- **Change one thing at a time**, so you know what fixed it.
+- **Swap test**: replace a doubtful part with a known good one.
+
+## 2. Start-up problems
+| Symptom | Likely cause | Check or fix |
+| --- | --- | --- |
+| **Dead: no lights, no fan** | No power | Plug, socket, SMPS switch, power cable, SMPS itself (paper-clip or PSU tester), front panel switch wires |
+| Fans spin, **no display**, no beep | RAM, CPU, graphics, monitor | Reseat RAM; check monitor cable and input; try one RAM stick |
+| **Beep codes** | POST found a fault | Look up the board's code (long repeated beeps = RAM) |
+| "**No boot device**" / "Operating system not found" | Wrong boot order, failed drive, loose cable | BIOS boot order, SATA cables, drive health |
+| Date and time reset | **CMOS battery** weak | Replace the CR2032 |
+| Restarts or shuts down by itself | **Overheating**, weak SMPS, malware | Clean dust, check fans and thermal paste, test the SMPS |
+| **Blue screen (BSOD)** | Driver or RAM fault, bad update | Note the stop code; update or roll back drivers; Windows Memory Diagnostic |
+
+## 3. Performance and device problems
+| Symptom | Likely cause | Check or fix |
+| --- | --- | --- |
+| **Slow computer** | Too many start-up programs, low RAM, full disk, malware | Task Manager → Startup; Disk Cleanup; antivirus scan; add RAM; move to SSD |
+| Freezing | Heat, RAM, failing disk | Temperatures; memory test; chkdsk |
+| **Clicking noise** from an HDD | Failing hard disk | **Back up at once** and replace |
+| Device not working | Missing or wrong **driver** | **Device Manager** (a yellow ! means a driver problem) |
+| No sound | Muted, wrong output device, driver | Volume mixer; playback device; driver |
+| Printer not printing | Offline, paper jam, stuck queue | Restart the **print spooler**; clear the queue; check cables |
+| Keyboard types wrong characters | Wrong language layout, Num Lock | Language settings; toggle keys |
+| Display flickers | Loose cable, wrong refresh rate | Reseat cable; set refresh rate |
+
+## 4. Network problems
+| Symptom | Check |
+| --- | --- |
+| No internet | Cable and link lights; Wi-Fi on? **Restart the modem/router** |
+| IP starts with **169.254** | No DHCP address (APIPA): router or cable problem; `ipconfig /release` and `/renew` |
+| Sites by IP work but not by name | **DNS** problem; `ipconfig /flushdns`; try another DNS |
+| Testing steps | **`ping 127.0.0.1`** (own network stack) → ping the gateway → ping a website; **`tracert`** shows where it stops |
+
+## 5. Windows tools
 | Tool | Use |
 | --- | --- |
-| Crimping tool | fix RJ-45 on UTP |
-| Punch-down tool | wires into patch panels |
-| LAN cable tester | check each pair |
-| PSU tester | read SMPS voltages |
-| POST card | show start-up error codes |
-| Multimeter | V, A, ohm, continuity |
-| Soldering iron / desoldering pump | join / remove solder |
-| ESD wrist strap and mat | stop static damage |
-| Torx screwdriver | star-shaped screws |
+| **Task Manager** (Ctrl + Shift + Esc) | End frozen programs; CPU, memory, disk use; start-up apps |
+| **Device Manager** | Drivers: update, roll back, disable |
+| **Event Viewer** | Logs of errors and warnings |
+| **Safe Mode** | Starts with minimum drivers, to remove bad software or drivers |
+| **System Restore** | Returns system settings to an earlier restore point (files stay) |
+| **System File Checker** (`sfc /scannow`) | Repairs Windows files |
+| **chkdsk** | Finds and fixes disk errors |
+| Windows Memory Diagnostic | Tests RAM |
+| msconfig | Start-up and boot options |
+| Reset this PC | Reinstalls Windows (keep or remove files) |
 
-- Continuity test: meter beeps for an unbroken path; always with power off.
+## 6. Asked in past papers
+- Repeating the same steps until the fault is gone makes troubleshooting **iterative**.
 
-## Practice questions
-**Q1 (Easy).** Which tool attaches an RJ-45 plug to a cable?
-- A) Multimeter  B) Crimping tool  C) Punch-down tool  D) Soldering iron
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Identify vs establish a theory** | Gather facts vs guess the likely cause |
+| **Verify vs document** | Check it works vs write it down (last step) |
+| **Safe Mode vs System Restore** | Minimal start-up vs go back to a restore point |
+| **Device Manager vs Task Manager** | Drivers and hardware vs running programs |
+| **chkdsk vs sfc** | Disk errors vs system files |
+| **169.254 address vs DNS problem** | No DHCP address vs names not resolving |
+| **No power vs no display** | Nothing lights up vs fans spin but the screen stays blank |
+
+> **Trap:** The **last** step of troubleshooting is **documenting** the problem and the fix, not just "verifying".
+
+## 8. Memory aids
+- **"I Explore Tests, Plan, Verify, Document"**: Identify, Establish, Test, Plan, Verify, Document.
+- **"Simple first: is it plugged in?"**
+- **"One change at a time."**
+- **"169.254 = I could not find the router."**
+
+## 9. One-minute revision
+1. Six steps: identify, theory, test, plan and fix, verify, document.
+2. Troubleshooting is iterative; go simple to complex.
+3. Change one thing at a time; swap with known good parts.
+4. Dead PC: check power first; SMPS test.
+5. No display: reseat RAM, check monitor cable.
+6. Date reset: CMOS battery.
+7. Random shutdowns: overheating or weak SMPS.
+8. Yellow ! in Device Manager = driver problem.
+9. 169.254 = no DHCP; ping 127.0.0.1 tests your own stack.
+10. Safe Mode, System Restore, sfc, chkdsk, Event Viewer.
+
+## 10. Practice questions
+**Q1 (Easy).** Troubleshooting steps are repeated until the fault is gone. This process is:
+- A) Linear  B) Iterative  C) Random  D) Recursive
 - **Answer: B.**
 
-**Q2 (Easy).** Which instrument measures voltage and resistance?
-- A) Crimper  B) Solder sucker  C) Stripper  D) Multimeter
-- **Answer: D.**
-
-**Q3 (Medium).** Wires are fixed into a patch panel with a:
-- A) punch-down tool  B) screwdriver  C) crimper  D) PSU tester
-- **Answer: A.**
-
-**Q4 (Medium).** To measure voltage, a meter is connected:
-- A) in parallel  B) in series  C) to earth only  D) not at all
-- **Answer: A.**
-
-**Q5 (Medium).** A loopback plug is used to:
-- A) charge a battery  B) add memory  C) cool a port  D) test a port
-- **Answer: D.**
-
-**Q6 (Hard).** Resistance should be measured when the circuit is:
-- A) live at 230 V  B) under load  C) switched off  D) wet
-- **Answer: C.**
-
-## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('computer-hardware', 'troubleshooting', 'Troubleshooting: exam notes', $n$## Concept explanation
-**Troubleshooting** means finding the cause of a fault step by step. Check simple things first.
-
-```
- Identify -> guess cause -> test -> fix -> verify -> record
-```
-
-## Important definitions
-- **POST beep code**: sounds that point to a hardware fault.
-- **Safe Mode**: Windows with minimum drivers.
-- **BSOD**: Windows stop error screen.
-- **Device Manager**: lists hardware and driver problems.
-
-## Important facts for the exam
-| Symptom | First checks |
-| --- | --- |
-| Dead, no fan | Power cord, switch, SMPS |
-| Fans run, no display | Monitor cable, RAM |
-| Wrong date each start | CMOS battery |
-| No boot device | Boot order, disk cable |
-| Clicking disk | Back up at once |
-| Overheats | Dust, fan, thermal paste |
-
-## Comparisons and differences
-| Hardware fault | Software fault |
-| --- | --- |
-| Appears even before the OS loads | Appears inside the OS |
-| Fix by reseating or replacing | Fix by updating or reinstalling |
-
-## Practical example
-A printer stops after a driver update. Check Device Manager, then **roll back** the driver.
-
-## Important exam points
-- `ipconfig` and `ping` diagnose network faults.
-- `chkdsk` checks a disk for errors.
-- **System Restore** returns system settings to an earlier point.
-- Change one thing at a time.
-
-## Commonly confused
-- **Restart vs reinstall**: try the small fix first.
-- **System Restore vs backup**: system settings versus your files.
-
-## Quick revision
-1. Start with cables and power.
-2. CMOS battery for date errors.
-3. Back up a clicking disk immediately.
-4. Safe Mode isolates driver problems.
-5. Record the fix.
-
-## More exam facts
-**Six steps of troubleshooting**
-1. Identify the problem. 2. Find a likely cause. 3. Test the cause. 4. Plan and fix. 5. Check it works fully. 6. Document it.
-
-| Symptom | First check |
-| --- | --- |
-| Shuts down after some minutes | CPU fan, dust, overheating |
-| Faded laser prints | toner level |
-| No Internet, 169.254.x.x address | DHCP / cable / switch port |
-| Yellow mark in Device Manager | driver |
-| Picture only when cable is pressed | video cable |
-| Disk errors | run **chkdsk** |
-
-- Useful commands: **ipconfig**, **ping**, **chkdsk**, **sfc /scannow**, **tasklist**.
-
-## Practice questions
-**Q1 (Easy).** Which Windows tool shows devices with driver problems?
-- A) Device Manager  B) Calculator  C) Paint  D) Notepad
-- **Answer: A.**
-
-**Q2 (Easy).** A PC loses its date after every power-off. Replace the:
-- A) keyboard  B) network cable  C) monitor  D) CMOS battery
-- **Answer: D.**
-
-**Q3 (Medium).** Which mode starts Windows with minimum drivers?
-- A) Sleep  B) Safe Mode  C) Full screen  D) Hibernate
+**Q2 (Easy).** What is the first step of troubleshooting?
+- A) Replace the motherboard  B) Identify the problem  C) Document the fix  D) Reinstall Windows
 - **Answer: B.**
 
-**Q4 (Medium).** A hard disk starts clicking loudly. The first action is to:
-- A) defragment it  B) format it  C) shake it  D) back up important data
-- **Answer: D.**
+**Q3 (Easy).** A PC shows no lights and no fan when switched on. What is checked first?
+- A) RAM  B) Power cable and socket  C) Graphics driver  D) Antivirus
+- **Answer: B.**
 
-**Q5 (Medium).** Which command checks a disk for errors?
-- A) chkdsk  B) ping  C) cls  D) ver
-- **Answer: A.**
-
-**Q6 (Hard).** After a new driver causes crashes, the most direct fix is to:
-- A) change the wallpaper  B) buy a UPS  C) roll back the driver  D) replace the CPU
+**Q4 (Medium).** What is the last step of the troubleshooting method?
+- A) Test the theory  B) Verify  C) Document  D) Identify
 - **Answer: C.**
 
+**Q5 (Medium).** A yellow exclamation mark in Device Manager usually means:
+- A) Virus  B) Driver problem  C) Full disk  D) Overheating
+- **Answer: B.**
+
+**Q6 (Medium).** The PC's date and time reset at every start. What is the likely cause?
+- A) SMPS  B) CMOS battery  C) Hard disk  D) Keyboard
+- **Answer: B.**
+
+**Q7 (Medium).** A computer's IP address starts with 169.254. What does it mean?
+- A) It has internet  B) It did not get an address from DHCP  C) DNS works  D) It is a server
+- **Answer: B.**
+
+**Q8 (Medium).** Which mode starts Windows with only the basic drivers?
+- A) Sleep  B) Safe Mode  C) Hibernate  D) Tablet mode
+- **Answer: B.**
+
+**Q9 (Hard).** A hard disk makes a clicking sound. What should be done first?
+- A) Defragment it  B) Back up the data at once  C) Format it  D) Ignore it
+- **Answer: B.**
+
+**Q10 (Hard).** Which command tests the computer's own network software?
+- A) ping 127.0.0.1  B) ipconfig /flushdns  C) tracert 8.8.8.8  D) chkdsk
+- **Answer: A.**
+
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+- CompTIA A+ troubleshooting methodology: https://www.comptia.org/certifications/a
+- Microsoft, Windows troubleshooting: https://support.microsoft.com/windows
+- DGT COPA CTS 3.0 (computer hardware module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('cyber-security', 'it-act', 'IT Act 2000: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** comes from the IT Act. The papers asked **its full name**, **the date it came into force (17 October 2000)**, **CERT-In**, and **which section covers an offence**: **66C identity theft**, **66D cheating by personation**, **66F cyber terrorism**. Learn the section table below by heart.
 
 ## 1. Understand the topic
