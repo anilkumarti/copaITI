@@ -45,23 +45,35 @@ export default function PushSettings({ compact = false }: { compact?: boolean })
 
   const turnOn = async (next = prefs) => {
     setBusy(true); setMsg('');
+    let step = 'permission';
     try {
       if (Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') {
         setState(Notification.permission === 'denied' ? 'blocked' : 'off');
         return;
       }
-      const reg = await registration();
-      await navigator.serviceWorker.ready;
+      step = 'app worker';
+      await registration();
+      // Subscribe through the active worker: a worker that is still installing cannot subscribe.
+      const reg = await navigator.serviceWorker.ready;
+      step = 'subscribe';
       const key = keyBytes(VAPID_PUBLIC_KEY);
       let sub = await reg.pushManager.getSubscription();
-      if (sub && !sameKey(sub.options.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
-      sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      if (sub && !sameKey(sub.options?.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
+      try {
+        sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      } catch {
+        // A stale subscription from an older key can block a new one: clear it and try once more.
+        await (await reg.pushManager.getSubscription())?.unsubscribe();
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      }
+      step = 'save';
       const r = await savePush(sub.toJSON(), next);
       if (!r.ok) { setMsg(r.error ?? 'Could not turn notifications on.'); return; }
       setPrefs(next); setState('on');
       setMsg(compact ? 'Done. You will be notified on this device.' : 'Notifications are on for this device.');
-    } catch {
-      setMsg('This browser could not turn notifications on. Try Chrome, or install the app first.');
+    } catch (e) {
+      const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : String(e).slice(0, 160);
+      setMsg(`This browser could not turn notifications on (step: ${step}; ${detail}). Try Chrome, or install the app first.`);
     } finally { setBusy(false); }
   };
 
