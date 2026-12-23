@@ -35,6 +35,7 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
           <div className="crumbs"><Link href="/practice">Practice</Link> › {subject.track === 'trade' ? 'Trade' : 'General'}</div>
           <h1>{biText(subject.name_en, subject.name_hi, language)}</h1>
           <div className="sub">Expected weightage: <WeightBadge w={weightOf(subject.slug)} info /></div>
+          <Link href={`/performance/${subject.slug}`} className="btn secondary" style={{ display: 'inline-flex', width: 'auto', marginTop: 12, gap: 6 }}>View performance <span aria-hidden="true">→</span></Link>
         </div>
       </div>
 
