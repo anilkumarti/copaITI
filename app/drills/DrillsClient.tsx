@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DOS, EXCEL, PASSAGES, SHORTCUTS, normDos, normFormula, type TypedItem } from '@/lib/drills';
+import { FULL_FORM_BANK } from '@/lib/fullForms';
 import { comboOf, fullFormQuiz, KEYS, menuQuiz, PAIRS, pairQuiz, type Choice } from '@/lib/trainers';
 import { CHEATSHEET } from '@/lib/cheatsheet';
 import { SPEED_SETS, speedQuiz } from '@/lib/speedDrill';
@@ -38,7 +39,7 @@ const shortcutQuiz = (): Choice[] => shuffle(SHORTCUTS).map((q) => {
 });
 const menus = () => menuQuiz(shuffle);
 const pairs = () => pairQuiz(shuffle);
-const fullForms = () => fullFormQuiz(shuffle);
+const fullForms = () => fullFormQuiz(shuffle, FULL_FORM_BANK.map((x) => [x.s, x.f]));
 
 export default function DrillsClient({ best, first, mixups = [] }: { best: Best; first: Kind; mixups?: MixUp[] }) {
   const [kind, setKind] = useState<Kind>(first);

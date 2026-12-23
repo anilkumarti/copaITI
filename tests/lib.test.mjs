@@ -96,7 +96,7 @@ test('exam coach: next blank and next question to review wrap round to the start
 test('trainers: every question has one right answer among different options', async () => {
   const { menuQuiz, pairQuiz, fullFormQuiz, MENUS, TABS_OF, comboOf, KEYS } = await import('../lib/trainers.ts');
   const same = (l) => [...l];
-  for (const q of [...menuQuiz(same), ...pairQuiz(same), ...fullFormQuiz(same)]) {
+  for (const q of [...menuQuiz(same), ...pairQuiz(same), ...fullFormQuiz(same, (await import('../lib/fullForms.ts')).FULL_FORM_BANK.map((x) => [x.s, x.f]))]) {
     assert.equal(new Set(q.options).size, q.options.length, q.prompt);
     assert.ok(q.options[q.correct], q.prompt);
   }

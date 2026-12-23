@@ -93,25 +93,8 @@ export function comboOf(e: { key: string; code: string; ctrlKey: boolean; metaKe
   return [(e.ctrlKey || e.metaKey) && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', key].filter(Boolean).join('+');
 }
 
-export const FULL_FORMS: [string, string][] = [
-  ['ALU', 'Arithmetic Logic Unit'], ['ASCII', 'American Standard Code for Information Interchange'], ['ATM', 'Asynchronous Transfer Mode (in networking)'], ['BIOS', 'Basic Input Output System'],
-  ['CMOS', 'Complementary Metal Oxide Semiconductor'], ['CPU', 'Central Processing Unit'], ['CSS', 'Cascading Style Sheets'], ['DBMS', 'Database Management System'],
-  ['DDL', 'Data Definition Language'], ['DHCP', 'Dynamic Host Configuration Protocol'], ['DML', 'Data Manipulation Language'], ['DNS', 'Domain Name System'],
-  ['DOM', 'Document Object Model'], ['DOS', 'Disk Operating System'], ['EPROM', 'Erasable Programmable Read Only Memory'], ['FTP', 'File Transfer Protocol'],
-  ['GUI', 'Graphical User Interface'], ['HTML', 'HyperText Markup Language'], ['HTTP', 'HyperText Transfer Protocol'], ['HTTPS', 'HyperText Transfer Protocol Secure'],
-  ['IaaS', 'Infrastructure as a Service'], ['ICANN', 'Internet Corporation for Assigned Names and Numbers'], ['IMAP', 'Internet Message Access Protocol'], ['IP', 'Internet Protocol'],
-  ['ISP', 'Internet Service Provider'], ['LAN', 'Local Area Network'], ['LCD', 'Liquid Crystal Display'], ['LED', 'Light Emitting Diode'],
-  ['MAC', 'Media Access Control'], ['MAN', 'Metropolitan Area Network'], ['MICR', 'Magnetic Ink Character Recognition'], ['MODEM', 'Modulator Demodulator'],
-  ['NIC', 'Network Interface Card'], ['NTFS', 'New Technology File System'], ['OCR', 'Optical Character Recognition'], ['OMR', 'Optical Mark Recognition'],
-  ['OSI', 'Open Systems Interconnection'], ['PaaS', 'Platform as a Service'], ['PCI', 'Peripheral Component Interconnect'], ['PDF', 'Portable Document Format'],
-  ['PHP', 'PHP: Hypertext Preprocessor'], ['POP', 'Post Office Protocol'], ['POST', 'Power On Self Test'], ['RAM', 'Random Access Memory'],
-  ['ROM', 'Read Only Memory'], ['SaaS', 'Software as a Service'], ['SATA', 'Serial Advanced Technology Attachment'], ['SCSI', 'Small Computer System Interface'],
-  ['SDLC', 'Software Development Life Cycle'], ['SLIP', 'Serial Line Internet Protocol'], ['SMPS', 'Switched Mode Power Supply'], ['SMTP', 'Simple Mail Transfer Protocol'],
-  ['SQL', 'Structured Query Language'], ['SSD', 'Solid State Drive'], ['SSL', 'Secure Sockets Layer'], ['TCP', 'Transmission Control Protocol'],
-  ['UDP', 'User Datagram Protocol'], ['UPI', 'Unified Payments Interface'], ['UPS', 'Uninterruptible Power Supply'], ['URL', 'Uniform Resource Locator'],
-  ['USB', 'Universal Serial Bus'], ['UTP', 'Unshielded Twisted Pair'], ['VGA', 'Video Graphics Array'], ['VIRUS', 'Vital Information Resources Under Siege'],
-  ['VPN', 'Virtual Private Network'], ['WAN', 'Wide Area Network'], ['WWW', 'World Wide Web'], ['XML', 'eXtensible Markup Language'],
-];
+// Full forms come from the Full Form Bank (lib/fullForms.ts) and are passed in, so the trainer and Learn stay in step.
+type FullFormPair = [short: string, full: string];
 
 // Two things that are easy to swap, with one clue for each.
 export type Pair = { a: string; b: string; clueA: string; clueB: string };
@@ -186,8 +169,8 @@ const ask = (prompt: string, right: string, wrong: string[], mix: Shuffle, why?:
 };
 export const menuQuiz = (mix: Shuffle): Choice[] =>
   mix(MENUS).map((x) => ask(`${x.app}: which tab has “${x.what}”?`, x.tab, mix(TABS_OF[x.app].filter((t) => t !== x.tab)).slice(0, 3), mix, `${x.tab} tab, ${x.group} group`));
-export const fullFormQuiz = (mix: Shuffle): Choice[] =>
-  mix(FULL_FORMS).map(([s, f]) => ask(s, f, nearest(s, f, mix), mix));
+export const fullFormQuiz = (mix: Shuffle, list: FullFormPair[]): Choice[] =>
+  mix(list).map(([s, f]) => ask(s, f, nearest(list, s, f, mix), mix));
 export const pairQuiz = (mix: Shuffle, only?: Pair[]): Choice[] =>
   mix((only?.length ? only : PAIRS).flatMap((x) => [
     { prompt: x.clueA, options: [x.a, x.b], correct: 0, why: `${x.b}: ${x.clueB.charAt(0).toLowerCase()}${x.clueB.slice(1)}` },
@@ -195,7 +178,7 @@ export const pairQuiz = (mix: Shuffle, only?: Pair[]): Choice[] =>
   ]));
 
 // Wrong options that start with the same letter come first, so the first letter alone does not give the answer away.
-function nearest(short: string, full: string, mix: Shuffle): string[] {
-  const others = mix(FULL_FORMS.filter(([s]) => s !== short));
-  return [...others.filter(([s]) => s[0] === short[0]), ...others.filter(([s]) => s[0] !== short[0])].map(([, f]) => f).filter((f) => f !== full).slice(0, 3);
+function nearest(list: FullFormPair[], short: string, full: string, mix: Shuffle): string[] {
+  const others = mix(list.filter(([s]) => s !== short));
+  return [...new Set([...others.filter(([s]) => s[0] === short[0]), ...others.filter(([s]) => s[0] !== short[0])].map(([, f]) => f).filter((f) => f !== full))].slice(0, 3);
 }

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
 import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import Icon from '@/components/Icon';
+import { FULL_FORM_BANK } from '@/lib/fullForms';
+import './full-forms/fullForms.css';
 import { asLang, biText } from '@/lib/lang';
 import { bySubject, getTopics, progressText, progressTone, pctOf, FEW } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
@@ -27,6 +29,14 @@ export default async function LearnPage() {
         <Link href="/syllabus" className="chip">Syllabus tracker</Link>
         <Link href="/plan" className="chip">Study plan</Link>
       </div>
+      <Link href="/learn/full-forms" className="card ffb-promo">
+        <span className="ffb-promo-icon" aria-hidden="true">ABC</span>
+        <span className="ffb-promo-text">
+          <b>Full Form Bank</b>
+          <span className="muted">{FULL_FORM_BANK.length} short forms like DHCP, SMPS and ITA 2000, each with its topic. Browse, flip cards or test yourself.</span>
+        </span>
+        <span className="ffb-promo-go" aria-hidden="true">Open →</span>
+      </Link>
       <div className="learn-list">
         {groups.map((g) => (
           <details key={g.id} className="subj" open={open.has(g.id)}>
