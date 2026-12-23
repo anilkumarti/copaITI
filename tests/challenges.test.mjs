@@ -104,7 +104,7 @@ test('equal marks are decided by correct answers, then by time; all equal is a d
   const c2 = await challenge(ana);
   await one(ben, `select respond_challenge($1, true)`, [c2]);
   const a = await take(ana, c2, 5, 0, { submit: false });
-  await t.owner(`update attempts set started_at = now() - interval '10 minutes' where id = $1`, [a]);
+  await t.owner(`update attempts set started_at = started_at - interval '10 minutes', deadline = deadline - interval '10 minutes' where id = $1`, [a]);
   await t.as(ana, `select submit_attempt($1)`, [a]);
   await take(ben, c2, 5, 0);
   assert.deepEqual(await status(c2), { status: 'completed', winner_id: ben.id, decided_by: 'time' });
