@@ -245,7 +245,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   };
   const promptParts = buildReviewPrompts(promptInput);
   const weakPrompt = buildWeakTopicsPrompt(promptInput);
-  const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} />;
+  const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} attemptId={user.guest ? undefined : attempt.id} />;
   const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
 
   return (

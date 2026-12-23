@@ -1188,7 +1188,7 @@ tbody tr:hover td { background: #f7faff; }
 .rank-medal.m3 { background: linear-gradient(135deg, #fed7aa, #c2763a); color: #fff; }
 
 .share-preview { width: min(300px, 100%); aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: linear-gradient(110deg, #e2e8f0 30%, #f1f5f9 50%, #e2e8f0 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; box-shadow: var(--shadow-lift, 0 8px 24px rgba(15,23,42,0.15)); }
-.share-preview img { display: block; width: 100%; height: 100%; object-fit: cover; background: #1d3a72; }
+.share-preview img { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(135deg, #4f46e5, #7c3aed 50%, #db2777); }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
@@ -1862,3 +1862,12 @@ tbody tr:hover td { background: #f8fafc; }
 
 /* Result page: Challenge a friend beside Practise again. */
 .result-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Result page: the in-app "Quick AI fix list". */
+.btn.ai-fix-btn, .btn.ai-fix-btn:hover { background: linear-gradient(135deg, #7c3aed, #db2777); border-color: transparent; color: #fff; }
+.btn.ai-fix-btn:hover { filter: brightness(1.08); }
+.ai-fix { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #ddd6fe; background: linear-gradient(135deg, #f5f3ff, #fdf2f8); }
+.ai-fix h3 { margin: 0 0 8px; font-size: 1rem; }
+.ai-fix ol { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 8px; }
+.ai-fix li b { display: block; font-size: 0.85rem; color: #6d28d9; }
+.ai-fix-next { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #ede9fe; }

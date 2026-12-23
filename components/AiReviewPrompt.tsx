@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { quickFix, type QuickFix } from '@/app/result/[attemptId]/quickFixActions';
 
 type Part = { title: string; text: string };
 
@@ -28,9 +29,27 @@ async function copy(text: string): Promise<boolean> {
  * "Copy AI Review Prompt" and "Copy Weak Topics Prompt". The text is built on the server from the
  * submitted attempt; this only copies it. A long test comes as several parts so nothing is cut off.
  */
-export default function AiReviewPrompt({ parts, weak, compact = false }: { parts: Part[]; weak: string; compact?: boolean }) {
+export default function AiReviewPrompt({ parts, weak, compact = false, attemptId }: { parts: Part[]; weak: string; compact?: boolean; attemptId?: string }) {
   const [done, setDone] = useState<string | null>(null);
   const [shown, setShown] = useState<string | null>(null);
+  const [fix, setFix] = useState<QuickFix | null>(null);
+  const [fixBusy, setFixBusy] = useState(false);
+  const [fixError, setFixError] = useState<string | null>(null);
+
+  // The third option: a short fix list made here in the app, no copying needed.
+  async function getFix() {
+    if (!attemptId || fixBusy) return;
+    setFixBusy(true);
+    setFixError(null);
+    try {
+      const r = await quickFix(attemptId);
+      if (r.ok) setFix(r.fix); else setFixError(r.error);
+    } catch {
+      setFixError('Something went wrong. Try again.');
+    } finally {
+      setFixBusy(false);
+    }
+  }
 
   async function go(id: string, text: string) {
     const ok = await copy(text);
@@ -51,6 +70,7 @@ export default function AiReviewPrompt({ parts, weak, compact = false }: { parts
         <p className="muted">
           Copies your real result with every wrong, guessed and skipped question in full: the question, all options, your answer, the right answer and the explanation.
           The AI then writes notes on the concepts behind your mistakes and new practice questions.
+          {attemptId && <> Or tap <b>Quick AI fix list</b> for a short list of exactly what to fix, right here.</>}
         </p>
       )}
       <div className="ai-prompt-actions">
@@ -62,7 +82,23 @@ export default function AiReviewPrompt({ parts, weak, compact = false }: { parts
         <button type="button" className="btn secondary" onClick={() => go('weak', weak)}>
           {done === 'weak' ? 'Copied ✓' : 'Copy Weak Topics Prompt'}
         </button>
+        {attemptId && !fix && (
+          <button type="button" className="btn ai-fix-btn" onClick={() => void getFix()} disabled={fixBusy} aria-busy={fixBusy}>
+            {fixBusy ? 'Reading your mistakes…' : '✨ Quick AI fix list'}
+          </button>
+        )}
       </div>
+      {fixError && <p className="notice error" role="alert" style={{ marginTop: 10 }}>{fixError}</p>}
+      {fix && (
+        <div className="ai-fix" aria-live="polite">
+          <h3>What to fix from this test</h3>
+          <ol>
+            {fix.fixes.map((f, i) => <li key={i}><b>{f.topic}</b><span>{f.fix}</span></li>)}
+          </ol>
+          {fix.next && <p className="ai-fix-next"><b>Next 30 minutes:</b> {fix.next}</p>}
+          <p className="muted" style={{ fontSize: '0.8rem', margin: 0 }}>Written by AI from your wrong and skipped answers. Check anything that looks off against the explanations below.</p>
+        </div>
+      )}
       {many && (
         <p className="muted" style={{ fontSize: '0.85rem' }}>
           This test has many questions to review, so the prompt is in {parts.length} parts by topic. Paste each part into a new chat:{' '}
