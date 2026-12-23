@@ -1,0 +1,7007 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Computer Hardware – Practice Set 2 (250 Questions)",
+ "track": "trade",
+ "questions": [
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which generation of computers is linked with artificial intelligence, natural language processing and parallel processing?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fifth generation"
+    },
+    {
+     "key": "B",
+     "en": "Second generation"
+    },
+    {
+     "key": "C",
+     "en": "Third generation"
+    },
+    {
+     "key": "D",
+     "en": "First generation"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "First: vacuum tubes, second: transistors, third: ICs, fourth: microprocessors (VLSI), fifth: AI-based systems that can understand natural language.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "First-generation computers were programmed mainly in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "High-level languages such as C"
+    },
+    {
+     "key": "B",
+     "en": "Fourth-generation languages (4GL)"
+    },
+    {
+     "key": "C",
+     "en": "Machine language"
+    },
+    {
+     "key": "D",
+     "en": "Object-oriented languages"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Vacuum-tube computers were programmed directly in machine language (binary); high-level languages came with the second generation.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "High-level languages such as FORTRAN and COBOL first came into use with which generation of computers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "First generation"
+    },
+    {
+     "key": "B",
+     "en": "Second generation"
+    },
+    {
+     "key": "C",
+     "en": "Fourth generation"
+    },
+    {
+     "key": "D",
+     "en": "Fifth generation"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Second-generation (transistor) computers used assembly language and the first high-level languages, FORTRAN (1957) and COBOL (1959).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which machine designed by Charles Babbage is considered the first design of a general-purpose programmable computer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Difference Engine"
+    },
+    {
+     "key": "B",
+     "en": "Pascaline"
+    },
+    {
+     "key": "C",
+     "en": "Analytical Engine"
+    },
+    {
+     "key": "D",
+     "en": "Tabulating Machine"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The Analytical Engine had a \"mill\" (like an ALU), a \"store\" (memory) and punched-card input. The Difference Engine only calculated tables.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A personal computer built around a single microprocessor and used by one person at a time is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mainframe"
+    },
+    {
+     "key": "B",
+     "en": "Supercomputer"
+    },
+    {
+     "key": "C",
+     "en": "Minicomputer"
+    },
+    {
+     "key": "D",
+     "en": "Microcomputer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Desktops and laptops are microcomputers: their CPU is a single microprocessor chip.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "The \"system unit\" (cabinet) of a desktop computer is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The case holding the motherboard, CPU, RAM, drives and SMPS"
+    },
+    {
+     "key": "B",
+     "en": "The monitor together with its stand and cables"
+    },
+    {
+     "key": "C",
+     "en": "The keyboard, mouse and other input devices"
+    },
+    {
+     "key": "D",
+     "en": "The UPS that gives backup power to the PC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The system unit contains the main processing and storage parts. The monitor, keyboard, mouse and printer are peripherals connected to it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A powerful single-user computer used for CAD drawings, 3D modelling and video editing is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mainframe"
+    },
+    {
+     "key": "B",
+     "en": "Thin client"
+    },
+    {
+     "key": "C",
+     "en": "Embedded system"
+    },
+    {
+     "key": "D",
+     "en": "Workstation"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Workstations have strong CPUs, much RAM and professional graphics cards, but they are still used by one person.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "The small computer built into a washing machine or microwave oven to control it is a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Workstation"
+    },
+    {
+     "key": "B",
+     "en": "Mainframe"
+    },
+    {
+     "key": "C",
+     "en": "Embedded system"
+    },
+    {
+     "key": "D",
+     "en": "Supercomputer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An embedded system is a computer (often a microcontroller) built inside another device to do one fixed job.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A computer can work for hours without getting tired or losing concentration. This characteristic is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Versatility"
+    },
+    {
+     "key": "B",
+     "en": "Diligence"
+    },
+    {
+     "key": "C",
+     "en": "Storage"
+    },
+    {
+     "key": "D",
+     "en": "Intelligence"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Diligence means working continuously with the same accuracy. Versatility means doing many different kinds of jobs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which of these is the largest unit of storage?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Terabyte (TB)"
+    },
+    {
+     "key": "B",
+     "en": "Petabyte (PB)"
+    },
+    {
+     "key": "C",
+     "en": "Gigabyte (GB)"
+    },
+    {
+     "key": "D",
+     "en": "Megabyte (MB)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The order is KB < MB < GB < TB < PB < EB, each 1024 times the one before it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "One nanosecond (ns) is equal to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "10⁻³ second"
+    },
+    {
+     "key": "B",
+     "en": "10⁻⁶ second"
+    },
+    {
+     "key": "C",
+     "en": "10⁻¹² second"
+    },
+    {
+     "key": "D",
+     "en": "10⁻⁹ second"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹, pico = 10⁻¹². Memory access and CPU cycle times are given in nanoseconds.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A pen drive sold as 16 GB shows only about 14.9 GB in Windows. What is the main reason?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 1 GB is taken by the FAT32 allocation table"
+    },
+    {
+     "key": "B",
+     "en": "The controller hides 1 GB of bad sectors"
+    },
+    {
+     "key": "C",
+     "en": "The maker counts 1 GB as 1000³ bytes; Windows uses 1024³"
+    },
+    {
+     "key": "D",
+     "en": "USB 2.0 cannot address the last 1 GB of a drive"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "16,000,000,000 bytes ÷ 1,073,741,824 = 14.9. The drive is not faulty; the two sides use different units.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "In the von Neumann design, the CPU often has to wait because instructions and data share one path to memory. This limit is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Von Neumann bottleneck"
+    },
+    {
+     "key": "B",
+     "en": "Cache coherence problem"
+    },
+    {
+     "key": "C",
+     "en": "Memory leak"
+    },
+    {
+     "key": "D",
+     "en": "Thermal throttling"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Because one bus carries both instructions and data, the CPU can be faster than memory can feed it. Cache memory reduces this effect.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which computer architecture uses separate memories and buses for instructions and for data, as in many microcontrollers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Von Neumann architecture"
+    },
+    {
+     "key": "B",
+     "en": "Client-server architecture"
+    },
+    {
+     "key": "C",
+     "en": "Ring architecture"
+    },
+    {
+     "key": "D",
+     "en": "Harvard architecture"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Harvard architecture can fetch an instruction and data at the same time because they have separate paths.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Machine language, which the CPU understands directly, is written using:",
+   "options": [
+    {
+     "key": "A",
+     "en": "English words"
+    },
+    {
+     "key": "B",
+     "en": "Binary digits 0 and 1"
+    },
+    {
+     "key": "C",
+     "en": "Mnemonics such as ADD and MOV"
+    },
+    {
+     "key": "D",
+     "en": "Flowchart symbols"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Machine code is binary. Mnemonics such as ADD and MOV belong to assembly language, which must be translated.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which program translates assembly language into machine code?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compiler"
+    },
+    {
+     "key": "B",
+     "en": "Interpreter"
+    },
+    {
+     "key": "C",
+     "en": "Assembler"
+    },
+    {
+     "key": "D",
+     "en": "Loader"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An assembler converts assembly mnemonics to machine code; compilers and interpreters translate high-level languages.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "A processor has a word length of 32 bits. How many bytes does it handle in one word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2 bytes"
+    },
+    {
+     "key": "B",
+     "en": "8 bytes"
+    },
+    {
+     "key": "C",
+     "en": "32 bytes"
+    },
+    {
+     "key": "D",
+     "en": "4 bytes"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "1 byte = 8 bits, so 32 ÷ 8 = 4 bytes. A 64-bit processor handles 8 bytes per word.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "Which of these is a peripheral device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printer"
+    },
+    {
+     "key": "B",
+     "en": "ALU"
+    },
+    {
+     "key": "C",
+     "en": "Control unit"
+    },
+    {
+     "key": "D",
+     "en": "CPU register"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Peripherals are devices connected to the computer from outside the CPU, such as printers, scanners and keyboards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "fundamentals",
+   "stem_en": "An operating system such as Windows or Linux is an example of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Application software"
+    },
+    {
+     "key": "B",
+     "en": "Hardware"
+    },
+    {
+     "key": "C",
+     "en": "Utility hardware"
+    },
+    {
+     "key": "D",
+     "en": "System software"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "System software manages the hardware and runs other programs. Application software (for example MS Word) does user tasks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which CPU register holds the data that has just been read from memory or is about to be written to memory?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Memory Data Register (MDR)"
+    },
+    {
+     "key": "B",
+     "en": "Program Counter (PC)"
+    },
+    {
+     "key": "C",
+     "en": "Instruction Register (IR)"
+    },
+    {
+     "key": "D",
+     "en": "Stack Pointer (SP)"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "MAR holds the address; MDR (also called MBR) holds the data going to or coming from that address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "When a processor is called \"64-bit\", it means that:",
+   "options": [
+    {
+     "key": "A",
+     "en": "It has 64 cores that work in parallel"
+    },
+    {
+     "key": "B",
+     "en": "Its clock runs at 64 times the bus speed"
+    },
+    {
+     "key": "C",
+     "en": "It has 64 MB of cache on the chip"
+    },
+    {
+     "key": "D",
+     "en": "It processes data in 64-bit words, with 64-bit registers"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The bit width (word size) is how many bits the CPU processes in one operation. It also allows far more than 4 GB of RAM.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "A CPU has a base clock of 100 MHz and a multiplier of 36. What is its core speed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3.6 GHz"
+    },
+    {
+     "key": "B",
+     "en": "136 MHz"
+    },
+    {
+     "key": "C",
+     "en": "360 MHz"
+    },
+    {
+     "key": "D",
+     "en": "36 GHz"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Core speed = base clock × multiplier = 100 MHz × 36 = 3600 MHz = 3.6 GHz.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "A processor runs at 3 GHz. About how long is one clock cycle?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3 nanoseconds"
+    },
+    {
+     "key": "B",
+     "en": "0.33 nanoseconds"
+    },
+    {
+     "key": "C",
+     "en": "0.33 microseconds"
+    },
+    {
+     "key": "D",
+     "en": "3 milliseconds"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Time = 1 ÷ frequency = 1 ÷ 3,000,000,000 s ≈ 0.33 × 10⁻⁹ s, that is about 0.33 ns.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Ryzen and Athlon processors are made by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Intel"
+    },
+    {
+     "key": "B",
+     "en": "Qualcomm"
+    },
+    {
+     "key": "C",
+     "en": "Nvidia"
+    },
+    {
+     "key": "D",
+     "en": "AMD"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "AMD makes Ryzen and Athlon; Intel makes Core, Core Ultra, Pentium and Celeron; Qualcomm makes Snapdragon for phones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "LGA 1700 and LGA 1851 are motherboard sockets for processors made by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "AMD"
+    },
+    {
+     "key": "B",
+     "en": "Intel"
+    },
+    {
+     "key": "C",
+     "en": "Apple"
+    },
+    {
+     "key": "D",
+     "en": "MediaTek"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Intel desktop CPUs use LGA sockets named by pin count (LGA 1700 for 12th-14th gen, LGA 1851 for Core Ultra 200S). AMD desktop sockets are named AM4 and AM5.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which unit inside a CPU is designed specially for fast floating-point (real number) calculations?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Memory Management Unit (MMU)"
+    },
+    {
+     "key": "B",
+     "en": "Voltage Regulator Module (VRM)"
+    },
+    {
+     "key": "C",
+     "en": "Platform Controller Hub (PCH)"
+    },
+    {
+     "key": "D",
+     "en": "Floating Point Unit (FPU)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The FPU (once a separate maths co-processor such as the 8087) handles numbers with decimal points. It is now built into every CPU.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which unit of the processor translates the virtual addresses used by programs into physical RAM addresses?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Arithmetic Logic Unit (ALU)"
+    },
+    {
+     "key": "B",
+     "en": "Floating Point Unit (FPU)"
+    },
+    {
+     "key": "C",
+     "en": "Memory Management Unit (MMU)"
+    },
+    {
+     "key": "D",
+     "en": "Program Counter (PC)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The MMU maps virtual memory pages to real RAM, which lets the OS use virtual memory and keep programs apart.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Pipelining in a processor means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sending each instruction to a separate CPU in turn"
+    },
+    {
+     "key": "B",
+     "en": "Overlapping the fetch, decode and execute stages of different instructions"
+    },
+    {
+     "key": "C",
+     "en": "Keeping all instructions in cache before running them"
+    },
+    {
+     "key": "D",
+     "en": "Running one instruction fully before fetching the next"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Like an assembly line, different instructions are at different stages at the same moment, so more instructions finish per second.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "In a modern multi-core desktop CPU, which cache level is usually shared by all the cores?",
+   "options": [
+    {
+     "key": "A",
+     "en": "L1 instruction cache"
+    },
+    {
+     "key": "B",
+     "en": "L1 data cache"
+    },
+    {
+     "key": "C",
+     "en": "L3 cache"
+    },
+    {
+     "key": "D",
+     "en": "L2 cache"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each core has its own L1 and, in most current desktop designs, its own L2 cache; the larger L3 cache is shared by all cores.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "What does the \"K\" at the end of an Intel processor name such as Core i7-14700K indicate?",
+   "options": [
+    {
+     "key": "A",
+     "en": "No integrated graphics, so a GPU is needed"
+    },
+    {
+     "key": "B",
+     "en": "Low-power chip meant for thin laptops"
+    },
+    {
+     "key": "C",
+     "en": "A cooler is included in the box"
+    },
+    {
+     "key": "D",
+     "en": "Unlocked multiplier, so it can be overclocked"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "K = unlocked. F means no integrated graphics, and H or U are laptop chips.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Intel's Turbo Boost and AMD's Precision Boost let the processor:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run below the base speed at all times to save power"
+    },
+    {
+     "key": "B",
+     "en": "Use part of the RAM as an extra L3 cache"
+    },
+    {
+     "key": "C",
+     "en": "Run above the base clock speed when temperature and power allow"
+    },
+    {
+     "key": "D",
+     "en": "Turn idle cores into extra graphics cores"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The CPU boosts for short or light loads and returns to base speed when it gets hot or reaches its power limit.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "A laptop becomes slow when it gets very hot, then speeds up again after cooling. This CPU behaviour is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Overclocking"
+    },
+    {
+     "key": "B",
+     "en": "Hyper-Threading"
+    },
+    {
+     "key": "C",
+     "en": "Pipelining"
+    },
+    {
+     "key": "D",
+     "en": "Thermal throttling"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "To protect itself, the CPU lowers its clock speed when it reaches its temperature limit. Cleaning vents and fans usually fixes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Moore's Law states that:",
+   "options": [
+    {
+     "key": "A",
+     "en": "CPU clock speed doubles every six months"
+    },
+    {
+     "key": "B",
+     "en": "Chip prices halve every ten years"
+    },
+    {
+     "key": "C",
+     "en": "The power used by a chip doubles every year"
+    },
+    {
+     "key": "D",
+     "en": "Transistors on a chip roughly double every two years"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Gordon Moore (Intel co-founder) made this observation in 1965 (revised in 1975). It describes the growth from LSI to VLSI and beyond.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Two processors both run at 3.5 GHz, but one finishes the same task much faster. The most likely reason is that the faster one:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Has a higher-wattage SMPS connected"
+    },
+    {
+     "key": "B",
+     "en": "Has a larger hard disk installed"
+    },
+    {
+     "key": "C",
+     "en": "Is connected to a higher-resolution monitor"
+    },
+    {
+     "key": "D",
+     "en": "Does more work in each clock cycle (higher IPC)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Performance = clock speed × work done per cycle. Newer designs, more cache and more cores give more work per cycle.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "On older two-chip motherboards, the southbridge chip handled:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The link between the CPU and the RAM"
+    },
+    {
+     "key": "B",
+     "en": "Slower I/O such as USB, SATA and audio"
+    },
+    {
+     "key": "C",
+     "en": "The AGP graphics card traffic"
+    },
+    {
+     "key": "D",
+     "en": "The CPU core voltage regulation"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The northbridge linked the CPU to RAM and graphics; the southbridge handled the slower devices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "On modern Intel motherboards, the single chipset chip that took over the southbridge functions is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Northbridge"
+    },
+    {
+     "key": "B",
+     "en": "Platform Controller Hub (PCH)"
+    },
+    {
+     "key": "C",
+     "en": "Memory Controller Hub (MCH)"
+    },
+    {
+     "key": "D",
+     "en": "Front Side Bus (FSB)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The memory and graphics controllers moved into the CPU, so only one chipset chip (PCH) remains. AMD calls its chipsets by names such as B650 and X870.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which system bus carries the actual data between the CPU, memory and devices, in both directions?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Address bus"
+    },
+    {
+     "key": "B",
+     "en": "Data bus"
+    },
+    {
+     "key": "C",
+     "en": "Control bus"
+    },
+    {
+     "key": "D",
+     "en": "Power bus"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The data bus is bidirectional. The address bus is one-way from the CPU, and the control bus carries signals such as read and write.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which is the shortest PCI Express slot, often used for small cards such as Wi-Fi or extra USB cards?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PCIe x16"
+    },
+    {
+     "key": "B",
+     "en": "AGP"
+    },
+    {
+     "key": "C",
+     "en": "PCIe x1"
+    },
+    {
+     "key": "D",
+     "en": "DIMM"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PCIe slots come in x1, x4, x8 and x16 sizes; x1 is the shortest and x16 is used for graphics cards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "A PCIe x16 graphics card is fitted in a slot that is full length (x16) but wired for only 4 lanes (x4). What happens?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It works, but with less bandwidth"
+    },
+    {
+     "key": "B",
+     "en": "It will not fit or power on"
+    },
+    {
+     "key": "C",
+     "en": "It works at full x16 bandwidth"
+    },
+    {
+     "key": "D",
+     "en": "It works only after a BIOS update"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "PCIe cards and slots negotiate the number of lanes. Fewer lanes still work, only more slowly. Check the manual for which slot has all 16 lanes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The headers labelled SYS_FAN or CHA_FAN on a motherboard are used to connect:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cabinet (case) fans"
+    },
+    {
+     "key": "B",
+     "en": "The CPU cooler only"
+    },
+    {
+     "key": "C",
+     "en": "Front USB ports"
+    },
+    {
+     "key": "D",
+     "en": "The SATA hard disk"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CPU_FAN is for the CPU cooler; SYS_FAN or CHA_FAN headers power and control the case fans.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "What does the fourth pin of a 4-pin fan header add, compared with a 3-pin header?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A PWM signal to control the fan speed"
+    },
+    {
+     "key": "B",
+     "en": "A tachometer wire to report the fan speed"
+    },
+    {
+     "key": "C",
+     "en": "A +5 V supply for LED lighting"
+    },
+    {
+     "key": "D",
+     "en": "A second ground wire for safety"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A 3-pin header has ground, +12 V and a speed (tachometer) wire. The fourth pin carries PWM (pulse-width modulation), so the board can change the speed with temperature.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The 19-pin (20-position) header on a motherboard labelled USB3 or USB3_1 is used for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The front-panel audio jacks"
+    },
+    {
+     "key": "B",
+     "en": "The front-panel power and reset switches"
+    },
+    {
+     "key": "C",
+     "en": "The rear-panel USB 2.0 ports"
+    },
+    {
+     "key": "D",
+     "en": "The front-panel USB 3.x ports"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Front-panel ports work only when their cable is connected to the matching internal header (USB 2.0 uses a 9-pin header).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "On a motherboard that restarts at random, the technician sees capacitors with bulging or leaking tops. What does this show?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The capacitors have failed and need replacing"
+    },
+    {
+     "key": "B",
+     "en": "They are normal; capacitors swell when warm"
+    },
+    {
+     "key": "C",
+     "en": "The CMOS battery is overcharging them"
+    },
+    {
+     "key": "D",
+     "en": "The RAM is drawing too much current"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Electrolytic capacitors smooth the power to the CPU and chips. Swollen or leaking ones cause instability or no boot.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Can a Micro-ATX motherboard be fitted in a standard ATX cabinet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "No, it fits only a Micro-ATX cabinet"
+    },
+    {
+     "key": "B",
+     "en": "No, its I/O shield will not match"
+    },
+    {
+     "key": "C",
+     "en": "Only with a special adapter plate"
+    },
+    {
+     "key": "D",
+     "en": "Yes, ATX cases have Micro-ATX mounting holes"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Micro-ATX (9.6 × 9.6 in) uses a subset of the ATX mounting holes, so it fits ATX cases. Fit standoffs only under its holes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "When choosing a new CPU for an existing motherboard, which must match first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The SMPS colour and the fan size"
+    },
+    {
+     "key": "B",
+     "en": "The monitor size and its resolution"
+    },
+    {
+     "key": "C",
+     "en": "The CPU socket type and chipset support"
+    },
+    {
+     "key": "D",
+     "en": "The keyboard layout and its brand"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A CPU fits only its own socket (for example LGA 1700 or AM5), and the chipset and BIOS must support that CPU model.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The circuit on the motherboard that keeps the date and time running while the PC is switched off is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Front Side Bus"
+    },
+    {
+     "key": "B",
+     "en": "Real-Time Clock (RTC)"
+    },
+    {
+     "key": "C",
+     "en": "Voltage Regulator Module"
+    },
+    {
+     "key": "D",
+     "en": "PCIe controller"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The RTC is powered by the coin cell (CMOS battery), so the clock keeps running without mains power.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "A motherboard manual says that using the second M.2 slot disables two SATA ports. Why does this happen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "M.2 drives draw too much SMPS power"
+    },
+    {
+     "key": "B",
+     "en": "The BIOS can count only four drives"
+    },
+    {
+     "key": "C",
+     "en": "SATA and M.2 use the same drive letter"
+    },
+    {
+     "key": "D",
+     "en": "They share the same chipset lanes"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The chipset has a fixed number of high-speed lanes, so some connectors share them. Always read the lane-sharing table in the manual.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which motherboard form factor is larger than standard ATX and is used in high-end workstations?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Micro-ATX"
+    },
+    {
+     "key": "B",
+     "en": "Mini-ITX"
+    },
+    {
+     "key": "C",
+     "en": "Nano-ITX"
+    },
+    {
+     "key": "D",
+     "en": "E-ATX"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "E-ATX is about 12 × 13 inches, wider than ATX (12 × 9.6 in), and needs a larger cabinet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Expansion cards such as a network card or a sound card are fitted into the motherboard's:",
+   "options": [
+    {
+     "key": "A",
+     "en": "DIMM slots"
+    },
+    {
+     "key": "B",
+     "en": "SATA ports"
+    },
+    {
+     "key": "C",
+     "en": "PCIe expansion slots"
+    },
+    {
+     "key": "D",
+     "en": "CPU socket"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PCIe expansion slots take add-on cards; DIMM slots take RAM and SATA ports take drives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "DDR4 and DDR5 desktop modules both have 288 pins. Can a DDR4 module be fitted in a DDR5 slot?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Yes, both have 288 pins"
+    },
+    {
+     "key": "B",
+     "en": "No, the notch position and electrical design differ"
+    },
+    {
+     "key": "C",
+     "en": "Yes, but it runs at DDR4 speed"
+    },
+    {
+     "key": "D",
+     "en": "Yes, after a BIOS update"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Each DDR generation has its key notch in a different position, so the wrong type cannot be pushed in. A board supports only one type.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Which of these is the newest generation of desktop RAM?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DDR5"
+    },
+    {
+     "key": "B",
+     "en": "DDR3"
+    },
+    {
+     "key": "C",
+     "en": "DDR2"
+    },
+    {
+     "key": "D",
+     "en": "SDRAM"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The order is SDRAM, DDR, DDR2, DDR3, DDR4, DDR5. DDR5 is used with the latest Intel and AMD platforms.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A RAM module is labelled DDR4-3200. What does 3200 mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3200 MB of capacity"
+    },
+    {
+     "key": "B",
+     "en": "3200 mega-transfers per second (MT/s)"
+    },
+    {
+     "key": "C",
+     "en": "A 3200 MHz CPU clock"
+    },
+    {
+     "key": "D",
+     "en": "A 3.2 V supply voltage"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "DDR moves data twice per clock, so a 1600 MHz clock gives 3200 MT/s. This number is often loosely called \"3200 MHz\". (Ref: JEDEC DDR4 standard)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "DDR4-3200 memory is also sold as PC4-25600. What does 25600 stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Capacity of about 25,600 MB"
+    },
+    {
+     "key": "B",
+     "en": "Clock speed of about 25.6 GHz"
+    },
+    {
+     "key": "C",
+     "en": "Peak bandwidth of about 25,600 MB/s"
+    },
+    {
+     "key": "D",
+     "en": "About 25,600 chips on the module"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A module has a 64-bit (8-byte) bus: 3200 MT/s × 8 bytes = 25,600 MB/s.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "What does the CAS latency (CL) figure, such as CL16, on a RAM label tell you?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Number of chips on the module"
+    },
+    {
+     "key": "B",
+     "en": "Maximum voltage of the module"
+    },
+    {
+     "key": "C",
+     "en": "Clock cycles of delay before data is returned"
+    },
+    {
+     "key": "D",
+     "en": "Number of modules in the kit"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "CL16 means 16 cycles of delay. Real delay depends on both CL and speed, so DDR4-3200 CL16 is about 10 ns.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "The memory fitted on a dedicated graphics card is usually:",
+   "options": [
+    {
+     "key": "A",
+     "en": "GDDR memory, such as GDDR6"
+    },
+    {
+     "key": "B",
+     "en": "SRAM, the same as CPU cache"
+    },
+    {
+     "key": "C",
+     "en": "EEPROM, like the BIOS chip"
+    },
+    {
+     "key": "D",
+     "en": "NAND flash, like an SSD"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "GDDR is made for very high bandwidth to feed the GPU. It is separate from the system RAM.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A PC uses the graphics built into the CPU (integrated graphics). Where does the graphics memory come from?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A GDDR chip fitted on the SMPS"
+    },
+    {
+     "key": "B",
+     "en": "A part of the system RAM is shared"
+    },
+    {
+     "key": "C",
+     "en": "The CMOS memory on the board"
+    },
+    {
+     "key": "D",
+     "en": "The BIOS flash chip on the board"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Integrated graphics has no memory of its own, so it borrows system RAM. That is why such PCs show slightly less usable RAM.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "RAM is called \"random access\" memory because:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Any location can be reached directly, in equal time"
+    },
+    {
+     "key": "B",
+     "en": "Data is stored at random places by chance"
+    },
+    {
+     "key": "C",
+     "en": "Data must be read in order, like a tape"
+    },
+    {
+     "key": "D",
+     "en": "The CPU picks a memory chip at random"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In random access, the time to reach a location does not depend on its position. A tape, by contrast, has sequential access.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A PC with too little RAM spends more time moving pages between RAM and the disk than running programs. This condition is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Shadowing"
+    },
+    {
+     "key": "B",
+     "en": "Overclocking"
+    },
+    {
+     "key": "C",
+     "en": "Defragmenting"
+    },
+    {
+     "key": "D",
+     "en": "Thrashing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In thrashing the disk light stays on and the PC becomes extremely slow. Adding RAM or closing programs fixes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A 64-bit Windows PC has 8 GB of RAM fitted, but System shows \"7.9 GB usable\". Why?",
+   "options": [
+    {
+     "key": "A",
+     "en": "One of the RAM chips is faulty"
+    },
+    {
+     "key": "B",
+     "en": "The page file uses 0.1 GB of RAM"
+    },
+    {
+     "key": "C",
+     "en": "Windows keeps 0.1 GB for antivirus"
+    },
+    {
+     "key": "D",
+     "en": "Some is reserved for hardware such as graphics"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Firmware and integrated graphics reserve some memory. A large gap (for example 4 GB of 8 GB) points to a 32-bit OS or a badly seated module.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A 2666 MT/s module and a 3200 MT/s module are fitted together in one PC. What usually happens?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Both modules run at 3200 MT/s"
+    },
+    {
+     "key": "B",
+     "en": "Both modules run at 2666 MT/s"
+    },
+    {
+     "key": "C",
+     "en": "Only the faster module is used"
+    },
+    {
+     "key": "D",
+     "en": "Each module runs at its own speed"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "All modules on a channel run at a common speed, so the system uses the speed of the slowest one. Matching kits are best.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Pen drives, memory cards and SSDs store data in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "DRAM"
+    },
+    {
+     "key": "B",
+     "en": "SRAM"
+    },
+    {
+     "key": "C",
+     "en": "Magnetic platters"
+    },
+    {
+     "key": "D",
+     "en": "NAND flash memory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "NAND flash is non-volatile, so it keeps data without power. It is written in pages and erased in blocks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Mask ROM is programmed:",
+   "options": [
+    {
+     "key": "A",
+     "en": "By the maker during chip manufacture"
+    },
+    {
+     "key": "B",
+     "en": "By the user once, with a programmer"
+    },
+    {
+     "key": "C",
+     "en": "By the user, with ultraviolet light"
+    },
+    {
+     "key": "D",
+     "en": "By the user electrically, many times"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In mask ROM the data is built into the chip. PROM is written once by the user, EPROM is erased by UV light and EEPROM electrically.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "What is the purpose of enabling an XMP (Intel) or EXPO (AMD) profile in the BIOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run the RAM at its rated speed and timings"
+    },
+    {
+     "key": "B",
+     "en": "Clear all CMOS settings to defaults"
+    },
+    {
+     "key": "C",
+     "en": "Turn on Secure Boot for Windows 11"
+    },
+    {
+     "key": "D",
+     "en": "Test the RAM for errors at start-up"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Without a profile, the RAM runs at a safe JEDEC default speed. The profile stores the speed the module is sold for.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A small memory area that temporarily holds data being sent to a slower device, such as a printer, is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Buffer"
+    },
+    {
+     "key": "B",
+     "en": "Register"
+    },
+    {
+     "key": "C",
+     "en": "Mask ROM"
+    },
+    {
+     "key": "D",
+     "en": "Partition"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A buffer lets the fast CPU hand over data quickly while the slow device takes it at its own speed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A \"cache hit\" means that:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The data the CPU needed was found in the cache"
+    },
+    {
+     "key": "B",
+     "en": "The cache memory has been damaged"
+    },
+    {
+     "key": "C",
+     "en": "The data had to be fetched from the hard disk"
+    },
+    {
+     "key": "D",
+     "en": "The cache is full and must be cleared"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "On a hit, the CPU gets the data quickly. On a miss, it must fetch from slower RAM.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "A thin laptop has its RAM soldered on the motherboard. What does this mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The RAM keeps its data without power"
+    },
+    {
+     "key": "B",
+     "en": "The RAM is faster than the CPU cache"
+    },
+    {
+     "key": "C",
+     "en": "The RAM cannot be upgraded by swapping modules"
+    },
+    {
+     "key": "D",
+     "en": "The RAM can be removed without tools"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Soldered (onboard) RAM saves space but cannot be replaced. Buy enough RAM at the start.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "LPDDR memory (such as LPDDR5) is mainly used in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Servers that need ECC memory"
+    },
+    {
+     "key": "B",
+     "en": "Graphics cards for gaming"
+    },
+    {
+     "key": "C",
+     "en": "Desktop PCs with DIMM slots"
+    },
+    {
+     "key": "D",
+     "en": "Phones, tablets and thin laptops"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "LP stands for Low Power. It saves battery and is usually soldered close to the processor.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Memory that is searched by its contents rather than by an address is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Virtual memory"
+    },
+    {
+     "key": "B",
+     "en": "Sequential access memory"
+    },
+    {
+     "key": "C",
+     "en": "Read-only memory"
+    },
+    {
+     "key": "D",
+     "en": "Associative memory"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Associative memory compares the search value with all stored words at once. It is used in CPU cache tags and network switches.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Which older memory module type had the pins on both sides of the board connected together (the same signal on each side)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DIMM"
+    },
+    {
+     "key": "B",
+     "en": "SO-DIMM"
+    },
+    {
+     "key": "C",
+     "en": "SIMM"
+    },
+    {
+     "key": "D",
+     "en": "M.2"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SIMM = Single In-line Memory Module. In a DIMM the two sides carry separate signals, giving a wider data path.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "The main memory of a computer, which holds the programs that are running, is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "RAM"
+    },
+    {
+     "key": "B",
+     "en": "Hard disk"
+    },
+    {
+     "key": "C",
+     "en": "Pen drive"
+    },
+    {
+     "key": "D",
+     "en": "DVD"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Programs are loaded from storage into RAM (main or primary memory) so the CPU can run them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "Adding more RAM to a computer generally lets it:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run more programs at once without slowing"
+    },
+    {
+     "key": "B",
+     "en": "Store more files permanently"
+    },
+    {
+     "key": "C",
+     "en": "Boot without a hard disk or SSD"
+    },
+    {
+     "key": "D",
+     "en": "Connect to faster Wi-Fi networks"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "RAM is working memory. More RAM means less use of the slow page file on the disk. Permanent files are kept in storage.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "In Windows, virtual memory is kept on the disk in a hidden file named:",
+   "options": [
+    {
+     "key": "A",
+     "en": "boot.ini"
+    },
+    {
+     "key": "B",
+     "en": "autoexec.bat"
+    },
+    {
+     "key": "C",
+     "en": "config.sys"
+    },
+    {
+     "key": "D",
+     "en": "pagefile.sys"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "pagefile.sys in the root of C: holds pages moved out of RAM. Its size can be set in System Properties.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "memory",
+   "stem_en": "When a Windows PC goes into Sleep mode, where are the open programs and documents kept?",
+   "options": [
+    {
+     "key": "A",
+     "en": "In a file on the disk, with the power fully off"
+    },
+    {
+     "key": "B",
+     "en": "In the CMOS chip"
+    },
+    {
+     "key": "C",
+     "en": "In RAM, which stays powered at a very low level"
+    },
+    {
+     "key": "D",
+     "en": "In the BIOS flash chip"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Sleep keeps RAM powered so the PC wakes in seconds, but a power cut loses the work. Hibernate saves RAM to the disk instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "What is the capacity of a single-layer Blu-ray disc?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4.7 GB"
+    },
+    {
+     "key": "B",
+     "en": "700 MB"
+    },
+    {
+     "key": "C",
+     "en": "25 GB"
+    },
+    {
+     "key": "D",
+     "en": "8.5 GB"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "CD about 700 MB, DVD 4.7 GB (single layer), Blu-ray 25 GB (single layer) and 50 GB (dual layer).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "What is the capacity of a dual-layer (DVD-9) DVD?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8.5 GB"
+    },
+    {
+     "key": "B",
+     "en": "4.7 GB"
+    },
+    {
+     "key": "C",
+     "en": "17 GB"
+    },
+    {
+     "key": "D",
+     "en": "25 GB"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A second layer almost doubles the 4.7 GB of a single-layer DVD to about 8.5 GB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "A track on a hard disk platter is divided into small parts that each hold a fixed amount of data. These parts are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Clusters"
+    },
+    {
+     "key": "B",
+     "en": "Sectors"
+    },
+    {
+     "key": "C",
+     "en": "Cylinders"
+    },
+    {
+     "key": "D",
+     "en": "Partitions"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A sector is the smallest physical storage unit of a disk. A cluster is a group of sectors used by the file system.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which part of a hard disk drive reads and writes the data on the platters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read/write head on the actuator arm"
+    },
+    {
+     "key": "B",
+     "en": "Spindle motor under the platters"
+    },
+    {
+     "key": "C",
+     "en": "Cache chip on the controller board"
+    },
+    {
+     "key": "D",
+     "en": "Magnet of the voice-coil motor"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The heads float a tiny distance above the spinning platters; the actuator arm moves them across the tracks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "The usual size of a hard disk drive used in laptops is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "2.5-inch"
+    },
+    {
+     "key": "B",
+     "en": "3.5-inch"
+    },
+    {
+     "key": "C",
+     "en": "5.25-inch"
+    },
+    {
+     "key": "D",
+     "en": "8-inch"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Desktop HDDs are 3.5-inch; laptop HDDs and SATA SSDs are 2.5-inch. 5.25-inch bays were used for optical drives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which disc can be written only once by the user, after which it can only be read?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CD-RW"
+    },
+    {
+     "key": "B",
+     "en": "DVD-RW"
+    },
+    {
+     "key": "C",
+     "en": "CD-R"
+    },
+    {
+     "key": "D",
+     "en": "DVD-RAM"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "R means Recordable (write once). RW means ReWritable and can be erased and written many times.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "What is the maximum interface speed of SATA III (SATA revision 3.x)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6 Gbps"
+    },
+    {
+     "key": "B",
+     "en": "480 Mbps"
+    },
+    {
+     "key": "C",
+     "en": "1.5 Gbps"
+    },
+    {
+     "key": "D",
+     "en": "32 Gbps"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "SATA I: 1.5 Gbps, SATA II: 3 Gbps, SATA III: 6 Gbps (about 600 MB/s of real data). That is why SATA SSDs stop near 550 MB/s. (Ref: SATA-IO specification)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "How is a full format different from a quick format in Windows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A full format also scans every sector for errors"
+    },
+    {
+     "key": "B",
+     "en": "A quick format also scans every sector"
+    },
+    {
+     "key": "C",
+     "en": "A full format makes the disk read-only"
+    },
+    {
+     "key": "D",
+     "en": "A quick format erases data permanently"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A quick format only creates a new empty file system. A full format also checks every sector (and since Windows Vista also overwrites the data with zeros), so it takes much longer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "The TBW (terabytes written) rating of an SSD tells you:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Its top read speed in TB per second"
+    },
+    {
+     "key": "B",
+     "en": "The total data it can write over its life"
+    },
+    {
+     "key": "C",
+     "en": "Its usable storage capacity in TB"
+    },
+    {
+     "key": "D",
+     "en": "The total data it can read before failing"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Flash cells survive only a limited number of write cycles. A 1 TB SSD rated at 600 TBW is expected to handle 600 TB of writes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "An SSHD (solid-state hybrid drive) is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A hard disk with a small flash cache built in"
+    },
+    {
+     "key": "B",
+     "en": "An SSD with a small hard disk for backup"
+    },
+    {
+     "key": "C",
+     "en": "Two SSDs joined in RAID 0"
+    },
+    {
+     "key": "D",
+     "en": "An optical drive with flash memory"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The SSHD keeps often-used files in its flash cache and the rest on its spinning platters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Data on a CD or DVD is stored as:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pits and lands, read by a laser"
+    },
+    {
+     "key": "B",
+     "en": "Magnetic patterns read by a head"
+    },
+    {
+     "key": "C",
+     "en": "Electric charges in flash cells"
+    },
+    {
+     "key": "D",
+     "en": "Tiny holes punched through the disc"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The laser light reflects differently from pits and lands, and the drive turns these changes into 0s and 1s.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Older hard disks and CD drives connected with a wide 40-pin ribbon cable used which interface?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PATA (IDE)"
+    },
+    {
+     "key": "B",
+     "en": "SATA"
+    },
+    {
+     "key": "C",
+     "en": "NVMe"
+    },
+    {
+     "key": "D",
+     "en": "eSATA"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Parallel ATA (IDE) used 40-pin ribbon cables with up to two drives per cable. SATA replaced it with thin 7-pin cables.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Two PATA (IDE) drives are connected on one ribbon cable. How are they told apart?",
+   "options": [
+    {
+     "key": "A",
+     "en": "By the SATA port they are plugged into"
+    },
+    {
+     "key": "B",
+     "en": "By the colour of their power cable"
+    },
+    {
+     "key": "C",
+     "en": "By their capacity, largest first"
+    },
+    {
+     "key": "D",
+     "en": "By master/slave (or cable select) jumpers"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "One drive must be set as master and the other as slave, or both as cable select. Wrong jumpers mean a drive is not detected.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "How is a SAN (Storage Area Network) different from a NAS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A SAN gives servers block-level storage"
+    },
+    {
+     "key": "B",
+     "en": "A SAN shares files over the normal LAN"
+    },
+    {
+     "key": "C",
+     "en": "A SAN is a single external USB drive"
+    },
+    {
+     "key": "D",
+     "en": "A SAN stores data only in the cloud"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A NAS shares files over the normal LAN. A SAN appears to servers like local disks and usually uses Fibre Channel or iSCSI.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "RAID 10 (1+0) combines which two methods, and how many disks does it need at least?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mirroring and striping; at least 4 disks"
+    },
+    {
+     "key": "B",
+     "en": "Parity and compression; at least 2 disks"
+    },
+    {
+     "key": "C",
+     "en": "Striping only; at least 1 disk"
+    },
+    {
+     "key": "D",
+     "en": "Mirroring only; at least 3 disks"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "RAID 10 stripes data across mirrored pairs, so it is fast and can survive a disk failure in each pair.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "A \"head crash\" in a hard disk drive means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The SATA cable has come loose"
+    },
+    {
+     "key": "B",
+     "en": "The head has touched and damaged the platter"
+    },
+    {
+     "key": "C",
+     "en": "The partition table has been deleted"
+    },
+    {
+     "key": "D",
+     "en": "The drive has run out of free space"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Shocks while the disk is spinning can cause a head crash, often with clicking noises and lost data. Back up and replace the drive.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Why is exFAT often used for large pen drives and memory cards?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It allows files over 4 GB on most devices"
+    },
+    {
+     "key": "B",
+     "en": "It encrypts every file automatically"
+    },
+    {
+     "key": "C",
+     "en": "It makes the drive bootable on any PC"
+    },
+    {
+     "key": "D",
+     "en": "It doubles the capacity of the drive"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "FAT32 cannot hold a single file over 4 GB. NTFS is mainly for Windows, while exFAT is widely supported on removable media.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "What is the average rotational latency of a 7200 rpm hard disk?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 8.33 ms"
+    },
+    {
+     "key": "B",
+     "en": "About 0.42 ms"
+    },
+    {
+     "key": "C",
+     "en": "About 72 ms"
+    },
+    {
+     "key": "D",
+     "en": "About 4.17 ms"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "One turn takes 60 ÷ 7200 = 8.33 ms. On average the sector is half a turn away, so latency ≈ 4.17 ms.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "What happens when the small lock switch on the side of a full-size SD card is moved to \"Lock\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It can be read but not written to"
+    },
+    {
+     "key": "B",
+     "en": "It is formatted automatically"
+    },
+    {
+     "key": "C",
+     "en": "It works only in a camera"
+    },
+    {
+     "key": "D",
+     "en": "It is locked with a password"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The lock tab tells the card reader to treat the card as write-protected, protecting the photos or files on it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "storage-devices",
+   "stem_en": "Which memory card is commonly used to add storage to smartphones and action cameras?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CompactFlash card"
+    },
+    {
+     "key": "B",
+     "en": "SIM card"
+    },
+    {
+     "key": "C",
+     "en": "microSD card"
+    },
+    {
+     "key": "D",
+     "en": "Smart card"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "microSD cards are tiny (15 × 11 mm). A SIM card identifies the mobile subscriber and does not add storage.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which input device captures live video for video calls and online classes?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plotter"
+    },
+    {
+     "key": "B",
+     "en": "Projector"
+    },
+    {
+     "key": "C",
+     "en": "Speaker"
+    },
+    {
+     "key": "D",
+     "en": "Webcam"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A webcam is a small digital camera connected by USB or built into the laptop lid.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A light pen was used mainly to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Point at or draw directly on the screen"
+    },
+    {
+     "key": "B",
+     "en": "Read barcodes on products"
+    },
+    {
+     "key": "C",
+     "en": "Read magnetic ink on cheques"
+    },
+    {
+     "key": "D",
+     "en": "Scan printed pages into the PC"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A light pen senses the light from the screen where it touches. It worked with CRT monitors and was used in CAD.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A trackball is a pointing device in which:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A ball is rolled by the fingers; the device stays still"
+    },
+    {
+     "key": "B",
+     "en": "A laser under the base tracks the desk"
+    },
+    {
+     "key": "C",
+     "en": "A pen is moved over a flat tablet"
+    },
+    {
+     "key": "D",
+     "en": "A finger slides over a flat touch pad"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A trackball is like an upside-down mouse. It needs little desk space and is useful for users with limited arm movement.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which key turns the numeric keypad on a keyboard on and off?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Caps Lock"
+    },
+    {
+     "key": "B",
+     "en": "Scroll Lock"
+    },
+    {
+     "key": "C",
+     "en": "Num Lock"
+    },
+    {
+     "key": "D",
+     "en": "Insert"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "With Num Lock off, the keypad keys act as arrows, Home, End, Page Up and Page Down.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A keyboard in which every key has its own separate switch, giving a clear click and long life, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Membrane keyboard"
+    },
+    {
+     "key": "B",
+     "en": "Virtual keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Braille display"
+    },
+    {
+     "key": "D",
+     "en": "Mechanical keyboard"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Membrane keyboards use a rubber dome sheet; mechanical keyboards use an individual switch under each key.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A scanner in which the page is placed face down on a glass plate and scanned under a cover is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Handheld scanner"
+    },
+    {
+     "key": "B",
+     "en": "Flatbed scanner"
+    },
+    {
+     "key": "C",
+     "en": "Drum plotter"
+    },
+    {
+     "key": "D",
+     "en": "Barcode reader"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Flatbed scanners are the usual office type and can also scan books and photos.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A wireless mouse usually connects to the PC through Bluetooth or a small USB plug-in receiver called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dongle"
+    },
+    {
+     "key": "B",
+     "en": "Docking station"
+    },
+    {
+     "key": "C",
+     "en": "Crimper"
+    },
+    {
+     "key": "D",
+     "en": "Repeater"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The dongle receives the mouse signal (often in the 2.4 GHz band) and passes it to the PC over USB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "The pointer of an optical mouse jumps or does not move when the mouse is used on a clear glass table. Why?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The sensor sees no surface texture on glass"
+    },
+    {
+     "key": "B",
+     "en": "The mouse ball needs cleaning"
+    },
+    {
+     "key": "C",
+     "en": "The USB port gives too little power"
+    },
+    {
+     "key": "D",
+     "en": "The mouse driver is out of date"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An optical mouse photographs the surface many times a second to see movement. Glass and mirrors give it nothing to track.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A KVM switch lets a technician:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Use one keyboard, monitor and mouse for several PCs"
+    },
+    {
+     "key": "B",
+     "en": "Join two networks with one cable"
+    },
+    {
+     "key": "C",
+     "en": "Share one printer between several PCs"
+    },
+    {
+     "key": "D",
+     "en": "Supply backup power to several PCs"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "KVM = Keyboard, Video, Mouse. It is used in server rooms and labs to save space and devices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which of the following is NOT an input device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Scanner"
+    },
+    {
+     "key": "B",
+     "en": "Plotter"
+    },
+    {
+     "key": "C",
+     "en": "Joystick"
+    },
+    {
+     "key": "D",
+     "en": "Webcam"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A plotter is an output device that draws large drawings on paper. The others send data into the computer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which part of the sound card converts the analogue signal from a microphone into digital data?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ADC (analogue-to-digital converter)"
+    },
+    {
+     "key": "B",
+     "en": "DAC (digital-to-analogue converter)"
+    },
+    {
+     "key": "C",
+     "en": "GPU"
+    },
+    {
+     "key": "D",
+     "en": "VRM"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The ADC samples the sound wave many thousands of times a second. The DAC does the reverse for speakers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "A stylus works on a resistive touch screen but not on a phone's capacitive screen. The likely reason is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "It needs more pressure than a stylus gives"
+    },
+    {
+     "key": "B",
+     "en": "It senses charge, so it needs a conductive tip"
+    },
+    {
+     "key": "C",
+     "en": "It works only with a Bluetooth stylus"
+    },
+    {
+     "key": "D",
+     "en": "It is disabled while the phone charges"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Resistive screens respond to pressure; capacitive screens respond to the charge of a finger or a conductive tip.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Output shown on a monitor screen, which cannot be touched or kept on paper, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hard copy"
+    },
+    {
+     "key": "B",
+     "en": "Carbon copy"
+    },
+    {
+     "key": "C",
+     "en": "Soft copy"
+    },
+    {
+     "key": "D",
+     "en": "Back-up copy"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Printed output is hard copy; output on the screen or played through speakers is soft copy.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A \"2.1\" speaker system has:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Two speakers and one subwoofer"
+    },
+    {
+     "key": "B",
+     "en": "Two subwoofers and one speaker"
+    },
+    {
+     "key": "C",
+     "en": "Twenty-one speakers"
+    },
+    {
+     "key": "D",
+     "en": "Two microphones and one speaker"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The first number is the main speakers and the \".1\" is the low-frequency subwoofer. 5.1 means five speakers and one subwoofer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which part of a sound card converts digital audio into the analogue signal sent to speakers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ADC (analogue-to-digital converter)"
+    },
+    {
+     "key": "B",
+     "en": "DAC (digital-to-analogue converter)"
+    },
+    {
+     "key": "C",
+     "en": "CMOS"
+    },
+    {
+     "key": "D",
+     "en": "SMPS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Speakers need a continuously changing voltage, so the DAC turns the stored digital samples back into a sound wave.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A DLP projector forms the picture using:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A small high-brightness CRT"
+    },
+    {
+     "key": "B",
+     "en": "A chip of thousands of tiny tilting mirrors"
+    },
+    {
+     "key": "C",
+     "en": "Three small LCD panels"
+    },
+    {
+     "key": "D",
+     "en": "A scanning laser and phosphor"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "DLP (Digital Light Processing) uses a DMD chip whose micro-mirrors tilt to reflect light on or off each pixel. Other projectors use LCD panels.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which output helps a visually impaired user by reading the screen text aloud?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A plotter"
+    },
+    {
+     "key": "B",
+     "en": "A speech synthesiser"
+    },
+    {
+     "key": "C",
+     "en": "A thermal printer"
+    },
+    {
+     "key": "D",
+     "en": "A projector"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Screen readers such as Narrator or NVDA use speech synthesis. Braille embossers and displays are other options.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The small vibration a phone gives when you tap a key on its screen is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Thermal printing"
+    },
+    {
+     "key": "B",
+     "en": "Optical tracking"
+    },
+    {
+     "key": "C",
+     "en": "Degaussing"
+    },
+    {
+     "key": "D",
+     "en": "Haptic feedback"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Haptic output uses a vibration motor to give the sense of touch, so the phone itself acts as an output device.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The main job of a graphics card (GPU) is to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Store files permanently"
+    },
+    {
+     "key": "B",
+     "en": "Supply power to the motherboard"
+    },
+    {
+     "key": "C",
+     "en": "Connect the PC to the Internet"
+    },
+    {
+     "key": "D",
+     "en": "Process images and send the picture to the monitor"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The GPU renders 2D and 3D images and outputs them through ports such as HDMI and DisplayPort.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A daisy-wheel printer is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A non-impact printer using toner"
+    },
+    {
+     "key": "B",
+     "en": "A thermal printer for receipts"
+    },
+    {
+     "key": "C",
+     "en": "An impact printer for letter-quality text"
+    },
+    {
+     "key": "D",
+     "en": "An inkjet printer for photos"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each petal of the wheel carries a fully formed character that strikes the ribbon, like a typewriter.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Why are dot-matrix printers still used in some banks, railways and offices?",
+   "options": [
+    {
+     "key": "A",
+     "en": "They print the best quality colour photos"
+    },
+    {
+     "key": "B",
+     "en": "They can print carbon copies on multi-part forms"
+    },
+    {
+     "key": "C",
+     "en": "They are the quietest type of printer"
+    },
+    {
+     "key": "D",
+     "en": "They print faster than laser printers"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Only impact printers press hard enough to print through several layers of paper at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The print head of a typical dot-matrix printer has:",
+   "options": [
+    {
+     "key": "A",
+     "en": "9 or 24 pins"
+    },
+    {
+     "key": "B",
+     "en": "1 pin"
+    },
+    {
+     "key": "C",
+     "en": "4 nozzles"
+    },
+    {
+     "key": "D",
+     "en": "A laser diode"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Pins strike the ribbon to form dots. A 24-pin head gives better (\"near letter quality\") print than a 9-pin head.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A line printer is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plotter that draws only straight lines"
+    },
+    {
+     "key": "B",
+     "en": "Thermal printer for single-line receipts"
+    },
+    {
+     "key": "C",
+     "en": "High-speed impact printer that prints a line at a time"
+    },
+    {
+     "key": "D",
+     "en": "Inkjet printer that prints one dot at a time"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Line printers (drum or chain) were used with mainframes for bulk printing, measured in lines per minute.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "In a laser printer, which part holds the electrostatic image of the page drawn by the laser?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The fuser roller"
+    },
+    {
+     "key": "B",
+     "en": "The photosensitive drum"
+    },
+    {
+     "key": "C",
+     "en": "The transfer roller"
+    },
+    {
+     "key": "D",
+     "en": "The paper pickup roller"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The laser discharges spots on the charged drum. Toner sticks to these spots and is then transferred to the paper.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What is the correct order of the main steps in laser printing?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fusing, charging, transferring, exposing, developing"
+    },
+    {
+     "key": "B",
+     "en": "Developing, fusing, charging, exposing, transferring"
+    },
+    {
+     "key": "C",
+     "en": "Charging, exposing, developing, transferring, fusing"
+    },
+    {
+     "key": "D",
+     "en": "Exposing, fusing, developing, charging, transferring"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The drum is charged, the laser exposes the image, toner develops it, it is transferred to paper and the fuser melts it in. The drum is then cleaned. (Ref: CompTIA A+ laser imaging process)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The toner used in a laser printer is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A water-based liquid ink"
+    },
+    {
+     "key": "B",
+     "en": "A wax-coated ribbon"
+    },
+    {
+     "key": "C",
+     "en": "A solid ink stick"
+    },
+    {
+     "key": "D",
+     "en": "A fine dry powder"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Toner powder is attracted to the drum and melted onto paper by the fuser. Avoid breathing it or spilling it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "How does a thermal (bubble-jet) inkjet printer push a drop of ink out of a nozzle?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A piezo crystal flexes and squeezes the ink out"
+    },
+    {
+     "key": "B",
+     "en": "A pin strikes an inked ribbon on the paper"
+    },
+    {
+     "key": "C",
+     "en": "A charged drum attracts ink to the paper"
+    },
+    {
+     "key": "D",
+     "en": "A heater boils the ink, and the bubble pushes a drop out"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "HP and Canon use thermal inkjet heads. Epson uses piezoelectric crystals that flex to push the ink.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "An inkjet printer that has not been used for weeks prints lines missing from the text. What should be tried first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Replace the fuser unit"
+    },
+    {
+     "key": "B",
+     "en": "Replace the toner drum"
+    },
+    {
+     "key": "C",
+     "en": "Reinstall the printer driver"
+    },
+    {
+     "key": "D",
+     "en": "Run the head cleaning utility"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Ink dries in unused nozzles. The cleaning cycle forces ink through them; printing a page every week prevents it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "After a new toner cartridge is fitted, a laser printer prints completely blank pages. What is the most likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The fuser temperature is too low"
+    },
+    {
+     "key": "B",
+     "en": "The paper is loaded upside down"
+    },
+    {
+     "key": "C",
+     "en": "The sealing tape was not removed"
+    },
+    {
+     "key": "D",
+     "en": "The printer driver is too new"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "New cartridges have a seal or tape that stops toner leaking in transit. It must be removed before use.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What is the correct way to clear a paper jam?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Switch off, open the doors and pull it along the paper path"
+    },
+    {
+     "key": "B",
+     "en": "Pull it out quickly while the printer runs"
+    },
+    {
+     "key": "C",
+     "en": "Pull it hard against the paper direction"
+    },
+    {
+     "key": "D",
+     "en": "Cut it free with a screwdriver"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Pulling in the paper path avoids tearing it and leaving bits inside. Be careful: the fuser of a laser printer is very hot.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Barcode label printers that make long-lasting labels by melting wax or resin from a ribbon onto the label are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Direct thermal printers"
+    },
+    {
+     "key": "B",
+     "en": "Daisy-wheel printers"
+    },
+    {
+     "key": "C",
+     "en": "Plotters"
+    },
+    {
+     "key": "D",
+     "en": "Thermal transfer printers"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Direct thermal printers darken heat-sensitive paper (receipts fade); thermal transfer printers use a ribbon and last much longer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Duplex printing means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Printing two copies at once"
+    },
+    {
+     "key": "B",
+     "en": "Printing in two colours"
+    },
+    {
+     "key": "C",
+     "en": "Printing on both sides of the paper"
+    },
+    {
+     "key": "D",
+     "en": "Printing from two computers"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An automatic duplex unit turns the sheet over to print the back side, saving paper.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A multifunction printer (MFP or all-in-one) can usually:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Print, scan and copy"
+    },
+    {
+     "key": "B",
+     "en": "Print in both 3D and 2D"
+    },
+    {
+     "key": "C",
+     "en": "Print only, but on both sides"
+    },
+    {
+     "key": "D",
+     "en": "Scan only, straight to e-mail"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An MFP combines a printer and a scanner, so it also works as a photocopier.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "To let all the PCs in a lab print to one printer without keeping a host PC switched on, the printer should be:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Connected by USB to one shared PC"
+    },
+    {
+     "key": "B",
+     "en": "Paired with each PC by Bluetooth"
+    },
+    {
+     "key": "C",
+     "en": "Networked, with its own IP address"
+    },
+    {
+     "key": "D",
+     "en": "Connected through a KVM switch"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A network printer receives jobs directly from every PC. A USB printer shared from one PC stops when that PC is off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Print jobs are stuck in the Windows print queue and new jobs do not print. Which service is usually restarted?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows Update"
+    },
+    {
+     "key": "B",
+     "en": "DHCP Client"
+    },
+    {
+     "key": "C",
+     "en": "Task Scheduler"
+    },
+    {
+     "key": "D",
+     "en": "Print Spooler"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The spooler stores and sends print jobs. Restarting it (services.msc) clears a stuck queue.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Besides PostScript, which printer command language developed by HP is widely used by laser printers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ESC/P"
+    },
+    {
+     "key": "B",
+     "en": "ZPL"
+    },
+    {
+     "key": "C",
+     "en": "PCL"
+    },
+    {
+     "key": "D",
+     "en": "SVG"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PCL and PostScript describe the page to the printer; the printer driver produces one of them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A printer's \"duty cycle\" figure tells you:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The pages it prints in one minute"
+    },
+    {
+     "key": "B",
+     "en": "The most pages it can print in a month"
+    },
+    {
+     "key": "C",
+     "en": "The time it takes to warm up"
+    },
+    {
+     "key": "D",
+     "en": "The pages one cartridge can print"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The duty cycle is a maximum, not a daily target. The recommended monthly volume is much lower.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A 3D printer makes an object by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cutting it from a solid block"
+    },
+    {
+     "key": "B",
+     "en": "Pressing it in a metal mould"
+    },
+    {
+     "key": "C",
+     "en": "Building it up layer by layer"
+    },
+    {
+     "key": "D",
+     "en": "Engraving it with a laser"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "This is additive manufacturing. The most common type melts plastic filament (such as PLA) and lays it down in thin layers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which of these is a non-impact printer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dot-matrix printer"
+    },
+    {
+     "key": "B",
+     "en": "Daisy-wheel printer"
+    },
+    {
+     "key": "C",
+     "en": "Line printer"
+    },
+    {
+     "key": "D",
+     "en": "Laser printer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Non-impact printers (laser, inkjet, thermal) do not strike the paper. They are quieter but cannot print carbon copies.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What is the main advantage of an ink tank printer with refillable ink bottles over a cartridge inkjet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It can print carbon copies"
+    },
+    {
+     "key": "B",
+     "en": "A much lower cost per page"
+    },
+    {
+     "key": "C",
+     "en": "It needs no printer driver"
+    },
+    {
+     "key": "D",
+     "en": "It prints using toner powder"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Bottled ink is far cheaper than cartridges, so ink tank printers suit offices and ITIs that print a lot.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Every page from a laser printer has the same mark repeating at equal gaps down the page. How does the gap help the technician?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It shows how much toner is left"
+    },
+    {
+     "key": "B",
+     "en": "It equals the length of the paper"
+    },
+    {
+     "key": "C",
+     "en": "It shows the print resolution"
+    },
+    {
+     "key": "D",
+     "en": "It equals the faulty roller's circumference"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Each roller marks the page once per turn, so measuring the gap and comparing it with the maker's repeat-defect chart finds the drum, fuser or other roller.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A dot-matrix printer works normally, but its print is becoming faint. What should be replaced?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The ribbon"
+    },
+    {
+     "key": "B",
+     "en": "The toner cartridge"
+    },
+    {
+     "key": "C",
+     "en": "The drum unit"
+    },
+    {
+     "key": "D",
+     "en": "The fuser"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Dot-matrix printers print through an inked ribbon. Toner, drum and fuser belong to laser printers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Continuous computer stationery with holes along both edges is pulled through a dot-matrix printer by a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tractor feed"
+    },
+    {
+     "key": "B",
+     "en": "Fuser roller"
+    },
+    {
+     "key": "C",
+     "en": "Duplex unit"
+    },
+    {
+     "key": "D",
+     "en": "Sheet feeder tray"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The tractor's pins fit into the holes so long, multi-part forms move without slipping.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A printer does not print from the PC. To find whether the fault is in the printer itself or in the PC and cable, what should be done first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reinstall the printer driver on the PC"
+    },
+    {
+     "key": "B",
+     "en": "Print a self-test page from the printer's panel"
+    },
+    {
+     "key": "C",
+     "en": "Replace the USB cable at once"
+    },
+    {
+     "key": "D",
+     "en": "Restart the Print Spooler service"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "If the self-test prints, the printer works and the fault is in the connection, driver or PC.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Why should a laser printer usually not be connected to the battery outlets of a small office UPS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A UPS gives a lower voltage than the mains"
+    },
+    {
+     "key": "B",
+     "en": "The UPS output interferes with the laser"
+    },
+    {
+     "key": "C",
+     "en": "Its fuser draws a high current that overloads the UPS"
+    },
+    {
+     "key": "D",
+     "en": "Laser printers already have a battery"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The fuser heater can draw several hundred watts or more when warming up. Plug laser printers into the mains or a surge-only outlet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which LCD panel type has the fastest response time but the narrowest viewing angles and weakest colours?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TN"
+    },
+    {
+     "key": "B",
+     "en": "IPS"
+    },
+    {
+     "key": "C",
+     "en": "VA"
+    },
+    {
+     "key": "D",
+     "en": "OLED"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "TN panels are cheap and fast, so they were popular for gaming, but colours change when seen from the side.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Among LCD panel types, which usually gives the highest contrast ratio (deepest blacks)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TN"
+    },
+    {
+     "key": "B",
+     "en": "IPS"
+    },
+    {
+     "key": "C",
+     "en": "CRT"
+    },
+    {
+     "key": "D",
+     "en": "VA"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "VA panels block the backlight well, often reaching 3000:1 contrast, compared with about 1000:1 for IPS and TN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "An \"LED monitor\" sold today is actually:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A panel of large separate LED bulbs"
+    },
+    {
+     "key": "B",
+     "en": "A CRT with LED indicators"
+    },
+    {
+     "key": "C",
+     "en": "An OLED panel with no backlight"
+    },
+    {
+     "key": "D",
+     "en": "An LCD panel lit by an LED backlight"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Most \"LED\" monitors are LCD panels lit by an LED backlight. In OLED, each pixel makes its own light.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The response time of a monitor is measured in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hertz (Hz)"
+    },
+    {
+     "key": "B",
+     "en": "Milliseconds (ms)"
+    },
+    {
+     "key": "C",
+     "en": "Lumens"
+    },
+    {
+     "key": "D",
+     "en": "Dots per inch (dpi)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Response time is how fast a pixel changes colour; lower values (1-5 ms) reduce blur in fast motion.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What is the aspect ratio of a Full HD (1920 × 1080) screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4:3"
+    },
+    {
+     "key": "B",
+     "en": "1:1"
+    },
+    {
+     "key": "C",
+     "en": "21:9"
+    },
+    {
+     "key": "D",
+     "en": "16:9"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "1920 ÷ 1080 = 1.78 = 16:9, the standard widescreen ratio. Old CRT monitors were 4:3.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "What is the resolution of a QHD (1440p) monitor?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1280 × 720"
+    },
+    {
+     "key": "B",
+     "en": "2560 × 1440"
+    },
+    {
+     "key": "C",
+     "en": "1920 × 1080"
+    },
+    {
+     "key": "D",
+     "en": "3840 × 2160"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "720p is HD, 1080p is Full HD, 1440p is QHD (2K) and 2160p is 4K UHD.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A single point on an LCD screen always stays black whatever the picture. This is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Stuck pixel"
+    },
+    {
+     "key": "B",
+     "en": "Burn-in"
+    },
+    {
+     "key": "C",
+     "en": "Dead pixel"
+    },
+    {
+     "key": "D",
+     "en": "Refresh error"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A dead pixel gets no power and stays black. A stuck pixel stays one colour, such as red, green or blue.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The smallest single dot of a picture on a screen is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Byte"
+    },
+    {
+     "key": "B",
+     "en": "Sector"
+    },
+    {
+     "key": "C",
+     "en": "Pixel"
+    },
+    {
+     "key": "D",
+     "en": "Cluster"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Pixel = picture element. A Full HD screen has 1920 pixels across and 1080 down.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The contrast ratio of a monitor is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Screen width compared with height"
+    },
+    {
+     "key": "B",
+     "en": "Number of pixels compared with screen size"
+    },
+    {
+     "key": "C",
+     "en": "Brightest white compared with darkest black"
+    },
+    {
+     "key": "D",
+     "en": "Highest refresh rate compared with lowest"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A 1000:1 ratio means white is 1000 times brighter than black. A higher ratio gives deeper blacks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The brightness of a monitor screen is usually given in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Nits (cd/m²)"
+    },
+    {
+     "key": "B",
+     "en": "Lumens"
+    },
+    {
+     "key": "C",
+     "en": "Watts"
+    },
+    {
+     "key": "D",
+     "en": "Decibels"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Typical office monitors give 250-350 nits. Projector brightness, by contrast, is given in lumens.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Text looks blurry on an LCD monitor that is set to a lower resolution than its panel. What is the fix?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Raise the refresh rate to 200 Hz"
+    },
+    {
+     "key": "B",
+     "en": "Set it to its native resolution"
+    },
+    {
+     "key": "C",
+     "en": "Degauss the LCD monitor"
+    },
+    {
+     "key": "D",
+     "en": "Lower the brightness to 50%"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An LCD has a fixed number of pixels. At any other resolution it must scale the image, which blurs it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "The dot pitch of a monitor is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The size of the screen diagonal"
+    },
+    {
+     "key": "B",
+     "en": "The time a pixel takes to change"
+    },
+    {
+     "key": "C",
+     "en": "The number of pixels per inch"
+    },
+    {
+     "key": "D",
+     "en": "The distance between neighbouring pixels"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A smaller dot pitch (for example 0.25 mm) gives a sharper picture at the same screen size.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Degaussing was used on CRT monitors to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Remove static charge from the screen"
+    },
+    {
+     "key": "B",
+     "en": "Remove colour patches caused by magnetism"
+    },
+    {
+     "key": "C",
+     "en": "Increase the screen brightness"
+    },
+    {
+     "key": "D",
+     "en": "Fit the picture to the screen edges"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Magnetic fields from speakers or motors magnetise the CRT mask. Degaussing uses a coil to remove this magnetism.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "In a TFT LCD screen, each pixel:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Makes its own light, like OLED"
+    },
+    {
+     "key": "B",
+     "en": "Is lit by a scanning electron beam"
+    },
+    {
+     "key": "C",
+     "en": "Has its own transistor to switch it (active matrix)"
+    },
+    {
+     "key": "D",
+     "en": "Shares one transistor per row (passive matrix)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "TFT = Thin Film Transistor. Active-matrix control gives sharper, faster pictures than older passive-matrix LCDs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "FreeSync and G-Sync (adaptive sync) are used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Raise the refresh rate to the maximum"
+    },
+    {
+     "key": "B",
+     "en": "Lower the screen resolution in games"
+    },
+    {
+     "key": "C",
+     "en": "Match the refresh rate to the GPU's frame rate"
+    },
+    {
+     "key": "D",
+     "en": "Match the colours of two monitors"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Tearing happens when the screen shows parts of two frames. Adaptive sync makes the monitor wait for each complete frame.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Which Windows shortcut opens the Project options such as Duplicate and Extend for a second monitor or projector?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + L"
+    },
+    {
+     "key": "B",
+     "en": "Windows key + P"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + Alt + Delete"
+    },
+    {
+     "key": "D",
+     "en": "Alt + F4"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Duplicate shows the same picture on both screens; Extend makes one large desktop across them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "About how many pixels does a 1920 × 1080 screen have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 3 thousand"
+    },
+    {
+     "key": "B",
+     "en": "About 20.7 million"
+    },
+    {
+     "key": "C",
+     "en": "About 207 thousand"
+    },
+    {
+     "key": "D",
+     "en": "About 2.07 million"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "1920 × 1080 = 2,073,600 pixels, often written as about 2 megapixels.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "A 24-inch monitor has Full HD (1920 × 1080) resolution. What is its pixel density, approximately?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 46 PPI"
+    },
+    {
+     "key": "B",
+     "en": "About 92 PPI"
+    },
+    {
+     "key": "C",
+     "en": "About 185 PPI"
+    },
+    {
+     "key": "D",
+     "en": "About 300 PPI"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Diagonal pixels = √(1920² + 1080²) ≈ 2203. PPI = 2203 ÷ 24 ≈ 92.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "Burn-in on an OLED (or old CRT) screen means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Heat damage from a very bright screen"
+    },
+    {
+     "key": "B",
+     "en": "A faint permanent image from a static picture"
+    },
+    {
+     "key": "C",
+     "en": "Flicker caused by a low refresh rate"
+    },
+    {
+     "key": "D",
+     "en": "A dead pixel caused by pressure"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Pixels showing a fixed logo or taskbar age faster. Screen savers, auto-off and moving content reduce burn-in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "HDR (High Dynamic Range) on a display means it can show:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A higher resolution than 4K"
+    },
+    {
+     "key": "B",
+     "en": "A higher refresh rate than 60 Hz"
+    },
+    {
+     "key": "C",
+     "en": "A wider range of brightness and colour"
+    },
+    {
+     "key": "D",
+     "en": "A wider viewing angle than IPS"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "HDR content uses more brightness levels and colours. Resolution and HDR are separate features.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "output-devices",
+   "stem_en": "About how many colours can be shown with 24-bit colour (true colour)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "256"
+    },
+    {
+     "key": "B",
+     "en": "65,536"
+    },
+    {
+     "key": "C",
+     "en": "About 1 billion"
+    },
+    {
+     "key": "D",
+     "en": "About 16.7 million"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "24 bits = 8 bits each for red, green and blue. 2²⁴ = 16,777,216 colours. 16-bit gives 65,536 and 8-bit gives 256.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which digital video port has a connector with one corner cut off and often a locking latch, and is common on PCs and graphics cards?",
+   "options": [
+    {
+     "key": "A",
+     "en": "VGA"
+    },
+    {
+     "key": "B",
+     "en": "HDMI"
+    },
+    {
+     "key": "C",
+     "en": "DisplayPort"
+    },
+    {
+     "key": "D",
+     "en": "DVI"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DisplayPort carries digital video and audio and can drive several monitors. HDMI is symmetrical with tapered sides; VGA is a 15-pin D shape.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Thunderbolt 3 and Thunderbolt 4 ports use which physical connector?",
+   "options": [
+    {
+     "key": "A",
+     "en": "USB Type-A"
+    },
+    {
+     "key": "B",
+     "en": "Mini DisplayPort only"
+    },
+    {
+     "key": "C",
+     "en": "RJ-45"
+    },
+    {
+     "key": "D",
+     "en": "USB Type-C"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Thunderbolt 3 and later share the USB-C shape and carry data, video and power. A lightning-bolt symbol marks the port.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What is the maximum speed of USB 1.1 \"Full Speed\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "480 Mbps"
+    },
+    {
+     "key": "B",
+     "en": "5 Gbps"
+    },
+    {
+     "key": "C",
+     "en": "12 Mbps"
+    },
+    {
+     "key": "D",
+     "en": "1.5 Gbps"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "USB 1.1: 1.5 Mbps (low) and 12 Mbps (full), USB 2.0: 480 Mbps, USB 3.0 (3.2 Gen 1): 5 Gbps. (Ref: USB-IF specifications)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What is the maximum speed of USB 3.2 Gen 2?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10 Gbps"
+    },
+    {
+     "key": "B",
+     "en": "5 Gbps"
+    },
+    {
+     "key": "C",
+     "en": "20 Gbps"
+    },
+    {
+     "key": "D",
+     "en": "480 Mbps"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "USB 3.2 Gen 1 = 5 Gbps, Gen 2 = 10 Gbps, and Gen 2x2 = 20 Gbps (Type-C only). (Ref: USB-IF specifications)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "USB4 (version 1.0) supports a maximum speed of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "10 Gbps"
+    },
+    {
+     "key": "B",
+     "en": "480 Mbps"
+    },
+    {
+     "key": "C",
+     "en": "40 Gbps"
+    },
+    {
+     "key": "D",
+     "en": "5 Gbps"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "USB4 uses only the Type-C connector and is based on Thunderbolt 3. USB4 version 2.0 raises the maximum to 80 Gbps. (Ref: USB-IF USB4 specification)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "How much current can a standard USB 2.0 port supply to a device?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5 A at 12 V"
+    },
+    {
+     "key": "B",
+     "en": "500 mA at 5 V"
+    },
+    {
+     "key": "C",
+     "en": "100 mA at 230 V"
+    },
+    {
+     "key": "D",
+     "en": "2 A at 3.3 V"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "USB 2.0 gives 500 mA (2.5 W) and USB 3.x gives 900 mA (4.5 W). Faster charging needs USB charging standards or Power Delivery. (Ref: USB-IF specifications)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "With USB Power Delivery 3.1 (Extended Power Range), a USB-C cable can supply up to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "15 W"
+    },
+    {
+     "key": "B",
+     "en": "2.5 W"
+    },
+    {
+     "key": "C",
+     "en": "1000 W"
+    },
+    {
+     "key": "D",
+     "en": "240 W"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "USB PD 3.0 went up to 100 W (20 V × 5 A); PD 3.1 EPR allows 48 V × 5 A = 240 W, enough for large laptops. (Ref: USB-IF USB PD 3.1)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "In theory, how many devices can be connected to one USB host controller using hubs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "127"
+    },
+    {
+     "key": "C",
+     "en": "16"
+    },
+    {
+     "key": "D",
+     "en": "1024"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "USB uses a 7-bit device address, giving 128 addresses; one is reserved, leaving 127 for devices and hubs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Before USB Type-C became common, most Android phones charged through a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mini-DIN port"
+    },
+    {
+     "key": "B",
+     "en": "Micro-USB port"
+    },
+    {
+     "key": "C",
+     "en": "PS/2 port"
+    },
+    {
+     "key": "D",
+     "en": "RJ-11 port"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Micro-USB (Micro-B) was the common phone port for years. It fits only one way up, unlike Type-C.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Most desktop printers connect to a PC with a USB cable that has which connector at the printer end?",
+   "options": [
+    {
+     "key": "A",
+     "en": "USB Type-A"
+    },
+    {
+     "key": "B",
+     "en": "USB Type-B (square)"
+    },
+    {
+     "key": "C",
+     "en": "Micro-USB"
+    },
+    {
+     "key": "D",
+     "en": "HDMI"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The PC end is the flat Type-A plug; the printer end is the square Type-B plug.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "USB OTG (On-The-Go) on a phone lets you:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Charge the phone without a cable"
+    },
+    {
+     "key": "B",
+     "en": "Share the phone screen on a TV"
+    },
+    {
+     "key": "C",
+     "en": "Connect a pen drive or keyboard to the phone"
+    },
+    {
+     "key": "D",
+     "en": "Use two SIM cards at the same time"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "With OTG the phone acts as the USB host. An OTG adapter or a Type-C pen drive is used.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The HDMI port on a TV marked \"ARC\" is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Connect a VGA monitor with an adapter"
+    },
+    {
+     "key": "B",
+     "en": "Send the TV sound to a soundbar on the same cable"
+    },
+    {
+     "key": "C",
+     "en": "Charge a phone from the TV"
+    },
+    {
+     "key": "D",
+     "en": "Connect the TV to the Internet"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "ARC = Audio Return Channel. eARC is the newer version that carries higher-quality audio.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "HDMI 2.1 raised the maximum bandwidth of HDMI to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "10.2 Gbps"
+    },
+    {
+     "key": "B",
+     "en": "48 Gbps"
+    },
+    {
+     "key": "C",
+     "en": "480 Mbps"
+    },
+    {
+     "key": "D",
+     "en": "1 Gbps"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "HDMI 1.4: 10.2 Gbps, HDMI 2.0: 18 Gbps, HDMI 2.1: 48 Gbps, enough for 4K at 120 Hz and 8K. (Ref: HDMI Forum specification)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "How many pins does a standard (Type A) HDMI connector have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "19"
+    },
+    {
+     "key": "B",
+     "en": "15"
+    },
+    {
+     "key": "C",
+     "en": "24"
+    },
+    {
+     "key": "D",
+     "en": "9"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HDMI Type A has 19 pins. VGA has 15 pins and a DVI-D dual-link connector has 24 pins.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which DVI connector type carries both digital and analogue video signals?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DVI-D"
+    },
+    {
+     "key": "B",
+     "en": "DVI-A"
+    },
+    {
+     "key": "C",
+     "en": "DVI-I"
+    },
+    {
+     "key": "D",
+     "en": "HDMI Type D"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DVI-I (integrated) has both; DVI-D is digital only and DVI-A analogue only. A DVI-I port can feed a VGA monitor with a passive adapter.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "On older TVs and DVD players, the single yellow RCA connector carries:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Left audio channel"
+    },
+    {
+     "key": "B",
+     "en": "Composite video"
+    },
+    {
+     "key": "C",
+     "en": "Right audio channel"
+    },
+    {
+     "key": "D",
+     "en": "Digital optical audio"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The usual set is yellow for composite video and white and red for left and right audio.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "On a PC with colour-coded 3.5 mm audio jacks, the light blue jack is for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Line in"
+    },
+    {
+     "key": "B",
+     "en": "Microphone"
+    },
+    {
+     "key": "C",
+     "en": "Line out (speakers)"
+    },
+    {
+     "key": "D",
+     "en": "Rear surround speakers"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "PC99 colour code: green = line out, pink = microphone, light blue = line in. (Ref: PC 99 System Design Guide)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "An optical (TOSLINK / S/PDIF) audio port sends sound:",
+   "options": [
+    {
+     "key": "A",
+     "en": "As analogue signals over copper"
+    },
+    {
+     "key": "B",
+     "en": "As digital signals carried by light"
+    },
+    {
+     "key": "C",
+     "en": "As radio waves to the speakers"
+    },
+    {
+     "key": "D",
+     "en": "As digital signals over coaxial cable"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Because it uses light, the optical audio link is immune to electrical noise. It is common on TVs, soundbars and some motherboards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The VGA port on a PC has 15 holes, and the plug on the monitor cable has 15 pins. The port is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Male connector"
+    },
+    {
+     "key": "B",
+     "en": "Female connector"
+    },
+    {
+     "key": "C",
+     "en": "Gender changer"
+    },
+    {
+     "key": "D",
+     "en": "Loopback plug"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A connector with holes or sockets is female; one with pins is male.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "How many pins (contacts) does an RJ-45 connector have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "15"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "RJ-45 (8P8C) has 8 pins for the 8 wires of a twisted-pair cable. RJ-11 telephone plugs are smaller.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "A powerful graphics card needs more power than the PCIe slot can give. It is powered through:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A SATA data cable"
+    },
+    {
+     "key": "B",
+     "en": "6-pin or 8-pin PCIe power cables"
+    },
+    {
+     "key": "C",
+     "en": "The 4-pin floppy (Berg) connector"
+    },
+    {
+     "key": "D",
+     "en": "A USB 3.0 front-panel header"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Extra power comes from PCIe connectors (6-pin = 75 W, 8-pin = 150 W) or the newer 16-pin 12V-2x6 (12VHPWR) connector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What is the most power that a PCIe x16 graphics slot itself can supply to a card?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5 W"
+    },
+    {
+     "key": "B",
+     "en": "25 W"
+    },
+    {
+     "key": "C",
+     "en": "500 W"
+    },
+    {
+     "key": "D",
+     "en": "75 W"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Low-power cards run from the slot alone; anything above 75 W needs extra PCIe power cables. (Ref: PCI-SIG CEM specification)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The 4-pin Molex peripheral connector from an SMPS supplies:",
+   "options": [
+    {
+     "key": "A",
+     "en": "+3.3 V only, for the CPU"
+    },
+    {
+     "key": "B",
+     "en": "Data signals to IDE drives"
+    },
+    {
+     "key": "C",
+     "en": "+5 V standby for USB charging"
+    },
+    {
+     "key": "D",
+     "en": "+12 V and +5 V for older drives and fans"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Molex (yellow 12 V, two black grounds, red 5 V) powered IDE drives and CD-ROMs. SATA drives use the 15-pin SATA power connector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The small 4-pin Berg (mini) power connector from an SMPS was used to power the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Floppy disk drive"
+    },
+    {
+     "key": "B",
+     "en": "CPU"
+    },
+    {
+     "key": "C",
+     "en": "Graphics card"
+    },
+    {
+     "key": "D",
+     "en": "Motherboard main supply"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Berg (floppy) connectors are smaller than Molex and carry +5 V and +12 V for 3.5-inch floppy drives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The small slot on the side of a laptop, used to fasten it to a desk with a steel cable, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "SIM card slot"
+    },
+    {
+     "key": "B",
+     "en": "Kensington security slot"
+    },
+    {
+     "key": "C",
+     "en": "ExpressCard slot"
+    },
+    {
+     "key": "D",
+     "en": "Memory card slot"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Kensington lock prevents easy theft of laptops and monitors in labs and offices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Why does connecting a laptop HDMI port to an old VGA projector need an active converter, not just a simple cable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HDMI has more pins than VGA"
+    },
+    {
+     "key": "B",
+     "en": "VGA carries audio but HDMI does not"
+    },
+    {
+     "key": "C",
+     "en": "VGA works only at 4K resolution"
+    },
+    {
+     "key": "D",
+     "en": "HDMI is digital and VGA is analogue"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An HDMI-to-VGA converter contains a DAC chip. Only DVI-I or DisplayPort++ ports can feed VGA with passive adapters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What is the maximum length of an internal SATA data cable as per the SATA standard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10 cm"
+    },
+    {
+     "key": "B",
+     "en": "1 metre"
+    },
+    {
+     "key": "C",
+     "en": "5 metres"
+    },
+    {
+     "key": "D",
+     "en": "100 metres"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "SATA data cables can be up to 1 m long. eSATA cables for external drives can be up to 2 m. (Ref: SATA-IO specification)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "How many pins does the data cable of a 3.5-inch floppy disk drive have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "34"
+    },
+    {
+     "key": "B",
+     "en": "40"
+    },
+    {
+     "key": "C",
+     "en": "7"
+    },
+    {
+     "key": "D",
+     "en": "24"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Floppy ribbon cables have 34 pins, IDE (PATA) cables have 40 pins and SATA data cables have 7.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What does the red or coloured stripe along one edge of a ribbon cable show?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The ground wire for 230 V"
+    },
+    {
+     "key": "B",
+     "en": "The faulty wire"
+    },
+    {
+     "key": "C",
+     "en": "The end that must not be connected"
+    },
+    {
+     "key": "D",
+     "en": "The wire for pin 1"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Match the stripe with pin 1 (marked 1 or with a triangle) on the board and on the drive.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "A very long VGA cable gives a soft picture with shadows, but a digital cable of the same length gives a sharp picture. Why?",
+   "options": [
+    {
+     "key": "A",
+     "en": "VGA carries sound as well as video"
+    },
+    {
+     "key": "B",
+     "en": "VGA has fewer pins than HDMI"
+    },
+    {
+     "key": "C",
+     "en": "VGA is analogue, so it degrades with length"
+    },
+    {
+     "key": "D",
+     "en": "VGA needs a separate power cable"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Analogue signals degrade gradually. A digital signal is either received correctly or not at all.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "What is the maximum length of a standard USB 2.0 cable without a hub or repeater?",
+   "options": [
+    {
+     "key": "A",
+     "en": "50 cm"
+    },
+    {
+     "key": "B",
+     "en": "5 metres"
+    },
+    {
+     "key": "C",
+     "en": "30 metres"
+    },
+    {
+     "key": "D",
+     "en": "100 metres"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "For longer runs use a powered hub or an active extension cable. USB 3.x passive cables are usually under about 3 m. (Ref: USB-IF specifications)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "A USB 3.0 Type-A connector has more pins than a USB 2.0 Type-A connector. How many?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "5"
+    },
+    {
+     "key": "C",
+     "en": "24"
+    },
+    {
+     "key": "D",
+     "en": "9"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "USB 2.0 uses 4 pins (power, ground, D+, D-); USB 3.0 adds 5 more for the SuperSpeed signals.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The standard detachable power cord that plugs into the back of a desktop SMPS or monitor has which connector?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-45"
+    },
+    {
+     "key": "B",
+     "en": "IEC C13"
+    },
+    {
+     "key": "C",
+     "en": "DB-9"
+    },
+    {
+     "key": "D",
+     "en": "Molex"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The cord end is the C13 socket and the SMPS inlet is the C14. Laptop adapters often use C5 (\"clover leaf\") or C7. (Ref: IEC 60320)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "In an Indian 3-pin power plug, the thickest and longest pin is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Phase (live) pin"
+    },
+    {
+     "key": "B",
+     "en": "Neutral pin"
+    },
+    {
+     "key": "C",
+     "en": "Earth pin"
+    },
+    {
+     "key": "D",
+     "en": "Fuse pin"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The earth pin is longer so it connects first and disconnects last, keeping the metal body safe. (Ref: IS 1293)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Which colour of wire insulation is used for the earth wire?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Green, or green with yellow stripes"
+    },
+    {
+     "key": "B",
+     "en": "Red"
+    },
+    {
+     "key": "C",
+     "en": "Black"
+    },
+    {
+     "key": "D",
+     "en": "Blue"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Earth is green (older practice) or green-yellow (IEC). Never use the earth wire as a neutral.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "Why do many data cables have a metal foil or braided shield under the outer jacket?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To make the cable stronger to pull"
+    },
+    {
+     "key": "B",
+     "en": "To reduce electromagnetic interference"
+    },
+    {
+     "key": "C",
+     "en": "To carry power alongside the data"
+    },
+    {
+     "key": "D",
+     "en": "To keep the cable cool"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The shield blocks outside noise and stops the cable radiating noise. It must be earthed at the connector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The small cylinder (lump) near the end of a monitor or laptop adapter cable is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A ferrite bead that suppresses noise"
+    },
+    {
+     "key": "B",
+     "en": "A spare fuse"
+    },
+    {
+     "key": "C",
+     "en": "A signal amplifier"
+    },
+    {
+     "key": "D",
+     "en": "A moisture trap"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The ferrite core blocks high-frequency interference travelling along the cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "After assembly, the PC works but the front HDD activity LED never lights. What is the likely fix?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Replace the hard disk"
+    },
+    {
+     "key": "B",
+     "en": "Clear the CMOS settings"
+    },
+    {
+     "key": "C",
+     "en": "Reverse its connector; LEDs have polarity"
+    },
+    {
+     "key": "D",
+     "en": "Move the drive to another SATA port"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "LED leads are marked + and -. The power and reset switch connectors have no polarity.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "In the AWG (American Wire Gauge) system, a higher gauge number means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A thicker wire"
+    },
+    {
+     "key": "B",
+     "en": "A longer wire"
+    },
+    {
+     "key": "C",
+     "en": "A higher voltage wire"
+    },
+    {
+     "key": "D",
+     "en": "A thinner wire"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "For example, 24 AWG network wire is thinner than 18 AWG power wire. Thinner wire has more resistance.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "ports-connectors",
+   "stem_en": "The L-shaped connector on a SATA data cable ensures that:",
+   "options": [
+    {
+     "key": "A",
+     "en": "It can be inserted only one way"
+    },
+    {
+     "key": "B",
+     "en": "It carries 230 V"
+    },
+    {
+     "key": "C",
+     "en": "It works without a motherboard"
+    },
+    {
+     "key": "D",
+     "en": "It can be used as a USB cable"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The L-shaped key prevents reversing the plug. Similar keys are used on the 15-pin SATA power connector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "How is STP cable different from UTP cable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "STP has only two wires inside"
+    },
+    {
+     "key": "B",
+     "en": "STP is made of glass fibres"
+    },
+    {
+     "key": "C",
+     "en": "STP has untwisted wires"
+    },
+    {
+     "key": "D",
+     "en": "STP has a metal shield around the pairs"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Shielded Twisted Pair is used near motors and machines with high electrical noise. UTP is cheaper and common in offices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Cat6 cable can carry 10 Gbps Ethernet up to about what distance?",
+   "options": [
+    {
+     "key": "A",
+     "en": "100 metres"
+    },
+    {
+     "key": "B",
+     "en": "5 metres"
+    },
+    {
+     "key": "C",
+     "en": "55 metres"
+    },
+    {
+     "key": "D",
+     "en": "500 metres"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Cat6 runs 1 Gbps to 100 m but 10GBASE-T only to about 55 m; Cat6a supports 10 Gbps over the full 100 m. (Ref: TIA-568)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "What is the maximum Ethernet speed supported by Cat5e cable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10 Mbps"
+    },
+    {
+     "key": "B",
+     "en": "100 Gbps"
+    },
+    {
+     "key": "C",
+     "en": "10 Gbps over 100 m"
+    },
+    {
+     "key": "D",
+     "en": "1 Gbps"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Cat5: 100 Mbps, Cat5e: 1 Gbps, Cat6: 1 Gbps (10 Gbps to 55 m), Cat6a: 10 Gbps to 100 m.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A standard UTP network cable contains:",
+   "options": [
+    {
+     "key": "A",
+     "en": "2 wires in 1 pair"
+    },
+    {
+     "key": "B",
+     "en": "4 wires in 4 pairs"
+    },
+    {
+     "key": "C",
+     "en": "1 copper core with a shield"
+    },
+    {
+     "key": "D",
+     "en": "8 wires in 4 twisted pairs"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The pairs are orange, green, blue and brown, each with a white-striped partner.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Why are the wires in a network cable twisted in pairs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To make the cable more flexible"
+    },
+    {
+     "key": "B",
+     "en": "To reduce crosstalk and interference"
+    },
+    {
+     "key": "C",
+     "en": "To help identify the wire colours"
+    },
+    {
+     "key": "D",
+     "en": "To allow a longer cable length"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Twisting makes the noise picked up by the two wires cancel out. Untwist as little as possible when crimping.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which small push-pull connector is most commonly used on fibre patch cords in a modern network rack?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-45 connector"
+    },
+    {
+     "key": "B",
+     "en": "BNC connector"
+    },
+    {
+     "key": "C",
+     "en": "RJ-11 connector"
+    },
+    {
+     "key": "D",
+     "en": "LC connector"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "LC (and the larger SC) connectors join fibre cables to switches and patch panels. RJ-45 is for twisted pair, BNC for coaxial and RJ-11 for telephone lines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "In a computer lab, a \"patch cord\" is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A long cable fixed inside the wall"
+    },
+    {
+     "key": "B",
+     "en": "A mains extension lead for a rack"
+    },
+    {
+     "key": "C",
+     "en": "A short network cable with a plug at each end"
+    },
+    {
+     "key": "D",
+     "en": "A software patch for the network card"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Patch cords are usually 0.5 to 3 m long with RJ-45 plugs. Long permanent runs in walls use solid cable ending at sockets.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "What does PoE (Power over Ethernet) allow?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Booting a PC from the network"
+    },
+    {
+     "key": "B",
+     "en": "Power and data over one network cable"
+    },
+    {
+     "key": "C",
+     "en": "Wi-Fi without any router"
+    },
+    {
+     "key": "D",
+     "en": "Two networks on one cable"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A PoE switch or injector sends DC power over the twisted pairs (IEEE 802.3af/at/bt), so no separate adapter is needed. (Ref: IEEE 802.3af)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "How is a crossover Ethernet cable wired?",
+   "options": [
+    {
+     "key": "A",
+     "en": "T568B at both ends"
+    },
+    {
+     "key": "B",
+     "en": "T568A at both ends"
+    },
+    {
+     "key": "C",
+     "en": "T568A at one end and T568B at the other end"
+    },
+    {
+     "key": "D",
+     "en": "Only two wires connected"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Crossing swaps the transmit and receive pairs. A straight-through cable uses the same standard at both ends.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Which ATX wire carries +5 V standby (5VSB), which keeps USB charging and Wake-on-LAN working while the PC is off?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Yellow"
+    },
+    {
+     "key": "B",
+     "en": "Orange"
+    },
+    {
+     "key": "C",
+     "en": "Grey"
+    },
+    {
+     "key": "D",
+     "en": "Purple"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Purple = +5 VSB, always on while the SMPS is plugged in. Yellow = +12 V, red = +5 V, orange = +3.3 V. (Ref: Intel ATX12V design guide)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "The parts of a PC draw about 350 W at full load. Which SMPS is the most sensible choice?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A 250 W unit"
+    },
+    {
+     "key": "B",
+     "en": "A 300 W unit"
+    },
+    {
+     "key": "C",
+     "en": "A 2000 W unit"
+    },
+    {
+     "key": "D",
+     "en": "A good-quality 500 W unit"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Choose about 30-50% headroom above the full load. A unit below the load will shut down or fail; a huge one wastes money.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "A \"modular\" SMPS is one in which:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Unused cables can be detached"
+    },
+    {
+     "key": "B",
+     "en": "The fan can be detached"
+    },
+    {
+     "key": "C",
+     "en": "The input voltage is set automatically"
+    },
+    {
+     "key": "D",
+     "en": "The 24-pin cable is not needed"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "With a modular PSU you connect only the cables you need, giving better airflow and neater cable management.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Active PFC (Power Factor Correction) in an SMPS:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Doubles the output voltage"
+    },
+    {
+     "key": "B",
+     "en": "Lets the SMPS work without a fan"
+    },
+    {
+     "key": "C",
+     "en": "Raises the power factor close to 1"
+    },
+    {
+     "key": "D",
+     "en": "Gives backup power during a cut"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Active PFC reduces wasted current and lets the SMPS accept a wide input range (about 100-240 V).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Which type of battery is used in most office UPS units?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Lithium coin cell (CR2032)"
+    },
+    {
+     "key": "B",
+     "en": "Alkaline AA dry cells"
+    },
+    {
+     "key": "C",
+     "en": "Sealed lead-acid (SMF/VRLA)"
+    },
+    {
+     "key": "D",
+     "en": "Flooded tubular lead-acid"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Office UPS units commonly use 12 V SMF (VRLA) batteries that need no topping up.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "During a power cut, the UPS beeps at intervals while the PC keeps running. This means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The UPS battery is being charged"
+    },
+    {
+     "key": "B",
+     "en": "The UPS is running the PC on battery"
+    },
+    {
+     "key": "C",
+     "en": "The UPS has a faulty fuse"
+    },
+    {
+     "key": "D",
+     "en": "The PC is drawing too little power"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The beep warns the user to save work and shut down before the battery runs out.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "How can the backup time of a UPS during a power cut be increased?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Connect more devices to it"
+    },
+    {
+     "key": "B",
+     "en": "Reduce the load connected to it"
+    },
+    {
+     "key": "C",
+     "en": "Use a longer power cable"
+    },
+    {
+     "key": "D",
+     "en": "Charge it while the mains is off"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Backup time depends on battery capacity (Ah) and load: a smaller load drains the battery more slowly.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "In a spike guard, which component absorbs sudden voltage spikes?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Electrolytic capacitor only"
+    },
+    {
+     "key": "B",
+     "en": "Ferrite bead"
+    },
+    {
+     "key": "C",
+     "en": "Light-emitting diode"
+    },
+    {
+     "key": "D",
+     "en": "MOV (metal oxide varistor)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An MOV conducts heavily above a set voltage and diverts the spike. MOVs wear out after large surges.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "An AIO (all-in-one) liquid cooler removes heat from the CPU by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Spraying water directly on the CPU"
+    },
+    {
+     "key": "B",
+     "en": "Blowing air with one fan only"
+    },
+    {
+     "key": "C",
+     "en": "Pumping coolant to a fan-cooled radiator"
+    },
+    {
+     "key": "D",
+     "en": "Cooling the CPU with a refrigerant gas"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The sealed loop carries heat to the radiator, where fans blow it out of the cabinet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "In a typical desktop cabinet, the best airflow pattern is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Air in at the front, out at the back and top"
+    },
+    {
+     "key": "B",
+     "en": "Air in at the top, out at the front"
+    },
+    {
+     "key": "C",
+     "en": "All fans blowing air in, none out"
+    },
+    {
+     "key": "D",
+     "en": "All fans blowing air out, none in"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Hot air rises, so top and rear fans exhaust it while front fans bring in cool air across the parts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "CPU heat sinks are usually made of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Steel"
+    },
+    {
+     "key": "B",
+     "en": "Aluminium or copper"
+    },
+    {
+     "key": "C",
+     "en": "Plastic"
+    },
+    {
+     "key": "D",
+     "en": "Ceramic glass"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "These metals conduct heat well. Copper conducts better; aluminium is lighter and cheaper.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "The heat pipes in a CPU cooler move heat by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Air pumped through them by a fan"
+    },
+    {
+     "key": "B",
+     "en": "Electric current flowing through them"
+    },
+    {
+     "key": "C",
+     "en": "A liquid inside that evaporates and condenses"
+    },
+    {
+     "key": "D",
+     "en": "Solid copper with no liquid inside"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Heat pipes are sealed copper tubes. They move heat much faster than solid metal.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "Why is an SMPS much smaller and lighter than an old linear power supply of the same power?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It has no transformer or coil at all"
+    },
+    {
+     "key": "B",
+     "en": "It works only from a DC input"
+    },
+    {
+     "key": "C",
+     "en": "It switches at high frequency, so its transformer is small"
+    },
+    {
+     "key": "D",
+     "en": "It uses plastic in place of metal parts"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A linear supply uses a heavy 50 Hz transformer. An SMPS rectifies the mains and switches it at tens of kHz, so the transformer is small.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "An older SMPS has a red 115/230 V selector switch. In India it must be set to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "115 V"
+    },
+    {
+     "key": "B",
+     "en": "Either; it makes no difference"
+    },
+    {
+     "key": "C",
+     "en": "230 V"
+    },
+    {
+     "key": "D",
+     "en": "12 V"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Indian mains is 230 V. Setting 115 V on a 230 V supply can destroy the SMPS at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "A CPU cooler is removed and then fitted again. What should be done with the thermal paste?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Clean it off and apply fresh paste"
+    },
+    {
+     "key": "B",
+     "en": "Reuse the old paste as it is"
+    },
+    {
+     "key": "C",
+     "en": "Fit the cooler with no paste"
+    },
+    {
+     "key": "D",
+     "en": "Add new paste over the old layer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Once the cooler is lifted, the old layer has air gaps. Clean with isopropyl alcohol and apply new paste.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "On a UEFI computer, the boot loader files are stored on a small FAT32 partition called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Active primary partition"
+    },
+    {
+     "key": "B",
+     "en": "EFI System Partition (ESP)"
+    },
+    {
+     "key": "C",
+     "en": "Extended partition"
+    },
+    {
+     "key": "D",
+     "en": "Recovery partition"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The firmware reads the ESP (usually 100-500 MB) to find files such as the Windows Boot Manager.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "The CSM option in UEFI firmware is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Speed up the RAM with XMP"
+    },
+    {
+     "key": "B",
+     "en": "Turn on Secure Boot"
+    },
+    {
+     "key": "C",
+     "en": "Update the firmware"
+    },
+    {
+     "key": "D",
+     "en": "Boot older OSes in legacy BIOS mode"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "CSM = Compatibility Support Module. It must usually be disabled to use Secure Boot, which Windows 11 needs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Enabling Wake-on-LAN in the BIOS lets a computer:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Join a Wi-Fi network automatically"
+    },
+    {
+     "key": "B",
+     "en": "Be switched on by a network message"
+    },
+    {
+     "key": "C",
+     "en": "Boot faster from the hard disk"
+    },
+    {
+     "key": "D",
+     "en": "Wake when a key is pressed"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The network card stays powered by standby power and wakes the PC when it receives the \"magic packet\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "To run virtual machines (for example in VirtualBox or Hyper-V), which BIOS setting usually has to be enabled?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Legacy USB support"
+    },
+    {
+     "key": "B",
+     "en": "CPU virtualization (VT-x / AMD-V)"
+    },
+    {
+     "key": "C",
+     "en": "Num Lock at boot"
+    },
+    {
+     "key": "D",
+     "en": "Fast boot"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Without hardware virtualization, most hypervisors refuse to start 64-bit virtual machines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "The small program that loads the operating system into memory during start-up is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bootstrap loader"
+    },
+    {
+     "key": "B",
+     "en": "Device driver"
+    },
+    {
+     "key": "C",
+     "en": "Compiler"
+    },
+    {
+     "key": "D",
+     "en": "Defragmenter"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "After POST, the firmware hands control to the boot loader (for example Windows Boot Manager or GRUB), which loads the OS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Which is the correct order of events when a PC is started?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Operating system loads, POST, power on, boot loader runs"
+    },
+    {
+     "key": "B",
+     "en": "Boot loader runs, power on, operating system loads, POST"
+    },
+    {
+     "key": "C",
+     "en": "Power on, POST, boot loader runs, operating system loads"
+    },
+    {
+     "key": "D",
+     "en": "POST, operating system loads, power on, boot loader runs"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The firmware first tests the hardware (POST), then finds a boot device and starts its boot loader, which loads the OS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "After the SATA mode in BIOS is changed from AHCI to IDE (or RAID), an installed Windows fails to start with an INACCESSIBLE_BOOT_DEVICE error. What is the fix?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Replace the hard disk"
+    },
+    {
+     "key": "B",
+     "en": "Remove the CMOS battery"
+    },
+    {
+     "key": "C",
+     "en": "Set the SATA mode back to its original setting"
+    },
+    {
+     "key": "D",
+     "en": "Reinstall the graphics driver"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Windows loads the storage driver for the mode it was installed in. Changing the mode means it cannot find the boot disk.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "Enabling \"Fast Boot\" in UEFI firmware mainly:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Makes the CPU run faster at all times"
+    },
+    {
+     "key": "B",
+     "en": "Loads Windows from RAM"
+    },
+    {
+     "key": "C",
+     "en": "Skips some POST checks to start faster"
+    },
+    {
+     "key": "D",
+     "en": "Turns off Secure Boot"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "With Fast Boot, the setup key may not be detected; Windows can open firmware settings from Advanced start-up instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "The hardware monitor (PC Health) page in BIOS setup shows:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Internet speed and Wi-Fi signal"
+    },
+    {
+     "key": "B",
+     "en": "CPU temperature, fan speeds and voltages"
+    },
+    {
+     "key": "C",
+     "en": "The list of installed programs"
+    },
+    {
+     "key": "D",
+     "en": "The hard disk free space"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It is useful for checking a cooling or SMPS problem before the OS loads.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "bios-uefi-cmos-post",
+   "stem_en": "In most BIOS setup programs, which key saves the changes and exits?",
+   "options": [
+    {
+     "key": "A",
+     "en": "F1"
+    },
+    {
+     "key": "B",
+     "en": "Esc"
+    },
+    {
+     "key": "C",
+     "en": "F10"
+    },
+    {
+     "key": "D",
+     "en": "Tab"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "F10 usually means \"Save & Exit\"; Esc leaves a menu or exits without saving. Check the key help on the screen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A newly built PC starts for a second and then switches off at once, every time. A likely cause is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The CMOS battery is missing"
+    },
+    {
+     "key": "B",
+     "en": "A short circuit, such as an extra standoff, trips the SMPS"
+    },
+    {
+     "key": "C",
+     "en": "The monitor cable is loose"
+    },
+    {
+     "key": "D",
+     "en": "No operating system is installed"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The SMPS protection cuts power when it detects a short. Check standoffs, loose screws and wrongly fitted power connectors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "In the half-split method of troubleshooting, the technician:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tests halves of the system to narrow down the fault"
+    },
+    {
+     "key": "B",
+     "en": "Replaces half of the parts at once"
+    },
+    {
+     "key": "C",
+     "en": "Checks only half of the cables"
+    },
+    {
+     "key": "D",
+     "en": "Repeats each test twice"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Each test removes half the remaining suspects, so the faulty part is found in few steps.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "Replacing a suspected faulty part with a known working one to confirm the fault is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Half-split method"
+    },
+    {
+     "key": "B",
+     "en": "Escalation method"
+    },
+    {
+     "key": "C",
+     "en": "Defragmentation method"
+    },
+    {
+     "key": "D",
+     "en": "Substitution (swap) method"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "If the fault goes away with the known-good part, the original part is faulty.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "On a laptop, some letter keys type numbers instead (for example U types 4). What is the likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Num Lock is turned on"
+    },
+    {
+     "key": "B",
+     "en": "Caps Lock is turned on"
+    },
+    {
+     "key": "C",
+     "en": "The keyboard driver is missing"
+    },
+    {
+     "key": "D",
+     "en": "Scroll Lock is turned on"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Small laptops have a hidden number pad on letter keys. Press Num Lock or Fn + Num Lock to turn it off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "There is a burning smell and a little smoke from a running PC. What should be done first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Save open files, then shut down"
+    },
+    {
+     "key": "B",
+     "en": "Open the cabinet to find the smell"
+    },
+    {
+     "key": "C",
+     "en": "Spray water on the SMPS vents"
+    },
+    {
+     "key": "D",
+     "en": "Switch off and unplug it immediately"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Cut the power first to prevent fire and more damage, then inspect the SMPS and boards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A cabinet fan makes a loud grinding noise. What is the usual remedy?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Clean it, or replace it if the bearing is worn"
+    },
+    {
+     "key": "B",
+     "en": "Reinstall the fan driver"
+    },
+    {
+     "key": "C",
+     "en": "Run the fan from 230 V directly"
+    },
+    {
+     "key": "D",
+     "en": "Clear the CMOS settings"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Dust and worn bearings cause noise and lower airflow. Fans are cheap and easy to replace.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "Desktop speakers give no sound. What should be checked first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The CMOS battery"
+    },
+    {
+     "key": "B",
+     "en": "The SATA cable"
+    },
+    {
+     "key": "C",
+     "en": "Mute, speaker power and the jack used"
+    },
+    {
+     "key": "D",
+     "en": "The BIOS version"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Start with the simplest causes: mute, speaker power, the correct jack and the playback device chosen in Windows.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A pen drive works in the rear USB ports but not in any front USB port of a new PC. What is the likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The pen drive is faulty"
+    },
+    {
+     "key": "B",
+     "en": "The front USB cable is not on its board header"
+    },
+    {
+     "key": "C",
+     "en": "USB is disabled in the BIOS"
+    },
+    {
+     "key": "D",
+     "en": "The SMPS is too weak"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Front ports are wired to an internal header. If its cable is not plugged in, the front ports are dead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "Which Windows tool lists system errors and warnings with their time and source, helping to find why a PC crashed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Paint"
+    },
+    {
+     "key": "B",
+     "en": "Character Map"
+    },
+    {
+     "key": "C",
+     "en": "Event Viewer"
+    },
+    {
+     "key": "D",
+     "en": "Disk Cleanup"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Event Viewer (eventvwr.msc) keeps logs; look under Windows Logs > System near the time of the crash.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A PC is running, but the monitor shows nothing and its power light is off. What should be checked first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The video cable"
+    },
+    {
+     "key": "B",
+     "en": "The graphics driver"
+    },
+    {
+     "key": "C",
+     "en": "The RAM modules"
+    },
+    {
+     "key": "D",
+     "en": "The monitor's power cable and switch"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "No power light means the monitor itself has no power, so check its supply before the video cable or the PC.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A PC restarts at random. A multimeter shows the yellow wire of the SMPS at 11.0 V under load. What does this show?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The 12 V rail is out of tolerance; suspect the SMPS"
+    },
+    {
+     "key": "B",
+     "en": "The reading is normal for a 12 V rail"
+    },
+    {
+     "key": "C",
+     "en": "The CMOS battery is weak"
+    },
+    {
+     "key": "D",
+     "en": "The RAM is faulty"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ATX allows +12 V to range from 11.40 V to 12.60 V. A low rail under load can cause restarts; test with a known-good SMPS. (Ref: Intel ATX12V design guide)",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 4
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "troubleshooting",
+   "stem_en": "A hard disk is not shown at all in the BIOS setup. What should be checked first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The Windows product key"
+    },
+    {
+     "key": "B",
+     "en": "The disk partition style"
+    },
+    {
+     "key": "C",
+     "en": "The drive letter in Windows"
+    },
+    {
+     "key": "D",
+     "en": "Its data and power cables"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "If the BIOS cannot see the drive, the cause is hardware: cables, port, power or the drive itself.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "What is the correct way to switch off a lab computer at the end of the day?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Switch off the mains while Windows runs"
+    },
+    {
+     "key": "B",
+     "en": "Press and hold the power button"
+    },
+    {
+     "key": "C",
+     "en": "Shut down from Start, then switch off the mains"
+    },
+    {
+     "key": "D",
+     "en": "Press the reset button"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A proper shutdown closes files and saves settings. Cutting power while running can corrupt data.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Spare RAM modules and expansion cards should be stored in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ordinary plastic bags"
+    },
+    {
+     "key": "B",
+     "en": "A metal box with magnets"
+    },
+    {
+     "key": "C",
+     "en": "Anti-static bags"
+    },
+    {
+     "key": "D",
+     "en": "Newspaper"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Anti-static bags shield parts from static discharge. Ordinary plastic can build up static charge.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "A spare laptop lithium-ion battery is to be stored for some months. How should it be kept?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fully drained to 0%"
+    },
+    {
+     "key": "B",
+     "en": "Fully charged to 100%"
+    },
+    {
+     "key": "C",
+     "en": "About 40-60% charged, in a cool place"
+    },
+    {
+     "key": "D",
+     "en": "In a warm place so it stays active"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Li-ion ages fastest when kept full or hot, and can be damaged if it drains completely.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "While a BIOS update (flashing) is in progress, the most important precaution is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keep pressing F10 throughout"
+    },
+    {
+     "key": "B",
+     "en": "Never let the power fail until it finishes"
+    },
+    {
+     "key": "C",
+     "en": "Remove the RAM during the update"
+    },
+    {
+     "key": "D",
+     "en": "Disconnect the keyboard first"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An interrupted flash can leave the board unable to start. Use a UPS and follow the maker's steps.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Why should a desktop cabinet not be placed directly on a carpet or a dusty floor?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It draws in dust and its vents get blocked"
+    },
+    {
+     "key": "B",
+     "en": "It makes the PC louder"
+    },
+    {
+     "key": "C",
+     "en": "It slows down the Wi-Fi"
+    },
+    {
+     "key": "D",
+     "en": "It drains the CMOS battery"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Keep the cabinet on a desk or a stand with free space around the vents so that cool, clean air can flow in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}

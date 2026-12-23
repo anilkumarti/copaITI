@@ -1,0 +1,2002 @@
+[
+ {
+  "n": 1,
+  "topic": "fundamentals",
+  "subtopic": "Generations",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 2,
+  "topic": "fundamentals",
+  "subtopic": "Generations",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 3,
+  "topic": "fundamentals",
+  "subtopic": "Generations",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 4,
+  "topic": "fundamentals",
+  "subtopic": "History",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 5,
+  "topic": "fundamentals",
+  "subtopic": "Types of computer",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 6,
+  "topic": "fundamentals",
+  "subtopic": "Components",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 7,
+  "topic": "fundamentals",
+  "subtopic": "Types of computer",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 8,
+  "topic": "fundamentals",
+  "subtopic": "Types of computer",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 9,
+  "topic": "fundamentals",
+  "subtopic": "Characteristics",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 10,
+  "topic": "fundamentals",
+  "subtopic": "Data units",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 11,
+  "topic": "fundamentals",
+  "subtopic": "Data units",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 12,
+  "topic": "fundamentals",
+  "subtopic": "Data units",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 13,
+  "topic": "fundamentals",
+  "subtopic": "Architecture",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 14,
+  "topic": "fundamentals",
+  "subtopic": "Architecture",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 15,
+  "topic": "fundamentals",
+  "subtopic": "Languages",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 16,
+  "topic": "fundamentals",
+  "subtopic": "Languages",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 17,
+  "topic": "fundamentals",
+  "subtopic": "Data units",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 18,
+  "topic": "fundamentals",
+  "subtopic": "Components",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 19,
+  "topic": "fundamentals",
+  "subtopic": "Software",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 20,
+  "topic": "cpu",
+  "subtopic": "Registers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 21,
+  "topic": "cpu",
+  "subtopic": "Word size",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 22,
+  "topic": "cpu",
+  "subtopic": "Clock speed",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 23,
+  "topic": "cpu",
+  "subtopic": "Clock speed",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 24,
+  "topic": "cpu",
+  "subtopic": "Manufacturers",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 25,
+  "topic": "cpu",
+  "subtopic": "Sockets",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 26,
+  "topic": "cpu",
+  "subtopic": "Units",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 27,
+  "topic": "cpu",
+  "subtopic": "Units",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 28,
+  "topic": "cpu",
+  "subtopic": "Performance",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 29,
+  "topic": "cpu",
+  "subtopic": "Cache",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 30,
+  "topic": "cpu",
+  "subtopic": "Model numbers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 31,
+  "topic": "cpu",
+  "subtopic": "Performance",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 32,
+  "topic": "cpu",
+  "subtopic": "Thermal",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 33,
+  "topic": "cpu",
+  "subtopic": "History",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 34,
+  "topic": "cpu",
+  "subtopic": "Performance",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 35,
+  "topic": "motherboard",
+  "subtopic": "Chipset",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 36,
+  "topic": "motherboard",
+  "subtopic": "Chipset",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 37,
+  "topic": "motherboard",
+  "subtopic": "Buses",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 38,
+  "topic": "motherboard",
+  "subtopic": "Expansion slots",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 39,
+  "topic": "motherboard",
+  "subtopic": "Expansion slots",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 40,
+  "topic": "motherboard",
+  "subtopic": "Headers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 41,
+  "topic": "motherboard",
+  "subtopic": "Headers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 42,
+  "topic": "motherboard",
+  "subtopic": "Headers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 43,
+  "topic": "motherboard",
+  "subtopic": "Faults",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 44,
+  "topic": "motherboard",
+  "subtopic": "Form factors",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 45,
+  "topic": "motherboard",
+  "subtopic": "Compatibility",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 46,
+  "topic": "motherboard",
+  "subtopic": "Components",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 47,
+  "topic": "motherboard",
+  "subtopic": "Lanes",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 48,
+  "topic": "motherboard",
+  "subtopic": "Form factors",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 49,
+  "topic": "motherboard",
+  "subtopic": "Expansion slots",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 50,
+  "topic": "memory",
+  "subtopic": "RAM types",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 51,
+  "topic": "memory",
+  "subtopic": "RAM types",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 52,
+  "topic": "memory",
+  "subtopic": "Specifications",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "JEDEC DDR4 standard"
+ },
+ {
+  "n": 53,
+  "topic": "memory",
+  "subtopic": "Specifications",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 54,
+  "topic": "memory",
+  "subtopic": "Specifications",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 55,
+  "topic": "memory",
+  "subtopic": "Graphics memory",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 56,
+  "topic": "memory",
+  "subtopic": "Graphics memory",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 57,
+  "topic": "memory",
+  "subtopic": "Concepts",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 58,
+  "topic": "memory",
+  "subtopic": "Virtual memory",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 59,
+  "topic": "memory",
+  "subtopic": "Usable RAM",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 60,
+  "topic": "memory",
+  "subtopic": "Upgrades",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 61,
+  "topic": "memory",
+  "subtopic": "Flash",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 62,
+  "topic": "memory",
+  "subtopic": "ROM types",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 63,
+  "topic": "memory",
+  "subtopic": "BIOS settings",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 64,
+  "topic": "memory",
+  "subtopic": "Buffer",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 65,
+  "topic": "memory",
+  "subtopic": "Cache",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 66,
+  "topic": "memory",
+  "subtopic": "Laptops",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 67,
+  "topic": "memory",
+  "subtopic": "RAM types",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 68,
+  "topic": "memory",
+  "subtopic": "Memory types",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 69,
+  "topic": "memory",
+  "subtopic": "Modules",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 70,
+  "topic": "memory",
+  "subtopic": "Concepts",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 71,
+  "topic": "memory",
+  "subtopic": "Concepts",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 72,
+  "topic": "memory",
+  "subtopic": "Virtual memory",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 73,
+  "topic": "memory",
+  "subtopic": "Volatility",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 74,
+  "topic": "storage-devices",
+  "subtopic": "Optical",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 75,
+  "topic": "storage-devices",
+  "subtopic": "Optical",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 76,
+  "topic": "storage-devices",
+  "subtopic": "HDD structure",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 77,
+  "topic": "storage-devices",
+  "subtopic": "HDD structure",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 78,
+  "topic": "storage-devices",
+  "subtopic": "Form factors",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 79,
+  "topic": "storage-devices",
+  "subtopic": "Optical",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 80,
+  "topic": "storage-devices",
+  "subtopic": "Interfaces",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "SATA-IO specification"
+ },
+ {
+  "n": 81,
+  "topic": "storage-devices",
+  "subtopic": "Formatting",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 82,
+  "topic": "storage-devices",
+  "subtopic": "SSD",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 83,
+  "topic": "storage-devices",
+  "subtopic": "Hybrid",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 84,
+  "topic": "storage-devices",
+  "subtopic": "Optical",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 85,
+  "topic": "storage-devices",
+  "subtopic": "Interfaces",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 86,
+  "topic": "storage-devices",
+  "subtopic": "Interfaces",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 87,
+  "topic": "storage-devices",
+  "subtopic": "Network storage",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 88,
+  "topic": "storage-devices",
+  "subtopic": "RAID",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 89,
+  "topic": "storage-devices",
+  "subtopic": "Faults",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 90,
+  "topic": "storage-devices",
+  "subtopic": "File systems",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 91,
+  "topic": "storage-devices",
+  "subtopic": "Performance",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 92,
+  "topic": "storage-devices",
+  "subtopic": "Memory cards",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 93,
+  "topic": "storage-devices",
+  "subtopic": "Memory cards",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 94,
+  "topic": "input-devices",
+  "subtopic": "Devices",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 95,
+  "topic": "input-devices",
+  "subtopic": "Pointing devices",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 96,
+  "topic": "input-devices",
+  "subtopic": "Pointing devices",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 97,
+  "topic": "input-devices",
+  "subtopic": "Keyboard",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 98,
+  "topic": "input-devices",
+  "subtopic": "Keyboard",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 99,
+  "topic": "input-devices",
+  "subtopic": "Scanners",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 100,
+  "topic": "input-devices",
+  "subtopic": "Wireless",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 101,
+  "topic": "input-devices",
+  "subtopic": "Troubleshooting",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 102,
+  "topic": "input-devices",
+  "subtopic": "Peripheral switching",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 103,
+  "topic": "input-devices",
+  "subtopic": "Identification",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 104,
+  "topic": "input-devices",
+  "subtopic": "Sound input",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 105,
+  "topic": "input-devices",
+  "subtopic": "Touch",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 106,
+  "topic": "output-devices",
+  "subtopic": "Concepts",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 107,
+  "topic": "output-devices",
+  "subtopic": "Audio",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 108,
+  "topic": "output-devices",
+  "subtopic": "Audio",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 109,
+  "topic": "output-devices",
+  "subtopic": "Projectors",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 110,
+  "topic": "output-devices",
+  "subtopic": "Accessibility",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 111,
+  "topic": "output-devices",
+  "subtopic": "Mobile",
+  "difficulty": 1,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 112,
+  "topic": "output-devices",
+  "subtopic": "Graphics",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 113,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 114,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 115,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 116,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 117,
+  "topic": "output-devices",
+  "subtopic": "Laser printers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 118,
+  "topic": "output-devices",
+  "subtopic": "Laser printers",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "CompTIA A+ laser imaging process"
+ },
+ {
+  "n": 119,
+  "topic": "output-devices",
+  "subtopic": "Laser printers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 120,
+  "topic": "output-devices",
+  "subtopic": "Inkjet printers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 121,
+  "topic": "output-devices",
+  "subtopic": "Inkjet printers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 122,
+  "topic": "output-devices",
+  "subtopic": "Printer troubleshooting",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 123,
+  "topic": "output-devices",
+  "subtopic": "Printer troubleshooting",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 124,
+  "topic": "output-devices",
+  "subtopic": "Special printers",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 125,
+  "topic": "output-devices",
+  "subtopic": "Printer features",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 126,
+  "topic": "output-devices",
+  "subtopic": "Printer features",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 127,
+  "topic": "output-devices",
+  "subtopic": "Printer connections",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 128,
+  "topic": "output-devices",
+  "subtopic": "Printer troubleshooting",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 129,
+  "topic": "output-devices",
+  "subtopic": "Printer languages",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 130,
+  "topic": "output-devices",
+  "subtopic": "Printer specifications",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 131,
+  "topic": "output-devices",
+  "subtopic": "3D printers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 132,
+  "topic": "output-devices",
+  "subtopic": "Printer classification",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 133,
+  "topic": "output-devices",
+  "subtopic": "Inkjet printers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 134,
+  "topic": "output-devices",
+  "subtopic": "Printer troubleshooting",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 135,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 136,
+  "topic": "output-devices",
+  "subtopic": "Impact printers",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 137,
+  "topic": "output-devices",
+  "subtopic": "Printer troubleshooting",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 138,
+  "topic": "output-devices",
+  "subtopic": "Printer power",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 139,
+  "topic": "output-devices",
+  "subtopic": "Panel types",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 140,
+  "topic": "output-devices",
+  "subtopic": "Panel types",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 141,
+  "topic": "output-devices",
+  "subtopic": "Display technology",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 142,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 143,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 144,
+  "topic": "output-devices",
+  "subtopic": "Resolution",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 145,
+  "topic": "output-devices",
+  "subtopic": "Faults",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 146,
+  "topic": "output-devices",
+  "subtopic": "Concepts",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 147,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 148,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 149,
+  "topic": "output-devices",
+  "subtopic": "Resolution",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 150,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 151,
+  "topic": "output-devices",
+  "subtopic": "CRT",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 152,
+  "topic": "output-devices",
+  "subtopic": "Display technology",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 153,
+  "topic": "output-devices",
+  "subtopic": "Gaming displays",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 154,
+  "topic": "output-devices",
+  "subtopic": "Multiple displays",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 155,
+  "topic": "output-devices",
+  "subtopic": "Resolution",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 156,
+  "topic": "output-devices",
+  "subtopic": "Resolution",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 157,
+  "topic": "output-devices",
+  "subtopic": "Faults",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 158,
+  "topic": "output-devices",
+  "subtopic": "Specifications",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 159,
+  "topic": "output-devices",
+  "subtopic": "Colour",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 160,
+  "topic": "ports-connectors",
+  "subtopic": "Video ports",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 161,
+  "topic": "ports-connectors",
+  "subtopic": "USB and Thunderbolt",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 162,
+  "topic": "ports-connectors",
+  "subtopic": "USB speeds",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF specifications"
+ },
+ {
+  "n": 163,
+  "topic": "ports-connectors",
+  "subtopic": "USB speeds",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF specifications"
+ },
+ {
+  "n": 164,
+  "topic": "ports-connectors",
+  "subtopic": "USB speeds",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF USB4 specification"
+ },
+ {
+  "n": 165,
+  "topic": "ports-connectors",
+  "subtopic": "USB power",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF specifications"
+ },
+ {
+  "n": 166,
+  "topic": "ports-connectors",
+  "subtopic": "USB power",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF USB PD 3.1"
+ },
+ {
+  "n": 167,
+  "topic": "ports-connectors",
+  "subtopic": "USB",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 168,
+  "topic": "ports-connectors",
+  "subtopic": "USB connectors",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 169,
+  "topic": "ports-connectors",
+  "subtopic": "USB connectors",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 170,
+  "topic": "ports-connectors",
+  "subtopic": "USB features",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 171,
+  "topic": "ports-connectors",
+  "subtopic": "HDMI",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 172,
+  "topic": "ports-connectors",
+  "subtopic": "HDMI",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": "HDMI Forum specification"
+ },
+ {
+  "n": 173,
+  "topic": "ports-connectors",
+  "subtopic": "HDMI",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 174,
+  "topic": "ports-connectors",
+  "subtopic": "Video ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 175,
+  "topic": "ports-connectors",
+  "subtopic": "Video ports",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 176,
+  "topic": "ports-connectors",
+  "subtopic": "Audio ports",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "PC 99 System Design Guide"
+ },
+ {
+  "n": 177,
+  "topic": "ports-connectors",
+  "subtopic": "Audio ports",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 178,
+  "topic": "ports-connectors",
+  "subtopic": "Connector gender",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 179,
+  "topic": "ports-connectors",
+  "subtopic": "Network ports",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 180,
+  "topic": "ports-connectors",
+  "subtopic": "Power connectors",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 181,
+  "topic": "ports-connectors",
+  "subtopic": "Power connectors",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "PCI-SIG CEM specification"
+ },
+ {
+  "n": 182,
+  "topic": "ports-connectors",
+  "subtopic": "Power connectors",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 183,
+  "topic": "ports-connectors",
+  "subtopic": "Power connectors",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 184,
+  "topic": "ports-connectors",
+  "subtopic": "Security",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 185,
+  "topic": "ports-connectors",
+  "subtopic": "Adapters",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 186,
+  "topic": "ports-connectors",
+  "subtopic": "Internal cables",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": "SATA-IO specification"
+ },
+ {
+  "n": 187,
+  "topic": "ports-connectors",
+  "subtopic": "Internal cables",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 188,
+  "topic": "ports-connectors",
+  "subtopic": "Internal cables",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 189,
+  "topic": "ports-connectors",
+  "subtopic": "Video cables",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 190,
+  "topic": "ports-connectors",
+  "subtopic": "USB cables",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "USB-IF specifications"
+ },
+ {
+  "n": 191,
+  "topic": "ports-connectors",
+  "subtopic": "USB cables",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 192,
+  "topic": "ports-connectors",
+  "subtopic": "Power cables",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEC 60320"
+ },
+ {
+  "n": 193,
+  "topic": "ports-connectors",
+  "subtopic": "Power wiring",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "IS 1293"
+ },
+ {
+  "n": 194,
+  "topic": "ports-connectors",
+  "subtopic": "Power wiring",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 195,
+  "topic": "ports-connectors",
+  "subtopic": "Cable shielding",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 196,
+  "topic": "ports-connectors",
+  "subtopic": "Cable shielding",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 197,
+  "topic": "ports-connectors",
+  "subtopic": "Front panel",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 198,
+  "topic": "ports-connectors",
+  "subtopic": "Wire sizes",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 199,
+  "topic": "ports-connectors",
+  "subtopic": "Internal cables",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 200,
+  "topic": "network-hardware",
+  "subtopic": "Twisted pair",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 201,
+  "topic": "network-hardware",
+  "subtopic": "Twisted pair",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "TIA-568"
+ },
+ {
+  "n": 202,
+  "topic": "network-hardware",
+  "subtopic": "Twisted pair",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 203,
+  "topic": "network-hardware",
+  "subtopic": "Twisted pair",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 204,
+  "topic": "network-hardware",
+  "subtopic": "Twisted pair",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 205,
+  "topic": "network-hardware",
+  "subtopic": "Fibre",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 206,
+  "topic": "network-hardware",
+  "subtopic": "Patch cables",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 207,
+  "topic": "network-hardware",
+  "subtopic": "Power over Ethernet",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.3af"
+ },
+ {
+  "n": 208,
+  "topic": "network-hardware",
+  "subtopic": "Cable wiring",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 209,
+  "topic": "power-smps-ups",
+  "subtopic": "ATX wiring",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "Intel ATX12V design guide"
+ },
+ {
+  "n": 210,
+  "topic": "power-smps-ups",
+  "subtopic": "SMPS selection",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 211,
+  "topic": "power-smps-ups",
+  "subtopic": "SMPS types",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 212,
+  "topic": "power-smps-ups",
+  "subtopic": "Power factor",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 213,
+  "topic": "power-smps-ups",
+  "subtopic": "UPS",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 214,
+  "topic": "power-smps-ups",
+  "subtopic": "UPS",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 215,
+  "topic": "power-smps-ups",
+  "subtopic": "UPS",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 216,
+  "topic": "power-smps-ups",
+  "subtopic": "Surge protection",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 217,
+  "topic": "power-smps-ups",
+  "subtopic": "Cooling",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 218,
+  "topic": "power-smps-ups",
+  "subtopic": "Cooling",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 219,
+  "topic": "power-smps-ups",
+  "subtopic": "Cooling",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 220,
+  "topic": "power-smps-ups",
+  "subtopic": "Cooling",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 221,
+  "topic": "power-smps-ups",
+  "subtopic": "SMPS working",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 222,
+  "topic": "power-smps-ups",
+  "subtopic": "SMPS settings",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 223,
+  "topic": "pc-assembly",
+  "subtopic": "Cooling",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 224,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "UEFI boot",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 225,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "UEFI boot",
+  "difficulty": 4,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 226,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 227,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 228,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "Boot process",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 229,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "Boot process",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 230,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 231,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 232,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 233,
+  "topic": "bios-uefi-cmos-post",
+  "subtopic": "BIOS settings",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 234,
+  "topic": "troubleshooting",
+  "subtopic": "Power faults",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 235,
+  "topic": "troubleshooting",
+  "subtopic": "Methods",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 236,
+  "topic": "troubleshooting",
+  "subtopic": "Methods",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 237,
+  "topic": "troubleshooting",
+  "subtopic": "Keyboard faults",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 238,
+  "topic": "troubleshooting",
+  "subtopic": "Safety",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 239,
+  "topic": "troubleshooting",
+  "subtopic": "Noise",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 240,
+  "topic": "troubleshooting",
+  "subtopic": "Sound faults",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 241,
+  "topic": "troubleshooting",
+  "subtopic": "USB faults",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 242,
+  "topic": "troubleshooting",
+  "subtopic": "Windows tools",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 243,
+  "topic": "troubleshooting",
+  "subtopic": "Display faults",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 244,
+  "topic": "troubleshooting",
+  "subtopic": "Power faults",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "Intel ATX12V design guide"
+ },
+ {
+  "n": 245,
+  "topic": "troubleshooting",
+  "subtopic": "Drive faults",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 246,
+  "topic": "preventive-maintenance",
+  "subtopic": "Daily care",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 247,
+  "topic": "preventive-maintenance",
+  "subtopic": "Storage of parts",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 248,
+  "topic": "preventive-maintenance",
+  "subtopic": "Battery care",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 249,
+  "topic": "preventive-maintenance",
+  "subtopic": "BIOS update",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 250,
+  "topic": "preventive-maintenance",
+  "subtopic": "Placement",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ }
+]
