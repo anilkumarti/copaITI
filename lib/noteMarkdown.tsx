@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { NoteQuestion, NoteQuizScore } from '@/components/NoteQuiz';
+import { questionSpeech, readNoteQuestion } from './noteQuiz';
 import { speakable } from './speech';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
@@ -67,7 +69,14 @@ export function noteToc(text: string): { id: string; title: string }[] {
 }
 
 // One parse feeds both the page and Read Aloud, so block number n on screen is speech[n].
-function parse(text: string): { out: ReactNode[]; speech: string[] } {
+// A short id for a note's text, so each note keeps its own quiz answers.
+function textKey(text: string): string {
+  let h = 5381;
+  for (let n = 0; n < text.length; n++) h = ((h << 5) + h + text.charCodeAt(n)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+function parse(text: string, quizKey = textKey(text)): { out: ReactNode[]; speech: string[] } {
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
   const fences: string[] = [];
   const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
@@ -77,6 +86,8 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
   const add = (node: ReactNode, say: string) => { out.push(node); speech.push(speakable(say)); };
   let i = 0;
   let k = 0;
+  let questions = 0;
+  let afterLastQuestion = -1;
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
@@ -85,6 +96,20 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     if (fence) {
       add(<pre key={k++} className="nb-code"><code>{fences[Number(fence[1])]}</code></pre>, 'Code or diagram, shown on screen.');
       i++; continue;
+    }
+
+    // A practice question becomes tap-to-answer, with its answer and reason shown after a tap.
+    const nq = readNoteQuestion(lines, i);
+    if (nq) {
+      const { q } = nq;
+      add(
+        <NoteQuestion key={k++} quizKey={quizKey} n={q.n} level={q.level} answer={q.answer} letters={q.options.map((o) => o.letter)}
+          stem={inline(q.stem, `qs${k}`)} options={q.options.map((o, n) => inline(o.text, `qo${k}-${n}`))} reason={q.reason ? inline(q.reason, `qr${k}`) : null} />,
+        questionSpeech(q),
+      );
+      questions++;
+      afterLastQuestion = out.length;
+      i += nq.used; continue;
     }
 
     const h = line.match(/^(#{1,4})\s+(.*)$/);
@@ -152,6 +177,11 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     const para: string[] = [];
     while (i < lines.length && lines[i].trim() && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
     add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
+  }
+  // The score box sits right after the last question. Its spoken text is empty, so it is skipped when read aloud.
+  if (questions > 1) {
+    out.splice(afterLastQuestion, 0, <NoteQuizScore key="nq-score" quizKey={quizKey} total={questions} />);
+    speech.splice(afterLastQuestion, 0, '');
   }
   return { out, speech };
 }

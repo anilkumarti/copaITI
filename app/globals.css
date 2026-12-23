@@ -1409,6 +1409,30 @@ main:focus { outline: none; }
 .nb-answer { list-style: none; margin-left: -1.1em; }
 .nb-answer summary { cursor: pointer; width: max-content; color: var(--brand-600); font-weight: 600; padding: 4px 0; }
 
+/* Tap-to-answer practice questions inside notes. */
+.nq { margin: 14px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.nq-stem { margin: 0 0 10px; }
+.nq-stem > b { margin-right: 6px; }
+.nq-level { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; margin-right: 4px; vertical-align: 1px; }
+.nq-options { display: grid; gap: 8px; }
+@media (min-width: 640px) { .nq-options { grid-template-columns: 1fr 1fr; } }
+.nq-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; }
+.nq-opt:hover:not(:disabled) { border-color: var(--brand-600); background: var(--brand-50); }
+.nq-opt:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.nq-opt:disabled { cursor: default; }
+.nq-letter { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; color: var(--brand-700); background: var(--brand-50); }
+.nq-opt.right { border-color: var(--success); background: var(--success-bg); }
+.nq-opt.right .nq-letter { color: #fff; background: var(--success); }
+.nq-opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.nq-opt.wrong .nq-letter { color: #fff; background: var(--danger); }
+.nq-opt.dim { opacity: 0.6; }
+.nq-result { margin: 10px 0 0; padding: 8px 10px; border-radius: var(--radius-sm); }
+.nq-result.right { background: var(--success-bg); }
+.nq-result.right b { color: var(--success); }
+.nq-result.wrong { background: var(--danger-bg); }
+.nq-result.wrong b { color: var(--danger); }
+.nq-score { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--brand-100); border-radius: var(--radius-sm); background: var(--brand-50); }
+
 .ask-note form { display: flex; gap: 8px; }
 .ask-note input { flex: 1; min-width: 0; }
 .ask-note blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--brand-600); background: var(--brand-50); color: var(--text-2); font-size: 0.92rem; }
