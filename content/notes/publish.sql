@@ -87,166 +87,526 @@ Weak prompt: "Write a letter." Better: "Write a short, polite leave application 
 
 ## Sources
 - DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('basic-computer', 'fundamentals', 'Basic computer fundamentals: exam notes', $n$## Concept explanation
-The general section asks **basic computer** questions: what a computer is, its parts and everyday software.
+    ('basic-computer', 'fundamentals', 'Basic computer fundamentals: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** are basic computer questions in the general section. The 2022 and 2024 papers asked **which keys type a symbol** (Shift + 5 = %), **what kind of software a product is** (Photoshop), **file extensions** (.jpg), and **pioneers and new ideas** (Turing Test, nanotechnology). Full forms, memory units, generations and shortcut keys are asked in every year.
+
+## 1. Understand the topic
+A **computer** is an electronic machine that takes **input**, **processes** it by following instructions, **stores** data and gives **output**. This is the **IPO cycle**:
 
 ```
- Keyboard/Mouse -> CPU + Memory -> Monitor/Printer
-                      |
-                   Storage
+ Input (keyboard, mouse, scanner)
+   → Processing (CPU: control unit + ALU, with RAM)
+   → Output (monitor, printer, speaker)
+        ↕
+     Storage (hard disk, SSD, pen drive)
 ```
 
-## Important definitions
-- **Hardware**: parts you can touch. **Software**: programs.
-- **Operating system**: manages the computer.
-- **File**: named collection of data.
-- **Virus**: harmful program that copies itself.
+- **Hardware** is every part you can touch. **Software** is the set of programs that tells the hardware what to do.
+- The **CPU** is called the **brain** of the computer. Its **ALU** does arithmetic and logic; its **control unit** directs all parts.
+- **Characteristics** of a computer: speed, accuracy, storage, diligence (does not get tired), versatility. It has **no intelligence or feelings** of its own: "garbage in, garbage out" (GIGO).
 
-## Important facts for the exam
-| Full form | Term |
+## 2. Pioneers and history
+| Person | Known for |
 | --- | --- |
-| Central Processing Unit | CPU |
-| Random Access Memory | RAM |
-| Read Only Memory | ROM |
-| Universal Serial Bus | USB |
-| Uninterruptible Power Supply | UPS |
-| Personal Computer | PC |
+| **Charles Babbage** | Father of the computer; Difference Engine and Analytical Engine |
+| Ada Lovelace | First computer programmer (notes on the Analytical Engine) |
+| Blaise Pascal | Pascaline, an early adding machine (1642) |
+| Herman Hollerith | Punched-card tabulator for the US census (1890); his company became IBM |
+| **Alan Turing** | Father of computer science; the **Turing Test** (1950) judges whether a machine can think like a human |
+| John von Neumann | Stored-program idea: program and data kept in the same memory |
+| **John McCarthy** | Coined the term **Artificial Intelligence** (1956) |
+| Richard Feynman | Gave the idea of nanotechnology in a 1959 talk |
+| **Norio Taniguchi** | First used the word **nanotechnology** (1974) |
+| Tim Berners-Lee | Invented the World Wide Web (1989) |
+| Dr Vijay Bhatkar | Led C-DAC's **PARAM 8000** (1991), India's first supercomputer |
 
-- Extensions: .docx Word, .xlsx Excel, .pptx PowerPoint, .pdf PDF, .jpg image, .mp3 audio.
+- **ENIAC** (1946) was an early general-purpose electronic computer, built with vacuum tubes.
+- **TIFRAC** (1960) was the first computer built in India.
 
-## Comparisons and differences
-| System software | Application software |
+**Generations of computers**
+| Generation | Main technology | Example |
+| --- | --- | --- |
+| First (1940s-1956) | Vacuum tubes | ENIAC, UNIVAC |
+| Second (1956-1963) | Transistors | IBM 1401 |
+| Third (1964-1971) | Integrated circuits (ICs) | IBM 360 |
+| Fourth (1971 onwards) | Microprocessors | Personal computers |
+| Fifth (now and future) | Artificial intelligence, parallel processing | AI systems |
+
+- The first microprocessor was the **Intel 4004** (1971).
+
+## 3. Types of computers
+| By working | Meaning |
 | --- | --- |
-| Windows, Linux | Word, browser |
+| Analog | Measures continuous values (speedometer, thermometer) |
+| **Digital** | Works with discrete values, 0 and 1 (PCs) |
+| Hybrid | Both, e.g. ICU patient monitors |
 
-| Input | Output |
+| By size and power | Use |
 | --- | --- |
-| Keyboard, mouse | Monitor, printer |
+| **Supercomputer** | Fastest; weather forecasting, research (PARAM, Fugaku) |
+| Mainframe | Large organisations, banks, railways reservation |
+| Minicomputer | Medium businesses |
+| Microcomputer | Personal computers, laptops, phones |
 
-## Practical example
-To keep a letter: type it in Word, press **Ctrl + S**, name it and choose a folder.
+## 4. Memory and units
+| Unit | Size |
+| --- | --- |
+| Bit | 0 or 1, the smallest unit |
+| **Nibble** | 4 bits |
+| **Byte** | 8 bits (one character) |
+| KB | 1,024 bytes |
+| MB | 1,024 KB |
+| GB | 1,024 MB (about a billion bytes) |
+| TB | 1,024 GB |
+| PB | 1,024 TB |
 
-## Important exam points
-- The CPU is called the brain of the computer.
-- A **GUI** uses icons and a mouse.
-- Shut down properly to avoid losing files.
+| Memory | What it does |
+| --- | --- |
+| **RAM** | Main working memory; **volatile** (cleared when power goes off) |
+| **ROM** | Holds start-up instructions; **non-volatile** |
+| Cache | Very fast memory between CPU and RAM |
+| Registers | Fastest memory, inside the CPU |
+| Secondary storage | Hard disk, SSD, pen drive, CD/DVD: keeps data permanently |
 
-## Commonly confused
-- **RAM vs hard disk**: temporary versus permanent.
-- **Monitor vs CPU**: the screen is not the processor.
+- Speed order: **registers > cache > RAM > SSD > hard disk**.
 
-## Quick revision
-1. CPU is the brain.
-2. RAM is temporary.
-3. OS is system software.
-4. Ctrl + S saves.
-5. Scan USB drives.
+## 5. Input and output devices
+| Input | Output | Both |
+| --- | --- | --- |
+| Keyboard, mouse, scanner, microphone, webcam, joystick, light pen | Monitor, printer, speaker, projector, plotter | Touch screen, modem, headset with mic |
+| **MICR** (bank cheques), **OMR** (answer sheets), **OCR** (printed text), barcode reader | | |
 
-## Practice questions
-**Q1 (Easy).** Which part is called the brain of the computer?
-- A) CPU  B) Keyboard  C) Monitor  D) UPS
-- **Answer: A.**
+## 6. Software
+| Type | What it is | Examples |
+| --- | --- | --- |
+| **System software** | Runs the computer | Windows, Linux, macOS, Android, device drivers |
+| **Application software** | Does a user's task | MS Word, Excel, browsers, Tally |
+| Utility software | Maintains the computer | Antivirus, disk cleanup, file compression (WinZip) |
+| Programming tools | Turn code into programs | Compiler, interpreter, assembler |
 
-**Q2 (Easy).** USB stands for:
-- A) Universal Storage Box  B) Universal Serial Bus  C) United System Board  D) User Serial Byte
+**Which product does what** (asked often)
+| Software | Kind |
+| --- | --- |
+| **Adobe Photoshop** | **Image (photo) editing** |
+| Tally | Accounting |
+| AutoCAD | Engineering design and drawing |
+| MS Word / Google Docs | Word processing |
+| MS Excel / Google Sheets | Spreadsheet |
+| MS PowerPoint | Presentation |
+| MS Access, MySQL | Database |
+| Adobe Acrobat Reader | Opening PDF files |
+| VLC | Playing audio and video |
+| Chrome, Firefox, Edge | Web browsers |
+| Notepad | Plain text editor |
+
+- **Freeware** is free to use; **shareware** is free for a trial; **open source** lets you see and change the code (Linux, LibreOffice).
+
+## 7. File extensions
+| Extension | File type |
+| --- | --- |
+| .docx / .doc | Word document |
+| .xlsx / .xls | Excel workbook |
+| .pptx / .ppt | PowerPoint presentation |
+| .pdf | Portable Document Format |
+| .txt | Plain text |
+| **.jpg / .jpeg** | **Photo with JPEG compression** |
+| .png | Image with lossless compression and transparency |
+| .gif | Simple image or animation |
+| .bmp | Bitmap image, usually uncompressed |
+| .mp3 / .wav | Audio |
+| .mp4 / .avi | Video |
+| .exe | Program file in Windows |
+| .zip | Compressed folder |
+| .html | Web page |
+
+## 8. Keyboard: symbols and shortcuts
+**Shift with the number keys** (on a standard US/Indian keyboard)
+| Keys | Symbol |
+| --- | --- |
+| Shift + 1 | ! |
+| Shift + 2 | @ |
+| Shift + 3 | # |
+| Shift + 4 | $ |
+| **Shift + 5** | **%** |
+| Shift + 6 | ^ |
+| Shift + 7 | & |
+| Shift + 8 | * |
+| Shift + 9 / 0 | ( / ) |
+
+**Shortcut keys**
+| Keys | Action |
+| --- | --- |
+| Ctrl + C / X / V | Copy / cut / paste |
+| Ctrl + Z / Y | Undo / redo |
+| Ctrl + A | Select all |
+| Ctrl + S | Save |
+| Ctrl + P | Print |
+| Ctrl + F | Find |
+| Ctrl + N / O | New / open |
+| Alt + F4 | Close the window |
+| Alt + Tab | Switch between open programs |
+| Windows + D | Show the desktop |
+| Windows + L | Lock the computer |
+| Windows + E | Open File Explorer |
+| Ctrl + Alt + Delete | Security options and Task Manager |
+| F1 / F2 / F5 | Help / rename / refresh |
+| PrtSc | Copy a picture of the screen |
+
+**Keyboard groups**: function keys (F1-F12), alphanumeric keys, numeric keypad, cursor (arrow) keys, and modifier keys (Shift, Ctrl, Alt). A standard keyboard has about **104 keys**; the layout is called **QWERTY**.
+
+## 9. Full forms to know
+| Short | Full form |
+| --- | --- |
+| CPU | Central Processing Unit |
+| ALU | Arithmetic Logic Unit |
+| RAM / ROM | Random Access Memory / Read Only Memory |
+| USB | Universal Serial Bus |
+| UPS | Uninterruptible Power Supply |
+| GUI / CUI | Graphical / Character User Interface |
+| OS | Operating System |
+| MICR | Magnetic Ink Character Recognition |
+| OMR / OCR | Optical Mark / Optical Character Recognition |
+| BIOS | Basic Input Output System |
+| SSD / HDD | Solid State Drive / Hard Disk Drive |
+| IC | Integrated Circuit |
+| AI / IoT | Artificial Intelligence / Internet of Things |
+| PDF | Portable Document Format |
+| GIGO | Garbage In, Garbage Out |
+
+## 10. New technologies in one line each
+- **Artificial intelligence**: machines that learn and decide; term by John McCarthy (1956).
+- **Nanotechnology**: working with matter at 1 to 100 nanometres.
+- **Internet of Things**: everyday objects connected to the internet (smart meters, smart watches).
+- **Cloud computing**: using storage and software over the internet (Google Drive, DigiLocker).
+- **Blockchain**: a shared record that cannot be changed easily; used by cryptocurrencies such as Bitcoin.
+- **Virtual reality (VR)** shows a whole computer-made world; **augmented reality (AR)** adds pictures over the real world.
+
+## 11. Asked in past papers
+- **Shift + 5** types the percent sign (%).
+- **Adobe Photoshop** is **image editing** software.
+- **.jpg** is the extension for photos saved with JPEG compression.
+- **Alan Turing** suggested the test of whether a computer can think like a human.
+- **Norio Taniguchi** first used the word **nanotechnology** in 1974.
+
+## 12. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **RAM vs ROM** | Volatile working memory vs permanent start-up instructions |
+| **RAM vs hard disk** | Temporary and fast vs permanent and slower |
+| **Bit vs byte vs nibble** | 1 vs 8 vs 4 bits |
+| **System vs application software** | Runs the computer vs does the user's job |
+| **MICR vs OMR vs OCR** | Cheques vs answer sheets vs printed text |
+| **Babbage vs Turing** | Father of the computer vs father of computer science |
+| **Feynman vs Taniguchi** | Gave the idea (1959) vs coined the word (1974) |
+| **.jpg vs .png vs .bmp** | Compressed photo vs lossless with transparency vs usually uncompressed |
+| **Ctrl + Z vs Ctrl + Y** | Undo vs redo |
+| **Freeware vs open source** | Free to use vs code is open to change |
+
+> **Trap:** The **monitor** is not the computer and the **CPU** is not the cabinet. In questions, "CPU" means the processor chip, the brain.
+
+## 13. Memory aids
+- **IPO-S**: Input, Process, Output, Storage.
+- **"Very Tiny Integrated Micro AI"**: Vacuum tubes, Transistors, ICs, Microprocessors, AI, for generations 1 to 5.
+- **"Bit Nibbles Byte"**: 1, 4, 8.
+- **"Speed RCR-SH"**: Registers, Cache, RAM, SSD, Hard disk.
+- **"! @ # $ %"** sit on 1 to 5; **"^ & *"** on 6 to 8.
+
+## 14. One-minute revision
+1. Computer = input, process, output, storage; CPU is the brain.
+2. Babbage: father of the computer; Turing: Turing Test (1950); McCarthy: AI (1956).
+3. Generations: vacuum tube, transistor, IC, microprocessor, AI.
+4. 1 nibble = 4 bits; 1 byte = 8 bits; 1 KB = 1,024 bytes.
+5. RAM is volatile; ROM is not.
+6. MICR for cheques, OMR for answer sheets.
+7. Photoshop edits images; Tally does accounts; AutoCAD draws designs.
+8. .jpg photo, .pdf document, .exe program, .zip compressed.
+9. Shift + 5 = %; Shift + 2 = @; Ctrl + Z undo.
+10. PARAM 8000 (1991, C-DAC) was India's first supercomputer.
+
+## 15. Practice questions
+**Q1 (Easy).** Which keys type the percent sign (%)?
+- A) Shift + 2  B) Shift + 4  C) Shift + 5  D) Shift + 7
+- **Answer: C.** Shift + 2 gives @, Shift + 4 gives $, Shift + 7 gives &.
+
+**Q2 (Easy).** Adobe Photoshop is mainly used for:
+- A) Accounting  B) Image editing  C) Web browsing  D) Database work
 - **Answer: B.**
 
-**Q3 (Medium).** Which file extension usually holds audio?
-- A) .pptx  B) .jpg  C) .xlsx  D) .mp3
-- **Answer: D.**
+**Q3 (Easy).** Which memory loses its data when the power is switched off?
+- A) ROM  B) Hard disk  C) RAM  D) DVD
+- **Answer: C.**
 
-**Q4 (Medium).** Which is application software?
-- A) Web browser  B) Device driver  C) Linux kernel  D) BIOS firmware
+**Q4 (Medium).** How many bits make one nibble?
+- A) 2  B) 4  C) 8  D) 16
+- **Answer: B.**
+
+**Q5 (Medium).** Which file extension is used for a JPEG photo?
+- A) .jpg  B) .bmp  C) .docx  D) .wav
 - **Answer: A.**
 
-**Q5 (Medium).** Which key combination saves a file in most programs?
-- A) Ctrl + P  B) Ctrl + Z  C) Ctrl + S  D) Alt + F4
+**Q6 (Medium).** Who is known as the father of the computer?
+- A) Alan Turing  B) Charles Babbage  C) Blaise Pascal  D) John von Neumann
+- **Answer: B.**
+
+**Q7 (Medium).** Third-generation computers used:
+- A) Vacuum tubes  B) Transistors  C) Integrated circuits  D) Microprocessors
 - **Answer: C.**
 
-**Q6 (Hard).** An unsaved letter is lost in a power cut because it was only in:
-- A) ROM  B) the hard disk  C) RAM  D) the printer
+**Q8 (Medium).** Banks read cheques with:
+- A) OMR  B) OCR  C) MICR  D) Barcode reader
 - **Answer: C.**
+
+**Q9 (Hard).** Which scientist suggested a test to judge whether a machine can think like a human?
+- A) Alan Turing  B) John McCarthy  C) Bill Gates  D) Charles Babbage
+- **Answer: A.** The Turing Test was described in 1950.
+
+**Q10 (Hard).** Who first used the word "nanotechnology", in 1974?
+- A) Richard Feynman  B) Norio Taniguchi  C) Tim Berners-Lee  D) Alan Turing
+- **Answer: B.** Feynman gave the idea in 1959 but did not use the word.
 
 ## Sources
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
-    ('basic-computer', 'networks-web', 'Basic networks and web: exam notes', $n$## Concept explanation
-A **network** connects computers to share files, printers and the Internet. The **web** is the collection of pages you open in a browser.
+- DGT COPA CTS 3.0 (computer fundamentals scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- C-DAC, PARAM supercomputers: https://www.cdac.in/
+- Microsoft keyboard shortcuts in Windows: https://support.microsoft.com/windows/keyboard-shortcuts-in-windows
+- Facts asked in the MPESB COPA papers of 2022 and 2024. Exam scope: MPESB 2026 rulebook, general section (Class 10 level).$n$),
+    ('basic-computer', 'networks-web', 'Basic networks and web: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** in the general section are on networks, the internet, email and online services. These are Class 10 level: **full forms** (LAN, WWW, URL, ISP), **types of network**, **browser vs search engine**, **email terms** (CC, BCC, attachment) and **staying safe online**. The trade section asks the same ideas in more depth, so this note also helps there.
+
+## 1. Understand the topic
+A **computer network** is two or more devices connected so they can **share** data, printers, files and an internet connection. The **Internet** is the worldwide **network of networks**. The **World Wide Web** is the collection of linked pages you open on the internet with a **browser**.
 
 ```
- Your device -> router -> ISP -> Internet -> website
+ Your phone or PC → Wi-Fi router → ISP (Jio, Airtel, BSNL)
+   → the Internet → the website's server
 ```
 
-## Important definitions
-- **Internet**: worldwide network of networks.
-- **Website**: group of web pages. **Home page**: its first page.
-- **Email**: electronic mail.
-- **Wi-Fi**: wireless local network.
+- **Server**: a computer that gives a service (a website, email).
+- **Client**: the device that asks for it (your browser, your mail app).
+- **Bandwidth** is how much data a connection can carry each second, measured in **bps** (Mbps, Gbps).
 
-## Important facts for the exam
-| Term | Full form |
+## 2. Types of network
+| Type | Full form | Covers | Example |
+| --- | --- | --- | --- |
+| **PAN** | Personal Area Network | A few metres around one person | Bluetooth earphones with a phone |
+| **LAN** | Local Area Network | One room, building or campus | Computer lab of an ITI |
+| **MAN** | Metropolitan Area Network | A city | Cable TV network of a city |
+| **WAN** | Wide Area Network | Countries, the whole world | The Internet, bank networks |
+
+- **Intranet**: a private network inside one organisation, using internet technology.
+- **Extranet**: part of an intranet opened to chosen outsiders (suppliers, partners).
+
+## 3. Topologies (how devices are connected)
+| Topology | Layout | Remember |
+| --- | --- | --- |
+| **Bus** | All devices on one main cable | Cable break stops all |
+| **Star** | All devices to a central **switch or hub** | Most common in LANs; hub failure stops all |
+| **Ring** | Each device to the next in a circle | Data goes round in one direction |
+| **Mesh** | Every device to many others | Very reliable, costly |
+| Tree | Stars joined in levels | Hierarchy |
+| Hybrid | Mix of the above | Large networks |
+
+## 4. Devices and media
+| Device | Job |
 | --- | --- |
-| LAN | Local Area Network |
-| WAN | Wide Area Network |
+| **Modem** | Changes digital signals to analog and back (modulator-demodulator) |
+| **Router** | Connects different networks and chooses the path; joins home LAN to the internet |
+| **Switch** | Connects devices in a LAN and sends data only to the right device |
+| Hub | Sends data to every device (older, slower) |
+| Access point | Gives Wi-Fi to a wired network |
+| NIC | Network Interface Card in each computer; has a **MAC address** |
+
+| Medium | Note |
+| --- | --- |
+| Twisted pair cable (Cat 5e, Cat 6) | Common LAN cable with an **RJ-45** plug |
+| Coaxial cable | Cable TV |
+| **Optical fibre** | Light signals; fastest, long distance |
+| Wireless | Wi-Fi, Bluetooth, mobile data (4G, 5G), satellite |
+
+## 5. Internet and web terms
+| Term | Meaning |
+| --- | --- |
+| **Website** | A group of related web pages |
+| **Web page** | One page of a website |
+| **Home page** | The first page of a website |
+| **URL** | Address of a page, e.g. https://www.mp.gov.in/about |
+| **Domain name** | The name part, e.g. mp.gov.in |
+| **IP address** | Number of a device on a network, e.g. 192.168.1.1 |
+| **DNS** | Turns a domain name into an IP address |
+| **Hyperlink** | Clickable text or picture that opens another page |
+| **Browser** | Software that opens web pages: **Chrome, Firefox, Edge, Safari** |
+| **Search engine** | Website that finds pages: **Google, Bing, Yahoo, DuckDuckGo** |
+| Cookie | Small file a website saves in your browser |
+| Download / upload | From the internet to your device / from your device to the internet |
+| Bookmark | Saved address of a page in a browser |
+| Cache | Saved copies of pages that load faster next time |
+
+**Parts of a URL**
+```
+ https://  www.example.co.in  /results/2024.html
+ protocol    domain name         path to the page
+```
+
+**Domain endings**
+| Ending | Used by |
+| --- | --- |
+| .com | Companies |
+| .org | Organisations |
+| .edu | Educational bodies |
+| .gov / .gov.in | Government (India uses .gov.in) |
+| .net | Network services |
+| .in | India (country code) |
+
+## 6. Protocols in one line
+| Protocol | Job |
+| --- | --- |
+| **TCP/IP** | Basic rules of the internet |
+| **HTTP / HTTPS** | Opening web pages; **HTTPS is secure** (padlock in the address bar) |
+| FTP | Transferring files |
+| **SMTP** | **Sending** email |
+| POP3 / IMAP | Receiving email |
+| VoIP | Voice calls over the internet (WhatsApp calls) |
+
+## 7. Email
+| Part | Meaning |
+| --- | --- |
+| Address | **username@domain**, e.g. anita@gmail.com; must have **@** |
+| To | Main receiver |
+| **CC** (Carbon Copy) | Copy to others; all receivers can see these addresses |
+| **BCC** (Blind Carbon Copy) | Copy to others; their addresses are hidden from the other receivers |
+| Subject | One-line topic of the mail |
+| **Attachment** | A file sent with the mail (marked by a paper clip) |
+| Inbox / Sent / Drafts / Spam | Received / sent / unfinished / unwanted mail |
+| Reply / Reply All / Forward | Answer the sender / answer everyone / send to someone new |
+
+- **Ray Tomlinson** sent the first network email (1971) and chose the **@** sign.
+
+## 8. History and India
+- **ARPANET** (1969, USA) was the network that led to the internet.
+- **Tim Berners-Lee** invented the **World Wide Web** in **1989** at CERN.
+- Public internet in India started on **15 August 1995** through **VSNL**.
+- Web 1.0 was read-only pages; Web 2.0 lets users create content (social media, blogs).
+
+## 9. Online services in India
+| Service | What it does |
+| --- | --- |
+| **UPI** | Instant bank payments by phone (by NPCI) |
+| **DigiLocker** | Keeps official documents online (mark sheets, driving licence) |
+| **UMANG** | One app for many government services |
+| **IRCTC** | Railway tickets online |
+| e-Hospital, CoWIN | Hospital and vaccination services |
+| BHIM | UPI payment app of NPCI |
+| Aadhaar (UIDAI) | 12-digit identity number |
+
+## 10. Staying safe online
+| Threat | What it is |
+| --- | --- |
+| **Phishing** | Fake mail or site that steals passwords or bank details |
+| Virus / malware | Harmful program that damages or spies |
+| Spam | Unwanted bulk email |
+| Hacking | Breaking into a computer or account |
+| Cyberbullying | Harassing someone online |
+
+- Use **strong passwords** and **two-step verification**; never share an **OTP** or PIN.
+- Look for **https** and the padlock before typing bank details.
+- Report cyber crime at **cybercrime.gov.in** or call **1930**.
+
+## 11. Full forms to know
+| Short | Full form |
+| --- | --- |
+| LAN / MAN / WAN / PAN | Local / Metropolitan / Wide / Personal Area Network |
 | WWW | World Wide Web |
 | URL | Uniform Resource Locator |
 | ISP | Internet Service Provider |
 | HTTP | HyperText Transfer Protocol |
+| HTML | HyperText Markup Language |
+| DNS | Domain Name System |
+| IP | Internet Protocol |
+| Wi-Fi | Wireless Fidelity (a trade name) |
+| Modem | Modulator-Demodulator |
+| NIC | Network Interface Card |
+| SMTP | Simple Mail Transfer Protocol |
+| UPI | Unified Payments Interface |
+| OTP | One Time Password |
 
-- An email address looks like name@domain.
-
-## Comparisons and differences
-| Browser | Search engine |
+## 12. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Program that opens pages | Site that finds pages |
-| Chrome, Firefox | Google Search, Bing |
+| **Internet vs WWW** | The network vs the web pages on it |
+| **Browser vs search engine** | Chrome opens pages vs Google finds them |
+| **Website vs web page vs home page** | Whole site vs one page vs first page |
+| **LAN vs WAN** | One building vs countries |
+| **Intranet vs internet** | Private vs public |
+| **Router vs switch** | Between networks vs inside one LAN |
+| **CC vs BCC** | Seen by all vs hidden from other receivers |
+| **Upload vs download** | Device to internet vs internet to device |
+| **HTTP vs HTTPS** | Not secure vs secure |
+| **Domain name vs IP address** | Name for people vs number for machines |
 
-## Practical example
-To send a photo by email: compose, enter the address, add a subject, attach the file and press Send.
+> **Trap:** **Google** in a question means the **search engine**; **Google Chrome** is the **browser**.
 
-## Important exam points
-- Do not open unknown attachments.
-- Never share an OTP.
-- Sign out on shared computers.
-- **Bluetooth** links devices over short distances.
+## 13. Memory aids
+- **"PLMW" by size**: Personal < Local < Metropolitan < Wide.
+- **"Star needs a centre"**: the star topology needs a hub or switch.
+- **"BCC = Blind"**: receivers cannot see each other.
+- **"S for Send"**: SMTP sends mail.
+- **"69 ARPANET, 89 Web, 95 India"**.
 
-## Commonly confused
-- **Internet vs intranet**: public versus private to an organisation.
-- **Attachment vs link**: a file sent along versus an address to open.
+## 14. One-minute revision
+1. Network = connected devices sharing data; internet = network of networks.
+2. PAN, LAN, MAN, WAN by size; the internet is the biggest WAN.
+3. Star topology uses a central switch; bus uses one cable.
+4. Modem converts digital and analog; router joins networks.
+5. Browser opens pages; search engine finds them.
+6. URL = protocol + domain + path; DNS turns names into IP addresses.
+7. HTTPS is secure; SMTP sends email.
+8. CC visible, BCC hidden; @ in every email address.
+9. Web by Tim Berners-Lee (1989); internet in India from 15 August 1995 (VSNL).
+10. Never share OTPs; report cyber crime on 1930.
 
-## Quick revision
-1. LAN is local, WAN is wide.
-2. URL is a web address.
-3. Browser opens pages.
-4. Email has an @ sign.
-5. Log out on shared PCs.
+## 15. Practice questions
+**Q1 (Easy).** Which of these is a web browser?
+- A) Google Search  B) Bing  C) Mozilla Firefox  D) Yahoo Search
+- **Answer: C.** The others are search engines.
 
-## Practice questions
-**Q1 (Easy).** URL stands for:
-- A) Uniform Resource Locator  B) User Routing Link  C) Unified Record List  D) Universal Read Line
+**Q2 (Easy).** The first page of a website is called its:
+- A) Home page  B) Web page  C) Index link  D) Bookmark
 - **Answer: A.**
 
-**Q2 (Easy).** Which network covers only a building or lab?
-- A) MAN  B) LAN  C) Internet  D) WAN
-- **Answer: B.**
-
-**Q3 (Medium).** The first page that opens on a website is usually the:
-- A) search engine  B) footer  C) download page  D) home page
-- **Answer: D.**
-
-**Q4 (Medium).** A private network for one organisation using web technology is an:
-- A) extranet of the public  B) ISP  C) intranet  D) Internet backbone
+**Q3 (Easy).** The network of a computer lab in one building is a:
+- A) WAN  B) MAN  C) LAN  D) PAN
 - **Answer: C.**
 
-**Q5 (Medium).** Which of these is an email address?
-- A) ravi@example.com  B) example/com  C) https://example.com  D) www.example.com
+**Q4 (Medium).** What does URL stand for?
+- A) Uniform Resource Locator  B) Universal Routing Link  C) User Resource Line  D) Unique Remote Location
 - **Answer: A.**
 
-**Q6 (Hard).** Which is a wireless technology meant for very short range between devices?
-- A) Optical fibre  B) DSL  C) Ethernet  D) Bluetooth
-- **Answer: D.**
+**Q5 (Medium).** Which topology connects every device to a central switch?
+- A) Bus  B) Ring  C) Star  D) Mesh
+- **Answer: C.**
+
+**Q6 (Medium).** Which protocol is used to send email?
+- A) HTTP  B) SMTP  C) FTP  D) DNS
+- **Answer: B.**
+
+**Q7 (Medium).** Addresses in which field are hidden from the other receivers of an email?
+- A) To  B) CC  C) BCC  D) Subject
+- **Answer: C.**
+
+**Q8 (Medium).** Which device converts digital signals to analog and back?
+- A) Switch  B) Modem  C) Hub  D) Repeater
+- **Answer: B.**
+
+**Q9 (Hard).** Who invented the World Wide Web?
+- A) Vint Cerf  B) Ray Tomlinson  C) Tim Berners-Lee  D) Bill Gates
+- **Answer: C.** He proposed it at CERN in 1989.
+
+**Q10 (Hard).** Which system changes a domain name like mp.gov.in into an IP address?
+- A) DHCP  B) DNS  C) FTP  D) ISP
+- **Answer: B.**
 
 ## Sources
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+- DGT COPA CTS 3.0 (networking and internet scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- National Cyber Crime Reporting Portal: https://cybercrime.gov.in/
+- NPCI (UPI, BHIM): https://www.npci.org.in/ · DigiLocker: https://www.digilocker.gov.in/
+- Exam scope: MPESB 2026 rulebook, general section (Class 10 level). The topic split is this app's own.$n$),
     ('cloud-sdlc', 'cloud', 'Cloud computing: exam notes', $n$## Concept explanation
 **Cloud computing** provides computing resources over the Internet, on demand, paid as you use them.
 
@@ -2564,197 +2924,517 @@ You order a book, pay by UPI and receive an order number. The seller confirms, p
 ## Sources
 - DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - NPCI: https://www.npci.org.in/$n$),
-    ('general-knowledge', 'india', 'India: polity, economy and science: exam notes', $n$## Concept explanation
-This topic covers India's **Constitution and polity**, the **economy**, and national **science** achievements.
+    ('general-knowledge', 'india', 'India: polity, economy and science: exam notes', $n$> **Exam focus:** About **4 or 5 of the 100 questions** are general knowledge about India. The 2022 and 2024 papers asked **history dates and people**, **classical dances and artists**, **ISRO and its rockets**, **government schemes**, **national monuments** and **important days**. The Constitution, Parliament and the economy are steady favourites in every state exam.
+
+## 1. Understand the topic
+General knowledge questions are one-line facts: a date, a person, a place or a number. You cannot work them out, so the way to score is **many short reviews** of the same facts. This note groups the facts the way examiners ask them:
 
 ```
- Legislature (Parliament) - Executive (President, PM, Council) - Judiciary (Supreme Court)
+ Constitution and Parliament → History → Culture and days
+ → Science and space → Economy and schemes → National symbols
 ```
 
-## Important definitions
-- **Constitution**: the supreme law.
-- **Fundamental Rights**: rights that courts enforce (Part III).
-- **Directive Principles**: guidance to the state (Part IV).
-- **GDP**: value of goods and services produced in a year.
+Read one group a day, then test yourself with the practice questions at the end.
 
-## Important facts for the exam
+## 2. The Constitution in short
 | Fact | Detail |
 | --- | --- |
-| Constitution adopted | 26 November 1949 |
-| Came into force | 26 January 1950 |
-| Drafting Committee chairman | Dr B. R. Ambedkar |
-| First President | Dr Rajendra Prasad |
-| First Prime Minister | Jawaharlal Nehru |
-| RBI established | 1 April 1935 |
-| GST introduced | 1 July 2017 |
-| NITI Aayog formed | 1 January 2015 |
+| Constituent Assembly first met | 9 December 1946 |
+| President of the Assembly | Dr Rajendra Prasad |
+| Chairman, Drafting Committee | Dr B. R. Ambedkar |
+| Adopted | **26 November 1949** (Constitution Day) |
+| Came into force | **26 January 1950** (Republic Day) |
+| Time taken | 2 years, 11 months, 18 days |
+| At the start | 395 articles, 22 parts, 8 schedules |
+| Today | 12 schedules; about 470 articles |
+| Preamble opens with | "We, the people of India" |
 
-| Article | Subject |
+- The Preamble calls India a **Sovereign, Socialist, Secular, Democratic Republic**. The words **socialist, secular** and **integrity** were added by the **42nd Amendment (1976)**.
+- **Fundamental Rights**: Part III, Articles 12 to 35. Courts can enforce them.
+- **Directive Principles of State Policy**: Part IV, Articles 36 to 51. They guide the government; courts cannot enforce them.
+- **Fundamental Duties**: Part IVA, Article **51A**, added by the 42nd Amendment on the advice of the Swaran Singh Committee. There are **11** duties; the 11th (parents to give children aged 6 to 14 a chance to study) came with the 86th Amendment (2002).
+
+> **Trap:** The Constitution was **adopted** in **1949** and came **into force** in **1950**. "Adopted" and "enforced" questions have different answers.
+
+## 3. Articles that are asked again and again
+| Article | What it says |
 | --- | --- |
 | 14 | Equality before law |
-| 17 | Abolition of untouchability |
-| 21 | Life and personal liberty |
-| 21A | Free education, ages 6 to 14 |
-| 32 | Constitutional remedies |
+| 15 | No discrimination by religion, race, caste, sex or place of birth |
+| 16 | Equal opportunity in government jobs |
+| 17 | Untouchability abolished |
+| 19 | Six freedoms (speech, assembly, association, movement, residence, profession) |
+| 21 | Protection of life and personal liberty |
+| 21A | Free and compulsory education, ages 6 to 14 (86th Amendment, 2002) |
+| 24 | No child below 14 in factories or mines |
+| 32 | Right to constitutional remedies ("heart and soul", said Ambedkar) |
+| 40 | Village panchayats |
+| 44 | Uniform civil code |
 | 51A | Fundamental Duties |
+| 72 | President's power to pardon |
+| 76 | Attorney General |
+| 110 | Money Bill |
+| 112 | Annual financial statement (the Budget) |
+| 123 | Ordinances by the President |
+| 148 | Comptroller and Auditor General (CAG) |
+| 280 | Finance Commission |
 | 324 | Election Commission |
+| 343 | Hindi in Devanagari is the official language of the Union |
+| 352 / 356 / 360 | National emergency / President's rule in a state / Financial emergency |
+| 368 | Amending the Constitution |
 
-## Comparisons and differences
-| Lok Sabha | Rajya Sabha |
+## 4. Parliament, President and courts
+| Post or house | Key numbers |
 | --- | --- |
-| Lower house, directly elected | Upper house, mostly elected by state assemblies |
-| Can be dissolved | Permanent; one third retire every 2 years |
-| Minimum age 25 | Minimum age 30 |
+| Lok Sabha | Lower house, directly elected; 543 elected seats; minimum age **25**; term 5 years, can be dissolved |
+| Rajya Sabha | Upper house; up to 250 members (12 nominated by the President); minimum age **30**; permanent, one third retire every 2 years |
+| President | Minimum age **35**; elected by MPs and MLAs; term 5 years |
+| Vice-President | Chairs the Rajya Sabha |
+| Speaker | Chairs the Lok Sabha |
+| Supreme Court judges | Retire at **65** |
+| High Court judges | Retire at **62** |
+| Voting age | **18** (61st Amendment, 1988; earlier 21) |
 
-| Fiscal policy | Monetary policy |
+- First general election: **1951-52**.
+- First President: **Dr Rajendra Prasad**. First Prime Minister: **Jawaharlal Nehru**. First woman Prime Minister: **Indira Gandhi**. First woman President: **Pratibha Patil**.
+- A **Money Bill** can start only in the Lok Sabha; the Rajya Sabha can hold it for at most **14 days**.
+
+## 5. History: the dates that are asked
+**Ancient and medieval**
+| Event | Year |
 | --- | --- |
-| Government: tax and spending | RBI: interest rates and money supply |
+| First Battle of Tarain: Prithviraj Chauhan defeats Muhammad Ghori | **1191** |
+| Second Battle of Tarain: Ghori defeats Prithviraj | **1192** |
+| First Battle of Panipat: Babur defeats Ibrahim Lodi (Mughal rule begins) | 1526 |
+| Second Battle of Panipat: Akbar's army defeats Hemu | 1556 |
+| Third Battle of Panipat: Ahmad Shah Abdali defeats the Marathas | 1761 |
+| Battle of Plassey: the East India Company defeats Siraj-ud-Daulah | 1757 |
+| Battle of Buxar | 1764 |
 
-## Practical example
-**Chandrayaan-3** landed near the Moon's south polar region on **23 August 2023**, now National Space Day. **Aditya-L1**, launched in September 2023, studies the Sun.
+**Freedom movement**
+| Event | Date |
+| --- | --- |
+| Revolt of 1857 begins at Meerut | 10 May 1857 |
+| Indian National Congress founded in Bombay (A. O. Hume; first president W. C. Bonnerjee) | 1885 |
+| Partition of Bengal | 1905 |
+| Gandhi returns from South Africa (Pravasi Bharatiya Divas) | 9 January 1915 |
+| Champaran Satyagraha, Gandhi's first in India | 1917 |
+| Jallianwala Bagh massacre, Amritsar | 13 April 1919 |
+| Non-Cooperation Movement | 1920-22 |
+| Chauri Chaura incident; movement called off | February 1922 |
+| Gandhi tried at Ahmedabad by Judge **C. N. Broomfield**; six years for sedition | March 1922 |
+| Dandi (Salt) March | 12 March to 6 April 1930 |
+| Quit India Movement ("Do or Die") | 8 August 1942 |
+| Independence | 15 August 1947 |
 
-## Important exam points
-- Voting age is **18** (61st Amendment).
-- The President's minimum age is **35**.
-- Dr Ambedkar called Article 32 the heart and soul of the Constitution.
-- ISRO's headquarters is in **Bengaluru**.
+## 6. Culture and important days
+**Classical dances and their states**
+| Dance | State | Famous artist |
+| --- | --- | --- |
+| Bharatanatyam | Tamil Nadu | Rukmini Devi Arundale |
+| Kathak | North India (Uttar Pradesh) | Pandit Birju Maharaj |
+| Kathakali | Kerala | (dance-drama with painted faces) |
+| Mohiniyattam | Kerala | (graceful solo dance by women) |
+| Kuchipudi | Andhra Pradesh | Yamini Krishnamurthy |
+| **Odissi** | **Odisha** | **Guru Kelucharan Mohapatra**, Sonal Mansingh |
+| Manipuri | Manipur | (themes of Radha and Krishna) |
+| Sattriya | Assam | (from Vaishnav monasteries) |
 
-## Commonly confused
-- **Adopted vs in force**: 1949 versus 1950.
-- **Rights vs Directive Principles**: enforceable versus guiding.
+**Days to remember**
+| Date | Day |
+| --- | --- |
+| 9 January | Pravasi Bharatiya Divas |
+| **10 January** | **World Hindi Day** |
+| 12 January | National Youth Day (Swami Vivekananda) |
+| 21 February | International Mother Language Day |
+| 28 February | National Science Day (Raman effect, 1928) |
+| 5 June | World Environment Day |
+| 21 June | International Day of Yoga |
+| 23 August | National Space Day (Chandrayaan-3 landing) |
+| 29 August | National Sports Day (Major Dhyan Chand) |
+| 5 September | Teachers' Day (Dr S. Radhakrishnan) |
+| **14 September** | **Hindi Diwas** |
+| 15 September | Engineers' Day (M. Visvesvaraya) |
+| 31 October | National Unity Day (Sardar Patel) |
+| 14 November | Children's Day (Nehru) |
+| 26 November | Constitution Day |
+| 22 December | National Mathematics Day (Ramanujan) |
 
-## Quick revision
-1. Republic Day: 26 January 1950.
-2. Article 21: life and liberty.
-3. Article 32: remedies.
-4. RBI: 1935.
-5. GST: 2017.
+> **Trap:** **World** Hindi Day is **10 January**; **Hindi Diwas** in India is **14 September**. Both are asked.
 
-## Practice questions
-**Q1 (Easy).** The Constituent Assembly adopted the Constitution on:
-- A) 26 November 1949  B) 26 January 1950  C) 15 August 1947  D) 2 October 1949
-- **Answer: A.**
+## 7. Science, space and defence
+- **ISRO** was set up on **15 August 1969**; its headquarters is in **Bengaluru**. **Dr Vikram Sarabhai** is called the father of India's space programme.
+- Rockets are launched from the **Satish Dhawan Space Centre, Sriharikota** (Andhra Pradesh).
+- **PSLV** (Polar Satellite Launch Vehicle), **GSLV** and **LVM3** are ISRO's launch vehicles.
 
-**Q2 (Easy).** Which Article abolishes untouchability?
-- A) 32  B) 17  C) 21  D) 14
+| Mission | Fact |
+| --- | --- |
+| Aryabhata | India's first satellite, 19 April 1975 (launched by the Soviet Union) |
+| Chandrayaan-1 | 2008; helped find water on the Moon |
+| Mangalyaan (Mars Orbiter Mission) | Launched November 2013; reached Mars orbit on 24 September 2014, on the first attempt |
+| Chandrayaan-3 | Landed near the Moon's south pole on **23 August 2023**; lander Vikram, rover Pragyan |
+| Aditya-L1 | India's first mission to study the Sun, launched 2 September 2023 |
+| Gaganyaan | India's human space flight programme |
+
+- The **National War Memorial** is in **New Delhi**, near India Gate; it opened on **25 February 2019**.
+- **Dr A. P. J. Abdul Kalam** is called the Missile Man of India.
+
+## 8. Economy and government schemes
+| Body or event | Fact |
+| --- | --- |
+| Reserve Bank of India | Set up **1 April 1935**; nationalised 1949; headquarters Mumbai; runs **monetary policy** |
+| Planning Commission → NITI Aayog | NITI Aayog replaced it on **1 January 2015** |
+| GST | Started **1 July 2017** (101st Amendment) |
+| Demonetisation of ₹500 and ₹1000 notes | 8 November 2016 |
+| UPI | Launched 2016 by NPCI |
+
+| Scheme | Purpose |
+| --- | --- |
+| **Jal Jeevan Mission** (15 August 2019) | **Tap water** to every rural home: "Har Ghar Jal" |
+| Pradhan Mantri Jan Dhan Yojana (2014) | A bank account for every household |
+| Swachh Bharat Mission (2 October 2014) | Cleanliness and toilets |
+| Digital India (1 July 2015) | Online services and connectivity |
+| Ayushman Bharat PM-JAY (2018) | Health cover up to ₹5 lakh a family a year |
+| PM-KISAN (2019) | ₹6,000 a year to farmer families, in three instalments |
+| Skill India (15 July 2015) | Training for jobs; 15 July is World Youth Skills Day |
+
+- **Fiscal policy** (taxes and spending) is the government's job; **monetary policy** (interest rates, money supply) is the RBI's.
+
+## 9. National symbols
+| Symbol | What it is |
+| --- | --- |
+| National animal | Tiger |
+| National bird | Peacock |
+| National flower | Lotus |
+| National tree | Banyan |
+| National river | Ganga |
+| National aquatic animal | Ganges river dolphin |
+| National heritage animal | Elephant |
+| National anthem | Jana Gana Mana by Rabindranath Tagore; adopted 24 January 1950; about 52 seconds |
+| National song | Vande Mataram by Bankim Chandra Chattopadhyay |
+| State emblem | From the Lion Capital of Ashoka at **Sarnath**; motto "Satyameva Jayate" from the Mundaka Upanishad |
+| National calendar | Saka calendar |
+
+## 10. Asked in past papers
+- **World Hindi Day** is on **10 January**.
+- **Jal Jeevan Mission** (15 August 2019) aims to bring **tap water** to every rural home.
+- **Guru Kelucharan Mohapatra** is famous for **Odissi**.
+- **Prithviraj Chauhan** defeated **Muhammad Ghori** in the First Battle of Tarain in **1191**.
+- **PSLV** is a launch vehicle of **ISRO**.
+- The **National War Memorial** is in **New Delhi**.
+- The judge at Gandhi's 1922 trial in Ahmedabad was **C. N. Broomfield**.
+
+## 11. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **26 Nov 1949 vs 26 Jan 1950** | Constitution adopted vs came into force |
+| **Fundamental Rights vs Directive Principles** | Part III, enforceable vs Part IV, only guidance |
+| **Article 21 vs 21A** | Life and liberty vs education for ages 6 to 14 |
+| **Lok Sabha vs Rajya Sabha age** | 25 vs 30 |
+| **Tarain 1191 vs 1192** | Prithviraj won the first vs Ghori won the second |
+| **Panipat 1526 / 1556 / 1761** | Babur vs Lodi / Akbar vs Hemu / Abdali vs Marathas |
+| **World Hindi Day vs Hindi Diwas** | 10 January vs 14 September |
+| **PSLV vs GSLV** | Polar orbits, smaller loads vs geosynchronous orbits, heavier loads |
+| **Fiscal vs monetary policy** | Government vs RBI |
+| **National song vs anthem** | Vande Mataram vs Jana Gana Mana |
+| **Kathakali vs Mohiniyattam** | Both Kerala: dance-drama with painted faces vs graceful solo by women |
+
+> **Trap:** Article **32** (remedies) is the "heart and soul", not Article 21. Article 21 is the most widely used right.
+
+## 12. Memory aids
+- **"14-17-21-32"**: equality, untouchability, life, remedies, in that order.
+- **Tarain "91 Prithvi, 92 Ghori"**: the winner changes after one year.
+- **Panipat "26, 56, 61"**: Babur, Akbar, Abdali.
+- **Ages ladder 18-25-30-35**: vote, Lok Sabha, Rajya Sabha, President.
+- **RBI 35, NITI 15, GST 17**: 1935, 2015, 2017.
+- **"Hindi 10 world, 14 home"**: World Hindi Day 10 January, Hindi Diwas 14 September.
+
+## 13. One-minute revision
+1. Constitution adopted 26 November 1949, in force 26 January 1950; Ambedkar chaired the drafting committee.
+2. Rights: Part III (Arts 12-35); Directive Principles: Part IV; Duties: Art 51A.
+3. Art 14 equality, 17 untouchability, 21 life, 21A education, 32 remedies, 324 Election Commission.
+4. Ages: vote 18, Lok Sabha 25, Rajya Sabha 30, President 35.
+5. Tarain 1191 Prithviraj won; 1192 Ghori won.
+6. Congress 1885; Jallianwala 1919; Dandi 1930; Quit India 1942.
+7. Odissi: Kelucharan Mohapatra; Kathak: Birju Maharaj.
+8. ISRO 1969, Bengaluru; PSLV is ISRO's; Chandrayaan-3 landed 23 August 2023.
+9. RBI 1935; NITI Aayog 2015; GST 1 July 2017; Jal Jeevan Mission = tap water.
+10. National War Memorial: New Delhi, 2019.
+
+## 14. Practice questions
+**Q1 (Easy).** On which date is World Hindi Day celebrated?
+- A) 14 September  B) 21 February  C) 10 January  D) 26 January
+- **Answer: C.** 14 September is Hindi Diwas.
+
+**Q2 (Easy).** Which article of the Constitution abolishes untouchability?
+- A) 14  B) 17  C) 21  D) 32
 - **Answer: B.**
 
-**Q3 (Medium).** The minimum age to be a member of the Rajya Sabha is:
-- A) 18 years  B) 35 years  C) 25 years  D) 30 years
-- **Answer: D.**
-
-**Q4 (Medium).** Monetary policy in India is managed by the:
-- A) Finance Commission  B) NITI Aayog  C) Reserve Bank of India  D) Election Commission
+**Q3 (Easy).** PSLV is a launch vehicle of:
+- A) DRDO  B) HAL  C) ISRO  D) BARC
 - **Answer: C.**
 
-**Q5 (Medium).** Which mission was sent to study the Sun?
-- A) Mangalyaan  B) Gaganyaan  C) Aditya-L1  D) Chandrayaan-3
+**Q4 (Medium).** Guru Kelucharan Mohapatra is associated with:
+- A) Kathak  B) Odissi  C) Kathakali  D) Manipuri
+- **Answer: B.**
+
+**Q5 (Medium).** In which year did Prithviraj Chauhan defeat Muhammad Ghori?
+- A) 1191  B) 1192  C) 1526  D) 1206
+- **Answer: A.** Ghori won the second battle in 1192.
+
+**Q6 (Medium).** The minimum age for a member of the Rajya Sabha is:
+- A) 18  B) 25  C) 30  D) 35
 - **Answer: C.**
 
-**Q6 (Hard).** The right to education for children aged 6 to 14 is in Article:
-- A) 21A  B) 51A  C) 45 only  D) 19
-- **Answer: A.**
+**Q7 (Medium).** What does the Jal Jeevan Mission aim to provide to every rural home?
+- A) Electricity  B) Tap water  C) Gas connection  D) Bank account
+- **Answer: B.** Its slogan is Har Ghar Jal.
+
+**Q8 (Medium).** Where is the National War Memorial?
+- A) Mumbai  B) Pune  C) New Delhi  D) Dehradun
+- **Answer: C.**
+
+**Q9 (Hard).** Who was the judge at Mahatma Gandhi's trial in Ahmedabad in 1922?
+- A) Reginald Dyer  B) C. N. Broomfield  C) Lord Irwin  D) Michael O'Dwyer
+- **Answer: B.** He sentenced Gandhi to six years for sedition.
+
+**Q10 (Hard).** Which amendment added the words "socialist" and "secular" to the Preamble?
+- A) 42nd  B) 44th  C) 61st  D) 86th
+- **Answer: A.** It was passed in 1976.
 
 ## Sources
 - Constitution of India (Legislative Department): https://legislative.gov.in/constitution-of-india/
-- Reserve Bank of India: https://www.rbi.org.in/
-- ISRO: https://www.isro.gov.in/
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
-    ('general-knowledge', 'mp-history', 'Madhya Pradesh GK: exam notes', $n$## Concept explanation
-**Madhya Pradesh** lies in the centre of India and is often called the heart of India. The present state was formed on **1 November 1956**; **Chhattisgarh** was separated from it on **1 November 2000**.
+- Know India, national symbols: https://knowindia.india.gov.in/national-identity-elements/
+- ISRO missions: https://www.isro.gov.in/
+- Reserve Bank of India: https://www.rbi.org.in/ · Jal Jeevan Mission: https://jaljeevanmission.gov.in/
+- Sangeet Natak Akademi (classical dances): https://sangeetnatak.gov.in/
+- Facts asked in the MPESB COPA papers of 2022 and 2024. Exam scope: MPESB 2026 rulebook, general section (Class 10 level).$n$),
+    ('general-knowledge', 'mp-history', 'Madhya Pradesh GK: exam notes', $n$> **Exam focus:** About **1 or 2 of the 100 questions** are about Madhya Pradesh, but they are easy marks for an MP candidate. The 2022 and 2024 papers asked **when the state was formed**, **where Khajuraho and Sanchi are**, **the state bird**, **the Narmada's source** and **culture centres in Bhopal**. Rivers, heritage sites, tiger reserves and freedom fighters are asked most.
+
+## 1. Understand the topic
+Madhya Pradesh is in the centre of India, so it is called the **"heart of India"**. Questions come from six areas:
 
 ```
- North: Gwalior-Chambal   East: Baghelkhand
- Centre: Bhopal, Narmada valley
- West: Malwa              South: Satpura ranges
+ Formation and government → Geography and rivers → Heritage and religion
+ → History and people → Wildlife → Economy, culture and schemes
 ```
 
-## Important definitions
-- **Plateau**: raised flat land, such as the Malwa plateau.
-- **Tiger reserve**: protected area for tigers.
-- **World Heritage Site**: place listed by UNESCO.
+Learn each fact together with its **district**: examiners often ask "in which district is...".
 
-## Important facts for the exam
+## 2. Formation and government
+| Fact | Detail |
+| --- | --- |
+| Formed | **1 November 1956** (MP Foundation Day), with **Bhopal** as capital |
+| Made from | Madhya Bharat, Vindhya Pradesh, Bhopal state and the Mahakoshal part of the old Madhya Pradesh |
+| Chhattisgarh separated | **1 November 2000** |
+| First Chief Minister | Pt. Ravishankar Shukla |
+| First Governor | Dr B. Pattabhi Sitaramayya |
+| High Court | **Jabalpur** (benches at Indore and Gwalior) |
+| Area | About 3.08 lakh sq km; **second largest** state after Rajasthan |
+| Districts / divisions | 55 / 10 |
+| Vidhan Sabha seats | **230** |
+| Lok Sabha / Rajya Sabha seats | **29 / 11** |
+
+- **Indore** is the commercial capital and has topped the national cleanliness survey (Swachh Survekshan) many times.
+- **Jabalpur** is called the Sanskardhani (cultural capital).
+- Renamed places: Hoshangabad → **Narmadapuram** (2022); Habibganj station → **Rani Kamlapati** station (2021).
+
+## 3. State symbols
+| Symbol | What it is |
+| --- | --- |
+| State animal | **Barasingha** (swamp deer; saved in Kanha) |
+| State bird | **Dudhraj**, the Indian **paradise flycatcher** |
+| State tree | Banyan |
+| State fish | Mahseer |
+| State sport | Malkhamb |
+| State song | "Mera Madhya Pradesh" |
+
+- The state flower is given differently by different sources (Palash or white lily); check the latest government list if it is asked.
+
+## 4. Geography and rivers
+**Mountains and plateaus**
+- The **Vindhya** range is in the north and the **Satpura** range in the south; the Narmada flows in the valley between them.
+- **Dhupgarh** (about 1,350 m) at **Pachmarhi** is the highest peak. Pachmarhi is called the "Queen of Satpura".
+- Plateaus: **Malwa** (west, black soil), **Bundelkhand** (north), **Baghelkhand** (east).
+
+| River | Where it starts | Where it goes |
+| --- | --- | --- |
+| **Narmada** | **Amarkantak** (Anuppur district) | Flows **west** to the **Arabian Sea**; longest river of MP, its "lifeline" |
+| Son | Amarkantak area | Flows north-east and joins the **Ganga** |
+| Tapti (Tapi) | **Multai** (Betul) | Flows west to the Arabian Sea |
+| Chambal | **Janapav** hills near Mhow (Indore) | Joins the **Yamuna** |
+| Betwa | Near Bhopal (Raisen) | Joins the Yamuna |
+| Kshipra | Near Indore | Flows past **Ujjain** |
+| Mahi | Dhar | Flows west to the Gulf of Khambhat |
+
+**Dams**
+| Dam | River | Note |
+| --- | --- | --- |
+| Indira Sagar | Narmada | Khandwa; one of India's largest reservoirs |
+| Omkareshwar | Narmada | Khandwa; also has a floating solar plant |
+| Bargi | Narmada | Jabalpur |
+| Gandhi Sagar | Chambal | Mandsaur |
+| Tawa | Tawa | Narmadapuram |
+
+> **Trap:** The **Narmada** and **Tapti** flow **west** to the Arabian Sea; most other rivers of MP flow north to the Yamuna or Ganga. The Son also starts near Amarkantak but goes the other way.
+
+## 5. Heritage sites and places of faith
+**UNESCO World Heritage Sites in MP (three)**
+| Site | District | Known for |
+| --- | --- | --- |
+| **Khajuraho** group of temples | **Chhatarpur** | Temples built by the **Chandela** kings (about 950-1050 AD); listed 1986 |
+| **Sanchi** Buddhist monuments | **Raisen** | The **Great Stupa**, started by **Emperor Ashoka**; listed 1989 |
+| **Bhimbetka** rock shelters | Raisen | Stone Age cave paintings; listed 2003 |
+
+- **Gwalior** was named a UNESCO **City of Music** in 2023 (home of Tansen).
+
+**Other famous places**
+| Place | Why it is famous |
+| --- | --- |
+| Ujjain | **Mahakaleshwar** Jyotirlinga; **Simhastha** (Kumbh) on the Kshipra every 12 years; Kalidasa |
+| Omkareshwar (Khandwa) | Jyotirlinga on an island in the Narmada; Statue of Oneness of Adi Shankaracharya |
+| Mandu (Dhar) | Jahaz Mahal; story of Baz Bahadur and Rani Roopmati |
+| Maheshwar | Ahilyabai Holkar's capital; Maheshwari sarees |
+| Chanderi (Ashoknagar) | Chanderi sarees |
+| Orchha (Niwari) | Bundela palaces and Ram Raja temple |
+| Bhojpur (Raisen) | Huge Shiva temple of Raja Bhoj |
+| Gwalior Fort | Called "the pearl among the fortresses of India" |
+
+## 6. History and people
+| Person or event | Fact |
+| --- | --- |
+| Avanti (Ujjain) | One of the 16 Mahajanapadas; Ashoka was governor here |
+| Raja Bhoj | Paramara king of Malwa (Dhar); Bhopal's name is linked to him |
+| **Rani Durgavati** | Gond queen of Garha-Mandla; died fighting Akbar's army in **1564** |
+| Ahilyabai Holkar | Ruler of Indore (Holkar state), famous for temples and ghats |
+| **Rani Laxmibai** of Jhansi | Died fighting at **Gwalior** on 18 June 1858 |
+| **Tatya Tope** | Hanged at **Shivpuri** in 1859 |
+| **Chandrashekhar Azad** | Born at Bhabhra, now **Chandrashekhar Azad Nagar** (Alirajpur), in 1906 |
+| Tantya Bhil | Tribal hero of Nimar, called "Indian Robin Hood" |
+| Tansen | Singer at Akbar's court; his tomb is at Gwalior; Tansen Samaroh held there |
+| Lata Mangeshkar | Born in **Indore** (1929) |
+| **Bhopal gas tragedy** | Night of **2-3 December 1984**; methyl isocyanate (MIC) gas leaked from the Union Carbide plant |
+
+## 7. Wildlife
+- MP is called the **Tiger State of India**; it had the most tigers in the 2022 count (785).
+- **9 tiger reserves**: Kanha, Pench, Bandhavgarh, Panna, Satpura, Sanjay-Dubri, Veerangana Durgavati (2023), Ratapani (2024) and **Madhav** (2025, the ninth).
+
+| Park | Known for |
+| --- | --- |
+| **Kanha** (Mandla, Balaghat) | Barasingha; said to have inspired *The Jungle Book* |
+| **Bandhavgarh** (Umaria) | Very high density of tigers |
+| Pench (Seoni, Chhindwara) | Also linked to *The Jungle Book* |
+| **Kuno** (Sheopur) | **Cheetahs** brought from Namibia on 17 September 2022 |
+| Van Vihar | National park inside Bhopal city |
+
+## 8. Economy, culture and schemes
 | Item | Fact |
 | --- | --- |
-| Capital | Bhopal |
-| High Court | Jabalpur (benches at Indore and Gwalior) |
-| Area | about 3.08 lakh sq km, second after Rajasthan |
-| Districts | 55 |
-| Vidhan Sabha seats | 230 |
-| Lok Sabha / Rajya Sabha | 29 / 11 |
-| State animal | Barasingha |
-| State bird | Dudhraj (paradise flycatcher) |
-| State tree | Banyan |
-| Tiger reserves | 9 (Madhav, 2025, is the ninth) |
+| **Panna** | India's only working **diamond** mine (Majhgawan, NMDC) |
+| **Malanjkhand** (Balaghat) | **Copper**; Balaghat also has manganese |
+| Singrauli | Coal and power; the "energy capital" |
+| Dewas | **Bank Note Press** |
+| Narmadapuram | **Security Paper Mill** |
+| Soybean | MP is the top producer: the "Soya State" |
 
-- State flower: sources differ (**Palash** or white lily). Check the government notification.
+**Culture**
+- **Bharat Bhavan** (1982) and the **Dhrupad Kendra** are in **Bhopal**. Dhrupad is one of the oldest styles of Hindustani classical singing.
+- **Khajuraho Dance Festival** (February), **Tansen Samaroh** (Gwalior), **Kalidas Samaroh** (Ujjain).
+- **Bhil** is the largest tribe and **Gond** the second; MP has the largest tribal population of any state. **Bhagoria** is a Bhil festival of Jhabua and Alirajpur. Gond painting is a famous art form.
 
-## Comparisons and differences
-| River | Origin | Note |
-| --- | --- | --- |
-| Narmada | Amarkantak | flows west |
-| Son | Amarkantak region | joins the Ganga |
-| Tapti | Multai | flows west |
-| Chambal | Janapav near Mhow | joins the Yamuna |
+**Schemes**
+- **Ladli Laxmi Yojana** (2007): support for girl children from birth to education.
+- **Ladli Behna Yojana** (2023): monthly help to eligible women. The amount has changed over time; check it before the exam.
 
-| World Heritage Site | Known for |
+## 9. Asked in past papers
+- Madhya Pradesh was formed in **1956** with **Bhopal** as its capital.
+- The **Khajuraho** temples are in **Chhatarpur** district.
+- The **Dhrupad Kendra** is in **Bhopal**.
+- The state bird is the **paradise flycatcher** (Dudhraj).
+- **Sanchi** has the **Great Stupa**, a World Heritage Site.
+- The **Narmada** starts at **Amarkantak** and flows west to the Arabian Sea.
+
+## 10. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Khajuraho | temples |
-| Sanchi | Buddhist stupa |
-| Bhimbetka | rock shelter paintings |
+| **1956 vs 2000** | MP formed vs Chhattisgarh separated (both on 1 November) |
+| **Bhopal vs Jabalpur** | Capital vs High Court |
+| **Narmada vs Son** | Both near Amarkantak: west to the Arabian Sea vs north-east to the Ganga |
+| **Narmada vs Tapti source** | Amarkantak vs Multai |
+| **Chambal source** | Janapav (near Mhow), joins the Yamuna |
+| **Khajuraho vs Sanchi vs Bhimbetka** | Chandela temples (Chhatarpur) vs Ashoka's stupa (Raisen) vs Stone Age paintings (Raisen) |
+| **Barasingha vs Dudhraj** | State animal vs state bird |
+| **Kanha vs Kuno** | Barasingha and tigers vs cheetahs |
+| **Ladli Laxmi vs Ladli Behna** | Girls (2007) vs women (2023) |
+| **Laxmibai vs Durgavati** | Died at Gwalior in 1858 vs Gond queen who died fighting Akbar's army in 1564 |
 
-## Practical example
-Remember the three UNESCO sites as **KSB**: Khajuraho, Sanchi, Bhimbetka.
+> **Trap:** Khajuraho is in **Chhatarpur**, not Panna or Tikamgarh. Sanchi and Bhimbetka are both in **Raisen**.
 
-## Important exam points
-- **Dhupgarh** at Pachmarhi is the highest peak.
-- **Ujjain** hosts the Simhastha (Kumbh) on the Kshipra.
-- **Ladli Laxmi** (2007) supports girl children; **Ladli Behna** (2023) pays monthly help to eligible women. Check the current amount before the exam.
-- **Panna** is known for diamonds; **Malanjkhand** for copper.
+## 11. Memory aids
+- **"KSB"** = the three UNESCO sites: Khajuraho, Sanchi, Bhimbetka.
+- **"230-29-11"**: Vidhan Sabha, Lok Sabha, Rajya Sabha seats.
+- **"Narmada Never turns"**: it flows straight west from Amarkantak.
+- **"Panna shines, Malanjkhand glows copper"**: Panna for diamonds, Malanjkhand for copper.
+- **"Dudhraj flies, Barasingha runs"**: bird and animal.
 
-## Commonly confused
-- **Narmada vs Chambal**: flows west to the Arabian Sea versus north-east to the Yamuna.
-- **Formation day vs separation**: 1956 versus 2000.
+## 12. One-minute revision
+1. Formed 1 November 1956; Chhattisgarh out on 1 November 2000.
+2. Capital Bhopal; High Court Jabalpur; 230 MLAs, 29 Lok Sabha, 11 Rajya Sabha.
+3. Second largest state by area; 55 districts.
+4. Narmada: Amarkantak, flows west; Tapti: Multai; Chambal: Janapav.
+5. Highest peak Dhupgarh, Pachmarhi.
+6. UNESCO: Khajuraho (Chhatarpur), Sanchi and Bhimbetka (Raisen).
+7. State animal Barasingha; state bird Dudhraj (paradise flycatcher).
+8. Tiger State; 9 tiger reserves; cheetahs at Kuno.
+9. Panna diamonds; Malanjkhand copper; Dewas bank note press.
+10. Dhrupad Kendra and Bharat Bhavan in Bhopal; Tansen Samaroh in Gwalior.
 
-## Quick revision
-1. Formed 1 November 1956.
-2. Capital Bhopal, High Court Jabalpur.
-3. 230 assembly seats.
-4. Narmada rises at Amarkantak.
-5. Khajuraho, Sanchi, Bhimbetka.
+## 13. Practice questions
+**Q1 (Easy).** In which year was Madhya Pradesh formed?
+- A) 1947  B) 1950  C) 1956  D) 2000
+- **Answer: C.** It was formed on 1 November 1956.
 
-## Practice questions
-**Q1 (Easy).** On which date was Madhya Pradesh formed?
-- A) 1 November 2000  B) 15 August 1947  C) 26 January 1950  D) 1 November 1956
-- **Answer: D.**
+**Q2 (Easy).** Which is the state bird of Madhya Pradesh?
+- A) Peacock  B) Paradise flycatcher  C) Great Indian bustard  D) Koel
+- **Answer: B.** It is called Dudhraj.
 
-**Q2 (Easy).** The principal seat of the Madhya Pradesh High Court is at:
-- A) Jabalpur  B) Gwalior  C) Indore  D) Bhopal
-- **Answer: A.**
+**Q3 (Easy).** The Narmada river starts at:
+- A) Multai  B) Janapav  C) Amarkantak  D) Pachmarhi
+- **Answer: C.**
 
-**Q3 (Medium).** The Narmada river rises at:
-- A) Pachmarhi  B) Amarkantak  C) Janapav  D) Multai
+**Q4 (Medium).** In which district are the Khajuraho temples?
+- A) Panna  B) Chhatarpur  C) Raisen  D) Tikamgarh
 - **Answer: B.**
 
-**Q4 (Medium).** Which of these is NOT a UNESCO World Heritage Site in Madhya Pradesh?
-- A) Sanchi stupa  B) Khajuraho temples  C) Ujjain Mahakal temple  D) Bhimbetka rock shelters
+**Q5 (Medium).** The Dhrupad Kendra is in:
+- A) Gwalior  B) Ujjain  C) Bhopal  D) Indore
 - **Answer: C.**
 
-**Q5 (Medium).** Chhattisgarh was separated from Madhya Pradesh in:
-- A) 1998  B) 2011  C) 1956  D) 2000
-- **Answer: D.**
+**Q6 (Medium).** Where were cheetahs brought from Namibia released in 2022?
+- A) Kanha  B) Kuno  C) Panna  D) Bandhavgarh
+- **Answer: B.**
 
-**Q6 (Hard).** Which district is known for diamond mining?
-- A) Balaghat  B) Katni  C) Panna  D) Satna
-- **Answer: C.**
+**Q7 (Medium).** Which place in MP has the Great Stupa?
+- A) Sanchi  B) Mandu  C) Orchha  D) Maheshwar
+- **Answer: A.** Emperor Ashoka started it.
+
+**Q8 (Medium).** How many seats does the Madhya Pradesh Vidhan Sabha have?
+- A) 200  B) 230  C) 243  D) 288
+- **Answer: B.**
+
+**Q9 (Hard).** Which Gond queen died fighting Akbar's army in 1564?
+- A) Rani Avantibai  B) Rani Kamlapati  C) Rani Durgavati  D) Ahilyabai
+- **Answer: C.** She ruled Garha-Mandla.
+
+**Q10 (Hard).** India's only working diamond mine is in which district?
+- A) Balaghat  B) Panna  C) Singrauli  D) Katni
+- **Answer: B.** It is at Majhgawan.
 
 ## Sources
-- Madhya Pradesh state profile (area, rank, rivers): https://mp.gov.in/state-profile
-- State history: https://mp.gov.in/history
+- Madhya Pradesh state profile and history: https://mp.gov.in/state-profile · https://mp.gov.in/history
 - National Tiger Conservation Authority: https://ntca.gov.in/tiger-reserves/
-- UNESCO World Heritage list, India: https://whc.unesco.org/en/statesparties/in
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+- UNESCO World Heritage List, India: https://whc.unesco.org/en/statesparties/in
+- Facts asked in the MPESB COPA papers of 2022 and 2024. Exam scope: MPESB 2026 rulebook, general section (Class 10 level).$n$),
     ('html-css', 'css', 'CSS: exam notes', $n$## Concept explanation
 **CSS** (Cascading Style Sheets) controls how HTML **looks**: colours, fonts, spacing and layout.
 
@@ -3359,179 +4039,471 @@ The **DOM** (Document Object Model) is the browser's tree of the page. JavaScrip
 ## Sources
 - DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - MDN DOM reference: https://developer.mozilla.org/docs/Web/API/Document_Object_Model$n$),
-    ('maths-science', 'arithmetic', 'Arithmetic: exam notes', $n$## Concept explanation
-Arithmetic in this exam is Class 10 level: percentage, ratio, average, profit and loss, interest, time-work and speed.
+    ('maths-science', 'arithmetic', 'Arithmetic: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** are Class 10 arithmetic. The 2022 and 2024 papers asked **age problems** four times (present age, ages in a ratio, average age) and **time and work** once (A and B painting a wall together). Percentage, profit and loss, interest, averages and speed are the other usual sums. Each one takes under a minute once you know the formula.
+
+## 1. Understand the topic
+Every word problem becomes a small equation. Follow the same four steps each time:
 
 ```
- Speed = Distance / Time
- SI    = P x R x T / 100
+ 1. Let the unknown be x (or the parts of a ratio be 4x and 5x)
+ 2. Turn each sentence into an equation
+ 3. Solve, then answer what the question asks (often a difference or a sum, not x)
+ 4. Check by putting the answer back into the story
 ```
 
-## Important definitions
-- **CP / SP**: cost price and selling price.
-- **Principal**: money lent.
-- **Average**: sum divided by count.
-- **LCM / HCF**: least common multiple, highest common factor.
+> **Trap:** Many questions ask for the **difference**, the **youngest** or the age **after** some years, not x itself. Read the last line again before choosing.
 
-## Important facts for the exam
-| Topic | Formula |
+## 2. Number basics
+**BODMAS**: Brackets, Orders (powers, roots), Division and Multiplication (left to right), Addition and Subtraction (left to right).
+- 18 ÷ 3 × 2 + 4 = 6 × 2 + 4 = **16**.
+
+**Divisibility rules**
+| By | Rule | Example |
+| --- | --- | --- |
+| 2 | Last digit even | 348 |
+| 3 | Sum of digits divisible by 3 | 471 (4 + 7 + 1 = 12) |
+| 4 | Last two digits divisible by 4 | 1,316 |
+| 5 | Ends in 0 or 5 | 735 |
+| 8 | Last three digits divisible by 8 | 5,128 |
+| 9 | Sum of digits divisible by 9 | 7,281 (sum 18) |
+| 11 | (Sum of odd places) − (sum of even places) is 0 or divisible by 11 | 1,331 |
+
+**HCF and LCM**
+- For two numbers: **HCF × LCM = product of the numbers**.
+- 12 and 18: HCF 6, LCM 36; 6 × 36 = 216 = 12 × 18 ✓.
+- Use **LCM** for "when will they ring together again"; use **HCF** for "the largest size that fits exactly".
+
+## 3. Percentage
+| Formula | Example |
 | --- | --- |
-| Profit % | profit / CP x 100 |
-| Compound amount | P(1 + R/100) to the power T |
-| km/h to m/s | multiply by 5/18 |
-| Circle area | pi r squared |
-| Rectangle perimeter | 2(l + b) |
-| Two numbers | LCM x HCF = product |
+| x% of N = x × N ÷ 100 | 20% of 450 = **90** |
+| Percentage change = change ÷ original × 100 | 400 → 500 is a 25% rise |
+| Increase by a% then decrease by b% | Net = a − b − ab/100 |
 
-- 1/4 = 25%, 1/8 = 12.5%, 1/3 = 33.33%.
+- Up 25% then down 20%: 25 − 20 − (25 × 20 ÷ 100) = **0**, no change.
+- Fractions to know: ½ = 50%, ⅓ = 33⅓%, ¼ = 25%, ⅕ = 20%, ⅛ = 12.5%, 1/10 = 10%.
 
-## Comparisons and differences
-| Simple interest | Compound interest |
+## 4. Profit, loss and discount
+| Term | Formula |
 | --- | --- |
-| On principal only | On principal plus earlier interest |
+| Profit | SP − CP |
+| Profit % | Profit ÷ **CP** × 100 |
+| Loss % | Loss ÷ **CP** × 100 |
+| Discount | Marked price − SP |
+| Discount % | Discount ÷ **marked price** × 100 |
 
-## Practical example
-A shirt costs 400 and sells for 500. Profit = 100, profit % = 100/400 x 100 = **25%**.
+- CP ₹400, SP ₹500: profit ₹100, profit % = 100 ÷ 400 × 100 = **25%**.
+- Marked price ₹800, discount 10%: SP = ₹720.
 
-## Important exam points
-- Profit and loss percentages are on **cost price**.
-- A does a job in a days: one day's work is 1/a.
-- A rise of 10% then a fall of 10% gives a **1% loss** overall.
+> **Trap:** Profit and loss % are on the **cost price**; discount % is on the **marked price**.
 
-## Commonly confused
-- **Percent of vs percent more**.
-- **Average speed** is total distance over total time, not the mean of speeds.
+## 5. Simple and compound interest
+| | Formula |
+| --- | --- |
+| **Simple interest** | SI = P × R × T ÷ 100 |
+| Amount (simple) | P + SI |
+| **Compound amount** | A = P × (1 + R/100)ᵀ |
+| Compound interest | A − P |
 
-## Quick revision
-1. SI = PRT/100.
-2. Multiply by 5/18 for m/s.
-3. Profit % on CP.
-4. LCM x HCF = product.
-5. Average = sum / count.
+- ₹5,000 at 8% for 3 years: SI = 5,000 × 8 × 3 ÷ 100 = **₹1,200**.
+- ₹10,000 at 10% compound for 2 years: A = 10,000 × 1.1 × 1.1 = ₹12,100, so CI = **₹2,100** (₹100 more than SI).
 
-## Practice questions
-**Q1 (Easy).** What is 15% of 240?
-- A) 40  B) 24  C) 36  D) 30
-- **Answer: C.**
+## 6. Ratio and average
+- Divide ₹600 in the ratio 2 : 3: parts are 600 × 2/5 = **₹240** and 600 × 3/5 = **₹360**.
+- **Average = total ÷ number of items**, so **total = average × number**.
+- The average age of two friends is 45: total 90. If one is 38, the other is 90 − 38 = **52**.
+- If one number joins a group, new total = old total + new number; find the new average from that.
 
-**Q2 (Easy).** The simple interest on 5000 at 8% per year for 3 years is:
-- A) 800  B) 1200  C) 1500  D) 400
+## 7. Ages
+| Story | Equation | Answer |
+| --- | --- | --- |
+| After 30 years a man will be three times his present age | x + 30 = 3x | **x = 15 years** |
+| Three brothers' ages add to 63; each is 4 years older than the next | x + (x + 4) + (x + 8) = 63 | Youngest **17** |
+| Ages in ratio 4 : 5; after 6 years, 6 : 7 | (4x + 6) ÷ (5x + 6) = 6 ÷ 7 | x = 3; difference = 5x − 4x = **3 years** |
+
+**Solving the ratio one:** 7(4x + 6) = 6(5x + 6) → 28x + 42 = 30x + 36 → 2x = 6 → x = 3. Ages are 12 and 15; after 6 years 18 and 21, which is 6 : 7 ✓.
+
+- The **difference between two people's ages never changes**.
+- "n years ago" means subtract n from **every** person's age.
+
+## 8. Time and work
+- If A finishes a job in **a** days, A does **1/a** of it each day.
+- Together: 1/a + 1/b of the job each day, so **time = a × b ÷ (a + b)**.
+- A paints a wall in 20 days, B in 30: 1/20 + 1/30 = 5/60 = 1/12, so **12 days** together.
+- More workers, fewer days: **workers × days = constant** for the same job. 10 men in 12 days = 120 man-days; 15 men need 8 days.
+
+## 9. Time, speed and distance
+| Formula | Note |
+| --- | --- |
+| Distance = speed × time | |
+| km/h → m/s | × 5/18 (72 km/h = **20 m/s**) |
+| m/s → km/h | × 18/5 |
+| Average speed for equal distances | 2xy ÷ (x + y) |
+| Train passing a pole | Time = train length ÷ speed |
+| Train passing a platform | Time = (train + platform length) ÷ speed |
+
+- A 150 m train at 54 km/h (= 15 m/s) passes a pole in 150 ÷ 15 = **10 seconds**.
+- Going at 40 km/h and returning at 60 km/h: average = 2 × 40 × 60 ÷ 100 = **48 km/h**, not 50.
+
+## 10. Area and volume
+| Shape | Area or volume | Perimeter |
+| --- | --- | --- |
+| Rectangle | l × b | 2(l + b) |
+| Square | a² | 4a |
+| Triangle | ½ × base × height | Sum of sides |
+| Circle | πr² | 2πr (circumference) |
+| Cube | a³ (volume) | Surface 6a² |
+| Cuboid | l × b × h (volume) | Surface 2(lb + bh + hl) |
+| Cylinder | πr²h (volume) | Curved surface 2πrh |
+
+- Use π = 22/7 when the radius is a multiple of 7.
+
+## 11. Asked in past papers
+- After 30 years a man will be three times his age now: he is **15**.
+- Three brothers' ages add to 63, each 4 years apart: the youngest is **17**.
+- The average age of two friends is 45 and one is 38: the other is **52**.
+- Sisters' ages 4 : 5, after 6 years 6 : 7: the difference is **3 years**.
+- A paints a wall in 20 days, B in 30: together **12 days**.
+
+## 12. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Profit % vs discount %** | On cost price vs on marked price |
+| **SI vs CI** | Interest on the principal only vs interest on interest too |
+| **HCF vs LCM** | Largest common factor vs smallest common multiple |
+| **Average speed vs average of speeds** | 2xy/(x + y) vs (x + y)/2 (wrong for equal distances) |
+| **x vs what is asked** | Solve x, then find the difference, youngest or future age |
+| **km/h → m/s vs m/s → km/h** | × 5/18 vs × 18/5 |
+| **Pole vs platform** | Train length only vs train plus platform |
+
+> **Trap:** A 20% rise followed by a 20% fall is a **4% loss**, not zero: 20 − 20 − 400/100 = −4.
+
+## 13. Memory aids
+- **"Work is 1 over days"**: add the daily parts, then turn the sum upside down.
+- **"5/18 makes it Smaller"**: km/h to m/s gives a smaller number.
+- **"Age gaps never age"**: the difference stays the same.
+- **"PRT over 100"** for simple interest.
+- **"Profit on Cost, Discount on Mark"**.
+
+## 14. One-minute revision
+1. BODMAS: divide and multiply left to right before adding.
+2. HCF × LCM = product of two numbers.
+3. Profit % on CP; discount % on marked price.
+4. SI = PRT/100; CI amount = P(1 + R/100)ᵀ.
+5. Average × number = total.
+6. Ages: make x the present age; the difference never changes.
+7. Together time = ab/(a + b); 20 and 30 days → 12 days.
+8. km/h × 5/18 = m/s; 72 km/h = 20 m/s.
+9. Equal distances: average speed = 2xy/(x + y).
+10. Read the last line: answer what is asked.
+
+## 15. Practice questions
+**Q1 (Easy).** What is 20% of 450?
+- A) 45  B) 90  C) 80  D) 225
 - **Answer: B.**
 
-**Q3 (Medium).** A speed of 72 km/h equals:
-- A) 25 m/s  B) 30 m/s  C) 18 m/s  D) 20 m/s
-- **Answer: D.**
+**Q2 (Easy).** After 30 years a man will be three times his present age. How old is he now?
+- A) 10  B) 15  C) 20  D) 45
+- **Answer: B.** x + 30 = 3x.
 
-**Q4 (Medium).** A does a job in 10 days and B in 15 days. Together they take:
-- A) 6 days  B) 12.5 days  C) 5 days  D) 8 days
-- **Answer: A.** 1/10 + 1/15 = 1/6.
+**Q3 (Easy).** The average age of two friends is 45 years. One is 38. How old is the other?
+- A) 45  B) 48  C) 52  D) 54
+- **Answer: C.** 90 − 38 = 52.
 
-**Q5 (Medium).** The average of 12, 18, 25 and 29 is:
-- A) 24  B) 22  C) 20  D) 21
-- **Answer: D.**
+**Q4 (Medium).** A can paint a wall in 20 days and B in 30 days. How long will they take together?
+- A) 10 days  B) 12 days  C) 15 days  D) 25 days
+- **Answer: B.** 20 × 30 ÷ 50 = 12.
 
-**Q6 (Hard).** The compound interest on 10000 at 10% per year for 2 years is:
-- A) 1100  B) 2100  C) 12100  D) 2000
-- **Answer: B.** Amount 12100 minus principal.
+**Q5 (Medium).** Three brothers' ages add up to 63 years, and each is 4 years older than the next. How old is the youngest?
+- A) 15  B) 17  C) 19  D) 21
+- **Answer: B.** 3x + 12 = 63, so x = 17.
 
-## Sources
-- NCERT mathematics textbooks: https://ncert.nic.in/textbook.php
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
-    ('maths-science', 'science', 'General science: exam notes', $n$## Concept explanation
-General science at Class 10 level covers **physics, chemistry and biology**.
-
-```
- Physics: motion, electricity, light
- Chemistry: matter, acids and bases
- Biology: cells, body systems, health
-```
-
-## Important definitions
-- **Force**: push or pull; unit newton.
-- **Atom**: smallest unit of an element.
-- **Cell**: basic unit of life.
-- **pH**: measure of acidity.
-
-## Important facts for the exam
-| Quantity | SI unit |
-| --- | --- |
-| Force | newton |
-| Energy, work | joule |
-| Power | watt |
-| Current | ampere |
-| Voltage | volt |
-| Resistance | ohm |
-| Frequency | hertz |
-
-- **Ohm's law**: V = I x R.
-- Speed of light: about **3 x 10^8 m/s**.
-- Water is **H2O**; common salt **NaCl**; baking soda **NaHCO3**.
-
-| Vitamin | Deficiency disease |
-| --- | --- |
-| A | night blindness |
-| B1 | beriberi |
-| C | scurvy |
-| D | rickets |
-
-## Comparisons and differences
-| Acid | Base |
-| --- | --- |
-| pH below 7 | pH above 7 |
-| Turns blue litmus red | Turns red litmus blue |
-
-| Plant cell | Animal cell |
-| --- | --- |
-| Cell wall and chloroplasts | No cell wall |
-
-## Practical example
-A heater on 230 V draws 5 A. Power = V x I = **1150 W**.
-
-## Important exam points
-- **Mitochondria** are the powerhouse of the cell.
-- Universal blood donor **O negative**; universal recipient **AB positive**.
-- A **concave** mirror can focus light; a **convex** mirror gives a wider view.
-- Sound cannot travel through a vacuum.
-
-## Commonly confused
-- **Mass vs weight**: kg versus force in newtons.
-- **Myopia vs hypermetropia**: corrected by concave versus convex lens.
-
-## Quick revision
-1. V = IR.
-2. Force in newton.
-3. pH 7 is neutral.
-4. Vitamin C: scurvy.
-5. Mitochondria release energy.
-
-## Practice questions
-**Q1 (Easy).** The SI unit of power is the:
-- A) volt  B) joule  C) newton  D) watt
-- **Answer: D.**
-
-**Q2 (Easy).** Deficiency of vitamin D causes:
-- A) night blindness  B) scurvy  C) rickets  D) beriberi
-- **Answer: C.**
-
-**Q3 (Medium).** A 12 V battery drives a 4 ohm resistor. The current is:
-- A) 3 A  B) 48 A  C) 0.33 A  D) 8 A
-- **Answer: A.**
-
-**Q4 (Medium).** Which lens corrects short sight (myopia)?
-- A) Plane glass  B) Concave  C) Cylindrical only  D) Convex
+**Q6 (Medium).** What is the simple interest on ₹5,000 at 8% a year for 3 years?
+- A) ₹1,000  B) ₹1,200  C) ₹1,500  D) ₹400
 - **Answer: B.**
 
-**Q5 (Medium).** The chemical formula of baking soda is:
-- A) CaCO3  B) Na2CO3  C) NaHCO3  D) NaCl
-- **Answer: C.**
+**Q7 (Medium).** An article bought for ₹400 is sold for ₹500. What is the profit percentage?
+- A) 20%  B) 25%  C) 30%  D) 100%
+- **Answer: B.** 100 ÷ 400 × 100. (20% would be on the selling price, which is wrong.)
 
-**Q6 (Hard).** Through which of these can sound NOT travel?
-- A) Air  B) Water  C) Steel  D) Vacuum
-- **Answer: D.**
+**Q8 (Medium).** 72 km/h is equal to:
+- A) 15 m/s  B) 20 m/s  C) 25 m/s  D) 36 m/s
+- **Answer: B.** 72 × 5/18 = 20.
+
+**Q9 (Hard).** The present ages of two sisters are in the ratio 4 : 5. After 6 years the ratio will be 6 : 7. What is the difference of their ages?
+- A) 2 years  B) 3 years  C) 4 years  D) 6 years
+- **Answer: B.** x = 3; ages 12 and 15.
+
+**Q10 (Hard).** A 150 m long train runs at 54 km/h. How long does it take to pass a pole?
+- A) 8 s  B) 10 s  C) 12 s  D) 15 s
+- **Answer: B.** 54 km/h = 15 m/s; 150 ÷ 15 = 10.
 
 ## Sources
-- NCERT science textbooks: https://ncert.nic.in/textbook.php
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+- NCERT Class 10 Mathematics: https://ncert.nic.in/textbook.php
+- MPESB 2026 rulebook: the general section includes maths at Class 10 level.
+- Facts asked in the MPESB COPA papers of 2022 and 2024. Every worked answer here was checked by putting it back into the question.$n$),
+    ('maths-science', 'science', 'General science: exam notes', $n$> **Exam focus:** About **3 of the 100 questions** are Class 10 science. The 2022 and 2024 papers asked **physical vs chemical properties**, **acid rain pH (5.6)**, **tooth enamel**, **Avogadro's number**, **the gas used in welding (acetylene)**, **the study of tree rings** and even **DDR in RAM**. Expect one physics, one chemistry and one biology or "-ology" question.
+
+## 1. Understand the topic
+Science questions in this exam are short facts, mostly from NCERT Class 9 and 10. Learn them in four groups:
+
+```
+ Physics (units, light, electricity, sound)
+ Chemistry (changes, pH, common compounds, gases)
+ Biology (human body, vitamins, diseases)
+ Branches of science and everyday technology
+```
+
+## 2. Physics
+**Units and constants**
+| Quantity | SI unit | Remember |
+| --- | --- | --- |
+| Force | newton (N) | F = m × a |
+| Work, energy | joule (J) | |
+| Power | watt (W) | P = V × I |
+| Pressure | pascal (Pa) | |
+| Current | ampere (A) | |
+| Resistance | ohm (Ω) | **Ohm's law: V = I × R** |
+| Frequency | hertz (Hz) | India's mains: **220-230 V, 50 Hz** |
+| Electric energy bill | kilowatt-hour (kWh) | 1 kWh = 1 "unit" |
+
+| Constant | Value |
+| --- | --- |
+| Speed of light in vacuum | 3 × 10⁸ m/s |
+| Speed of sound in air | About 343 m/s at 20 °C (sound cannot travel in a vacuum) |
+| Acceleration due to gravity, g | 9.8 m/s² |
+| Normal body temperature | 37 °C = 98.6 °F |
+| Same reading on °C and °F | −40 |
+
+**Light**
+| Fact | Detail |
+| --- | --- |
+| **Concave mirror** | Torch and headlight reflectors, shaving and dentist's mirrors |
+| **Convex mirror** | Rear-view mirrors of vehicles (wider view) |
+| **Myopia** (short sight) | Corrected with a **concave** lens |
+| **Hypermetropia** (long sight) | Corrected with a **convex** lens |
+| Rainbow | **Dispersion** of sunlight by raindrops |
+| Blue sky | **Scattering** of light by air molecules |
+| Pencil looks bent in water | **Refraction** |
+
+**Electricity**
+- A **fuse** wire has a **low melting point** and melts when too much current flows.
+- Bulb filaments are made of **tungsten** (very high melting point).
+- Copper and aluminium are used for wires because they conduct well.
+- In a house, appliances are connected in **parallel** so each gets the full voltage.
+
+## 3. Chemistry
+**Physical and chemical**
+| Physical change or property | Chemical change or property |
+| --- | --- |
+| No new substance forms; often reversible | A new substance forms |
+| **Melting point**, boiling point, colour, density | Burning, rusting, digestion, cooking |
+| Ice melting, sugar dissolving | Milk turning to curd |
+
+**pH scale (0 to 14)**
+| pH | Meaning | Example |
+| --- | --- | --- |
+| Below 7 | Acid | Lemon juice, stomach acid (HCl) |
+| 7 | Neutral | Pure water |
+| Above 7 | Base (alkali) | Soap, baking soda solution |
+| About 7.4 | Human blood | Slightly basic |
+| Below **5.6** | **Acid rain** | Caused by sulphur and nitrogen oxides |
+| Below **5.5** in the mouth | Tooth enamel starts to dissolve | |
+
+- Normal rain is slightly acidic (about 5.6) because carbon dioxide dissolves in it.
+
+**Common names and formulas**
+| Common name | Chemical name | Formula |
+| --- | --- | --- |
+| Common salt | Sodium chloride | NaCl |
+| Baking soda | Sodium hydrogen carbonate | NaHCO₃ |
+| Washing soda | Sodium carbonate decahydrate | Na₂CO₃·10H₂O |
+| Bleaching powder | Calcium oxychloride | CaOCl₂ |
+| Plaster of Paris | Calcium sulphate hemihydrate | CaSO₄·½H₂O |
+| Gypsum | Calcium sulphate dihydrate | CaSO₄·2H₂O |
+| Quicklime / slaked lime | Calcium oxide / calcium hydroxide | CaO / Ca(OH)₂ |
+| Rust | Hydrated iron(III) oxide | Fe₂O₃·xH₂O |
+| Dry ice | Solid carbon dioxide | CO₂ |
+
+**Gases and fuels**
+| Gas | Use or fact |
+| --- | --- |
+| **Acetylene** (C₂H₂) | Burnt with oxygen in **gas welding**; the flame reaches about 3,200 °C |
+| LPG | Mainly butane and propane; a smell (ethyl mercaptan) is added to detect leaks |
+| CNG, biogas | Mainly **methane** |
+| Nitrogen | About **78%** of air; used to fill chip packets |
+| Oxygen | About **21%** of air |
+| Carbon dioxide | About 0.04% of air; used in fire extinguishers |
+| Ozone (O₃) | Layer in the stratosphere blocks UV rays; damaged by CFCs |
+
+**Atoms and moles**
+- **Avogadro's number = 6.022 × 10²³**: the number of particles in one **mole**.
+- Atomic number = number of **protons**. Mass number = protons + neutrons.
+- **Galvanisation** coats iron with **zinc** to stop rusting.
+- **Mercury** is the metal that is liquid at room temperature; **diamond** is the hardest natural substance; **graphite** (also carbon) conducts electricity.
+
+## 4. Biology
+**Human body**
+| Fact | Answer |
+| --- | --- |
+| Basic unit of life | Cell (discovered by Robert Hooke, 1665) |
+| Powerhouse of the cell | Mitochondria |
+| Bones in an adult | **206** |
+| Smallest bone | Stapes (in the ear) |
+| Largest organ | Skin |
+| Largest gland | Liver |
+| **Hardest substance** | **Tooth enamel**, mainly **calcium phosphate** (hydroxyapatite) |
+| Heart chambers | 4 |
+| Normal blood pressure | About 120/80 mm Hg |
+| Insulin is made by | Pancreas |
+| Red pigment in blood | Haemoglobin (contains iron) |
+| Universal blood donor / receiver | **O negative** / **AB positive** (blood groups found by Karl Landsteiner) |
+
+**Vitamins and deficiency diseases**
+| Vitamin | Lack causes |
+| --- | --- |
+| A | Night blindness |
+| B1 | Beriberi |
+| **C** | **Scurvy** (bleeding gums) |
+| **D** | **Rickets** (weak bones) |
+| K | Blood does not clot |
+
+| Mineral | Lack causes |
+| --- | --- |
+| Iron | Anaemia |
+| Iodine | Goitre |
+| Calcium | Weak bones and teeth |
+
+**Diseases and their causes**
+| Disease | Caused by | Spread by |
+| --- | --- | --- |
+| Malaria | Plasmodium (protozoan) | Female **Anopheles** mosquito |
+| Dengue | Virus | **Aedes** mosquito |
+| Tuberculosis, typhoid, cholera | Bacteria | Air (TB); water and food (typhoid, cholera) |
+| Polio, COVID-19 | Virus | |
+
+**Plants**
+- **Photosynthesis**: carbon dioxide + water → glucose + oxygen, using sunlight and chlorophyll.
+- Plants take in water through **roots** (xylem carries water; phloem carries food).
+
+## 5. Branches of science and study names
+| Study of | Name |
+| --- | --- |
+| **Tree rings, to find a tree's age** | **Dendrochronology** |
+| Birds | Ornithology |
+| Insects | Entomology |
+| Earthquakes | Seismology |
+| Fungi | Mycology |
+| Heart | Cardiology |
+| Kidneys | Nephrology |
+| Skin | Dermatology |
+| Eyes | Ophthalmology |
+| Coins | Numismatics |
+| Stamps | Philately |
+| Weather | Meteorology |
+
+## 6. Science in technology and scientists
+| Fact | Detail |
+| --- | --- |
+| **DDR** in DDR4 RAM | **Double Data Rate**: data moves twice in each clock cycle |
+| LED | Light Emitting Diode; uses less power than a bulb |
+| Solar cell | Turns light into electricity; made of silicon |
+| C. V. Raman | Raman effect (1928); Nobel Prize 1930; National Science Day 28 February |
+| Isaac Newton | Laws of motion, gravitation |
+| Albert Einstein | E = mc², photoelectric effect |
+| Alexander Fleming | Penicillin, the first antibiotic (1928) |
+| Edward Jenner | First vaccine (smallpox) |
+| Homi J. Bhabha | Father of India's nuclear programme |
+
+## 7. Asked in past papers
+- **Melting point** is a **physical** property.
+- Rain is **acid rain** when its pH is below **5.6**.
+- **Tooth enamel** is mainly **calcium phosphate**; acid below pH 5.5 damages it.
+- **DDR** stands for **Double Data Rate**.
+- **Avogadro's number** is **6.022 × 10²³**.
+- **Acetylene** is burnt with oxygen in gas welding.
+- The study of tree rings is **dendrochronology**.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Physical vs chemical change** | No new substance vs new substance |
+| **Concave vs convex mirror** | Torch and shaving mirror vs rear-view mirror |
+| **Myopia vs hypermetropia lens** | Concave vs convex |
+| **Baking soda vs washing soda** | NaHCO₃ vs Na₂CO₃·10H₂O |
+| **Plaster of Paris vs gypsum** | ½ water vs 2 water molecules |
+| **Acetylene vs LPG** | Welding vs cooking |
+| **Anopheles vs Aedes** | Malaria vs dengue |
+| **Vitamin C vs D** | Scurvy vs rickets |
+| **Dendrochronology vs dendrology** | Age from tree rings vs study of trees |
+| **Ornithology vs entomology** | Birds vs insects |
+
+> **Trap:** Acid rain is below pH **5.6**, not below 7. Ordinary rain is already a little acidic.
+
+## 9. Memory aids
+- **"VIR"**: V = I × R. **"PVI"**: power = voltage × current.
+- **"Mirror, Mirror: Cave shaves, Vex looks back"**: concave for shaving, convex for rear-view.
+- **"Myopia Minus"**: short sight uses a concave (minus) lens.
+- **"A-Night, C-Scurvy, D-Bones"** for vitamins.
+- **"Dendro = tree, chrono = time"**.
+
+## 10. One-minute revision
+1. V = IR; P = VI; 1 unit = 1 kWh; India's mains 230 V, 50 Hz.
+2. Light 3 × 10⁸ m/s; sound needs a medium.
+3. Concave lens for myopia; convex mirror for rear view.
+4. Melting point is physical; rusting is chemical.
+5. pH 7 neutral; acid rain below 5.6; blood 7.4.
+6. Baking soda NaHCO₃; washing soda Na₂CO₃·10H₂O; bleaching powder CaOCl₂.
+7. Acetylene for welding; methane in CNG and biogas; air is 78% nitrogen.
+8. Avogadro's number 6.022 × 10²³.
+9. Enamel is calcium phosphate, the hardest substance in the body.
+10. Dendrochronology = tree-ring dating; DDR = Double Data Rate.
+
+## 11. Practice questions
+**Q1 (Easy).** The melting point of a substance is a:
+- A) Chemical property  B) Physical property  C) Biological property  D) Nuclear property
+- **Answer: B.** Melting changes the state, not the substance.
+
+**Q2 (Easy).** Which vitamin's lack causes scurvy?
+- A) A  B) B1  C) C  D) D
+- **Answer: C.**
+
+**Q3 (Easy).** Which lens corrects short sight (myopia)?
+- A) Convex  B) Concave  C) Cylindrical  D) Bifocal only
+- **Answer: B.**
+
+**Q4 (Medium).** Rain is called acid rain when its pH falls below:
+- A) 7.0  B) 6.5  C) 5.6  D) 4.0
+- **Answer: C.**
+
+**Q5 (Medium).** Which gas is burnt with oxygen in gas welding?
+- A) Methane  B) Acetylene  C) Butane  D) Hydrogen sulphide
+- **Answer: B.**
+
+**Q6 (Medium).** Tooth enamel is mainly made of:
+- A) Calcium carbonate  B) Calcium phosphate  C) Sodium chloride  D) Keratin
+- **Answer: B.**
+
+**Q7 (Medium).** What is the chemical formula of baking soda?
+- A) Na₂CO₃  B) NaCl  C) NaHCO₃  D) CaOCl₂
+- **Answer: C.**
+
+**Q8 (Medium).** What does DDR stand for in DDR4 RAM?
+- A) Dual Data Read  B) Double Data Rate  C) Direct Data Route  D) Dynamic Data RAM
+- **Answer: B.**
+
+**Q9 (Hard).** What is the value of Avogadro's number?
+- A) 6.022 × 10²³  B) 3 × 10⁸  C) 9.8 × 10²  D) 1.6 × 10⁻¹⁹
+- **Answer: A.** 3 × 10⁸ m/s is the speed of light; 1.6 × 10⁻¹⁹ C is the charge of an electron.
+
+**Q10 (Hard).** The study of tree rings to find the age of a tree is called:
+- A) Dendrology  B) Dendrochronology  C) Horticulture  D) Silviculture
+- **Answer: B.**
+
+## Sources
+- NCERT Class 9 and 10 Science: https://ncert.nic.in/textbook.php
+- MPESB 2026 rulebook: the general section includes science at Class 10 level.
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes', $n$## Concept explanation
 A **DBMS** stores and manages data. An **RDBMS** keeps it in related tables, linked by keys. SQL statements are grouped by what they do.
 
@@ -5243,159 +6215,374 @@ Output: `Fail`, `Pass`, `[0, 1, 4, 9]`
 ## Sources
 - DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Python control flow: https://docs.python.org/3/tutorial/controlflow.html$n$),
-    ('reasoning', 'logic', 'Relations, directions and statements: exam notes', $n$## Concept explanation
-**Logical reasoning** covers blood relations, direction sense and statements with conclusions. Draw a small picture for each.
+    ('reasoning', 'logic', 'Relations, directions and statements: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test logical reasoning beyond series. The 2022 and 2024 papers asked **analogies**: 64 : 512 :: 25 : ? (square to cube) and Japan : Tokyo :: Nepal : ? (country to capital). Odd one out, blood relations, directions, ranking, statements (syllogisms), calendars and clocks are the other usual Class 10 level types. Coding-decoding is in the Series note.
+
+## 1. Understand the topic
+Every logic question hides **one relationship**. Name it in plain words before you look at the options:
 
 ```
-        N
-    W --+-- E
-        S
+ Read the given pair → say the link aloud ("8 squared, 8 cubed")
+   → apply the same link to the new word or number
+   → check that only ONE option fits
 ```
 
-## Important definitions
-- **Sibling**: brother or sister.
-- **Paternal**: father's side. **Maternal**: mother's side.
-- **Syllogism**: conclusion drawn from two statements.
+If two options seem to fit, the link you found is too loose: make it more exact (for example "capital city", not just "city").
 
-## Important facts for the exam
-| Relation | Meaning |
+## 2. Analogy (A : B :: C : ?)
+| Kind of link | Example | Answer |
+| --- | --- | --- |
+| **Square to cube** | 64 : 512 :: 25 : ? | **125** (8² : 8³ :: 5² : 5³) |
+| **Country to capital** | Japan : Tokyo :: Nepal : ? | **Kathmandu** |
+| Worker to tool | Carpenter : Saw :: Tailor : ? | Needle |
+| Worker to place | Doctor : Hospital :: Teacher : ? | School |
+| Animal to young one | Cow : Calf :: Dog : ? | Puppy |
+| Instrument to measure | Thermometer : Temperature :: Barometer : ? | Air pressure |
+| Opposites | Hot : Cold :: Light : ? | Dark |
+| Part to whole | Page : Book :: Petal : ? | Flower |
+| Number rule | 3 : 10 :: 5 : ? | 26 (n² + 1) |
+
+**Capitals of neighbours** (asked often): Nepal - **Kathmandu**, Bhutan - **Thimphu**, Bangladesh - **Dhaka**, Sri Lanka - Colombo (Sri Jayawardenepura Kotte is the official capital), Pakistan - Islamabad, Afghanistan - Kabul, Myanmar - Naypyidaw, China - Beijing, Maldives - Malé.
+
+## 3. Classification (odd one out)
+Find what **three options share**; the fourth is the answer.
+| Group | Odd one | Why |
+| --- | --- | --- |
+| 9, 25, 49, **60**, 81 | 60 | The others are squares |
+| 2, 3, 5, **9**, 11 | 9 | The others are prime |
+| Rose, Lotus, Lily, **Mango** | Mango | The others are flowers |
+| Mercury, Venus, Mars, **Moon** | Moon | The others are planets |
+| Keyboard, Mouse, Scanner, **Printer** | Printer | The others are input devices |
+| AE, IO, **BD**, UA | BD | The others are vowels only |
+
+## 4. Blood relations
+Draw a small family tree: **+ for male, − for female**, a horizontal line for a married couple, a vertical line for children.
+| Relation | Means |
 | --- | --- |
-| Father's brother | Uncle |
-| Mother's brother | Maternal uncle |
-| Brother's son | Nephew |
-| Brother's daughter | Niece |
-| Spouse's mother | Mother-in-law |
+| Father's or mother's brother | Uncle (mother's brother is the maternal uncle, *mama*) |
+| Father's sister | Aunt (*bua*) |
+| Brother's son / daughter | Nephew / niece |
+| Son's wife | Daughter-in-law |
+| Wife's brother | Brother-in-law |
+| Grandfather's only son | **Father** |
 
-- Facing north, right turn = east, left turn = west.
-- At sunrise a shadow falls towards the **west**.
+**Worked examples**
+- A is B's brother and B is C's mother. A is C's **maternal uncle**.
+- Pointing to a man, Neha says, "He is the son of my grandfather's only son." Her grandfather's only son is her father, so the man is her **brother**.
 
-## Comparisons and differences
-| Valid | Not valid |
-| --- | --- |
-| All A are B, all B are C, so all A are C | All A are B, so all B are A |
-| Some A are B, so some B are A | Some A are B, so all A are B |
-
-## Practical example
-A man walks 3 km north, then 4 km east. The straight distance from the start is **5 km** (3-4-5 right triangle).
-
-## Important exam points
-- Start family puzzles from the speaker.
-- Mark turns on a compass drawing.
-- Accept only what must follow from the statements.
-
-## Commonly confused
-- **Clockwise**: a right turn.
-- **Only son**: there is no other son, but there may be daughters.
-
-## Quick revision
-1. Draw family trees.
-2. Draw directions.
-3. Right of north is east.
-4. All-all chains are valid.
-5. Do not use outside knowledge.
-
-## Practice questions
-**Q1 (Easy).** You face north and turn right, then right again. You now face:
-- A) North  B) South  C) East  D) West
-- **Answer: B.**
-
-**Q2 (Easy).** Your mother's brother is your:
-- A) nephew  B) paternal uncle  C) cousin  D) maternal uncle
-- **Answer: D.**
-
-**Q3 (Medium).** Pointing to a boy, Meena says, "He is the son of my father's only son." The boy is Meena's:
-- A) nephew  B) cousin  C) brother  D) son
-- **Answer: A.**
-
-**Q4 (Medium).** A walks 6 m east, then 8 m south. The shortest distance from the start is:
-- A) 48 m  B) 10 m  C) 2 m  D) 14 m
-- **Answer: B.**
-
-**Q5 (Medium).** All pens are tools. All tools are useful. Which must be true?
-- A) All pens are useful  B) All useful things are pens  C) No pen is useful  D) All tools are pens
-- **Answer: A.**
-
-**Q6 (Hard).** In the morning, a boy's shadow falls to his right. He is facing:
-- A) East  B) North  C) South  D) West
-- **Answer: C.** The shadow points west; west is on your right when you face south.
-
-## Sources
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
-    ('reasoning', 'series', 'Series and coding-decoding: exam notes', $n$## Concept explanation
-**Series** questions ask for the next term: find the rule between terms. **Coding-decoding** hides words using a fixed rule.
-
+## 5. Directions
 ```
- A B C D E F G H I J K  L  M
- 1 2 3 4 5 6 7 8 9 10 11 12 13
- N  O  P  Q  R  S  T  U  V  W  X  Y  Z
- 14 15 16 17 18 19 20 21 22 23 24 25 26
+            North
+   North-West  |  North-East
+     West ---- + ---- East
+   South-West  |  South-East
+            South
 ```
+- Facing north, **right** is east and **left** is west. Facing south, right is west.
+- In the **morning** the sun is in the east, so shadows fall to the **west**; in the evening shadows fall to the east.
+- Distance between two points: use **Pythagoras** when the moves are at right angles (3 km and 4 km → 5 km).
 
-## Important definitions
-- **Difference series**: add or subtract a pattern.
-- **Ratio series**: multiply or divide.
-- **Letter shift**: each letter moves a fixed number of places.
+**Worked example:** Walk 5 km north, turn right and walk 3 km, turn right and walk 5 km. You end **3 km east** of the start.
 
-## Important facts for the exam
-- Memory aid **EJOTY**: E=5, J=10, O=15, T=20, Y=25.
-- Opposite letters add to **27** (A-Z, B-Y, C-X).
-- Squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.
-- Cubes: 1, 8, 27, 64, 125, 216.
+## 6. Ranking and order
+- **Total = rank from top + rank from bottom − 1.**
+- Ravi is 7th from the top and 18th from the bottom: 7 + 18 − 1 = **24** students.
+- Rank from the other end = total − rank + 1. In a class of 40, 15th from the top is 26th from the bottom.
 
-## Comparisons and differences
-| Series type | Example |
+## 7. Calendar and clock
+**Calendar**
+- An ordinary year has 365 days = 52 weeks + **1 odd day**; a leap year has **2 odd days**.
+- So the same date moves **one weekday ahead** after an ordinary year and **two** after a leap year (if 29 February comes in between).
+- 1 January 2024 was a Monday; 2024 was a leap year, so 1 January 2025 was a **Wednesday**.
+- Leap year: divisible by 4; century years only if divisible by 400 (2000 yes, 1900 no).
+
+**Clock**
+- Angle between the hands = the **difference between 30 × H and 5.5 × M** degrees (take 360 minus it if it is over 180).
+- At 3:00 the angle is 90°. At 3:30: 30 × 3 = 90 and 5.5 × 30 = 165; the difference is **75°**.
+- The hands overlap 22 times in a day and are at right angles 44 times.
+
+## 8. Syllogisms and Venn diagrams
+- From "All A are B" and "All B are C" it follows that **all A are C**.
+- From "All cats are animals" and "Some animals are dogs" you **cannot** say "Some cats are dogs". Only accept what must be true.
+- **Venn diagrams**: draw one circle inside another for "all", overlapping circles for "some", separate circles for "no".
+  - Doctors, women, Indians: three overlapping circles (some doctors are women, some are Indian).
+  - Mammals, dogs, animals: dogs inside mammals inside animals.
+
+## 9. Asked in past papers
+- **64 is to 512 as 25 is to 125**: 64 = 8², 512 = 8³; 25 = 5², so 5³ = 125.
+- **Japan is to Tokyo as Nepal is to Kathmandu**. Thimphu (Bhutan) and Dhaka (Bangladesh) were the wrong options.
+
+## 10. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Add a constant | 3, 7, 11, 15 |
-| Increasing difference | 2, 3, 5, 8, 12 |
-| Multiply | 2, 6, 18, 54 |
-| Alternate series | 1, 10, 2, 20, 3, 30 |
+| **Square vs cube analogy** | 8 : 64 vs 8 : 512 |
+| **Mama vs chacha** | Mother's brother vs father's brother |
+| **Thimphu vs Kathmandu vs Dhaka** | Bhutan vs Nepal vs Bangladesh |
+| **Facing north vs south** | Right is east vs right is west |
+| **Morning vs evening shadow** | Falls west vs falls east |
+| **Ordinary vs leap year** | 1 vs 2 odd days |
+| **"Some" vs "all" in syllogisms** | Overlap vs one circle inside another |
+| **Rank total formula** | Top + bottom − 1 (not + 1) |
 
-## Practical example
-If CAT is coded DBU, each letter moved **+1**. So DOG is **EPH**.
+> **Trap:** In ranking, people forget the **− 1**. The person is counted in both ranks.
 
-## Important exam points
-- Check differences first, then ratios, squares and cubes.
-- If terms jump up and down, split into two series.
-- In coding, compare letter positions one by one.
+## 11. Memory aids
+- **"Say the link aloud"** before looking at the options.
+- **"NEWS clockwise"**: North, East, South, West going right.
+- **"Morning shadow goes West"**: sun in the east.
+- **"Top + bottom − me"**: total = top rank + bottom rank − 1.
+- **"30H minus 5.5M"** for clock angles (ignore the minus sign of the result).
 
-## Commonly confused
-- **Forward vs backward shift**: wrap round after Z.
-- **Position code vs shift code**: numbers versus letters.
+## 12. One-minute revision
+1. Analogy: name the link first; 64 : 512 :: 25 : 125.
+2. Nepal - Kathmandu, Bhutan - Thimphu, Bangladesh - Dhaka.
+3. Odd one out: find what three share.
+4. Statements: draw circles and accept only what must be true.
+5. Blood relations: draw a tree; grandfather's only son is your father.
+6. Facing north, right is east; morning shadow falls west.
+7. Ranking total = top + bottom − 1.
+8. Ordinary year moves the weekday by 1, leap year by 2.
+9. Clock angle = difference between 30H and 5.5M.
+10. Syllogisms: accept only what must be true.
 
-## Quick revision
-1. Know letter positions.
-2. Opposites add to 27.
-3. Differences, ratios, powers.
-4. Look for alternate series.
-5. Test the rule on every term.
-
-## Practice questions
-**Q1 (Easy).** Find the next term: 4, 9, 16, 25, ?
-- A) 49  B) 30  C) 36  D) 35
+## 13. Practice questions
+**Q1 (Easy).** Japan : Tokyo :: Nepal : ?
+- A) Thimphu  B) Dhaka  C) Kathmandu  D) Colombo
 - **Answer: C.**
 
-**Q2 (Easy).** If A = 1, B = 2 and so on, the sum for CAB is:
-- A) 8  B) 6  C) 312  D) 5
-- **Answer: B.** 3 + 1 + 2.
+**Q2 (Easy).** 64 : 512 :: 25 : ?
+- A) 75  B) 125  C) 625  D) 225
+- **Answer: B.** 8² : 8³ :: 5² : 5³.
 
-**Q3 (Medium).** Find the next term: 2, 5, 11, 23, ?
-- A) 47  B) 46  C) 35  D) 45
-- **Answer: A.** Double and add 1.
+**Q3 (Easy).** Find the odd one out: 9, 25, 49, 60, 81
+- A) 25  B) 49  C) 60  D) 81
+- **Answer: C.** The others are perfect squares.
 
-**Q4 (Medium).** If PEN is written as QFO, then BOOK is written as:
-- A) CQQM  B) DPPL  C) ANNJ  D) CPPL
-- **Answer: D.** Each letter moves one place forward.
+**Q4 (Medium).** Statements: All pens are tools. All tools are useful. Which conclusion follows?
+- A) All useful things are pens  B) All pens are useful  C) Some tools are not pens  D) No pen is useful
+- **Answer: B.** Pens sit inside tools, and tools sit inside useful things.
 
-**Q5 (Medium).** Find the missing letters: AZ, BY, CX, ?
-- A) DV  B) WD  C) EW  D) DW
-- **Answer: D.**
+**Q5 (Medium).** Ravi is 7th from the top and 18th from the bottom of his class. How many students are in the class?
+- A) 24  B) 25  C) 23  D) 26
+- **Answer: A.** 7 + 18 − 1 = 24.
 
-**Q6 (Hard).** Find the next term: 3, 4, 8, 17, 33, ?
-- A) 50  B) 49  C) 66  D) 58
-- **Answer: D.** The differences are squares: 1, 4, 9, 16, 25.
+**Q6 (Medium).** A man walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. Where is he from the start?
+- A) 3 km west  B) 3 km east  C) 5 km north  D) 8 km east
+- **Answer: B.**
+
+**Q7 (Medium).** A is B's brother and B is C's mother. How is A related to C?
+- A) Father  B) Paternal uncle  C) Maternal uncle  D) Brother
+- **Answer: C.**
+
+**Q8 (Hard).** 1 January 2024 was a Monday. What day was 1 January 2025?
+- A) Tuesday  B) Wednesday  C) Thursday  D) Monday
+- **Answer: B.** 2024 was a leap year, so the day moves two places.
+
+**Q9 (Hard).** What is the angle between the hands of a clock at 3:30?
+- A) 75°  B) 90°  C) 60°  D) 105°
+- **Answer: A.** 30 × 3 = 90 and 5.5 × 30 = 165; the difference is 75.
+
+**Q10 (Hard).** Pointing to a man, Neha says, "He is the son of my grandfather's only son." Who is the man?
+- A) Her father  B) Her uncle  C) Her brother  D) Her cousin
+- **Answer: C.** Her grandfather's only son is her father.
 
 ## Sources
-- Exam scope: MPESB 2026 rulebook, page 63 (general section, Class 10 level: science and maths, general knowledge, reasoning, basic computer). The topic split is this app's own.$n$),
+- MPESB 2026 rulebook: the general section includes reasoning ("logical knowledge") at Class 10 level.
+- Facts asked in the MPESB COPA papers of 2022 and 2024.
+- Worked answers in this note were checked by hand.$n$),
+    ('reasoning', 'series', 'Series and coding-decoding: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** are series: find the next number, the next letter group, or the wrong term. The 2022 and 2024 papers asked **CD, FG, IJ, LM, ?** (each pair moves three letters) and **7, 32, 157, 782, ?** (×5 − 3). Coding-decoding is part of this topic too. These are sure marks once you know the eight common patterns below and the **letter positions** by heart.
+
+## 1. Understand the topic
+A **series** is a list of numbers or letters made by **one hidden rule**. Your job is to find the rule and apply it once more. Work in this order, and stop at the first rule that fits **every** term:
+
+```
+ 1. Differences (subtract each term from the next)
+ 2. Ratios (divide each term by the one before)
+ 3. Squares, cubes or primes hidden in the terms
+ 4. Multiply-and-add rules (× n + k)
+ 5. Two series mixed together (odd places, even places)
+ 6. For letters: change letters to numbers (A = 1 ... Z = 26)
+```
+
+> **Trap:** A rule that fits only the first two or three terms is not the rule. Always **check it on the last term** before choosing an option.
+
+## 2. Number series: the eight common patterns
+| Pattern | Example | Next | Rule |
+| --- | --- | --- | --- |
+| Same difference | 3, 8, 13, 18, ? | **23** | +5 each time |
+| Growing difference | 2, 5, 10, 17, 26, ? | **37** | +3, +5, +7, +9, +11 (also n² + 1) |
+| Same ratio | 3, 6, 12, 24, ? | **48** | ×2 |
+| Multiply and add | 1, 3, 7, 15, 31, ? | **63** | ×2 + 1 |
+| Multiply and subtract | 7, 32, 157, 782, ? | **3907** | ×5 − 3 |
+| Squares and cubes | 1, 8, 27, 64, ? | **125** | 1³, 2³, 3³, 4³, 5³ |
+| Two mixed series | 2, 10, 4, 20, 6, 30, ? | **8** | Odd places 2, 4, 6, 8; even places 10, 20, 30 |
+| Changing multiplier | 1, 2, 6, 21, 88, ? | **445** | ×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, ×5 + 5 |
+
+**Worked example (asked in 2024):** 7, 32, 157, 782, ?
+- Differences are 25, 125, 625: each is ×5, so the terms grow about five times.
+- Try ×5: 7 × 5 = 35, but the next term is 32, so subtract 3.
+- Check: 32 × 5 − 3 = 157 ✓, 157 × 5 − 3 = 782 ✓.
+- Next: 782 × 5 − 3 = **3907**.
+
+## 3. Numbers to know by heart
+**Squares**
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| n² | 1 | 4 | 9 | 16 | 25 | 36 | 49 | 64 | 81 | 100 | 121 | 144 | 169 | 196 | 225 |
+
+**Cubes**
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| n³ | 1 | 8 | 27 | 64 | 125 | 216 | 343 | 512 | 729 | 1000 |
+
+**Primes up to 50**: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.
+
+**Near-square series** (common):
+| Series | Rule |
+| --- | --- |
+| 0, 3, 8, 15, 24, 35 | n² − 1 |
+| 2, 5, 10, 17, 26, 37 | n² + 1 |
+| 2, 6, 12, 20, 30, 42 | n × (n + 1) |
+| 2, 9, 28, 65, 126 | n³ + 1 |
+| 1, 1, 2, 3, 5, 8, 13 | Fibonacci: each term is the sum of the two before |
+
+## 4. Letter positions
+| A | B | C | D | E | F | G | H | I | J | K | L | M |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+
+| N | O | P | Q | R | S | T | U | V | W | X | Y | Z |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
+
+- **EJOTY** marks 5, 10, 15, 20, 25. Count from the nearest one: R is T − 2 = 18.
+- **Reverse position** = 27 − position. So A is 26th from the end and Z is 1st.
+- **Opposite pairs** (they add up to 27): A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N.
+- After Z, start again at A: Y + 3 = B.
+
+## 5. Letter series: common patterns
+| Series | Next | Rule |
+| --- | --- | --- |
+| **CD, FG, IJ, LM, ?** | **OP** | First letters C, F, I, L move +3; each pair is two letters side by side |
+| A, C, F, J, O, ? | **U** | Gaps +2, +3, +4, +5, +6 (O = 15, 15 + 6 = 21 = U) |
+| Z, X, V, T, ? | **R** | −2 each time |
+| AZ, BY, CX, DW, ? | **EV** | First letter +1, second letter −1 (opposite pairs) |
+| B, E, H, K, ? | **N** | +3 each time |
+| ACE, GIK, MOQ, ? | **SUW** | Every second letter, groups follow on |
+
+**Letter-and-number groups**
+| Series | Next | Rule |
+| --- | --- | --- |
+| 2A, 4C, 8E, 16G, ? | **32I** | Number ×2; letter +2 |
+| A1, C3, E5, G7, ? | **I9** | The number is the letter's position |
+| Z26, X24, V22, ? | **T20** | Letter −2 and its position |
+
+## 6. The wrong term (odd one out in a series)
+Find the rule from most of the terms; the one that breaks it is the answer.
+- 2, 6, 12, 20, 30, 42, **55**: the rule is n × (n + 1), so the last term should be 56.
+- 1, 4, 9, **15**, 25, 36: squares, so 15 should be 16.
+- 3, 6, 12, 24, **46**, 96: ×2, so 46 should be 48.
+
+> **Trap:** In "wrong term" questions the answer is the **wrong number shown**, not the correct value. Choose 55, not 56.
+
+## 7. Coding and decoding
+| Type | Example | Rule |
+| --- | --- | --- |
+| Letter shift | CAT → **DBU**, so DOG → **EPH** | Each letter +1 |
+| Backward shift | FISH → EHRG | Each letter −1 |
+| Reverse word | MANGO → OGNAM | Letters written backwards |
+| Opposite letters | ABC → ZYX | A-Z, B-Y, C-X pairs |
+| Letter to number | CAT → 3-1-20 | Positions in the alphabet |
+| Sum of positions | CAT = 3 + 1 + 20 = **24** | Add the positions |
+
+**Worked example:** If PEN is coded as QFO, what is INK?
+- P → Q, E → F, N → O: every letter moves +1.
+- I → J, N → O, K → L, so INK is **JOL**.
+
+> **Trap:** Check the rule on **every letter** of the given word. Some codes add +1 to the first letter, +2 to the second and so on.
+
+## 8. Speed method for the exam
+1. Write the differences under the series. If they are equal or grow by a fixed step, you are done.
+2. If the numbers grow fast (more than doubling), try **× n**, then **× n ± k**.
+3. If they go up and down, split the **odd and even places**.
+4. If nothing fits within 40 seconds, **guess and move on**: there is no negative marking, so never leave it blank.
+
+## 9. Asked in past papers
+- **CD, FG, IJ, LM, ?** → **OP**: each pair moves three letters ahead (C, F, I, L, O).
+- **7, 32, 157, 782, ?** → **3907**: each term is five times the previous one minus 3.
+
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Difference vs ratio series** | Adds a fixed step vs multiplies |
+| **n² + 1 vs n(n + 1)** | 2, 5, 10, 17 vs 2, 6, 12, 20 |
+| **Position vs reverse position** | A = 1 from the start vs A = 26 from the end |
+| **Next term vs wrong term** | Give the new term vs give the term that breaks the rule |
+| **Mixed series vs one series** | Two rules on odd and even places vs one rule |
+| **×2 + 1 vs ×2 − 1** | 1, 3, 7, 15 vs 2, 3, 5, 9 |
+
+## 11. Memory aids
+- **EJOTY** = 5, 10, 15, 20, 25.
+- **Opposites add to 27**: if you know A-Z, every pair follows.
+- **"Differences first, ratios second, split third"**.
+- Learn squares to 15 and cubes to 10; they appear in almost every paper.
+
+## 12. One-minute revision
+1. Try differences, then ratios, then squares and cubes, then × n ± k, then split series.
+2. Check the rule on the last term before answering.
+3. Letter positions: EJOTY = 5, 10, 15, 20, 25.
+4. Reverse position = 27 − position; opposite pairs add to 27.
+5. CD, FG, IJ, LM → OP (+3).
+6. 7, 32, 157, 782 → 3907 (×5 − 3).
+7. 1, 3, 7, 15, 31 → 63 (×2 + 1).
+8. 2, 6, 12, 20, 30 → 42 (n × (n + 1)).
+9. In "wrong term", choose the wrong number shown.
+10. Coding: check the shift on every letter; CAT → DBU means DOG → EPH.
+
+## 13. Practice questions
+**Q1 (Easy).** 3, 8, 13, 18, ?
+- A) 21  B) 22  C) 23  D) 24
+- **Answer: C.** +5 each time.
+
+**Q2 (Easy).** CD, FG, IJ, LM, ?
+- A) NO  B) OP  C) PQ  D) MN
+- **Answer: B.** The first letters move +3: C, F, I, L, O.
+
+**Q3 (Easy).** 1, 4, 9, 16, 25, ?
+- A) 30  B) 34  C) 36  D) 49
+- **Answer: C.** Squares of 1 to 6.
+
+**Q4 (Medium).** 7, 32, 157, 782, ?
+- A) 3907  B) 3910  C) 3125  D) 3902
+- **Answer: A.** ×5 − 3: 782 × 5 = 3910, minus 3 = 3907.
+
+**Q5 (Medium).** 2, 5, 10, 17, 26, ?
+- A) 35  B) 36  C) 37  D) 39
+- **Answer: C.** Differences 3, 5, 7, 9, 11.
+
+**Q6 (Medium).** A, C, F, J, O, ?
+- A) T  B) U  C) V  D) S
+- **Answer: B.** Gaps +2, +3, +4, +5, +6: O (15) + 6 = 21 = U.
+
+**Q7 (Medium).** 1, 3, 7, 15, 31, ?
+- A) 47  B) 62  C) 63  D) 64
+- **Answer: C.** ×2 + 1.
+
+**Q8 (Medium).** Find the wrong term: 2, 6, 12, 20, 30, 42, 55
+- A) 12  B) 30  C) 42  D) 55
+- **Answer: D.** The rule is n × (n + 1); the last term should be 56.
+
+**Q9 (Hard).** 2, 10, 4, 20, 6, 30, ?
+- A) 8  B) 40  C) 36  D) 12
+- **Answer: A.** Odd places go 2, 4, 6, 8.
+
+**Q10 (Hard).** 1, 2, 6, 21, 88, ?
+- A) 440  B) 445  C) 450  D) 352
+- **Answer: B.** ×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, then 88 × 5 + 5 = 445.
+
+## Sources
+- MPESB 2026 rulebook: the general section includes reasoning ("logical knowledge") at Class 10 level.
+- Facts asked in the MPESB COPA papers of 2022 and 2024.
+- Worked rules in this note were checked by hand on every term.$n$),
     ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$## Concept explanation
 Advanced spreadsheet tools **look up**, **summarise**, **check** and **test** data without retyping it.
 
