@@ -177,6 +177,8 @@ export async function startAttempt(formData: FormData) {
   const mode = String(formData.get('mode'));
   const count = Number(formData.get('count') ?? 25);
   const negative = formData.get('negative') === 'on';
+  // Sent only when ticked, so an unticked test is started exactly as before.
+  const unattempted = formData.get('unattempted') === 'on';
 
   const supabase = createClient();
   const { data, error } = await supabase.rpc('start_attempt', {
@@ -186,6 +188,7 @@ export async function startAttempt(formData: FormData) {
     p_mode: mode,
     p_count: count,
     p_negative: negative,
+    ...(unattempted ? { p_unattempted: true } : {}),
   });
   if (error || !data) {
     redirect(`/practice/${subjectId}?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);

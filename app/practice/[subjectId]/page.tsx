@@ -91,6 +91,9 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
 
             <div className="actions">
               <label className="check">
+                <input type="checkbox" name="unattempted" /> Only questions I have not attempted
+              </label>
+              <label className="check">
                 <input type="checkbox" name="negative" /> Negative marking (the real exam has none)
               </label>
               <SubmitButton pendingText="Starting…">Start test</SubmitButton>
