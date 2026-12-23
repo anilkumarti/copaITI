@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { startMistakesAttempt, startTopicQuiz } from '@/app/actions';
+import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
-import { shareKey, topicShares } from '@/lib/examWeights';
+import { shareKey, TOPIC_MARKS, topicShares } from '@/lib/examWeights';
+import { forecast, type ForecastRow } from '@/lib/forecast';
 import { formatDate } from '@/lib/format';
 import { asLang, biText } from '@/lib/lang';
 import { getTopics } from '@/lib/overview';
-import { analyse, asRange, improvementPrompt, RANGES, type PerfData, type Priority, type Status, type TestRow } from '@/lib/performance';
+import { analyse, asRange, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import AiPlan from './AiPlan';
 import { Columns, Meter, SplitBar, TrendChart } from './charts';
 import CopyPrompts from './CopyPrompts';
 import '../performance.css';
@@ -28,9 +32,9 @@ function testName(r: TestRow): string {
 
 export default async function PerformancePage(props: { params: Promise<{ subject: string }>; searchParams: Promise<{ range?: string }> }) {
   const [{ subject: slug }, { range: rangeParam }] = await Promise.all([props.params, props.searchParams]);
-  await requireUser();
-  const [{ data: raw, error }, allTopics, profile] = await Promise.all([
-    createClient().rpc('subject_performance', { p_subject: slug }), getTopics(), getProfile(),
+  const user = await requireUser();
+  const [{ data: raw, error }, allTopics, profile, { data: evidence }] = await Promise.all([
+    createClient().rpc('subject_performance', { p_subject: slug }), getTopics(), getProfile(), createClient().rpc('forecast_data'),
   ]);
   if (error) throw new Error('Could not load your performance.');
   const data = raw as PerfData | null;
@@ -45,7 +49,20 @@ export default async function PerformancePage(props: { params: Promise<{ subject
 
   const r = analyse(data, { range, weights });
   const all = range === 'all' ? r : analyse(data, { range: 'all', weights });
-  const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full'), weak: improvementPrompt(data, all, 'weak') } : null;
+  // Expected exam marks from this subject: the Score forecast's method (first answers, recent ones counting more), this subject only.
+  type Evidence = Pick<ForecastRow, 'n' | 'c' | 'w' | 'wc'> & { topic_id: string };
+  const ev = new Map(((evidence ?? []) as Evidence[]).map((e) => [e.topic_id, e]));
+  const subjectMarks = TOPIC_MARKS[data.subject.slug];
+  const fc = subjectMarks ? forecast(data.topics.map((t) => ({
+    topic_id: t.id, topic_slug: t.slug, name_en: t.name_en, subject_id: data.subject.id, subject_slug: data.subject.slug, subject_en: data.subject.name_en,
+    n: 0, c: 0, w: 0, wc: 0, ...ev.get(t.id),
+  })), { [data.subject.slug]: subjectMarks }, []) : null;
+  const line = fc?.subjects[0];
+  const expected = line && line.max >= 0.5 && fc.answered > 0 ? { got: Math.round(line.expected * 10) / 10, max: Math.round(line.max * 10) / 10 } : null;
+
+  const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full', { expected }), weak: improvementPrompt(data, all, 'weak', { expected }) } : null;
+  const lists = questionLists(data);
+  const topicName = (i: number) => (data.topics[i] ? biText(data.topics[i].name_en, data.topics[i].name_hi, language) : 'Other');
   const practiceHref = `/practice/${data.subject.id}`;
 
   return (
@@ -74,6 +91,8 @@ export default async function PerformancePage(props: { params: Promise<{ subject
           {prompts && (
             <section className="card pf-ai-card" aria-labelledby="pf-ai">
               <div className="card-head"><h2 id="pf-ai">Personal AI improvement plan</h2><span className="hint">From your whole history, not just this period</span></div>
+              <AiPlan slug={data.subject.slug} subject={data.subject.name_en} expected={expected} guest={!!user.guest} />
+              <div className="pf-or"><span>or use ChatGPT, Claude or Gemini for full notes and new MCQs</span></div>
               <CopyPrompts full={prompts.full} weak={prompts.weak} subject={data.subject.name_en} />
             </section>
           )}
@@ -84,6 +103,18 @@ export default async function PerformancePage(props: { params: Promise<{ subject
             <>
               <section aria-labelledby="pf-overall">
                 <h2 id="pf-overall" className="block-title">Overall</h2>
+                {expected && (
+                  <div className="card pf-expected">
+                    <div>
+                      <div className="pf-exp-label">Expected in the exam</div>
+                      <div className="pf-exp-value">≈{expected.got} <small>of ≈{expected.max} marks</small></div>
+                    </div>
+                    <div className="pf-exp-side">
+                      <Meter value={(100 * expected.got) / expected.max} />
+                      <small className="muted">{data.subject.name_en} is about {expected.max} of the 100 exam questions (estimate). This is what you would score on them at your current level, worked out the same way as the Score forecast on Home.</small>
+                    </div>
+                  </div>
+                )}
                 <div className="grid pf-grid">
                   <Stat label="Accuracy" value={r.accuracy === null ? '–' : `${r.accuracy}%`} sub="Right ÷ answered. Skips not counted." meter={r.accuracy} />
                   <Stat label="Score" value={r.scorePct === null ? '–' : `${r.scorePct}%`} sub="Marks ÷ marks available, negative marking included" meter={r.scorePct} />
@@ -120,6 +151,12 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                             <span className={`pf-pri ${w.priority}`}>{PRIORITY[w.priority]}</span>
                           </div>
                           <small>{w.reasons.join(' · ')}</small>
+                          <div className="pf-fix">
+                            <form action={startTopicQuiz}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn secondary" pendingText="Starting…">Quiz this topic</SubmitButton></form>
+                            {(w.topic.fix ?? 0) > 0 && (
+                              <form action={startMistakesAttempt}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn light" pendingText="Starting…">Fix {w.topic.fix} {w.topic.fix === 1 ? 'mistake' : 'mistakes'}</SubmitButton></form>
+                            )}
+                          </div>
                         </li>
                       ))}
                     </ol>
@@ -136,6 +173,14 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                   )}
                 </section>
               </div>
+
+              <section className="card" aria-labelledby="pf-fixq">
+                <div className="card-head"><h2 id="pf-fixq">Questions to fix</h2><span className="hint">All time · each question in one list</span></div>
+                {all.answers.rated === 0 && <p className="muted pf-small" style={{ marginTop: 0 }}>Tip: tap Sure, Unsure or Guessed while answering. Then this page can show the answers you were sure of but got wrong, and your lucky guesses.</p>}
+                <QuestionGroup title="Sure, but wrong" note="You were confident and still wrong. These are misunderstandings: fix them first." list={lists.sureWrong} topicName={topicName} tone="bad" open />
+                <QuestionGroup title="Questions you keep missing" note="Wrong two or more times." list={lists.keepMissing} topicName={topicName} tone="mid" open={lists.sureWrong.length === 0} />
+                <QuestionGroup title="Lucky guesses" note="You guessed and got them right, so you may not really know them." list={lists.lucky} topicName={topicName} tone="" />
+              </section>
 
               <section className="card" aria-labelledby="pf-trend">
                 <div className="card-head"><h2 id="pf-trend">Accuracy and score by test</h2><span className="hint">{r.trend.length < r.tests ? `Last ${r.trend.length} tests` : 'Oldest to newest'} · tap a point to open the test</span></div>
@@ -202,6 +247,48 @@ export default async function PerformancePage(props: { params: Promise<{ subject
         </>
       )}
     </div>
+  );
+}
+
+function QuestionGroup({ title, note, list, topicName, tone, open = false }: { title: string; note: string; list: PerfMistake[]; topicName: (i: number) => string; tone: string; open?: boolean }) {
+  return (
+    <details className={`pf-qgroup ${tone}`} open={open && list.length > 0}>
+      <summary><b>{title}</b> <span className="pf-count">{list.length}</span></summary>
+      {list.length === 0 ? <p className="muted pf-small">None. Well done.</p> : (
+        <>
+          <p className="muted pf-small">{note}</p>
+          <ol className="pf-qs">
+            {list.slice(0, 12).map((m) => <QuestionItem key={m.q} m={m} topic={topicName(m.t)} />)}
+          </ol>
+          {list.length > 12 && (
+            <details className="pf-qmore">
+              <summary>Show {list.length - 12} more</summary>
+              <ol className="pf-qs" start={13}>{list.slice(12).map((m) => <QuestionItem key={m.q} m={m} topic={topicName(m.t)} />)}</ol>
+            </details>
+          )}
+        </>
+      )}
+    </details>
+  );
+}
+
+function QuestionItem({ m, topic }: { m: PerfMistake; topic: string }) {
+  const right = optionText(m, m.correct);
+  const mine = optionText(m, m.chosen);
+  const facts = [
+    m.wrong ? `wrong ${m.wrong} of ${m.seen} ${m.seen === 1 ? 'time' : 'times'}` : '',
+    m.sure_wrong ? `sure but wrong ${m.sure_wrong}×` : '',
+    m.lucky ? 'guessed right' : '',
+    m.latest_ok ? 'right last time' : m.wrong ? 'still wrong last time' : '',
+  ].filter(Boolean).join(' · ');
+  return (
+    <li>
+      <small className="muted">{topic}{facts ? ` · ${facts}` : ''}</small>
+      <p className="pf-q">{m.stem}</p>
+      {mine && m.wrong > 0 && <p className="pf-x">✗ Your answer: {mine}</p>}
+      <p className="pf-ok">✓ Correct: {right}</p>
+      {m.explanation && <p className="pf-why">{m.explanation}</p>}
+    </li>
   );
 }
 

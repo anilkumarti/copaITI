@@ -22,8 +22,9 @@ async function take(u, subject, plan, negative = false) {
   for (const [i, { v }] of qs.entries()) {
     const p = plan[i];
     if (!p) continue;
-    const key = p === 'right' ? await keyOf(v) : 'Z';
-    await t.as(u, `insert into attempt_answers (attempt_id, question_version_id, user_id, selected_key, confidence) values ($1, $2, $3, $4, $5)`, [id, v, u.id, key, p === 'guess-wrong' ? 'guessed' : null]);
+    const key = p === 'right' || p === 'guess-right' ? await keyOf(v) : 'Z';
+    const conf = p.startsWith('guess') ? 'guessed' : p === 'sure-wrong' ? 'sure' : null;
+    await t.as(u, `insert into attempt_answers (attempt_id, question_version_id, user_id, selected_key, confidence) values ($1, $2, $3, $4, $5)`, [id, v, u.id, key, conf]);
   }
   await t.as(u, `select submit_attempt($1)`, [id]);
   return id;
@@ -50,4 +51,21 @@ test('subject_performance returns only this student, only this subject, with rea
   const empty = await perf(other, 'computer-hardware');
   assert.deepEqual([empty.tests, empty.answers, empty.mistakes], [[], [], []], "another student sees none of it");
   assert.equal(await perf(student, 'no-such-subject'), null);
+});
+
+test('subject_performance counts sure-but-wrong answers and lucky guesses (migration 0061)', async () => {
+  const u = await t.user('third');
+  await take(u, hw, ['sure-wrong', 'guess-right', 'right', 'wrong']);
+  const d = await perf(u, 'computer-hardware');
+  assert.equal(d.mistakes.length, 3, 'two wrong answers and one lucky guess');
+  assert.equal(d.mistakes.filter((m) => m.sure_wrong === 1).length, 1);
+  assert.equal(d.mistakes.filter((m) => m.lucky === 1).length, 1);
+  assert.equal(d.mistakes.find((m) => m.lucky === 1).chosen, null, 'a lucky guess has no wrong answer');
+});
+
+test('each topic says how many mistakes are waiting in the revision queue', async () => {
+  const d = await perf(student, 'computer-hardware');
+  const queued = (await t.as(student, `select count(*)::int as n from mistake_questions() m where m.subject_id = $1`, [hw.id]))[0].n;
+  assert.equal(d.topics.reduce((s, x) => s + x.fix, 0), queued);
+  assert.ok(queued > 0, 'the wrong answers went into the revision queue');
 });

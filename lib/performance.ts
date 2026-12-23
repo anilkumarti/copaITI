@@ -8,7 +8,7 @@
 // Overall question counts count each question once, by its latest answer, so a question seen in three tests is not counted three times.
 // Score, marks and the test list use every test as it was taken.
 
-export type PerfTopic = { id: string; slug: string; name_en: string; name_hi: string | null };
+export type PerfTopic = { id: string; slug: string; name_en: string; name_hi: string | null; fix?: number }; // fix: mistakes waiting in the revision queue
 export type PerfTest = {
   id: string; at: string; track: string; mode: string; purpose: string | null; daily_day: string | null; batch: number | null;
   negative: boolean; sec: number | null; paper: string | null; topic: string | null; subject: string | null; all_q: number;
@@ -17,6 +17,7 @@ export type PerfTest = {
 export type PerfAnswer = [number, number, number, number, 0 | 1 | 2, 0 | 1 | 2 | 3, number, number, number];
 export type PerfMistake = {
   q: number; t: number; wrong: number; seen: number; guessed: number; last_wrong: string | null;
+  sure_wrong?: number; lucky?: number; // wrong answers marked "sure"; guesses that were right (migration 0061)
   stem: string; options: { key: string; en: string }[]; correct: string; explanation: string | null; chosen: string | null; latest_ok: boolean;
 };
 export type PerfData = {
@@ -42,6 +43,7 @@ export type TopicRow = {
   topic: PerfTopic; weight: number; unique: number; correct: number; wrong: number; skipped: number; answers: number;
   accuracy: number | null; tests: number; trend: number | null; status: Status;
   repeated: number; guessRate: number | null; rated: number; hard: { answered: number; correct: number };
+  sureWrong: number; // wrong answers the student marked "sure"
 };
 export type Weak = { topic: PerfTopic; accuracy: number | null; priority: Priority; points: number; reasons: string[] };
 export type Strong = { topic: PerfTopic; accuracy: number; reasons: string[] };
@@ -51,7 +53,7 @@ export type Report = {
   range: Range;
   tests: number;
   unique: { questions: number; correct: number; wrong: number; skipped: number };
-  answers: { shown: number; answered: number; correct: number; wrong: number; skipped: number; guessed: number; rated: number };
+  answers: { shown: number; answered: number; correct: number; wrong: number; skipped: number; guessed: number; rated: number; sureWrong: number; lucky: number };
   accuracy: number | null; // %, unique questions by latest answer
   scorePct: number | null; // %, all tests as marked
   marks: number; maxMarks: number;
@@ -117,10 +119,12 @@ export function analyse(data: PerfData, opts: { range: Range; now?: number; weig
   const unique = { questions: latest.size, correct: 0, wrong: 0, skipped: 0 };
   for (const v of latest.values()) { if (v.state === 2) unique.correct++; else if (v.state === 1) unique.wrong++; else unique.skipped++; }
 
-  const totals = { shown: answers.length, answered: 0, correct: 0, wrong: 0, skipped: 0, guessed: 0, rated: 0 };
+  const totals = { shown: answers.length, answered: 0, correct: 0, wrong: 0, skipped: 0, guessed: 0, rated: 0, sureWrong: 0, lucky: 0 };
   for (const a of answers) {
     if (a[4] === 2) { totals.correct++; totals.answered++; } else if (a[4] === 1) { totals.wrong++; totals.answered++; } else totals.skipped++;
     if (a[5] > 0 && a[4] !== 0) { totals.rated++; if (a[5] === 3) totals.guessed++; }
+    if (a[5] === 1 && a[4] === 1) totals.sureWrong++;
+    if (a[5] === 3 && a[4] === 2) totals.lucky++;
   }
   const marks = round2(tests.reduce((s, r) => s + r.marks, 0));
   const maxMarks = round2(tests.reduce((s, r) => s + r.max, 0));
@@ -191,6 +195,7 @@ export function analyse(data: PerfData, opts: { range: Range; now?: number; weig
       repeated: [...qs.keys()].filter((q) => (wrongTimes.get(q) ?? 0) >= 2).length,
       guessRate: rated.length >= 4 ? pct(rated.filter((a) => a[5] === 3).length, rated.length) : null, rated: rated.length,
       hard: { answered: hard.length, correct: hard.filter((a) => a[4] === 2).length },
+      sureWrong: answeredList.filter((a) => a[5] === 1 && a[4] === 1).length,
     };
   });
 
@@ -202,6 +207,7 @@ export function analyse(data: PerfData, opts: { range: Range; now?: number; weig
     const tried = r.correct + r.wrong;
     if (r.accuracy !== null && tried >= MIN_TOPIC && r.accuracy < 75) { reasons.push(`${r.accuracy}% accuracy over ${tried} ${tried === 1 ? 'question' : 'questions'}`); points += 80 - r.accuracy; }
     if (r.repeated > 0) { reasons.push(`${r.repeated} ${r.repeated === 1 ? 'question' : 'questions'} got wrong more than once`); points += 4 * Math.min(r.repeated, 5); }
+    if (r.sureWrong > 0) { reasons.push(`${r.sureWrong} wrong ${r.sureWrong === 1 ? 'answer' : 'answers'} you were sure of`); points += 4 * Math.min(r.sureWrong, 4); }
     if (r.guessRate !== null && r.guessRate >= 25) { reasons.push(`marked ${r.guessRate}% of answers as guesses`); points += 10; }
     if (r.trend !== null && r.trend <= -10) { reasons.push(`accuracy down ${-r.trend} points in recent answers`); points += 10; }
     if (r.weight >= 1 && tried < 10) {
@@ -241,6 +247,23 @@ export function analyse(data: PerfData, opts: { range: Range; now?: number; weig
   };
 }
 
+// ---- Question lists ------------------------------------------------------------------------------
+
+export type QuestionLists = { sureWrong: PerfMistake[]; keepMissing: PerfMistake[]; lucky: PerfMistake[]; otherWrong: PerfMistake[] };
+
+/** The questions behind the student's mistakes, each in one list only, the most telling list first. All time. */
+export function questionLists(data: PerfData): QuestionLists {
+  const used = new Set<number>();
+  const take = (keep: (m: PerfMistake) => boolean) => data.mistakes.filter((m) => !used.has(m.q) && keep(m)).map((m) => { used.add(m.q); return m; });
+  const sureWrong = take((m) => (m.sure_wrong ?? 0) > 0).sort((a, b) => (b.sure_wrong ?? 0) - (a.sure_wrong ?? 0) || b.wrong - a.wrong);
+  const keepMissing = take((m) => m.wrong >= 2);
+  const lucky = take((m) => (m.lucky ?? 0) > 0);
+  const otherWrong = take((m) => m.wrong > 0);
+  return { sureWrong, keepMissing, lucky, otherWrong };
+}
+
+export const optionText = (m: PerfMistake, key: string | null) => (key ? (m.options ?? []).find((o) => o.key === key)?.en ?? key : null);
+
 // ---- AI improvement prompts ---------------------------------------------------------------------
 
 const INSTRUCTIONS = (subject: string) => `You are an expert instructor preparing students for the MP ITI Training Officer (COPA) 2027 examination.
@@ -260,64 +283,102 @@ Do not waste time explaining concepts I have already mastered unless they are ne
 Focus on improving my actual examination performance rather than providing generic notes.`;
 
 const STATUS_TEXT: Record<Status, string> = { strong: 'Strong', average: 'Average', weak: 'Weak', new: 'Too few answers' };
+const qs = (n: number) => `${n} ${n === 1 ? 'question' : 'questions'}`;
+const times = (n: number) => `${n} ${n === 1 ? 'time' : 'times'}`;
 
 function questionBlock(m: PerfMistake, topic: string, n: number): string {
   const opts = (m.options ?? []).map((o) => `   ${o.key}) ${o.en}`).join('\n');
-  const chosen = m.chosen ? (m.options ?? []).find((o) => o.key === m.chosen)?.en ?? m.chosen : null;
-  const right = (m.options ?? []).find((o) => o.key === m.correct)?.en ?? m.correct;
+  const chosen = optionText(m, m.chosen);
   const facts = [
-    `wrong ${m.wrong} of ${m.seen} ${m.seen === 1 ? 'time' : 'times'}`,
-    m.guessed ? `guessed ${m.guessed} ${m.guessed === 1 ? 'time' : 'times'}` : '',
+    m.wrong ? `wrong ${m.wrong} of ${times(m.seen)}` : `answered ${times(m.seen)}`,
+    m.sure_wrong ? `marked "sure" but wrong ${times(m.sure_wrong)}` : '',
+    m.lucky ? `guessed right ${times(m.lucky)} without knowing` : m.guessed ? `guessed ${times(m.guessed)}` : '',
     m.latest_ok ? 'right on my latest try' : 'still wrong on my latest try',
   ].filter(Boolean).join('; ');
-  return `${n}. [${topic}] ${m.stem}\n${opts}\n   My answer: ${chosen ? `${m.chosen}) ${chosen}` : 'guessed right but unsure'} · Correct: ${m.correct}) ${right} · ${facts}${m.explanation ? `\n   Explanation given: ${m.explanation}` : ''}`;
+  return `${n}. [${topic}] ${m.stem}\n${opts}\n   My wrong answer: ${chosen ? `${m.chosen}) ${chosen}` : 'none (I guessed it right)'} · Correct: ${m.correct}) ${optionText(m, m.correct)} · ${facts}${m.explanation ? `\n   Explanation in the app: ${m.explanation}` : ''}`;
 }
 
-export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'weak'): string {
+export type PromptExtra = { expected?: { got: number; max: number } | null };
+
+export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'weak', extra: PromptExtra = {}): string {
   const name = data.subject.name_en;
   const topicName = (i: number) => data.topics[i]?.name_en ?? 'Other';
-  const lines: string[] = [INSTRUCTIONS(name), ''];
-  const weakIds = new Set(all.weak.map((w) => w.topic.id));
-  const weakIdx = new Set(data.topics.map((t, i) => (weakIds.has(t.id) ? i : -1)).filter((i) => i >= 0));
+  const weight = (i: number) => all.topics[i]?.weight ?? 0;
+  const examQs = all.topics.reduce((s, t) => s + t.weight, 0);
+  const weakIdx = new Set(all.weak.map((w) => data.topics.findIndex((t) => t.id === w.topic.id)));
+  const full = kind === 'full';
+  const L: string[] = [INSTRUCTIONS(name), ''];
 
-  if (kind === 'weak') {
-    lines.push(`Focus ONLY on my weakest ${name} topics and the questions I keep getting wrong. Keep it short and practical.`, '');
+  if (!full) L.push(`This time focus ONLY on my weakest ${name} topics, the misconceptions and the questions I keep getting wrong. Keep it short and practical.`, '');
+
+  L.push('=== THE EXAM ===');
+  L.push('MP ESB ITI Training Officer, COPA trade: 100 multiple-choice questions in 2 hours (75 trade + 25 general), 1 mark each, no negative marking. Questions come in Hindi and English.');
+  if (examQs >= 1) L.push(`${name} is expected to carry about ${Math.round(examQs)} of the 100 questions (estimate from past MPESB papers).`);
+  L.push('');
+
+  L.push('=== HOW TO READ MY DATA ===');
+  L.push('- Accuracy = right ÷ answered. Each different question is counted once, by my latest answer.');
+  L.push('- "Marked sure but wrong" = I was confident and still wrong. These are real misconceptions: treat them as the top priority.');
+  L.push('- "Guessed right" = a lucky guess. I do not really know these, so teach them as if I got them wrong.');
+  L.push('- "Exam Qs" = how many of the 100 exam questions are expected from that topic.');
+  L.push('');
+
+  L.push(`=== MY ${name.toUpperCase()} PERFORMANCE (all time, real data from my tests) ===`);
+  L.push(`Tests with ${name} questions: ${all.tests}`);
+  L.push(`Different questions attempted: ${all.unique.questions} (right ${all.unique.correct}, wrong ${all.unique.wrong}, skipped ${all.unique.skipped})`);
+  L.push(`Accuracy: ${all.accuracy ?? '-'}% · Score with each test's marking: ${all.scorePct ?? '-'}% (${all.marks} of ${all.maxMarks} marks) · Skipped ${all.answers.skipped} of ${all.answers.shown} questions shown`);
+  if (extra.expected) L.push(`Expected marks from ${name} in the real exam at my current level: about ${extra.expected.got} of ${extra.expected.max}.`);
+  if (all.answers.rated > 0) L.push(`Confidence: ${all.answers.sureWrong} wrong answers I was sure of; ${all.answers.guessed} of ${all.answers.rated} rated answers were guesses (${all.answers.lucky} of them happened to be right).`);
+  if (all.improvement) L.push(`Recent trend: ${all.improvement.now}% accuracy in my last 5 tests vs ${all.improvement.before}% in the 5 before (${all.improvement.delta >= 0 ? '+' : ''}${all.improvement.delta} points).`);
+  const lv = all.levels.filter((l) => l.answered > 0).map((l) => `${l.name} ${l.accuracy}% (${l.answered} answers)`);
+  if (lv.length) L.push(`By difficulty: ${lv.join(', ')}`);
+  L.push('');
+
+  if (full) {
+    L.push('=== TOPIC BY TOPIC (syllabus topics) ===');
+    all.topics.forEach((r, i) => {
+      const w = weight(i) >= 0.5 ? ` · ≈${Math.round(weight(i))} exam Qs` : '';
+      if (r.unique === 0) { L.push(`- ${r.topic.name_en}: not practised yet${w}`); return; }
+      L.push(`- ${r.topic.name_en}${w}: ${r.accuracy ?? '-'}% accuracy (${r.correct} right, ${r.wrong} wrong, ${r.skipped} skipped, ${r.tests} tests), ${STATUS_TEXT[r.status]}${r.trend !== null ? `, trend ${r.trend >= 0 ? '+' : ''}${r.trend} points` : ''}${r.sureWrong ? `, ${r.sureWrong} sure-but-wrong` : ''}${r.guessRate !== null ? `, ${r.guessRate}% guessed` : ''}`);
+    });
+    L.push('');
   }
-  lines.push(`=== MY ${name.toUpperCase()} PERFORMANCE (all time, real data from my tests) ===`);
-  lines.push(`Tests with ${name} questions: ${all.tests}`);
-  lines.push(`Different questions attempted: ${all.unique.questions} (right ${all.unique.correct}, wrong ${all.unique.wrong}, skipped ${all.unique.skipped}; each counted once by my latest answer)`);
-  lines.push(`Accuracy: ${all.accuracy ?? '-'}% · Score with each test's marking: ${all.scorePct ?? '-'}% (${all.marks} of ${all.maxMarks} marks) · Skipped: ${all.answers.skipped} of ${all.answers.shown} questions shown`);
-  if (all.answers.rated > 0) lines.push(`I marked ${all.answers.guessed} of ${all.answers.rated} rated answers as guesses.`);
-  if (all.improvement) lines.push(`Recent trend: ${all.improvement.now}% accuracy in my last 5 tests vs ${all.improvement.before}% in the 5 before (${all.improvement.delta >= 0 ? '+' : ''}${all.improvement.delta} points).`);
-  const lv = all.levels.filter((l) => l.answered > 0).map((l) => `${l.name} ${l.accuracy}% (${l.answered})`);
-  if (lv.length) lines.push(`By difficulty: ${lv.join(', ')}`);
-  lines.push('');
 
-  if (kind === 'full') {
-    lines.push('=== TOPIC-WISE (syllabus topics, different questions by latest answer) ===');
-    for (const r of all.topics) {
-      if (r.unique === 0) { lines.push(`- ${r.topic.name_en}: not practised yet${r.weight >= 1 ? ` (about ${Math.round(r.weight)} exam questions)` : ''}`); continue; }
-      lines.push(`- ${r.topic.name_en}: ${r.accuracy ?? '-'}% accuracy, ${r.correct} right / ${r.wrong} wrong / ${r.skipped} skipped, ${r.tests} tests, ${STATUS_TEXT[r.status]}${r.trend !== null ? `, trend ${r.trend >= 0 ? '+' : ''}${r.trend} points` : ''}${r.guessRate !== null ? `, ${r.guessRate}% guessed` : ''}`);
-    }
-    lines.push('');
+  L.push('=== WEAKEST TOPICS (highest priority first) ===');
+  if (!all.weak.length) L.push('None stands out yet.');
+  all.weak.slice(0, full ? 10 : 6).forEach((w, i) => L.push(`${i + 1}. ${w.topic.name_en} (${w.priority} priority): ${w.reasons.join('; ')}`));
+  L.push('');
+
+  if (full) {
+    L.push('=== STRONGEST TOPICS (already mastered: do not re-teach) ===');
+    L.push(all.strong.length ? all.strong.map((s) => `- ${s.topic.name_en}: ${s.reasons.join('; ')}`).join('\n') : 'None yet.');
+    L.push('');
   }
 
-  lines.push('=== WEAKEST TOPICS (highest priority first) ===');
-  if (!all.weak.length) lines.push('None stands out yet.');
-  all.weak.slice(0, kind === 'weak' ? 6 : 10).forEach((w, i) => lines.push(`${i + 1}. ${w.topic.name_en} (${w.priority} priority): ${w.reasons.join('; ')}`));
-  lines.push('');
-
-  if (kind === 'full') {
-    lines.push('=== STRONGEST TOPICS (already mastered, do not re-teach) ===');
-    lines.push(all.strong.length ? all.strong.map((s) => `- ${s.topic.name_en}: ${s.reasons.join('; ')}`).join('\n') : 'None yet.');
-    lines.push('');
+  const lists = questionLists(data);
+  const focus = (m: PerfMistake) => full || weakIdx.has(m.t) || (m.sure_wrong ?? 0) > 0 || m.wrong >= 2;
+  const sections: [string, PerfMistake[], number][] = [
+    ['CONFIDENT BUT WRONG (my misconceptions)', lists.sureWrong.filter(focus), full ? 15 : 8],
+    ['QUESTIONS I KEEP GETTING WRONG', lists.keepMissing.filter(focus), full ? 15 : 8],
+    ['LUCKY GUESSES (right, but I did not know)', lists.lucky.filter(focus), full ? 10 : 4],
+    ...(full ? [['OTHER QUESTIONS I GOT WRONG', lists.otherWrong, 15] as [string, PerfMistake[], number]] : []),
+  ];
+  let n = 0;
+  for (const [title, list, max] of sections) {
+    if (!list.length) continue;
+    const shown = list.slice(0, max);
+    L.push(`=== ${title}: ${shown.length}${list.length > shown.length ? ` of ${list.length}` : ''} ===`);
+    for (const m of shown) L.push(questionBlock(m, topicName(m.t), ++n));
+    L.push('');
   }
+  if (n === 0) L.push('(No wrong or guessed questions recorded yet.)', '');
 
-  const mistakes = data.mistakes.filter((m) => kind === 'full' || weakIdx.has(m.t) || m.wrong >= 2);
-  const list = mistakes.slice(0, kind === 'weak' ? 20 : 40);
-  lines.push(`=== QUESTIONS I GOT WRONG OR GUESSED (${list.length}${mistakes.length > list.length ? ` of ${mistakes.length}` : ''}, most-missed first) ===`);
-  if (!list.length) lines.push('None.');
-  list.forEach((m, i) => lines.push(questionBlock(m, topicName(m.t), i + 1)));
-  lines.push('', `Use these real mistakes to find the concepts I am confusing, then teach me and test me on exactly those.`);
-  return lines.join('\n');
+  L.push('=== WHAT I WANT FROM YOU, IN THIS ORDER ===');
+  L.push('1. Diagnosis: the 5 most important misconceptions behind my wrong answers (start with the "confident but wrong" ones). For each: what I seem to believe, what is actually true, and why the two get confused.');
+  if (full) L.push('2. Priority plan: my weak topics in the order to study them, with the exam questions at stake and the reason.');
+  L.push(`${full ? 3 : 2}. Revision notes for each weak topic, following points 1 to 8 above. Short sentences, comparison tables for look-alike items, and the Hindi term in brackets for key words.`);
+  L.push(`${full ? 4 : 3}. ${full ? 20 : 10} new exam-style MCQs on my weak areas and misconceptions: 4 options each, mixed difficulty, with tricky look-alike options. Put all answers with one-line explanations together at the very end, so I can test myself first.`);
+  L.push(`${full ? 5 : 4}. A ${full ? 7 : 3}-day revision plan, about 45 minutes a day, ending with a short mixed test.`);
+  L.push('Use only facts that are correct for the COPA syllabus (for example 1 KB = 1024 bytes). If an answer key in my data looks wrong, say so instead of teaching it.');
+  return L.join('\n');
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { analyse, improvementPrompt } from '../lib/performance.ts';
+import { analyse, improvementPrompt, questionLists } from '../lib/performance.ts';
 
 const NOW = Date.parse('2026-12-24T12:00:00Z');
 const ago = (d) => new Date(NOW - d * 86_400_000).toISOString();
@@ -77,10 +77,48 @@ test('the AI prompt carries the real figures and the questions got wrong', () =>
   assert.match(full, /MP ITI Training Officer \(COPA\) 2027/);
   assert.match(full, /Different questions attempted: 3/);
   assert.match(full, /Which port carries HDMI video\?/);
-  assert.match(full, /My answer: A\) RJ45 · Correct: B\) HDMI · wrong 2 of 2 times/);
+  assert.match(full, /My wrong answer: A\) RJ45 · Correct: B\) HDMI · wrong 2 of 2 times/);
+  assert.match(full, /QUESTIONS I KEEP GETTING WRONG: 1/);
+  assert.match(full, /no negative marking/);
+  assert.match(full, /WHAT I WANT FROM YOU/);
   assert.match(full, /STRONGEST TOPICS/);
   const weak = improvementPrompt(data, r, 'weak');
-  assert.match(weak, /Focus ONLY on my weakest/);
+  assert.match(weak, /focus ONLY on my weakest/);
   assert.doesNotMatch(weak, /STRONGEST TOPICS/);
   assert.ok(weak.length < full.length);
+});
+
+test('question lists put each question in one list, misconceptions first', () => {
+  const m = (q, extra) => ({ q, t: 0, wrong: 0, seen: 2, guessed: 0, last_wrong: null, stem: `Q${q}`, options: [], correct: 'A', explanation: null, chosen: 'B', latest_ok: false, sure_wrong: 0, lucky: 0, ...extra });
+  const data = { subject: { id: 's', slug: 'x', name_en: 'X', name_hi: null, track: 'trade' }, topics: [], tests: [], answers: [],
+    mistakes: [m(1, { wrong: 3, sure_wrong: 1 }), m(2, { wrong: 2 }), m(3, { lucky: 1, guessed: 1 }), m(4, { wrong: 1 })] };
+  const l = questionLists(data);
+  assert.deepEqual([l.sureWrong, l.keepMissing, l.lucky, l.otherWrong].map((x) => x.map((y) => y.q)), [[1], [2], [3], [4]]);
+});
+
+test('sure-but-wrong answers are counted and raise a topic as a weak area', () => {
+  const tests = [testAt(3), testAt(1)];
+  const answers = [];
+  for (let q = 0; q < 6; q++) answers.push(ans(0, q, 0, q < 4 ? 2 : 1, { conf: 1 }));
+  for (let q = 6; q < 10; q++) answers.push(ans(1, q, 1, 2, { conf: 3 }));
+  const r = analyse(base(answers, tests), { range: 'all', now: NOW, weights: [3, 2, 1] });
+  assert.equal(r.answers.sureWrong, 2);
+  assert.equal(r.answers.lucky, 4);
+  assert.equal(r.topics[0].sureWrong, 2);
+  assert.ok(r.weak.find((w) => w.topic.slug === 'ports').reasons.some((x) => x.includes('you were sure of')));
+});
+
+test('the in-app AI plan keeps only weak topics it was given and drops empty parts', async () => {
+  const { planCheck } = await import('../lib/perfPlan.ts');
+  const input = { subject: 'X', accuracy: 50, expected: null, weak_topics: [{ topic: 'Ports and connectors', priority: 'high', reasons: [] }], strong_topics: [], sure_but_wrong: [], keep_missing: [], lucky_guesses: [] };
+  const plan = planCheck({
+    summary: 'You mix up ports.',
+    focus: [{ topic: 'ports and connectors', why: 'low accuracy', steps: ['Learn HDMI vs DisplayPort', ''] }, { topic: 'Invented topic', why: 'x', steps: ['y'] }],
+    misconceptions: [{ wrong: 'RJ11 is for LAN', right: 'RJ45 is for LAN' }, { wrong: '', right: 'x' }],
+    today: 'Quiz on ports.',
+  }, input);
+  assert.deepEqual(plan.focus.map((f) => f.topic), ['Ports and connectors']);
+  assert.deepEqual(plan.focus[0].steps, ['Learn HDMI vs DisplayPort']);
+  assert.equal(plan.misconceptions.length, 1);
+  assert.throws(() => planCheck({ focus: [{ topic: 'Nope', steps: ['a'] }] }, input));
 });
