@@ -6,11 +6,12 @@ import { createChallenge } from '../actions';
 
 type Paper = { id: string; title: string; question_count: number };
 type Official = { exam_ref: string; title: string; question_count: number };
+type Subject = { id: string; name_en: string };
 export type Student = { id: string; name: string; username: string | null; active: string | null };
 const LEVELS = ['Mixed (whole paper)', 'More easy', 'Easy', 'Tough', 'More tough'];
 
-export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, students, papers, officials }: {
-  kind: 'full_mock' | 'paper' | 'official'; test: string; opponent: string; students: Student[]; papers: Paper[]; officials: Official[];
+export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, students, papers, officials, subjects }: {
+  kind: 'full_mock' | 'paper' | 'official' | 'subject'; test: string; opponent: string; students: Student[]; papers: Paper[]; officials: Official[]; subjects: Subject[];
 }) {
   const [kind, setKind] = useState(k0);
   const [how, setHow] = useState<'list' | 'link'>(students.length ? 'list' : 'link');
@@ -19,6 +20,8 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
   const [paper, setPaper] = useState(k0 === 'paper' ? t0.split(':')[0] : papers[0]?.id ?? '');
   const [level, setLevel] = useState(k0 === 'paper' ? Number(t0.split(':')[1]) || 0 : 0);
   const [ref, setRef] = useState(k0 === 'official' ? t0 : officials[0]?.exam_ref ?? '');
+  const [subject, setSubject] = useState(k0 === 'subject' && subjects.some((s) => s.id === t0.split(':')[0]) ? t0.split(':')[0] : subjects[0]?.id ?? '');
+  const [size, setSize] = useState(k0 === 'subject' && [10, 25, 50].includes(Number(t0.split(':')[1])) ? Number(t0.split(':')[1]) : 25);
 
   // Everyone is listed; the box only narrows the list by name or username.
   const shown = useMemo(() => {
@@ -27,7 +30,7 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
   }, [filter, students]);
   const chosen = students.find((x) => x.id === opponent);
 
-  const test = kind === 'paper' ? `${paper}:${level}` : kind === 'official' ? ref : '';
+  const test = kind === 'paper' ? `${paper}:${level}` : kind === 'official' ? ref : kind === 'subject' ? `${subject}:${size}` : '';
   const ready = (how === 'link' || !!chosen) && (kind === 'full_mock' || test.split(':')[0] !== '');
 
   return (
@@ -38,6 +41,10 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
           <label className={`ch-opt${kind === 'full_mock' ? ' on' : ''}`}>
             <input type="radio" name="kind" value="full_mock" checked={kind === 'full_mock'} onChange={() => setKind('full_mock')} />
             <b>Full mock</b><small>100 questions, 2 hours, the exam's subject split. New questions for both of you.</small>
+          </label>
+          <label className={`ch-opt${kind === 'subject' ? ' on' : ''}`}>
+            <input type="radio" name="kind" value="subject" checked={kind === 'subject'} onChange={() => setKind('subject')} disabled={!subjects.length} />
+            <b>One subject</b><small>10, 25 or 50 new questions from one subject, 72 seconds each. Questions neither of you has seen come first.</small>
           </label>
           <label className={`ch-opt${kind === 'paper' ? ' on' : ''}`}>
             <input type="radio" name="kind" value="paper" checked={kind === 'paper'} onChange={() => setKind('paper')} disabled={!papers.length} />
@@ -58,6 +65,20 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
             <label className="field">Questions
               <select value={level} onChange={(e) => setLevel(Number(e.target.value))}>
                 {LEVELS.map((l, i) => <option key={l} value={i}>{l}</option>)}
+              </select>
+            </label>
+          </div>
+        )}
+        {kind === 'subject' && (
+          <div className="ch-row">
+            <label className="field">Subject
+              <select value={subject} onChange={(e) => setSubject(e.target.value)}>
+                {subjects.map((s) => <option key={s.id} value={s.id}>{s.name_en}</option>)}
+              </select>
+            </label>
+            <label className="field">Questions
+              <select value={size} onChange={(e) => setSize(Number(e.target.value))}>
+                {[10, 25, 50].map((n) => <option key={n} value={n}>{n} questions · {Math.round((n * 72) / 60)} min</option>)}
               </select>
             </label>
           </div>

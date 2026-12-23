@@ -66,7 +66,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const [result, aiPos, places, answers, stars, daily, mockData, profile, official] = await Promise.all([
     supabase.rpc('get_result', { p_attempt: attempt.id }),
     supabase.rpc('ai_attempt_positions', { p_attempt: attempt.id }),
-    supabase.from('attempt_questions').select('position, topic_id, subjects(name_en, track), question_versions(question_id, hi_status)').eq('attempt_id', attempt.id),
+    supabase.from('attempt_questions').select('position, topic_id, subject_id, subjects(name_en, track), question_versions(question_id, hi_status)').eq('attempt_id', attempt.id),
     supabase.from('attempt_answers').select('question_version_id, time_spent_ms, confidence').eq('attempt_id', attempt.id),
     user.guest ? null : supabase.from('question_bookmarks').select('question_id'),
     attempt.daily_day ? supabase.rpc('daily_status') : null,
@@ -159,6 +159,12 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const sure = feel.find((f) => f.c === 'sure');
 
   const named = (v: unknown) => (v as Named)?.name_en ?? null;
+  // "Challenge a friend" never re-uses these questions: a full mock gets a new mock, anything else
+  // a new set from the subject most of these questions came from.
+  const subjectCount = new Map<string, number>();
+  for (const q of (places.data ?? []) as { subject_id: string | null }[]) if (q.subject_id) subjectCount.set(q.subject_id, (subjectCount.get(q.subject_id) ?? 0) + 1);
+  const mainSubject = [...subjectCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const challengeHref = isMock ? '/challenges/new' : mainSubject ? `/challenges/new?kind=subject&test=${mainSubject}:25` : null;
   const title = attemptTitle({ ...attempt, paper: (attempt.papers as unknown as { title: string } | null)?.title, topic: named(attempt.topics), subject: named(attempt.subjects) });
   const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
   const minutes = attempt.time_taken_sec ? `${Math.max(1, Math.round(attempt.time_taken_sec / 60))} min` : '–';
@@ -255,7 +261,12 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         </div>
         {attempt.challenge_id
           ? <Link href={`/challenges/${attempt.challenge_id}`} className="btn">See the head-to-head</Link>
-          : <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>}
+          : (
+            <div className="result-actions">
+              {!user.guest && challengeHref && <Link href={challengeHref} className="btn">Challenge a friend</Link>}
+              <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>
+            </div>
+          )}
       </div>
 
       <div className="grid">

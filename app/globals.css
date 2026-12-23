@@ -1859,3 +1859,6 @@ tbody tr:hover td { background: #f8fafc; }
 /* Leaderboard: last-7-days accuracy compared with lifetime. */
 .lb-trend.up { color: var(--success); font-weight: 700; }
 .lb-trend.down { color: var(--danger); font-weight: 700; }
+
+/* Result page: Challenge a friend beside Practise again. */
+.result-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }

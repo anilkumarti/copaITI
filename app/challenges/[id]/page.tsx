@@ -136,7 +136,7 @@ export default async function ChallengePage(props: { params: Promise<{ id: strin
       {!open && c.status !== 'pending' && c.opponent && (
         <form action={rematch} style={{ marginTop: 16 }}>{hidden}
           <SubmitButton className="btn" pendingText="Preparing…">Rematch {c.opponent.name.split(' ')[0]}</SubmitButton>
-          <span className="muted small" style={{ marginLeft: 10 }}>{c.kind === 'full_mock' ? 'A new full mock with new questions.' : 'The same paper again.'}</span>
+          <span className="muted small" style={{ marginLeft: 10 }}>{c.kind === 'full_mock' ? 'A new full mock with new questions.' : c.kind === 'subject' ? 'New questions from the same subject.' : 'The same paper again.'}</span>
         </form>
       )}
     </>

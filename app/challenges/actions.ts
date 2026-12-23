@@ -24,15 +24,15 @@ export async function setUsername(_: unknown, f: FormData): Promise<{ ok: boolea
 // p_kind full_mock | paper | official. With no opponent chosen it makes an invite-link challenge.
 export async function createChallenge(f: FormData) {
   const kind = str(f, 'kind');
-  const test = str(f, 'test'); // paper id with ":batch", or an official ref
+  const test = str(f, 'test'); // paper id with ":batch", subject id with ":size", or an official ref
   const [paper, batch] = test.split(':');
   const opponent = str(f, 'opponent');
   if (str(f, 'how') === 'list' && !UUID.test(opponent)) back('/challenges/new', 'Choose a student from the list first.');
   const args = {
     p_kind: kind,
     p_paper: kind === 'paper' && UUID.test(paper) ? paper : null,
-    p_batch: kind === 'paper' ? Math.min(4, Math.max(0, Number(batch) || 0)) : 0,
-    p_ref: kind === 'official' ? test.slice(0, 60) : null,
+    p_batch: kind === 'paper' ? Math.min(4, Math.max(0, Number(batch) || 0)) : kind === 'subject' ? ([10, 25, 50].includes(Number(batch)) ? Number(batch) : 25) : 0,
+    p_ref: kind === 'official' ? test.slice(0, 60) : kind === 'subject' && UUID.test(paper) ? paper : null,
     p_negative: f.get('negative') === 'on',
   };
   const { data, error } = UUID.test(opponent)

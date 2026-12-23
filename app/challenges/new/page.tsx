@@ -6,17 +6,18 @@ import '../challenges.css';
 
 export const metadata = { title: 'New challenge' };
 
-// Opened from Challenges, from a test card (?kind=paper&test=<paper id>:<level>) or to play a friend again (?opponent=<student id>).
+// Opened from Challenges, from a result page (?kind=subject&test=<subject id>:25), from a test card (?kind=paper&test=<paper id>:<level>) or to play a friend again (?opponent=<student id>).
 export default async function NewChallengePage(props: { searchParams: Promise<{ kind?: string; test?: string; opponent?: string; error?: string }> }) {
   const sp = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [{ data: papers }, { data: officials }, { data: students }] = await Promise.all([
+  const [{ data: papers }, { data: officials }, { data: students }, { data: subjects }] = await Promise.all([
     supabase.from('papers').select('id, title, question_count').eq('status', 'published').is('exam_ref', null).gt('question_count', 0).order('title').limit(300),
     supabase.from('papers').select('exam_ref, title, question_count').eq('status', 'published').not('exam_ref', 'is', null).order('exam_ref', { ascending: false }).limit(100),
     user.guest ? Promise.resolve({ data: [] }) : supabase.rpc('challenge_students'),
+    supabase.from('subjects').select('id, name_en, slug, track').order('track', { ascending: false }).order('sort_order'),
   ]);
-  const kind = sp.kind === 'paper' || sp.kind === 'official' ? sp.kind : 'full_mock';
+  const kind = sp.kind === 'paper' || sp.kind === 'official' || sp.kind === 'subject' ? sp.kind : 'full_mock';
   return (
     <>
       <div className="page-head">
@@ -37,6 +38,7 @@ export default async function NewChallengePage(props: { searchParams: Promise<{ 
           students={(students ?? []) as Student[]}
           papers={(papers ?? []) as { id: string; title: string; question_count: number }[]}
           officials={((officials ?? []) as { exam_ref: string; title: string; question_count: number }[])}
+          subjects={((subjects ?? []) as { id: string; name_en: string; slug: string }[]).filter((s) => s.slug !== 'ai-tools')}
         />
       )}
     </>

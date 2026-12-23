@@ -199,3 +199,29 @@ test('students pick an opponent from a list of everyone signed up, without guest
   await assert.rejects(t.as(ana, `select create_challenge_vs('paper', $1, $2, 0, null, false)`, [guest.id, paper]), /Choose a student/);
   await assert.rejects(t.as(guest, `select challenge_students()`), /free account/);
 });
+
+test('a subject challenge builds new questions from one subject, ones neither student has met first', async () => {
+  const qs = await t.questions('mysql', 30);
+  await t.link();
+  const [{ subject_id: subject }] = await t.owner(`select subject_id from questions where id = $1`, [qs[0].id]);
+  // Ana has already practised 20 of these questions.
+  const [{ id: old }] = await t.owner(`insert into attempts (user_id, mode, track, status, submitted_at) values ($1, 'practice', 'trade', 'submitted', now()) returning id`, [ana.id]);
+  await t.owner(`insert into attempt_questions (attempt_id, position, question_version_id, topic_id, subject_id)
+    select $1, row_number() over (), q.current_version_id, q.topic_id, q.subject_id from questions q where q.id = any($2::uuid[])`, [old, qs.slice(0, 20).map((q) => q.id)]);
+
+  const c = await one(ana, `select create_challenge('subject', 'ben_01', null, 10, $1, false)`, [String(subject)]);
+  const [row] = await t.owner(`select kind, title, question_count, duration_sec, subject_id from challenges where id = $1`, [c]);
+  assert.deepEqual([row.kind, row.question_count, row.duration_sec, row.subject_id], ['subject', 10, 720, subject]);
+  const picked = (await t.owner(`select qv.question_id as id from challenge_questions cq join question_versions qv on qv.id = cq.question_version_id where cq.challenge_id = $1`, [c])).map((r) => r.id);
+  const fresh = new Set(qs.slice(20).map((q) => q.id));
+  assert.ok(picked.every((id) => fresh.has(id)), 'all 10 are questions Ana has not seen');
+
+  await one(ben, `select respond_challenge($1, true)`, [c]);
+  await take(ana, c, 7, 3);
+  await take(ben, c, 5, 5);
+  assert.equal((await status(c)).winner_id, ana.id);
+  const again = await one(ben, `select rematch_challenge($1)`, [c]);
+  const [re] = await t.owner(`select kind, question_count, subject_id from challenges where id = $1`, [again]);
+  assert.deepEqual([re.kind, re.question_count, re.subject_id], ['subject', 10, subject], 'a rematch is the same subject and size');
+  await assert.rejects(t.as(ana, `select create_challenge('subject', 'ben_01', null, 10, 'not-a-subject', false)`), /Choose a subject/);
+});

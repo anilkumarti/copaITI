@@ -9,7 +9,7 @@ import '../../challenges.css';
 
 export const metadata = { title: 'Challenge invite' };
 
-type Preview = { id: string; title: string; kind: 'full_mock' | 'paper' | 'official'; batch: number | null; questions: number; duration_sec: number;
+type Preview = { id: string; title: string; kind: 'full_mock' | 'paper' | 'official' | 'subject'; batch: number | null; questions: number; duration_sec: number;
   status: ChallengeStatus; accept_by: string; from: Person; mine: boolean; taken: boolean; is_opponent: boolean };
 
 export default async function JoinPage(props: { params: Promise<{ code: string }>; searchParams: Promise<{ error?: string }> }) {
