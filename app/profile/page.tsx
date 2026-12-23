@@ -8,6 +8,7 @@ import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } fr
 import { subjectStyle } from '@/lib/subjectStyle';
 import Icon from '@/components/Icon';
 import ReminderSettings from '@/components/ReminderSettings';
+import PushSettings from '@/components/PushSettings';
 
 export const metadata = { title: 'Your profile' };
 
@@ -105,6 +106,8 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
           <div><SubmitButton pendingText="Saving…">Save focus subjects</SubmitButton></div>
         </form>
       </div>
+
+      {!isGuest && <PushSettings />}
 
       <ReminderSettings />
 

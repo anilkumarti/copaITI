@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import Modal from '@/components/Modal';
+import PushSettings from '@/components/PushSettings';
 import { sendResultChallenge, studentsToChallenge, type PickStudent } from '@/app/challenges/actions';
 
 const MAX = 10;
@@ -81,7 +82,8 @@ export default function ChallengeFriendButton({ attemptId, score, otherHref }: {
         {sent ? (
           <div className="cf-done">
             <p style={{ marginTop: 0 }}><b>{sent.join(', ')}</b> {sent.length === 1 ? 'has' : 'have'} been challenged to beat your <b>{score}</b> on exactly these questions.</p>
-            <p className="muted" style={{ marginBottom: 0 }}>They see it at the top of their app. You will get the head-to-head when they finish.</p>
+            <p className="muted">They get a notification if they have turned them on, and see it at the top of their app. You will get the head-to-head when they finish.</p>
+            <PushSettings compact />
           </div>
         ) : (
           <>

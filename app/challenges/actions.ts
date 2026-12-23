@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { pushSoon } from '@/lib/pushSend';
 import { createClient } from '@/lib/supabase/server';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -39,6 +40,7 @@ export async function createChallenge(f: FormData) {
     ? await createClient().rpc('create_challenge_vs', { ...args, p_opponent: opponent })
     : await createClient().rpc('create_challenge', { ...args, p_username: null });
   if (error || !data) back('/challenges/new', error?.message ?? 'Could not create the challenge');
+  pushSoon();
   redirect(`/challenges/${data}?sent=1`);
 }
 
@@ -46,6 +48,7 @@ export async function respondChallenge(f: FormData) {
   const id = idOf(f);
   const { error } = await createClient().rpc('respond_challenge', { p_challenge: id, p_accept: str(f, 'accept') === '1' });
   if (error) back(`/challenges/${id}`, error.message);
+  pushSoon();
   revalidatePath('/challenges');
   redirect(`/challenges/${id}`);
 }
@@ -69,6 +72,7 @@ export async function acceptInvite(f: FormData) {
   if (!CODE.test(code)) redirect('/challenges');
   const { data, error } = await createClient().rpc('accept_invite', { p_code: code });
   if (error || !data) back(`/challenges/join/${code}`, error?.message ?? 'Could not accept');
+  pushSoon();
   redirect(`/challenges/${data}`);
 }
 
@@ -76,6 +80,7 @@ export async function rematch(f: FormData) {
   const id = idOf(f);
   const { data, error } = await createClient().rpc('rematch_challenge', { p_challenge: id });
   if (error || !data) back(`/challenges/${id}`, error?.message ?? 'Could not start a rematch');
+  pushSoon();
   redirect(`/challenges/${data}?sent=1`);
 }
 
@@ -91,6 +96,7 @@ export async function sendResultChallenge(attemptId: string, ids: string[]): Pro
   if (!UUID.test(attemptId) || !opponents.length) return { ok: false, error: 'Choose a student from the list.' };
   const { data, error } = await createClient().rpc('create_result_challenge', { p_attempt: attemptId, p_opponents: opponents });
   if (error) return { ok: false, error: error.message };
+  pushSoon();
   revalidatePath('/challenges');
   return { ok: true, sent: Number(data) || 0 };
 }
@@ -103,6 +109,7 @@ export async function acceptAndStart(f: FormData) {
   if (c?.status === 'pending') {
     const { error } = await supabase.rpc('respond_challenge', { p_challenge: id, p_accept: true });
     if (error) back(`/challenges/${id}`, error.message);
+    pushSoon();
   }
   const { data, error } = await supabase.rpc('start_challenge_attempt', { p_challenge: id });
   if (error || !data) back(`/challenges/${id}`, error?.message ?? 'Could not start');

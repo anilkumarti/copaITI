@@ -41,7 +41,7 @@ export default function NoteForm({
       </label>
       <label className="field">
         Notes
-        <textarea name="body" required minLength={20} maxLength={8000} rows={16} defaultValue={initial?.body} placeholder={'## Key points\n- **Term**: short definition\n\n| Item | Detail |\n| --- | --- |\n| A | B |'} />
+        <textarea name="body" required minLength={20} maxLength={20000} rows={16} defaultValue={initial?.body} placeholder={'## Key points\n- **Term**: short definition\n\n| Item | Detail |\n| --- | --- |\n| A | B |'} />
       </label>
       <div className="muted" style={{ fontSize: '0.84rem' }}>
         Formatting: <code>## Heading</code>, <code>- bullet</code>, <code>1. numbered</code>, <code>**bold**</code> and simple <code>| tables |</code>. Plain text only; HTML is not shown.

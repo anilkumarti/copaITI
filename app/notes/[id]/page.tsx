@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
 import ReadAloud from '@/components/ReadAloud';
-import { NoteBody, noteSpeech } from '@/lib/noteMarkdown';
+import { NoteBody, NoteToc, noteSpeech } from '@/lib/noteMarkdown';
 import { noteLevel } from '@/lib/notes';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -56,6 +56,7 @@ export default async function NotePage(
 
       <ReadAloud segments={noteSpeech(note.body)} containerId="note-reader" />
 
+      <NoteToc text={note.body} />
       <div className="card" id="note-reader">
         <NoteBody text={note.body} reader />
       </div>

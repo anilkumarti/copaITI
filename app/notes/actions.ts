@@ -14,7 +14,7 @@ function readNote(formData: FormData): { error: string } | { topic: string; titl
   if (!topic) return { error: 'Choose a topic first' };
   if (title.length < 3 || title.length > 120) return { error: 'The title should be 3 to 120 characters' };
   if (body.length < 20) return { error: 'Write at least 20 characters in the note' };
-  if (body.length > 8000) return { error: 'The note is too long. Keep it under 8000 characters.' };
+  if (body.length > 20000) return { error: 'The note is too long. Keep it under 20,000 characters.' };
   if (![1, 2, 3, 4].includes(difficulty)) return { error: 'Choose a difficulty' };
   return { topic, title, body, difficulty };
 }

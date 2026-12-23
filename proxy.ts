@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Pages anyone can open without an account. '/' is the public home page.
 const PUBLIC_PAGES = ['/', '/sample-paper', '/robots.txt', '/sitemap.xml', '/offline.html', '/sw.js', '/manifest.webmanifest'];
-const PUBLIC_PREFIXES = ['/login', '/signup', '/forgot-password', '/admin/login', '/auth/', '/icons/', '/api/share'];
+const PUBLIC_PREFIXES = ['/login', '/signup', '/forgot-password', '/admin/login', '/auth/', '/icons/', '/api/share', '/api/cron/'];
 
 // Refreshes the Supabase session on each request and keeps signed-out users on /login.
 // getClaims() checks the token's signature here instead of asking the sign-in server on every request.

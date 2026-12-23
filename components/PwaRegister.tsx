@@ -32,7 +32,11 @@ export default function PwaRegister({ signedIn }: { signedIn: boolean }) {
       if (pathname.startsWith('/result')) window.localStorage.setItem('copa:finished-test', '1');
       setEarned(window.localStorage.getItem('copa:finished-test') === '1');
     } catch { /* ignore */ }
-    if (pathname.startsWith('/login') && 'serviceWorker' in navigator) navigator.serviceWorker.controller?.postMessage('clear-pages');
+    if (pathname.startsWith('/login') && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.controller?.postMessage('clear-pages');
+      // Signed out: stop this device getting the last student's notifications.
+      navigator.serviceWorker.getRegistration().then((r) => r?.pushManager?.getSubscription()).then((s) => s?.unsubscribe()).catch(() => {});
+    }
   }, [pathname]);
 
   const dismiss = () => {

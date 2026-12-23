@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { isOpen, outcome, record, STATUS_TEXT, testName, timeLeft, type ChallengeRow } from '@/lib/challenges';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import PushSettings from '@/components/PushSettings';
 import UsernameForm from './UsernameForm';
 import './challenges.css';
 
@@ -43,6 +44,7 @@ export default async function ChallengesPage(props: { searchParams: Promise<{ ta
     <>
       <Head />
       {error && <div className="notice error" role="alert">{error}</div>}
+      <PushSettings compact />
 
       <div className="card ch-me">
         <UsernameForm current={username} />

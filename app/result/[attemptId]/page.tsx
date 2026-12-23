@@ -10,6 +10,7 @@ import ReadAloud from '@/components/ReadAloud';
 import StarButton from '@/components/StarButton';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
+import { pushSoon } from '@/lib/pushSend';
 import { approvedHindi, asLang, Bi } from '@/lib/lang';
 import { mockHeadline, summariseMocks, type Mock } from '@/lib/mocks';
 import { ANSWER_BADGE, languageNote, paperLabel, sourceLink, type OfficialInfo } from '@/lib/official';
@@ -61,6 +62,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
     .eq('id', attemptId)
     .maybeSingle();
   if (!attempt) notFound();
+  if (attempt.challenge_id) pushSoon(); // a finished challenge may have queued "result is ready"
   if (attempt.status !== 'submitted') redirect(`/test/${attempt.id}`);
   const isMock = attempt.track === 'full';
 

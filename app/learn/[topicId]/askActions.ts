@@ -32,7 +32,7 @@ export async function askNote(noteId: string, question: string): Promise<AskResu
   if (!allowed) return { ok: false, error: 'You have reached today’s limit for questions. Try again tomorrow.' };
 
   try {
-    const raw = (await groqJsonAny(COACH_CHAIN, SYSTEM, JSON.stringify({ note: `${note.title}\n${note.body}`, question: q }), 300, { temperature: 0 })) as Record<string, unknown>;
+    const raw = (await groqJsonAny(COACH_CHAIN, SYSTEM, JSON.stringify({ note: `${note.title}\n${note.body.slice(0, 12000)}`, question: q }), 300, { temperature: 0 })) as Record<string, unknown>;
     const line = raw?.found === true ? findNoteLine(note.body, String(raw.line ?? '')) : null;
     const answer = String(raw?.answer ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
     return line && answer ? { ok: true, found: true, answer, line } : NOT_HERE;

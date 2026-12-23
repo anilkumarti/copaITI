@@ -46,6 +46,25 @@ const showPipes = (t: string) => t.replace(/\u0001/g, '|');
 const cells = (line: string) => hidePipes(line.trim()).replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => showPipes(c.trim()));
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
+// Headings get ids so the contents list at the top of a note can jump to them.
+const slug = (t: string) => 'n-' + t.toLowerCase().replace(/\*\*|`/g, '').replace(/[^a-z0-9\u0900-\u097f]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+
+// Boxes written as "> **Exam focus:** …", "> **Trap:** …" or "> **Remember:** …".
+const CALLOUT: [RegExp, string][] = [[/^\*\*(exam focus|परीक्षा)/i, 'focus'], [/^\*\*(trap|watch out|ध्यान)/i, 'trap'], [/^\*\*(remember|tip|याद)/i, 'tip']];
+
+// The note's main sections (## headings), for the contents list.
+export function noteToc(text: string): { id: string; title: string }[] {
+  const seen = new Set<string>();
+  return text.replace(/\r/g, '').replace(/^```[\s\S]*?^```/gm, '').split('\n').flatMap((l) => {
+    const m = l.match(/^##\s+(.*)$/);
+    if (!m) return [];
+    const id = slug(m[1]);
+    if (seen.has(id)) return [];
+    seen.add(id);
+    return [{ id, title: m[1].replace(/\*\*/g, '').replace(/^\d+\.\s*/, '') }];
+  });
+}
+
 // One parse feeds both the page and Read Aloud, so block number n on screen is speech[n].
 function parse(text: string): { out: ReactNode[]; speech: string[] } {
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
@@ -70,8 +89,24 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       const level = h[1].length;
-      add(level <= 2 ? <h3 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
+      add(level <= 2 ? <h3 key={k++} className="nb-h" id={level === 2 ? slug(h[2]) : undefined}>{inline(h[2], `h${k}`)}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
+    }
+
+    if (/^\s*>/.test(line)) {
+      const parts: string[] = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) { parts.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
+      const body = parts.filter((t) => t.trim());
+      const kind = CALLOUT.find(([re]) => re.test(body[0] ?? ''))?.[1] ?? 'tip';
+      add(
+        <div key={k++} className={`nb-callout ${kind}`}>
+          {body.map((t, n) => (/^[-*•]\s+/.test(t)
+            ? <div key={n} className="nb-callout-li">{inline(t.replace(/^[-*•]\s+/, ''), `cl${n}`)}</div>
+            : <p key={n}>{inline(t, `cp${n}`)}</p>))}
+        </div>,
+        body.map((t) => t.replace(/^[-*•]\s+/, '')).join('. '),
+      );
+      continue;
     }
 
     if (line.includes('|') && i + 1 < lines.length && isDivider(lines[i + 1])) {
@@ -114,7 +149,7 @@ function parse(text: string): { out: ReactNode[]; speech: string[] } {
     }
 
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
     add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
   }
   return { out, speech };
@@ -138,5 +173,17 @@ export function NoteBody({ text, reader = false }: { text: string; reader?: bool
         </div>
       ))}
     </div>
+  );
+}
+
+// "In this note" links to each main section of a longer note.
+export function NoteToc({ text }: { text: string }) {
+  const toc = noteToc(text);
+  if (toc.length < 4) return null;
+  return (
+    <nav className="note-toc" aria-label="In this note">
+      <span className="muted">In this note:</span>
+      {toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.title}</a>)}
+    </nav>
   );
 }

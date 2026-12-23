@@ -1893,3 +1893,23 @@ tbody tr:hover td { background: #f8fafc; }
 .cf-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .cf-row .ch-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-50); color: var(--brand); font-weight: 700; flex: none; }
 @media (max-width: 640px) { .cf-row .muted.small { display: none; } }
+
+/* Phone-notification prompt (challenge screens) */
+.push-nudge { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--brand) 7%, var(--surface)); }
+.push-nudge > span { font-size: 1.3rem; }
+.push-nudge > div { flex: 1 1 220px; font-size: 0.92rem; }
+.push-nudge .muted { margin-top: 4px; font-size: 0.85rem; }
+.cf-done .push-nudge { margin: 12px 0 0; }
+
+/* Fuller exam notes: boxes, section anchors and the contents list */
+.note-body h3.nb-h { scroll-margin-top: 80px; padding-top: 6px; border-top: 1px solid var(--border); }
+.note-body .ra-block:first-child h3.nb-h, .note-body > h3.nb-h:first-child { border-top: 0; padding-top: 0; }
+.nb-callout { margin: 10px 0 12px; padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--brand); background: color-mix(in srgb, var(--brand) 7%, var(--surface)); }
+.nb-callout p { margin: 4px 0; }
+.nb-callout-li { margin: 3px 0; padding-left: 14px; position: relative; }
+.nb-callout-li::before { content: '•'; position: absolute; left: 2px; }
+.nb-callout.trap { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.nb-callout.tip { border-left-color: var(--success); background: color-mix(in srgb, var(--success) 7%, var(--surface)); }
+.note-toc { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 12px; font-size: 0.88rem; }
+.note-toc a { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); text-decoration: none; color: var(--text, inherit); }
+.note-toc a:hover { border-color: var(--brand); color: var(--brand); }

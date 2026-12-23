@@ -1,122 +1,246 @@
-## Concept explanation
-A network needs many jobs done to move a message: making signals, finding the right computer, checking errors and showing the result. The **OSI model** splits these jobs into 7 layers. It is a reference model for understanding and troubleshooting. Real networks, including the Internet, run on the **TCP/IP model**.
+> **Exam focus:** About **5 of the 100 questions** come from network models, addressing and topologies, and networking as a whole rose sharply in 2024. Most asked: **which OSI layer does a job**, **layer order**, **TCP vs UDP**, **IPv4/IPv6/MAC sizes**, **subnet masks and IP classes**, **topologies**, **transmission modes** and **protocols such as ARP, DHCP, PPP**.
 
-Memory trick (layer 1 to 7): **Please Do Not Throw Sausage Pizza Away**.
+## 1. Understand the topic
+A **computer network** is two or more computers connected to share data and resources (printers, internet). A **protocol** is an agreed set of rules for communication, like a common language.
+
+Moving a message needs many jobs: making signals, finding the right computer, choosing a route, checking errors and showing the result. **Network models** split these jobs into **layers**; each layer serves the one above it.
+
+- The **OSI model** (Open Systems Interconnection) has **7 layers**. It was published by **ISO** in 1984. It is a **reference model** used for learning and troubleshooting.
+- The **TCP/IP model** has **4 layers** (some books say 5). It is the model the **Internet actually uses**; it came from the US ARPANET project.
 
 ```
- SENDER                              RECEIVER
- 7 Application    data                   ^
- 6 Presentation   data                   |
- 5 Session        data                   |
- 4 Transport      segment                |
- 3 Network        packet                 |
- 2 Data Link      frame                  |
- 1 Physical       bits  ------------->  bits
+ SENDER                                   RECEIVER
+ 7 Application    data                        ^
+ 6 Presentation   data                        |
+ 5 Session        data                        |
+ 4 Transport      segment (TCP) / datagram    |
+ 3 Network        packet                      |
+ 2 Data Link      frame                       |
+ 1 Physical       bits  ----------------->  bits
 ```
-Going down, each layer adds its own header (**encapsulation**). Going up, headers are removed (**decapsulation**).
 
-## Important definitions
-- **Protocol**: an agreed set of rules for communication.
-- **ISO**: the organisation that published the OSI model. OSI means Open Systems Interconnection.
-- **PDU**: protocol data unit, the name of the data at a layer (segment, packet, frame, bits).
-- **MAC address**: 48-bit hardware address, used at the Data Link layer.
-- **IP address**: logical address used at the Network layer. IPv4 is 32-bit, IPv6 is 128-bit.
-- **Port number**: identifies an application at the Transport layer.
+Going down at the sender, each layer adds its own header (**encapsulation**). Going up at the receiver, the headers are removed (**decapsulation**). The data at each layer is a **PDU** (protocol data unit).
 
-## Important facts for the exam
-| Layer | Name | Main job | Examples | PDU |
+## 2. The seven OSI layers
+| No. | Layer | Main job | Protocols and devices | PDU |
 | --- | --- | --- | --- | --- |
-| 7 | Application | Services to user programs | HTTP, FTP, SMTP, DNS | Data |
-| 6 | Presentation | Format, encryption, compression | JPEG, ASCII | Data |
-| 5 | Session | Start, manage, end sessions | RPC, NetBIOS | Data |
-| 4 | Transport | End-to-end delivery, ports | TCP, UDP | Segment |
-| 3 | Network | Logical addressing, routing | IP, ICMP, router | Packet |
-| 2 | Data Link | Framing, MAC address, error detection | Ethernet, switch, bridge | Frame |
-| 1 | Physical | Bits over the medium | cable, hub, repeater | Bits |
+| 7 | **Application** | Network services for user programs; closest to the user | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet, SSH, SNMP, DHCP | Data |
+| 6 | **Presentation** | Translation of formats, **encryption**, **compression** | JPEG, GIF, MPEG, ASCII, EBCDIC, SSL/TLS | Data |
+| 5 | **Session** | Opens, manages and closes sessions (dialogue control, checkpoints) | RPC, NetBIOS, PPTP, SQL session | Data |
+| 4 | **Transport** | End-to-end delivery, **port numbers**, segmentation, **flow control**, error recovery | **TCP, UDP** | Segment |
+| 3 | **Network** | **Logical (IP) addressing** and **routing** | **IP**, ICMP, IGMP, ARP*, OSPF, RIP; **router**, layer-3 switch | Packet |
+| 2 | **Data Link** | Framing, **MAC addressing**, error detection (CRC), media access | Ethernet, PPP, HDLC, Wi-Fi (802.11); **switch, bridge, NIC** | Frame |
+| 1 | **Physical** | Sends raw **bits** as electrical, light or radio signals; cables and connectors | **Hub, repeater**, cables, RJ45, modem | Bits |
 
-- Common ports: HTTP 80, HTTPS 443, FTP 21, SSH 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143.
+*ARP links layers 2 and 3; most books place it at the Network layer.
 
-## Comparisons and differences
-| OSI | TCP/IP |
-| --- | --- |
-| 7 layers | 4 layers |
-| Application, Presentation, Session | Application |
-| Transport | Transport |
-| Network | Internet |
-| Data Link, Physical | Network Access (Link) |
-| Reference model | Used on the Internet |
+- Order from the **bottom (1) to the top (7)**: Physical, Data Link, Network, **Transport (4th)**, Session, Presentation, Application.
+- Memory trick, bottom to top: **Please Do Not Throw Sausage Pizza Away**. Top to bottom: **All People Seem To Need Data Processing**.
+- The Data Link layer has two sub-layers: **LLC** (Logical Link Control) and **MAC** (Media Access Control).
 
+## 3. TCP/IP model and OSI side by side
+| TCP/IP layer | Matching OSI layers | Protocols |
+| --- | --- | --- |
+| **Application** | Application + Presentation + Session (top three) | HTTP, FTP, SMTP, DNS, DHCP |
+| **Transport** (Host-to-host) | Transport | TCP, UDP |
+| **Internet** | Network | IP, ICMP, ARP |
+| **Network Access** (Link) | Data Link + Physical | Ethernet, Wi-Fi |
+
+## 4. TCP and UDP
 | TCP | UDP |
 | --- | --- |
-| Connection-oriented | Connectionless |
-| Reliable, ordered, retransmits | No delivery guarantee |
-| Slower, more overhead | Faster, less overhead |
-| Web, email, file transfer | Live video, voice, DNS queries |
+| Transmission Control Protocol | User Datagram Protocol |
+| **Connection-oriented**: sets up a connection first with a **three-way handshake (SYN, SYN-ACK, ACK)** | **Connectionless**: just sends |
+| **Reliable**: acknowledgements, resends lost data, keeps order | **No delivery guarantee**, no order |
+| Slower, bigger header (20 bytes) | **Faster**, small header (8 bytes) |
+| Web, email, file transfer | **Video calls, live streaming, online games, DNS queries, VoIP** |
 
-## Practical example
-You open a web page. The browser makes an HTTP request (layer 7), HTTPS encrypts it, TCP cuts it into segments with port 443 (layer 4), IP adds source and destination addresses (layer 3), Ethernet or Wi-Fi adds MAC addresses (layer 2), and signals carry the bits (layer 1).
+## 5. Addresses
+| Address | Size | Layer | Example |
+| --- | --- | --- | --- |
+| **MAC (physical) address** | **48 bits**, 12 hex digits | Data Link | 00-1A-2B-3C-4D-5E |
+| **IPv4 address** | **32 bits**, four numbers 0–255 separated by **dots** | Network | 192.168.1.10 |
+| **IPv6 address** | **128 bits**, **eight groups of four hexadecimal digits** separated by **colons** | Network | 2001:0db8:0000:0000:0000:0000:0000:0001 |
+| **Port number** | 16 bits (0–65535) | Transport | 443 |
 
-## Important exam points
-- Router works at layer 3. Switch and bridge at layer 2. Hub and repeater at layer 1.
-- Encryption and compression are linked with the Presentation layer.
-- Error detection with a frame check sequence is done at layer 2.
-- Flow control and reliable delivery between hosts are Transport layer jobs.
-- TCP sets up a connection with a three-way handshake: SYN, SYN-ACK, ACK.
+- The MAC address is burned into the **NIC** by the maker; the first half (24 bits) identifies the maker (OUI).
+- IPv6 short form: leading zeros may be dropped and **one** run of zero groups replaced by **::** (2001:db8::1).
+- IPv4 gives about 4.3 billion addresses (2³²); IPv6 gives 2¹²⁸.
 
-## Commonly confused
-- **MAC vs IP**: MAC identifies the network card on the local link. IP identifies the host across networks.
-- **Switch vs router**: a switch forwards frames inside a network using MAC. A router moves packets between networks using IP.
-- **Session vs Transport**: Session manages the dialogue. Transport delivers the data.
-- **ARP**: finds the MAC address for a known IPv4 address.
-- **DNS**: turns a name into an IP address. DHCP gives a device its IP address.
+**IPv4 classes**
+| Class | First number | Default subnet mask | Use |
+| --- | --- | --- | --- |
+| A | 1–126 | **255.0.0.0** (/8) | Very large networks |
+| B | 128–191 | **255.255.0.0** (/16) | Medium networks |
+| C | 192–223 | **255.255.255.0** (/24) | Small networks |
+| D | 224–239 | — | **Multicast** |
+| E | 240–255 | — | Experimental |
 
-## Quick revision
-1. OSI has 7 layers, TCP/IP has 4.
+- **127.0.0.1** is the **loopback** address (localhost): the computer talking to itself.
+- **Private addresses** (used inside homes and offices, not on the internet): **10.0.0.0–10.255.255.255**, **172.16.0.0–172.31.255.255**, **192.168.0.0–192.168.255.255**.
+- **169.254.x.x** (APIPA) is self-assigned when no DHCP server answers.
+- A **subnet mask** has **32 bits**; it separates the **network part** of an IP address from the **host (computer) part**. 255.255.255.0 = /24: the first three numbers are the network, the last is the host.
+- Hosts in a subnet = 2ⁿ − 2, where n is the number of host bits (a /24 gives 254 usable hosts).
+- **Default gateway**: the router address a computer uses to reach other networks.
+
+## 6. Important protocols and port numbers
+| Protocol | Job | Port |
+| --- | --- | --- |
+| **HTTP** | Web pages | **80** |
+| **HTTPS** | Secure web (TLS) | **443** |
+| **FTP** | File transfer | **20** (data), **21** (control) |
+| **SSH** | Secure remote login | **22** |
+| **Telnet** | Remote login (not encrypted) | **23** |
+| **SMTP** | **Sending** email | **25** |
+| **DNS** | Names to IP addresses | **53** |
+| **DHCP** | **Gives IP addresses automatically** | 67/68 |
+| TFTP | Simple file transfer over UDP | 69 |
+| **POP3** | **Receiving** email (downloads) | **110** |
+| NTP | Time synchronisation | 123 |
+| **IMAP** | Receiving email (kept on server) | **143** |
+| SNMP | Network management | 161 |
+| RDP | Windows Remote Desktop | 3389 |
+
+- **ARP** (Address Resolution Protocol) finds the **MAC address for a known IP address**; RARP does the reverse.
+- **ICMP** carries error and test messages; **ping** uses ICMP echo to test whether another computer answers; **tracert/traceroute** shows the route.
+- **SLIP** (Serial Line Internet Protocol) sent IP over a **serial line**. **PPP** (Point-to-Point Protocol) **replaced it**, adding **error checking and login authentication** (PAP, CHAP).
+- **RPC** (Remote Procedure Call): a program runs a procedure that actually executes on another computer.
+- **Samba** lets Linux/UNIX share files and printers with Windows using the **SMB** protocol.
+- **NAT** lets many private addresses share one public IP.
+- Useful commands: **ipconfig** (Windows) / **ifconfig** or `ip a` (Linux) show your own address; **ipconfig /all** shows the MAC; **nslookup** queries DNS; **netstat** lists connections.
+
+## 7. Topologies
+| Topology | Layout | Good | Bad |
+| --- | --- | --- | --- |
+| **Bus** | All computers on one main cable (backbone) | Cheap, little cable | One cable fault stops all; needs a **terminator at each end** to stop signals reflecting back |
+| **Star** | All connect to a central **hub or switch** | Easy to add and find faults | Central device fails → network fails |
+| **Ring** | Each computer joined to two neighbours in a **closed loop**; data passes from one to the next | Orderly; token passing avoids collisions | One break can stop the ring |
+| **Mesh** | **Every computer linked directly to every other** | Very reliable | Costly; a full mesh of n nodes needs **n(n − 1)/2** links |
+| **Tree** | **Star networks joined through a bus backbone** (star-bus) | Expandable, hierarchical | Backbone failure splits it |
+| **Hybrid** | Mix of two or more | Flexible | Complex |
+
+## 8. Transmission modes and network types
+| Mode | Direction | Example |
+| --- | --- | --- |
+| **Simplex** | **One way only** | Radio, TV broadcast, keyboard to computer |
+| **Half duplex** | **Both ways, one at a time** | **Walkie-talkie** |
+| **Full duplex** | **Both ways at the same time** | **Telephone**, mobile call |
+
+| Network | Area |
+| --- | --- |
+| **PAN** | Personal, a few metres (Bluetooth) |
+| **LAN** | A room, building or campus |
+| **CAN** | Campus |
+| **MAN** | A city (cable TV network) |
+| **WAN** | Country or world (the Internet is the largest WAN) |
+
+**IEEE 802 standards:** **802.3 = Ethernet** (wired), **802.11 = Wi-Fi** (wireless LAN), 802.15 = Bluetooth/PAN, 802.16 = WiMAX, 802.5 = Token Ring. **Ethernet** was developed by **Robert Metcalfe** and his team at **Xerox PARC** in the 1970s.
+
+**Peer-to-peer** networks have no central server; every computer is equal. **Client–server** networks have a server that provides services to clients.
+
+## 9. Asked in past papers
+- Data passing from one computer to the next in a **closed loop** is a **ring** topology.
+- **UDP** is faster than TCP but does not confirm delivery.
+- A radio broadcast is **simplex**; a walkie-talkie is **half duplex**; a telephone is **full duplex**.
+- A **bridge** works at the **Data Link** layer.
+- From the bottom, the **fourth** OSI layer is **Transport**.
+- An IPv4 subnet mask has **32 bits**; Class C default mask is **255.255.255.0**.
+- **IEEE 802.3** is Ethernet; Ethernet came from **Xerox PARC**.
+- **Mesh**: every computer joined to every other.
+- **SLIP** sent IP over a **serial line**; **PPP** replaced it with error checking and authentication.
+- A **MAC address** is **48 bits**.
+- The **Network layer** gives logical addresses and chooses routes.
+- The **Presentation layer** handles encryption and format changes.
+- The **Application layer** is at the top, closest to the user.
+- **ping** tests whether another computer answers.
+- **DHCP** gives IP addresses automatically; **ARP** finds the MAC for an IP address.
+- A **bus** needs **terminators** to stop signals reflecting.
+- IPv6 groups are separated by **colons** and each group has **4 hex digits**.
+- TCP/IP's **Application** layer does the work of the top three OSI layers.
+- **10.5.20.3** is a private IP address.
+- **Samba** shares files between Linux and Windows.
+- A **tree** topology joins star networks through one main cable.
+- **RPC** runs a procedure on another computer.
+
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **MAC vs IP address** | 48-bit fixed hardware address for the local link vs 32/128-bit logical address across networks |
+| **Switch vs router** | Forwards frames inside a LAN by MAC (layer 2) vs moves packets between networks by IP (layer 3) |
+| **Hub vs switch** | Repeats to every port (layer 1) vs sends only to the right port (layer 2) |
+| **TCP vs UDP** | Reliable, connection-oriented vs fast, connectionless |
+| **ARP vs DNS** | IP → MAC vs name → IP |
+| **DHCP vs DNS** | Gives an IP address vs looks up an IP address |
+| **SMTP vs POP3/IMAP** | Sends mail vs receives mail |
+| **POP3 vs IMAP** | Downloads and usually removes from server vs keeps mail on the server in sync |
+| **Session vs Transport** | Manages the dialogue vs delivers the data reliably |
+| **Half vs full duplex** | One direction at a time vs both together |
+| **Packet vs frame vs segment** | Layer 3 vs layer 2 vs layer 4 |
+
+> **Trap:** "Fourth layer" counts **from the bottom** (Transport). Counting from the top, the fourth layer is also Transport, because 7 layers have Transport in the middle. The **third** from the bottom is **Network**; the third from the top is **Session**.
+
+## 11. Memory aids
+- **Please Do Not Throw Sausage Pizza Away** (1 → 7).
+- **Bits → Frames → Packets → Segments → Data** ("Big Fat Pigs Sit Down").
+- **Hub 1, Switch 2, Router 3**.
+- **48 – 32 – 128**: MAC, IPv4, IPv6 bits.
+- **Ports**: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
+
+## 12. One-minute revision
+1. OSI 7 layers (ISO); TCP/IP 4 layers (Internet).
 2. Bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.
-3. Segment, packet, frame, bits.
-4. TCP is reliable, UDP is fast.
-5. Router layer 3, switch layer 2, hub layer 1.
-6. IPv4 32-bit, IPv6 128-bit, MAC 48-bit.
-7. HTTPS uses port 443.
+3. Router layer 3; switch and bridge layer 2; hub and repeater layer 1.
+4. Presentation = encryption, compression, format.
+5. TCP reliable with 3-way handshake; UDP fast, no guarantee.
+6. MAC 48 bits; IPv4 32 bits with dots; IPv6 128 bits, 8 groups of 4 hex digits with colons.
+7. Class C mask 255.255.255.0; private 10.x, 172.16–31.x, 192.168.x; 127.0.0.1 loopback.
+8. DHCP gives addresses; DNS names → IP; ARP IP → MAC; ping uses ICMP.
+9. Ring = loop; mesh = everyone linked, n(n−1)/2; bus needs terminators; tree = stars on a bus.
+10. Simplex radio; half duplex walkie-talkie; full duplex telephone.
 
-## Asked in past papers
-- **SLIP** (Serial Line Internet Protocol) carried IP over a serial line. **PPP** replaced it, with error checking and login.
-- **Subnet mask**: 32 bits; it separates the network part of an IP address from the computer part. Class C default: 255.255.255.0.
-- **IPv6**: 128 bits, eight groups of four hexadecimal digits, separated by colons.
-- **Modes**: radio is simplex, a walkie-talkie is half duplex, a telephone is full duplex.
-- **IEEE 802.3** is Ethernet and **802.11** is Wi-Fi. Ethernet was developed at Xerox PARC.
-- A **bus** needs a terminator at each end. A **tree** joins star networks through a bus.
-- **RPC** (Remote Procedure Call) runs a procedure on another computer. **Samba** shares files between Linux and Windows.
+## 13. Practice questions
+**Q1 (Easy).** Which OSI layer is responsible for routing packets between networks?
+- A) Data Link  B) Transport  C) Network  D) Session
+- **Answer: C.** Routers and IP work at the Network layer.
 
-## Practice questions
-**Q1 (Easy).** A router decides where to send a packet by looking at its:
-- A) MAC address  B) IP address  C) Port number  D) File name
-- **Answer: B.** Routing uses logical addresses at the Network layer.
+**Q2 (Easy).** How many bits are in an IPv4 address?
+- A) 16  B) 32  C) 48  D) 128
+- **Answer: B.** MAC is 48 and IPv6 is 128.
 
-**Q2 (Easy).** The PDU at the Data Link layer is called a:
-- A) Segment  B) Packet  C) Frame  D) Bit
+**Q3 (Easy).** A walkie-talkie works in which mode?
+- A) Simplex  B) Half duplex  C) Full duplex  D) Multiplex
+- **Answer: B.** Both sides talk, but one at a time.
+
+**Q4 (Medium).** Which protocol gives a laptop its IP address automatically when it joins Wi-Fi?
+- A) DNS  B) ARP  C) DHCP  D) SMTP
 - **Answer: C.**
 
-**Q3 (Medium).** Which pair of OSI layers has no separate layer of its own in TCP/IP, being merged into Application?
-- A) Session and Presentation  B) Network and Transport  C) Physical and Network  D) Transport and Session
-- **Answer: A.**
+**Q5 (Medium).** Which is the default subnet mask of a Class B address?
+- A) 255.0.0.0  B) 255.255.0.0  C) 255.255.255.0  D) 255.255.255.255
+- **Answer: B.**
 
-**Q4 (Medium).** Which protocol finds a MAC address from a known IPv4 address?
-- A) DNS  B) DHCP  C) ARP  D) ICMP
+**Q6 (Medium).** Which statement about UDP is true?
+- A) It uses a three-way handshake  B) It resends lost data  C) It is connectionless and faster than TCP  D) It works at the Network layer
 - **Answer: C.**
 
-**Q5 (Medium).** Which is the correct order of the TCP handshake?
-- A) ACK, SYN, SYN-ACK  B) SYN, ACK, SYN-ACK  C) SYN-ACK, SYN, ACK  D) SYN, SYN-ACK, ACK
-- **Answer: D.**
+**Q7 (Medium).** How many links does a full mesh of 6 computers need?
+- A) 6  B) 12  C) 15  D) 30
+- **Answer: C.** 6 × 5 ÷ 2 = 15.
 
-**Q6 (Hard).** A live video call drops a few frames but never pauses to resend them. It most likely uses:
-- A) UDP  B) TCP  C) FTP  D) SMTP
-- **Answer: A.** UDP does not retransmit.
+**Q8 (Medium).** Which OSI layer compresses and encrypts data?
+- A) Application  B) Presentation  C) Session  D) Transport
+- **Answer: B.**
+
+**Q9 (Hard).** Which address is a private IPv4 address?
+- A) 172.32.5.1  B) 192.169.1.1  C) 172.20.10.5  D) 11.0.0.1
+- **Answer: C.** The private range is 172.16.0.0 to 172.31.255.255.
+
+**Q10 (Hard).** Which protocol replaced SLIP and added authentication and error detection?
+- A) PPTP  B) PPP  C) HDLC  D) ARP
+- **Answer: B.** PPP = Point-to-Point Protocol.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 29-30 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- TCP, RFC 9293: https://www.rfc-editor.org/rfc/rfc9293
-- UDP, RFC 768: https://www.rfc-editor.org/rfc/rfc768
-- ARP, RFC 826: https://www.rfc-editor.org/rfc/rfc826
-- Port numbers, IANA registry: https://www.iana.org/assignments/service-names-port-numbers
-- OSI model, ISO/IEC 7498-1. The layer examples are standard textbook mappings, not checked against the ISO text.
+- DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IANA port number registry: https://www.iana.org/assignments/service-names-port-numbers
+- RFC 1918 (private IPv4 addresses): https://www.rfc-editor.org/rfc/rfc1918
+- Facts asked in the MPESB COPA papers of 2022 and 2024.

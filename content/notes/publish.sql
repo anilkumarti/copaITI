@@ -2243,107 +2243,247 @@ Someone uses another person's password to log in and send messages in their name
 ## Sources
 - IT Act, 2000 text: https://www.indiacode.nic.in/
 - DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('cyber-security', 'security', 'Cyber security: exam notes', $n$## Concept explanation
-**Cyber security** protects computers, networks and data from attack. Its three goals are the **CIA triad**.
+    ('cyber-security', 'security', 'Cyber security: exam notes', $n$> **Exam focus:** About **6 to 7 of the 100 questions** come from cyber security, and the number **doubled in 2024**. Most asked: **types of malware**, **names of attacks** (phishing, pharming, DDoS, man-in-the-middle), **types of hackers**, **encryption keys**, **firewall and antivirus**, and **cybercrime terms**.
+
+## 1. Understand the topic
+**Cyber security** is the protection of computers, networks, programs and data from attack, damage and unauthorised access. Every security measure aims at one or more goals of the **CIA triad**:
 
 ```
-      Confidentiality
-        /          \
-  Integrity ---- Availability
+          Confidentiality
+            /          \
+     Integrity ------ Availability
 ```
 
-## Important definitions
-- **Malware**: harmful software.
-- **Encryption**: making data unreadable without a key.
-- **Firewall**: filters network traffic by rules.
-- **Vulnerability**: a weakness. **Threat**: something that may exploit it.
+- **Confidentiality**: only allowed people can see the information (passwords, encryption, access control).
+- **Integrity**: data is not changed wrongly; you can trust it is complete and correct (hashing, digital signatures, checksums).
+- **Availability**: data and services work when needed (backups, UPS, redundancy, DDoS protection).
 
-## Important facts for the exam
-| Malware | Behaviour |
+Three more words describe risk:
+- **Vulnerability**: a weakness in software, hardware or practice, such as an unpatched bug or a weak password.
+- **Threat**: anything that could use the weakness to do harm (a hacker, malware, a flood).
+- **Exploit**: the piece of code or method that actually uses a vulnerability. A **patch** (software update) repairs the weakness. A **zero-day** is a weakness attacked before any patch exists.
+
+## 2. Malware (malicious software)
+| Malware | How it behaves |
 | --- | --- |
-| Virus | Attaches to files, needs a host |
-| Worm | Spreads by itself over networks |
-| Trojan | Poses as useful software |
-| Ransomware | Locks data and demands payment |
-| Spyware | Watches secretly |
-| Keylogger | Records keystrokes |
+| **Virus** | Attaches itself to a host file or program; spreads when that file is run or shared |
+| **Worm** | Copies itself across a network **by itself**, without a host file |
+| **Trojan horse** | Pretends to be a useful program but does harm in the background |
+| **Ransomware** | **Locks or encrypts files** and demands money (ransom) to unlock them. Examples: WannaCry (2017), Petya |
+| **Spyware** | Secretly watches what the user does and sends it out |
+| **Keylogger** | **Records every key pressed**, stealing passwords and card numbers |
+| **Adware** | Shows unwanted adverts |
+| **Rootkit** | Hides deep in the system and gives the attacker hidden control |
+| **Backdoor** | A secret way in that skips normal login |
+| **Logic bomb** | Malicious code that runs when a condition is met (a date, an event) |
+| **Bot / zombie** | An infected computer controlled from far away; many together form a **botnet** |
+| **Scareware** | Fake warnings ("Your PC is infected!") that push you to buy or install something |
 
-| Attack | Meaning |
+Signs of infection: a slow computer, pop-ups, programs that open by themselves, missing or renamed files, a changed browser home page.
+
+> **Trap:** A **virus needs a host file**; a **worm does not**. A **Trojan** does not copy itself at all, it tricks the user into installing it.
+
+## 3. Attacks on people (social engineering)
+**Social engineering** gets secret information by **tricking people**, not by breaking software.
+| Attack | What happens |
 | --- | --- |
-| Phishing | Fake email or site |
-| Vishing | Voice call fraud |
-| Smishing | SMS fraud |
-| DoS / DDoS | Flooding a service |
-| Social engineering | Tricking people |
+| **Phishing** | Fake emails or websites that look real (your bank, a courier) to steal passwords or card details |
+| **Spear phishing** | Phishing aimed at one chosen person or company |
+| **Whaling** | Phishing aimed at senior officials ("big fish") |
+| **Vishing** | Voice phishing, by phone call |
+| **Smishing** | SMS phishing, by text message |
+| **Pharming** | DNS or the hosts file is changed so that even a **correctly typed address** opens a fake site |
+| **Pretexting** | The attacker invents a story ("I am from your bank's KYC team") |
+| **Baiting** | A free gift or an infected pen drive left for someone to use |
+| **Shoulder surfing** | Watching someone type a PIN or password |
+| **Dumpster diving** | Searching thrown-away papers for information |
+| **Tailgating** | Following an authorised person through a secure door |
 
-## Comparisons and differences
-| Symmetric | Asymmetric |
+## 4. Attacks on networks and systems
+| Attack | What happens |
 | --- | --- |
-| One shared key | Public and private key pair |
-| AES | RSA |
+| **DoS** (Denial of Service) | One source floods a server so real users cannot reach it |
+| **DDoS** (Distributed Denial of Service) | **Many computers (a botnet) flood one target together** |
+| **Man-in-the-middle (MITM)** | The attacker secretly sits between two users and reads or changes their messages; also called eavesdropping |
+| **Session hijacking** | The attacker steals a session cookie and takes over a logged-in session |
+| **Spoofing** | Faking an identity: IP spoofing, email spoofing, caller-ID spoofing |
+| **Sniffing** | Capturing data packets on a network to read them |
+| **Brute force** | Trying every possible password |
+| **Dictionary attack** | Trying common words as passwords |
+| **SQL injection** | Typing database commands into a website form to read or change its data |
+| **Cross-site scripting (XSS)** | Injecting a harmful script into a web page that other users open |
+| **Teardrop attack** | Sending **overlapping or broken IP fragments** so the target cannot rebuild them and crashes |
+| **Ping of death** | Sending an oversized ping packet to crash a system |
+| **Smurf attack** | Flooding a target with ping replies using its spoofed address |
+| **Cryptojacking** | Secretly using someone's computer to mine cryptocurrency |
 
-| Authentication | Authorisation |
+## 5. Hackers and cyber criminals
+| Type | Who they are |
 | --- | --- |
-| Who you are | What you may do |
+| **White hat (ethical hacker)** | Tests systems **with permission** to find and fix weaknesses |
+| **Black hat** | Breaks in illegally to steal money or data or cause damage |
+| **Grey hat** | Breaks in without permission but without bad intent, then often reports the weakness |
+| **Script kiddie** | Unskilled; uses ready-made tools written by others |
+| **Hacktivist** | Attacks for a **political or social cause** |
+| **State-sponsored hacker** | Works for a government to spy, attack other countries or defend its own |
+| **Insider** | An employee or trusted person who misuses access |
+| **Cyber terrorist** | Attacks systems to cause fear or damage to a nation |
 
-## Practical example
-An SMS says your bank account will close unless you click a link and enter the OTP. It is **smishing**: do not click, and report it.
+## 6. Cybercrime terms
+- **Hacking**: entering a computer or data without permission (IT Act Section 66).
+- **Identity theft**: using someone's password, Aadhaar or other identity data (Section 66C).
+- **Cyber stalking**: using the internet to follow, threaten or frighten a person repeatedly.
+- **Cyber bullying**: harassing, insulting or humiliating someone online.
+- **Cyber defamation**: publishing false, harmful content about a person online.
+- **Spamming**: sending the same unwanted message to a very large number of people.
+- **Piracy**: copying or sharing paid software, films or music without permission; it breaks copyright law.
+- **Plagiarism**: presenting someone else's work as your own.
+- **Salami attack**: stealing tiny amounts from many accounts so no one notices.
+- **Data diddling**: changing data just before or while it is entered.
+- **Email bombing**: sending a huge number of emails to crash an inbox.
+- **Cyber squatting**: registering a domain name similar to a famous brand to profit from it.
 
-## Important exam points
-- Use long, different passwords and **two-factor authentication**.
-- Never share an OTP or PIN.
-- **CERT-In** is India's national agency for cyber incidents.
-- The national cyber crime helpline is **1930**.
+## 7. Protection
+- **Antivirus**: finds and removes malware. It needs **regular updates** (virus definitions) to know new threats. Examples: Quick Heal (Indian), Norton, McAfee, Kaspersky, Windows Defender (Microsoft Defender).
+- **Firewall**: guards a network by **allowing or blocking traffic according to rules**. It can be software (Windows Firewall) or a hardware device.
+- **Encryption**: changing readable data (**plaintext**) into a secret form (**ciphertext**) with a key; **decryption** changes it back.
+- **Backup**: copies of important files kept elsewhere so they can be restored, especially after ransomware. Keep at least one copy away from the computer.
+- **Patching and updates**: close known weaknesses.
+- **Strong passwords**: at least 8 to 12 characters mixing capitals, small letters, numbers and symbols; a different password for every account.
+- **Two-factor / multi-factor authentication (2FA/MFA)**: two of the three factors: something you **know** (password, PIN), something you **have** (phone, OTP, card), something you **are** (fingerprint, face, iris).
+- **OTP**: One Time Password, valid once and for a short time. Never share an OTP, PIN or CVV.
+- **CAPTCHA**: a test that tells humans and bots apart.
+- **VPN** (Virtual Private Network): an encrypted tunnel over the internet, useful on public Wi-Fi.
+- **HTTPS** and the **padlock** in the address bar show an encrypted (SSL/TLS) connection.
+- **IDS / IPS**: Intrusion Detection System warns about attacks; Intrusion Prevention System also blocks them.
+- **Honeypot**: a decoy system set up to attract and study attackers.
+- **Sandbox**: an isolated space where a suspicious program can run safely.
 
-## Commonly confused
-- **Virus vs worm**: needs a host and user action versus spreads by itself.
-- **Hashing vs encryption**: one-way versus reversible with a key.
+## 8. Encryption and keys
+| Symmetric encryption | Asymmetric (public key) encryption |
+| --- | --- |
+| **One shared secret key** locks and unlocks | A **key pair**: a **public key** (shared with all) and a **private key** (kept secret) |
+| Fast; used for bulk data | Slower; used for key exchange and signatures |
+| Examples: **AES**, DES, 3DES | Examples: **RSA**, ECC, Diffie–Hellman |
 
-## Quick revision
-1. CIA: confidentiality, integrity, availability.
-2. Worms self-spread.
-3. AES symmetric, RSA asymmetric.
-4. HTTPS encrypts web traffic.
-5. Backups defeat ransomware damage.
+- A message locked with your **public key** can be opened **only with your private key**.
+- A **digital signature** is made with the sender's **private key** and checked with the sender's **public key**. It proves who sent the data and that it was not changed (authentication and integrity, plus non-repudiation).
+- A **hash** (MD5, SHA-1, SHA-256) is a fixed-length fingerprint of data; any change gives a different hash. It cannot be reversed.
+- A **digital certificate** links a public key to its owner and is issued by a **Certifying Authority (CA)**.
 
-## Asked in past papers
-- **Botnet**: a group of infected computers (bots or zombies) controlled by a criminal, often used for DDoS.
-- **Pharming**: sends users to a fake site even when the address is typed correctly.
-- **Man-in-the-middle**: an attacker secretly reads or changes messages between two users.
-- **Teardrop**: overlapping IP fragments crash the target.
-- **Exploit**: code that uses a weakness (vulnerability). A **patch** repairs it.
-- **Black hat** hackers steal, **white hat** hackers test with permission, **state-sponsored** hackers work for a government.
-- **Cyberstalking** is repeated threats online. **Cyber defamation** is publishing false, harmful content. **Piracy** is illegal copying.
+## 9. Indian bodies to know
+- **CERT-In** (Indian Computer Emergency Response Team, under MeitY, set up 2004): national agency for responding to cyber incidents.
+- **I4C** (Indian Cyber Crime Coordination Centre, under the Ministry of Home Affairs).
+- **National cybercrime helpline: 1930**; reporting portal **cybercrime.gov.in**.
+- **NCIIPC** protects critical information infrastructure (power, banking, telecom).
+- **Cyber Swachhta Kendra**: free botnet cleaning and malware analysis centre run by CERT-In.
 
-## Practice questions
-**Q1 (Easy).** Which malware locks files and demands money?
-- A) Ransomware  B) Spyware  C) Keylogger  D) Adware
-- **Answer: A.**
+## 10. Asked in past papers
+- A fake website that looks like your bank is a **phishing site**.
+- Hackers who steal money are **black hat**; ethical testers with permission are **white hat**.
+- **OTP** = One Time Password.
+- A **firewall** allows or blocks traffic by rules.
+- Changing data into a secret form is **encryption**; turning it back is decryption.
+- Copying files elsewhere to restore them later is a **backup**.
+- Sending the same unwanted message to very many people is **spamming**.
+- **Ransomware** locks files and asks for money; a **keylogger** records key presses.
+- **Antivirus** finds and removes harmful software.
+- False, hurtful posts about a person are **cyber defamation**; repeated online threats are **cyberstalking**.
+- Tricking people for secrets is **social engineering**.
+- A message locked with your public key opens with **your private key**.
+- A group of infected computers controlled remotely is a **botnet**; DDoS = **Distributed Denial of Service**.
+- Entering a system without permission is **hacking**; copying paid software or films is **piracy**.
+- A hacker with a political or social cause is a **hacktivist**; one working for a government is **state-sponsored**.
+- A **worm** spreads by itself without a host file.
+- **Confidentiality** = only allowed people can see information.
+- Someone secretly reading and changing messages between two users is a **man-in-the-middle** attack.
+- A correctly typed address opening a fake site is **pharming**.
+- Code that uses a software weakness is an **exploit**.
+- Overlapping IP fragments that crash a computer are a **teardrop** attack.
 
-**Q2 (Easy).** A fake email asking for your password is:
-- A) firewall  B) backup  C) phishing  D) encryption
-- **Answer: C.**
+## 11. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Virus vs worm** | Needs a host file vs spreads by itself |
+| **Worm vs Trojan** | Self-copying vs disguised as a useful program, no self-copying |
+| **Phishing vs pharming** | Tricks you into clicking a fake link vs redirects even a correct address (DNS poisoning) |
+| **Vishing vs smishing** | Phone call vs SMS |
+| **DoS vs DDoS** | One attacking source vs many (a botnet) |
+| **Spyware vs keylogger** | Watches activity in general vs records key presses |
+| **Authentication vs authorisation** | Who you are vs what you are allowed to do |
+| **Symmetric vs asymmetric** | One shared key vs public–private key pair |
+| **Encryption vs hashing** | Reversible with a key vs one-way fingerprint |
+| **IDS vs IPS** | Detects and alerts vs detects and blocks |
+| **Firewall vs antivirus** | Filters network traffic vs finds malware in files |
+| **Black vs white vs grey hat** | Illegal for gain vs with permission vs without permission but not malicious |
 
-**Q3 (Medium).** Which spreads across a network without attaching to a file?
-- A) Trojan  B) Virus  C) Macro comment  D) Worm
-- **Answer: D.**
+> **Trap:** In a **digital signature** the sender signs with **their own private key**. In **encryption for privacy** the sender locks with the **receiver's public key**.
 
-**Q4 (Medium).** RSA is an example of:
-- A) compression  B) asymmetric encryption  C) symmetric encryption  D) hashing only
-- **Answer: B.**
+## 12. Memory aids
+- **CIA** = **C**an only see (confidential), **I**s not changed (integrity), **A**lways there (availability).
+- **V-S-P**: **V**ishing = **V**oice, **S**mishing = **S**MS, **Ph**ishing = email/web ("fishing" for passwords).
+- **Worm walks alone**; **virus needs a vehicle (host)**.
+- **Ransom = money**: ransomware wants payment.
+- **Know – Have – Are** are the three authentication factors.
 
-**Q5 (Medium).** Unauthorised change to marks breaks which goal?
-- A) Availability  B) Scalability  C) Portability  D) Integrity
-- **Answer: D.**
+## 13. One-minute revision
+1. CIA triad: Confidentiality, Integrity, Availability.
+2. Virus needs a host; worm spreads alone; Trojan disguises itself.
+3. Ransomware encrypts files for money; keylogger records keys.
+4. Phishing = fake email/site; vishing = call; smishing = SMS; pharming = DNS redirect.
+5. DDoS uses a botnet to flood a target.
+6. Firewall filters traffic; antivirus removes malware and needs updates.
+7. Public key locks, private key unlocks; signatures use the sender's private key.
+8. AES symmetric; RSA asymmetric; SHA/MD5 are hashes.
+9. White hat = ethical with permission; hacktivist = political cause.
+10. CERT-In handles cyber incidents; helpline 1930; cybercrime.gov.in.
 
-**Q6 (Hard).** Checking what a signed-in user is allowed to do is:
-- A) authorisation  B) authentication  C) encryption  D) auditing
-- **Answer: A.**
+## 14. Practice questions
+**Q1 (Easy).** Which malware spreads across a network by itself without a host file?
+- A) Virus  B) Worm  C) Trojan  D) Adware
+- **Answer: B.** A virus needs a host file.
+
+**Q2 (Easy).** Fraud by SMS asking for an OTP is called:
+- A) Vishing  B) Phishing  C) Smishing  D) Pharming
+- **Answer: C.** Vishing is by phone call.
+
+**Q3 (Easy).** Which device or program allows or blocks network traffic by rules?
+- A) Antivirus  B) Firewall  C) Router table  D) Proxy cache
+- **Answer: B.** Antivirus scans files for malware.
+
+**Q4 (Medium).** Which part of the CIA triad is broken when a hacker changes marks stored in a database?
+- A) Confidentiality  B) Integrity  C) Availability  D) Authentication
+- **Answer: B.** Integrity means data is not changed wrongly.
+
+**Q5 (Medium).** A message is encrypted with Ravi's public key. Which key can decrypt it?
+- A) Ravi's public key  B) The sender's private key  C) Ravi's private key  D) Any public key
+- **Answer: C.** Only the matching private key opens it.
+
+**Q6 (Medium).** Thousands of infected computers flood a website at the same moment. This is:
+- A) DoS  B) DDoS  C) Phishing  D) Spoofing
+- **Answer: B.** Many sources together make it distributed.
+
+**Q7 (Medium).** Which is an example of asymmetric encryption?
+- A) AES  B) DES  C) RSA  D) 3DES
+- **Answer: C.** AES, DES and 3DES use one shared key.
+
+**Q8 (Medium).** A hacker who attacks government sites to protest a law is a:
+- A) Script kiddie  B) Hacktivist  C) White hat  D) Insider
+- **Answer: B.** Hacktivists attack for a political or social cause.
+
+**Q9 (Hard).** A user types the correct bank address but reaches a fake site because DNS was poisoned. This is:
+- A) Phishing  B) Pharming  C) Sniffing  D) Spear phishing
+- **Answer: B.** Phishing needs the user to click a fake link.
+
+**Q10 (Hard).** Which statement about a digital signature is correct?
+- A) It is made with the receiver's public key  B) It hides the message from everyone  C) It is made with the sender's private key and checked with the sender's public key  D) It needs no keys
+- **Answer: C.** It proves the sender and that the data was not changed.
 
 ## Sources
-- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- CERT-In: https://www.cert-in.org.in/
-- National Cyber Crime Reporting Portal: https://cybercrime.gov.in/$n$),
+- DGT COPA CTS 3.0 (cyber security scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- CERT-In: https://www.cert-in.org.in
+- National Cyber Crime Reporting Portal: https://cybercrime.gov.in
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('ecommerce', 'basics', 'E-commerce: exam notes', $n$## Concept explanation
 **E-commerce** is buying and selling goods or services over electronic networks, mainly the Internet.
 
@@ -3600,349 +3740,670 @@ This lists cities with more than five passing students, largest first.
 ## Sources
 - DGT COPA CTS 3.0, pages 28-29: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - MySQL Reference Manual, SELECT: https://dev.mysql.com/doc/refman/8.4/en/select.html$n$),
-    ('networking', 'devices', 'Network devices and cabling: exam notes', $n$## Concept explanation
-Network devices join computers and move data between them. To remember what a device does, ask **which address it reads**. A hub reads none, a switch reads MAC addresses and a router reads IP addresses.
+    ('networking', 'devices', 'Network devices and cabling: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from network devices and cabling. Most asked: **which device does a job** (hub, switch, router, gateway, repeater, bridge, brouter), **the OSI layer of each device**, **connectors** (RJ-45, RJ-11, BNC, LC/SC/ST), **cable types** and their limits, **Wi-Fi and Ethernet standards**, and **peer-to-peer vs client–server**.
+
+## 1. Understand the topic
+Network devices join computers and carry data between them. The easiest way to remember what a device does is to ask **which address it reads**:
+- a **hub** or **repeater** reads **no address**; it just repeats bits (Physical layer, 1);
+- a **switch** or **bridge** reads **MAC addresses** (Data Link layer, 2);
+- a **router** reads **IP addresses** (Network layer, 3);
+- a **gateway** understands whole **protocols** (can work at all layers, up to 7).
 
 ```
  PC ─┐
- PC ─┼─ SWITCH ── ROUTER ── MODEM ── Internet
- PC ─┘   (LAN)    (between networks)
+ PC ─┼─ SWITCH ── ROUTER ── MODEM / ONT ── ISP ── Internet
+ PC ─┘   (inside one LAN)  (between networks)
+ Laptop ~~~ ACCESS POINT ─┘ (Wi-Fi joins the wired LAN)
 ```
 
-## Important definitions
-- **LAN**: network in a small area such as a room or building.
-- **MAN**: network covering a city. **WAN**: network covering countries. The Internet is the largest WAN.
-- **NIC**: network interface card. It carries the MAC address.
-- **Topology**: the layout of a network (bus, star, ring, mesh, tree).
-- **Bandwidth**: data a link can carry per second, measured in bps.
+**Network models:**
+- **Peer-to-peer (P2P)**: **every computer is both client and server**; no central server; cheap and good for a small office or home.
+- **Client–server**: files, printers and applications are kept on a **central server**; clients request services. Easier to secure, back up and manage; used in larger offices.
 
-## Important facts for the exam
+## 2. Network devices
 | Device | OSI layer | What it does |
 | --- | --- | --- |
-| Repeater | 1 | Regenerates a weak signal |
-| Hub | 1 | Sends incoming data to every port |
-| Switch | 2 | Sends a frame only to the port of the destination MAC |
-| Bridge | 2 | Joins two LAN segments |
-| Access point | 2 | Lets wireless devices join a wired LAN |
-| Router | 3 | Moves packets between networks using IP |
-| Gateway | Up to 7 | Joins networks that use different protocols |
-| Modem | 1 | Converts digital signals for the line and back |
+| **NIC** (network interface card / network adapter) | 1–2 | Connects a computer to the network; holds the **48-bit MAC address** |
+| **Repeater** | **1 Physical** | **Regenerates (strengthens) a weak signal** so it can travel further |
+| **Hub** | **1 Physical** | Sends every incoming signal **to all ports**; one shared collision domain. Active hubs amplify; passive hubs do not |
+| **Bridge** | **2 Data Link** | Joins **two LAN segments** and filters traffic by MAC address |
+| **Switch** | **2 Data Link** | **Learns MAC addresses** and sends each frame **only to the port where it is needed**; each port is its own collision domain |
+| Layer-3 switch | 3 | A switch that can also route between VLANs |
+| **Router** | **3 Network** | **Moves packets between different networks by reading IP addresses**; chooses the best path using a routing table; separates broadcast domains |
+| **Brouter** | 2 and 3 | **Works as both bridge and router**: routes the protocols it knows and bridges the others |
+| **Gateway** | **All layers (up to 7)** | **Joins networks that use different protocols** and translates between them |
+| **Modem** (modulator–demodulator) | 1 | Converts **digital** computer signals to **analog** line signals and back (dial-up, DSL, cable modem) |
+| **Access point (WAP)** | 2 | Lets **wireless devices join a wired LAN** |
+| Wireless router | 1–3 | Router + switch + access point in one box (home Wi-Fi) |
+| **Firewall** | 3–7 | Allows or blocks traffic by rules |
+| Proxy server | 7 | Makes requests on behalf of clients; can cache pages and filter sites |
+| ONT / ONU | 1 | Fibre box at home that converts light to Ethernet (FTTH) |
+| Patch panel | 1 | Ends fixed building cables in a rack, so short patch cords can link them to a switch |
 
-- A UTP cable uses an **RJ-45** connector. A telephone line uses RJ-11.
-- UTP copper Ethernet segments are limited to **100 metres**.
-- **Optical fibre** carries light, is fast and is not affected by electrical interference.
-- Wi-Fi is the **IEEE 802.11** family. Ethernet is **IEEE 802.3**.
+> **Trap:** A **hub** sends data to **all** ports; a **switch** sends it **only** to the right port. A **router** connects **different networks**; a **switch** connects devices **inside one network**.
 
-## Comparisons and differences
+## 3. Twisted-pair cables
+Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most common LAN cable; **STP** (shielded) has foil for noisy places.
+
+| Category | Highest speed | Notes |
+| --- | --- | --- |
+| Cat 3 | 10 Mbps | Telephone, old 10Base-T |
+| Cat 5 | 100 Mbps | Fast Ethernet |
+| **Cat 5e** | 1 Gbps | Most common in offices |
+| Cat 6 | 1 Gbps (10 Gbps up to 55 m) | |
+| Cat 6a | 10 Gbps up to 100 m | |
+| Cat 7 / 8 | 10 / 25–40 Gbps | Shielded, data centres |
+
+- A twisted-pair Ethernet cable ends in an **RJ-45** connector (**8 pins**, 4 pairs). A telephone line uses **RJ-11** (smaller, 4 or 6 positions).
+- A copper Ethernet segment (UTP) can be at most **100 metres** long.
+- Colour standards: **T568A** and **T568B**.
+
 | Straight-through cable | Crossover cable |
 | --- | --- |
-| Same wiring on both ends (T568B to T568B) | T568A on one end, T568B on the other |
-| Unlike devices: PC to switch | Like devices: PC to PC |
+| **Same standard on both ends** (T568B–T568B) | **T568A on one end, T568B on the other** |
+| Joins **unlike devices**: PC to switch, switch to router | Joins **like devices**: PC to PC, switch to switch |
 
-| Topology | Strength | Weakness |
+A **rollover (console) cable** connects a PC to a router's console port. Modern devices with **Auto-MDIX** work with either cable.
+
+**Tools:** **crimping tool** (fits RJ-45 plugs), **punch-down tool** (fits wires into a patch panel or keystone jack), **cable tester** (checks each wire), wire stripper, **LAN tester**.
+
+## 4. Coaxial cable
+A copper centre wire, insulation, a braided shield and an outer cover.
+| Cable | Impedance | Use |
 | --- | --- | --- |
-| Bus | Little cable | A break in the backbone stops the network |
-| Star | One cable failure affects one PC | Central device failure stops all |
-| Ring | Orderly access | One break can stop the ring |
-| Mesh | Many paths, very reliable | Costly cabling |
+| **RG-58** | **50 ohm** | **Thin Ethernet (10Base2)** with **BNC** connectors |
+| RG-8 | 50 ohm | Thick Ethernet (10Base5) |
+| **RG-59** | **75 ohm** | **Cable TV**, CCTV |
+| RG-6 | 75 ohm | Cable TV, satellite, broadband (F-connector) |
 
-## Practical example
-In a lab, three PCs connect to one switch with straight cables. The switch connects to a router, which connects to the Internet. Test a PC with `ping` to the router's address: a reply shows the cable, switch and IP settings work.
+- **10Base2** = 10 Mbps, baseband, about 185–200 m (thinnet). **10Base5** = 500 m (thicknet).
+- Coax connectors: **BNC**, F-type, N-type.
 
-## Important exam points
-- A full mesh of **n** devices needs **n(n−1)/2** links. For 5 devices that is 10.
-- A switch splits collision domains. A router splits broadcast domains.
-- Patch panels terminate fixed cabling. A punch-down tool fits the wires.
-- Modern switch ports often detect cable type automatically (auto MDI-X).
+## 5. Optical fibre
+**Fibre-optic cable carries data as light** through glass or plastic. It is very fast, goes long distances, and is **not affected by electrical noise** (EMI) or lightning; it is hard to tap, so it is secure.
+| Single-mode fibre (SMF) | Multimode fibre (MMF) |
+| --- | --- |
+| Very thin core (about 9 µm); one light path | Thicker core (50 or 62.5 µm); many paths |
+| **Laser** light; very long distances (tens of km) | **LED** or VCSEL light; shorter distances (up to about 500 m at 10 Gbps) |
+| Telecom backbones, ISPs | Inside buildings and data centres |
 
-## Commonly confused
-- **Hub vs switch**: the hub repeats to all, the switch chooses one port.
-- **Modem vs router**: the modem connects you to the provider, the router shares that connection among devices.
-- **Bandwidth vs speed felt**: bandwidth is the capacity; delay (latency) is separate.
-- **bps vs Bps**: small b is bits, capital B is bytes. 8 bits make 1 byte.
+- Fibre connectors: **LC** (Lucent Connector, small), **SC** (square, push-pull), **ST** (round, twist-lock), MT-RJ.
+- **10GBASE-SR** = short reach on multimode; **10GBASE-LR** = **10 Gbps over single-mode up to 10 km** (long reach); **10GBASE-ER** = extended reach, 40 km.
 
-## Quick revision
-1. Hub and repeater: layer 1.
-2. Switch and bridge: layer 2.
-3. Router: layer 3.
-4. RJ-45 for LAN, 100 m limit on UTP.
-5. 802.3 Ethernet, 802.11 Wi-Fi.
-6. Star is the usual LAN topology.
-7. Full mesh links are n(n−1)/2.
-
-## Asked in past papers
-- **RG-58**: 50 ohm coaxial cable, used in thin Ethernet (10Base2). **RG-59**: 75 ohm, used for cable TV.
-- **Fibre connectors**: LC (Lucent Connector), SC and ST.
-- **10GBASE-LR**: 10 Gbps over single-mode fibre up to 10 km. 10GBASE-ER reaches 40 km.
-- **Brouter**: works as both bridge and router.
-- **Peer-to-peer**: all computers are equal. **Client-server**: a server keeps the files and applications.
-
-## Practice questions
-**Q1 (Easy).** Which device sends incoming data out of all its other ports?
-- A) Switch  B) Hub  C) Router  D) Modem
-- **Answer: B.** A hub does not read addresses.
-
-**Q2 (Medium).** How many links does a full mesh of 6 computers need?
-- A) 6  B) 12  C) 15  D) 30
-- **Answer: C.** 6 × 5 / 2 = 15.
-
-**Q3 (Easy).** Which cable is least affected by electromagnetic interference?
-- A) Optical fibre  B) UTP  C) Coaxial  D) Telephone wire
-- **Answer: A.** It carries light.
-
-**Q4 (Medium).** Which cable directly joins two PCs that lack auto MDI-X?
-- A) Straight-through  B) Rollover  C) Telephone  D) Crossover
-- **Answer: D.**
-
-**Q5 (Medium).** A device that joins two networks using completely different protocols is a:
-- A) Repeater  B) Hub  C) Gateway  D) Patch panel
-- **Answer: C.**
-
-**Q6 (Hard).** An 8 Mbps link transfers at most how much data per second?
-- A) 8 MB  B) 1 MB  C) 64 MB  D) 800 KB
-- **Answer: B.** 8 megabits ÷ 8 = 1 megabyte.
-
-## Sources
-- DGT COPA CTS 3.0, pages 29-30: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- IEEE 802.3 (Ethernet) and IEEE 802.11 (Wi-Fi) standards: https://standards.ieee.org/
-- Device layer mapping is standard textbook usage.$n$),
-    ('networking', 'internet', 'Internet services and protocols: exam notes', $n$## Concept explanation
-The **Internet** is a worldwide network of networks using TCP/IP. The **World Wide Web** is one service on it: linked pages viewed in a browser. Email, file transfer and video calls are other services.
-
-```
- You type a URL
-   → DNS finds the IP address
-   → Browser connects to the web server
-   → Server sends the page (HTTP/HTTPS)
-   → Browser displays it
-```
-
-## Important definitions
-- **URL**: full address of a resource, for example `https://example.com/about`.
-- **Domain name**: human-readable name such as example.com.
-- **IP address**: number identifying a host.
-- **ISP**: Internet service provider.
-- **Web browser**: Chrome, Firefox, Edge, Safari.
-- **Web server**: computer and software that send web pages, for example Apache or IIS.
-- **Search engine**: finds pages, for example Google or Bing. It is not a browser.
-
-## Important facts for the exam
-| Protocol | Use | Port |
+## 6. Ethernet naming
+**Speed + BASE (baseband) + medium.** Example: **100BASE-TX** = 100 Mbps over twisted pair.
+| Standard | Speed | Medium |
 | --- | --- | --- |
-| HTTP | Web pages | 80 |
-| HTTPS | Encrypted web pages | 443 |
-| FTP | File transfer | 21 (control), 20 (data) |
-| SMTP | Sending email | 25 |
-| POP3 | Downloading email | 110 |
-| IMAP | Reading email kept on the server | 143 |
-| DNS | Name to IP address | 53 |
-| DHCP | Automatic IP configuration | 67 and 68 |
+| 10BASE5 / 10BASE2 | 10 Mbps | Thick / thin coax |
+| **10BASE-T** | 10 Mbps | Twisted pair |
+| **100BASE-TX** (Fast Ethernet) | 100 Mbps | Cat 5 UTP |
+| **1000BASE-T** (Gigabit) | 1 Gbps | Cat 5e/6 UTP |
+| 1000BASE-SX / LX | 1 Gbps | Multimode / single-mode fibre |
+| 10GBASE-T | 10 Gbps | Cat 6a UTP |
 
-- **WWW** was proposed by **Tim Berners-Lee** at CERN in 1989.
-- **ARPANET** was the forerunner of the Internet.
-- Top-level domains: `.com` commercial, `.org` organisation, `.edu` education, `.gov` government, `.in` India.
-- A **cookie** is a small piece of data a site stores in your browser.
+Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detection) on shared media. Wi-Fi uses **CSMA/CA** (Collision Avoidance).
 
-## Comparisons and differences
-| POP3 | IMAP |
+## 7. Wireless standards
+| IEEE standard | Name | Band | Top speed |
+| --- | --- | --- | --- |
+| 802.11b | — | 2.4 GHz | 11 Mbps |
+| 802.11a | — | 5 GHz | 54 Mbps |
+| 802.11g | — | 2.4 GHz | 54 Mbps |
+| 802.11n | Wi-Fi 4 | 2.4 / 5 GHz | 600 Mbps |
+| 802.11ac | Wi-Fi 5 | 5 GHz | about 3.5 Gbps |
+| 802.11ax | Wi-Fi 6 / 6E | 2.4 / 5 / 6 GHz | about 9.6 Gbps |
+
+- **IEEE 802.11 = Wi-Fi (wireless LAN)**, **802.3 = Ethernet**, **802.5 = Token Ring**, **802.15 = Bluetooth (PAN)**, 802.16 = WiMAX.
+- **SSID** is the network name. Security: WEP (weak, old) → WPA → **WPA2** → **WPA3** (newest).
+- **Bluetooth** (802.15.1) range is about 10 m; it forms a **piconet**. **Infrared** needs line of sight. **NFC** works within a few centimetres.
+
+## 8. Network size and terms
+- **PAN** (personal, a few metres), **LAN** (room or building), **CAN** (campus), **MAN** (city), **WAN** (country or world; **the Internet is the largest WAN**).
+- **Bandwidth**: the amount of data a link can carry per second, measured in **bps** (Kbps, Mbps, Gbps).
+- **Latency**: delay; **throughput**: actual data delivered.
+- **Collision domain**: devices whose signals can collide; **switches split collision domains**. **Broadcast domain**: devices that receive a broadcast; **routers split broadcast domains**.
+- **VLAN**: one physical switch split into separate logical networks.
+
+## 9. Asked in past papers
+- **802.11** is the Wi-Fi family; 802.3 Ethernet, 802.5 token ring, 802.15 Bluetooth.
+- A twisted-pair cable joins a computer with an **RJ-45** connector; RJ-11 is for telephones.
+- A **hub** works at the **Physical** layer.
+- In a **peer-to-peer** network every computer is both client and server; in **client–server** files are kept on a central computer.
+- A **switch** sends each frame only where it is needed.
+- A **gateway** joins networks using different protocols.
+- A **repeater** makes a weak signal strong again.
+- A **router** sends packets between networks by reading IP addresses.
+- **Fibre optic** cable carries data as light; **LC** is a fibre connector.
+- **RG-59** coaxial cable is **75 ohm** (cable TV); thin Ethernet **10Base2** used **RG-58** (50 ohm).
+- A **brouter** works as both bridge and router.
+- **10GBASE-LR** carries 10 Gbps over single-mode fibre up to 10 km.
+
+## 10. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Usually downloads mail to one device | Keeps mail on the server |
-| Poor for many devices | Syncs across devices |
+| **Hub vs switch** | Sends to all ports (layer 1) vs only to the destination port by MAC (layer 2) |
+| **Switch vs router** | Inside one LAN by MAC vs between networks by IP |
+| **Bridge vs switch** | Joins two segments, few ports vs many ports, a "multi-port bridge" |
+| **Router vs gateway** | Same protocol, different networks vs different protocols, translates |
+| **Repeater vs amplifier** | Regenerates a clean digital signal vs boosts signal and noise |
+| **Modem vs router** | Converts signals for the ISP line vs directs packets between networks |
+| **Straight vs crossover** | Unlike devices vs like devices |
+| **RJ-45 vs RJ-11** | 8-pin network vs smaller telephone connector |
+| **Single-mode vs multimode** | Thin core, laser, long distance vs thick core, LED, short distance |
+| **UTP vs STP** | No shield vs foil shield against interference |
+| **Peer-to-peer vs client–server** | All equal vs central server |
 
-| HTTP | HTTPS |
-| --- | --- |
-| Plain text | Encrypted with TLS |
-| Port 80 | Port 443 |
+## 11. Memory aids
+- **"Hubs Shout, Switches Whisper, Routers Read maps"**: hub to all, switch to one, router by IP.
+- **Layer by letters**: **R**epeater and hub **1**; **B**ridge and **S**witch **2**; **R**outer **3**; **G**ateway **all**.
+- **RJ-45 = 4 pairs, 8 pins, LAN**; **RJ-11 = 1 phone line**.
+- **75 ohm = TV**; **50 ohm = old Ethernet**.
+- **S-L-E** for 10G fibre: **S**hort, **L**ong (10 km), **E**xtended (40 km).
 
-## Practical example
-Email from ravi@example.com to sita@example.org: Ravi's program sends it with **SMTP**; Sita reads it with **IMAP** or **POP3**.
+## 12. One-minute revision
+1. Repeater and hub: layer 1. Bridge and switch: layer 2. Router: layer 3. Gateway: all layers.
+2. Switch sends to one port by MAC; hub sends to all.
+3. Router joins different networks by IP; gateway joins different protocols.
+4. Brouter = bridge + router.
+5. RJ-45 for UTP (8 pins); RJ-11 for phone; BNC for coax; LC/SC/ST for fibre.
+6. UTP Ethernet limit 100 m.
+7. Straight-through for unlike devices; crossover for like devices.
+8. Fibre carries light, immune to electrical noise; single-mode for long distance.
+9. 802.3 Ethernet, 802.11 Wi-Fi, 802.15 Bluetooth.
+10. P2P = all equal; client–server = central server.
 
-```
-ravi ──SMTP──> mail server ──SMTP──> mail server ──IMAP/POP3──> sita
-```
+## 13. Practice questions
+**Q1 (Easy).** Which device sends data only to the port where the destination computer is connected?
+- A) Hub  B) Repeater  C) Switch  D) Modem
+- **Answer: C.** A hub sends to every port.
 
-## Important exam points
-- In an email address, the part after `@` is the domain.
-- **CC** recipients are visible to all. **BCC** recipients are hidden.
-- Spam is unwanted bulk email. Phishing is a fake message that steals details.
-- `ping` tests reachability. `ipconfig` shows the Windows IP configuration. `nslookup` queries DNS.
-- A padlock in the browser means the connection is encrypted. It does not prove the site is honest.
-
-## Commonly confused
-- **Internet vs WWW**: the network versus one service on it.
-- **Browser vs search engine**: software versus website service.
-- **Download vs upload**: to your device versus from your device.
-- **DNS vs DHCP**: DNS looks up names; DHCP hands out addresses.
-
-## Quick revision
-1. Internet is the network; WWW is a service.
-2. HTTP 80, HTTPS 443, DNS 53.
-3. SMTP sends; POP3 and IMAP receive.
-4. Tim Berners-Lee created the WWW.
-5. URL contains protocol, domain and path.
-6. BCC is hidden from other recipients.
-7. A search engine is not a browser.
-
-## Asked in past papers
-- **ICANN**, through IANA, coordinates domain names and IP address blocks.
-- **ISOC** (Internet Society, 1992) supports open internet standards.
-- **ARPANET** (1969) was the network that led to the internet.
-- **FTP** was first described by Abhay Bhushan in RFC 114 (1971).
-- A browser opens web pages; a search engine such as Google is a website that finds them.
-
-## Practice questions
-**Q1 (Easy).** Which is a web browser?
-- A) Google Search  B) Firefox  C) Gmail  D) Apache
+**Q2 (Easy).** Which connector is used on a twisted-pair LAN cable?
+- A) RJ-11  B) RJ-45  C) BNC  D) LC
 - **Answer: B.**
 
-**Q2 (Easy).** Which protocol is used to send email between servers?
+**Q3 (Easy).** Which device regenerates a weak signal?
+- A) Router  B) Repeater  C) Gateway  D) Bridge
+- **Answer: B.**
+
+**Q4 (Medium).** At which OSI layer does a router work?
+- A) Physical  B) Data Link  C) Network  D) Transport
+- **Answer: C.** It reads IP addresses.
+
+**Q5 (Medium).** Which cable is best between two buildings 2 km apart near heavy electrical machines?
+- A) UTP Cat 5e  B) STP  C) Coaxial RG-59  D) Single-mode fibre
+- **Answer: D.** Fibre is immune to electrical noise and covers long distances.
+
+**Q6 (Medium).** Two computers are joined directly without a switch (no Auto-MDIX). Which cable is needed?
+- A) Straight-through  B) Crossover  C) Rollover  D) Coaxial
+- **Answer: B.** Like devices need a crossover cable.
+
+**Q7 (Medium).** Which IEEE standard is Wi-Fi?
+- A) 802.3  B) 802.5  C) 802.11  D) 802.15
+- **Answer: C.**
+
+**Q8 (Medium).** A small office has five computers sharing files with no dedicated server. This is a:
+- A) Client–server network  B) Peer-to-peer network  C) MAN  D) VLAN
+- **Answer: B.**
+
+**Q9 (Hard).** Which device translates between networks that use different protocols?
+- A) Switch  B) Bridge  C) Gateway  D) Hub
+- **Answer: C.**
+
+**Q10 (Hard).** What is the impedance of RG-59 coaxial cable?
+- A) 50 ohm  B) 75 ohm  C) 93 ohm  D) 100 ohm
+- **Answer: B.** RG-58 is 50 ohm.
+
+## Sources
+- DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IEEE 802 LAN/MAN standards: https://www.ieee802.org
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'internet', 'Internet services and protocols: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from the Internet, the web and email. Most asked: **protocols and their ports** (HTTP, FTP, SMTP, POP3, IMAP, Telnet), **email fields** (CC, BCC), **browser vs search engine**, **internet history** (ARPANET, WWW) and **who runs the internet** (ICANN, ISOC, IETF).
+
+## 1. Understand the topic
+The **Internet** is a worldwide **network of networks** that all use the **TCP/IP** protocols. Nobody owns it; organisations coordinate its addresses and standards.
+
+The **World Wide Web (WWW)** is **one service on the Internet**: linked documents (web pages) that you open in a **web browser** using **HTTP/HTTPS**. Email, file transfer, video calls, online games and chat are other services.
+
+```
+ You type a URL in the browser
+   → DNS turns the domain name into an IP address
+   → the browser connects to the web server (port 80 or 443)
+   → the server sends the page (HTML, CSS, JavaScript, pictures)
+   → the browser displays it
+```
+
+**Ways to connect:** dial-up (modem on a phone line, up to 56 Kbps), **DSL/ADSL** (broadband on a phone line), cable broadband, **fibre (FTTH)**, **mobile data** (3G, 4G, 5G), **Wi-Fi hotspot**, satellite, leased line. An **ISP** (Internet Service Provider, such as BSNL, Jio, Airtel) gives the connection. A **modem** (modulator–demodulator) changes digital signals to analog for a telephone line and back.
+
+## 2. Web terms
+| Term | Meaning |
+| --- | --- |
+| **Web page** | One document on the web, written in **HTML** |
+| **Website** | A set of linked pages under one domain |
+| **Home page** | The **first page** of a website; links to the others. Also the page a browser opens at start |
+| **URL** | Uniform Resource Locator: the full address of a resource |
+| **Hyperlink** | Clickable text or picture that opens another page |
+| **Web browser** | Software that **opens and shows web pages**: Chrome, Firefox, Edge, Safari, Opera. **Mosaic** (1993) was the first popular graphical browser; **Netscape Navigator** followed |
+| **Search engine** | A **website that finds pages**: **Google**, Bing, Yahoo, DuckDuckGo. It is **not** a browser |
+| **Web server** | Computer and software that send pages: **Apache**, Nginx, Microsoft **IIS** |
+| **Web hosting** | Renting space on a server to keep a website online |
+| **Cookie** | Small piece of data a site stores in your browser (login, preferences) |
+| **Cache** | Saved copies of pages and pictures so they load faster next time |
+| **Bookmark / Favourite** | A saved link to a page |
+| **History** | List of pages visited; **Incognito / Private** mode does not keep it |
+| **Plug-in / extension** | Adds features to a browser |
+| **Blog, vlog, wiki, forum, podcast** | Web logs, video logs, pages anyone can edit (Wikipedia), discussion boards, audio shows |
+| **Intranet / Extranet** | Private network inside an organisation / part of it opened to partners |
+
+**Parts of a URL:** `https://www.example.co.in:443/courses/copa.html?id=7#fees`
+- `https` = **protocol**; `www.example.co.in` = **domain name** (host); `.in` = **top-level domain (TLD)**; `443` = port; `/courses/copa.html` = **path** and file; `?id=7` = query; `#fees` = fragment.
+
+**Top-level domains:** .com (commercial), .org (organisation), .net (network), **.edu** (education), **.gov** (government), .mil (US military), .int (international bodies), **.in** (India), .uk, .us (country codes), .info, .biz, .ac.in (academic India), .nic.in (Indian government sites hosted by NIC), .gov.in.
+
+## 3. Protocols and ports
+| Protocol | Full form | Job | Port |
+| --- | --- | --- | --- |
+| **HTTP** | HyperText Transfer Protocol | Web pages | **80** |
+| **HTTPS** | HTTP Secure | Encrypted web pages (TLS); padlock icon | **443** |
+| **FTP** | **File Transfer Protocol** | **Uploading and downloading files** | **20** data, **21** control |
+| SFTP / FTPS | Secure FTP | Encrypted file transfer | 22 / 990 |
+| **SMTP** | Simple Mail Transfer Protocol | **Sending** email | **25** (587 for submission) |
+| **POP3** | Post Office Protocol 3 | **Downloads** mail from the server to one computer | **110** |
+| **IMAP** | Internet Message Access Protocol | **Keeps mail on the server**, so phone and laptop show the same inbox | **143** |
+| **Telnet** | Teletype Network | Remote login, **not encrypted** | **23** |
+| **SSH** | Secure Shell | Secure remote login (safe replacement for Telnet) | **22** |
+| **DNS** | Domain Name System | Domain name → IP address | **53** |
+| **DHCP** | Dynamic Host Configuration Protocol | Gives IP addresses automatically | 67/68 |
+| SNMP | Simple Network Management Protocol | Monitors network devices | 161 |
+| NTP | Network Time Protocol | Keeps clocks correct | 123 |
+| **VoIP** | Voice over IP | Phone calls over the internet | — |
+
+**History of FTP:** the first FTP specification was **RFC 114** by **Abhay Bhushan** (1971); the current standard is **RFC 959** (1985).
+
+## 4. Email
+- An email address is **username@domain** (name@example.com). The **@** sign separates the user name from the domain and must be in every address.
+- **Fields:** **To** (main receivers), **CC** (carbon copy: others who should see it; **everyone sees CC addresses**), **BCC** (**blind** carbon copy: hidden; **only the sender** sees BCC addresses), **Subject**, **Body**, **Attachment** (paperclip icon).
+- **Reply** answers the sender; **Reply All** answers everyone in To and CC; **Forward** sends the mail to someone new.
+- Folders: Inbox, **Outbox** (waiting to be sent), **Sent**, **Drafts** (unfinished), **Spam/Junk**, **Trash/Bin**, Archive.
+- **Signature**: text added automatically at the end. **Spam**: bulk unwanted email.
+- **Email clients:** Outlook, Thunderbird, Apple Mail. **Webmail:** Gmail, Outlook.com, Yahoo Mail, Rediffmail.
+- **Ray Tomlinson** sent the first network email in **1971** and chose the @ sign.
+- **MIME** lets email carry attachments, pictures and non-English text.
+
+## 5. Internet history
+| Year | Event |
+| --- | --- |
+| **1969** | **ARPANET**, funded by the US Department of Defense (ARPA), connects 4 computers; **forerunner of the internet** |
+| 1971 | First email (Ray Tomlinson); FTP (RFC 114) |
+| 1974 | **Vint Cerf and Bob Kahn** design TCP/IP ("fathers of the internet") |
+| 1983 | ARPANET switches to TCP/IP (1 January); DNS invented (Paul Mockapetris) |
+| **1989** | **Tim Berners-Lee** proposes the **World Wide Web** at **CERN**; first website online in 1991 |
+| 1993 | Mosaic browser |
+| **15 August 1995** | **VSNL** starts public internet in India |
+| 1998 | Google founded |
+
+## 6. Who runs the internet
+| Body | Role |
+| --- | --- |
+| **ICANN** (Internet Corporation for Assigned Names and Numbers, 1998) | **Coordinates IP address blocks and domain names worldwide**; through **IANA** it gives address blocks to regional registries (APNIC for Asia-Pacific), which pass them to ISPs |
+| **ISOC** (Internet Society, **1992**) | **Non-profit that supports open internet standards** and is the home of the IETF |
+| **IETF** (Internet Engineering Task Force) | Writes internet standards as **RFCs** (Request for Comments) |
+| **W3C** (World Wide Web Consortium, 1994, led by Tim Berners-Lee) | Web standards: HTML, CSS, XML |
+| IAB | Internet Architecture Board, oversees IETF |
+| **NIXI** | National Internet Exchange of India; manages the **.in** registry |
+
+## 7. Other internet services
+- **Search operators**: "exact phrase" in quotes, minus sign to exclude (copa -syllabus), site:gov.in to search one site.
+- **E-commerce, net banking, UPI**, e-governance (DigiLocker, UMANG), e-learning (SWAYAM, NPTEL).
+- **Video conferencing**: Zoom, Google Meet, Microsoft Teams. **Instant messaging**: WhatsApp, Telegram.
+- **Social media**: Facebook, X (Twitter), Instagram, LinkedIn, YouTube.
+- **Cloud storage**: Google Drive, OneDrive, Dropbox.
+- **IoT** (Internet of Things): everyday devices connected to the internet.
+- **Saving a Word document as a web page** uses **HTML** (.htm/.html), so it opens directly in a browser.
+
+## 8. Asked in past papers
+- The first page of a website is the **home page**.
+- Every email address must contain **@**.
+- A **modem** changes digital signals to analog and back for a telephone line.
+- **Google** is a search engine, not a web browser.
+- **FTP** uploads and downloads files (ports 20 and 21).
+- **POP3** downloads mail to the computer; SMTP sends mail.
+- Addresses in **BCC** are seen **only by the sender**.
+- A document saved as **HTML** opens directly in a browser.
+- **ARPANET** (1969, US defence funding) led to the internet.
+- **Telnet** uses port **23**; SSH 22, FTP 21, DNS 53, POP3 110.
+- **IMAP** keeps mail on the server so all devices show the same inbox (port 143).
+- **ICANN** coordinates IP address blocks and domain names.
+- **ISOC** (1992) supports open standards and the IETF.
+- The first FTP specification was **RFC 114** (1971).
+
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Internet vs WWW** | The worldwide network vs one service on it (linked web pages) |
+| **Browser vs search engine** | Software that opens pages vs a website that finds pages |
+| **Website vs web page** | Collection of pages vs one page |
+| **HTTP vs HTTPS** | Plain text, port 80 vs encrypted with TLS, port 443 |
+| **SMTP vs POP3 vs IMAP** | Sends vs downloads to one device vs keeps mail on the server in sync |
+| **CC vs BCC** | Visible to all vs hidden from other receivers |
+| **Reply All vs Forward** | Answers everyone already in the mail vs sends to someone new |
+| **Telnet vs SSH** | Unencrypted, port 23 vs encrypted, port 22 |
+| **Domain name vs IP address** | Human name vs number that DNS finds for it |
+| **Intranet vs Internet** | Private to one organisation vs public |
+| **ICANN vs IETF vs W3C** | Names and numbers vs internet standards (RFCs) vs web standards |
+| **Upload vs download** | From your computer to a server vs from a server to your computer |
+
+> **Trap:** Google Chrome is a **browser**; Google Search is a **search engine**. Questions often list "Google" alone: it means the search engine.
+
+## 10. Memory aids
+- **"Send Mail To People" = SMTP sends**; **"POP it down" = POP3 downloads**; **"IMAP In Many Apps Parallel"** keeps mail synced.
+- **BCC = Blind**: receivers are blind to each other.
+- **Ports ladder**: 20-21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
+- **69 ARPANET, 89 Web, 95 India.**
+
+## 11. One-minute revision
+1. Internet = network of networks on TCP/IP; WWW = web pages over HTTP.
+2. Browser opens pages; search engine finds them.
+3. URL = protocol + domain + path; .in is India's TLD.
+4. HTTP 80, HTTPS 443, FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143.
+5. SMTP sends; POP3 downloads; IMAP keeps mail on the server.
+6. BCC addresses are seen only by the sender.
+7. ARPANET 1969; TCP/IP by Cerf and Kahn; WWW by Tim Berners-Lee at CERN, 1989.
+8. VSNL started public internet in India on 15 August 1995.
+9. ICANN manages names and numbers; ISOC supports IETF; W3C makes web standards.
+10. A modem converts digital to analog and back.
+
+## 12. Practice questions
+**Q1 (Easy).** Which of these is a web browser?
+- A) Google Search  B) Mozilla Firefox  C) Bing  D) Yahoo Search
+- **Answer: B.** The others are search engines.
+
+**Q2 (Easy).** Which protocol sends email from a mail client to the server?
 - A) POP3  B) IMAP  C) SMTP  D) FTP
 - **Answer: C.**
 
-**Q3 (Medium).** In `https://shop.example.in/cart`, which part is the path?
-- A) https  B) shop.example.in  C) .in  D) /cart
-- **Answer: D.**
-
-**Q4 (Medium).** Which service gives a new laptop its IP address automatically?
-- A) DHCP  B) DNS  C) SMTP  D) HTTP
-- **Answer: A.**
-
-**Q5 (Medium).** You read the same mailbox on a phone and a PC and want read status to match. Use:
-- A) POP3  B) IMAP  C) Telnet  D) FTP
+**Q3 (Easy).** Which symbol separates the user name from the domain in an email address?
+- A) #  B) @  C) &  D) %
 - **Answer: B.**
 
-**Q6 (Hard).** Which statement about a padlock on a website is correct?
-- A) The site cannot be a scam  B) The site is government approved  C) The data in transit is encrypted  D) The site has no cookies
+**Q4 (Medium).** Who can see the addresses in the BCC field?
+- A) All receivers  B) Only CC receivers  C) Only the sender  D) Nobody
 - **Answer: C.**
 
-## Sources
-- DGT COPA CTS 3.0, page 30: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- HTTP, RFC 9110: https://www.rfc-editor.org/rfc/rfc9110
-- SMTP, RFC 5321: https://www.rfc-editor.org/rfc/rfc5321
-- IMAP, RFC 9051: https://www.rfc-editor.org/rfc/rfc9051
-- Port numbers: https://www.iana.org/assignments/service-names-port-numbers$n$),
-    ('networking', 'osi-tcpip', 'OSI and TCP/IP: exam notes', $n$## Concept explanation
-A network needs many jobs done to move a message: making signals, finding the right computer, checking errors and showing the result. The **OSI model** splits these jobs into 7 layers. It is a reference model for understanding and troubleshooting. Real networks, including the Internet, run on the **TCP/IP model**.
+**Q5 (Medium).** Which protocol keeps email on the server so a phone and a laptop show the same inbox?
+- A) POP3  B) IMAP  C) SMTP  D) HTTP
+- **Answer: B.**
 
-Memory trick (layer 1 to 7): **Please Do Not Throw Sausage Pizza Away**.
-
-```
- SENDER                              RECEIVER
- 7 Application    data                   ^
- 6 Presentation   data                   |
- 5 Session        data                   |
- 4 Transport      segment                |
- 3 Network        packet                 |
- 2 Data Link      frame                  |
- 1 Physical       bits  ------------->  bits
-```
-Going down, each layer adds its own header (**encapsulation**). Going up, headers are removed (**decapsulation**).
-
-## Important definitions
-- **Protocol**: an agreed set of rules for communication.
-- **ISO**: the organisation that published the OSI model. OSI means Open Systems Interconnection.
-- **PDU**: protocol data unit, the name of the data at a layer (segment, packet, frame, bits).
-- **MAC address**: 48-bit hardware address, used at the Data Link layer.
-- **IP address**: logical address used at the Network layer. IPv4 is 32-bit, IPv6 is 128-bit.
-- **Port number**: identifies an application at the Transport layer.
-
-## Important facts for the exam
-| Layer | Name | Main job | Examples | PDU |
-| --- | --- | --- | --- | --- |
-| 7 | Application | Services to user programs | HTTP, FTP, SMTP, DNS | Data |
-| 6 | Presentation | Format, encryption, compression | JPEG, ASCII | Data |
-| 5 | Session | Start, manage, end sessions | RPC, NetBIOS | Data |
-| 4 | Transport | End-to-end delivery, ports | TCP, UDP | Segment |
-| 3 | Network | Logical addressing, routing | IP, ICMP, router | Packet |
-| 2 | Data Link | Framing, MAC address, error detection | Ethernet, switch, bridge | Frame |
-| 1 | Physical | Bits over the medium | cable, hub, repeater | Bits |
-
-- Common ports: HTTP 80, HTTPS 443, FTP 21, SSH 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143.
-
-## Comparisons and differences
-| OSI | TCP/IP |
-| --- | --- |
-| 7 layers | 4 layers |
-| Application, Presentation, Session | Application |
-| Transport | Transport |
-| Network | Internet |
-| Data Link, Physical | Network Access (Link) |
-| Reference model | Used on the Internet |
-
-| TCP | UDP |
-| --- | --- |
-| Connection-oriented | Connectionless |
-| Reliable, ordered, retransmits | No delivery guarantee |
-| Slower, more overhead | Faster, less overhead |
-| Web, email, file transfer | Live video, voice, DNS queries |
-
-## Practical example
-You open a web page. The browser makes an HTTP request (layer 7), HTTPS encrypts it, TCP cuts it into segments with port 443 (layer 4), IP adds source and destination addresses (layer 3), Ethernet or Wi-Fi adds MAC addresses (layer 2), and signals carry the bits (layer 1).
-
-## Important exam points
-- Router works at layer 3. Switch and bridge at layer 2. Hub and repeater at layer 1.
-- Encryption and compression are linked with the Presentation layer.
-- Error detection with a frame check sequence is done at layer 2.
-- Flow control and reliable delivery between hosts are Transport layer jobs.
-- TCP sets up a connection with a three-way handshake: SYN, SYN-ACK, ACK.
-
-## Commonly confused
-- **MAC vs IP**: MAC identifies the network card on the local link. IP identifies the host across networks.
-- **Switch vs router**: a switch forwards frames inside a network using MAC. A router moves packets between networks using IP.
-- **Session vs Transport**: Session manages the dialogue. Transport delivers the data.
-- **ARP**: finds the MAC address for a known IPv4 address.
-- **DNS**: turns a name into an IP address. DHCP gives a device its IP address.
-
-## Quick revision
-1. OSI has 7 layers, TCP/IP has 4.
-2. Bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.
-3. Segment, packet, frame, bits.
-4. TCP is reliable, UDP is fast.
-5. Router layer 3, switch layer 2, hub layer 1.
-6. IPv4 32-bit, IPv6 128-bit, MAC 48-bit.
-7. HTTPS uses port 443.
-
-## Asked in past papers
-- **SLIP** (Serial Line Internet Protocol) carried IP over a serial line. **PPP** replaced it, with error checking and login.
-- **Subnet mask**: 32 bits; it separates the network part of an IP address from the computer part. Class C default: 255.255.255.0.
-- **IPv6**: 128 bits, eight groups of four hexadecimal digits, separated by colons.
-- **Modes**: radio is simplex, a walkie-talkie is half duplex, a telephone is full duplex.
-- **IEEE 802.3** is Ethernet and **802.11** is Wi-Fi. Ethernet was developed at Xerox PARC.
-- A **bus** needs a terminator at each end. A **tree** joins star networks through a bus.
-- **RPC** (Remote Procedure Call) runs a procedure on another computer. **Samba** shares files between Linux and Windows.
-
-## Practice questions
-**Q1 (Easy).** A router decides where to send a packet by looking at its:
-- A) MAC address  B) IP address  C) Port number  D) File name
-- **Answer: B.** Routing uses logical addresses at the Network layer.
-
-**Q2 (Easy).** The PDU at the Data Link layer is called a:
-- A) Segment  B) Packet  C) Frame  D) Bit
-- **Answer: C.**
-
-**Q3 (Medium).** Which pair of OSI layers has no separate layer of its own in TCP/IP, being merged into Application?
-- A) Session and Presentation  B) Network and Transport  C) Physical and Network  D) Transport and Session
-- **Answer: A.**
-
-**Q4 (Medium).** Which protocol finds a MAC address from a known IPv4 address?
-- A) DNS  B) DHCP  C) ARP  D) ICMP
-- **Answer: C.**
-
-**Q5 (Medium).** Which is the correct order of the TCP handshake?
-- A) ACK, SYN, SYN-ACK  B) SYN, ACK, SYN-ACK  C) SYN-ACK, SYN, ACK  D) SYN, SYN-ACK, ACK
+**Q6 (Medium).** What is the default port of HTTPS?
+- A) 21  B) 80  C) 110  D) 443
 - **Answer: D.**
 
-**Q6 (Hard).** A live video call drops a few frames but never pauses to resend them. It most likely uses:
-- A) UDP  B) TCP  C) FTP  D) SMTP
-- **Answer: A.** UDP does not retransmit.
+**Q7 (Medium).** The World Wide Web was proposed by:
+- A) Vint Cerf  B) Tim Berners-Lee  C) Ray Tomlinson  D) Bill Gates
+- **Answer: B.** Vint Cerf co-designed TCP/IP; Ray Tomlinson sent the first email.
+
+**Q8 (Medium).** Which early network, started in 1969, led to the internet?
+- A) NSFNET  B) ARPANET  C) ERNET  D) Ethernet
+- **Answer: B.**
+
+**Q9 (Hard).** Which body coordinates domain names and IP address blocks worldwide?
+- A) W3C  B) IETF  C) ICANN  D) ISOC
+- **Answer: C.**
+
+**Q10 (Hard).** In https://www.example.co.in/about, what is ".in"?
+- A) Protocol  B) Path  C) Top-level domain  D) Port
+- **Answer: C.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 29-30 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- TCP, RFC 9293: https://www.rfc-editor.org/rfc/rfc9293
-- UDP, RFC 768: https://www.rfc-editor.org/rfc/rfc768
-- ARP, RFC 826: https://www.rfc-editor.org/rfc/rfc826
-- Port numbers, IANA registry: https://www.iana.org/assignments/service-names-port-numbers
-- OSI model, ISO/IEC 7498-1. The layer examples are standard textbook mappings, not checked against the ISO text.$n$),
+- DGT COPA CTS 3.0 (internet and email scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IANA port numbers: https://www.iana.org/assignments/service-names-port-numbers
+- ICANN: https://www.icann.org · Internet Society: https://www.internetsociety.org
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'osi-tcpip', 'OSI and TCP/IP: exam notes', $n$> **Exam focus:** About **5 of the 100 questions** come from network models, addressing and topologies, and networking as a whole rose sharply in 2024. Most asked: **which OSI layer does a job**, **layer order**, **TCP vs UDP**, **IPv4/IPv6/MAC sizes**, **subnet masks and IP classes**, **topologies**, **transmission modes** and **protocols such as ARP, DHCP, PPP**.
+
+## 1. Understand the topic
+A **computer network** is two or more computers connected to share data and resources (printers, internet). A **protocol** is an agreed set of rules for communication, like a common language.
+
+Moving a message needs many jobs: making signals, finding the right computer, choosing a route, checking errors and showing the result. **Network models** split these jobs into **layers**; each layer serves the one above it.
+
+- The **OSI model** (Open Systems Interconnection) has **7 layers**. It was published by **ISO** in 1984. It is a **reference model** used for learning and troubleshooting.
+- The **TCP/IP model** has **4 layers** (some books say 5). It is the model the **Internet actually uses**; it came from the US ARPANET project.
+
+```
+ SENDER                                   RECEIVER
+ 7 Application    data                        ^
+ 6 Presentation   data                        |
+ 5 Session        data                        |
+ 4 Transport      segment (TCP) / datagram    |
+ 3 Network        packet                      |
+ 2 Data Link      frame                       |
+ 1 Physical       bits  ----------------->  bits
+```
+
+Going down at the sender, each layer adds its own header (**encapsulation**). Going up at the receiver, the headers are removed (**decapsulation**). The data at each layer is a **PDU** (protocol data unit).
+
+## 2. The seven OSI layers
+| No. | Layer | Main job | Protocols and devices | PDU |
+| --- | --- | --- | --- | --- |
+| 7 | **Application** | Network services for user programs; closest to the user | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet, SSH, SNMP, DHCP | Data |
+| 6 | **Presentation** | Translation of formats, **encryption**, **compression** | JPEG, GIF, MPEG, ASCII, EBCDIC, SSL/TLS | Data |
+| 5 | **Session** | Opens, manages and closes sessions (dialogue control, checkpoints) | RPC, NetBIOS, PPTP, SQL session | Data |
+| 4 | **Transport** | End-to-end delivery, **port numbers**, segmentation, **flow control**, error recovery | **TCP, UDP** | Segment |
+| 3 | **Network** | **Logical (IP) addressing** and **routing** | **IP**, ICMP, IGMP, ARP*, OSPF, RIP; **router**, layer-3 switch | Packet |
+| 2 | **Data Link** | Framing, **MAC addressing**, error detection (CRC), media access | Ethernet, PPP, HDLC, Wi-Fi (802.11); **switch, bridge, NIC** | Frame |
+| 1 | **Physical** | Sends raw **bits** as electrical, light or radio signals; cables and connectors | **Hub, repeater**, cables, RJ45, modem | Bits |
+
+*ARP links layers 2 and 3; most books place it at the Network layer.
+
+- Order from the **bottom (1) to the top (7)**: Physical, Data Link, Network, **Transport (4th)**, Session, Presentation, Application.
+- Memory trick, bottom to top: **Please Do Not Throw Sausage Pizza Away**. Top to bottom: **All People Seem To Need Data Processing**.
+- The Data Link layer has two sub-layers: **LLC** (Logical Link Control) and **MAC** (Media Access Control).
+
+## 3. TCP/IP model and OSI side by side
+| TCP/IP layer | Matching OSI layers | Protocols |
+| --- | --- | --- |
+| **Application** | Application + Presentation + Session (top three) | HTTP, FTP, SMTP, DNS, DHCP |
+| **Transport** (Host-to-host) | Transport | TCP, UDP |
+| **Internet** | Network | IP, ICMP, ARP |
+| **Network Access** (Link) | Data Link + Physical | Ethernet, Wi-Fi |
+
+## 4. TCP and UDP
+| TCP | UDP |
+| --- | --- |
+| Transmission Control Protocol | User Datagram Protocol |
+| **Connection-oriented**: sets up a connection first with a **three-way handshake (SYN, SYN-ACK, ACK)** | **Connectionless**: just sends |
+| **Reliable**: acknowledgements, resends lost data, keeps order | **No delivery guarantee**, no order |
+| Slower, bigger header (20 bytes) | **Faster**, small header (8 bytes) |
+| Web, email, file transfer | **Video calls, live streaming, online games, DNS queries, VoIP** |
+
+## 5. Addresses
+| Address | Size | Layer | Example |
+| --- | --- | --- | --- |
+| **MAC (physical) address** | **48 bits**, 12 hex digits | Data Link | 00-1A-2B-3C-4D-5E |
+| **IPv4 address** | **32 bits**, four numbers 0–255 separated by **dots** | Network | 192.168.1.10 |
+| **IPv6 address** | **128 bits**, **eight groups of four hexadecimal digits** separated by **colons** | Network | 2001:0db8:0000:0000:0000:0000:0000:0001 |
+| **Port number** | 16 bits (0–65535) | Transport | 443 |
+
+- The MAC address is burned into the **NIC** by the maker; the first half (24 bits) identifies the maker (OUI).
+- IPv6 short form: leading zeros may be dropped and **one** run of zero groups replaced by **::** (2001:db8::1).
+- IPv4 gives about 4.3 billion addresses (2³²); IPv6 gives 2¹²⁸.
+
+**IPv4 classes**
+| Class | First number | Default subnet mask | Use |
+| --- | --- | --- | --- |
+| A | 1–126 | **255.0.0.0** (/8) | Very large networks |
+| B | 128–191 | **255.255.0.0** (/16) | Medium networks |
+| C | 192–223 | **255.255.255.0** (/24) | Small networks |
+| D | 224–239 | — | **Multicast** |
+| E | 240–255 | — | Experimental |
+
+- **127.0.0.1** is the **loopback** address (localhost): the computer talking to itself.
+- **Private addresses** (used inside homes and offices, not on the internet): **10.0.0.0–10.255.255.255**, **172.16.0.0–172.31.255.255**, **192.168.0.0–192.168.255.255**.
+- **169.254.x.x** (APIPA) is self-assigned when no DHCP server answers.
+- A **subnet mask** has **32 bits**; it separates the **network part** of an IP address from the **host (computer) part**. 255.255.255.0 = /24: the first three numbers are the network, the last is the host.
+- Hosts in a subnet = 2ⁿ − 2, where n is the number of host bits (a /24 gives 254 usable hosts).
+- **Default gateway**: the router address a computer uses to reach other networks.
+
+## 6. Important protocols and port numbers
+| Protocol | Job | Port |
+| --- | --- | --- |
+| **HTTP** | Web pages | **80** |
+| **HTTPS** | Secure web (TLS) | **443** |
+| **FTP** | File transfer | **20** (data), **21** (control) |
+| **SSH** | Secure remote login | **22** |
+| **Telnet** | Remote login (not encrypted) | **23** |
+| **SMTP** | **Sending** email | **25** |
+| **DNS** | Names to IP addresses | **53** |
+| **DHCP** | **Gives IP addresses automatically** | 67/68 |
+| TFTP | Simple file transfer over UDP | 69 |
+| **POP3** | **Receiving** email (downloads) | **110** |
+| NTP | Time synchronisation | 123 |
+| **IMAP** | Receiving email (kept on server) | **143** |
+| SNMP | Network management | 161 |
+| RDP | Windows Remote Desktop | 3389 |
+
+- **ARP** (Address Resolution Protocol) finds the **MAC address for a known IP address**; RARP does the reverse.
+- **ICMP** carries error and test messages; **ping** uses ICMP echo to test whether another computer answers; **tracert/traceroute** shows the route.
+- **SLIP** (Serial Line Internet Protocol) sent IP over a **serial line**. **PPP** (Point-to-Point Protocol) **replaced it**, adding **error checking and login authentication** (PAP, CHAP).
+- **RPC** (Remote Procedure Call): a program runs a procedure that actually executes on another computer.
+- **Samba** lets Linux/UNIX share files and printers with Windows using the **SMB** protocol.
+- **NAT** lets many private addresses share one public IP.
+- Useful commands: **ipconfig** (Windows) / **ifconfig** or `ip a` (Linux) show your own address; **ipconfig /all** shows the MAC; **nslookup** queries DNS; **netstat** lists connections.
+
+## 7. Topologies
+| Topology | Layout | Good | Bad |
+| --- | --- | --- | --- |
+| **Bus** | All computers on one main cable (backbone) | Cheap, little cable | One cable fault stops all; needs a **terminator at each end** to stop signals reflecting back |
+| **Star** | All connect to a central **hub or switch** | Easy to add and find faults | Central device fails → network fails |
+| **Ring** | Each computer joined to two neighbours in a **closed loop**; data passes from one to the next | Orderly; token passing avoids collisions | One break can stop the ring |
+| **Mesh** | **Every computer linked directly to every other** | Very reliable | Costly; a full mesh of n nodes needs **n(n − 1)/2** links |
+| **Tree** | **Star networks joined through a bus backbone** (star-bus) | Expandable, hierarchical | Backbone failure splits it |
+| **Hybrid** | Mix of two or more | Flexible | Complex |
+
+## 8. Transmission modes and network types
+| Mode | Direction | Example |
+| --- | --- | --- |
+| **Simplex** | **One way only** | Radio, TV broadcast, keyboard to computer |
+| **Half duplex** | **Both ways, one at a time** | **Walkie-talkie** |
+| **Full duplex** | **Both ways at the same time** | **Telephone**, mobile call |
+
+| Network | Area |
+| --- | --- |
+| **PAN** | Personal, a few metres (Bluetooth) |
+| **LAN** | A room, building or campus |
+| **CAN** | Campus |
+| **MAN** | A city (cable TV network) |
+| **WAN** | Country or world (the Internet is the largest WAN) |
+
+**IEEE 802 standards:** **802.3 = Ethernet** (wired), **802.11 = Wi-Fi** (wireless LAN), 802.15 = Bluetooth/PAN, 802.16 = WiMAX, 802.5 = Token Ring. **Ethernet** was developed by **Robert Metcalfe** and his team at **Xerox PARC** in the 1970s.
+
+**Peer-to-peer** networks have no central server; every computer is equal. **Client–server** networks have a server that provides services to clients.
+
+## 9. Asked in past papers
+- Data passing from one computer to the next in a **closed loop** is a **ring** topology.
+- **UDP** is faster than TCP but does not confirm delivery.
+- A radio broadcast is **simplex**; a walkie-talkie is **half duplex**; a telephone is **full duplex**.
+- A **bridge** works at the **Data Link** layer.
+- From the bottom, the **fourth** OSI layer is **Transport**.
+- An IPv4 subnet mask has **32 bits**; Class C default mask is **255.255.255.0**.
+- **IEEE 802.3** is Ethernet; Ethernet came from **Xerox PARC**.
+- **Mesh**: every computer joined to every other.
+- **SLIP** sent IP over a **serial line**; **PPP** replaced it with error checking and authentication.
+- A **MAC address** is **48 bits**.
+- The **Network layer** gives logical addresses and chooses routes.
+- The **Presentation layer** handles encryption and format changes.
+- The **Application layer** is at the top, closest to the user.
+- **ping** tests whether another computer answers.
+- **DHCP** gives IP addresses automatically; **ARP** finds the MAC for an IP address.
+- A **bus** needs **terminators** to stop signals reflecting.
+- IPv6 groups are separated by **colons** and each group has **4 hex digits**.
+- TCP/IP's **Application** layer does the work of the top three OSI layers.
+- **10.5.20.3** is a private IP address.
+- **Samba** shares files between Linux and Windows.
+- A **tree** topology joins star networks through one main cable.
+- **RPC** runs a procedure on another computer.
+
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **MAC vs IP address** | 48-bit fixed hardware address for the local link vs 32/128-bit logical address across networks |
+| **Switch vs router** | Forwards frames inside a LAN by MAC (layer 2) vs moves packets between networks by IP (layer 3) |
+| **Hub vs switch** | Repeats to every port (layer 1) vs sends only to the right port (layer 2) |
+| **TCP vs UDP** | Reliable, connection-oriented vs fast, connectionless |
+| **ARP vs DNS** | IP → MAC vs name → IP |
+| **DHCP vs DNS** | Gives an IP address vs looks up an IP address |
+| **SMTP vs POP3/IMAP** | Sends mail vs receives mail |
+| **POP3 vs IMAP** | Downloads and usually removes from server vs keeps mail on the server in sync |
+| **Session vs Transport** | Manages the dialogue vs delivers the data reliably |
+| **Half vs full duplex** | One direction at a time vs both together |
+| **Packet vs frame vs segment** | Layer 3 vs layer 2 vs layer 4 |
+
+> **Trap:** "Fourth layer" counts **from the bottom** (Transport). Counting from the top, the fourth layer is also Transport, because 7 layers have Transport in the middle. The **third** from the bottom is **Network**; the third from the top is **Session**.
+
+## 11. Memory aids
+- **Please Do Not Throw Sausage Pizza Away** (1 → 7).
+- **Bits → Frames → Packets → Segments → Data** ("Big Fat Pigs Sit Down").
+- **Hub 1, Switch 2, Router 3**.
+- **48 – 32 – 128**: MAC, IPv4, IPv6 bits.
+- **Ports**: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
+
+## 12. One-minute revision
+1. OSI 7 layers (ISO); TCP/IP 4 layers (Internet).
+2. Bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.
+3. Router layer 3; switch and bridge layer 2; hub and repeater layer 1.
+4. Presentation = encryption, compression, format.
+5. TCP reliable with 3-way handshake; UDP fast, no guarantee.
+6. MAC 48 bits; IPv4 32 bits with dots; IPv6 128 bits, 8 groups of 4 hex digits with colons.
+7. Class C mask 255.255.255.0; private 10.x, 172.16–31.x, 192.168.x; 127.0.0.1 loopback.
+8. DHCP gives addresses; DNS names → IP; ARP IP → MAC; ping uses ICMP.
+9. Ring = loop; mesh = everyone linked, n(n−1)/2; bus needs terminators; tree = stars on a bus.
+10. Simplex radio; half duplex walkie-talkie; full duplex telephone.
+
+## 13. Practice questions
+**Q1 (Easy).** Which OSI layer is responsible for routing packets between networks?
+- A) Data Link  B) Transport  C) Network  D) Session
+- **Answer: C.** Routers and IP work at the Network layer.
+
+**Q2 (Easy).** How many bits are in an IPv4 address?
+- A) 16  B) 32  C) 48  D) 128
+- **Answer: B.** MAC is 48 and IPv6 is 128.
+
+**Q3 (Easy).** A walkie-talkie works in which mode?
+- A) Simplex  B) Half duplex  C) Full duplex  D) Multiplex
+- **Answer: B.** Both sides talk, but one at a time.
+
+**Q4 (Medium).** Which protocol gives a laptop its IP address automatically when it joins Wi-Fi?
+- A) DNS  B) ARP  C) DHCP  D) SMTP
+- **Answer: C.**
+
+**Q5 (Medium).** Which is the default subnet mask of a Class B address?
+- A) 255.0.0.0  B) 255.255.0.0  C) 255.255.255.0  D) 255.255.255.255
+- **Answer: B.**
+
+**Q6 (Medium).** Which statement about UDP is true?
+- A) It uses a three-way handshake  B) It resends lost data  C) It is connectionless and faster than TCP  D) It works at the Network layer
+- **Answer: C.**
+
+**Q7 (Medium).** How many links does a full mesh of 6 computers need?
+- A) 6  B) 12  C) 15  D) 30
+- **Answer: C.** 6 × 5 ÷ 2 = 15.
+
+**Q8 (Medium).** Which OSI layer compresses and encrypts data?
+- A) Application  B) Presentation  C) Session  D) Transport
+- **Answer: B.**
+
+**Q9 (Hard).** Which address is a private IPv4 address?
+- A) 172.32.5.1  B) 192.169.1.1  C) 172.20.10.5  D) 11.0.0.1
+- **Answer: C.** The private range is 172.16.0.0 to 172.31.255.255.
+
+**Q10 (Hard).** Which protocol replaced SLIP and added authentication and error detection?
+- A) PPTP  B) PPP  C) HDLC  D) ARP
+- **Answer: B.** PPP = Point-to-Point Protocol.
+
+## Sources
+- DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IANA port number registry: https://www.iana.org/assignments/service-names-port-numbers
+- RFC 1918 (private IPv4 addresses): https://www.rfc-editor.org/rfc/rfc1918
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('os-hardware', 'dos', 'DOS commands: exam notes', $n$## Concept explanation
 **MS-DOS** is an older text-based operating system: you type a command and press Enter. Windows still offers many DOS-style commands in the **Command Prompt** (`cmd`).
 
@@ -4367,101 +4828,233 @@ Hello
 - DGT COPA CTS 3.0, page 15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - PowerShell documentation (Microsoft Learn): https://learn.microsoft.com/powershell/scripting/overview
 - About aliases: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_aliases$n$),
-    ('os-hardware', 'windows', 'Windows operating system: exam notes', $n$## Concept explanation
-An **operating system (OS)** is the software that manages hardware and lets programs run. Without it you cannot open files or applications. **Windows** is Microsoft's OS with a graphical interface: windows, icons, menus and pointer.
+    ('os-hardware', 'windows', 'Windows operating system: exam notes', $n$> **Exam focus:** About **6 of the 100 questions** come from Windows and operating-system basics. Most asked: **Windows key shortcuts**, **which tool does a job** (Task Manager, Disk Management, Control Panel), **file systems**, **Recycle Bin**, **boot and power options** and **Windows history**.
+
+## 1. Understand the topic
+An **operating system (OS)** is system software that manages the hardware and lets programs run. It sits between the user and the hardware:
 
 ```
- User → Applications → Operating system → Hardware
+ User → Application software → Operating system (kernel) → Hardware
 ```
 
-## Important definitions
-- **Kernel**: the core of an OS that controls CPU, memory and devices.
-- **GUI**: graphical user interface. **CLI**: command line interface.
-- **File system**: the way files are stored on a disk. Windows uses **NTFS**; **FAT32** and **exFAT** are common on removable drives.
-- **Driver**: software that lets the OS use a device.
-- **Booting**: starting the computer and loading the OS.
+**Jobs of an OS:** process (task) management, memory management, file management, device management (through **drivers**), security and user accounts, and the **user interface**.
 
-## Important facts for the exam
-- Main jobs of an OS: process, memory, file, device and security management.
-- Parts of the screen: Desktop, Taskbar, Start button, icons, notification area.
-- Deleted files from the hard disk go to the **Recycle Bin**. **Shift + Delete** skips it.
-- FAT32 cannot store a single file of **4 GB** or more.
-- **Task Manager** shows running programs. **Control Panel** and **Settings** change configuration.
-- **Cold boot**: starting from power off. **Warm boot**: restarting.
+- **Kernel**: the core of the OS that controls the CPU, memory and devices.
+- **Shell**: the part the user talks to: a **GUI** (graphical user interface: windows, icons, menus, pointer) or a **CLI** (command line interface: typed commands such as Command Prompt).
+- **Driver**: a small program that lets the OS use a device such as a printer.
+- **System software** (OS, drivers, utilities) runs the computer; **application software** (Word, browser, games) does a task for the user. **Utility software** maintains the computer (antivirus, disk cleanup, compression).
 
-```
- Power on → POST → BIOS/UEFI → boot loader → Windows kernel → sign in
-```
+**Types of OS:** single-user/single-task (MS-DOS), multi-user (Linux, Unix, Windows Server), **multitasking** (Windows), **real-time** (machines and medical devices that must respond within a fixed time), **distributed**, **network OS** (Windows Server), **mobile OS** (Android, iOS), **batch** (jobs run in groups without the user).
 
-## Comparisons and differences
-| System software | Application software |
+**Windows** is Microsoft's GUI operating system; it is **proprietary** (closed source). Linux is **open source**.
+
+## 2. Windows versions
+| Year | Version | Remember it for |
+| --- | --- | --- |
+| 1985 | Windows 1.0 | First Windows, ran on top of MS-DOS |
+| 1990 | Windows 3.0 | First big success |
+| 1993 | Windows NT 3.1 | NT kernel, NTFS |
+| **1995** | **Windows 95** | **First Start button and taskbar**, Plug and Play |
+| 1998 | Windows 98 | USB support, Internet Explorer built in |
+| 2001 | Windows XP | Very popular; NT kernel for home users |
+| 2007 | Windows Vista | Aero look, User Account Control (UAC) |
+| 2009 | Windows 7 | Taskbar pinning, Libraries |
+| 2012 | Windows 8 | Start screen with tiles; no Start button at first |
+| 2015 | Windows 10 | Start menu back, **Cortana**, **Edge**, **virtual desktops**, Action Center |
+| 2021 | Windows 11 | Centred taskbar, Widgets, Snap layouts; needs **TPM 2.0** |
+
+## 3. The Windows screen
+- **Desktop**: the main screen with icons and the wallpaper.
+- **Taskbar**: the bar at the bottom with the **Start button**, pinned and open programs, and the **notification area (system tray)** with the clock, volume and network icons.
+- **Start menu**: opens programs, settings and power options.
+- **Icons** and **shortcuts**: a shortcut (with a small arrow) only points to the real file; deleting it does not delete the file.
+- **Window parts**: title bar, minimise, maximise/restore and close buttons, menu bar or ribbon, scroll bars, status bar.
+- **Dialog box**: a small window that asks for options (Print, Save As). It has buttons, check boxes, radio buttons, drop-down lists and text boxes.
+- **Progress bar**: shows how much of a task, such as an installation, is finished.
+- **Context menu**: opens with a **right-click**; shows options for the clicked item, such as **Send to** (copies a file straight to a pen drive or desktop), Rename, Properties.
+
+## 4. Files, folders and the Recycle Bin
+- A **file** holds data; a **folder** (directory) holds files and other folders. A **path** shows where a file is: `C:\Users\Asha\Documents\notes.docx`.
+- File names cannot contain `\ / : * ? " < > |`.
+- **File Explorer** (Windows + E; called Windows Explorer before Windows 8) browses drives and folders. **This PC** shows drives.
+- **Copy** (Ctrl + C) keeps the original; **Cut** (Ctrl + X) moves it; Paste is Ctrl + V. Dragging a file to another **drive copies** it; dragging to a folder on the **same drive moves** it.
+- **Delete** sends a hard-disk file to the **Recycle Bin**, from where it can be **Restored**. **Shift + Delete** deletes permanently, skipping the bin. Files deleted from a **pen drive or network drive** usually do not go to the Recycle Bin.
+- **Empty Recycle Bin** removes files permanently.
+- **Properties** (Alt + Enter) show size, type, location and **attributes**: Read-only, Hidden, Archive.
+- **Compressed (zipped) folder** makes files smaller; right-click, Send to, Compressed folder.
+
+## 5. File systems
+| File system | Key facts |
 | --- | --- |
-| Runs the computer (OS, drivers) | Does a user task (Word, browser) |
+| **NTFS** | Default for Windows system drives; file permissions, encryption, compression, very large files |
+| **FAT32** | Works on almost every device; **a single file must be under 4 GB**; volume up to 2 TB in theory (Windows formats up to 32 GB) |
+| **exFAT** | For pen drives and SD cards; no 4 GB file limit |
+| FAT16 | Old; small partitions |
+| ext4 | Linux |
+| APFS / HFS+ | macOS |
 
-| Shut down | Restart | Sleep | Hibernate |
-| --- | --- | --- | --- |
-| Powers off | Off then on | State kept in RAM, low power | State saved to disk, then off |
+## 6. Windows tools and where they are
+| Tool | Job | Open with |
+| --- | --- | --- |
+| **Task Manager** | See running programs, end a frozen program, CPU and memory use, startup apps | **Ctrl + Shift + Esc** |
+| **Control Panel** | Classic settings: programs, devices, user accounts | `control` |
+| **Settings** | Modern settings app | **Windows + I** |
+| **Disk Management** | **Create, delete, shrink, extend and format partitions** | `diskmgmt.msc` or right-click Start |
+| **Device Manager** | See devices, update or roll back **drivers** | `devmgmt.msc` |
+| **Disk Cleanup** | Delete temporary and unneeded files | `cleanmgr` |
+| **Defragment and Optimize Drives** | Puts file pieces together on a hard disk (SSDs get TRIM instead) | `dfrgui` |
+| **System Restore** | Returns system files and settings to an earlier restore point; personal files stay | `rstrui` |
+| **Registry Editor** | Edits the Windows registry (settings database) | **regedit** |
+| **System Configuration** | Boot options and services | **msconfig** |
+| **Event Viewer** | Logs of errors and events | `eventvwr` |
+| **Command Prompt** | Text commands | `cmd` |
+| **Windows Security / Defender** | Built-in antivirus and firewall | Settings |
+| **BitLocker** | Encrypts a whole drive | Control Panel |
+| Snipping Tool | Screenshots (Windows + Shift + S) | |
+| Notepad, WordPad, Paint, Calculator | Accessories | |
 
-## Practical example
-A program stops responding. Press **Ctrl + Shift + Esc**, select the program in Task Manager and choose **End task**. Other programs keep running.
-
-## Important exam points
-| Shortcut | Action |
+## 7. Shortcut keys
+| Keys | Action |
 | --- | --- |
-| Windows + E | File Explorer |
-| Windows + D | Show desktop |
-| Windows + L | Lock the computer |
-| Windows + R | Run box |
-| Alt + Tab | Switch windows |
-| Alt + F4 | Close the active window |
-| F2 | Rename |
-| Ctrl + Shift + N | New folder in File Explorer |
+| Windows key (or Ctrl + Esc) | Open Start |
+| **Windows + E** | File Explorer |
+| **Windows + D** | Show or hide the desktop |
+| **Windows + M** | **Minimise all windows** (Windows + Shift + M restores) |
+| **Windows + L** | Lock the computer |
+| **Windows + R** | Run box |
+| **Windows + I** | Settings |
+| Windows + S | Search |
+| Windows + X | Quick link (power user) menu |
+| Windows + A | Action Center / quick settings |
+| Windows + P | Project to a second screen |
+| Windows + Tab | Task View |
+| **Windows + Ctrl + D** | **Add a virtual desktop** |
+| Windows + Ctrl + ← / → | Switch virtual desktop |
+| Windows + Ctrl + F4 | Close the virtual desktop |
+| Windows + ← / → / ↑ | Snap window left / right / maximise |
+| Windows + V | Clipboard history |
+| Windows + . | Emoji panel |
+| Windows + Print Screen | Save a screenshot to Pictures |
+| **Alt + Tab** | Switch between open windows |
+| **Alt + F4** | Close the active window (on the desktop: shut-down box) |
+| Ctrl + Shift + Esc | Task Manager |
+| Ctrl + Alt + Delete | Security screen (lock, switch user, Task Manager) |
+| **F2** | Rename |
+| F5 | Refresh |
+| Ctrl + Shift + N | New folder |
+| Alt + Enter | Properties |
+| Shift + Delete | Delete permanently |
 
-## Commonly confused
-- **File vs folder**: a file holds data; a folder holds files and folders.
-- **Copy vs cut**: copy keeps the original; cut moves it.
-- **Sleep vs hibernate**: RAM versus disk.
-- **Delete from a USB drive**: it normally bypasses the Recycle Bin.
-- **Open source**: Linux is open source; Windows is proprietary.
+## 8. Booting and power
+- **Booting** loads the OS into RAM. **Cold boot**: starting from power off. **Warm boot**: restarting a running computer (Restart, Ctrl + Alt + Delete).
+- Boot order: **Power on → POST → BIOS/UEFI → boot loader (Windows Boot Manager) → kernel → sign-in screen**.
+- **Safe Mode** starts Windows with only basic drivers, to fix problems.
 
-## Quick revision
-1. OS manages hardware and runs programs.
-2. Windows is a GUI operating system.
-3. NTFS is the default for Windows system drives.
-4. FAT32 file limit is just under 4 GB.
-5. Shift + Delete skips the Recycle Bin.
-6. Windows + L locks; Windows + E opens File Explorer.
-7. Cold boot from off; warm boot is restart.
+| Option | What happens |
+| --- | --- |
+| **Shut down** | Closes everything and powers off |
+| **Restart** | Shuts down and starts again (warm boot) |
+| **Sleep** | Work kept in **RAM**; low power; wakes in seconds |
+| **Hibernate** | Work saved to the **hard disk** (hiberfil.sys); power fully off |
+| Lock | Screen locked; programs keep running |
+| Sign out (Log off) | Closes your programs; computer stays on for another user |
 
-## Practice questions
-**Q1 (Easy).** Which is system software?
-- A) Spreadsheet  B) Web browser  C) Operating system  D) Game
-- **Answer: C.**
+## 9. Installing Windows and user accounts
+- Before installing a new OS on a used computer, first **back up the data**, because installing may erase the disk.
+- A **clean install** formats the drive; an **upgrade** keeps files and programs.
+- **Administrator** account can install software and change settings; **Standard** account cannot change system settings. **UAC** asks before a change needs admin rights.
+- **Windows Update** installs security patches; **Product key / activation** proves a licensed copy.
+
+## 10. Asked in past papers
+- A **progress bar** shows how much of an installation is finished.
+- **Windows + E** opens File Explorer; **Windows + I** opens Settings (Windows 10).
+- **Alt + Tab** switches between open windows.
+- **Send to** in the right-click menu copies a file straight to a pen drive.
+- **Windows + M** minimises all windows.
+- Before installing a new OS on a used computer, **back up the data** first.
+- **Disk Management** creates, shrinks and formats partitions.
+- The **Start button** first came with **Windows 95**.
+- **Windows + Ctrl + D** adds a virtual desktop in Windows 10.
+
+## 11. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Sleep vs hibernate** | Work kept in RAM vs saved to disk and power off |
+| **Cold vs warm boot** | From power off vs restart |
+| **Copy vs cut** | Keeps the original vs moves it |
+| **Delete vs Shift + Delete** | To the Recycle Bin vs permanently |
+| **Shortcut vs file** | Deleting a shortcut does not delete the file |
+| **Windows + D vs Windows + M** | Toggles the desktop (press again to restore) vs minimises all |
+| **Device Manager vs Disk Management** | Drivers and devices vs partitions |
+| **Disk Cleanup vs Defragment** | Deletes junk files vs rearranges file pieces |
+| **System Restore vs backup** | Rolls back system settings vs copies your own files |
+| **NTFS vs FAT32** | Permissions and big files vs under-4 GB files but works everywhere |
+| **GUI vs CLI** | Point and click vs typed commands |
+
+> **Trap:** A file deleted from a **pen drive** does **not** go to the Recycle Bin. A **6 GB** file will not copy to a **FAT32** pen drive even with free space.
+
+## 12. Memory aids
+- **E for Explorer, L for Lock, D for Desktop, R for Run, I for "I want settings", M for Minimise.**
+- **Sleep = short nap in RAM; Hibernate = bear sleeping on the disk.**
+- **95 brought the Start button**; **11 needs TPM 2.0**.
+
+## 13. One-minute revision
+1. OS manages hardware; kernel is its core.
+2. Windows is a GUI, proprietary, multitasking OS.
+3. NTFS is the Windows default; FAT32 cannot hold a 4 GB file.
+4. Shift + Delete skips the Recycle Bin.
+5. Ctrl + Shift + Esc opens Task Manager to end a frozen program.
+6. Disk Management handles partitions; Device Manager handles drivers.
+7. Windows + E Explorer, + L lock, + R Run, + I Settings, + M minimise all.
+8. Sleep keeps work in RAM; Hibernate saves it to disk.
+9. Boot: POST → BIOS/UEFI → boot loader → kernel.
+10. The Start button came in Windows 95.
+
+## 14. Practice questions
+**Q1 (Easy).** Which keys lock a Windows computer?
+- A) Windows + D  B) Windows + L  C) Windows + E  D) Alt + F4
+- **Answer: B.** Windows + D shows the desktop.
 
 **Q2 (Easy).** Which key renames a selected file?
-- A) F2  B) F5  C) F1  D) F12
-- **Answer: A.**
+- A) F1  B) F2  C) F5  D) F12
+- **Answer: B.** F5 refreshes.
 
-**Q3 (Medium).** A 6 GB video will not copy to a pen drive with free space. The likely file system is:
-- A) NTFS  B) FAT32  C) exFAT  D) ext4
+**Q3 (Easy).** Which version of Windows introduced the Start button?
+- A) Windows 3.1  B) Windows 95  C) Windows XP  D) Windows 7
 - **Answer: B.**
 
-**Q4 (Medium).** Which saves the session to disk and powers the PC off?
-- A) Sleep  B) Lock  C) Restart  D) Hibernate
-- **Answer: D.**
+**Q4 (Medium).** Which tool shrinks a partition to make space for a new one?
+- A) Device Manager  B) Disk Cleanup  C) Disk Management  D) Task Manager
+- **Answer: C.**
 
-**Q5 (Medium).** Which opens Task Manager directly?
-- A) Ctrl + Shift + Esc  B) Alt + Tab  C) Windows + D  D) Ctrl + Esc
-- **Answer: A.** Ctrl + Esc opens the Start menu.
+**Q5 (Medium).** A 6 GB video will not copy to a pen drive that has 20 GB free. The pen drive is most likely formatted as:
+- A) NTFS  B) exFAT  C) FAT32  D) ext4
+- **Answer: C.** FAT32 cannot store a single file of 4 GB or more.
 
-**Q6 (Hard).** Which is NOT a core job of an operating system?
-- A) Memory management  B) Writing your report's content  C) Device management  D) Process scheduling
+**Q6 (Medium).** Which power option saves open work to the hard disk and switches the computer fully off?
+- A) Sleep  B) Hibernate  C) Lock  D) Restart
+- **Answer: B.** Sleep keeps work in RAM.
+
+**Q7 (Medium).** Which keys open Task Manager directly?
+- A) Ctrl + Alt + Tab  B) Ctrl + Shift + Esc  C) Windows + T  D) Alt + Esc
+- **Answer: B.** Ctrl + Alt + Delete shows a menu that includes it.
+
+**Q8 (Medium).** Restarting a computer that is already on is called:
+- A) Cold boot  B) Warm boot  C) Safe boot  D) POST
 - **Answer: B.**
+
+**Q9 (Hard).** Which command opens the Registry Editor?
+- A) msconfig  B) regedit  C) devmgmt.msc  D) cleanmgr
+- **Answer: B.** msconfig opens System Configuration.
+
+**Q10 (Hard).** Which statement about deleting a desktop shortcut is true?
+- A) The program is uninstalled  B) The original file goes to the Recycle Bin  C) Only the shortcut is removed; the original stays  D) The file is deleted permanently
+- **Answer: C.** A shortcut only points to the real file.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Keyboard shortcuts in Windows (Microsoft Support): https://support.microsoft.com/windows
-- File systems (Microsoft Learn): https://learn.microsoft.com/windows/win32/fileio/filesystem-functionality-comparison$n$),
+- DGT COPA CTS 3.0, pages 13-15 (operating system scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Windows keyboard shortcuts: https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('python', 'basics', 'Python basics: exam notes', $n$## Concept explanation
 **Python** is a high-level, interpreted language created by **Guido van Rossum** and first released in **1991**. Blocks are shown by **indentation**, not braces.
 
@@ -4895,113 +5488,256 @@ Item codes are in `A2:A50` and prices in `B2:B50`. To find the price of the code
 ## Sources
 - DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Excel help (Microsoft Support): https://support.microsoft.com/excel$n$),
-    ('spreadsheets', 'basic-formulas', 'Spreadsheet basics and formulas: exam notes', $n$## Concept explanation
-A **spreadsheet** stores data in a grid of **rows** (numbers) and **columns** (letters). A box where they meet is a **cell**, named like **B3**. Every formula starts with `=`.
+    ('spreadsheets', 'basic-formulas', 'Spreadsheet basics and formulas: exam notes', $n$> **Exam focus:** About **7 of the 100 questions** come from spreadsheet basics and formulas. The papers ask the **result of a formula**, **which function** does a job, **error values**, **cell references**, **shortcut keys** and **where a command is**.
+
+## 1. Understand the topic
+A **spreadsheet** program (MS Excel, LibreOffice Calc, Google Sheets, Apple Numbers) stores data in a grid and recalculates results automatically when data changes. Early spreadsheets were **VisiCalc** (1979) and **Lotus 1-2-3**.
+
+- A file is a **workbook** (.xlsx). It contains **worksheets** (sheets), shown as **sheet tabs** at the bottom.
+- **Columns** are named by letters (A, B … Z, AA … XFD). **Rows** are numbered (1, 2, 3 …).
+- A **cell** is where a row and column meet. Its **address (cell reference)** joins column letter and row number: **B4**. The selected cell is the **active cell**; its address shows in the **Name Box**, its content in the **Formula Bar**.
+- A **range** is a rectangular block of cells written with a colon: **A1:B10**. A1:B1 is one row and two columns.
+- A **formula** always starts with **=** and calculates a value: `=A1+B1`. A **function** is a built-in formula with a name and arguments: `=SUM(A1:A10)`.
 
 ```
       A        B       C
  1  Name     Marks   Result
  2  Asha       72    =IF(B2>=33,"Pass","Fail")
+ 3  Ravi       28    =IF(B3>=33,"Pass","Fail")
 ```
 
-## Important definitions
-- **Workbook**: the file. **Worksheet**: one sheet inside it.
-- **Range**: a block of cells, for example `A1:B10`.
-- **Function**: built-in calculation such as SUM.
-- **AutoFill**: drag the fill handle to continue a series or copy a formula.
+**Worksheet size (Excel 2007 onwards):** 1,048,576 rows × 16,384 columns; the last cell is **XFD1048576**. Older Excel (.xls) had 65,536 rows × 256 columns (last column IV). A new workbook has **1 sheet** in Excel 2013 and later (3 in Excel 2010).
 
-## Important facts for the exam
-- An Excel worksheet has **1,048,576 rows** and **16,384 columns** (last column **XFD**).
-- Default file type is `.xlsx`; macro-enabled is `.xlsm`.
-
-| Function | Gives |
-| --- | --- |
-| SUM | Total |
-| AVERAGE | Mean |
-| MAX / MIN | Largest / smallest |
-| COUNT | Cells with numbers |
-| COUNTA | Non-empty cells |
-| COUNTBLANK | Empty cells |
-| COUNTIF | Cells meeting a condition |
-| IF | One of two results |
-| LEN, LEFT, RIGHT, MID | Text length and parts |
-
-| Error | Meaning |
-| --- | --- |
-| #DIV/0! | Divided by zero or a blank cell |
-| #NAME? | Unknown function or name |
-| #REF! | Reference no longer valid |
-| #VALUE! | Wrong type of value |
-| #N/A | Value not found |
-| ##### | Column too narrow |
-
-## Comparisons and differences
-| Reference | Example | When copied |
+## 2. Operators and their order
+| Operator | Meaning | Example |
 | --- | --- | --- |
-| Relative | A1 | Row and column change |
-| Absolute | $A$1 | Nothing changes |
-| Mixed | $A1 or A$1 | Only the free part changes |
+| + − * / | Add, subtract, multiply, divide | =A1*B1 |
+| **^** | Power | =2^3 gives 8 |
+| **%** | Percent | =50% gives 0.5 |
+| **&** | Joins text | =A1&" "&B1 |
+| = > < >= <= **<>** | Compare (TRUE/FALSE); <> means not equal | =A1<>0 |
+| : (colon) | Range | A1:A10 |
+| , (comma) | Union of ranges / separates arguments | =SUM(A1:A3,C1) |
 
-## Practical example
-Prices are in `B2:B5` and the tax rate in `E1`. In `C2` type `=B2*$E$1` and drag down. B2 moves to B3, B4, B5 while `$E$1` stays fixed.
+**Order of calculation (BODMAS in Excel):** brackets → negation → % → **^** → * and / (left to right) → + and − (left to right) → & → comparisons.
+- `=2+3*4` gives **14**; `=(2+3)*4` gives **20**; `=10-2^2` gives **6**; `=8/2*2` gives **8** (left to right).
 
-## Important exam points
-- Order of operations: brackets, `^`, then `*` `/`, then `+` `-`.
-- `&` joins text. `<>` means not equal.
-- **F4** cycles through reference types. **F2** edits a cell.
-- Text is left-aligned and numbers right-aligned by default.
-- **Ctrl + ;** enters today's date.
+## 3. Cell references
+| Type | Written | When the formula is copied |
+| --- | --- | --- |
+| **Relative** | A1 | Both column and row change |
+| **Absolute** | **$A$1** | Nothing changes |
+| **Mixed** | $A1 | Column fixed, row changes |
+| **Mixed** | A$1 | Row fixed, column changes |
 
-## Commonly confused
-- **COUNT vs COUNTA**: numbers only versus anything typed.
-- **Delete key vs Delete cells**: clears content versus removes cells and shifts others.
-- **Worksheet vs workbook**: page versus file.
+- Press **F4** while editing to cycle A1 → $A$1 → A$1 → $A1.
+- Another sheet: `=Sheet2!B3`. Another workbook: `=[Book2.xlsx]Sheet1!A1`.
+- Example: price in B2:B5, tax rate in E1. In C2 type `=B2*$E$1` and drag down; B2 becomes B3, B4, B5 while $E$1 stays fixed.
 
-## Quick revision
-1. Formulas start with =.
-2. $ locks a row or column.
-3. COUNT counts numbers only.
-4. #DIV/0! means division by zero.
-5. ##### means the column is narrow.
-6. XFD is the last column.
-7. Fill handle copies formulas.
+## 4. Functions you must know
+| Function | What it gives | Example and result |
+| --- | --- | --- |
+| **SUM** | Total | =SUM(2,3,5) → 10 |
+| **AVERAGE** | Arithmetic mean | =AVERAGE(4,6,8) → 6 |
+| **MAX / MIN** | Largest / smallest | =MAX(3,9,4) → 9 |
+| **COUNT** | Cells containing **numbers** | Text and blanks are ignored |
+| **COUNTA** | **Non-empty** cells (any content) | |
+| **COUNTBLANK** | Empty cells | |
+| **COUNTIF** | Cells meeting one condition | =COUNTIF(B2:B50,">=33") |
+| **SUMIF** | Adds cells meeting a condition | =SUMIF(A1:A10,">50") |
+| **AVERAGEIF** | Average of cells meeting a condition | |
+| **IF** | One of two results | =IF(B2>=33,"Pass","Fail") |
+| **AND / OR / NOT** | TRUE only if all / any / reverses | =AND(A1>5,B1>5) |
+| **ROUND** | Rounds to given decimals | =ROUND(27.456,1) → 27.5 |
+| ROUNDUP / ROUNDDOWN | Always up / always down | =ROUNDUP(2.11,1) → 2.2 |
+| **INT** | Whole number part (rounds down) | =INT(7.9) → 7; =INT(−7.9) → −8 |
+| **MOD** | Remainder | =MOD(17,5) → 2 |
+| **ABS** | Value without sign | =ABS(−4) → 4 |
+| **SQRT / POWER** | Square root / power | =SQRT(81) → 9; =POWER(2,5) → 32 |
+| PRODUCT | Multiplies all | =PRODUCT(2,3,4) → 24 |
+| **RANK** | Position of a number in a list | |
+| **LEN** | Number of characters (spaces count) | =LEN("COPA ITI") → 8 |
+| **LEFT / RIGHT** | Characters from start / end | =LEFT("COPA2024",4) → COPA |
+| **MID** | Characters from the middle | =MID("COMPUTER",4,3) → PUT |
+| **UPPER / LOWER / PROPER** | CAPITALS / small / First Letter Capital | =PROPER("mp iti copa") → Mp Iti Copa |
+| **TRIM** | Removes extra spaces (keeps one between words) | |
+| **CONCATENATE / CONCAT / &** | Joins text | =CONCATENATE(A1," ",B1) |
+| **EXACT** | TRUE only if two texts match including case | =EXACT("Copa","copa") → FALSE |
+| FIND / SEARCH | Position of text (FIND is case-sensitive) | |
+| **TODAY / NOW** | Today's date / date and time (update automatically) | |
+| **DATEDIF** | Gap between two dates | =DATEDIF(A1,B1,"Y") → full years |
+| **VLOOKUP** | Finds a value in the **first column** and returns a value from a column to its right | =VLOOKUP(101,A2:D50,3,FALSE) |
+| **HLOOKUP** | Finds a value in the **top row** and returns from a row below | =HLOOKUP(B1,A1:F4,3,FALSE) |
 
-## Asked in past papers
-- **DATEDIF**: `=DATEDIF(start,end,"Y")` gives full years between two dates; "M" gives months and "D" days.
-- **EXACT** compares two texts with capital letters and returns TRUE or FALSE. **CONCATENATE** or `&` joins texts.
-- **TRIM** removes extra spaces. **PROPER** makes the first letter of each word a capital.
-- **HLOOKUP** searches the top row; **VLOOKUP** searches the first column.
-- **MOD** returns the remainder. MODULUS is not an Excel function.
-- **Ctrl + Home** goes to A1. **Ctrl + F9** minimises the workbook window.
+- In VLOOKUP, **V = Vertical**; the third argument is the **column number** of the table; **FALSE (0) = exact match**, TRUE = approximate match. In HLOOKUP, **H = Horizontal** and the third argument is the **row number**.
+- **Nested IF**: `=IF(B2>=60,"First",IF(B2>=45,"Second",IF(B2>=33,"Third","Fail")))`.
+- **AutoSum** (Alt + =) inserts SUM for the cells above or to the left.
 
-## Practice questions
-**Q1 (Easy).** `=2+3*4` returns:
-- A) 20  B) 24  C) 14  D) 9
-- **Answer: C.**
+## 5. Error values
+| Error | Meaning | Typical cause |
+| --- | --- | --- |
+| **#DIV/0!** | Division by zero | =A1/B1 when B1 is 0 or empty |
+| **#NAME?** | Excel does not know a name | =SUMM(A1:A5), or text without quotes |
+| **#REF!** | Invalid cell reference | A referenced row or column was deleted |
+| **#VALUE!** | Wrong type of value | ="abc"+5 |
+| **#N/A** | Value not available | VLOOKUP could not find the value |
+| **#NUM!** | Invalid number | =SQRT(−4) |
+| **#NULL!** | Ranges do not intersect | A space between two ranges that do not meet |
+| **#####** | Column too narrow (or negative date) | Widen the column |
 
-**Q2 (Medium).** A1:A4 hold 10, "Ram", 20 and nothing. `=COUNT(A1:A4)` returns:
-- A) 2  B) 3  C) 4  D) 30
-- **Answer: A.**
+A **circular reference** is a formula that refers to its own cell, directly or indirectly, such as `=A1+1` typed in A1.
 
-**Q3 (Medium).** `=A1+$B$1` in C1 is copied to C2. It becomes:
-- A) =A1+$B$1  B) =A2+$B$2  C) =A2+B1  D) =A2+$B$1
-- **Answer: D.**
+## 6. Entering, editing and formatting data
+- By default **text is left aligned** and **numbers and dates are right aligned**.
+- **F2** edits the active cell; **Esc** cancels; **Enter** moves down; **Tab** moves right.
+- Type an apostrophe first (**'0123**) to keep a number as text with its leading zero.
+- **Fill handle**: the small square at the bottom-right corner of the selection. Dragging copies a formula or continues a series (1, 2, 3 …; Mon, Tue …; Jan, Feb …). **Flash Fill** (Ctrl + E) fills a pattern it detects.
+- **Wrap Text** shows long text on several lines in one cell. **Merge & Center** joins cells and centres the text.
+- **Number formats** (Home, Number; Ctrl + 1 opens Format Cells): General, Number, Currency, Accounting, Date, Time, Percentage, Fraction, Scientific, Text, Custom.
+- **Cell Styles** (Home tab) apply a saved set of formats; **New Cell Style** saves your own.
+- **Conditional Formatting** (Home) colours cells that meet a rule, for example marks below 33 in red.
+- **Freeze Panes** (View tab) keeps heading rows or columns visible while scrolling.
+- **Sheet tab**: right-click for Insert, Delete, Rename, Move or Copy, **Tab Color**, Hide, Protect Sheet.
+- **Delete key** clears only the content; **Delete cells** (Ctrl + −) removes the cells and shifts others up or left.
 
-**Q4 (Easy).** A misspelt function name such as `=SUMM(A1:A3)` shows:
-- A) #REF!  B) #NAME?  C) #DIV/0!  D) #N/A
-- **Answer: B.**
+## 7. Sort and filter (basic)
+- **Sort** (Data tab or Home, Sort & Filter) arranges rows A to Z, Z to A, smallest to largest or by several columns.
+- **Filter** (Data, Filter; Ctrl + Shift + L) shows only the rows that match a condition. The other rows are **hidden, not deleted**.
 
-**Q5 (Medium).** `="COPA" & 2026` gives:
-- A) An error  B) 2026  C) COPA2026  D) COPA + 2026
-- **Answer: C.**
+## 8. Shortcut keys
+| Keys | Action |
+| --- | --- |
+| **Ctrl + Home** | Go to cell A1 |
+| Ctrl + End | Go to the last used cell |
+| Ctrl + arrow | Jump to the edge of the data |
+| **Ctrl + ;** | Insert today's date (fixed) |
+| **Ctrl + Shift + ;** | Insert the current time |
+| **Ctrl + X / C / V** | Cut / copy / paste |
+| **Ctrl + D** | Fill down (copy the cell above) |
+| Ctrl + R | Fill right |
+| **F2** | Edit the active cell |
+| **F4** | Toggle absolute/relative reference (or repeat last action) |
+| **Alt + =** | AutoSum |
+| Ctrl + 1 | Format Cells box |
+| Ctrl + ` (grave) | Show formulas instead of results |
+| Ctrl + Shift + L | Filter on or off |
+| Shift + F11 | Insert a new worksheet |
+| Ctrl + Page Down / Up | Next / previous sheet |
+| Ctrl + Space / Shift + Space | Select column / row |
+| Alt + Enter | New line inside a cell |
+| **F11** | Create a chart on a new sheet |
+| F9 | Recalculate |
+| **Ctrl + F9** | Minimise the workbook window |
+| Ctrl + F10 | Maximise or restore the workbook window |
+| Ctrl + F4 | Close the workbook window |
 
-**Q6 (Hard).** `=MID("COMPUTER",4,3)` returns:
-- A) PUT  B) MPU  C) UTE  D) COM
-- **Answer: A.** It starts at the 4th letter, P.
+## 9. Asked in past papers
+- Data is arranged in **rows and columns**; the box where they meet is a **cell**.
+- A formula must start with **=**.
+- **COUNT** counts cells with numbers; COUNTA counts non-empty cells; COUNTBLANK counts blanks.
+- **Filter** shows only matching rows; others are hidden.
+- **PROPER** turns "mp iti copa" into "Mp Iti Copa".
+- **Ctrl + X** cuts; **Ctrl + D** fills the cell above downwards; **Ctrl + Home** goes to A1.
+- In `=A1&" "&B1` the quotes add a **space**.
+- **TRIM** removes extra spaces; **V** in VLOOKUP means **Vertical**.
+- **#DIV/0!** means division by zero; a wrong function name gives **#NAME?**.
+- The **fill handle** copies or continues a series.
+- `=ROUND(27.456,1)` gives **27.5**.
+- **AND** is TRUE only when every test is true; OR when at least one is.
+- **New Cell Style** is under **Home, Cell Styles**.
+- **SUMIF** adds only cells that meet a condition.
+- **CONCATENATE** (or &) joins text.
+- **Ctrl + ;** enters today's date; Ctrl + Shift + ; the time.
+- **MOD** returns a remainder; there is no MODULUS function.
+- **A1:B1** covers one row and two columns.
+- **$A$1** stays the same when copied.
+- Sheet tab colour: right-click the tab, **Tab Color**.
+- In HLOOKUP, the 3 means **take the value from row 3** of the table.
+- `=DATEDIF(A1,B1,"Y")` gives **complete years** between two dates.
+- `=LEFT("COPA2024",4)` gives **COPA**.
+- **EXACT** compares two texts including capital letters.
+- **Ctrl + F9** minimises the workbook window.
+
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **COUNT vs COUNTA** | Numbers only vs any non-empty cell |
+| **COUNTIF vs SUMIF** | Counts matching cells vs adds them |
+| **Formula vs function** | Any calculation starting with = vs a named built-in formula |
+| **VLOOKUP vs HLOOKUP** | Searches the first column (returns a column number) vs the top row (returns a row number) |
+| **ROUND vs INT** | Nearest value at given decimals vs always down to a whole number |
+| **TODAY() vs Ctrl + ;** | Updates every day vs a fixed date typed into the cell |
+| **FIND vs SEARCH** | Case-sensitive vs not case-sensitive |
+| **Sort vs Filter** | Rearranges rows vs hides rows that do not match |
+| **Workbook vs worksheet** | The file vs one sheet inside it |
+| **Clear vs Delete** | Empties the cell vs removes it and shifts neighbours |
+| **#N/A vs #NAME?** | Value not found vs unknown function name |
+
+> **Trap:** `=COUNT(A1:A10)` ignores cells with text. If the question says "cells that are not empty", the answer is **COUNTA**.
+
+## 11. Memory aids
+- **"Dollar locks"**: the $ sign locks whatever comes right after it ($A locks the column, $1 locks the row).
+- **V looks down, H looks across.**
+- **"Divide by Zero = DIV/0"**, **"NAME = spelling"**, **"REF = deleted reference"**, **"N/A = not found"**.
+- **PEMDAS order**: brackets, power, multiply/divide, add/subtract.
+
+## 12. One-minute revision
+1. Every formula starts with =.
+2. Cell address = column letter + row number (B4).
+3. $A$1 absolute, A1 relative, $A1/A$1 mixed; F4 toggles.
+4. COUNT numbers, COUNTA non-empty, COUNTBLANK empty.
+5. IF(test, true-value, false-value); AND needs all, OR needs one.
+6. VLOOKUP: vertical, column number, FALSE = exact.
+7. #DIV/0! divide by zero; #NAME? wrong name; #REF! deleted cell; ##### narrow column.
+8. Text aligns left, numbers right.
+9. Ctrl + ; date, Ctrl + Home to A1, Alt + = AutoSum.
+10. Excel has 1,048,576 rows and 16,384 columns (last column XFD).
+
+## 13. Practice questions
+**Q1 (Easy).** Which function counts only the cells that contain numbers?
+- A) COUNTA  B) COUNT  C) COUNTBLANK  D) SUM
+- **Answer: B.** COUNTA counts every non-empty cell.
+
+**Q2 (Easy).** What does #DIV/0! mean?
+- A) Column too narrow  B) Unknown name  C) Division by zero  D) Value not found
+- **Answer: C.** A narrow column shows #####.
+
+**Q3 (Easy).** What is the result of =2+3*4?
+- A) 20  B) 14  C) 24  D) 9
+- **Answer: B.** Multiplication is done before addition.
+
+**Q4 (Medium).** Which reference stays the same when the formula is copied anywhere?
+- A) A1  B) $A1  C) A$1  D) $A$1
+- **Answer: D.** $A1 and A$1 are mixed references.
+
+**Q5 (Medium).** What does =MID("COMPUTER",4,3) return?
+- A) COM  B) PUT  C) UTE  D) MPU
+- **Answer: B.** It starts at the 4th character (P) and takes 3.
+
+**Q6 (Medium).** In =VLOOKUP(101,A2:D50,3,FALSE), what does FALSE mean?
+- A) Approximate match  B) Exact match  C) Sort descending  D) Ignore case
+- **Answer: B.** TRUE (or leaving it out) gives an approximate match.
+
+**Q7 (Medium).** Which keys insert the current date as a fixed value?
+- A) Ctrl + ;  B) Ctrl + Shift + ;  C) Ctrl + D  D) Alt + =
+- **Answer: A.** Ctrl + Shift + ; inserts the time.
+
+**Q8 (Medium).** What does =ROUND(27.456,1) return?
+- A) 27  B) 27.4  C) 27.5  D) 27.46
+- **Answer: C.** One decimal place; the next digit is 5, so it rounds up.
+
+**Q9 (Hard).** What does =INT(−7.9) return?
+- A) −7  B) −8  C) 7  D) −7.9
+- **Answer: B.** INT always rounds down to the next lower whole number.
+
+**Q10 (Hard).** A formula in C5 refers to C5 itself. Excel reports a:
+- A) #REF! error  B) Circular reference  C) #VALUE! error  D) #NULL! error
+- **Answer: B.** A formula that depends on its own cell is a circular reference.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 24-28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Excel functions (Microsoft Support): https://support.microsoft.com/excel$n$),
+- DGT COPA CTS 3.0, pages 20-22 (spreadsheet scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Microsoft Excel functions (by category): https://support.microsoft.com/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb
+- Facts asked in the MPESB COPA papers of 2022 and 2024, checked against Microsoft's help pages.$n$),
     ('spreadsheets', 'power-query', 'Power Query and Power BI: exam notes', $n$## Concept explanation
 **Power Query** imports data, cleans it and loads it, remembering every step so the same work repeats with one **Refresh**. **Power BI** turns data into interactive reports and dashboards.
 
@@ -5097,225 +5833,477 @@ Each month a new CSV of sales arrives in one folder. Create one query on the **f
 - DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Power Query documentation: https://learn.microsoft.com/power-query/
 - DAX reference: https://learn.microsoft.com/dax/$n$),
-    ('word-ppt', 'presentations', 'Presentations: exam notes', $n$## Concept explanation
-A **presentation program** shows information as **slides**. **Microsoft PowerPoint** and **Impress** (OpenOffice, LibreOffice) are common. A good slide has few words, readable text and pictures that help.
+    ('word-ppt', 'presentations', 'Presentations: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from presentation software (PowerPoint). Most asked: **slide-show keys** (F5, Shift + F5, Esc, B, W), **views** (Normal, Slide Sorter, Presenter View), **Slide Master**, **transition vs animation**, **Custom Slide Show**, **Rehearse Timings** and **file extensions**.
+
+## 1. Understand the topic
+A **presentation program** shows information as a series of **slides** for a talk, class or meeting. **Microsoft PowerPoint** (part of MS Office) is the most used. Others: **LibreOffice / OpenOffice Impress**, **Google Slides**, **Apple Keynote**, Prezi.
 
 ```
- Presentation
+ Presentation (.pptx)
    └── Slides
          └── Layout: placeholders for title, text, picture, chart
+               └── Objects: text boxes, shapes, pictures, SmartArt, charts, video
 ```
 
-## Important definitions
-- **Slide layout**: arrangement of placeholders on a slide.
-- **Theme**: matching colours, fonts and effects.
-- **Slide master**: controls the design of all slides that use it.
-- **Transition**: effect when moving from one slide to the next.
-- **Animation**: effect on an object inside a slide.
-- **Speaker notes**: text for the presenter, not shown to the audience.
+- A **slide** is one page of the presentation.
+- A **placeholder** is a **dotted box** on a new slide that holds a title, text, picture or other content; click it and type.
+- A **slide layout** is the arrangement of placeholders (Title Slide, Title and Content, Two Content, Comparison, Section Header, Title Only, Blank, Picture with Caption).
+- A **theme** is a matching set of colours, fonts and effects applied to all slides (Design tab).
+- A **template** (.potx) is a ready-made presentation with design and sometimes sample content.
+- **Speaker notes** are text for the presenter, typed in the **Notes pane**; the audience does not see them.
 
-## Important facts for the exam
-| Extension | Meaning |
+Good slide design: one idea per slide, few words (the **6 × 6 rule**: about six bullets of six words), large readable fonts (titles 32–44 pt, text 24–28 pt), high contrast, and pictures that support the point.
+
+## 2. Ribbon tabs
+| Tab | Main commands |
 | --- | --- |
-| .pptx | Presentation |
-| .ppsx | Opens directly as a slide show |
-| .potx | Template |
-| .odp | OpenDocument presentation |
+| **File** (Backstage) | **New, Open, Save, Save As, Print** (Full Page Slides, Notes Pages, **Handouts**, Outline), Export (PDF, video), Share |
+| **Home** | **New Slide**, Layout, Reset, Section, Font, Paragraph, Drawing (shapes), Arrange, Find, Replace |
+| **Insert** | Table, Pictures, Screenshot, Photo Album, Shapes, Icons, SmartArt, Chart, Hyperlink, **Action**, Text Box, Header & Footer, WordArt, **Slide Number**, Date & Time, Video, Audio, Screen Recording |
+| **Design** | **Themes**, Variants, **Slide Size** (4:3 or 16:9, orientation), Format Background |
+| **Transitions** | Transition effects, Effect Options, Sound, Duration, **Apply To All**, Advance Slide (On Mouse Click / After time) |
+| **Animations** | Entrance, Emphasis, Exit, Motion Paths, **Animation Pane**, Trigger, **Animation Painter**, Start (On Click / With Previous / After Previous), Duration, Delay |
+| **Slide Show** | **From Beginning**, **From Current Slide**, Present Online, **Custom Slide Show**, Set Up Slide Show, **Hide Slide**, **Rehearse Timings**, Record Slide Show, Use Presenter View |
+| **Review** | Spelling, Thesaurus, Comments, Compare |
+| **View** | **Normal, Outline View, Slide Sorter, Notes Page, Reading View**, **Slide Master**, Handout Master, Notes Master, Ruler, Gridlines, Guides, Zoom |
 
-| Key | Action |
+## 3. Views
+| View | What it shows and when to use it |
 | --- | --- |
-| Ctrl + M | New slide |
-| F5 | Start show from the first slide |
-| Shift + F5 | Start from the current slide |
-| Esc | End the show |
-| B / W during a show | Black / white screen |
+| **Normal** | **Default editing view**: one large slide, **thumbnails** of other slides on the left, Notes pane below |
+| **Outline View** | Only the text (titles and bullets) of all slides; good for writing content |
+| **Slide Sorter** | **All slides as small pictures**; **drag to reorder**, delete, duplicate or hide slides |
+| **Notes Page** | One slide with its speaker notes below, as it would print |
+| **Reading View** | Plays the show inside the PowerPoint window |
+| **Slide Show** | Full-screen show for the audience |
+| **Presenter View** | The speaker sees **notes, next slide and a timer** on one screen while the audience sees only the slide on the **second display** (projector) |
 
-| Image format | Feature |
-| --- | --- |
-| JPEG | Small photos, lossy |
-| PNG | Lossless, supports transparency |
-| GIF | 256 colours, simple animation |
-| BMP | Uncompressed, large |
+## 4. Masters
+- The **Slide Master** (View, Slide Master) is the top slide that **controls the design of all slides**: fonts, colours, background, placeholders and repeated items. Put a **logo once on the Slide Master** and it appears on **every slide**.
+- Each layout has its own **layout master** under the Slide Master.
+- **Handout Master** controls printed handouts (1, 2, 3, 4, 6 or 9 slides per page; **3 per page gives lines for notes**).
+- **Notes Master** controls printed notes pages.
 
-## Comparisons and differences
+## 5. Transitions and animations
 | Transition | Animation |
 | --- | --- |
-| Between slides | On text or objects |
+| Effect **between slides**, when one slide changes to the next | **Movement of text or an object inside one slide** |
+| Transitions tab | Animations tab |
+| Examples: Fade, Push, Wipe, Split, Morph, Cut | Entrance (Appear, Fly In), **Emphasis** (Pulse, Spin, Grow/Shrink), **Exit** (Disappear, Fly Out), **Motion Paths** (moves along a line or curve) |
+| **Apply To All** gives one transition to every slide | **Animation Painter** copies an animation to another object |
 
-| Normal view | Slide Sorter view |
+- **Advance Slide**: On Mouse Click, or **After** a set time (automatic).
+- **Animation Pane** lists every animation in order; you can reorder, time and set triggers.
+- **Morph** transition smoothly moves objects between two similar slides.
+
+## 6. Slide-show features
+- **Custom Slide Show** (Slide Show tab) saves a **chosen set of slides**, for example only slides 2, 5 and 9, for one audience. Two kinds: **Basic** (a list of slides) and **Hyperlinked** (opened from a link in the main show).
+- **Hide Slide** keeps a slide in the file but skips it during the show.
+- **Rehearse Timings** records **how long you spend on each slide** while practising; the saved timings can run the show by themselves.
+- **Record Slide Show** records narration, ink and timings.
+- **Set Up Slide Show**: Presented by a speaker (full screen), Browsed by an individual (window), **Browsed at a kiosk** (full screen, loops, **restarts after 5 minutes of no activity**); **Loop continuously until Esc**.
+- **Action buttons** and **hyperlinks** jump to another slide, file or website.
+- **Sections** group slides into named parts.
+- **Photo Album** (Insert) makes a presentation from many pictures at once.
+- **Export → Create a Video** saves the show as an MP4 video; **Save as PDF** for sharing.
+
+## 7. Shortcut keys
+| Keys | Action |
 | --- | --- |
-| Edit one slide | Reorder many thumbnails |
+| **Ctrl + N** | New presentation |
+| **Ctrl + M** | **New slide** |
+| **Ctrl + D** | Duplicate the selected slide or object |
+| Ctrl + O / S / P | Open / save / print |
+| **F5** | Start the show **from the first slide** |
+| **Shift + F5** | Start the show **from the current slide** |
+| Alt + F5 | Start in Presenter View |
+| **Esc** | **End the slide show** |
+| **B** or full stop | **Black screen** (press again to return) |
+| **W** or comma | **White screen** |
+| N, Enter, Space, → , Page Down | Next slide or animation |
+| P, Backspace, ←, Page Up | Previous slide |
+| Number + Enter | Go to that slide number |
+| Ctrl + P (during show) | Pen (laser pointer: Ctrl + L) |
+| Ctrl + H | Hide the pointer |
+| F7 | Spelling |
+| Ctrl + Shift + C / V | Copy / paste formatting |
 
-## Practical example
-To put a school logo on every slide, open **View → Slide Master**, insert the logo on the top master, then close the master view.
+## 8. File types
+| Extension | File |
+| --- | --- |
+| **.pptx** | Presentation (default from PowerPoint 2007, including 2016) |
+| .ppt | PowerPoint 97–2003 presentation |
+| **.ppsx** | PowerPoint Show: **opens directly as a slide show** |
+| **.potx** | **Template** |
+| .pptm | Macro-enabled presentation |
+| **.odp** | OpenDocument presentation (Impress) |
+| .key | Apple Keynote |
 
-## Important exam points
-- **Handouts** print several slides on one page.
-- **Presenter View** shows notes and the next slide to the speaker only.
-- **Hide Slide** keeps a slide in the file but skips it in the show.
-- **SmartArt** turns lists into diagrams.
-- A password can protect a presentation.
+**Picture formats used on slides:** **JPEG** (photos, small, lossy), **PNG** (lossless, **supports transparency**), **GIF** (256 colours, **simple animation**), **BMP** (uncompressed, large), **SVG** (vector, scales without losing quality), TIFF (high quality, print).
 
-## Commonly confused
-- **Theme vs template**: colours and fonts versus a reusable starting file.
-- **Duplicate vs New slide**: copy of the current slide versus an empty layout.
-- **Layout vs master**: one slide's arrangement versus the design that controls many.
+## 9. Asked in past papers
+- The dotted boxes on a new slide are **placeholders**.
+- **Esc** ends a slide show; **F5** starts it from the first slide; **Shift + F5** from the current slide.
+- **Ctrl + N** makes a new presentation; **Ctrl + M** adds a new slide; Ctrl + D duplicates a slide.
+- New, Open, Save and Print are on the **File** tab.
+- To show only slides 2, 5 and 9, use **Custom Slide Show**; its two kinds are **basic and hyperlinked**.
+- **B** turns the screen black during a show; W white.
+- **Apply To All** gives the same transition to every slide.
+- **Normal** view edits one slide and shows thumbnails of the others.
+- The default extension in PowerPoint 2016 is **.pptx**.
+- Movement of text or a picture inside a slide is an **animation**.
+- A logo placed once on the **Slide Master** shows on every slide.
+- **Slide Size** is on the **Design** tab.
+- **Rehearse Timings** records how long you take on each slide.
+- **Presenter View** shows notes to the speaker while the audience sees only the slide.
+- **Slide Sorter** shows all slides as small pictures to reorder them.
 
-## Quick revision
-1. Ctrl + M adds a slide.
-2. F5 starts from the beginning.
-3. Shift + F5 starts from the current slide.
-4. Slide master changes all slides.
-5. Transition between slides; animation within.
-6. PNG supports transparency.
-7. .ppsx opens as a show.
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Transition vs animation** | Between slides vs inside one slide |
+| **Ctrl + N vs Ctrl + M** | New presentation vs new slide |
+| **F5 vs Shift + F5** | From the first slide vs from the current slide |
+| **B vs W** | Black screen vs white screen |
+| **Normal vs Slide Sorter** | Edit one slide vs see and reorder all slides |
+| **Slide Master vs theme** | Controls placeholders, logo and layout of every slide vs a set of colours, fonts and effects |
+| **Template vs theme** | A whole starting presentation (.potx) vs only the look |
+| **Hide Slide vs delete slide** | Skipped in the show but kept vs removed |
+| **.pptx vs .ppsx** | Opens for editing vs opens straight into the show |
+| **Notes Page vs Presenter View** | Printed notes vs live notes on the speaker's screen |
+| **Rehearse Timings vs Record Slide Show** | Times only vs times plus narration and ink |
 
-## Asked in past papers
-- **Custom Slide Show**: shows only chosen slides from a presentation. There are two kinds: **basic** and **hyperlinked**.
-- **Normal view** edits one slide with thumbnails beside it; **Slide Sorter** rearranges all slides.
-- **File tab** (Backstage view): New, Open, Save, Print. **Design tab**: themes and Slide Size.
-- **Ctrl + N** makes a new presentation; **Ctrl + M** adds a slide.
+> **Trap:** Slide Size is on **Design**, not Layout or Slide Show. Header & Footer and Slide Number are on **Insert**.
 
-## Practice questions
+## 11. Memory aids
+- **M for More slides** (Ctrl + M); **N for New file** (Ctrl + N).
+- **F5 = From start; Shift = Same slide.**
+- **B = Blackout, W = Whiteout.**
+- **Master = Make it on every slide** (logo, footer, font).
+- **TA rule**: **T**ransition **T**ravels between slides; **A**nimation **A**cts inside a slide.
+
+## 12. One-minute revision
+1. .pptx default; .ppsx opens as a show; .potx template.
+2. Placeholders are the dotted boxes on a new slide.
+3. Ctrl + M new slide; Ctrl + N new presentation; Ctrl + D duplicate.
+4. F5 from beginning; Shift + F5 from current; Esc ends.
+5. B black, W white during the show.
+6. Normal view edits; Slide Sorter reorders; Presenter View shows notes on a second screen.
+7. Slide Master puts a logo on every slide.
+8. Transition = between slides; Animation = inside a slide.
+9. Custom Slide Show = chosen slides; Rehearse Timings = time per slide.
+10. Slide Size is on Design; Apply To All is on Transitions.
+
+## 13. Practice questions
 **Q1 (Easy).** Which key starts a slide show from the first slide?
-- A) F1  B) F12  C) F5  D) F7
-- **Answer: C.**
+- A) F7  B) F5  C) Shift + F5  D) Esc
+- **Answer: B.** Shift + F5 starts from the current slide.
 
-**Q2 (Medium).** To change the title font on all 40 slides at once, use:
-- A) Slide Master  B) Slide Sorter  C) Notes Page  D) Hide Slide
-- **Answer: A.**
+**Q2 (Easy).** Which keys add a new slide?
+- A) Ctrl + N  B) Ctrl + S  C) Ctrl + M  D) Ctrl + D
+- **Answer: C.** Ctrl + N makes a new presentation.
 
-**Q3 (Easy).** An effect applied while one slide replaces another is a:
-- A) Animation  B) Theme  C) Layout  D) Transition
-- **Answer: D.**
-
-**Q4 (Medium).** Which image format keeps a transparent background without loss?
-- A) JPEG  B) PNG  C) BMP only  D) TXT
+**Q3 (Easy).** The effect seen when one slide changes to the next is a:
+- A) Animation  B) Transition  C) Theme  D) Layout
 - **Answer: B.**
 
-**Q5 (Medium).** During a show, pressing B:
-- A) Makes text bold  B) Goes back a slide  C) Blackens the screen  D) Ends the show
+**Q4 (Medium).** Where should a college logo be placed so it appears on every slide automatically?
+- A) The first slide  B) Notes Master  C) Slide Master  D) Handout Master
 - **Answer: C.**
 
-**Q6 (Hard).** A file that should open straight into the show is saved as:
-- A) .potx  B) .ppsx  C) .pptx  D) .png
+**Q5 (Medium).** Which view shows all slides as thumbnails so they can be dragged into a new order?
+- A) Normal  B) Notes Page  C) Reading View  D) Slide Sorter
+- **Answer: D.**
+
+**Q6 (Medium).** During a slide show, which key blacks out the screen?
+- A) W  B) B  C) Esc  D) H
+- **Answer: B.** W makes it white.
+
+**Q7 (Medium).** Which extension opens a file directly as a slide show?
+- A) .pptx  B) .potx  C) .ppsx  D) .odp
+- **Answer: C.**
+
+**Q8 (Medium).** A teacher wants to show only slides 3, 7 and 10 to one class without deleting others. Use:
+- A) Hide Slide on all slides  B) Custom Slide Show  C) Slide Sorter  D) Rehearse Timings
+- **Answer: B.**
+
+**Q9 (Hard).** Which feature records how long the presenter spends on each slide during practice?
+- A) Record Slide Show  B) Rehearse Timings  C) Set Up Slide Show  D) Animation Pane
+- **Answer: B.**
+
+**Q10 (Hard).** Which tab has the Slide Size command?
+- A) Home  B) Design  C) Slide Show  D) View
 - **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 20-24: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Microsoft PowerPoint help: https://support.microsoft.com/powerpoint$n$),
-    ('word-ppt', 'word', 'MS Word: exam notes', $n$## Concept explanation
-A **word processor** is used to type, edit, format, save and print documents. **Microsoft Word** is part of MS Office; **LibreOffice Writer** and **OpenOffice Writer** are free alternatives.
+- DGT COPA CTS 3.0, pages 18-20 (presentation scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- PowerPoint keyboard shortcuts: https://support.microsoft.com/office/use-keyboard-shortcuts-to-deliver-powerpoint-presentations-1524ffce-bd2a-45f4-9a7f-f18b992b93a0
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('word-ppt', 'word', 'MS Word: exam notes', $n$> **Exam focus:** About **9 of the 100 questions** come from MS Word, more than from any other topic. The 2022 and 2024 papers asked mostly **shortcut keys**, **which tab holds a command**, **mail merge**, **table tools**, **file extensions** and **text selection**.
+
+## 1. Understand the topic
+A **word processor** is software for typing, editing, formatting, saving and printing documents such as letters, reports and forms. **Microsoft Word** is part of Microsoft Office (Microsoft 365). Free alternatives are **LibreOffice Writer**, **OpenOffice Writer** and **Google Docs**. Apple's word processor is **Pages**. **WordStar** (1978) was the first word processor to sell widely on microcomputers; MS Word came in 1983.
+
+Word's screen has a **Title bar** (file name), the **Quick Access Toolbar** (Save, Undo, Redo), the **Ribbon** (tabs, each split into groups of commands), the **Ruler** (margins, indents, tab stops), the **document area** with a blinking **insertion point (cursor)**, and the **Status bar** (page number, word count, view buttons, zoom slider).
 
 ```
- Ribbon tabs: Home | Insert | Layout | References | Mailings | Review | View
+ File | Home | Insert | Design | Layout | References | Mailings | Review | View
 ```
 
-## Important definitions
-- **Formatting**: changing how text looks (font, size, colour, alignment).
-- **Template**: ready-made layout used to start new documents.
-- **Mail merge**: one letter produced for many recipients from a data list.
-- **Macro**: recorded steps replayed with one command.
-- **Header / footer**: text repeated at the top or bottom of pages.
-- **Digital signature**: cryptographic proof of who signed and that the file was not changed.
+Every exam question about "which tab" is answered from this ribbon. **Contextual tabs** such as **Table Design**, **Layout (table)** and **Picture Format** appear only while a table or picture is selected.
 
-## Important facts for the exam
-| Extension | Meaning |
-| --- | --- |
-| .docx | Word document |
-| .doc | Word 97–2003 document |
-| .dotx | Word template |
-| .docm | Macro-enabled document |
+**Formatting happens at three levels:**
+- **Character formatting**: font, size, bold, italic, underline, colour, highlight, superscript, subscript, case. Applies to selected text.
+- **Paragraph formatting**: alignment, indent, line spacing, spacing before and after, bullets, borders, shading. Applies to the whole paragraph the cursor is in.
+- **Page (section) formatting**: margins, orientation, paper size, columns, headers and footers, page numbers. Applies to the whole section.
 
-| Shortcut | Action |
+## 2. Ribbon tabs and what they hold
+| Tab | Main commands asked in the exam |
 | --- | --- |
-| Ctrl + N / O / S | New / open / save |
-| F12 | Save As |
-| Ctrl + P | Print |
-| Ctrl + F / H | Find / replace |
+| **File** (Backstage view) | New, Open, Save, Save As, Print, Share, Export (PDF), Protect Document, Options |
+| **Home** | Clipboard (Cut, Copy, Paste, **Format Painter**), Font, Paragraph, **Styles**, Find, Replace |
+| **Insert** | Cover Page, Blank Page, **Page Break**, Table, Pictures, Shapes, SmartArt, Chart, **Hyperlink**, Bookmark, **Header, Footer, Page Number**, Text Box, WordArt, **Drop Cap**, Symbol, Equation |
+| **Design** | Themes, Colours, Fonts, **Watermark**, Page Colour, **Page Borders** |
+| **Layout** (Page Layout) | **Margins**, **Orientation**, Size, **Columns**, **Breaks**, Line Numbers, Hyphenation, Indent, Spacing |
+| **References** | **Table of Contents**, **Footnote**, **Endnote**, Citations, Bibliography, Caption, Index |
+| **Mailings** | Envelopes, Labels, **Start Mail Merge**, Select Recipients, Insert Merge Field, Finish & Merge |
+| **Review** | **Spelling & Grammar**, Thesaurus, Word Count, **Comments**, **Track Changes**, Accept, Reject, Compare, Protect |
+| **View** | **Read Mode, Print Layout, Web Layout, Outline, Draft**, Ruler, Gridlines, Navigation Pane, Zoom, **Macros** |
+
+> **Remember:** Header, Footer and Page Number are on **Insert**. Watermark and Page Borders are on **Design** (on **Page Layout** in Word 2010). Table of Contents and footnotes are on **References**. Spelling, comments and Track Changes are on **Review**. Macros are on **View**.
+
+## 3. Shortcut keys (the most asked area)
+| Keys | Action |
+| --- | --- |
+| Ctrl + N / O / S / W | New / open / save / close document |
+| **F12** | Save As |
+| Ctrl + P | Print (Ctrl + F2 is Print Preview) |
+| Ctrl + Z / Y | Undo / redo (or repeat) |
+| Ctrl + X / C / V | Cut / copy / paste |
+| Ctrl + A | Select all |
+| **Ctrl + F** | Find (Navigation pane) |
+| **Ctrl + H** | Replace |
+| Ctrl + G or F5 | Go To |
 | Ctrl + B / I / U | Bold / italic / underline |
-| Ctrl + L / E / R / J | Left / centre / right / justify |
-| Ctrl + Enter | Page break |
-| Ctrl + K | Hyperlink |
-| Shift + F3 | Change case |
-| F7 | Spelling and grammar |
+| **Ctrl + L / E / R / J** | Align left / centre / right / justify |
+| Ctrl + D | Font dialog box |
+| Ctrl + ] / Ctrl + [ | Font size up / down by 1 point |
+| Ctrl + Shift + > / < | Font size up / down by one step |
+| **Ctrl + =** | Subscript (H₂O) |
+| **Ctrl + Shift + +** | Superscript (x²) |
+| **Shift + F3** | Change case (lower, Capitalise, UPPER) |
+| **Ctrl + Shift + A** | All Caps |
+| Ctrl + 1 / 2 / 5 | Line spacing single / double / 1.5 |
+| Ctrl + M / Ctrl + Shift + M | Increase / decrease indent |
+| **Ctrl + Enter** | Page break |
+| Shift + Enter | Line break (new line, same paragraph) |
+| Ctrl + Shift + Enter | Column break |
+| **Ctrl + K** | Insert hyperlink |
+| **F7** | Spelling and grammar |
+| Shift + F7 | Thesaurus |
+| **Ctrl + F1** | Hide or show the ribbon |
+| **Shift + F5** | Go back to the last edit |
+| Ctrl + Shift + E | Track Changes on or off |
+| Alt + Ctrl + M | New comment |
+| **Ctrl + Delete** | Delete the next word |
+| **Ctrl + Backspace** | Delete the previous word |
+| Ctrl + Home / End | Start / end of the document |
+| Home / End | Start / end of the line |
+| F4 | Repeat the last action |
+| F1 | Help |
+| Alt + F4 | Close Word |
 
-## Comparisons and differences
-| Footnote | Endnote |
+> **Trap:** In Word, **Ctrl + E is Centre**, not Exit; **Ctrl + R is Right align**, not Refresh; **Ctrl + D opens the Font box**, not Delete. **Ctrl + H** is Replace, not History.
+
+## 4. Selecting text
+| Action | What gets selected |
 | --- | --- |
-| Bottom of the same page | End of the document or section |
+| **Double-click** a word | That word |
+| **Triple-click** in a paragraph | The whole paragraph |
+| Ctrl + click in a sentence | That sentence |
+| Click once in the left margin | One line |
+| Double-click in the left margin | The paragraph |
+| Triple-click in the left margin (or Ctrl + A) | Whole document |
+| Shift + arrow keys | Extend selection by a character or line |
+| Ctrl + Shift + arrow | Extend selection by a word |
+| Alt + drag | A vertical block of text |
 
-| Portrait | Landscape |
+## 5. Paragraphs, pages and sections
+- **Alignment**: Left (the default in a new document), Centre, Right, **Justify** (both edges straight; Word adds space between words; the last line stays short).
+- **Indent**: distance of a paragraph from the page margin. **First-line indent** moves only the first line in; **hanging indent** moves every line except the first. Set on the ruler or in the Paragraph box.
+- **Paragraph spacing**: empty space **Before** and **After** a paragraph. **Line spacing**: space between lines inside it (1.0, 1.15, 1.5, 2.0).
+- **Margins**: blank space around the page (Normal = 1 inch on all sides). **Gutter**: extra margin added for binding.
+- **Orientation**: **Portrait** (taller than wide, the default) or **Landscape** (wider than tall). Layout, Orientation.
+- **Page break** (Ctrl + Enter) starts a new page only. A **section break** (Next Page, Continuous, Even Page, Odd Page) lets one part of the file have its own orientation, margins, columns, headers or page numbering.
+- **Columns**: newspaper-style columns from Layout, Columns. A column break pushes text to the next column.
+- **Header and footer**: text repeated at the top or bottom of every page, such as a title, date or page number. Different First Page and Different Odd & Even Pages are options.
+- **Drop Cap**: a large first letter that drops over several lines (Insert, Drop Cap). Options: Dropped or In margin.
+- **Watermark**: faint text or a picture behind the page text, such as CONFIDENTIAL or DRAFT.
+- **Styles**: named sets of formatting (Normal, Heading 1, Heading 2, Title). Using Heading styles lets Word build the **Table of Contents** and the Navigation Pane.
+
+## 6. Tables
+- Insert, Table: drag the grid, use **Insert Table** (columns × rows), **Draw Table**, **Convert Text to Table**, **Excel Spreadsheet** or **Quick Tables**.
+- **Merge Cells** joins several cells into one. **Split Cells** divides one cell into several. **Split Table** breaks one table into two.
+- **Insert Cells** box: Shift cells right, Shift cells down, Insert entire row, Insert entire column.
+- **AutoFit Contents** sets column widths to fit the text; **AutoFit Window** stretches the table to the page width; **Fixed Column Width** keeps widths unchanged.
+- **Repeat Header Rows** shows the heading row at the top of each page when a table runs onto more pages.
+- Tab moves to the next cell; Tab in the last cell adds a new row.
+- A table can **Sort** rows and do simple **Formula** sums such as =SUM(ABOVE).
+
+## 7. Mail merge
+Mail merge produces many personalised copies (letters, envelopes, labels, emails) from one document. It needs:
+1. **Main document**: the common text, such as the letter.
+2. **Data source**: the list of names, addresses and other details, for example an **Excel sheet**, Access table, Outlook contacts or a Word table.
+3. **Merge fields**: placeholders such as «Name» and «City» showing where the data goes.
+
+Steps on the **Mailings** tab: Start Mail Merge → Select Recipients → Insert Merge Field → Preview Results → Finish & Merge (edit individual documents, print or send emails).
+
+> **Trap:** The file that holds the names and addresses is the **data source**, not the main document. Mail merge is on the **Mailings** tab, not Review.
+
+## 8. Proofing, review and protection
+- **Red wavy underline**: possible spelling mistake. **Blue** (older Word: green) **double underline**: grammar or style issue. Right-click to see suggestions. **F7** runs Spelling & Grammar (Review, Proofing).
+- **AutoCorrect** fixes common typing mistakes as you type, such as "teh" to "the".
+- **Thesaurus** (Shift + F7) gives synonyms. **Word Count** is on Review and on the status bar.
+- **Track Changes** (Ctrl + Shift + E) records every insertion, deletion and format change so another person can **Accept** or **Reject** it. **Comments** add notes in the margin without changing the text.
+- **Compare** shows the differences between two versions of a document.
+- **Protect Document / Restrict Editing** limits what others may change. **Encrypt with Password** (File, Info) stops others opening the file.
+- **Digital signature**: proof of who signed the document and that it has not changed since.
+
+## 9. Objects, linking and other features
+- **OLE (Object Linking and Embedding)** places an object from another program, such as an Excel chart, in a Word file. An **embedded** object is copied into the document and edited inside it; a **linked** object stays connected to its source file and updates when the source changes.
+- **SmartArt** makes diagrams such as lists, processes and hierarchies. **WordArt** makes decorative text. **Text Box** holds text that can be placed anywhere.
+- **Picture Format** tab (appears when a picture is selected): Corrections, Colour, **Artistic Effects**, Crop, Wrap Text, Picture Styles.
+- **Text wrapping**: In Line with Text (default), Square, Tight, Through, Top and Bottom, Behind Text, In Front of Text.
+- **Hyperlink** (Ctrl + K) links to a web page, a file, an email address or a **Bookmark** inside the document.
+- **Macro**: a recorded set of commands replayed with one click or key. Recorded from View, Macros. A document that holds macros is saved as **.docm**.
+- **Templates** are ready-made starting documents such as resumes and letters (File, New).
+- **Find and Replace** can match case, whole words, wildcards and formatting.
+
+## 10. Views and file types
+| View | Use |
 | --- | --- |
-| Taller than wide | Wider than tall |
+| **Print Layout** | Default. Shows pages exactly as they will print |
+| **Read Mode** | Full-screen reading, no editing tools |
+| **Web Layout** | How the document looks as a web page |
+| **Outline** | Shows headings levels; move whole sections |
+| **Draft** | Plain text only; headers, footers and pictures hidden |
 
-## Practical example
-Mail merge in four steps:
-1. Write the main letter.
-2. Choose the recipient list (for example an Excel sheet of names).
-3. Insert merge fields such as Name and City.
-4. Preview, then finish and print or email.
+| Extension | File |
+| --- | --- |
+| **.docx** | Word document (default since Word 2007) |
+| **.doc** | Word 97–2003 document |
+| **.dotx** | Word template |
+| **.docm** | Macro-enabled document |
+| **.dotm** | Macro-enabled template |
+| .rtf | Rich Text Format (opens in most word processors) |
+| .txt | Plain text, no formatting |
+| .pdf | Portable Document Format (File, Export or Save As) |
+| .odt | OpenDocument text (LibreOffice Writer) |
 
-## Important exam points
-- **Format Painter** copies formatting. Double-click it to apply many times.
-- **Track Changes** (Review tab) records edits for others to accept or reject.
-- **Table of Contents** is built from heading styles.
-- A **section break** allows different orientation, margins or headers in one file.
-- **Watermark** is faint text or a picture behind the page text.
+## 11. Asked in past papers
+- Double-click selects a word; **three clicks** select the paragraph.
+- A new blank document is **left aligned**; Ctrl + L brings left alignment back.
+- **Ctrl + Enter** adds a page break; Shift + Enter only starts a new line.
+- **Ctrl + F** opens the search (Navigation pane); **Ctrl + H** opens Replace.
+- **Ctrl + U** underlines; Ctrl + D opens the Font box.
+- **Landscape** is wider than tall; change it under Layout, Orientation.
+- **Spelling & Grammar** is on the **Review** tab (F7). A **red wavy line** marks a possible spelling mistake.
+- **Format Painter** copies formatting; double-click it to apply many times and press Esc to stop.
+- An Excel chart placed in Word that can still be edited in Excel uses **OLE**.
+- In mail merge, the file with names and addresses is the **data source**; **Start Mail Merge** is on the **Mailings** tab.
+- Print Layout, Web Layout, Outline and Draft are on the **View** tab.
+- **AutoFit Contents** fits column widths to the text; **Merge Cells** joins cells; Insert Cells can **shift cells right**.
+- A large first letter over several lines is a **Drop Cap**.
+- A recorded set of commands is a **Macro**; a template is **.dotx**.
+- **Justify** makes both edges straight; **Subscript** writes the 2 in H₂O.
+- **Ctrl + F1** hides the ribbon; **Ctrl + Shift + A** gives All Caps; **Shift + F5** goes to the last edit.
+- **Paragraph spacing** adds space above or below a paragraph; an **indent** moves its edge in from the margin; the **gutter** is extra margin for binding.
+- **Table of Contents** is on **References**; Header, Footer and Page Number are on **Insert**.
+- **Artistic Effects** is on the **Picture Format** tab.
+- **Ctrl + Delete** deletes the next word; **Ctrl + Backspace** the previous word.
+- Apple's word processor is **Pages**; **WordStar** was the first widely sold one.
+- **Track Changes** lets another person accept or reject each edit.
 
-## Commonly confused
-- **Save vs Save As**: same file versus a new name or format.
-- **Page break vs section break**: new page only versus new settings.
-- **Indent vs margin**: one paragraph versus the whole page.
-- **Superscript vs subscript**: x² is superscript; H₂O uses subscript.
+## 12. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Save vs Save As** | Save keeps the same name and place; Save As (F12) asks for a new name, place or format |
+| **Page break vs section break** | Page break only starts a new page; a section break lets the new part have its own layout |
+| **Indent vs margin** | Indent belongs to one paragraph; margin belongs to the whole page |
+| **Line spacing vs paragraph spacing** | Between lines inside a paragraph vs before and after the paragraph |
+| **Footnote vs endnote** | Bottom of the same page vs end of the document or section |
+| **Header vs footer** | Top of every page vs bottom of every page |
+| **Superscript vs subscript** | Above the line (x², Ctrl + Shift + +) vs below the line (H₂O, Ctrl + =) |
+| **Linked vs embedded object** | Linked updates from the source file; embedded is a copy stored in the document |
+| **Track Changes vs Comments** | Records edits to accept or reject vs notes that do not change the text |
+| **Template vs theme** | A ready-made starting document (.dotx) vs a set of colours, fonts and effects |
+| **Ctrl + Delete vs Ctrl + Backspace** | Deletes the next word vs the previous word |
+| **AutoFit Contents vs AutoFit Window** | Fit columns to the text vs stretch the table to the page |
 
-## Quick revision
-1. .docx is the default format.
-2. Ctrl + H replaces.
-3. Ctrl + J justifies.
-4. Mail merge needs a main document and a data source.
-5. Format Painter copies formatting.
-6. Styles build the table of contents.
-7. F12 opens Save As.
+## 13. Memory aids
+- **L-E-R-J** = Left, cEntre, Right, Justify (Ctrl + L, E, R, J).
+- **"H for Hunt and replace"**: Ctrl + H replaces; Ctrl + F just finds.
+- **F7 checks, F12 saves as**: the two F-keys most asked.
+- **Mail merge = Main + Data + Fields** (M-D-F).
+- **Insert puts things on the page** (pictures, tables, header, page number); **References points to sources** (contents, footnotes, citations); **Review is for checking** (spelling, comments, track changes).
 
-## Asked in past papers
-- **Views** (View tab): Read Mode, Print Layout, Web Layout, Outline, Draft.
-- **Selecting**: double-click selects a word, triple-click selects a paragraph, Ctrl + A selects everything.
-- **Ctrl + Delete** removes the next word; **Ctrl + Backspace** removes the previous word.
-- **Ctrl + F1** hides or shows the ribbon. **Shift + F5** goes to the last edit. **Ctrl + Shift + A** applies All Caps.
-- **AutoFit**: AutoFit Contents fits table columns to the text; AutoFit Window fits the table to the page.
-- **Merge Cells** joins cells; **Split Cells** divides one. Insert Cells can shift cells right or down.
-- **OLE** (Object Linking and Embedding) places a live Excel chart or other object in a document.
-- **WordStar** (1978) was an early popular word processor. Apple's word processor is **Pages**.
+## 14. One-minute revision
+1. .docx is the default Word format; .dotx is a template; .docm has macros.
+2. Ctrl + E centres; Ctrl + J justifies; Ctrl + H replaces; F12 is Save As.
+3. Ctrl + Enter is a page break; Shift + Enter is a line break.
+4. Double-click selects a word, triple-click a paragraph.
+5. Section breaks allow mixed orientation or headers in one file.
+6. Header, Footer, Page Number, Drop Cap and Hyperlink are on Insert.
+7. Table of Contents and footnotes are on References; it uses heading styles.
+8. Mail merge = main document + data source + merge fields, on Mailings.
+9. Red wavy line = spelling; F7 = Spelling & Grammar on Review.
+10. OLE puts a live Excel object in Word; Format Painter copies formatting.
 
-## Practice questions
-**Q1 (Easy).** Which extension is a Word template?
-- A) .docx  B) .dotx  C) .docm  D) .txt
-- **Answer: B.**
+## 15. Practice questions
+**Q1 (Easy).** Which keys centre the selected paragraph?
+- A) Ctrl + C  B) Ctrl + E  C) Ctrl + R  D) Ctrl + J
+- **Answer: B.** Ctrl + C copies, Ctrl + R aligns right, Ctrl + J justifies.
 
-**Q2 (Easy).** To send the same invitation with different names to 200 people, use:
-- A) Macro  B) Watermark  C) Mail merge  D) Track Changes
-- **Answer: C.**
+**Q2 (Easy).** Which tab holds Header, Footer and Page Number?
+- A) Home  B) Layout  C) Insert  D) References
+- **Answer: C.** They are in the Header & Footer group of Insert.
 
-**Q3 (Medium).** One page must be landscape while the rest are portrait. Insert:
-- A) Section breaks  B) Page breaks only  C) A footer  D) A column break
-- **Answer: A.**
+**Q3 (Easy).** In mail merge, the Excel list of names and addresses is called the:
+- A) Main document  B) Data source  C) Template  D) Merge field
+- **Answer: B.** The main document holds the common text.
 
-**Q4 (Medium).** Ctrl + E does what?
-- A) Opens a file  B) Exits Word  C) Aligns right  D) Centres the paragraph
-- **Answer: D.**
+**Q4 (Medium).** One page of a report must be landscape and the rest portrait. What must be inserted around that page?
+- A) Page breaks  B) Column breaks  C) Section breaks  D) Line breaks
+- **Answer: C.** Only a section can have its own orientation.
 
-**Q5 (Medium).** To reuse one heading's formatting on several others, you can:
-- A) Press F7  B) Double-click Format Painter  C) Use Ctrl + K  D) Insert endnotes
-- **Answer: B.**
+**Q5 (Medium).** Which keys give the 2 in H₂O?
+- A) Ctrl + Shift + +  B) Ctrl + =  C) Shift + F3  D) Ctrl + 2
+- **Answer: B.** Ctrl + = is subscript; Ctrl + Shift + + is superscript; Ctrl + 2 sets double spacing.
 
-**Q6 (Hard).** Which is produced automatically from heading styles?
-- A) Watermark  B) Header  C) Table of contents  D) Mail merge list
-- **Answer: C.**
+**Q6 (Medium).** A Table of Contents is built automatically from:
+- A) Bookmarks  B) Heading styles  C) Footnotes  D) Comments
+- **Answer: B.** It is inserted from the References tab.
+
+**Q7 (Medium).** How many clicks inside a paragraph select the whole paragraph?
+- A) One  B) Two  C) Three  D) Four
+- **Answer: C.** Two clicks select a word.
+
+**Q8 (Medium).** Which view hides headers, footers and pictures and shows plain text?
+- A) Print Layout  B) Web Layout  C) Draft  D) Read Mode
+- **Answer: C.** Print Layout is the default and shows everything.
+
+**Q9 (Hard).** An Excel chart is pasted into Word so that it changes whenever the Excel file changes. This is:
+- A) An embedded object  B) A linked object  C) A picture  D) A SmartArt graphic
+- **Answer: B.** An embedded object is a separate copy and does not update.
+
+**Q10 (Hard).** Which key combination deletes the whole word to the left of the cursor?
+- A) Ctrl + Delete  B) Shift + Delete  C) Ctrl + Backspace  D) Alt + Backspace
+- **Answer: C.** Ctrl + Delete removes the word to the right.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 16-20: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Microsoft Word help: https://support.microsoft.com/word$n$)
+- DGT COPA CTS 3.0, pages 16-20 (Word processing scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Microsoft Word keyboard shortcuts: https://support.microsoft.com/office/keyboard-shortcuts-in-word-95ef89dd-7142-4b50-afb2-f762f663ceb2
+- Facts asked in the MPESB COPA papers of 2022 and 2024, checked against Microsoft's help pages.$n$)
   ) as t(subject_slug, topic_slug, title, body) loop
     select t.id into v_topic from topics t join subjects s on s.id = t.subject_id
       where s.slug = r.subject_slug and t.slug = r.topic_slug;
@@ -5332,4 +6320,4 @@ end
 $q$;
 select s.slug, t.slug as topic, n.title, n.official, n.status, char_length(n.body) as chars
 from notes n join topics t on t.id = n.topic_id join subjects s on s.id = t.subject_id
-where n.title like '%: exam notes' order by s.slug, t.sort_order;
+where n.title like '%: exam notes' and n.official order by s.slug, t.sort_order;

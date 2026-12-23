@@ -47,7 +47,17 @@ self.addEventListener('fetch', (e) => {
   }
 });
 
-// Tapping a study reminder opens the app.
+// Challenge and streak notifications sent by the server (encrypted for this browser only).
+self.addEventListener('push', (e) => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch { m = { body: e.data ? e.data.text() : '' }; }
+  const url = typeof m.url === 'string' && m.url.startsWith('/') ? m.url : '/dashboard';
+  e.waitUntil(self.registration.showNotification(m.title || 'COPA Prep', {
+    body: m.body || '', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: m.tag || undefined, renotify: !!m.tag, data: { url },
+  }));
+});
+
+// Tapping a reminder or notification opens the page it is about.
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || '/dashboard';

@@ -1,16 +1,21 @@
 """Builds publish.sql from the notes in this folder. Run in the Supabase SQL editor. Safe to run again:
-a note with the same topic and title is updated, not duplicated."""
-import glob, os
+a note with the same topic and title is updated, not duplicated.
+Give note names (without .md) to write only those to another file, for a partial update:
+  OUT=/tmp/batch.sql python3 make_publish_sql.py word-ppt-word networking-devices
+(publish.sql itself always holds every note; the tests load it.)"""
+import glob, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 from note_index import NOTES
 
 rows = []
+only = set(sys.argv[1:])
 for path in sorted(glob.glob(os.path.join(HERE, '*.md'))):
     name = os.path.basename(path)[:-3]
+    if only and name not in only: continue
     subject, topic, title = NOTES[name]
     body = open(path, encoding='utf-8').read().strip()
-    assert 20 <= len(body) <= 8000 and '$n$' not in body and '$q$' not in body, name
+    assert 20 <= len(body) <= 20000 and '$n$' not in body and '$q$' not in body, name
     rows.append(f"    ('{subject}', '{topic}', '{title}', $n${body}$n$)")
 
 sql = """-- Official notes. Notes can only be created by a signed-in user, so this acts as the first admin account
@@ -40,7 +45,9 @@ end
 $q$;
 select s.slug, t.slug as topic, n.title, n.official, n.status, char_length(n.body) as chars
 from notes n join topics t on t.id = n.topic_id join subjects s on s.id = t.subject_id
-where n.title like '%: exam notes' order by s.slug, t.sort_order;
+where n.title like '%: exam notes' and n.official order by s.slug, t.sort_order;
 """
-open(os.path.join(HERE, 'publish.sql'), 'w', encoding='utf-8').write(sql)
+out = os.environ.get('OUT') if only else None
+assert not only or out, 'set OUT for a partial file'
+open(out or os.path.join(HERE, 'publish.sql'), 'w', encoding='utf-8').write(sql)
 print(len(rows), 'notes,', len(sql), 'chars')
