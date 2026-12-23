@@ -2,11 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { closeGap, MIN_ANSWERS, type Forecast } from '@/lib/forecast';
+import { closeGap, HALF_LIFE_DAYS, MIN_ANSWERS, type Confidence, type Forecast } from '@/lib/forecast';
 import './ForecastCard.css';
 
 const KEY = 'copa-target-score';
 const QUICK = [60, 70, 80, 90];
+const CONF: Record<Confidence, { label: string; text: string }> = {
+  high: { label: 'High confidence', text: 'Plenty of recent answers and full mocks back this up.' },
+  medium: { label: 'Medium confidence', text: 'A fair guide, but it can still move a few marks either way.' },
+  low: { label: 'Low confidence', text: 'An early guide. It will settle as you practise more and take full mocks.' },
+};
 
 // The expected score against the student's own target. The target stays in this browser.
 // MPESB has not published the 2026 COPA cut-off, so the app does not pretend to know it.
@@ -41,7 +46,7 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
       <section className="card fcast" aria-labelledby="fcast-title">
         <div className="card-head"><h2 id="fcast-title">Score forecast</h2></div>
         <p className="muted" style={{ margin: 0 }}>
-          Answer {left} more {left === 1 ? 'question' : 'questions'}, or take a full mock, to see the score you can expect in the exam.
+          Answer {left} more new {left === 1 ? 'question' : 'questions'}, or take a full mock, to see the score you can expect in the exam.
         </p>
         <div className="fcast-progress" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * answered) / MIN_ANSWERS)}%` }} /></div>
       </section>
@@ -56,14 +61,19 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
     <section className="card fcast" aria-labelledby="fcast-title">
       <div className="card-head">
         <h2 id="fcast-title">Score forecast</h2>
-        <span className="hint">{f.mock !== null ? 'From your full mocks and practice' : 'From your practice so far'}</span>
+        <span className={`fcast-conf ${f.confidence}`} title={CONF[f.confidence].text}>{CONF[f.confidence].label}</span>
       </div>
 
       <div className="fcast-top">
         <div className="fcast-now">
           <span className="fcast-label">Expected score</span>
           <span className="fcast-big">{f.score}<small>/100</small></span>
-          <span className="muted fcast-range">Likely {f.low} to {f.high}</span>
+          <span className="muted fcast-range">Likely {f.low} to {f.high} <span className="fcast-odds">(8 in 10 chance)</span></span>
+          {f.change !== null && (
+            <span className={`fcast-change${f.change > 0 ? ' up' : f.change < 0 ? ' down' : ''}`}>
+              {f.change > 0 ? `▲ ${f.change}` : f.change < 0 ? `▼ ${-f.change}` : 'No change'} since last week
+            </span>
+          )}
         </div>
         <div className={`fcast-goal${target === null ? ' unset' : needed <= 0 ? ' met' : ''}`}>
           <span className="fcast-label">Your target</span>
@@ -94,6 +104,11 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
           <span><i className="fcast-k-band" /> Likely range</span>
           {target !== null && <span><i className="fcast-k-target" /> Target</span>}
         </div>
+      </div>
+
+      <div className="fcast-split">
+        <Part label="Trade" sub="COPA subjects" got={f.trade.expected} max={f.trade.max} />
+        <Part label="General" sub="GK, reasoning, maths, science" got={f.general.expected} max={f.general.max} />
       </div>
 
       {editing && (
@@ -143,7 +158,54 @@ export default function ForecastCard({ f, answered }: { f: Forecast; answered: n
         </>
       )}
       {target !== null && needed <= 0 && <p className="fcast-gap">You are at or above your target. Keep it there with full mocks and revision.</p>}
-      {f.unpractised >= 5 && <p className="muted fcast-note">About {Math.round(f.unpractised)} marks of the paper are in topics you haven&apos;t practised yet; they are counted as guesses.</p>}
+
+      <div className="fcast-basis">
+        <p>
+          <b>{CONF[f.confidence].label}.</b> {CONF[f.confidence].text} Based on {f.answered.toLocaleString('en-IN')} {f.answered === 1 ? 'question' : 'questions'} you answered for the first time
+          {f.mocks > 0 ? <> and your last {f.mocks === 1 ? 'full mock' : `${f.mocks} full mocks`}</> : null}.
+        </p>
+        {f.tip && <p className="fcast-tip"><b>To make it sharper:</b> {f.tip}</p>}
+      </div>
+
+      <details className="fcast-more">
+        <summary>Marks by subject</summary>
+        <p className="muted fcast-note">Expected marks out of each subject&apos;s share of the 100 questions. The trade split is estimated from past papers.</p>
+        <ul className="fcast-subjects">
+          {f.subjects.map((s) => (
+            <li key={s.slug}>
+              <span className="fcast-sname"><b>{s.name}</b><small>{s.pct === null ? 'Not practised yet' : `${s.pct}% right in ${s.n} ${s.n === 1 ? 'question' : 'questions'}`}</small></span>
+              <span className="fcast-sbar" aria-hidden="true"><i style={{ width: `${s.max > 0 ? Math.min(100, (100 * s.expected) / s.max) : 0}%` }} /></span>
+              <span className="fcast-snum">{fmt(s.expected)}<small> / {fmt(s.max)}</small></span>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <details className="fcast-more">
+        <summary>How this is worked out</summary>
+        <ul className="fcast-method">
+          <li>Each topic&apos;s share of the paper is multiplied by your accuracy in it. Shares come from the official 75 trade + 25 general split and past MPESB papers.</li>
+          <li>Only your first answer to each question counts, so repeating a question after seeing its answer does not raise the forecast.</li>
+          <li>Recent answers count more: an answer from {HALF_LIFE_DAYS} days ago counts half as much as one from today.</li>
+          <li>A topic with only a few answers is pulled toward your overall accuracy, so 2 lucky answers are not treated as mastery.</li>
+          <li>Topics you haven&apos;t practised are counted at {f.unseen}%, between a blind guess (25%) and your usual accuracy.{f.unpractised >= 1 ? ` That is about ${Math.round(f.unpractised)} marks of the paper for you.` : ''}</li>
+          <li>Full mocks are the closest thing to the real paper. Blank answers are counted as guesses and any negative marking is ignored, because the real exam has none. Your recent mocks and your practice are combined by how much each can be trusted.{f.mock !== null ? ` Practice alone says ${f.practice}; your mocks say ${f.mock}.` : ''}</li>
+          <li>The range allows for the normal swing between one paper and another. The real score falls inside it about 8 times in 10.</li>
+        </ul>
+      </details>
     </section>
+  );
+}
+
+const fmt = (n: number) => (n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
+
+function Part({ label, sub, got, max }: { label: string; sub: string; got: number; max: number }) {
+  return (
+    <div className="fcast-part">
+      <span className="fcast-label">{label}</span>
+      <span className="fcast-pnum">{got}<small> / {max}</small></span>
+      <span className="fcast-pbar" aria-hidden="true"><i style={{ width: `${max > 0 ? Math.min(100, (100 * got) / max) : 0}%` }} /></span>
+      <small className="muted">{sub}</small>
+    </div>
   );
 }
