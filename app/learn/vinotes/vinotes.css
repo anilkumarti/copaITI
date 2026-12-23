@@ -1,19 +1,65 @@
 /* VInotes (app/learn/vinotes). Every class starts with vin- so it cannot clash with global rules. */
 .vin-mark { display: inline-block; background: linear-gradient(135deg, #7c3aed, var(--brand-600)); color: #fff; border-radius: 10px; padding: 0 8px; margin-right: 2px; font-weight: 800; }
 
-.vin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.card.vin-chapter { display: grid; gap: 8px; color: inherit; border-top: 4px solid #7c3aed; transition: box-shadow 0.15s, transform 0.15s; }
-.card.vin-chapter:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-1px); }
-.vin-chapter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.vin-chapter-top b { font-size: 1.2rem; color: var(--text); }
-.vin-new { font-size: 0.78rem; color: var(--muted); }
-.vin-syl { font-size: 0.88rem; }
-.vin-chapter-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.vin-pill { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--purple-bg); color: var(--purple); }
-.vin-pill.good { background: var(--success-bg); color: var(--success); }
-.vin-pill.mid { background: var(--warning-bg); color: var(--warning); }
-.vin-pill.low { background: var(--danger-bg, #fee2e2); color: var(--danger); }
-.vin-go { margin-left: auto; font-weight: 700; color: var(--brand-600); }
+/* VInotes home: hero, VI Challenge card, chapter cards */
+.crumbs.vin-crumbs { margin-bottom: 10px; }
+.vin-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; padding: 26px 28px; margin-bottom: 18px; border-radius: 20px; color: #fff; background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18), transparent 45%), linear-gradient(135deg, #5b21b6, #7c3aed 45%, var(--brand-600)); box-shadow: 0 10px 30px -12px rgba(91, 33, 182, 0.55); }
+.vin-hero-text { flex: 1 1 340px; }
+.vin-hero h1 { margin: 0 0 8px; color: #fff; font-size: 2rem; letter-spacing: -0.02em; }
+.vin-hero .vin-mark { background: #fff; color: #6d28d9; }
+.vin-hero p { margin: 0; max-width: 560px; color: rgba(255, 255, 255, 0.88); line-height: 1.55; }
+.vin-stats { display: flex; gap: 10px; }
+.vin-stats div { min-width: 92px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); display: grid; text-align: center; backdrop-filter: blur(4px); }
+.vin-stats b { font-size: 1.55rem; line-height: 1.1; }
+.vin-stats span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); }
+
+.card.vin-daily { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border: 1px solid #fcd34d; background: linear-gradient(120deg, #fffbeb, var(--surface) 65%); }
+.card.vin-daily.locked { border-color: var(--border); background: linear-gradient(120deg, var(--surface-2), var(--surface) 65%); }
+.vin-daily-icon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 16px -8px rgba(234, 88, 12, 0.8); }
+.vin-daily.locked .vin-daily-icon { background: linear-gradient(135deg, #94a3b8, #64748b); box-shadow: none; }
+.vin-daily-text { flex: 1 1 260px; display: grid; gap: 2px; }
+.vin-daily-text h2 { margin: 0; font-size: 1.2rem; }
+.vin-daily-text p { margin: 0; font-size: 0.9rem; }
+.vin-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b45309; }
+.vin-daily.locked .vin-eyebrow { color: var(--muted); }
+.vin-daily-action { display: grid; justify-items: end; gap: 6px; }
+.vin-daily-state { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.vin-daily-state.ready { color: #b45309; }
+.vin-daily-state.done.good { color: var(--success); }
+.vin-daily-state.done.mid { color: var(--warning); }
+.vin-daily-state.done.low { color: var(--danger); }
+
+.vin-section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 12px; }
+.vin-section-head h2 { margin: 0; font-size: 1.2rem; }
+.vin-section-head .muted { font-size: 0.85rem; }
+
+.vin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card.vin-chapter { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; color: inherit; overflow: hidden; border: 1px solid hsl(var(--h, 270) 45% 88%); transition: box-shadow 0.18s, transform 0.18s, border-color 0.18s; }
+.card.vin-chapter::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, hsl(var(--h, 270) 70% 50%), hsl(calc(var(--h, 270) + 40) 70% 55%)); }
+.card.vin-chapter:hover { text-decoration: none; transform: translateY(-3px); border-color: hsl(var(--h, 270) 55% 70%); box-shadow: 0 14px 30px -16px hsl(var(--h, 270) 60% 35% / 0.45); }
+.vin-chapter-top { display: flex; align-items: center; gap: 12px; }
+.vin-chapter-icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: hsl(var(--h, 270) 75% 95%); color: hsl(var(--h, 270) 60% 38%); }
+.vin-chapter-title { flex: 1; display: grid; min-width: 0; }
+.vin-chapter-title b { font-size: 1.18rem; color: var(--text); line-height: 1.25; }
+.vin-chapter-title small { font-size: 0.8rem; color: var(--muted); }
+.vin-new { flex: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.vin-date { flex: none; font-size: 0.78rem; color: var(--muted); }
+.vin-inside { display: flex; flex-wrap: wrap; gap: 6px; }
+.vin-chip { font-size: 0.76rem; padding: 3px 9px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2, var(--text)); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.vin-chip.more { background: hsl(var(--h, 270) 75% 96%); border-color: hsl(var(--h, 270) 55% 88%); color: hsl(var(--h, 270) 55% 32%); font-weight: 600; }
+.vin-chapter-stats { display: flex; gap: 16px; font-size: 0.84rem; color: var(--muted); }
+.vin-chapter-stats span { display: inline-flex; align-items: center; gap: 5px; }
+.vin-best { display: grid; gap: 5px; margin-top: auto; }
+.vin-best-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+.vin-best-label b { color: var(--text); }
+.vin-best-track { height: 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.vin-best-track span { display: block; height: 100%; border-radius: inherit; background: var(--brand-600); transition: width 0.4s ease; }
+.vin-best.good .vin-best-track span { background: var(--success); }
+.vin-best.mid .vin-best-track span { background: var(--warning); }
+.vin-best.low .vin-best-track span { background: var(--danger); }
+.vin-chapter-foot { display: flex; justify-content: flex-end; padding-top: 12px; border-top: 1px dashed var(--border); }
+.vin-go { font-weight: 700; color: hsl(var(--h, 230) 60% 38%); }
+.vin-chapter:hover .vin-go span { display: inline-block; transform: translateX(3px); transition: transform 0.15s; }
 
 .vin-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.88rem; }
 .vin-topic { font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: hsl(var(--h, 215) 70% 96%); color: hsl(var(--h, 215) 55% 28%); border: 1px solid hsl(var(--h, 215) 55% 86%); }
@@ -70,6 +116,13 @@
 .vin-promo-go { flex: none; font-weight: 700; color: var(--purple); }
 
 @media (max-width: 640px) {
+  .vin-hero { padding: 20px 18px; border-radius: 16px; }
+  .vin-hero h1 { font-size: 1.6rem; }
+  .vin-stats { width: 100%; }
+  .vin-stats div { flex: 1; min-width: 0; padding: 10px 8px; }
+  .vin-daily-action { width: 100%; justify-items: stretch; }
+  .vin-daily-action .btn { width: 100%; }
+  .vin-list { grid-template-columns: 1fr; }
   .vin-start { grid-template-columns: 1fr; }
   .vin-start-btns .btn { flex: 1 1 auto; }
   .vin-q { font-size: 1.02rem; }
@@ -78,7 +131,7 @@
   .vin-promo-icon { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card.vin-chapter, .card.vin-promo, .vin-progress span { transition: none; }
+  .card.vin-chapter, .card.vin-promo, .vin-progress span, .vin-best-track span { transition: none; }
 }
 /* Phones: globals.css turns every table into stacked flex cards, which splits a cell's bold and plain words
    into separate columns. Note tables stay real tables here and scroll sideways inside .nb-table instead. */
