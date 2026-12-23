@@ -10,6 +10,7 @@ import { requireUser } from '@/lib/session';
 export const metadata = { title: 'Revise' };
 
 const TOOLS = [
+  { href: '/revise/visulator', icon: 'eye', title: 'Visulator', sub: 'Real photos of ports, cables and devices' },
   { href: '/revise/listen', icon: 'speaker', title: 'Listen and revise', sub: 'Hands-free, with time to think' },
   { href: '/flashcards', icon: 'repeat', title: 'Flashcards', sub: 'Any topic, whenever you like' },
   { href: '/drills?kind=pairs', icon: 'puzzle', title: 'Confused pairs', sub: 'Hub or switch? RG-58 or RG-59?' },
