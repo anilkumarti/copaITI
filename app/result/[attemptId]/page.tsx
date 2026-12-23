@@ -22,7 +22,7 @@ import ReportQuestion from './ReportQuestion';
 import ShareCard from './ShareCard';
 import AiReviewPrompt from '@/components/AiReviewPrompt';
 import { levelName } from '@/lib/papers';
-import { buildReviewPrompts, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
+import { buildReviewPrompts, buildShortPrompt, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
 
 export const metadata = { title: 'Test result' };
 
@@ -248,7 +248,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   };
   const promptParts = buildReviewPrompts(promptInput);
   const weakPrompt = buildWeakTopicsPrompt(promptInput);
-  const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} attemptId={user.guest ? undefined : attempt.id} />;
+  const shortPrompt = buildShortPrompt(promptInput);
+  const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} short={shortPrompt} attemptId={user.guest ? undefined : attempt.id} />;
   const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
 
   return (
@@ -352,7 +353,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
       <details className="review-fold">
         <summary><span>Question review</span><small>{items.length} questions · tap to open</small></summary>
         {hasHindi && <div style={{ marginBottom: 12 }}><LangSwitch value={language} userId={user.id} /></div>}
-        <AiReviewPrompt parts={promptParts} weak={weakPrompt} compact />
+        <AiReviewPrompt parts={promptParts} weak={weakPrompt} short={shortPrompt} compact />
         <ReadAloud segments={speech} labels={speechLabels} containerId="review-reader" title="Listen to the explanations" sticky={false} />
         <div id="review-reader">
           {items.map((r, idx) => {

@@ -26,10 +26,10 @@ async function copy(text: string): Promise<boolean> {
 }
 
 /**
- * "Copy AI Review Prompt" and "Copy Weak Topics Prompt". The text is built on the server from the
+ * "Copy AI Review Prompt", "Copy Weak Topics Prompt" and "Copy Short Answer Prompt". The text is built on the server from the
  * submitted attempt; this only copies it. A long test comes as several parts so nothing is cut off.
  */
-export default function AiReviewPrompt({ parts, weak, compact = false, attemptId }: { parts: Part[]; weak: string; compact?: boolean; attemptId?: string }) {
+export default function AiReviewPrompt({ parts, weak, short, compact = false, attemptId }: { parts: Part[]; weak: string; short?: string; compact?: boolean; attemptId?: string }) {
   const [done, setDone] = useState<string | null>(null);
   const [shown, setShown] = useState<string | null>(null);
   const [fix, setFix] = useState<QuickFix | null>(null);
@@ -70,6 +70,7 @@ export default function AiReviewPrompt({ parts, weak, compact = false, attemptId
         <p className="muted">
           Copies your real result with every wrong, guessed and skipped question in full: the question, all options, your answer, the right answer and the explanation.
           The AI then writes notes on the concepts behind your mistakes and new practice questions.
+          {short && <> <b>Copy Short Answer Prompt</b> asks the AI for a brief, to-the-point answer: one or two lines per mistake.</>}
           {attemptId && <> Or tap <b>Quick AI fix list</b> for a short list of exactly what to fix, right here.</>}
         </p>
       )}
@@ -82,6 +83,11 @@ export default function AiReviewPrompt({ parts, weak, compact = false, attemptId
         <button type="button" className="btn secondary" onClick={() => go('weak', weak)}>
           {done === 'weak' ? 'Copied ✓' : 'Copy Weak Topics Prompt'}
         </button>
+        {short && (
+          <button type="button" className="btn secondary" onClick={() => go('short', short)}>
+            {done === 'short' ? 'Copied ✓' : 'Copy Short Answer Prompt'}
+          </button>
+        )}
         {attemptId && !fix && (
           <button type="button" className="btn ai-fix-btn" onClick={() => void getFix()} disabled={fixBusy} aria-busy={fixBusy}>
             {fixBusy ? 'Reading your mistakes…' : '✨ Quick AI fix list'}

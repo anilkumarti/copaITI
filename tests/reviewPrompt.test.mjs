@@ -2,7 +2,7 @@
 // question in full, rank weak topics, and never drop a question when it has to be split into parts.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildReviewPrompts, buildWeakTopicsPrompt, needsRevision, weakTopics } from '../lib/reviewPrompt.ts';
+import { buildReviewPrompts, buildShortPrompt, buildWeakTopicsPrompt, needsRevision, weakTopics } from '../lib/reviewPrompt.ts';
 
 const opts = (a, b, c, d) => [{ key: 'A', text: a }, { key: 'B', text: b }, { key: 'C', text: c }, { key: 'D', text: d }];
 const q = (no, topic, selected, correct, extra = {}) => ({
@@ -79,4 +79,16 @@ test('the weak-topics prompt is short and has no question text', () => {
   assert.ok(t.includes('Motherboard and buses — Computer hardware: 3 questions requiring revision out of 3 in this test'));
   assert.ok(t.includes('simple Hindi'));
   assert.ok(!t.includes('Sample question'));
+});
+
+test('the short prompt asks for brief answers and lists each question to revise on one line', () => {
+  const t = buildShortPrompt(base);
+  assert.ok(t.includes('SHORT and TO THE POINT'));
+  assert.deepEqual([...t.matchAll(/^- Q(\d+) /gm)].map((m) => Number(m[1])), [1, 2, 3, 4]);
+  assert.ok(t.includes('Mine: not answered | Correct: A. one'));
+  assert.ok(!t.includes('Because of rule'), 'no long explanations');
+  const many = { ...base, questions: Array.from({ length: 400 }, (_, i) => q(i + 1, 'Memory', 'A', 'B')) };
+  const long = buildShortPrompt(many, 5000);
+  assert.ok(long.length <= 5000);
+  assert.match(long, /more questions left out/);
 });

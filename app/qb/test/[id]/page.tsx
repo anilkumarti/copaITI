@@ -5,7 +5,7 @@ import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import AiReviewPrompt from '@/components/AiReviewPrompt';
 import { DIFFICULTY_LABEL } from '@/lib/qbCore';
-import { buildReviewPrompts, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
+import { buildReviewPrompts, buildShortPrompt, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
 import { BookmarkButton, Player, type PlayerQ } from '../../QbClient';
 
 export const metadata = { title: 'PYQ test' };
@@ -81,6 +81,7 @@ export default async function QbTestPage(props: { params: Promise<{ id: string }
   };
   const promptParts = buildReviewPrompts(promptInput);
   const weakPrompt = buildWeakTopicsPrompt(promptInput);
+  const shortPrompt = buildShortPrompt(promptInput);
   return (
     <>
       <div className="page-head">
@@ -95,7 +96,7 @@ export default async function QbTestPage(props: { params: Promise<{ id: string }
         <div><b>{tried ? Math.round(((att.correct ?? 0) / tried) * 100) : 0}%</b><span>accuracy</span></div>
       </div>
       <p className="muted">{pct}% of all questions right{att.seconds ? ` in ${Math.round(att.seconds / 60)} min` : ''}. {Number(att.negative) ? 'Negative marking was your practice choice; the MPESB exam has none.' : 'No negative marking, as in the MPESB exam.'} These results count only in PYQ performance.</p>
-      <AiReviewPrompt parts={promptParts} weak={weakPrompt} />
+      <AiReviewPrompt parts={promptParts} weak={weakPrompt} short={shortPrompt} />
       <h2 className="qb-h2">Review</h2>
       <div className="qb-list">
         {list.map((x, n) => {

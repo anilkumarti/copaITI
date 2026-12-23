@@ -295,3 +295,38 @@ export function buildWeakTopicsPrompt(input: PromptInput): string {
     rep,
   ].filter((l) => l !== null).join('\n');
 }
+
+/**
+ * The short prompt: every question to revise in one compact line, and strict instructions to answer
+ * briefly, so the AI gives a quick fix list instead of long notes. Questions that do not fit are counted, not cut.
+ */
+export function buildShortPrompt(input: PromptInput, limit = PART_LIMIT): string {
+  const lang = input.language ?? 'en';
+  const need = needsRevision(input.questions);
+  const opt = (q: Need, k: string | null) => (k ? `${k}. ${clean(q.options.find((o) => o.key === k)?.text)}` : 'not answered');
+  const head = [
+    `You are an expert instructor for the ${EXAM} examination.`,
+    `Below are the questions I got wrong, guessed or skipped in a test (${input.correct}/${input.total} correct${input.accuracy !== null ? `, ${input.accuracy}% accuracy` : ''}).`,
+    '',
+    'Keep your answer SHORT and TO THE POINT:',
+    '- For each question, give only 1–2 lines: the correct answer and the one key fact or rule to remember.',
+    '- No introductions, no long explanations, no extra theory, no headings except topic names.',
+    '- Group the questions by topic. Add a memory trick only where it really helps.',
+    '- End with a list of at most 5 facts I must memorise, one line each.',
+    '- If you believe an answer key below is wrong, say so in one line.',
+    lang === 'hi' ? '- Write in simple Hindi, keeping technical terms in English.' : '- Write in simple English.',
+    '',
+    '## Questions',
+  ].join('\n');
+  if (!need.length) return `${head}\nNone: every scored question was answered correctly. Give me 5 one-line facts from these topics that are often asked.`;
+  const lines: string[] = [];
+  let size = head.length;
+  for (const q of need) {
+    const line = `- Q${q.no} [${q.topic}] ${clean(q.stem).replace(/\s*\n\s*/g, ' ')} | Options: ${q.options.map((o) => `${o.key}. ${clean(o.text)}`).join('; ')} | Mine: ${opt(q, q.selected)} | Correct: ${opt(q, q.correct)}`;
+    if (size + line.length + 80 > limit) break;
+    lines.push(line);
+    size += line.length + 1;
+  }
+  const left = need.length - lines.length;
+  return [head, ...lines, left > 0 ? `(${left} more questions left out to keep this short.)` : null].filter((l) => l !== null).join('\n');
+}
