@@ -19,7 +19,6 @@ const STATUS: Record<Status, { label: string; tone: string }> = {
 };
 const PRIORITY: Record<Priority, string> = { high: 'High priority', medium: 'Medium priority', low: 'Low priority' };
 
-const duration = (sec: number) => (sec <= 0 ? '–' : sec < 60 ? `${sec}s` : `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`);
 const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
 
 function testName(r: TestRow): string {
@@ -48,7 +47,6 @@ export default async function PerformancePage(props: { params: Promise<{ subject
   const all = range === 'all' ? r : analyse(data, { range: 'all', weights });
   const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full'), weak: improvementPrompt(data, all, 'weak') } : null;
   const practiceHref = `/practice/${data.subject.id}`;
-  const history = r.history;
 
   return (
     <div className="pf">
@@ -199,17 +197,6 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                 </div>
                 <p className="muted pf-small">Strong: 80% or more. Average: 60 to 79%. Weak: under 60%. A topic needs 5 different questions answered to get a status. Trend compares your later answers in the topic with your earlier ones.</p>
               </section>
-
-              <section className="card" aria-labelledby="pf-history">
-                <div className="card-head"><h2 id="pf-history">Test history</h2><span className="hint">{history.length} {history.length === 1 ? 'test' : 'tests'} · {data.subject.name_en} questions only</span></div>
-                <HistoryTable rows={history.slice(0, 20)} />
-                {history.length > 20 && (
-                  <details className="pf-more">
-                    <summary>Show {history.length - 20} older tests</summary>
-                    <HistoryTable rows={history.slice(20)} />
-                  </details>
-                )}
-              </section>
             </>
           )}
         </>
@@ -239,27 +226,5 @@ function TestCard({ label, r, tone }: { label: string; r: TestRow; tone: string 
       <small className="muted">{formatDate(r.test.at)} · {r.correct} of {r.shown} right</small>
       <span className="pf-test-score">{r.scorePct}%</span>
     </Link>
-  );
-}
-
-function HistoryTable({ rows }: { rows: TestRow[] }) {
-  return (
-    <div className="pf-table">
-      <table>
-        <thead><tr><th>Test</th><th>Date</th><th className="n">Qs</th><th className="n">Right</th><th className="n">Wrong</th><th className="n">Skipped</th><th className="n">Accuracy</th><th className="n">Score</th><th className="n">Time</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.test.id}>
-              <td data-label="" className="pf-name"><Link href={`/result/${r.test.id}`}>{testName(r)}</Link>{r.test.all_q > r.shown && <small className="muted"> · {r.shown} of {r.test.all_q} Qs from this subject</small>}</td>
-              <td data-label="Date" className="nowrap">{formatDate(r.test.at)}</td>
-              <td data-label="Questions" className="n">{r.shown}</td><td data-label="Right" className="n">{r.correct}</td><td data-label="Wrong" className="n">{r.wrong}</td><td data-label="Skipped" className="n">{r.skipped}</td>
-              <td data-label="Accuracy" className="n">{r.accuracy === null ? '–' : `${r.accuracy}%`}</td>
-              <td data-label="Score" className="n" title={r.test.negative ? 'Negative marking was on' : 'No negative marking'}>{r.marks}/{r.max}{r.test.negative && <small className="muted"> −ve</small>}</td>
-              <td data-label="Time" className="n">{duration(r.timeSec)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

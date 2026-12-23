@@ -87,8 +87,6 @@
 .pf-up { color: var(--success); font-weight: 700; white-space: nowrap; }
 .pf-down { color: var(--danger); font-weight: 700; white-space: nowrap; }
 .pf .chip.mid { background: var(--warning-bg, #fffbeb); color: var(--warning); border-color: #fde68a; }
-.pf-more { margin-top: 12px; }
-.pf-more summary { cursor: pointer; font-weight: 700; color: var(--brand-600); min-height: 36px; display: flex; align-items: center; }
 
 .perf-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; width: auto; }
 
