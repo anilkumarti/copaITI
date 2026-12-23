@@ -607,85 +607,171 @@ A **computer network** is two or more devices connected so they can **share** da
 - National Cyber Crime Reporting Portal: https://cybercrime.gov.in/
 - NPCI (UPI, BHIM): https://www.npci.org.in/ · DigiLocker: https://www.digilocker.gov.in/
 - Exam scope: MPESB 2026 rulebook, general section (Class 10 level). The topic split is this app's own.$n$),
-    ('cloud-sdlc', 'cloud', 'Cloud computing: exam notes', $n$## Concept explanation
-**Cloud computing** provides computing resources over the Internet, on demand, paid as you use them.
+    ('cloud-sdlc', 'cloud', 'Cloud computing: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** are on cloud computing and big data. The papers asked **Hadoop** (the framework that stores and processes very large data on many ordinary computers). Also expect **IaaS / PaaS / SaaS with examples**, **public / private / hybrid cloud**, **virtualisation** and the **features of cloud**.
+
+## 1. Understand the topic
+**Cloud computing** means using computing services (servers, storage, databases, software) **over the internet, on demand, paying only for what you use**, instead of buying and running your own machines.
 
 ```
-  You manage more <----------------> Provider manages more
-  On-premises   IaaS      PaaS      SaaS
+ You (browser / app)  ──internet──▶  Provider's data centres
+                                     (servers, storage, software)
 ```
 
-## Important definitions
-- **Virtualisation**: running several virtual machines on one physical machine.
-- **Hypervisor**: software that creates and runs virtual machines.
-- **Data centre**: building housing servers.
-- **Scalability**: growing or shrinking capacity.
-
-## Important facts for the exam
-| Service model | You get | Example |
-| --- | --- | --- |
-| IaaS | Virtual machines, storage, network | Amazon EC2 |
-| PaaS | Platform to build and run apps | Google App Engine |
-| SaaS | Ready software | Gmail, Office 365 |
-
-- NIST characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
-- **OpenStack** is open-source software for building clouds.
-
-## Comparisons and differences
-| Deployment | Used by |
+**Five essential features** (NIST definition):
+| Feature | Meaning |
 | --- | --- |
-| Public | Anyone, shared provider |
-| Private | One organisation |
-| Community | Organisations with a shared concern |
-| Hybrid | A mix of the above |
+| **On-demand self-service** | Get resources yourself, any time, without calling anyone |
+| **Broad network access** | Use from any device over the internet |
+| **Resource pooling** | Many customers share the same hardware (**multi-tenancy**) |
+| **Rapid elasticity** | Grows or shrinks quickly with demand |
+| **Measured service** | Use is metered: **pay as you go** |
 
-## Practical example
-A school stores files in **Google Drive** (SaaS). Teachers open them from home; nobody maintains a server.
+**Benefits:** no large upfront cost (capital expense becomes operating expense), scalability, access from anywhere, automatic backups and updates.
+**Concerns:** needs internet, data privacy and security, dependence on one provider (**vendor lock-in**), downtime.
 
-## Important exam points
-- Pay-as-you-go turns capital cost into running cost.
-- Cloud needs a network connection.
-- Security is a **shared responsibility** of provider and user.
+## 2. Service models
+```
+ SaaS  → you just use the software          (most managed for you)
+ PaaS  → you bring the code / app
+ IaaS  → you get virtual machines, storage, network  (most control)
+```
 
-## Commonly confused
-- **Cloud storage vs backup**: syncing is not always a backup.
-- **PaaS vs IaaS**: you deploy code versus you manage the OS.
+| Model | Full form | Provider gives | Examples |
+| --- | --- | --- | --- |
+| **IaaS** | Infrastructure as a Service | Virtual servers, storage, networks | **Amazon EC2**, Google Compute Engine, Azure Virtual Machines |
+| **PaaS** | Platform as a Service | A platform to build and run apps (OS, runtime, database) | **Google App Engine**, Heroku, Azure App Service |
+| **SaaS** | Software as a Service | Ready software in the browser | **Gmail**, Google Docs, Microsoft 365, Salesforce, Zoom |
 
-## Quick revision
-1. IaaS, PaaS, SaaS.
-2. Public, private, community, hybrid.
-3. Elasticity scales on demand.
-4. Hypervisor runs VMs.
-5. OpenStack is open source.
+- Other "as a Service" terms: **DaaS** (Desktop), **FaaS** (Function = **serverless**, e.g. AWS Lambda), **STaaS** (Storage), **DBaaS** (Database).
+- **Google Drive, Dropbox and OneDrive** are cloud storage services used as SaaS.
 
-## Practice questions
-**Q1 (Easy).** Gmail is an example of:
-- A) PaaS  B) LAN  C) IaaS  D) SaaS
-- **Answer: D.**
+## 3. Deployment models
+| Model | Who uses it | Example |
+| --- | --- | --- |
+| **Public cloud** | Anyone; owned by a provider | AWS, Microsoft Azure, Google Cloud |
+| **Private cloud** | **One organisation** only | A bank's own data centre |
+| **Hybrid cloud** | Mix of public and private | Sensitive data private, website public |
+| **Community cloud** | Several organisations with shared needs | Government departments; India's **MeghRaj (GI Cloud)** |
+| Multi-cloud | Services from more than one public provider | |
 
-**Q2 (Easy).** Which model offers virtual machines and storage?
-- A) DaaS only  B) SaaS  C) PaaS  D) IaaS
-- **Answer: D.**
+## 4. Providers and Indian initiatives
+| Provider | Cloud | Started |
+| --- | --- | --- |
+| Amazon | **Amazon Web Services (AWS)**: EC2 (servers), **S3 (storage)** | 2006 (largest) |
+| Microsoft | **Azure** | 2010 |
+| Google | Google Cloud Platform (GCP) | 2008 (App Engine) |
+| Others | IBM Cloud, Oracle Cloud, Alibaba Cloud | |
 
-**Q3 (Medium).** Which technology lets one physical server act as several computers?
-- A) Virtualisation  B) Data compression  C) Defragmentation  D) Partition formatting
-- **Answer: A.**
+- **MeghRaj** is the Government of India's cloud initiative (**GI Cloud**), run by MeitY and NIC.
+- **DigiLocker** is a government cloud locker for documents such as marksheets and licences.
 
-**Q4 (Medium).** A college keeps sensitive records on its own cloud and uses a public cloud for its website. This is:
-- A) private only  B) community  C) hybrid  D) public only
+## 5. Virtualisation and related ideas
+- **Virtualisation** runs **many virtual machines (VMs)** on one physical computer. It is the base technology of the cloud.
+- A **hypervisor** creates and runs VMs: **Type 1** (bare metal, on the hardware: VMware ESXi, Hyper-V) and **Type 2** (hosted, on an OS: VirtualBox, VMware Workstation).
+- **Containers** (**Docker**) package an app with what it needs, lighter than a VM; **Kubernetes** manages many containers.
+- **Serverless**: you upload functions; the provider runs them only when called.
+- **Edge computing** processes data near where it is made (IoT devices); **fog computing** is a layer between the edge and the cloud.
+- **SLA** (Service Level Agreement) promises uptime, for example 99.9%.
+- **Scalability** = able to grow; **elasticity** = grows and shrinks **automatically** with demand.
+
+## 6. Big data and Hadoop
+**Big data** is data too large or fast for ordinary tools. Its **5 Vs**: **Volume** (size), **Velocity** (speed), **Variety** (types: text, video), **Veracity** (trustworthiness), **Value**.
+
+**Apache Hadoop** is an **open-source framework** that **stores and processes very large data sets on clusters of many ordinary (commodity) computers**. It was created by **Doug Cutting** and Mike Cafarella and named after Cutting's son's **toy elephant**. It is written in **Java**.
+
+| Hadoop part | Job |
+| --- | --- |
+| **HDFS** (Hadoop Distributed File System) | **Stores** data split into blocks across many machines, with copies |
+| **MapReduce** | **Processes** data in parallel: Map splits the work, Reduce combines the results |
+| **YARN** | Manages resources and schedules jobs |
+| Hive, Pig, HBase | SQL-like queries, scripting, a NoSQL database on Hadoop |
+
+- **Apache Spark** is a faster engine that processes data **in memory**.
+- **NoSQL** databases (MongoDB, Cassandra) store data that does not fit in tables.
+
+## 7. Asked in past papers
+- **Hadoop** is the open-source framework that stores and processes very large data sets on many ordinary computers, using **HDFS** for storage and **MapReduce** for processing.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **IaaS vs PaaS vs SaaS** | Virtual machines vs a platform for your code vs ready software |
+| **EC2 vs S3** | Virtual servers vs storage |
+| **Public vs private cloud** | Shared by anyone vs one organisation |
+| **Hybrid vs community** | Public + private mix vs shared by similar organisations |
+| **HDFS vs MapReduce** | Stores vs processes |
+| **Hadoop vs Spark** | Disk-based batches vs in-memory, faster |
+| **VM vs container** | Full OS each vs shares the host OS, lighter |
+| **Type 1 vs Type 2 hypervisor** | On the hardware vs on an operating system |
+| **Scalability vs elasticity** | Can grow vs grows and shrinks automatically |
+
+> **Trap:** Gmail and Google Docs are **SaaS**, but **Google App Engine is PaaS** and **Google Compute Engine is IaaS**. Check the product, not the company.
+
+## 9. Memory aids
+- **"I build the house (IaaS: land and walls), P rents a furnished flat (PaaS), S checks into a hotel (SaaS)."**
+- **"HDFS Holds, MapReduce Mixes."**
+- **"Hadoop = toy elephant, Java, Doug Cutting."**
+- **"5 Vs: Very Very Valuable Very Visible"**: Volume, Velocity, Variety, Veracity, Value.
+- **"MeghRaj = cloud king"** (megh = cloud, raj = rule).
+
+## 10. One-minute revision
+1. Cloud: on-demand services over the internet, pay as you go.
+2. Features: self-service, network access, pooling, elasticity, measured service.
+3. IaaS (EC2), PaaS (App Engine), SaaS (Gmail, Microsoft 365).
+4. Public, private, hybrid, community clouds.
+5. AWS (2006), Azure, Google Cloud; S3 is storage.
+6. MeghRaj is India's government cloud.
+7. Virtualisation and hypervisors run many VMs on one machine.
+8. Docker containers; Kubernetes manages them; serverless = FaaS.
+9. Big data 5 Vs.
+10. Hadoop: HDFS stores, MapReduce processes, YARN schedules.
+
+## 11. Practice questions
+**Q1 (Easy).** Gmail is an example of which service model?
+- A) IaaS  B) PaaS  C) SaaS  D) DaaS
 - **Answer: C.**
 
-**Q5 (Medium).** Adding servers automatically when traffic rises shows:
-- A) defragmentation  B) phishing  C) rapid elasticity  D) encryption
-- **Answer: C.**
-
-**Q6 (Hard).** Developers upload code and the provider manages OS and runtime. This is:
-- A) SaaS  B) PaaS  C) IaaS  D) on-premises
+**Q2 (Easy).** A cloud used by only one organisation is a:
+- A) Public cloud  B) Private cloud  C) Community cloud  D) Hybrid cloud
 - **Answer: B.**
 
+**Q3 (Easy).** "Pay only for what you use" describes which cloud feature?
+- A) Resource pooling  B) Measured service  C) Broad network access  D) Virtualisation
+- **Answer: B.**
+
+**Q4 (Medium).** Amazon EC2 provides virtual servers. Which model is it?
+- A) SaaS  B) PaaS  C) IaaS  D) FaaS
+- **Answer: C.**
+
+**Q5 (Medium).** Which open-source framework stores and processes very large data sets on many ordinary computers?
+- A) Oracle  B) Hadoop  C) Excel  D) Photoshop
+- **Answer: B.**
+
+**Q6 (Medium).** In Hadoop, which part stores the data?
+- A) MapReduce  B) YARN  C) HDFS  D) Hive
+- **Answer: C.**
+
+**Q7 (Medium).** Which software creates and runs virtual machines?
+- A) Compiler  B) Hypervisor  C) Firewall  D) Browser
+- **Answer: B.**
+
+**Q8 (Medium).** What is the Government of India's cloud initiative called?
+- A) DigiLocker  B) MeghRaj  C) BharatNet  D) UMANG
+- **Answer: B.** DigiLocker is a document locker that runs on the cloud.
+
+**Q9 (Hard).** Google App Engine, where developers deploy their own code, is an example of:
+- A) IaaS  B) PaaS  C) SaaS  D) STaaS
+- **Answer: B.**
+
+**Q10 (Hard).** Which of the 5 Vs of big data refers to the speed at which data arrives?
+- A) Volume  B) Variety  C) Velocity  D) Veracity
+- **Answer: C.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- NIST definition of cloud computing (SP 800-145): https://csrc.nist.gov/pubs/sp/800/145/final$n$),
+- NIST SP 800-145, The NIST Definition of Cloud Computing: https://csrc.nist.gov/publications/detail/sp/800-145/final
+- Apache Hadoop: https://hadoop.apache.org/
+- MeghRaj (GI Cloud), MeitY: https://www.meity.gov.in/content/gi-cloud-meghraj
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('cloud-sdlc', 'sdlc', 'SDLC: exam notes', $n$## Concept explanation
 The **software development life cycle (SDLC)** is the ordered process of building and maintaining software.
 
@@ -2520,89 +2606,166 @@ A printer stops after a driver update. Check Device Manager, then **roll back** 
 
 ## Sources
 - DGT COPA CTS 3.0, pages 14-15 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
-    ('cyber-security', 'it-act', 'IT Act 2000: exam notes', $n$## Concept explanation
-The **Information Technology Act, 2000** gives legal recognition to electronic records and signatures and defines cyber offences. It came into force on **17 October 2000** and was substantially amended in **2008** (in force 27 October 2009).
+    ('cyber-security', 'it-act', 'IT Act 2000: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** comes from the IT Act. The papers asked **its full name**, **the date it came into force (17 October 2000)**, **CERT-In**, and **which section covers an offence**: **66C identity theft**, **66D cheating by personation**, **66F cyber terrorism**. Learn the section table below by heart.
 
-```
- Legal recognition -> Offences and penalties -> Authorities
-```
+## 1. Understand the topic
+The **Information Technology Act, 2000** (**IT Act** or **ITA-2000**) is India's main law on **electronic records, digital signatures and cybercrime**.
 
-## Important definitions
-- **Electronic record**: data generated, sent or stored electronically.
-- **Digital signature**: signature using a key pair (section 3).
-- **Certifying Authority**: issues signature certificates.
-- **CCA**: Controller of Certifying Authorities.
+| Fact | Detail |
+| --- | --- |
+| Based on | **UNCITRAL Model Law on Electronic Commerce, 1996** (United Nations) |
+| Passed by Parliament | May 2000 |
+| President's assent | **9 June 2000** |
+| **Came into force** | **17 October 2000** |
+| Original size | 13 chapters, 94 sections, 4 schedules |
+| **Major amendment** | **IT (Amendment) Act, 2008**, in force **27 October 2009**: added 66A to 66F, 67A, 67B, "electronic signature" and data protection (43A) |
+| Ministry | Ministry of Electronics and Information Technology (**MeitY**) |
+| Extends to | Whole of India; also offences **outside India** that involve a computer in India (Section 75) |
 
-## Important facts for the exam
-| Section | Subject | Maximum jail term |
+**Aims:** legal recognition of **electronic records** and **e-commerce**, legal status of **digital signatures**, electronic filing with government offices, and punishment for cybercrime.
+
+**Does not apply to** (First Schedule): a **will**, a **trust**, a **power of attorney**, a **negotiable instrument other than a cheque**, and a **contract for sale of immovable property**.
+
+## 2. Important sections
+| Section | Covers | Punishment (in short) |
 | --- | --- | --- |
-| 43 | Damage to computers | compensation, not jail |
-| 65 | Tampering with source code | 3 years |
-| 66 | Computer related offences | 3 years |
-| 66C | Identity theft | 3 years |
-| 66D | Cheating by personation online | 3 years |
-| 66E | Violation of privacy | 3 years |
-| 66F | Cyber terrorism | life |
-| 67 | Obscene material | 3 years on first conviction |
+| 3, 3A | Digital signature; electronic signature | |
+| 4 | Legal recognition of **electronic records** | |
+| 17 | **Controller of Certifying Authorities (CCA)** | |
+| **43** | **Damage to a computer**: access without permission, copying data, virus, disruption | **Compensation** (civil) |
+| **43A** | A company **fails to protect sensitive personal data** | Compensation |
+| **65** | **Tampering with computer source code** | Up to 3 years or ₹2 lakh fine, or both |
+| **66** | **Computer related offences (hacking)**: acts of Section 43 done dishonestly | Up to 3 years or ₹5 lakh, or both |
+| 66A | Offensive messages | **Struck down** by the Supreme Court (**Shreya Singhal case, 24 March 2015**) |
+| 66B | Receiving a **stolen computer** or device | Up to 3 years or ₹1 lakh |
+| **66C** | **Identity theft**: using another's password, electronic signature or ID | Up to 3 years and ₹1 lakh |
+| **66D** | **Cheating by personation** using a computer (pretending to be someone else online) | Up to 3 years and ₹1 lakh |
+| **66E** | **Violation of privacy**: capturing or sharing private images | Up to 3 years or ₹2 lakh |
+| **66F** | **Cyber terrorism** | Up to **life imprisonment** |
+| **67** | Publishing **obscene material** electronically | Up to 3 years and ₹5 lakh (first conviction) |
+| 67A | Sexually explicit material | Up to 5 years and ₹10 lakh |
+| 67B | Child sexual abuse material | Up to 5 years and ₹10 lakh |
+| 69 | Government power to **intercept, monitor or decrypt** | |
+| **69A** | Government power to **block websites and apps** | |
+| 70 | Protected systems (critical infrastructure); 70A NCIIPC | |
+| **70B** | **CERT-In** as the national agency for cyber incidents | |
+| 72 | Breach of **confidentiality and privacy** by an official | Up to 2 years or ₹1 lakh |
+| 79 | **Intermediaries** (websites, ISPs) are not liable if they follow due diligence ("safe harbour") | |
+| 78, 80 | Investigation and search by a police officer **not below Inspector** rank | |
 
-- **CERT-In** is given its role by section 70B.
-
-## Comparisons and differences
-| IT Act | DPDP Act, 2023 |
+## 3. Bodies and terms
+| Body | Job |
 | --- | --- |
-| Electronic records and cyber offences | Digital personal data protection |
+| **CERT-In** (Indian Computer Emergency Response Team, set up 2004) | Handles **cyber security incidents**; incidents must be reported within **6 hours** (2022 directions) |
+| **CCA** (Controller of Certifying Authorities) | Licenses the **Certifying Authorities** that issue Digital Signature Certificates |
+| NCIIPC | Protects critical information infrastructure (power, banking) |
+| Adjudicating Officer | Decides compensation claims under Section 43 |
+| Cyber Appellate Tribunal | Hears appeals; merged with **TDSAT** in 2017 |
 
-| Section 43 | Section 66 |
+- A **Digital Signature Certificate (DSC)** is issued by a Certifying Authority. Digital signatures use **asymmetric (public key) cryptography** and a **hash function**: you sign with your **private key**; others check with your **public key**.
+- **Electronic signature** is the wider term (includes Aadhaar eSign).
+- Report cybercrime on **cybercrime.gov.in** or helpline **1930**.
+- Related laws: **IT Rules, 2021** (intermediary guidelines) and the **Digital Personal Data Protection (DPDP) Act, 2023**.
+
+## 4. Matching the offence to the section
+| Situation | Section |
 | --- | --- |
-| Civil: compensation | Criminal, when done dishonestly or fraudulently |
+| Someone logs in with your password | **66C** identity theft |
+| A fraudster poses as a bank officer on a call or fake site to steal money | **66D** cheating by personation |
+| Hacking into a server and deleting files | **66** (compensation under **43**) |
+| An attack on the power grid to threaten the nation | **66F** cyber terrorism |
+| Secretly photographing someone and sharing it | **66E** privacy |
+| A company leaks customers' card data through poor security | **43A** |
+| Changing a program's source code without permission | **65** |
 
-## Practical example
-Someone uses another person's password to log in and send messages in their name: identity theft under **66C**, and personation cheating may fall under **66D**.
+## 5. Asked in past papers
+- ITA-2000 is the **Information Technology Act**.
+- It came into force on **17 October 2000** (assent 9 June 2000).
+- **CERT-In** handles cyber security incidents in India.
+- **Section 66C** deals with identity theft.
+- **Section 66D** is cheating by pretending to be someone else online.
+- **Section 66F** deals with cyber terrorism (up to life imprisonment).
 
-## Important exam points
-- **Section 66A** was struck down by the Supreme Court in **2015** (Shreya Singhal case).
-- Appeals under the Act go to **TDSAT** since 2017.
-- Penalties have been amended over time: check the current text.
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **66C vs 66D** | Using someone's identity (password, signature) vs cheating by pretending to be someone |
+| **66E vs 66F** | Privacy vs cyber terrorism |
+| **43 vs 66** | Compensation (civil) vs crime with jail (done dishonestly) |
+| **43 vs 43A** | Damage by a person vs a company failing to protect data |
+| **65 vs 66** | Source code tampering vs hacking |
+| **67 vs 67A vs 67B** | Obscene vs sexually explicit vs child abuse material |
+| **9 June vs 17 October 2000** | Assent vs came into force |
+| **2000 vs 2008** | Original Act vs amendment (in force 2009) |
+| **CERT-In vs CCA** | Incident response vs licenses certifying authorities |
 
-## Commonly confused
-- **Digital vs electronic signature**: the 2008 amendment added the wider term electronic signature (section 3A).
-- **66C vs 66D**: stealing identity versus cheating by pretending to be someone.
+> **Trap:** Section **66A was struck down** in 2015 (Shreya Singhal v. Union of India). If an option says 66A punishes offensive posts "today", it is wrong.
 
-## Quick revision
-1. Act of 2000, in force 17 October 2000.
-2. Amended 2008.
-3. 66F cyber terrorism: life.
-4. 66A struck down.
-5. 70B: CERT-In.
+## 7. Memory aids
+- **"C-D-E-F: Card (identity), Disguise (personation), Eye (privacy), Fear (terror)."**
+- **"Oct 17 is the IT birthday"**: came into force 17-10-2000.
+- **"43 pays, 66 jails"**: 43 is compensation, 66 is punishment.
+- **"65 = code tampering"** (six-five, source code).
+- **"CERT-In = Cyber 108"**: the emergency team.
 
-## Practice questions
-**Q1 (Easy).** The IT Act, 2000 came into force on:
-- A) 1 April 2023  B) 17 October 2000  C) 27 October 2009  D) 15 August 1947
+## 8. One-minute revision
+1. IT Act 2000: assent 9 June, in force 17 October 2000.
+2. Based on the UNCITRAL Model Law, 1996.
+3. Amended 2008 (in force 27 October 2009).
+4. 43 compensation; 43A company fails to protect data.
+5. 65 source code tampering; 66 hacking.
+6. 66C identity theft; 66D cheating by personation.
+7. 66E privacy; 66F cyber terrorism (life).
+8. 67 obscene material; 69A blocking websites.
+9. 66A struck down in 2015 (Shreya Singhal).
+10. CERT-In (70B) handles incidents; CCA licenses certifying authorities; helpline 1930.
+
+## 9. Practice questions
+**Q1 (Easy).** What is the full name of ITA-2000?
+- A) Internet Technology Act  B) Information Technology Act  C) Indian Telecom Act  D) Information Transfer Act
 - **Answer: B.**
 
-**Q2 (Easy).** Which section deals with cyber terrorism?
-- A) 66C  B) 67  C) 43  D) 66F
+**Q2 (Easy).** Which agency handles cyber security incidents in India?
+- A) ISRO  B) CERT-In  C) TRAI  D) NIC
+- **Answer: B.**
+
+**Q3 (Easy).** Which section of the IT Act deals with cyber terrorism?
+- A) 66C  B) 66D  C) 66E  D) 66F
 - **Answer: D.**
 
-**Q3 (Medium).** Which section was struck down in 2015?
-- A) 65  B) 66E  C) 66A  D) 70B
-- **Answer: C.**
+**Q4 (Medium).** On which date did the IT Act, 2000 come into force?
+- A) 9 June 2000  B) 15 August 2000  C) 17 October 2000  D) 27 October 2009
+- **Answer: C.** 9 June was the assent; 27 October 2009 is when the 2008 amendment came into force.
 
-**Q4 (Medium).** Identity theft is covered by section:
-- A) 65  B) 43A only  C) 66C  D) 66F
-- **Answer: C.**
+**Q5 (Medium).** Which section deals with identity theft?
+- A) 66B  B) 66C  C) 67  D) 43A
+- **Answer: B.**
 
-**Q5 (Medium).** Tampering with computer source code falls under:
-- A) section 65  B) section 3  C) section 67  D) section 66F
-- **Answer: A.**
+**Q6 (Medium).** A fraudster pretends to be a bank officer online to cheat a customer. Which section applies?
+- A) 66D  B) 66E  C) 65  D) 69A
+- **Answer: A.** Cheating by personation using a computer.
 
-**Q6 (Hard).** Which section gives CERT-In its national role?
-- A) 3A  B) 66D  C) 72  D) 70B
-- **Answer: D.**
+**Q7 (Medium).** The IT Act is based on a model law of:
+- A) WTO  B) UNCITRAL  C) ITU  D) IEEE
+- **Answer: B.**
+
+**Q8 (Medium).** Tampering with computer source code is covered by:
+- A) Section 43  B) Section 65  C) Section 72  D) Section 79
+- **Answer: B.**
+
+**Q9 (Hard).** Which section was struck down by the Supreme Court in 2015?
+- A) 66A  B) 66F  C) 67  D) 69
+- **Answer: A.** In Shreya Singhal v. Union of India.
+
+**Q10 (Hard).** The IT Act does NOT apply to which of these?
+- A) An email contract  B) A will  C) A digital invoice  D) An e-tender
+- **Answer: B.** Wills, trusts, powers of attorney and sale deeds of property are excluded.
 
 ## Sources
-- IT Act, 2000 text: https://www.indiacode.nic.in/
-- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+- The Information Technology Act, 2000 (India Code): https://www.indiacode.nic.in/handle/123456789/1999
+- CERT-In: https://www.cert-in.org.in/
+- Shreya Singhal v. Union of India (2015), Supreme Court of India.
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('cyber-security', 'security', 'Cyber security: exam notes', $n$> **Exam focus:** About **6 to 7 of the 100 questions** come from cyber security, and the number **doubled in 2024**. Most asked: **types of malware**, **names of attacks** (phishing, pharming, DDoS, man-in-the-middle), **types of hackers**, **encryption keys**, **firewall and antivirus**, and **cybercrime terms**.
 
 ## 1. Understand the topic
@@ -3435,223 +3598,394 @@ Learn each fact together with its **district**: examiners often ask "in which di
 - National Tiger Conservation Authority: https://ntca.gov.in/tiger-reserves/
 - UNESCO World Heritage List, India: https://whc.unesco.org/en/statesparties/in
 - Facts asked in the MPESB COPA papers of 2022 and 2024. Exam scope: MPESB 2026 rulebook, general section (Class 10 level).$n$),
-    ('html-css', 'css', 'CSS: exam notes', $n$## Concept explanation
-**CSS** (Cascading Style Sheets) controls how HTML **looks**: colours, fonts, spacing and layout.
+    ('html-css', 'css', 'CSS: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on CSS. The papers asked **the parts of a rule** (selector, property, value), **which style sheet type styles a whole site (external)**, **the id selector (#)** and **the semicolon between declarations**.
 
-```
- selector { property: value; }
- p        { color: blue; font-size: 16px; }
-```
+## 1. Understand the topic
+**CSS** = **Cascading Style Sheets**. HTML gives the structure; CSS sets the **look**: colours, fonts, sizes, spacing and layout. One CSS file can style hundreds of pages.
 
-## Important definitions
-- **Selector**: chooses elements to style.
-- **Declaration**: a property and value pair.
-- **Cascade**: rules deciding which style wins.
-- **Box model**: every element is a box.
+- "Cascading" means that when several rules apply to one element, a fixed order decides which one wins.
+- CSS files are saved as **.css**. The current standard is often called **CSS3**.
 
+## 2. Parts of a CSS rule
 ```
- ┌ margin ─────────────────┐
- │ ┌ border ─────────────┐ │
- │ │ ┌ padding ────────┐ │ │
- │ │ │     content     │ │ │
- │ │ └─────────────────┘ │ │
- │ └─────────────────────┘ │
- └─────────────────────────┘
+ p   { color : blue ; font-size : 16px ; }
+ │       │       │   │
+ selector property value  semicolon ends a declaration
+        └──── declaration ────┘
+        └───────── declaration block (inside { }) ─────────┘
 ```
 
-## Important facts for the exam
-| Way to add CSS | Where |
+| Part | Meaning |
 | --- | --- |
-| Inline | `style` attribute on one element |
-| Internal | `<style>` inside the page |
-| External | separate `.css` file linked with `<link>` |
+| **Selector** | Picks the elements to style (`p`, `.box`, `#menu`) |
+| **Property** | What to change (`color`, `margin`) |
+| **Value** | The setting (`blue`, `10px`) |
+| **Colon (:)** | Joins a property to its value |
+| **Semicolon (;)** | Separates one declaration from the next |
+| **Curly brackets { }** | Hold the declaration block |
+| Comment | `/* like this */` |
 
-| Selector | Example |
-| --- | --- |
-| Element | `p` |
-| Class | `.note` |
-| ID | `#top` |
-| All | `*` |
+## 3. Three ways to add CSS
+| Type | Where | Example | Best for |
+| --- | --- | --- | --- |
+| **Inline** | `style` attribute on one tag | `<p style="color:red">` | One element only |
+| **Internal (embedded)** | `<style>` tag in `<head>` | `<style> p {color:red} </style>` | One page |
+| **External** | A separate **.css** file linked with `<link>` | `<link rel="stylesheet" href="site.css">` | **A whole website**: one change updates every page |
 
-- Specificity, strongest first: **inline, ID, class, element**.
-- With equal specificity, the **later rule** wins.
-- **Bootstrap** is a popular CSS framework.
+**Which wins (priority):** inline > internal and external (whichever comes later) > browser default. `!important` beats all normal rules.
 
-## Comparisons and differences
-| margin | padding |
-| --- | --- |
-| Space outside the border | Space inside the border |
+## 4. Selectors
+| Selector | Picks | Example |
+| --- | --- | --- |
+| Element (type) | All tags of that name | `p { }` |
+| **Class** | Elements with that class; written with a **dot** | `.note { }` → `class="note"` |
+| **Id** | The **one** element with that id; written with a **hash** | `#menu { }` → `id="menu"` |
+| Universal | Every element | `* { }` |
+| Group | Several selectors at once | `h1, h2, p { }` |
+| Descendant | Elements inside another | `div p { }` |
+| Pseudo-class | A state | `a:hover { }`, `a:visited { }` |
 
-| display: none | visibility: hidden |
-| --- | --- |
-| Takes no space | Hidden but keeps its space |
+- An **id** should be used once per page; a **class** can be used on many elements.
+- **Specificity**: id is stronger than class, and class is stronger than element.
 
-## Practical example
+## 5. Common properties
+| Property | Job | Example |
+| --- | --- | --- |
+| `color` | Text colour | `color: #ff0000;` |
+| `background-color` | Background colour | `background-color: yellow;` |
+| `font-family` | Typeface | `font-family: Arial, sans-serif;` |
+| `font-size` | Text size | `font-size: 16px;` |
+| `font-weight` | Bold | `font-weight: bold;` |
+| `text-align` | left, right, center, justify | `text-align: center;` |
+| `text-decoration` | underline, none | `text-decoration: none;` (removes link underline) |
+| `border` | Width, style, colour | `border: 1px solid black;` |
+| `margin` | Space **outside** the border | `margin: 10px;` |
+| `padding` | Space **inside** the border | `padding: 10px;` |
+| `width`, `height` | Size | `width: 50%;` |
+| `display` | block, inline, none, flex, grid | `display: none;` hides it |
+
+**Colours** can be written as a name (`red`), hex (`#FF0000`), `rgb(255, 0, 0)` or `rgba()` with transparency. Hex `#000000` is black and `#FFFFFF` is white.
+
+**Units:** `px` (pixels), `%` (of the parent), `em` (of the parent font size), `rem` (of the root font size).
+
+## 6. The box model
 ```
-<link rel="stylesheet" href="style.css">
-
-/* style.css */
-.menu li { display: inline-block; padding: 8px; }
-.menu li:hover { background-color: yellow; }
+ ┌──────────── margin ────────────┐
+ │ ┌────────── border ──────────┐ │
+ │ │ ┌──────── padding ───────┐ │ │
+ │ │ │        content         │ │ │
+ │ │ └────────────────────────┘ │ │
+ │ └────────────────────────────┘ │
+ └────────────────────────────────┘
 ```
-This turns a list into a horizontal navigation bar.
 
-## Important exam points
-- `color` sets text colour; `background-color` sets the background.
-- `text-align`, `text-transform`, `font-family`, `font-weight`.
-- Units: `px` fixed; `%`, `em`, `rem` relative.
-- `position`: static (default), relative, absolute, fixed, sticky.
-- A **media query** adapts the page to screen size.
-- Comments are written `/* like this */`.
+- Order from inside: **content → padding → border → margin**.
+- `margin: 10px 20px 30px 40px;` sets **top, right, bottom, left** (clockwise).
 
-## Commonly confused
-- **class vs id**: reusable versus unique on a page.
-- **inline vs block**: flows in a line versus starts a new line.
-- **absolute vs relative**: placed against a positioned ancestor versus offset from its own place.
+## 7. Asked in past papers
+- In `p { color: blue; }`, **p is the selector**, color is the property and blue is the value.
+- One CSS file that styles all pages of a site is an **external** style sheet.
+- **`#menu`** selects an element by its **id**.
+- A **semicolon** separates two declarations.
 
-## Quick revision
-1. CSS styles HTML.
-2. `.` for class, `#` for ID.
-3. Inline beats ID beats class beats element.
-4. Content, padding, border, margin.
-5. External sheets serve many pages.
-6. `display:none` removes from layout.
-7. Media queries make pages responsive.
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **# vs .** | Id vs class |
+| **Margin vs padding** | Outside the border vs inside the border |
+| **Inline vs internal vs external** | One tag vs `<style>` in one page vs a .css file for the whole site |
+| **Colon vs semicolon** | Property to value vs between declarations |
+| **`color` vs `background-color`** | Text vs behind the text |
+| **`display: none` vs `visibility: hidden`** | Removed with its space vs invisible but keeps its space |
 
-## Practice questions
-**Q1 (Easy).** Which selects elements with class "box"?
-- A) #box  B) box  C) .box  D) *box
+> **Trap:** The tag that links a CSS file is `<link>`, not `<a>` and not `<style>`. `<style>` holds CSS written inside the page.
+
+## 9. Memory aids
+- **"Hash for ID, Dot for class"**: `#` is like a number tag on one person; `.` is a group.
+- **"SPV"**: Selector, Property, Value.
+- **"TRouBLe"**: Top, Right, Bottom, Left for margin and padding.
+- **"Margin = Moat outside the wall, Padding = Pillow inside."**
+
+## 10. One-minute revision
+1. CSS = Cascading Style Sheets; files end in .css.
+2. Rule: selector { property: value; }.
+3. Inline (style attribute), internal (`<style>`), external (.css file with `<link>`).
+4. External styles a whole site.
+5. `.class`, `#id`, `*` all, `h1, h2` group.
+6. Inline beats internal and external; `!important` beats all.
+7. Box model: content, padding, border, margin.
+8. Margin order: top, right, bottom, left.
+9. `display: none` hides an element.
+10. Comments: `/* */`.
+
+## 11. Practice questions
+**Q1 (Easy).** What does CSS stand for?
+- A) Computer Style Sheets  B) Cascading Style Sheets  C) Creative Style System  D) Colourful Style Sheets
+- **Answer: B.**
+
+**Q2 (Easy).** In `h1 { color: green; }`, what is h1 called?
+- A) Property  B) Value  C) Selector  D) Declaration
 - **Answer: C.**
 
-**Q2 (Medium).** Space between content and border is:
-- A) padding  B) margin  C) outline  D) gap
-- **Answer: A.**
+**Q3 (Easy).** Which selector picks an element with `id="menu"`?
+- A) .menu  B) #menu  C) *menu  D) menu
+- **Answer: B.**
 
-**Q3 (Medium).** A paragraph matches `p {color:red}` and `.a {color:blue}`. Its colour is:
-- A) red  B) blue  C) black  D) purple
-- **Answer: B.** A class is more specific than an element.
-
-**Q4 (Easy).** The best way to style 20 pages the same way is:
-- A) inline styles  B) internal style in each page  C) font tags  D) one external stylesheet
-- **Answer: D.**
-
-**Q5 (Medium).** A box has width 100px, padding 10px and border 5px, with default box-sizing. Its visible width is:
-- A) 100px  B) 130px  C) 115px  D) 150px
-- **Answer: B.** 100 + 20 + 10.
-
-**Q6 (Hard).** Which keeps an element in place while the page scrolls?
-- A) position: relative  B) float: left  C) position: fixed  D) display: block
+**Q4 (Medium).** Which character separates two declarations in a CSS block?
+- A) Colon  B) Comma  C) Semicolon  D) Full stop
 - **Answer: C.**
+
+**Q5 (Medium).** One CSS file sets the look of all 40 pages of a site. It is a:
+- A) Inline style  B) Internal style sheet  C) External style sheet  D) Embedded script
+- **Answer: C.**
+
+**Q6 (Medium).** Which property adds space inside an element's border?
+- A) margin  B) padding  C) spacing  D) border-width
+- **Answer: B.**
+
+**Q7 (Medium).** Which HTML tag links an external CSS file?
+- A) `<style>`  B) `<css>`  C) `<link>`  D) `<a>`
+- **Answer: C.**
+
+**Q8 (Medium).** How is a comment written in CSS?
+- A) `<!-- -->`  B) `//`  C) `/* */`  D) `#`
+- **Answer: C.**
+
+**Q9 (Hard).** An element has an inline style and an external rule that set different colours. Which wins?
+- A) The external rule  B) The inline style  C) The browser default  D) Neither
+- **Answer: B.** Inline styles are the most specific, unless `!important` is used.
+
+**Q10 (Hard).** `margin: 5px 10px 15px 20px;` sets the left margin to:
+- A) 5px  B) 10px  C) 15px  D) 20px
+- **Answer: D.** The order is top, right, bottom, left.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 30-32: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- MDN CSS reference: https://developer.mozilla.org/docs/Web/CSS$n$),
-    ('html-css', 'html', 'HTML: exam notes', $n$## Concept explanation
-**HTML** (HyperText Markup Language) describes the **structure** of a web page with **tags**. It is a markup language, not a programming language.
+- MDN CSS reference: https://developer.mozilla.org/en-US/docs/Web/CSS
+- DGT COPA CTS 3.0 (web design module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('html-css', 'html', 'HTML: exam notes', $n$> **Exam focus:** About **2 to 3 of the 100 questions** come from HTML and web pages. The 2022 and 2024 papers asked **which tag does a job** (`<a>`, `<br>`, `<dl>`), **heading levels (6)**, **closing tags**, **what the H in HTML stands for**, and also **XML** and **PHP** basics (the `$` sign, `<?php`, `echo`, where PHP runs).
 
+## 1. Understand the topic
+A web page is built from three layers:
+
+```
+ HTML  → structure   (headings, paragraphs, lists, links, tables, forms)
+ CSS   → look        (colours, fonts, spacing, layout)
+ JavaScript → behaviour (clicks, checks, changing the page)
+```
+
+- **HTML** = **HyperText Markup Language**. It is a **markup** language, not a programming language.
+- **HTTP** = **HyperText Transfer Protocol**: the rule set that carries pages from a **web server** to the **browser**. The H in both is **Hyper**.
+- HTML was created by **Tim Berners-Lee** (1991). The current version is **HTML5**.
+- HTML files are saved as **.html** or **.htm**. They are plain text, so Notepad can write them.
+- A **web server** (Apache, Nginx, IIS) receives requests from browsers and sends pages back.
+
+## 2. Tags, elements and attributes
+```
+ <p class="note">Hello</p>
+ └┬┘ └────┬─────┘ └─┬─┘└─┬┘
+ start  attribute  content  end tag
+```
+
+- A **tag** is written in angle brackets: `<p>`.
+- A **closing tag** has a **forward slash**: `</p>`.
+- **Element** = start tag + content + end tag.
+- An **attribute** gives extra information and sits inside the **start tag**: `name="value"`.
+- **Empty (void) tags** have no closing tag: `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`, `<link>`.
+- HTML tags are **not case sensitive** (`<P>` works), but lowercase is the convention.
+- A **comment** is written `<!-- comment -->` and is not shown on the page.
+
+## 3. Structure of a page
 ```
 <!DOCTYPE html>
 <html>
-  <head><title>My page</title></head>
+  <head>
+    <title>My page</title>     ← shown on the browser tab
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+  </head>
   <body>
-    <h1>Hello</h1>
-    <p>First paragraph.</p>
+    ...everything you see on the page...
   </body>
 </html>
 ```
 
-## Important definitions
-- **Element**: start tag, content and end tag.
-- **Attribute**: extra information inside the start tag, such as `href`.
-- **Void element**: has no end tag, such as `<br>`, `<img>`, `<input>`, `<hr>`.
-- **Static page**: same content for everyone. **Dynamic page**: built or changed by programs.
-- **CMS**: system to manage site content, such as WordPress or Joomla.
-
-## Important facts for the exam
-| Tag | Use |
+| Tag | Job |
 | --- | --- |
-| h1 to h6 | Headings, h1 largest |
-| p, br, hr | Paragraph, line break, horizontal line |
-| a | Link (`href`) |
-| img | Image (`src`, `alt`) |
-| ul, ol, li | Bulleted list, numbered list, item |
-| table, tr, th, td | Table, row, header cell, data cell |
-| form, input, select, textarea | Forms and controls |
-| iframe | Page inside a page |
+| `<!DOCTYPE html>` | Tells the browser this is HTML5 (it is not a tag that closes) |
+| `<html>` | The root element of the page |
+| `<head>` | Information about the page: title, meta, styles, scripts |
+| `<title>` | Text on the browser tab and in bookmarks |
+| `<body>` | Everything visible on the page |
 
-- Input types: text, password, checkbox, radio, submit, reset, email, number, date, file.
-- `mailto:` in a link opens the mail program.
-
-## Comparisons and differences
-| GET | POST |
+## 4. Text tags
+| Tag | Job |
 | --- | --- |
-| Data visible in the URL | Data sent in the request body |
-| Can be bookmarked | Not bookmarked |
+| `<h1>` to `<h6>` | **6 heading levels**; `<h1>` is the largest, `<h6>` the smallest |
+| `<p>` | Paragraph |
+| `<br>` | **Line break**: moves to the next line without a new paragraph |
+| `<hr>` | Horizontal rule (a line across the page) |
+| `<b>` / `<strong>` | Bold / important (bold) |
+| `<i>` / `<em>` | Italic / emphasis (italic) |
+| `<u>` | Underline |
+| `<sup>` / `<sub>` | Superscript (x²) / subscript (H₂O) |
+| `<pre>` | Preformatted text: keeps spaces and line breaks |
+| `<marquee>` | Scrolling text (old, not in HTML5) |
+| `&nbsp;` | A non-breaking space (extra spaces are otherwise squeezed into one) |
 
-| Checkbox | Radio button |
+## 5. Lists
+| List | Outer tag | Item tag | Looks like |
+| --- | --- | --- | --- |
+| **Ordered** | `<ol>` | `<li>` | 1, 2, 3 (or A, a, I, i with `type`) |
+| **Unordered** | `<ul>` | `<li>` | Bullets |
+| **Definition (description)** | `<dl>` | `<dt>` term, `<dd>` description | Term, then indented meaning |
+
+- `<ol type="A" start="3">` starts at C.
+
+## 6. Links and images
+| Tag | Example | Notes |
+| --- | --- | --- |
+| **`<a>`** (anchor) | `<a href="page.html">Open</a>` | Makes a **hyperlink**; `href` holds the address |
+| `target="_blank"` | inside `<a>` | Opens the link in a new tab |
+| `<a href="mailto:x@y.com">` | | Opens an email to that address |
+| `<a href="#top">` | | Jumps to the element with `id="top"` on the same page |
+| **`<img>`** | `<img src="cat.jpg" alt="A cat" width="200">` | `src` = file; **`alt`** = text shown if the image cannot load |
+| `<link>` | in `<head>` | Connects a **style sheet**, not a clickable link |
+
+## 7. Tables
+| Tag or attribute | Job |
 | --- | --- |
-| Many choices | One from a group (same `name`) |
+| `<table>` | The table |
+| `<tr>` | Table **row** |
+| `<th>` | Header cell (bold and centred) |
+| `<td>` | Data cell |
+| `<caption>` | Title of the table |
+| `colspan="2"` | A cell spreads across 2 **columns** |
+| `rowspan="2"` | A cell spreads down 2 **rows** |
+| `border`, `cellpadding`, `cellspacing` | Old attributes for borders and spacing |
 
-## Practical example
-```
-<a href="https://example.com" target="_blank">Open site</a>
-<form action="/save" method="post">
-  <input type="text" name="student">
-  <input type="password" name="pin">
-  <input type="submit" value="Send">
-</form>
-```
+## 8. Forms
+| Tag | Job |
+| --- | --- |
+| `<form action="save.php" method="post">` | Holds the inputs; `action` is where data goes |
+| `<input type="text">` | One-line text box |
+| `type="password"` | Text shown as dots |
+| `type="radio"` | Choose **one** option from a group |
+| `type="checkbox"` | Choose **many** options |
+| `type="submit"` / `type="reset"` | Send / clear the form |
+| `<textarea>` | Multi-line text box |
+| `<select>` with `<option>` | Drop-down list |
+| `<label>` | Text that names an input |
 
-## Important exam points
-- `colspan` merges cells across columns; `rowspan` across rows.
-- `alt` describes an image if it cannot be seen.
-- `target="_blank"` opens a new tab.
-- `<marquee>` and `<frameset>` are **obsolete** in HTML5, though older syllabi mention them.
-- HTML5 added `header`, `nav`, `section`, `article`, `footer`, `audio`, `video`.
+- **GET** puts the data in the URL (visible, short). **POST** sends it inside the request (hidden, for passwords and long data).
 
-## Commonly confused
-- **head vs header**: page information versus visible top section.
-- **title tag vs heading**: browser tab text versus on-page heading.
-- **ol vs ul**: ordered versus unordered.
+## 9. HTML5, XML and PHP
+**New in HTML5:** `<audio>`, `<video>`, `<canvas>`, `<header>`, `<footer>`, `<nav>`, `<section>`, `<article>`, input types `email`, `date`, `number`.
 
-## Quick revision
-1. HTML gives structure.
-2. `<a href>` makes links.
-3. `<img src alt>` shows images.
-4. `tr` row, `td` cell.
-5. Radio buttons share a name.
-6. POST keeps data out of the URL.
-7. `<br>` has no end tag.
+**XML** = **eXtensible Markup Language**
+- Stores and **carries data**; HTML **displays** data.
+- You **make your own tags**; there are no fixed tags.
+- **Tags are case sensitive**; every tag must close; attribute values need quotes.
+- An XML document has **exactly one root element**.
 
-## Practice questions
-**Q1 (Easy).** Which tag creates a table row?
-- A) td  B) th  C) tr  D) table
+**PHP** = **PHP: Hypertext Preprocessor** (first "Personal Home Page")
+- A **server-side** scripting language: it **runs on the web server**, which sends plain HTML to the browser.
+- Code starts with **`<?php`** and ends with **`?>`**.
+- Every variable begins with **`$`**: `$marks = 75;`
+- **`echo`** (or `print`) shows text: `echo "Hello";`
+- Statements end with a semicolon.
+
+## 10. Asked in past papers
+- The structure of a web page is written in **HTML**.
+- HTML has **6** heading levels.
+- The **`/`** marks a closing tag.
+- **`<a>`** makes a hyperlink; **`<br>`** breaks a line; **`<dl>`** makes a definition list.
+- The H in HTML and HTTP stands for **Hyper**.
+- **Web server** software sends pages to browsers.
+- XML = **eXtensible Markup Language**; its tags are **case sensitive**; it has exactly **one root**.
+- PHP runs **on the server**, starts with **`<?php`**, its variables begin with **`$`** and **`echo`** prints text.
+
+## 11. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **`<a>` vs `<link>`** | Clickable hyperlink vs connects a CSS file |
+| **`<br>` vs `<p>` vs `<hr>`** | Line break vs new paragraph vs horizontal line |
+| **`<th>` vs `<td>` vs `<tr>`** | Header cell vs data cell vs row |
+| **colspan vs rowspan** | Across columns vs down rows |
+| **`<ol>` vs `<ul>` vs `<dl>`** | Numbered vs bullets vs term and description |
+| **radio vs checkbox** | One choice vs many |
+| **GET vs POST** | Data in the URL vs hidden in the request |
+| **`<head>` vs `<header>`** | Page information (invisible) vs a visible top section |
+| **HTML vs XML** | Fixed tags, shows data vs own tags, carries data |
+| **`src` vs `href`** | Image or script file vs link address |
+
+> **Trap:** `<title>` appears on the **browser tab**, not on the page itself. The big heading on the page is `<h1>`.
+
+## 12. Memory aids
+- **"HTML builds, CSS decorates, JS acts."**
+- **"Six heads: h1 big, h6 small."**
+- **"O for Order (numbers), U for Unorder (bullets), D for Definition."**
+- **"Dollar PHP"**: every PHP variable starts with $.
+- **"Table → Row → Data"**: `<table>` → `<tr>` → `<td>`.
+
+## 13. One-minute revision
+1. HTML = HyperText Markup Language; HTML5 is current; Tim Berners-Lee.
+2. Closing tag has /; `<br>`, `<hr>`, `<img>` have no closing tag.
+3. `<title>` is in `<head>`; visible content in `<body>`.
+4. h1 to h6: six headings.
+5. `<a href>` link; `<img src alt>` image; `<link>` for CSS.
+6. `<ol>`, `<ul>`, `<dl>` with `<li>`, `<dt>`, `<dd>`.
+7. `<table>`, `<tr>`, `<th>`, `<td>`; colspan and rowspan.
+8. Radio = one, checkbox = many; GET shows data in the URL.
+9. XML: own tags, case sensitive, one root.
+10. PHP: server side, `<?php`, `$` variables, `echo`.
+
+## 14. Practice questions
+**Q1 (Easy).** Which tag makes a hyperlink?
+- A) `<link>`  B) `<a>`  C) `<href>`  D) `<url>`
+- **Answer: B.** `<link>` connects a style sheet.
+
+**Q2 (Easy).** How many heading levels does HTML have?
+- A) 3  B) 4  C) 6  D) 8
 - **Answer: C.**
 
-**Q2 (Easy).** Which attribute gives an image's file location?
-- A) src  B) href  C) alt  D) link
-- **Answer: A.**
+**Q3 (Easy).** Which character marks a closing tag?
+- A) Backslash  B) Forward slash (/)  C) !  D) #
+- **Answer: B.** For example `</p>`.
 
-**Q3 (Medium).** A numbered list uses:
-- A) ul  B) ol  C) li only  D) dl
-- **Answer: B.**
-
-**Q4 (Medium).** To let users pick exactly one of three options, use:
-- A) checkboxes  B) text boxes  C) password fields  D) radio buttons with one name
-- **Answer: D.**
-
-**Q5 (Medium).** A cell spanning two columns needs:
-- A) rowspan="2"  B) colspan="2"  C) width="2"  D) span="col"
-- **Answer: B.**
-
-**Q6 (Hard).** Which tag is obsolete in HTML5?
-- A) section  B) video  C) marquee  D) nav
+**Q4 (Medium).** Which tag moves text to the next line without starting a new paragraph?
+- A) `<p>`  B) `<hr>`  C) `<br>`  D) `<lb>`
 - **Answer: C.**
+
+**Q5 (Medium).** In a definition list, which tag holds the term?
+- A) `<dd>`  B) `<dt>`  C) `<li>`  D) `<dl>`
+- **Answer: B.** `<dd>` holds the description.
+
+**Q6 (Medium).** Which attribute makes a table cell spread across three columns?
+- A) rowspan="3"  B) colspan="3"  C) cols="3"  D) span="3"
+- **Answer: B.**
+
+**Q7 (Medium).** Which input type lets the user choose only one option from a group?
+- A) checkbox  B) radio  C) select  D) text
+- **Answer: B.**
+
+**Q8 (Medium).** Which statement about XML is true?
+- A) It has fixed tags  B) Tags are case sensitive  C) Closing tags are optional  D) It can have many root elements
+- **Answer: B.**
+
+**Q9 (Hard).** Where does PHP code run?
+- A) In the browser  B) On the web server  C) In the database only  D) In the router
+- **Answer: B.** The browser receives only the HTML that PHP produces.
+
+**Q10 (Hard).** With which character does every PHP variable begin?
+- A) @  B) #  C) $  D) &
+- **Answer: C.** For example `$marks = 75;`
 
 ## Sources
-- DGT COPA CTS 3.0, pages 30-31: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- HTML Living Standard: https://html.spec.whatwg.org/
-- MDN HTML reference: https://developer.mozilla.org/docs/Web/HTML$n$),
+- MDN HTML reference: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+- PHP manual, basic syntax: https://www.php.net/manual/en/language.basic-syntax.php
+- DGT COPA CTS 3.0 (web design module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('java', 'basics', 'Java basics: exam notes', $n$## Concept explanation
 **Java** is an object-oriented language developed at **Sun Microsystems** by **James Gosling**, released in **1995**. Source code compiles to **bytecode**, which the **JVM** runs, so one program works on many systems.
 
@@ -3840,205 +4174,401 @@ class Dog extends Animal {
 ## Sources
 - Java tutorials (Oracle): https://docs.oracle.com/javase/tutorial/
 - Official syllabus item "Python / Java language": MPESB 2026 rulebook, page 68. The DGT CTS 3.0 theory list covers Python only, so this note follows standard Java documentation.$n$),
-    ('javascript', 'basics', 'JavaScript basics: exam notes', $n$## Concept explanation
-**JavaScript** is a scripting language that makes web pages interactive. It runs in the browser and also on servers (Node.js). It was created by **Brendan Eich in 1995**. It is **not** Java.
+    ('javascript', 'basics', 'JavaScript basics: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on JavaScript basics. The papers asked **= vs == vs ===**, **square brackets for arrays**, **the for loop**, **switch**, **Math.cos uses radians**, and **types of error** (syntax error = parsing error; runtime error = exception).
 
-```
-<script>
-  let name = "Asha";
-  console.log("Hello " + name);
-</script>
-```
+## 1. Understand the topic
+**JavaScript (JS)** adds **behaviour** to web pages: it reacts to clicks, checks forms and changes the page without reloading.
 
-## Important definitions
-- **Variable**: named storage, declared with `var`, `let` or `const`.
-- **Function**: reusable block of code.
-- **Array**: ordered list, index starts at **0**.
-- **Object**: collection of key and value pairs.
-- **Dynamic typing**: a variable's type can change.
+- Created by **Brendan Eich** at **Netscape** in **1995** (in about 10 days). First called Mocha, then LiveScript.
+- The standard is **ECMAScript** (ES6 in 2015 added `let`, `const`, arrow functions).
+- JavaScript is **not Java**: the two languages are unrelated.
+- It is **interpreted**, **dynamically typed** (a variable can hold any type) and **case sensitive** (`Name` and `name` are different).
+- It runs **in the browser** (client side) and also on servers with **Node.js**.
+- Files are saved as **.js**. In a page it goes inside `<script>` ... `</script>`, or `<script src="app.js"></script>`.
 
-## Important facts for the exam
-| Declaration | Scope | Reassign |
-| --- | --- | --- |
-| var | function | yes |
-| let | block | yes |
-| const | block | no |
-
-- Primitive types: number, string, boolean, undefined, null, bigint, symbol.
-- `typeof null` returns `"object"`; `typeof []` returns `"object"`.
-- **Pop-ups**: `alert()` shows a message, `confirm()` returns true or false, `prompt()` returns typed text or null.
-- Array methods: `push` / `pop` (end), `unshift` / `shift` (start), `length`.
-
-## Comparisons and differences
-| `==` | `===` |
+## 2. Output and comments
+| Statement | Shows |
 | --- | --- |
-| Converts types first | Type and value must match |
-| `5 == "5"` is true | `5 === "5"` is false |
+| `alert("Hi")` | A pop-up message box |
+| `console.log("Hi")` | Text in the browser console (for testing) |
+| `document.write("Hi")` | Writes into the page |
+| `prompt("Name?")` | A box that **asks** for input |
+| `confirm("Sure?")` | OK / Cancel box; returns true or false |
 
-## Practical example
+- Comments: `// one line` and `/* many lines */`.
+- Statements end with a semicolon (optional but recommended).
+
+## 3. Variables and data types
+| Keyword | Can change? | Scope |
+| --- | --- | --- |
+| `var` | Yes | Function (old style) |
+| `let` | Yes | Block `{ }` |
+| `const` | **No** (constant) | Block |
+
 ```
-let marks = [40, 75, 28];
-for (let i = 0; i < marks.length; i++) {
-  if (marks[i] >= 33) console.log("Pass");
-  else console.log("Fail");
+let age = 20;          // number
+let name = "Asha";     // string
+let pass = true;       // boolean
+let marks = [82, 75];  // array: square brackets
+let student = { name: "Asha", age: 20 };   // object: curly brackets
+```
+
+**Types:** number, string, boolean, **undefined** (declared but no value), **null** (empty on purpose), object, symbol, bigint.
+- `typeof 5` gives "number"; `typeof "5"` gives "string"; `typeof null` gives "object" (a known quirk).
+- Names may start with a letter, `_` or `$`, never a digit.
+
+## 4. Operators
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| **`=`** | **Assigns** a value | `x = 5` |
+| **`==`** | Equal **value** (converts types) | `5 == "5"` is true |
+| **`===`** | Equal **value and type** (strict) | `5 === "5"` is false |
+| `!=`, `!==` | Not equal, strictly not equal | |
+| `+ - * / %` | Arithmetic; `%` gives the remainder | `10 % 3` is 1 |
+| `**` | Power | `2 ** 3` is 8 |
+| `++`, `--` | Add 1, subtract 1 | `i++` |
+| `+=` | Add and assign | `x += 2` |
+| `&&` | AND: true only if both are true | |
+| `\|\|` (two vertical bars) | OR: true if either is true | |
+| `!` | NOT | `!true` is false |
+| `? :` | Ternary (short if-else) | `age >= 18 ? "Adult" : "Minor"` |
+
+- `+` with a string **joins**: `"5" + 2` gives "52", but `"5" - 2` gives 3.
+
+## 5. Decisions and loops
+```
+if (marks >= 33) { result = "Pass"; }
+else { result = "Fail"; }
+
+switch (day) {
+  case 1: name = "Monday"; break;
+  case 2: name = "Tuesday"; break;
+  default: name = "Other";     // runs when no case matches
 }
+
+for (let i = 0; i < 5; i++) { }     // start; condition; step in one line
+while (n > 0) { n--; }              // checks first
+do { n++; } while (n < 3);          // runs at least once
 ```
-Output: Pass, Pass, Fail.
 
-## Important exam points
-- `"5" + 2` is `"52"`, but `"5" - 2` is `3`.
-- `NaN` means "not a number" and is not equal to itself.
-- `parseInt("42px")` gives 42.
-- Errors are handled with `try`, `catch`, `finally`.
-- `Math.floor`, `Math.ceil`, `Math.round`, `Math.random`.
-- `new Date().getMonth()` counts from **0**.
+- **`break`** leaves the loop or switch; **`continue`** skips to the next turn.
+- Without `break`, a switch "falls through" into the next case.
 
-## Commonly confused
-- **undefined vs null**: not yet assigned versus deliberately empty.
-- **= vs ==**: assignment versus comparison.
-- **while vs do...while**: the second runs at least once.
+## 6. Functions, arrays and strings
+```
+function add(a, b) { return a + b; }   // a, b are parameters
+add(2, 3);                              // 2, 3 are arguments → 5
+const square = (x) => x * x;            // arrow function
+```
 
-## Quick revision
-1. JavaScript is not Java.
-2. const cannot be reassigned.
-3. Arrays start at index 0.
-4. Use === for strict comparison.
-5. + joins strings.
-6. confirm() returns a boolean.
-7. try and catch handle errors.
+| Array method | Job |
+| --- | --- |
+| `arr.length` | Number of items (index starts at **0**) |
+| `push()` / `pop()` | Add / remove at the **end** |
+| `unshift()` / `shift()` | Add / remove at the **start** |
+| `indexOf(x)` | Position of x (−1 if absent) |
+| `join(", ")` | Array to text |
+| `sort()`, `reverse()` | Reorder |
 
-## Practice questions
-**Q1 (Easy).** Which declares a value that cannot be reassigned?
-- A) var  B) let  C) const  D) static
+| String method | Example result |
+| --- | --- |
+| `"copa".toUpperCase()` | "COPA" |
+| `"copa".length` | 4 |
+| `"copa".charAt(0)` | "c" |
+| `"a,b".split(",")` | ["a", "b"] |
+
+**Math object:** `Math.round(4.5)` 5, `Math.floor(4.9)` 4, `Math.ceil(4.1)` 5, `Math.abs(-7)` 7, `Math.sqrt(16)` 4, `Math.max(2, 9)` 9, `Math.random()` a number from 0 up to 1. **`Math.sin`, `Math.cos`, `Math.tan` take angles in radians**, not degrees.
+
+**Number conversion:** `parseInt("42px")` 42, `parseFloat("3.5")` 3.5, `Number("7")` 7; `NaN` means "Not a Number".
+
+## 7. Types of error
+| Error | When | Example |
+| --- | --- | --- |
+| **Syntax error** (also called **parsing error**) | The code breaks the language rules, so it cannot be read | A missing bracket |
+| **Runtime error** (also called an **exception**) | Appears **while the program runs** | Calling a function that does not exist |
+| **Logical error** | Runs but gives the wrong answer | Using + instead of * |
+
+```
+try { riskyWork(); }
+catch (e) { console.log(e.message); }   // handles the exception
+finally { }                              // always runs
+```
+
+## 8. Asked in past papers
+- **`=`** assigns a value; **`==`** compares values after converting types; **`===`** compares value and type.
+- Array items go in **square brackets [ ]**.
+- The **for** loop keeps the start value, condition and step in one line.
+- **switch** chooses one block from many values of one variable.
+- **`Math.cos(x)`** returns the cosine of x, with x in **radians**.
+- A syntax error is also called a **parsing error**; a **runtime error** is also called an **exception**.
+
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **= vs == vs ===** | Assign vs equal value vs equal value and type |
+| **let vs const** | Can change vs cannot be reassigned |
+| **null vs undefined** | Empty on purpose vs no value given |
+| **[ ] vs { }** | Array vs object |
+| **while vs do-while** | May run zero times vs runs at least once |
+| **break vs continue** | Leaves the loop vs skips one turn |
+| **Syntax vs runtime error** | Cannot be parsed vs fails while running |
+| **Java vs JavaScript** | Compiled, separate language vs browser scripting language |
+| **push vs unshift** | Adds at the end vs at the start |
+
+> **Trap:** `"5" + 2` is **"52"** (joined as text), but `"5" * 2` is **10**. Only `+` joins strings.
+
+## 10. Memory aids
+- **"One = sets, two == checks, three === checks strictly."**
+- **"Square for a list, curly for a person"**: `[ ]` array, `{ }` object.
+- **"Push and pop at the back door; shift and unshift at the front door."**
+- **"Syntax = Spelling, Runtime = Running, Logic = Wrong answer."**
+
+## 11. One-minute revision
+1. JavaScript: Brendan Eich, Netscape, 1995; standard ECMAScript.
+2. Case sensitive; goes in `<script>`; files end in .js.
+3. let and const (ES6); const cannot be reassigned.
+4. = assigns; == loose; === strict.
+5. "5" + 2 = "52"; % gives the remainder.
+6. for (start; condition; step); do-while runs at least once.
+7. switch with case, break, default.
+8. Arrays start at index 0; push/pop at the end.
+9. Math.cos uses radians; Math.floor rounds down.
+10. Syntax error = parsing error; runtime error = exception; try...catch.
+
+## 12. Practice questions
+**Q1 (Easy).** Which sign assigns a value to a variable?
+- A) ==  B) ===  C) =  D) :=
 - **Answer: C.**
 
-**Q2 (Medium).** `"10" + 5` evaluates to:
-- A) "105"  B) 15  C) "15"  D) an error
-- **Answer: A.**
+**Q2 (Easy).** Which brackets hold the items of an array?
+- A) ( )  B) { }  C) [ ]  D) < >
+- **Answer: C.**
 
-**Q3 (Medium).** For `let a = [1,2,3]; a.push(4); a.shift();` the array is:
-- A) [1,2,3]  B) [2,3,4]  C) [1,2,4]  D) [4,1,2,3]
+**Q3 (Easy).** Which keyword declares a value that cannot be reassigned?
+- A) var  B) let  C) const  D) fixed
+- **Answer: C.**
+
+**Q4 (Medium).** What is the result of `5 === "5"`?
+- A) true  B) false  C) 5  D) Error
+- **Answer: B.** The types differ: number and string.
+
+**Q5 (Medium).** Which loop keeps the start value, condition and step in one line?
+- A) while  B) do-while  C) for  D) switch
+- **Answer: C.**
+
+**Q6 (Medium).** Which statement picks one block from many possible values of one variable?
+- A) if  B) switch  C) for  D) try
 - **Answer: B.**
 
-**Q4 (Easy).** Which box returns what the user types?
-- A) alert  B) confirm  C) console  D) prompt
-- **Answer: D.**
+**Q7 (Medium).** What does `"5" + 2` give?
+- A) 7  B) "52"  C) 3  D) NaN
+- **Answer: B.**
 
-**Q5 (Medium).** `typeof undefined` returns:
-- A) "null"  B) "object"  C) "undefined"  D) "empty"
-- **Answer: C.**
+**Q8 (Medium).** In what unit does `Math.cos(x)` take x?
+- A) Degrees  B) Radians  C) Gradians  D) Percent
+- **Answer: B.**
 
-**Q6 (Hard).** `for (let i=0;i<3;i++){} console.log(typeof i);` prints:
-- A) "number"  B) "undefined"  C) "3"  D) "object"
-- **Answer: B.** `i` exists only inside the loop.
+**Q9 (Hard).** What is another name for a syntax error in JavaScript?
+- A) Logical error  B) Parsing error  C) Exception  D) Overflow
+- **Answer: B.**
+
+**Q10 (Hard).** An error that appears while the program runs, such as calling a missing function, is a:
+- A) Syntax error  B) Runtime error (exception)  C) Compile error  D) Logical error
+- **Answer: B.** try...catch can handle it.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- MDN JavaScript guide: https://developer.mozilla.org/docs/Web/JavaScript/Guide$n$),
-    ('javascript', 'dom', 'DOM and events: exam notes', $n$## Concept explanation
-The **DOM** (Document Object Model) is the browser's tree of the page. JavaScript reads and changes this tree, so the page updates without reloading.
+- MDN JavaScript guide: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+- MDN equality comparisons: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness
+- DGT COPA CTS 3.0 (JavaScript module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('javascript', 'dom', 'DOM and events: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on the DOM and events. The papers asked **which event runs code after the page has loaded (onload)**. Also learn **getElementById**, **innerHTML**, the common **mouse and form events**, and the **window** and **document** objects.
+
+## 1. Understand the topic
+The **DOM** (**Document Object Model**) is the browser's model of a web page as a **tree of objects**. JavaScript reads and changes this tree to change the page without reloading it.
 
 ```
- document
-   └── html
-        ├── head ── title
-        └── body
-             ├── h1
-             └── button
+ window                      ← the browser tab (top object)
+ └── document                ← the page
+     └── <html>              ← root element
+         ├── <head>
+         │   └── <title>
+         └── <body>
+             ├── <h1>
+             └── <p id="msg">   ← element node; its text is a text node
 ```
 
-## Important definitions
-- **Node**: any item in the tree. **Element**: a node made from a tag.
-- **Event**: something that happens, such as a click or key press.
-- **Event handler / listener**: code run when the event happens.
-- **Bubbling**: an event travels from the target up to its parents.
+- Each tag is an **element node**; text is a **text node**; attributes are **attribute nodes**.
+- Nodes have a **parent**, **children** and **siblings**.
+- The DOM is a **W3C** standard.
 
-## Important facts for the exam
+## 2. BOM: window, location, history
+The **BOM** (Browser Object Model) covers the browser itself.
+
+| Object | Example | Job |
+| --- | --- | --- |
+| `window` | `window.alert("Hi")` | Top object; `alert`, `setTimeout` belong to it |
+| `document` | `document.title` | The page |
+| `location` | `location.href = "a.html"` | Current address; set it to go to another page |
+| `history` | `history.back()` | Go back like the Back button |
+| `navigator` | `navigator.userAgent` | Information about the browser |
+| `screen` | `screen.width` | Screen size |
+
+**Timers:** `setTimeout(fn, 2000)` runs once after **2 seconds** (time in **milliseconds**); `setInterval(fn, 1000)` repeats every second; `clearInterval()` stops it.
+
+## 3. Finding elements
 | Method | Returns |
 | --- | --- |
-| getElementById | One element |
-| getElementsByClassName | Live collection |
-| getElementsByTagName | Live collection |
-| querySelector | First match of a CSS selector |
-| querySelectorAll | All matches (static list) |
+| **`document.getElementById("msg")`** | The **one** element with that id |
+| `document.getElementsByClassName("note")` | All elements with that class (a collection) |
+| `document.getElementsByTagName("p")` | All `<p>` elements |
+| `document.getElementsByName("city")` | Elements with that name attribute |
+| **`document.querySelector(".note")`** | The **first** match of a CSS selector |
+| `document.querySelectorAll("p")` | **All** matches of a CSS selector |
 
-| Task | Code |
+## 4. Changing elements
+| Code | Effect |
 | --- | --- |
-| Change text | `el.textContent = "Hi"` |
-| Change HTML | `el.innerHTML = "<b>Hi</b>"` |
-| Change style | `el.style.color = "red"` |
-| Add class | `el.classList.add("on")` |
-| Create and add | `createElement`, `appendChild` |
-| Remove | `el.remove()` |
+| `el.innerHTML = "<b>Hi</b>"` | Sets the HTML inside (tags work) |
+| `el.innerText` / `el.textContent = "Hi"` | Sets plain text only |
+| `el.style.color = "red"` | Changes one CSS property (camelCase: `backgroundColor`) |
+| `el.setAttribute("src", "b.jpg")` | Changes an attribute |
+| `el.getAttribute("href")` | Reads an attribute |
+| `el.classList.add("active")` | Adds a class (`remove`, `toggle` also exist) |
+| `input.value` | Text typed in a form box |
 
-- Common events: `onclick`, `onchange`, `onmouseover`, `onkeydown`, `onsubmit`, `onload`.
-- `setTimeout` runs once after a delay; `setInterval` repeats.
-
-## Comparisons and differences
-| textContent | innerHTML |
-| --- | --- |
-| Plain text | Parses HTML |
-| Safe with user input | Risk of script injection (XSS) |
-
-## Practical example
+**Adding and removing:**
 ```
-<p id="msg">Not clicked</p>
-<button id="btn">Click</button>
+let p = document.createElement("p");   // make a new element
+p.textContent = "New line";
+document.body.appendChild(p);          // put it in the page
+p.remove();                            // take it out
+```
+
+## 5. Events
+An **event** is something that happens: a click, a key press, a page finishing loading. An **event handler** is the code that runs.
+
+| Event | Fires when |
+| --- | --- |
+| **`onload`** | The **whole page** (with images) has finished loading |
+| **`onclick`** | An element is clicked |
+| `ondblclick` | Double-clicked |
+| `onmouseover` / `onmouseout` | Pointer moves onto / off an element |
+| `onkeydown` / `onkeyup` | A key is pressed / released |
+| **`onchange`** | A form field's value changes (after leaving it, or a select choice) |
+| `oninput` | Every time the text changes |
+| **`onsubmit`** | A form is submitted |
+| `onfocus` / `onblur` | A field gets / loses focus |
+| `onresize`, `onscroll` | The window is resized / scrolled |
+| `onunload` | The page is being left |
+
+**Three ways to attach a handler**
+```
+<body onload="start()">                          // 1. HTML attribute
+btn.onclick = function () { };                   // 2. property
+btn.addEventListener("click", sayHi);           // 3. listener (best: allows many)
+```
+
+- In `addEventListener`, the event name has **no "on"**: `"click"`, not `"onclick"`.
+- `event.preventDefault()` stops the default action, for example a form submitting when a check fails.
+- **DOMContentLoaded** fires when the HTML is ready, before images; **load** waits for everything.
+
+## 6. Form check example
+```
+<form onsubmit="return check()">
+  <input id="age">
+</form>
 <script>
-  document.getElementById("btn").addEventListener("click", function () {
-    document.getElementById("msg").textContent = "Clicked";
-  });
+function check() {
+  let a = document.getElementById("age").value;
+  if (a === "") { alert("Enter your age"); return false; }  // false stops submit
+  return true;
+}
 </script>
 ```
 
-## Important exam points
-- `event.preventDefault()` stops the default action, such as form submission.
-- `event.target` is the element where the event started.
-- Times are in **milliseconds**.
-- The script must run after the element exists.
+## 7. Asked in past papers
+- The **`onload`** event runs code after the whole page has loaded: `<body onload="start()">` calls start() when loading is complete.
 
-## Commonly confused
-- **window vs document**: the browser window versus the page in it.
-- **getElementById**: no `#` in the argument. `querySelector` needs `#`.
-- **id vs class lookup**: one element versus many.
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **innerHTML vs innerText** | Reads tags as HTML vs plain text only |
+| **getElementById vs querySelectorAll** | One element by id vs all matches of a selector |
+| **querySelector vs querySelectorAll** | First match vs all matches |
+| **onload vs onclick** | Page finished loading vs element clicked |
+| **onchange vs oninput** | After the value is changed vs on every keystroke |
+| **onmouseover vs onmouseout** | Pointer enters vs leaves |
+| **setTimeout vs setInterval** | Once vs repeatedly |
+| **window vs document** | Browser tab vs the page inside it |
+| **DOM vs BOM** | The page's elements vs the browser's objects |
 
-## Quick revision
-1. DOM is a tree of the page.
-2. getElementById returns one element.
-3. querySelector takes CSS selectors.
-4. addEventListener attaches handlers.
-5. textContent is safer than innerHTML.
-6. preventDefault stops default behaviour.
-7. 1000 ms is one second.
+> **Trap:** `getElementById` has **Element** singular (one id = one element); `getElementsByClassName` and `getElementsByTagName` have **Elements** plural.
 
-## Practice questions
-**Q1 (Easy).** Which gets the element with id "total"?
-- A) getElementById("#total")  B) getElementById("total")  C) getId("total")  D) querySelector("total")
+## 9. Memory aids
+- **"DOM = Document as a family tree"**: parent, children, siblings.
+- **"ById = one, ByClass and ByTag = many."**
+- **"onLOAD = page Loaded, onCLICK = Clicked, onSUBMIT = Sent."**
+- **"Timeout once, Interval again and again."**
+- Milliseconds: **1000 ms = 1 second**.
+
+## 10. One-minute revision
+1. DOM = Document Object Model: the page as a tree of nodes.
+2. window is the top object; document is the page.
+3. getElementById returns one element; querySelectorAll returns all matches.
+4. innerHTML sets HTML; textContent sets plain text.
+5. el.style.backgroundColor uses camelCase.
+6. createElement and appendChild add elements.
+7. onload: page fully loaded; onclick: clicked; onsubmit: form sent.
+8. addEventListener("click", fn): no "on" prefix.
+9. setTimeout once; setInterval repeats; times in milliseconds.
+10. return false (or preventDefault) stops a form from submitting.
+
+## 11. Practice questions
+**Q1 (Easy).** What does DOM stand for?
+- A) Data Object Model  B) Document Object Model  C) Digital Output Method  D) Document Order Map
 - **Answer: B.**
 
-**Q2 (Medium).** `querySelector(".item")` returns:
-- A) every item  B) a number  C) the first matching element  D) the last match
-- **Answer: C.**
+**Q2 (Easy).** Which event runs code after the whole page has loaded?
+- A) onclick  B) onload  C) onchange  D) onsubmit
+- **Answer: B.**
 
-**Q3 (Medium).** Which runs code every 2 seconds?
-- A) setInterval(f, 2000)  B) setTimeout(f, 2000)  C) setInterval(f, 2)  D) wait(2)
+**Q3 (Easy).** Which method returns the one element with a given id?
+- A) getElementsByName  B) getElementById  C) getElementsByTagName  D) querySelectorAll
+- **Answer: B.**
+
+**Q4 (Medium).** Which property sets the HTML inside an element?
+- A) innerHTML  B) value  C) src  D) title
 - **Answer: A.**
 
-**Q4 (Medium).** To show text typed by a user safely, set:
-- A) innerHTML  B) outerHTML  C) document.write  D) textContent
-- **Answer: D.**
-
-**Q5 (Easy).** Which event fires when a button is pressed with the mouse?
-- A) onload  B) onclick  C) onchange  D) onsubmit
+**Q5 (Medium).** Which event fires when the pointer moves onto an element?
+- A) onmouseout  B) onmouseover  C) onfocus  D) onkeydown
 - **Answer: B.**
 
-**Q6 (Hard).** Clicking a button inside a div also runs the div's click listener because of:
-- A) hoisting  B) closure  C) bubbling  D) casting
-- **Answer: C.**
+**Q6 (Medium).** `setTimeout(show, 3000)` runs show():
+- A) Every 3 seconds  B) Once, after 3 seconds  C) After 3000 seconds  D) Immediately
+- **Answer: B.** The time is in milliseconds.
+
+**Q7 (Medium).** Which is the top object of the browser in JavaScript?
+- A) document  B) window  C) body  D) screen
+- **Answer: B.**
+
+**Q8 (Medium).** Which event fires when a form is sent?
+- A) onsend  B) onsubmit  C) onpost  D) onload
+- **Answer: B.**
+
+**Q9 (Hard).** Which is the correct way to add a click listener?
+- A) `btn.addEventListener("onclick", f)`  B) `btn.addEventListener("click", f)`  C) `btn.listen("click", f)`  D) `btn.onClick(f)`
+- **Answer: B.** The event name is written without "on".
+
+**Q10 (Hard).** `document.querySelector(".note")` returns:
+- A) All elements with class note  B) The first element with class note  C) The element with id note  D) The number of notes
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 32-33: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- MDN DOM reference: https://developer.mozilla.org/docs/Web/API/Document_Object_Model$n$),
+- MDN, Introduction to the DOM: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction
+- MDN event reference: https://developer.mozilla.org/en-US/docs/Web/Events
+- DGT COPA CTS 3.0 (JavaScript module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('maths-science', 'arithmetic', 'Arithmetic: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** are Class 10 arithmetic. The 2022 and 2024 papers asked **age problems** four times (present age, ages in a ratio, average age) and **time and work** once (A and B painting a wall together). Percentage, profit and loss, interest, averages and speed are the other usual sums. Each one takes under a minute once you know the formula.
 
 ## 1. Understand the topic
@@ -4504,214 +5034,435 @@ Science questions in this exam are short facts, mostly from NCERT Class 9 and 10
 - NCERT Class 9 and 10 Science: https://ncert.nic.in/textbook.php
 - MPESB 2026 rulebook: the general section includes science at Class 10 level.
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes', $n$## Concept explanation
-A **DBMS** stores and manages data. An **RDBMS** keeps it in related tables, linked by keys. SQL statements are grouped by what they do.
+    ('mysql', 'ddl-dml', 'DDL, DML and database concepts: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test database concepts and SQL commands. The papers asked **UPDATE vs ALTER**, **referential integrity**, **InnoDB supports foreign keys**, **API** and even **who MySQL is named after**. Learn the command groups (DDL, DML, DCL, TCL) and the keys.
 
-| Group | Full form | Statements |
-| --- | --- | --- |
-| DDL | Data Definition | CREATE, ALTER, DROP, TRUNCATE, RENAME |
-| DML | Data Manipulation | INSERT, UPDATE, DELETE |
-| DCL | Data Control | GRANT, REVOKE |
-| TCL | Transaction Control | COMMIT, ROLLBACK, SAVEPOINT |
+## 1. Understand the topic
+- **Data** is raw facts; **information** is processed, useful data.
+- A **database** is an organised collection of related data.
+- A **DBMS** (Database Management System) is software that stores, finds and protects that data: **MySQL**, **Oracle**, **MS Access**, SQL Server, PostgreSQL.
+- An **RDBMS** (relational DBMS) keeps data in **tables** that are linked by keys. The relational model was given by **E. F. Codd** (1970).
+- **SQL** = **Structured Query Language**, the language used to talk to an RDBMS.
 
-SELECT is often listed separately as **DQL**.
+**MySQL facts**
+- Open source RDBMS, first released in **1995** by MySQL AB (Sweden).
+- Named after **My**, the daughter of co-founder **Michael "Monty" Widenius**. (MariaDB is named after his other daughter, Maria.)
+- Owned by **Oracle** since 2010 (Sun bought it in 2008).
+- Default port **3306**. Default storage engine **InnoDB**.
 
-## Important definitions
-- **Primary key**: identifies each row; unique and not NULL; one per table.
-- **Foreign key**: column referring to a key in another table.
-- **Candidate key**: any column set that could be the primary key.
-- **Index**: structure that makes searching faster.
-- **Schema**: design of the database.
-- **DBA**: database administrator.
+## 2. Table words
+```
+ Table: students           ← relation
+ ┌────┬────────┬───────┐
+ │ id │ name   │ marks │   ← attributes (columns, fields)
+ ├────┼────────┼───────┤
+ │ 1  │ Asha   │ 82    │   ← tuple (row, record)
+ │ 2  │ Ravi   │ 75    │
+ └────┴────────┴───────┘
+```
 
-## Important facts for the exam
-- **ACID**: Atomicity, Consistency, Isolation, Durability.
-- **1NF**: atomic values, no repeating groups.
-- **2NF**: 1NF and no partial dependency on part of a key.
-- **3NF**: 2NF and no transitive dependency.
-- Data types: `INT`, `DECIMAL`, `CHAR`, `VARCHAR`, `DATE`, `DATETIME`, `TEXT`.
-
-## Comparisons and differences
-| DELETE | TRUNCATE | DROP |
-| --- | --- | --- |
-| Removes chosen rows | Removes all rows | Removes the table |
-| WHERE allowed | No WHERE | No WHERE |
-| Can be rolled back in a transaction | Cannot be rolled back in MySQL | Cannot be rolled back in MySQL |
-
-| CHAR | VARCHAR |
+| Word | Meaning |
 | --- | --- |
-| Fixed length | Variable length |
+| **Relation** | A table |
+| **Tuple / record / row** | One entry in the table |
+| **Attribute / field / column** | One kind of data |
+| **Degree** | Number of **columns** (here 3) |
+| **Cardinality** | Number of **rows** (here 2) |
+| **Domain** | The set of allowed values for a column |
+| **Schema** | The structure (design) of the database |
 
-## Practical example
+## 3. Keys and constraints
+| Key | Meaning |
+| --- | --- |
+| **Primary key** | Uniquely identifies each row; **cannot be NULL or repeated**; one per table |
+| **Candidate key** | Any column that could be the primary key |
+| **Alternate key** | A candidate key not chosen as primary |
+| **Composite key** | A primary key made of two or more columns |
+| **Foreign key** | A column that refers to the primary key of **another (parent) table** |
+| **Unique** | No repeats, but NULL is allowed |
+
+| Constraint | Effect |
+| --- | --- |
+| `NOT NULL` | The column must have a value |
+| `UNIQUE` | No two rows may have the same value |
+| `DEFAULT` | Value used when none is given |
+| `CHECK` | Value must pass a test (`CHECK (marks <= 100)`) |
+| `AUTO_INCREMENT` | MySQL numbers new rows by itself |
+
+- **Referential integrity**: every foreign key value must exist in the parent table. It stops an order from pointing to a customer who does not exist.
+- **Entity integrity**: the primary key is never NULL.
+
+## 4. SQL command groups
+| Group | Full form | Commands | Works on |
+| --- | --- | --- | --- |
+| **DDL** | Data Definition Language | `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `RENAME` | **Structure** (tables) |
+| **DML** | Data Manipulation Language | `INSERT`, `UPDATE`, `DELETE`, (`SELECT`) | **Data** (rows) |
+| **DQL** | Data Query Language | `SELECT` | Reading data |
+| **DCL** | Data Control Language | `GRANT`, `REVOKE` | Permissions |
+| **TCL** | Transaction Control Language | `COMMIT`, `ROLLBACK`, `SAVEPOINT` | Transactions |
+
+## 5. DDL examples
 ```
-CREATE TABLE student (
-  roll INT PRIMARY KEY,
-  name VARCHAR(50) NOT NULL,
-  course_id INT,
-  FOREIGN KEY (course_id) REFERENCES course(id)
-);
-INSERT INTO student VALUES (1, 'Asha', 2);
-UPDATE student SET course_id = 3 WHERE roll = 1;
+CREATE DATABASE school;
+USE school;
+CREATE TABLE students (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(40) NOT NULL,
+  marks INT,
+  class_id INT,
+  FOREIGN KEY (class_id) REFERENCES classes(id)
+) ENGINE = InnoDB;
+
+ALTER TABLE students ADD city VARCHAR(30);     -- add a column
+ALTER TABLE students MODIFY marks DECIMAL(5,2); -- change a column
+ALTER TABLE students DROP COLUMN city;          -- remove a column
+DESC students;                                  -- show the structure
+SHOW TABLES;
+TRUNCATE TABLE students;   -- delete all rows, keep the table
+DROP TABLE students;       -- delete the table itself
 ```
 
-## Important exam points
-- UPDATE or DELETE **without WHERE** affects every row.
-- `ALTER TABLE t ADD col INT;` adds a column.
-- **Constraints**: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT, CHECK.
-- MySQL's usual storage engine **InnoDB** supports transactions and foreign keys.
+## 6. DML examples
+```
+INSERT INTO students (name, marks) VALUES ('Asha', 82);
+UPDATE students SET marks = 85 WHERE id = 1;
+DELETE FROM students WHERE marks < 33;
+```
 
-## Commonly confused
-- **Primary vs unique key**: UNIQUE allows NULL; a table may have several.
-- **ALTER vs UPDATE**: changes structure versus changes data.
-- **Entity vs attribute**: a thing versus its property.
+- **Without WHERE**, `UPDATE` changes **every** row and `DELETE` removes **every** row.
 
-## Quick revision
-1. DDL defines, DML changes data.
-2. GRANT and REVOKE are DCL.
-3. COMMIT saves, ROLLBACK undoes.
-4. Primary key: unique and not NULL.
-5. ACID describes transactions.
-6. TRUNCATE empties; DROP removes.
-7. 3NF removes transitive dependency.
+## 7. Data types
+| Type | Holds |
+| --- | --- |
+| `INT` | Whole numbers |
+| `DECIMAL(p, s)` / `FLOAT` | Numbers with decimals; DECIMAL is exact |
+| **`CHAR(n)`** | **Fixed** length text (always uses n characters) |
+| **`VARCHAR(n)`** | **Variable** length text (uses only what is needed) |
+| `TEXT` | Long text |
+| `DATE` | Date in **YYYY-MM-DD** form |
+| `DATETIME` / `TIMESTAMP` | Date and time |
+| `BOOLEAN` | Stored as TINYINT(1): 0 or 1 |
 
-## Asked in past papers
-- **Referential integrity**: every foreign key value must exist in the parent table. In MySQL, **InnoDB** tables enforce it.
-- **MySQL** is named after My, the daughter of co-founder Michael Widenius. The official pronunciation is "My Ess Que Ell".
-- Programs use a database through an **API** (Application Programming Interface).
-- To change stored data use UPDATE. To change the table structure use ALTER.
+## 8. Transactions and engines
+- A **transaction** is a group of steps done as one unit; `COMMIT` saves it and `ROLLBACK` undoes it.
+- **ACID**: **A**tomicity (all or nothing), **C**onsistency, **I**solation, **D**urability (saved changes survive a crash).
+- **InnoDB** (default engine) supports **foreign keys, transactions and row-level locking**. **MyISAM** (older) does not support foreign keys or transactions.
+- **Normalisation** removes repeated data by splitting tables: 1NF (no repeating groups, single values), 2NF, 3NF.
+- An **API** (Application Programming Interface) is the set of ready-made functions a program uses to create, read and search data in MySQL (for example, PHP's mysqli or PDO).
 
-## Practice questions
-**Q1 (Easy).** Which is a DDL statement?
-- A) INSERT  B) UPDATE  C) ALTER  D) DELETE
-- **Answer: C.**
+## 9. Asked in past papers
+- **UPDATE** changes data already in a table; **ALTER** changes the table's structure.
+- **Referential integrity** makes sure every foreign key value exists in the parent table.
+- **InnoDB** supports foreign keys.
+- A set of functions a program uses to work with the database is an **API**.
+- MySQL is named after co-founder Michael Widenius's daughter, **My**.
 
-**Q2 (Easy).** Which gives a user permission to read a table?
-- A) GRANT  B) COMMIT  C) REVOKE  D) CREATE
-- **Answer: A.**
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **UPDATE vs ALTER** | Changes rows (DML) vs changes structure (DDL) |
+| **DELETE vs TRUNCATE vs DROP** | Chosen rows (can roll back) vs all rows, table stays vs the whole table goes |
+| **Primary key vs unique** | No NULL, one per table vs NULL allowed, many per table |
+| **Primary key vs foreign key** | Identifies own rows vs points to another table |
+| **Degree vs cardinality** | Columns vs rows |
+| **CHAR vs VARCHAR** | Fixed vs variable length |
+| **COMMIT vs ROLLBACK** | Save vs undo |
+| **GRANT vs REVOKE** | Give vs take back permission |
+| **InnoDB vs MyISAM** | Foreign keys and transactions vs neither |
 
-**Q3 (Medium).** A bank transfer must debit and credit together or not at all. This is:
-- A) Durability  B) Atomicity  C) Indexing  D) Normalisation
+> **Trap:** `SELECT` is listed under DML in many Indian textbooks and under DQL in others. If both DML and DQL are options, choose **DQL**; if only DML is offered, it is the answer.
+
+## 11. Memory aids
+- **"CAD-TR is DDL"**: Create, Alter, Drop, Truncate, Rename.
+- **"IUD is DML"**: Insert, Update, Delete.
+- **"GR for DCL"**: Grant, Revoke. **"CRS for TCL"**: Commit, Rollback, Savepoint.
+- **"Degree = Down the top (columns), Cardinality = Count of rows."**
+- **"My SQL, My daughter."**
+
+## 12. One-minute revision
+1. DBMS manages data; RDBMS uses linked tables (E. F. Codd).
+2. SQL = Structured Query Language.
+3. Row = tuple, column = attribute; degree = columns, cardinality = rows.
+4. Primary key: unique and not NULL; foreign key points to a parent table.
+5. Referential integrity: every foreign key value exists in the parent.
+6. DDL: CREATE, ALTER, DROP, TRUNCATE. DML: INSERT, UPDATE, DELETE.
+7. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK, SAVEPOINT.
+8. UPDATE/DELETE without WHERE affect every row.
+9. InnoDB (default) supports foreign keys and transactions.
+10. MySQL: 1995, port 3306, owned by Oracle, named after My.
+
+## 13. Practice questions
+**Q1 (Easy).** What does SQL stand for?
+- A) Simple Query Language  B) Structured Query Language  C) Sequential Query Logic  D) Standard Question Language
 - **Answer: B.**
 
-**Q4 (Medium).** Which removes the table's structure as well as its data?
-- A) DELETE  B) TRUNCATE  C) UPDATE  D) DROP
-- **Answer: D.**
+**Q2 (Easy).** Which command changes data already stored in a table?
+- A) ALTER  B) UPDATE  C) MODIFY  D) CHANGE
+- **Answer: B.** ALTER changes the structure.
 
-**Q5 (Medium).** A column linking `student` to `course.id` is a:
-- A) primary key of student  B) index only  C) foreign key  D) default
+**Q3 (Easy).** Which key uniquely identifies each row and cannot be NULL?
+- A) Foreign key  B) Primary key  C) Unique key  D) Alternate key
+- **Answer: B.**
+
+**Q4 (Medium).** CREATE, ALTER and DROP belong to:
+- A) DML  B) DCL  C) DDL  D) TCL
 - **Answer: C.**
 
-**Q6 (Hard).** Table (roll, dept_id, dept_name), where dept_name depends on dept_id, breaks:
-- A) 1NF  B) 3NF  C) ACID  D) DCL
+**Q5 (Medium).** A table has 5 columns and 40 rows. What is its degree?
+- A) 5  B) 40  C) 45  D) 200
+- **Answer: A.** Degree counts columns; cardinality (40) counts rows.
+
+**Q6 (Medium).** Which rule makes sure every foreign key value exists in the parent table?
+- A) Entity integrity  B) Referential integrity  C) Normalisation  D) Domain integrity
 - **Answer: B.**
+
+**Q7 (Medium).** Which MySQL storage engine supports foreign keys?
+- A) MyISAM  B) MEMORY  C) InnoDB  D) CSV
+- **Answer: C.**
+
+**Q8 (Medium).** Which command removes all rows but keeps the table structure?
+- A) DROP  B) TRUNCATE  C) REVOKE  D) ROLLBACK
+- **Answer: B.**
+
+**Q9 (Hard).** Which pair belongs to DCL?
+- A) COMMIT, ROLLBACK  B) GRANT, REVOKE  C) INSERT, DELETE  D) CREATE, DROP
+- **Answer: B.**
+
+**Q10 (Hard).** MySQL was named after:
+- A) A Swedish city  B) A founder's daughter  C) The word "my" in "my database"  D) An Oracle product
+- **Answer: B.** Michael Widenius named it after his daughter My.
 
 ## Sources
-- DGT COPA CTS 3.0, pages 28-29: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- MySQL Reference Manual, SQL statements: https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html$n$),
-    ('mysql', 'queries', 'SELECT and joins: exam notes', $n$## Concept explanation
-**SQL** is the language for working with relational databases. **MySQL** is a popular open-source database server. A **SELECT** query asks a question about data in tables.
+- MySQL 8.0 Reference Manual: https://dev.mysql.com/doc/refman/8.0/en/
+- InnoDB and foreign keys: https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html
+- DGT COPA CTS 3.0 (database module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('mysql', 'queries', 'SELECT and joins: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test queries and database software. Expect **SELECT clauses** (WHERE, ORDER BY, GROUP BY, HAVING), **aggregate functions**, **LIKE patterns** and **joins**. The papers also asked **MS Access forms** (single item, split form), the **label** control, and **which software is a DBMS (Oracle)**.
+
+## 1. Understand the topic
+A **query** asks the database a question. In SQL every query starts with `SELECT`. The clauses always come in this order:
 
 ```
- Written order:  SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
- Logical order:  FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
+SELECT   columns          ← what to show
+FROM     table            ← where from
+WHERE    condition        ← filter rows (before grouping)
+GROUP BY column           ← make groups
+HAVING   condition        ← filter groups (after grouping)
+ORDER BY column ASC/DESC  ← sort
+LIMIT    n;               ← only the first n rows (MySQL)
 ```
 
-## Important definitions
-- **Table**: rows (records) and columns (fields).
-- **Join**: combines rows from tables using related columns.
-- **Subquery**: a query inside another query.
-- **Aggregate function**: one result from many rows.
-- **NULL**: missing or unknown value.
+All examples below use this table:
 
-## Important facts for the exam
-| Clause | Purpose |
+| id | name | city | marks |
+| --- | --- | --- | --- |
+| 1 | Asha | Indore | 82 |
+| 2 | Ravi | Bhopal | 75 |
+| 3 | Meena | Indore | 91 |
+| 4 | Imran | Gwalior | NULL |
+
+## 2. SELECT and WHERE
+```
+SELECT * FROM students;                       -- all columns, all rows
+SELECT name, marks FROM students;             -- two columns
+SELECT DISTINCT city FROM students;           -- Indore, Bhopal, Gwalior (no repeats)
+SELECT name FROM students WHERE marks > 80;   -- Asha, Meena
+SELECT name AS student FROM students;         -- AS renames a column in the result
+```
+
+| Operator | Example | Meaning |
+| --- | --- | --- |
+| `=`, `<>` or `!=` | `city = 'Indore'` | Equal, not equal |
+| `>`, `<`, `>=`, `<=` | `marks >= 75` | Comparison |
+| `AND`, `OR`, `NOT` | `city = 'Indore' AND marks > 85` | Combine conditions (Meena) |
+| **`BETWEEN`** | `marks BETWEEN 75 AND 85` | **Includes both ends** (Asha, Ravi) |
+| **`IN`** | `city IN ('Bhopal', 'Gwalior')` | Any value in the list |
+| **`LIKE`** | `name LIKE 'M%'` | Pattern match (Meena) |
+| **`IS NULL`** | `marks IS NULL` | Imran; `= NULL` never works |
+
+**LIKE wildcards**
+| Pattern | Matches |
 | --- | --- |
-| WHERE | Filters rows |
-| GROUP BY | Groups rows |
-| HAVING | Filters groups |
-| ORDER BY | Sorts (ASC default, DESC) |
-| LIMIT | Restricts number of rows |
-| DISTINCT | Removes duplicate results |
+| `%` | Any number of characters (zero or more) |
+| `_` | Exactly **one** character |
+| `'A%'` | Starts with A |
+| `'%a'` | Ends with a |
+| `'%ee%'` | Contains ee |
+| `'_a%'` | Second letter is a (Ravi) |
 
-- Aggregates: `COUNT`, `SUM`, `AVG`, `MAX`, `MIN`.
-- `LIKE`: `%` any number of characters, `_` exactly one.
-- MySQL's default port is **3306**.
+## 3. Sorting and limiting
+```
+SELECT name, marks FROM students ORDER BY marks DESC;   -- highest first
+SELECT name FROM students ORDER BY city, name;          -- by city, then name
+SELECT name FROM students ORDER BY marks DESC LIMIT 1;  -- the topper
+```
 
-## Comparisons and differences
+- **ASC** (ascending) is the **default**.
+
+## 4. Aggregate functions
+| Function | Result on the table |
+| --- | --- |
+| `COUNT(*)` | 4 (counts every row) |
+| `COUNT(marks)` | **3** (NULL is not counted) |
+| `SUM(marks)` | 248 |
+| `AVG(marks)` | 82.67 (248 ÷ 3; NULL is ignored) |
+| `MAX(marks)` | 91 |
+| `MIN(marks)` | 75 |
+
+## 5. GROUP BY and HAVING
+```
+SELECT city, COUNT(*) FROM students GROUP BY city;
+-- Indore 2, Bhopal 1, Gwalior 1
+
+SELECT city, AVG(marks) FROM students GROUP BY city HAVING AVG(marks) > 80;
+-- Indore 86.5
+```
+
+- **WHERE** filters **rows** before grouping and **cannot** use aggregate functions.
+- **HAVING** filters **groups** after grouping and **can** use them.
+
+## 6. Joins
+Two tables are joined on a matching column, usually a foreign key.
+
 | Join | Returns |
 | --- | --- |
-| INNER JOIN | Only matching rows |
-| LEFT JOIN | All left rows, matches from right |
-| RIGHT JOIN | All right rows, matches from left |
-| CROSS JOIN | Every combination |
+| **INNER JOIN** | Only rows that match in **both** tables |
+| **LEFT JOIN** | **All rows of the left** table, plus matches (NULL where none) |
+| **RIGHT JOIN** | All rows of the right table, plus matches |
+| **CROSS JOIN** | Every row with every row (**Cartesian product**: 3 rows × 4 rows = 12) |
+| Self join | A table joined to itself |
 
-MySQL has no `FULL OUTER JOIN`; it is commonly written as a LEFT and RIGHT join combined with `UNION`.
-
-## Practical example
 ```
-SELECT city, COUNT(*) AS students
-FROM student
-WHERE marks >= 33
-GROUP BY city
-HAVING COUNT(*) > 5
-ORDER BY students DESC;
+SELECT s.name, c.teacher
+FROM students s INNER JOIN classes c ON s.class_id = c.id;
 ```
-This lists cities with more than five passing students, largest first.
 
-## Important exam points
-- Test for NULL with `IS NULL`, never `= NULL`.
-- `COUNT(*)` counts rows; `COUNT(column)` skips NULLs.
-- `BETWEEN 10 AND 20` includes 10 and 20.
-- `IN (1,3,5)` matches any value in the list.
-- Text values go in quotes.
+- MySQL has **no FULL OUTER JOIN**; it is made by joining a LEFT and a RIGHT join with `UNION`.
+- **UNION** joins the results of two SELECTs and removes repeats; **UNION ALL** keeps them.
+- A **subquery** is a SELECT inside another: `WHERE marks > (SELECT AVG(marks) FROM students)` gives Meena.
 
-## Commonly confused
-- **WHERE vs HAVING**: before grouping versus after.
-- **UNION vs UNION ALL**: removes duplicates versus keeps them.
-- **DISTINCT vs GROUP BY**: unique values versus groups for calculation.
+## 7. Useful functions
+| Function | Result |
+| --- | --- |
+| `UPPER('abc')`, `LOWER('ABC')` | ABC, abc |
+| `LENGTH('Asha')` | 4 |
+| `CONCAT('MP', '-', 'ITI')` | MP-ITI |
+| `SUBSTRING('COMPUTER', 1, 3)` | COM |
+| `ROUND(82.666, 1)` | 82.7 |
+| `NOW()`, `CURDATE()` | Current date and time, current date |
 
-## Quick revision
-1. SELECT reads data.
-2. WHERE filters rows; HAVING filters groups.
-3. `%` and `_` are LIKE wildcards.
-4. INNER JOIN keeps matches only.
-5. NULL needs IS NULL.
-6. ORDER BY is ascending by default.
-7. Port 3306.
+## 8. MS Access basics
+**MS Access** is Microsoft's desktop DBMS (file type **.accdb**; older **.mdb**). **Oracle**, **MySQL** and **Access** are all DBMS software; Excel is not.
 
-## Asked in past papers
-- **MS Access** is a desktop database. A **single item form** shows one record, a **multiple items form** shows many, and a **split form** shows both views.
-- In an Access form, a **label** shows fixed text and a **text box** holds data.
-- A **macro** is a set of actions saved under one name.
+| Access object | Job |
+| --- | --- |
+| **Table** | Stores the data |
+| **Query** | Finds and filters data |
+| **Form** | Screen for entering and viewing data |
+| **Report** | Formatted output for printing |
+| Macro / Module | Automates tasks / VBA code |
 
-## Practice questions
-**Q1 (Easy).** Which clause filters groups?
-- A) WHERE  B) ORDER BY  C) HAVING  D) LIMIT
-- **Answer: C.**
+| Form type | Shows |
+| --- | --- |
+| **Single item form** | **One record at a time** |
+| **Multiple items form** | Many records, like a list |
+| **Split form** | A **datasheet and a single record together**, kept on the same record |
+| Datasheet form | Rows and columns like a table |
 
-**Q2 (Medium).** `name LIKE '_a%'` matches names where:
-- A) the second letter is a  B) the first letter is a  C) the last letter is a  D) there is no a
-- **Answer: A.**
+| Control | Job |
+| --- | --- |
+| **Label** | **Fixed text** that describes another control |
+| **Text box** | Shows or takes data from a field |
+| Combo box / list box | Choose from a list |
+| Command button | Runs an action |
 
-**Q3 (Medium).** A column has 5, NULL, 7. `COUNT(column)` returns:
-- A) 3  B) 12  C) 0  D) 2
-- **Answer: D.**
+- Access views: **Datasheet view** (enter data) and **Design view** (change structure).
+- The **Primary Key** button in Design view sets the key; AutoNumber numbers new records.
 
-**Q4 (Medium).** To show every student, even those with no fee record, use:
-- A) INNER JOIN  B) student LEFT JOIN fee  C) CROSS JOIN  D) student RIGHT JOIN fee
+## 9. Asked in past papers
+- In Access, a **single item form** shows one record at a time.
+- A **split form** shows a datasheet and a single record together.
+- A **label** shows fixed text that tells the user what a box is for.
+- **Oracle** is a database management system.
+
+## 10. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **WHERE vs HAVING** | Rows, before grouping, no aggregates vs groups, after grouping |
+| **% vs _** | Any number of characters vs exactly one |
+| **COUNT(*) vs COUNT(column)** | Every row vs only non-NULL values |
+| **INNER vs LEFT JOIN** | Matches only vs all left rows too |
+| **UNION vs UNION ALL** | Removes repeats vs keeps them |
+| **ORDER BY vs GROUP BY** | Sorts vs makes groups |
+| **Single item vs split form** | One record vs datasheet plus one record |
+| **Label vs text box** | Fixed text vs data from a field |
+
+> **Trap:** `BETWEEN 75 AND 85` **includes** 75 and 85. And `marks = NULL` returns nothing: always write `IS NULL`.
+
+## 11. Memory aids
+- **"Some Friends Will Go Home On Lunch"**: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.
+- **"Percent = plenty, underscore = one."**
+- **"WHERE for rows, HAVING for heaps (groups)."**
+- **"Left join leaves nobody on the left behind."**
+- Access objects: **"TQFR"**: Tables, Queries, Forms, Reports.
+
+## 12. One-minute revision
+1. Order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.
+2. DISTINCT removes repeats; AS renames.
+3. BETWEEN includes both ends; IN takes a list.
+4. LIKE: % any, _ one character.
+5. IS NULL, never = NULL.
+6. ORDER BY is ASC by default; DESC for highest first.
+7. COUNT(*) counts all rows; other aggregates skip NULL.
+8. WHERE before grouping; HAVING after.
+9. INNER = matches only; LEFT = all left rows; CROSS = every pair.
+10. Access: single item form = one record; split form = both; label = fixed text.
+
+## 13. Practice questions
+**Q1 (Easy).** Which keyword sorts the result of a query?
+- A) SORT BY  B) ORDER BY  C) GROUP BY  D) ARRANGE
 - **Answer: B.**
 
-**Q5 (Easy).** To sort marks from highest to lowest:
-- A) ORDER BY marks  B) GROUP BY marks  C) ORDER BY marks DESC  D) SORT marks
+**Q2 (Easy).** Which of these is a database management system?
+- A) Photoshop  B) Oracle  C) Chrome  D) Notepad
+- **Answer: B.**
+
+**Q3 (Easy).** Which keyword removes repeated values from a result?
+- A) UNIQUE  B) DISTINCT  C) DIFFERENT  D) SINGLE
+- **Answer: B.**
+
+**Q4 (Medium).** `name LIKE '_a%'` matches names whose:
+- A) First letter is a  B) Second letter is a  C) Last letter is a  D) Only letter is a
+- **Answer: B.**
+
+**Q5 (Medium).** A column has the values 10, 20, NULL and 30. What does `COUNT(column)` return?
+- A) 4  B) 3  C) 60  D) NULL
+- **Answer: B.** NULL is not counted.
+
+**Q6 (Medium).** Which clause filters groups made by GROUP BY?
+- A) WHERE  B) HAVING  C) ORDER BY  D) LIMIT
+- **Answer: B.**
+
+**Q7 (Medium).** Which join returns all rows of the left table even when there is no match?
+- A) INNER JOIN  B) LEFT JOIN  C) CROSS JOIN  D) SELF JOIN
+- **Answer: B.**
+
+**Q8 (Medium).** In MS Access, which form shows one record at a time?
+- A) Split form  B) Multiple items form  C) Single item form  D) Datasheet
 - **Answer: C.**
 
-**Q6 (Hard).** `SELECT name FROM s WHERE marks = (SELECT MAX(marks) FROM s);` returns:
-- A) the names with the highest marks  B) only the highest mark  C) all names  D) an error always
+**Q9 (Hard).** Which Access form shows a datasheet and a single record together?
+- A) Split form  B) Pivot form  C) Navigation form  D) Modal form
 - **Answer: A.**
 
+**Q10 (Hard).** A table with 3 rows is cross joined with a table of 5 rows. How many rows result?
+- A) 8  B) 5  C) 15  D) 3
+- **Answer: C.** A cross join pairs every row with every row: 3 × 5.
+
 ## Sources
-- DGT COPA CTS 3.0, pages 28-29: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- MySQL Reference Manual, SELECT: https://dev.mysql.com/doc/refman/8.4/en/select.html$n$),
+- MySQL SELECT statement: https://dev.mysql.com/doc/refman/8.0/en/select.html
+- Microsoft Access forms: https://support.microsoft.com/office/create-a-form-in-access-5d550a3d-92e1-4f38-9772-7e7e21e80c6b
+- DGT COPA CTS 3.0 (database module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('networking', 'devices', 'Network devices and cabling: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from network devices and cabling. Most asked: **which device does a job** (hub, switch, router, gateway, repeater, bridge, brouter), **the OSI layer of each device**, **connectors** (RJ-45, RJ-11, BNC, LC/SC/ST), **cable types** and their limits, **Wi-Fi and Ethernet standards**, and **peer-to-peer vs client–server**.
 
 ## 1. Understand the topic
@@ -5588,117 +6339,214 @@ A PC shows the wrong date after every power cut. The CMOS battery is weak. Repla
 ## Sources
 - DGT COPA CTS 3.0, pages 14-15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Units use the binary convention common in exams (1 KB = 1024 bytes).$n$),
-    ('os-hardware', 'linux', 'Linux: exam notes', $n$## Concept explanation
-**Linux** is a free, open-source, Unix-like operating system kernel, first released by **Linus Torvalds in 1991**. A **distribution** packages the kernel with tools, for example Ubuntu, Debian and Fedora. You work through a desktop or a **shell** such as bash.
+    ('os-hardware', 'linux', 'Linux: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** are on Linux. The papers asked **folder jobs** (`/etc` settings, `/var` logs, `/usr/include` C headers), **wildcards** (`[a-c]`), **Linus Torvalds and Finland**, **Red Hat**, **open source** and **interprocess communication**. Commands and file permissions are the other favourites.
+
+## 1. Understand the topic
+**Linux** is a free, **open-source**, Unix-like operating system.
+
+- **Linus Torvalds** released the first Linux **kernel** in **1991** while a student at the **University of Helsinki, Finland**.
+- It is released under the **GNU General Public License (GPL)**, so anyone may read, change and share the source code. Most tools come from Richard Stallman's **GNU** project.
+- The mascot is a penguin named **Tux**.
+- A **distribution (distro)** packages the kernel with tools and a desktop: **Ubuntu**, Debian, Fedora, Linux Mint, Kali, CentOS, **Red Hat Enterprise Linux (RHEL)**.
+- **Red Hat** sells enterprise Linux with paid support and became part of **IBM in 2019**.
+- **Android** is built on the Linux kernel.
 
 ```
- /                 root of the file system
- ├── home          users' folders
- ├── etc           configuration files
- ├── bin           essential programs
- ├── var           logs and changing data
- ├── tmp           temporary files
- └── root          home of the administrator
+ User → Shell (bash) → Kernel → Hardware
 ```
 
-## Important definitions
-- **Open source**: source code may be read, changed and shared under its licence.
-- **Root**: the administrator account. `sudo` runs one command with higher rights.
-- **Process**: a running program, identified by a **PID**.
-- **Permissions**: read (r = 4), write (w = 2), execute (x = 1) for **owner, group, others**.
+- **Kernel**: the core that controls the CPU, memory and devices.
+- **Shell**: the command interpreter; **bash** is the usual one. The prompt ends with **`$`** for a normal user and **`#`** for root.
+- **Root** is the administrator (superuser). **`sudo`** runs one command with root rights.
 
-## Important facts for the exam
-| Command | Purpose |
+## 2. The folder tree
+Linux has **one tree starting at `/`** (root); there are no drive letters.
+
+| Folder | Holds |
 | --- | --- |
-| `ls -la` | List all files in detail |
-| `pwd` | Current folder |
-| `cd`, `mkdir`, `rmdir` | Change, create, remove folder |
-| `cp`, `mv`, `rm` | Copy, move or rename, delete |
-| `cat`, `less`, `head`, `tail` | View files |
-| `grep` | Search text |
-| `find` | Search for files |
-| `chmod`, `chown` | Change permissions, owner |
-| `ps`, `top`, `kill` | Processes |
-| `passwd` | Change password |
-| `man` | Manual page |
-| `sudo apt install` | Install software (Debian, Ubuntu) |
+| `/` | The top of the whole tree |
+| `/bin` | Essential commands (`ls`, `cp`) |
+| `/sbin` | System commands for the administrator |
+| **`/etc`** | **Configuration (settings) files** (`/etc/passwd` lists users) |
+| `/home` | Users' own folders (`/home/asha`) |
+| `/root` | The **root user's** home folder |
+| **`/var`** | **Changing data: logs** (`/var/log`), mail and print queues |
+| `/tmp` | Temporary files |
+| `/usr` | Installed programs and libraries |
+| **`/usr/include`** | **Header files for C programs** (`stdio.h`) |
+| `/dev` | Device files (`/dev/sda` is the first disk) |
+| `/boot` | Kernel and boot loader (GRUB) files |
+| `/proc` | Live information about processes and the kernel |
+| `/mnt`, `/media` | Mounted drives, USB sticks |
+| `/lib` | Shared libraries |
 
-## Comparisons and differences
+- `.` = current folder, `..` = parent folder, `~` = your home folder.
+- **Absolute path** starts from `/` (`/home/asha/a.txt`); a **relative path** starts from where you are.
+- Hidden files start with a **dot** (`.bashrc`).
+
+## 3. Commands to know
+| Command | Job |
+| --- | --- |
+| `pwd` | Print the current folder |
+| `ls`, `ls -l`, `ls -a` | List files; long details; include hidden files |
+| `cd folder`, `cd ..`, `cd` | Change folder; go up; go home |
+| `mkdir`, `rmdir` | Make / remove an empty folder |
+| `touch a.txt` | Create an empty file (or update its time) |
+| `cp`, `mv`, `rm` | Copy; move **or rename**; delete |
+| `rm -r folder` | Delete a folder with its contents (no Recycle Bin) |
+| `cat`, `more`, `less` | Show a file |
+| `head`, `tail` | First / last 10 lines |
+| `grep word file` | Search for text inside files |
+| `find / -name a.txt` | Search for files by name |
+| `wc` | Count lines, words, characters |
+| `sort`, `uniq` | Sort lines; remove repeated lines |
+| `chmod`, `chown` | Change permissions; change owner |
+| `ps`, `top`, `kill PID` | List processes; live view; stop a process |
+| `df`, `du` | Free disk space; space used by files |
+| `whoami`, `who` | Your user name; who is logged in |
+| `passwd` | Change your password |
+| `man ls` | Manual (help) page for ls |
+| `clear`, `history`, `echo` | Clear screen; past commands; print text |
+| `tar`, `gzip` | Archive; compress |
+| `sudo apt install pkg` | Install software (Debian, Ubuntu); `yum`/`dnf` on Red Hat |
+
+## 4. Wildcards, redirection and pipes
+| Symbol | Meaning | Example |
+| --- | --- | --- |
+| `*` | Any text (zero or more characters) | `*.txt` |
+| `?` | Exactly one character | `file?.txt` matches file1.txt |
+| **`[a-c]`** | **Any one of a, b or c** | `[a-c]*` files starting with a, b or c |
+| `>` | Send output to a file, **overwriting** it | `ls > list.txt` |
+| `>>` | **Append** output to a file | `date >> log.txt` |
+| `<` | Take input from a file | `sort < names.txt` |
+| `\|` (pipe) | Send one command's output into another | `ls \| wc -l` counts files |
+| `&` | Run in the background | `firefox &` |
+
+## 5. File permissions
+```
+ -rwxr-xr--
+ │└┬┘└┬┘└┬┘
+ │ │  │  └─ others: r--  = 4
+ │ │  └──── group:  r-x  = 4+1 = 5
+ │ └─────── owner:  rwx  = 4+2+1 = 7
+ └───────── type: - file, d directory, l link
+```
+
+| Letter | Right | Number |
+| --- | --- | --- |
+| r | Read | 4 |
+| w | Write | 2 |
+| x | Execute | 1 |
+
+- `chmod 754 file` gives the permissions above. `chmod 777` gives everyone everything; `chmod 644` is usual for files (rw-r--r--).
+- `chmod u+x script.sh` adds execute for the owner (u = user/owner, g = group, o = others, a = all).
+
+## 6. Processes and interprocess communication
+- A **process** is a running program, identified by a **PID**. The first process is **init** (now **systemd**), PID 1.
+- **Interprocess communication (IPC)** lets running processes share data and work together. Methods: **pipes**, **message queues**, **semaphores**, **shared memory**, sockets and signals.
+- `kill -9 PID` forces a process to stop.
+- A **daemon** is a background service (names often end in d: `sshd`, `httpd`).
+- **Swap** is disk space used as extra memory.
+
+## 7. Linux vs Windows
 | Linux | Windows |
 | --- | --- |
-| Open source | Proprietary |
+| Open source, free | Proprietary, paid licence |
+| One tree from `/` | Drive letters (C:, D:) |
 | Paths use `/` | Paths use `\` |
-| File names are case-sensitive | Usually not case-sensitive |
-| One tree from `/` | Drive letters such as C: |
+| File names are **case sensitive** (A.txt and a.txt differ) | Not case sensitive |
+| File systems ext4, XFS | NTFS, FAT32 |
+| Administrator = root | Administrator account |
 
-## Practical example
-Reading `-rwxr-xr--`:
-```
- -     rwx      r-x      r--
- file  owner    group    others
-       4+2+1=7  4+1=5    4
-```
-This is `chmod 754 file`.
+## 8. Asked in past papers
+- **`/etc`** holds configuration files; **`/var`** holds logs and other changing files; **`/usr/include`** holds C header files.
+- **`[a-c]`** matches any one of a, b or c.
+- Linus Torvalds released Linux in 1991 at a university in **Finland**.
+- **Red Hat** sells enterprise Linux with paid support.
+- **Linux** has source code anyone may read and change (open source, GPL).
+- **Interprocess communication** lets processes share data.
 
-## Important exam points
-- Hidden files start with a dot, for example `.bashrc`.
-- `.` is the current folder, `..` the parent, `~` your home.
-- `rm -r` removes a folder and its contents. There is no Recycle Bin on the command line.
-- `>` overwrites, `>>` appends, `|` pipes.
-- `d` at the start of a permission string means directory.
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **`/` vs `/root`** | Top of the tree vs the root user's home |
+| **`/etc` vs `/var`** | Settings vs logs and changing data |
+| **`/bin` vs `/usr/bin`** | Essential commands vs other installed programs |
+| **`>` vs `>>`** | Overwrite vs append |
+| **`*` vs `?`** | Any text vs one character |
+| **`chmod` vs `chown`** | Permissions vs owner |
+| **`cp` vs `mv`** | Copy (original stays) vs move or rename |
+| **`$` vs `#` prompt** | Normal user vs root |
+| **Kernel vs shell** | Controls hardware vs reads your commands |
+| **`grep` vs `find`** | Text inside files vs file names |
 
-## Commonly confused
-- **`/` vs `/root`**: top of the tree versus the administrator's home.
-- **`cd` alone**: goes to your home folder.
-- **`mv`**: also renames.
-- **`chmod` vs `chown`**: permissions versus owner.
-- **Kernel vs shell**: controls hardware versus reads your commands.
+> **Trap:** `/root` is **not** the top of the file system. The top is `/`; `/root` is only the administrator's home folder.
 
-## Quick revision
-1. Linus Torvalds, 1991.
-2. `/` is the root directory.
-3. r = 4, w = 2, x = 1.
-4. Names are case-sensitive.
-5. `man` for help, `grep` to search text.
-6. `ps` and `top` show processes.
-7. `sudo` gives higher rights for a command.
+## 10. Memory aids
+- **"Etc = Every setting"**, **"Var = Varies (logs)"**, **"Tmp = temporary"**.
+- **"Read 4, Write 2, eXecute 1"**: add them; 7 = everything.
+- **"Linus from Finland, 1991, Tux the penguin."**
+- **"One arrow > overwrites, two arrows >> add on."**
+- **"mv moves and renames; there is no rename command needed."**
 
-## Asked in past papers
-- **Folders**: `/etc` settings, `/bin` commands, `/home` users' files, `/root` root user's folder, `/tmp` temporary files.
-- `/var` holds changing files such as logs. `/usr/include` holds header files for C programs.
-- **Wildcards**: `*` any text, `?` one character, `[a-c]` any one of a, b or c.
-- Linus Torvalds released Linux in 1991 while at the University of Helsinki, Finland.
-- **Red Hat** sells an enterprise Linux with paid support.
+## 11. One-minute revision
+1. Linux: Linus Torvalds, 1991, Helsinki (Finland); GPL; open source.
+2. Distros: Ubuntu, Debian, Fedora, Red Hat (IBM, paid support).
+3. Kernel controls hardware; bash is the shell; root is the superuser.
+4. `/etc` settings, `/var` logs, `/home` users, `/tmp` temporary, `/usr/include` C headers.
+5. pwd, ls, cd, mkdir, cp, mv, rm, cat, grep, find.
+6. `*` any text, `?` one character, `[a-c]` one of a, b, c.
+7. `>` overwrite, `>>` append, pipe sends output on.
+8. r = 4, w = 2, x = 1; 754 = rwxr-xr--.
+9. IPC: pipes, message queues, semaphores, shared memory.
+10. Case sensitive names; paths use /.
 
-## Practice questions
-**Q1 (Easy).** Which command prints the current folder?
-- A) cd  B) pwd  C) ls  D) man
+## 12. Practice questions
+**Q1 (Easy).** Who released the first Linux kernel?
+- A) Bill Gates  B) Linus Torvalds  C) Dennis Ritchie  D) Richard Stallman
 - **Answer: B.**
 
-**Q2 (Medium).** `chmod 640 notes.txt` gives the group:
-- A) read and write  B) no access  C) read only  D) execute only
-- **Answer: C.** The middle digit 4 is read.
-
-**Q3 (Medium).** Which shows lines containing "error" in log.txt?
-- A) `grep error log.txt`  B) `find error log.txt`  C) `cat -error log.txt`  D) `ps error log.txt`
-- **Answer: A.**
-
-**Q4 (Medium).** `Data.txt` and `data.txt` in one Linux folder are:
-- A) the same file  B) not allowed  C) both hidden  D) two different files
-- **Answer: D.**
-
-**Q5 (Easy).** To read the built-in help for the `ls` command, type:
-- A) ls man  B) man ls  C) help-ls  D) cat ls
-- **Answer: B.**
-
-**Q6 (Hard).** The numeric form of `rwxr-x---` is:
-- A) 754  B) 640  C) 750  D) 705
+**Q2 (Easy).** Which command shows the current folder?
+- A) cd  B) ls  C) pwd  D) dir
 - **Answer: C.**
 
+**Q3 (Easy).** Which Linux folder holds the system's configuration files?
+- A) /bin  B) /etc  C) /tmp  D) /home
+- **Answer: B.**
+
+**Q4 (Medium).** What does the /var folder mainly hold?
+- A) User documents  B) Logs and other changing files  C) Boot files  D) C header files
+- **Answer: B.**
+
+**Q5 (Medium).** In a file name pattern, what does `[a-c]` match?
+- A) The text "a-c"  B) Any one of a, b or c  C) Any three letters  D) Anything except a to c
+- **Answer: B.**
+
+**Q6 (Medium).** What number gives the permissions rwxr-xr-x?
+- A) 777  B) 755  C) 644  D) 700
+- **Answer: B.** rwx = 7, r-x = 5, r-x = 5.
+
+**Q7 (Medium).** Which symbol adds output to the end of a file without erasing it?
+- A) >  B) >>  C) <  D) &
+- **Answer: B.**
+
+**Q8 (Medium).** Where are the header files for C programs kept?
+- A) /etc/include  B) /usr/include  C) /var/include  D) /bin/include
+- **Answer: B.**
+
+**Q9 (Hard).** Linus Torvalds was studying in which country when he released Linux?
+- A) USA  B) Sweden  C) Finland  D) Germany
+- **Answer: C.** At the University of Helsinki.
+
+**Q10 (Hard).** Which feature lets running processes share data and work together?
+- A) Paging  B) Interprocess communication  C) Spooling  D) Defragmentation
+- **Answer: B.** It uses pipes, message queues, semaphores and shared memory.
+
 ## Sources
-- DGT COPA CTS 3.0, page 15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Linux manual pages: https://man7.org/linux/man-pages/
-- Filesystem Hierarchy Standard: https://refspecs.linuxfoundation.org/fhs.shtml$n$),
+- The Linux Kernel documentation: https://www.kernel.org/doc/html/latest/
+- Filesystem Hierarchy Standard 3.0: https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
+- DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('os-hardware', 'powershell', 'PowerShell: exam notes', $n$## Concept explanation
 **PowerShell** is Microsoft's command line shell and scripting language. Unlike Command Prompt, which passes plain text, PowerShell passes **objects** with properties from one command to the next.
 
@@ -6583,98 +7431,185 @@ Find the rule from most of the terms; the one that breaks it is the answer.
 - MPESB 2026 rulebook: the general section includes reasoning ("logical knowledge") at Class 10 level.
 - Facts asked in the MPESB COPA papers of 2022 and 2024.
 - Worked rules in this note were checked by hand on every term.$n$),
-    ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$## Concept explanation
-Advanced spreadsheet tools **look up**, **summarise**, **check** and **test** data without retyping it.
+    ('spreadsheets', 'advanced', 'Advanced spreadsheet tools: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test Excel's tools beyond formulas. The papers asked **which chart fits** (pie, column, scatter), **Goal Seek and What-If Analysis**, **refreshing a PivotTable**, **Data Validation**, **Conditional Formatting** and **Freeze Panes**. Learn which **tab** each tool sits on.
 
-```
- Raw list → Sort / Filter → PivotTable → Chart
-```
+## 1. Understand the topic
+Formulas calculate; the **advanced tools** help you **see, check, summarise and protect** data. Most questions are "which tool does this job?", so learn the job and the tab together.
 
-## Important definitions
-- **PivotTable**: summarises a large list by dragging fields.
-- **Data validation**: rules limiting what may be typed in a cell.
-- **Conditional formatting**: formatting applied when a condition is true.
-- **Named range**: a name for cells, for example `Marks`.
-- **Macro**: recorded actions written in **VBA**.
-
-## Important facts for the exam
-| Lookup | Use |
+| Tab | Tools |
 | --- | --- |
-| VLOOKUP | Searches the first column, returns a value to the right |
-| HLOOKUP | Searches the first row |
-| INDEX + MATCH | Looks in any direction |
-| XLOOKUP | Newer lookup in Microsoft 365 and Excel 2021 |
+| **Home** | **Conditional Formatting**, Format as Table, Sort & Filter, Find & Select |
+| **Insert** | **Charts**, **PivotTable**, Sparklines, Table, Slicer |
+| **Data** | **Sort, Filter, Advanced filter**, **Data Validation**, **Remove Duplicates**, **Text to Columns**, Flash Fill, **What-If Analysis**, **Subtotal**, Group, **Consolidate**, Get Data (Power Query) |
+| **Review** | Spelling, Comments, **Protect Sheet**, Protect Workbook |
+| **View** | **Freeze Panes**, Split, Zoom, Page Break Preview, **Macros** |
+| **Formulas** | Name Manager, Trace Precedents, Show Formulas |
+| **Page Layout** | Print Area, **Print Titles**, Orientation, Margins |
 
-- `=VLOOKUP(value, table, column_number, FALSE)` gives an **exact** match.
-- PivotTable areas: **Rows, Columns, Values, Filters**.
-- **What-If Analysis**: Goal Seek, Scenario Manager, Data Table.
+## 2. Charts
+Select the data, then **Insert → Charts**, or press **F11** (chart on a new sheet) or **Alt + F1** (chart on the same sheet).
 
-## Comparisons and differences
-| Sort | Filter |
+| Chart | Best for |
 | --- | --- |
-| Rearranges rows | Hides rows that do not match |
+| **Column** | Comparing separate items with **upright (vertical) bars** |
+| **Bar** | The same with **horizontal** bars; good for long names |
+| **Line** | **Change over time** (trends) |
+| **Pie** | **Share of each part in a whole** (one data series, slices of 100%) |
+| Doughnut | Like pie, but can show more than one series |
+| **Scatter (XY)** | **Relation between two sets of numbers** plotted as points |
+| Area | Size of change over time |
+| Histogram | How values are spread across ranges |
+| Combo | Two chart types together (column + line) |
 
-| Goal Seek | Scenario Manager |
+**Parts of a chart:** chart title, **axes** (X = horizontal category axis, Y = vertical value axis), **legend** (explains colours), **data labels**, gridlines, plot area, data series.
+
+- A **sparkline** is a tiny chart inside **one cell** (line, column, win/loss).
+- A chart updates by itself when its data changes.
+
+## 3. PivotTable
+A **PivotTable** **summarises large data** quickly: totals, counts and averages by group, without formulas. **Insert → PivotTable**.
+
+| Area | Put here |
 | --- | --- |
-| Finds one input for a target result | Compares saved sets of inputs |
+| **Rows** | Items listed down the side (e.g. City) |
+| **Columns** | Items across the top (e.g. Year) |
+| **Values** | Numbers to summarise (Sum of Sales, Count of ID) |
+| **Filters** | A field that filters the whole report |
 
-## Practical example
-Item codes are in `A2:A50` and prices in `B2:B50`. To find the price of the code typed in `E1`:
-```
-=VLOOKUP(E1, $A$2:$B$50, 2, FALSE)
-```
+- A PivotTable **does not update by itself**. When the source data changes, **Refresh** it (right-click → Refresh, or PivotTable Analyze → Refresh; **Alt + F5**).
+- A **PivotChart** is a chart made from a PivotTable. A **slicer** is a set of buttons that filters it.
 
-## Important exam points
-- Refresh a PivotTable after the source data changes.
-- **Freeze Panes** keeps headings visible while scrolling.
-- **Protect Sheet** stops changes to locked cells.
-- `TODAY()` gives the date; `NOW()` gives date and time.
-- `IFERROR(x, "Not found")` replaces an error with your text.
-- **Sparklines** are tiny charts inside a cell.
+## 4. What-If Analysis
+**Data → What-If Analysis** has three tools:
 
-## Commonly confused
-- **VLOOKUP's last argument**: FALSE means exact; TRUE or blank means approximate and needs sorted data.
-- **PivotTable vs PivotChart**: summary table versus its chart.
-- **Data validation vs conditional formatting**: controls entry versus changes appearance.
-- **Linking sheets**: `=Sheet2!A1` reads a cell from another sheet.
+| Tool | Job |
+| --- | --- |
+| **Goal Seek** | Finds the **one input value** needed to reach a **wanted result** |
+| **Data Table** | Shows results for **many input values** at once (one or two variables) |
+| **Scenario Manager** | Saves and switches between **sets of inputs** (best, worst, likely) |
 
-## Quick revision
-1. VLOOKUP searches the first column only.
-2. Use FALSE for exact match.
-3. Pivot areas: rows, columns, values, filters.
-4. Goal Seek works backwards from a result.
-5. Validation restricts entry.
-6. Freeze Panes keeps headings.
-7. `Sheet2!A1` links sheets.
+- Goal Seek needs three things: **Set cell** (the formula), **To value** (the target) and **By changing cell** (the input).
+- Example: marks needed in the last paper to average 60. Set cell = the average, To value = 60, By changing = the last paper's cell.
+- **Solver** (an add-in) handles many inputs with limits.
 
-## Practice questions
-**Q1 (Easy).** Which tool limits a cell to numbers from 1 to 100?
-- A) Filter  B) Data validation  C) Goal Seek  D) Freeze Panes
+## 5. Checking and cleaning data
+| Tool | Job |
+| --- | --- |
+| **Data Validation** | Allows **only certain values** in a cell (whole numbers 0-100, a date range, a **drop-down list**); shows an input message and an error alert |
+| **Conditional Formatting** | **Colours cells by itself** when values meet a rule (marks below 33 in red); also data bars, colour scales and icon sets |
+| **Remove Duplicates** | Deletes repeated rows |
+| **Text to Columns** | Splits one column into many (at commas or spaces) |
+| **Flash Fill** (**Ctrl + E**) | Fills a pattern after you type one or two examples |
+| **Advanced Filter** | Filters with a criteria range, can copy results elsewhere |
+| **Subtotal** | Adds totals at each change in a **sorted** column |
+| **Consolidate** | Combines data from **several sheets or ranges** into one summary |
+| **Group / Outline** | Collapses rows or columns with + and − buttons |
+
+## 6. Viewing and printing
+- **Freeze Panes** (View → Freeze Panes) keeps the **heading row or first column in view** while you scroll. Options: Freeze Panes, **Freeze Top Row**, Freeze First Column.
+- **Split** divides the window into scrollable parts.
+- **Print Titles** (Page Layout) repeats the heading row on every printed page.
+- **Page Break Preview** shows where pages end.
+
+## 7. Protection, names and macros
+- **Protect Sheet** (Review) stops changes to locked cells; all cells are **locked by default**, but locking works only after the sheet is protected.
+- **Protect Workbook** stops adding, deleting or renaming sheets. A file can also need a password to open (File → Info → Protect Workbook → Encrypt with Password).
+- A **named range** gives cells a name (`Marks`) for use in formulas: `=SUM(Marks)`. Define it in the Name Box or Formulas → Name Manager.
+- A **macro** records steps to repeat them; it is written in **VBA** (Visual Basic for Applications). Files with macros are saved as **.xlsm**. **Alt + F8** lists macros; **Alt + F11** opens the VBA editor.
+- **Ctrl + T** turns a range into a **Table** with banded rows and filter buttons.
+- **XLOOKUP** (newer Excel) searches in any direction; **INDEX with MATCH** does the same in older versions.
+
+## 8. Asked in past papers
+- **Pie** chart: share of each part in a whole. **Column** chart: upright bars comparing items. **Scatter** chart: relation between two sets of numbers.
+- **Goal Seek** finds the input needed to reach a wanted result.
+- Goal Seek, Data Table and Scenario Manager together are **What-If Analysis**.
+- A PivotTable must be **refreshed** to show new source data.
+- **Data Validation** allows only certain values in a cell.
+- **Conditional Formatting** colours cells that meet a rule.
+- **Freeze Panes** keeps the heading row in view.
+
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Column vs bar chart** | Vertical bars vs horizontal bars |
+| **Pie vs line chart** | Parts of a whole vs change over time |
+| **Line vs scatter** | Categories or time on X vs numbers on both axes |
+| **Goal Seek vs Scenario Manager** | One input for one target vs saved sets of inputs |
+| **Goal Seek vs Data Table** | Works backwards to one answer vs many results at once |
+| **Data Validation vs Conditional Formatting** | Stops wrong entries vs colours entries |
+| **Freeze Panes vs Split** | Locks rows in view vs separate scrolling panes |
+| **Filter vs Sort** | Hides rows vs reorders rows |
+| **Subtotal vs Consolidate** | Totals within one list vs combines several ranges |
+| **Protect Sheet vs Protect Workbook** | Cells vs sheet structure |
+| **.xlsx vs .xlsm** | No macros vs macros allowed |
+
+> **Trap:** Goal Seek is under **Data → What-If Analysis**, not under Formulas. And a PivotTable does **not** refresh by itself when the data changes.
+
+## 10. Memory aids
+- **"Goal Seek works backwards"**: you know the answer, it finds the input.
+- **"Pie = Portions, Line = Lapse of time, Scatter = Spots."**
+- **"Validation = Guard at the door; Conditional Formatting = Highlighter."**
+- **"Freeze the face (headings)."**
+- **"Pivot: Rows, Columns, Values, Filters."**
+
+## 11. One-minute revision
+1. Column = vertical bars, bar = horizontal, line = trend, pie = parts of a whole, scatter = two number sets.
+2. F11 makes a chart on a new sheet; Alt + F1 on the same sheet.
+3. PivotTable summarises; Refresh after data changes (Alt + F5).
+4. What-If Analysis: Goal Seek, Data Table, Scenario Manager (Data tab).
+5. Goal Seek: Set cell, To value, By changing cell.
+6. Data Validation limits entries and makes drop-down lists.
+7. Conditional Formatting colours cells by rule (Home tab).
+8. Freeze Panes keeps headings in view (View tab).
+9. Remove Duplicates, Text to Columns, Flash Fill (Ctrl + E).
+10. Macros use VBA; saved as .xlsm.
+
+## 12. Practice questions
+**Q1 (Easy).** Which chart best shows the share of each part in a whole?
+- A) Line  B) Pie  C) Scatter  D) Area
 - **Answer: B.**
 
-**Q2 (Medium).** You need the loan amount that gives a monthly payment of exactly 5000. Use:
-- A) Sort  B) Sparklines  C) PivotTable  D) Goal Seek
-- **Answer: D.**
+**Q2 (Easy).** Which feature keeps the heading row in view while you scroll down?
+- A) Split  B) Freeze Panes  C) Zoom  D) Hide
+- **Answer: B.**
 
-**Q3 (Medium).** In `=VLOOKUP(E1,A2:C9,3,FALSE)`, the result comes from column:
-- A) C  B) A  C) B  D) E
+**Q3 (Easy).** Which feature colours cells by itself when their values meet a rule?
+- A) Data Validation  B) Conditional Formatting  C) Format Painter  D) Cell Styles
+- **Answer: B.**
+
+**Q4 (Medium).** Which tool finds the input value needed to reach a wanted result?
+- A) Scenario Manager  B) Goal Seek  C) Data Table  D) Consolidate
+- **Answer: B.**
+
+**Q5 (Medium).** Goal Seek, Data Table and Scenario Manager are together called:
+- A) Data Tools  B) What-If Analysis  C) Forecast Sheet  D) Solver
+- **Answer: B.**
+
+**Q6 (Medium).** Which feature allows only certain values, such as a drop-down list, in a cell?
+- A) Data Validation  B) Conditional Formatting  C) Protect Sheet  D) Filter
 - **Answer: A.**
 
-**Q4 (Medium).** To total sales by city from 5000 rows without formulas, use a:
-- A) Macro only  B) Comment  C) PivotTable  D) Watermark
-- **Answer: C.**
-
-**Q5 (Easy).** Excel macros are written in:
-- A) SQL  B) VBA  C) HTML  D) CSS
+**Q7 (Medium).** The source data of a PivotTable has changed. What must you do?
+- A) Nothing; it updates itself  B) Refresh it  C) Delete and remake it  D) Press F9 only
 - **Answer: B.**
 
-**Q6 (Hard).** VLOOKUP cannot directly:
-- A) do an exact match  B) use another sheet  C) return a column to the left of the search column  D) return text
+**Q8 (Medium).** Which chart shows the relation between two sets of numbers as points?
+- A) Column  B) Pie  C) Scatter  D) Doughnut
 - **Answer: C.**
 
+**Q9 (Hard).** Which chart compares separate items with upright bars?
+- A) Bar  B) Column  C) Line  D) Area
+- **Answer: B.** A bar chart has horizontal bars.
+
+**Q10 (Hard).** In which file type must a workbook with macros be saved?
+- A) .xlsx  B) .xlsm  C) .csv  D) .xltx
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Excel help (Microsoft Support): https://support.microsoft.com/excel$n$),
+- Microsoft, Introduction to What-If Analysis: https://support.microsoft.com/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4
+- Microsoft, Create a PivotTable: https://support.microsoft.com/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576
+- DGT COPA CTS 3.0 (spreadsheet module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('spreadsheets', 'basic-formulas', 'Spreadsheet basics and formulas: exam notes', $n$> **Exam focus:** About **7 of the 100 questions** come from spreadsheet basics and formulas. The papers ask the **result of a formula**, **which function** does a job, **error values**, **cell references**, **shortcut keys** and **where a command is**.
 
 ## 1. Understand the topic
