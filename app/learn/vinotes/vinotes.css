@@ -1,0 +1,82 @@
+/* VInotes (app/learn/vinotes). Every class starts with vin- so it cannot clash with global rules. */
+.vin-mark { display: inline-block; background: linear-gradient(135deg, #7c3aed, var(--brand-600)); color: #fff; border-radius: 10px; padding: 0 8px; margin-right: 2px; font-weight: 800; }
+
+.vin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card.vin-chapter { display: grid; gap: 8px; color: inherit; border-top: 4px solid #7c3aed; transition: box-shadow 0.15s, transform 0.15s; }
+.card.vin-chapter:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-1px); }
+.vin-chapter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.vin-chapter-top b { font-size: 1.2rem; color: var(--text); }
+.vin-new { font-size: 0.78rem; color: var(--muted); }
+.vin-syl { font-size: 0.88rem; }
+.vin-chapter-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vin-pill { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--purple-bg); color: var(--purple); }
+.vin-pill.good { background: var(--success-bg); color: var(--success); }
+.vin-pill.mid { background: var(--warning-bg); color: var(--warning); }
+.vin-pill.low { background: var(--danger-bg, #fee2e2); color: var(--danger); }
+.vin-go { margin-left: auto; font-weight: 700; color: var(--brand-600); }
+
+.vin-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.88rem; }
+.vin-topic { font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: hsl(var(--h, 215) 70% 96%); color: hsl(var(--h, 215) 55% 28%); border: 1px solid hsl(var(--h, 215) 55% 86%); }
+.vin-topic:hover { text-decoration: none; background: hsl(var(--h, 215) 70% 92%); }
+
+.card.vin-syllabus { padding-top: 12px; padding-bottom: 12px; }
+.vin-syllabus summary { cursor: pointer; font-weight: 600; }
+.vin-syllabus ul { margin: 10px 0 0; columns: 2 260px; }
+
+.card.vin-practice { display: grid; gap: 14px; border: 1px solid #ddd6fe; background: linear-gradient(160deg, var(--purple-bg), var(--surface) 45%); }
+.vin-practice h2, .vin-practice h3 { margin: 0; }
+.vin-practice p { margin: 0; }
+.vin-start { grid-template-columns: 1fr auto; align-items: center; }
+.vin-start-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vin-q-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+.vin-progress { height: 6px; background: var(--brand-100); border-radius: 999px; overflow: hidden; }
+.vin-progress span { display: block; height: 100%; background: linear-gradient(90deg, #7c3aed, var(--brand-600)); transition: width 0.3s ease; }
+.vin-q { font-size: 1.12rem; font-weight: 600; line-height: 1.45; }
+.vin-options { display: grid; gap: 8px; }
+.vin-option { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 10px 14px; font: inherit; color: var(--text); cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+.vin-option:hover:not(:disabled) { border-color: #7c3aed; background: var(--purple-bg); }
+.vin-option:disabled { cursor: default; }
+.vin-letter { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--surface-2); border: 1px solid var(--border); }
+.vin-option.right { border-color: var(--success); background: var(--success-bg); }
+.vin-option.right .vin-letter { background: var(--success); color: #fff; border-color: var(--success); }
+.vin-option.wrong { border-color: var(--danger); background: var(--danger-bg, #fee2e2); }
+.vin-option.wrong .vin-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+.vin-option.dim { opacity: 0.6; }
+
+.vin-feedback { display: grid; gap: 4px; border-radius: 12px; padding: 12px 14px; border-left: 4px solid var(--success); background: var(--success-bg); }
+.vin-feedback.wrong { border-left-color: var(--danger); background: var(--danger-bg, #fee2e2); }
+.vin-verdict { font-weight: 700; }
+.vin-feedback a, .vin-wrong a { font-size: 0.88rem; font-weight: 600; }
+
+.vin-score { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.vin-ring { --c: var(--brand-600); width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--brand-100) 0); }
+.vin-ring.good { --c: var(--success); }
+.vin-ring.mid { --c: var(--warning); }
+.vin-ring.low { --c: var(--danger); }
+.vin-ring span { width: 68px; height: 68px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; }
+.vin-wrong { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.vin-wrong li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.92rem; }
+
+.vin-notes-head { margin: 24px 0 8px; }
+
+/* Card on the Learn page */
+.card.vin-promo { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; color: inherit; border: 1px solid #ddd6fe; background: linear-gradient(120deg, var(--purple-bg), var(--surface) 60%); transition: box-shadow 0.15s, transform 0.15s; }
+.card.vin-promo:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-1px); }
+.vin-promo-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #7c3aed, var(--brand-600)); color: #fff; font-weight: 800; font-size: 1.05rem; }
+.vin-promo-text { display: grid; gap: 2px; flex: 1; }
+.vin-promo-text b { font-size: 1.08rem; color: var(--purple); }
+.vin-promo-text .muted { font-size: 0.88rem; }
+.vin-promo-go { flex: none; font-weight: 700; color: var(--purple); }
+
+@media (max-width: 640px) {
+  .vin-start { grid-template-columns: 1fr; }
+  .vin-start-btns .btn { flex: 1 1 auto; }
+  .vin-q { font-size: 1.02rem; }
+  .vin-promo-go { display: none; }
+  .card.vin-promo { gap: 12px; }
+  .vin-promo-icon { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.vin-chapter, .card.vin-promo, .vin-progress span { transition: none; }
+}

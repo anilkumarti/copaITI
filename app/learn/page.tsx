@@ -4,6 +4,8 @@ import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import Icon from '@/components/Icon';
 import { FULL_FORM_BANK } from '@/lib/fullForms';
 import './full-forms/fullForms.css';
+import { VI_CHAPTERS } from '@/lib/vinotes';
+import './vinotes/vinotes.css';
 import { asLang, biText } from '@/lib/lang';
 import { bySubject, getTopics, progressText, progressTone, pctOf, FEW } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
@@ -36,6 +38,14 @@ export default async function LearnPage() {
           <span className="muted">{FULL_FORM_BANK.length} short forms like DHCP, SMPS and ITA 2000, each with its topic. Browse, flip cards or test yourself.</span>
         </span>
         <span className="ffb-promo-go" aria-hidden="true">Open →</span>
+      </Link>
+      <Link href="/learn/vinotes" className="card vin-promo">
+        <span className="vin-promo-icon" aria-hidden="true">VI</span>
+        <span className="vin-promo-text">
+          <b>VInotes</b>
+          <span className="muted">{VI_CHAPTERS.length} {VI_CHAPTERS.length === 1 ? 'chapter' : 'chapters'} ({VI_CHAPTERS.map((c) => c.title).join(', ')}) with exam notes and {VI_CHAPTERS.reduce((n, c) => n + c.questions.length, 0)} practice questions.</span>
+        </span>
+        <span className="vin-promo-go" aria-hidden="true">Open →</span>
       </Link>
       <div className="learn-list">
         {groups.map((g) => (
