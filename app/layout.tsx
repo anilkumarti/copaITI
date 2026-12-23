@@ -16,6 +16,7 @@ import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from './admin/actions';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import './glass.css';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
