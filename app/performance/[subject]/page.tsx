@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { startAttempt, startMistakesAttempt, startTopicQuiz } from '@/app/actions';
+import SeeIt from '@/components/SeeIt';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { shareKey, TOPIC_MARKS, topicShares } from '@/lib/examWeights';
@@ -325,6 +326,7 @@ function QuestionItem({ m, topic }: { m: PerfMistake; topic: string }) {
       {mine && m.wrong > 0 && <p className="pf-x">✗ Your answer: {mine}</p>}
       <p className="pf-ok">✓ Correct: {right}</p>
       {m.explanation && <p className="pf-why">{m.explanation}</p>}
+      <SeeIt text={`${m.stem} ${right ?? ''} ${m.explanation ?? ''}`} max={2} />
     </li>
   );
 }

@@ -130,6 +130,7 @@
 .pf-x { color: var(--danger); }
 .pf-ok { color: var(--success); font-weight: 600; }
 .pf-why { color: var(--text-2); }
+.pf-qs .see-it { margin-top: 6px; }
 .pf-qmore { margin: -4px 0 12px; }
 .pf-qmore summary { cursor: pointer; font-weight: 700; color: var(--brand-600); min-height: 36px; display: flex; align-items: center; }
 
