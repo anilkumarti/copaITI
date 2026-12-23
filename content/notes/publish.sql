@@ -8,85 +8,152 @@ begin
   if v_admin is null then raise exception 'no admin account'; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
   for r in select * from (values
-    ('ai-tools', 'basics', 'AI tools: exam notes', $n$## Concept explanation
-**Artificial intelligence (AI)** is software doing tasks that need human-like judgement. **Generative AI** creates new text, images, audio or code from a **prompt**.
+    ('ai-tools', 'basics', 'AI tools: exam notes', $n$> **Exam focus:** AI tools are **not in the official exam syllabus**, so expect **0 questions** in the written test. This note is for **general awareness and your work as a trainer**: what AI is, its main branches, common tools, how to write good prompts, India's AI mission, and how to use AI safely.
+
+## 1. Understand the topic
+**Artificial intelligence (AI)** is the ability of computer systems to do tasks that normally need human intelligence: understanding language, recognising images, making decisions, creating content.
 
 ```
- Prompt -> AI model -> Output -> You check it
+ Artificial intelligence
+   └── Machine learning (learns patterns from data)
+         └── Deep learning (many-layered neural networks)
+               └── Generative AI (creates new text, images, audio, code)
 ```
 
-## Important definitions
-- **Machine learning**: learning patterns from data.
-- **Deep learning**: machine learning with many-layered neural networks.
-- **LLM**: large language model.
-- **Hallucination**: a confident but false answer.
+- The term **"artificial intelligence"** was coined by **John McCarthy** at the **Dartmouth conference, 1956**. He is called the father of AI.
+- **Alan Turing** proposed the **Turing Test** (1950): can a machine's answers pass as a human's?
+- **Narrow (weak) AI** does one kind of task (all AI today); **general AI (AGI)** would match humans at everything.
 
-## Important facts for the exam
-| Task | Tool examples |
+## 2. Branches and terms
+| Term | Meaning |
 | --- | --- |
-| Chat and writing | ChatGPT, Gemini, Claude, Copilot |
-| Images | DALL-E, Midjourney |
-| Code help | GitHub Copilot |
+| **Machine learning (ML)** | Computers learn patterns from data instead of fixed rules |
+| **Supervised learning** | Learns from **labelled** examples (emails marked spam / not spam) |
+| **Unsupervised learning** | Finds groups in **unlabelled** data |
+| **Reinforcement learning** | Learns by **rewards and penalties** (games, robots) |
+| **Neural network** | Layers of connected "neurons" loosely modelled on the brain |
+| **Deep learning** | Neural networks with many layers |
+| **NLP** | Natural Language Processing: understanding and writing human language |
+| **Computer vision** | Understanding images and video (face recognition) |
+| **LLM** | Large Language Model, trained on huge amounts of text to predict and write text |
+| **Generative AI** | AI that creates new content |
+| **Prompt** | The instruction you give an AI tool |
+| **Hallucination** | A confident but **false** answer made up by the AI |
+| **Bias** | Unfair results caused by unbalanced training data |
+| **Chatbot** | A program that chats in text or voice |
 
-- A good prompt states the **role, task, context and format**.
-- **NLP** deals with human language.
-
-## Comparisons and differences
-| Traditional program | Machine learning |
+## 3. Common tools
+| Task | Examples |
 | --- | --- |
-| Follows written rules | Learns rules from data |
+| Chat, writing, explaining | ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic), Microsoft Copilot |
+| Indian language AI | **Bhashini** (government translation platform), Sarvam AI, Krutrim |
+| Images | DALL-E, Midjourney, Adobe Firefly |
+| Code help | GitHub Copilot, AI features in code editors |
+| In office tools | Copilot in Word, Excel, PowerPoint; Gemini in Google Docs |
+| Voice assistants | Google Assistant, Siri, Alexa |
+| Everyday AI | Spam filters, maps traffic, recommendations, face unlock |
 
-| Weak (narrow) AI | General AI |
+## 4. Writing good prompts
+A good prompt gives **role, task, context, format and limits**.
+
+```
+ Role:    You are a COPA instructor.
+ Task:    Make 5 MCQs on Excel charts.
+ Context: For ITI first-year students, simple English.
+ Format:  Four options each, answer and one-line reason.
+ Limit:   Only facts from Microsoft Excel 365.
+```
+
+- Be specific; give examples; ask for step-by-step answers; ask it to say when it is not sure.
+- **Iterate**: improve the prompt after seeing the answer.
+- **Always check** facts, numbers and code before using them.
+
+## 5. Using AI responsibly
+- **Never paste** passwords, Aadhaar numbers, bank details or students' personal data into public AI tools.
+- AI can be **wrong (hallucinate)** or **biased**; verify with trusted sources.
+- Respect **copyright**; say when AI helped with your work; follow your institute's rules.
+- **Deepfakes** (fake videos and voices) are used in fraud; check before trusting or sharing.
+- India: **IndiaAI Mission** (approved **March 2024**, about ₹10,372 crore) for computing power, datasets and Indian-language models; **Digital Personal Data Protection Act, 2023** protects personal data.
+
+## 6. Asked in past papers
+- None: AI tools are not part of the official written syllabus.
+
+## 7. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Good at specific tasks | Human-wide ability; not yet achieved |
+| **AI vs ML** | The whole field vs learning from data |
+| **ML vs deep learning** | Any learning method vs many-layered neural networks |
+| **Supervised vs unsupervised** | Labelled data vs unlabelled data |
+| **LLM vs chatbot** | The model vs the app you chat with |
+| **Generative vs predictive AI** | Creates new content vs forecasts or classifies |
+| **Narrow AI vs AGI** | One kind of task (today) vs human-level at everything |
+| **Hallucination vs bias** | Made-up facts vs unfair patterns |
 
-## Practical example
-Weak prompt: "Write a letter." Better: "Write a short, polite leave application from an ITI student to the principal for two days of fever."
+> **Trap:** An AI answer that **sounds confident** can still be **wrong**. Confidence is not proof.
 
-## Important exam points
-- Verify facts from reliable sources.
-- Do not paste passwords or private data into AI tools.
-- AI output can carry **bias** from its training data.
-- Say when work was made with AI help.
+## 8. Memory aids
+- **"AI ⊃ ML ⊃ DL ⊃ GenAI"**: each is inside the one before.
+- **"McCarthy named it, 1956; Turing tested it, 1950."**
+- **"RTCFL: Role, Task, Context, Format, Limit."**
+- **"Check before you copy."**
 
-## Commonly confused
-- **AI vs ML**: ML is one part of AI.
-- **Search engine vs chatbot**: finds sources versus writes an answer.
+## 9. One-minute revision
+1. AI: machines doing tasks that need human intelligence.
+2. John McCarthy coined "AI" in 1956; Turing Test 1950.
+3. ML learns from data; deep learning uses deep neural networks.
+4. Supervised (labelled), unsupervised (unlabelled), reinforcement (rewards).
+5. NLP = language; computer vision = images.
+6. LLMs power chatbots like ChatGPT, Gemini, Claude, Copilot.
+7. Hallucination = confident false answer.
+8. Good prompt: role, task, context, format, limits.
+9. Never share personal data with public AI tools.
+10. IndiaAI Mission (2024); Bhashini for Indian languages.
 
-## Quick revision
-1. Generative AI creates content.
-2. LLMs work with language.
-3. Hallucinations happen.
-4. Clear prompts help.
-5. Protect private data.
-
-## Practice questions
-**Q1 (Easy).** The instruction you give a generative AI tool is a:
-- A) pixel  B) partition  C) prompt  D) protocol
-- **Answer: C.**
-
-**Q2 (Easy).** A confident but false AI answer is called:
-- A) compilation  B) encryption  C) phishing  D) hallucination
-- **Answer: D.**
-
-**Q3 (Medium).** Which is a subset of artificial intelligence?
-- A) Machine learning  B) Spreadsheet formatting  C) Disk partitioning  D) Cable crimping
-- **Answer: A.**
-
-**Q4 (Medium).** Which prompt is likely to work best?
-- A) "Do it"  B) "List 5 OSI exam points in a table"  C) "OSI"  D) "Tell stuff"
+## 10. Practice questions
+**Q1 (Easy).** Who coined the term "artificial intelligence"?
+- A) Alan Turing  B) John McCarthy  C) Charles Babbage  D) Bill Gates
 - **Answer: B.**
 
-**Q5 (Medium).** Before using an AI answer in your notes, you should:
-- A) delete your files  B) accept it as final  C) check it against a reliable source  D) share your password
-- **Answer: C.**
-
-**Q6 (Hard).** Bias in AI output mainly comes from:
-- A) patterns in the training data  B) the file extension  C) the monitor resolution  D) the keyboard layout
+**Q2 (Easy).** The instruction given to an AI tool is called a:
+- A) Prompt  B) Cookie  C) Macro  D) Patch
 - **Answer: A.**
 
+**Q3 (Easy).** Which branch of AI deals with human language?
+- A) Computer vision  B) NLP  C) Robotics  D) Expert systems
+- **Answer: B.**
+
+**Q4 (Medium).** A confident but false answer from an AI tool is a:
+- A) Bias  B) Hallucination  C) Virus  D) Bug report
+- **Answer: B.**
+
+**Q5 (Medium).** Learning from labelled examples is:
+- A) Unsupervised learning  B) Supervised learning  C) Reinforcement learning  D) Clustering
+- **Answer: B.**
+
+**Q6 (Medium).** Learning by rewards and penalties is:
+- A) Supervised  B) Unsupervised  C) Reinforcement  D) Transfer
+- **Answer: C.**
+
+**Q7 (Medium).** What does LLM stand for?
+- A) Large Language Model  B) Low Level Machine  C) Linked Logic Module  D) Long Learning Memory
+- **Answer: A.**
+
+**Q8 (Medium).** Which Indian government platform provides AI translation between Indian languages?
+- A) DigiLocker  B) Bhashini  C) UMANG  D) GeM
+- **Answer: B.**
+
+**Q9 (Hard).** Which statement is correct?
+- A) Deep learning is wider than AI  B) Machine learning is part of AI  C) AI is part of deep learning  D) They are unrelated
+- **Answer: B.**
+
+**Q10 (Hard).** Which should never be pasted into a public AI chatbot?
+- A) A general question on Excel  B) A student's Aadhaar number  C) A request for quiz ideas  D) A grammar check of a notice
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 34 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+- IndiaAI Mission, Ministry of Electronics and IT: https://indiaai.gov.in/
+- Bhashini: https://bhashini.gov.in/
+- Dartmouth Summer Research Project on AI (1956) proposal, J. McCarthy et al.$n$),
     ('basic-computer', 'fundamentals', 'Basic computer fundamentals: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** are basic computer questions in the general section. The 2022 and 2024 papers asked **which keys type a symbol** (Shift + 5 = %), **what kind of software a product is** (Photoshop), **file extensions** (.jpg), and **pioneers and new ideas** (Turing Test, nanotechnology). Full forms, memory units, generations and shortcut keys are asked in every year.
 
 ## 1. Understand the topic
@@ -308,7 +375,7 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 - **"Very Tiny Integrated Micro AI"**: Vacuum tubes, Transistors, ICs, Microprocessors, AI, for generations 1 to 5.
 - **"Bit Nibbles Byte"**: 1, 4, 8.
 - **"Speed RCR-SH"**: Registers, Cache, RAM, SSD, Hard disk.
-- **"! @ # $ %"** sit on 1 to 5; **"^ & *"** on 6 to 8.
+- **"! @ # $ %"** sit on 1 to 5; `^ & *` on 6 to 8.
 
 ## 14. One-minute revision
 1. Computer = input, process, output, storage; CPU is the brain.
@@ -772,87 +839,161 @@ A **computer network** is two or more devices connected so they can **share** da
 - Apache Hadoop: https://hadoop.apache.org/
 - MeghRaj (GI Cloud), MeitY: https://www.meity.gov.in/content/gi-cloud-meghraj
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('cloud-sdlc', 'sdlc', 'SDLC: exam notes', $n$## Concept explanation
-The **software development life cycle (SDLC)** is the ordered process of building and maintaining software.
+    ('cloud-sdlc', 'sdlc', 'SDLC: exam notes', $n$> **Exam focus:** SDLC gives **under 1 of the 100 questions**. Learn **the phases in order**, **the main models (Waterfall, V-model, Spiral, Agile)**, **types and levels of testing**, and **Agile terms (sprint, Scrum)**.
+
+## 1. Understand the topic
+**SDLC** = **Software Development Life Cycle**: the planned set of stages used to build software that meets its needs, on time and within budget.
 
 ```
- Planning -> Analysis -> Design -> Coding -> Testing -> Deployment -> Maintenance
+ Planning → Requirements → Design → Coding → Testing → Deployment → Maintenance
+     ▲                                                                  │
+     └──────────────────── feedback and new needs ◀─────────────────────┘
 ```
 
-## Important definitions
-- **SRS**: software requirements specification.
-- **Prototype**: early working model.
-- **Testing**: finding defects.
-- **Maintenance**: changes after release.
-
-## Important facts for the exam
-| Phase | Main output | Usual role |
+| Phase | What happens | Output |
 | --- | --- | --- |
-| Analysis | SRS | Business or system analyst |
-| Design | Architecture, database design | Designer, architect |
-| Coding | Source code | Developer |
-| Testing | Defect reports | Tester |
-| Deployment | Live system | Operations |
+| **1. Planning / feasibility** | Is it worth doing? Cost, time, technical feasibility | Feasibility report |
+| **2. Requirement analysis** | Collect what users need | **SRS** (Software Requirement Specification) |
+| **3. Design** | Plan the structure: screens, database, modules (HLD and LLD) | Design documents, DFDs, ER diagrams |
+| **4. Coding (implementation)** | Write the programs | Source code |
+| **5. Testing** | Find and fix defects | Test reports |
+| **6. Deployment** | Install and release to users | Working system |
+| **7. Maintenance** | Fix bugs, update, improve after release | New versions |
 
-## Comparisons and differences
-| Model | Key idea |
+- **Maintenance** usually takes the **longest time and the most cost** over the life of software.
+- A **DFD** (Data Flow Diagram) shows how data moves; an **ER diagram** shows database entities and relationships; a **flowchart** shows steps of logic.
+
+## 2. SDLC models
+| Model | How it works | Best for |
+| --- | --- | --- |
+| **Waterfall** | Phases **one after another**; each finishes before the next; hard to go back | Small projects with **clear, fixed** needs |
+| **V-model** | Waterfall with a **testing phase matched to each development phase** (verification and validation) | Safety-critical systems |
+| **Iterative / Incremental** | Build in small parts, each adding features | Large projects that can be released in parts |
+| **Spiral** | Repeated loops with **risk analysis** in each (Barry Boehm, 1986) | **Large, high-risk** projects |
+| **Prototype** | Build a quick working model first to clarify needs | Unclear requirements |
+| **Agile** | Short cycles (**sprints**), working software often, customer feedback, welcomes change | Changing needs; most modern software |
+| RAD | Rapid Application Development: fast prototypes and reuse | Quick delivery |
+| Big Bang | Little planning; just code | Tiny or student projects |
+
+- Waterfall was described by **Winston Royce (1970)**.
+- The **Agile Manifesto** was written in **2001**: individuals and interactions, working software, customer collaboration, responding to change.
+
+## 3. Agile and Scrum terms
+| Term | Meaning |
 | --- | --- |
-| Waterfall | Phases one after another |
-| Iterative | Repeated cycles |
-| Spiral | Cycles driven by risk analysis |
-| V-model | Testing paired with each phase |
-| Agile | Short sprints, frequent feedback |
+| **Sprint** | A fixed short cycle, usually **1-4 weeks** |
+| **Scrum** | The most used Agile framework |
+| **Product backlog** | The list of all wanted features |
+| **Product Owner** | Decides priorities for the customer |
+| **Scrum Master** | Helps the team follow Scrum and removes blocks |
+| **Daily stand-up** | 15-minute daily meeting |
+| **User story** | A need written as "As a ..., I want ..., so that ..." |
+| Kanban | Board with columns To do, Doing, Done |
+| **DevOps** | Development + Operations working together with automation (**CI/CD**: continuous integration and delivery) |
 
-| White box | Black box |
+## 4. Testing
+**Levels of testing**
+| Level | Tests |
 | --- | --- |
-| Tests internal code | Tests behaviour only |
+| **Unit testing** | **Single modules** or functions (done by developers) |
+| **Integration testing** | Modules **working together** |
+| **System testing** | The **whole system** against the SRS |
+| **Acceptance testing (UAT)** | By the **customer** before accepting: **alpha** (at the developer's site) and **beta** (by real users at their site) |
 
-## Practical example
-For a school fee app: collect needs from the clerk (analysis), draw screens and tables (design), write code, test with sample students, then install.
+**Types of testing**
+| Type | Meaning |
+| --- | --- |
+| **Black box** | Tests **inputs and outputs** without looking at the code |
+| **White box** (glass box) | Tests the **internal code** and paths |
+| Grey box | A mix |
+| **Regression testing** | Re-tests old features after a change |
+| Performance / load testing | Speed under many users |
+| Smoke testing | Quick check that the main functions work |
 
-## Important exam points
-- Levels of testing: **unit, integration, system, acceptance**.
-- A mistake found late costs more to fix.
-- Acceptance testing is done with the customer.
+- **Verification**: "Are we building the product **right**?" (reviews). **Validation**: "Are we building the **right product**?" (testing with users).
+- **Bug / defect**: an error in software. **Debugging**: finding and fixing it.
 
-## Commonly confused
-- **Verification vs validation**: built it right versus built the right thing.
-- **Alpha vs beta**: tested inside the company versus by real users.
+## 5. Asked in past papers
+- No SDLC question has been asked yet; it is in the CTS 3.0 syllabus.
 
-## Quick revision
-1. Analysis produces the SRS.
-2. Waterfall is sequential.
-3. Spiral focuses on risk.
-4. Agile works in sprints.
-5. Maintenance is usually the longest phase.
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Waterfall vs Agile** | Fixed steps once vs short repeated sprints |
+| **Spiral vs Waterfall** | Risk analysis in loops vs straight line |
+| **Alpha vs beta testing** | At the developer's site vs real users at their site |
+| **Black box vs white box** | Inputs and outputs vs internal code |
+| **Unit vs integration testing** | One module vs modules together |
+| **Verification vs validation** | Built right vs right thing built |
+| **SRS vs design document** | What the software must do vs how it will be built |
+| **Scrum Master vs Product Owner** | Guides the process vs sets priorities |
 
-## Practice questions
-**Q1 (Easy).** Which model moves through phases strictly one after another?
-- A) Spiral  B) Prototype  C) Agile  D) Waterfall
-- **Answer: D.**
+> **Trap:** In the Waterfall model you **cannot easily go back** to an earlier phase. If requirements may change, the answer is usually **Agile** (or Prototype).
 
-**Q2 (Easy).** The SRS document is produced during:
-- A) coding  B) deployment  C) requirement analysis  D) maintenance
-- **Answer: C.**
+## 7. Memory aids
+- **"Please Read Documents Carefully To Deliver More"**: Planning, Requirements, Design, Coding, Testing, Deployment, Maintenance.
+- **"Waterfall flows one way; Agile goes round in sprints."**
+- **"Spiral spins on Risk."**
+- **"Black box: can't see inside. White box: see the code."**
+- **"Verification: built right? Validation: right built?"**
 
-**Q3 (Medium).** Which model is known for risk analysis in each cycle?
-- A) Spiral  B) Big bang  C) V-model  D) Waterfall
-- **Answer: A.**
+## 8. One-minute revision
+1. SDLC = Software Development Life Cycle.
+2. Phases: planning, requirements (SRS), design, coding, testing, deployment, maintenance.
+3. Maintenance costs the most over time.
+4. Waterfall: one after another; clear fixed needs.
+5. V-model: a test phase for each development phase.
+6. Spiral: risk analysis in loops; Prototype: model first.
+7. Agile: sprints of 1-4 weeks; Scrum, backlog, stand-up.
+8. Testing levels: unit, integration, system, acceptance.
+9. Alpha at the developer's site; beta with real users.
+10. Black box vs white box; verification vs validation.
 
-**Q4 (Medium).** Testing individual functions on their own is:
-- A) unit testing  B) system testing  C) acceptance testing  D) beta testing
-- **Answer: A.**
-
-**Q5 (Medium).** Testing without looking at the internal code is:
-- A) black box testing  B) code review  C) white box testing  D) compiling
-- **Answer: A.**
-
-**Q6 (Hard).** Checking that the product meets the real need of users is:
-- A) normalisation  B) validation  C) compilation  D) verification
+## 9. Practice questions
+**Q1 (Easy).** What does SDLC stand for?
+- A) System Data Life Cycle  B) Software Development Life Cycle  C) Software Design Logic Chart  D) Standard Development Line Code
 - **Answer: B.**
 
+**Q2 (Easy).** Which phase comes right after requirement analysis?
+- A) Coding  B) Design  C) Testing  D) Maintenance
+- **Answer: B.**
+
+**Q3 (Easy).** In Agile, a short fixed work cycle is a:
+- A) Phase  B) Sprint  C) Loop  D) Stage
+- **Answer: B.**
+
+**Q4 (Medium).** Which model does each phase fully before the next and is hard to go back in?
+- A) Agile  B) Spiral  C) Waterfall  D) Prototype
+- **Answer: C.**
+
+**Q5 (Medium).** Which model focuses on risk analysis in each loop?
+- A) Waterfall  B) Spiral  C) V-model  D) Big Bang
+- **Answer: B.**
+
+**Q6 (Medium).** Testing a single function or module is:
+- A) System testing  B) Unit testing  C) Acceptance testing  D) Beta testing
+- **Answer: B.**
+
+**Q7 (Medium).** Testing without looking at the internal code is:
+- A) White box  B) Black box  C) Unit  D) Glass box
+- **Answer: B.**
+
+**Q8 (Medium).** What document records what the software must do?
+- A) SRS  B) DFD  C) Test report  D) Source code
+- **Answer: A.**
+
+**Q9 (Hard).** Testing by real users at their own site before final release is:
+- A) Alpha testing  B) Beta testing  C) Unit testing  D) Smoke testing
+- **Answer: B.**
+
+**Q10 (Hard).** Which phase usually takes the most cost over the life of software?
+- A) Design  B) Coding  C) Testing  D) Maintenance
+- **Answer: D.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
+- Manifesto for Agile Software Development (2001): https://agilemanifesto.org/
+- The Scrum Guide: https://scrumguides.org/
+- DGT COPA CTS 3.0 (SDLC module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('computer-hardware', 'bios-uefi-cmos-post', 'BIOS, UEFI, CMOS and POST: exam notes', $n$> **Exam focus:** This topic gives **under 1 of the 100 questions**. The papers asked **where the BIOS is stored (flash ROM)** and **which program checks the hardware at start-up (BIOS, through POST)**. Also learn **CMOS and its battery**, **beep codes**, **UEFI vs legacy BIOS** and **the boot order**.
 
 ## 1. Understand the topic
@@ -1678,7 +1819,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | **ARM** | The RISC design used in almost all phone processors |
 | **Mobile OS** | **Android** (Google, Linux kernel, 2008) and **iOS** (Apple, iPhone 2007); **iPadOS** for iPads |
 | App stores | Google Play Store; Apple App Store |
-| **IMEI** | **15-digit** number that identifies a phone; dial **`*#06#`** to see it |
+| **IMEI** | **15-digit** number that identifies a phone; dial `*#06#` to see it |
 | SIM / eSIM | Card or built-in chip that identifies you to the mobile network |
 | Storage | Internal flash (UFS), microSD card |
 | Screen | Capacitive touch; AMOLED or LCD |
@@ -1724,7 +1865,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 4. Fn key controls brightness, volume, Wi-Fi.
 5. SoC holds CPU, GPU and modem; ARM design.
 6. Android (Google, Linux kernel) and iOS (Apple).
-7. IMEI: 15 digits; *#06#.
+7. IMEI: 15 digits; `*#06#`.
 8. Bluetooth about 10 m; NFC a few cm.
 9. NavIC is India's navigation system.
 10. 5G launched in India on 1 October 2022.
@@ -3894,86 +4035,159 @@ Signs of infection: a slow computer, pop-ups, programs that open by themselves, 
 - CERT-In: https://www.cert-in.org.in
 - National Cyber Crime Reporting Portal: https://cybercrime.gov.in
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('ecommerce', 'basics', 'E-commerce: exam notes', $n$## Concept explanation
-**E-commerce** is buying and selling goods or services over electronic networks, mainly the Internet.
+    ('ecommerce', 'basics', 'E-commerce: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on e-commerce and digital payments. Expect **types of e-commerce (B2B, B2C, C2C...)**, **payment methods (UPI, NEFT, RTGS, IMPS)**, **who runs UPI (NPCI)**, **ONDC and GeM**, and **online safety terms**.
 
-```
- Browse -> Cart -> Checkout -> Payment gateway -> Order processing -> Delivery
-```
+## 1. Understand the topic
+**E-commerce** (electronic commerce) is **buying and selling goods and services over the internet**. **E-business** is wider: it also covers running the business online (supply chain, customer service).
 
-## Important definitions
-- **Payment gateway**: service that securely passes payment details for authorisation.
-- **Authorisation**: the bank approving a payment.
-- **Chargeback**: reversal of a card payment after a dispute.
-- **UPI**: instant bank transfer system run by **NPCI**.
+| Advantages | Disadvantages |
+| --- | --- |
+| Open **24 × 7**, reaches anywhere | No touch or trial before buying |
+| Lower costs, no shop rent | Fraud and privacy risks |
+| Easy price comparison | Needs internet and digital skills |
+| Wide choice, home delivery | Delivery delays, returns |
 
-## Important facts for the exam
-| Type | Between | Example |
+## 2. Types of e-commerce
+| Model | Full form | Example |
 | --- | --- | --- |
-| B2B | business to business | wholesale portal |
-| B2C | business to consumer | online store |
-| C2C | consumer to consumer | used goods site |
-| C2B | consumer to business | freelancer offering work |
-| G2C | government to citizen | online certificate |
+| **B2B** | Business to Business | **IndiaMART**, Udaan; a factory buying parts |
+| **B2C** | Business to Consumer | **Amazon**, Flipkart, Nykaa |
+| **C2C** | Consumer to Consumer | **OLX**, Quikr, eBay |
+| **C2B** | Consumer to Business | A freelancer selling work to a company; a photographer selling to stock sites |
+| **B2G** | Business to Government | Companies selling on **GeM** |
+| **G2C** | Government to Citizen | Paying taxes, booking IRCTC tickets, DigiLocker |
+| G2B | Government to Business | GST portal |
 
-- Payment methods: cards, net banking, UPI, wallets, cash on delivery.
-
-## Comparisons and differences
-| Debit card | Credit card |
+**Other terms**
+| Term | Meaning |
 | --- | --- |
-| Money leaves your account | Borrowed, paid later |
+| **M-commerce** | Commerce on **mobile** phones (apps, UPI) |
+| **Marketplace model** | A platform where many sellers sell (Amazon, Flipkart) |
+| Inventory model | The company owns and sells its own stock |
+| **Dropshipping** | The seller never holds stock; the maker ships directly |
+| **D2C** | Direct to Consumer brands selling on their own sites |
+| Social commerce | Selling through social media (WhatsApp, Instagram) |
+| Quick commerce | 10-minute grocery delivery (Blinkit, Zepto) |
+| **COD** | Cash on Delivery |
+| Shopping cart, checkout | Basket of items; final payment step |
 
-| E-commerce | M-commerce |
+## 3. Digital payments in India
+| Method | Key facts |
 | --- | --- |
-| Any electronic means | Through mobile devices |
+| **UPI** (Unified Payments Interface) | Launched **2016** by **NPCI**; instant, 24 × 7 bank-to-bank transfer using a **UPI ID (VPA)** like `name@bank` and a **UPI PIN**; apps: BHIM, PhonePe, Google Pay, Paytm |
+| **IMPS** | Immediate Payment Service (NPCI, 2010): instant, 24 × 7 |
+| **NEFT** | National Electronic Funds Transfer (RBI): **in half-hourly batches**, **24 × 7 since December 2019**, no minimum amount |
+| **RTGS** | Real Time Gross Settlement (RBI): **one by one, in real time**, for **₹2 lakh and above** |
+| **RuPay** | India's own card network (NPCI, 2012) |
+| **AePS** | Aadhaar Enabled Payment System: cash and payments using Aadhaar and fingerprint |
+| **BBPS** | Bharat Bill Payment System for bills |
+| **e-RUPI** | Prepaid digital voucher for a set purpose (2021) |
+| **Digital Rupee (e₹)** | RBI's central bank digital currency (pilot 2022) |
+| Wallets | Paytm Wallet, Amazon Pay (prepaid balance) |
+| Net banking, cards | Debit, credit; card networks Visa, Mastercard, RuPay |
 
-## Practical example
-You order a book, pay by UPI and receive an order number. The seller confirms, packs and ships it, and you track the parcel.
+- **NPCI** = **National Payments Corporation of India** (set up **2008**, Mumbai) runs UPI, IMPS, RuPay, AePS, BHIM and **FASTag (NETC)**.
+- **BHIM** = Bharat Interface for Money (2016).
+- **IFSC** is the 11-character code of a bank branch, needed for NEFT and RTGS.
+- A **payment gateway** (Razorpay, PayU, CCAvenue) links a website to banks and cards.
 
-## Important exam points
-- Advantages: open all day, wide reach, lower shop costs.
-- Limitations: cannot touch goods, delivery delay, fraud risk.
-- Pay only on sites with **HTTPS**, and check the address.
+## 4. Government platforms
+| Platform | Job |
+| --- | --- |
+| **ONDC** (Open Network for Digital Commerce) | Government-backed **open network** so any buyer app can buy from any seller app (2022) |
+| **GeM** (Government e-Marketplace) | Online buying by **government departments** (2016) |
+| GST portal | Tax returns and invoices |
+| **IRCTC** | Railway tickets (one of India's biggest e-commerce sites) |
 
-## Commonly confused
-- **Payment gateway vs bank**: the gateway carries the request; the bank approves it.
-- **Refund vs chargeback**: from the seller versus forced through the card issuer.
+## 5. Security and law
+- **HTTPS** and the **padlock** show an encrypted connection (**SSL/TLS** certificate).
+- **OTP** (one-time password) and **two-factor authentication** add safety.
+- Cards follow **PCI DSS** security rules; card details are **tokenised** in India (from October 2022).
+- **Phishing**: fake sites or messages that steal details. **Never share OTP, PIN or CVV**; UPI PIN is needed only to **pay**, never to **receive** money.
+- Report fraud: helpline **1930** or **cybercrime.gov.in**.
+- Laws: **IT Act 2000** (legal electronic contracts), **Consumer Protection (E-Commerce) Rules, 2020**, DPDP Act 2023.
 
-## Quick revision
-1. B2B, B2C, C2C, C2B.
-2. Gateway secures payment.
-3. UPI is run by NPCI.
-4. Chargeback reverses a card payment.
-5. OTP adds a second check.
+## 6. Asked in past papers
+- No e-commerce question so far; it is in the CTS 3.0 syllabus, and digital payment facts often appear in general awareness.
 
-## Practice questions
-**Q1 (Easy).** An online store selling to the public is:
-- A) G2G  B) C2C  C) B2C  D) B2B
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **B2C vs C2C** | Company sells to you (Amazon) vs people sell to each other (OLX) |
+| **B2B vs B2G** | Business buyers vs government buyers (GeM) |
+| **NEFT vs RTGS** | Half-hourly batches, any amount vs real time, ₹2 lakh and above |
+| **UPI vs IMPS** | UPI ID, apps vs account number and IFSC |
+| **NPCI vs RBI** | Runs UPI, RuPay, IMPS vs runs NEFT, RTGS and regulates |
+| **ONDC vs GeM** | Open network for everyone vs government buying |
+| **E-commerce vs e-business** | Buying and selling online vs all business processes online |
+| **Wallet vs UPI** | Prepaid balance vs direct from the bank account |
+
+> **Trap:** You **never** need to enter your UPI PIN to **receive** money. A request asking for your PIN to "receive" a payment is fraud.
+
+## 8. Memory aids
+- **"B2C = Big shop to Customer; C2C = Citizen to Citizen."**
+- **"RTGS = Real Time, Gross, Serious amounts (₹2 lakh+)."**
+- **"NPCI runs the UPI family: UPI, IMPS, RuPay, BHIM, FASTag."**
+- **"Share nothing: no OTP, no PIN, no CVV."**
+
+## 9. One-minute revision
+1. E-commerce = buying and selling online.
+2. B2B (IndiaMART), B2C (Amazon), C2C (OLX), B2G (GeM), G2C (IRCTC).
+3. M-commerce on mobiles; COD = cash on delivery.
+4. UPI: NPCI, 2016, UPI ID and PIN; BHIM app.
+5. NEFT batches, 24 × 7 since 2019; RTGS real time, ₹2 lakh minimum.
+6. IMPS instant 24 × 7; RuPay is India's card network.
+7. NPCI set up in 2008; runs UPI, IMPS, RuPay, AePS, FASTag.
+8. ONDC: open network; GeM: government buying.
+9. HTTPS padlock, OTP, tokenisation keep payments safe.
+10. Fraud helpline 1930.
+
+## 10. Practice questions
+**Q1 (Easy).** Selling an old phone to another person on OLX is:
+- A) B2B  B) B2C  C) C2C  D) G2C
 - **Answer: C.**
 
 **Q2 (Easy).** Which organisation runs UPI?
-- A) SEBI  B) ISRO  C) TRAI  D) NPCI
-- **Answer: D.**
-
-**Q3 (Medium).** Selling your old phone to another person online is:
-- A) G2C  B) C2C  C) B2B  D) B2C
-- **Answer: B.**
-
-**Q4 (Medium).** A forced reversal of a card payment after a dispute is a:
-- A) chargeback  B) cashback  C) gateway  D) checkout
-- **Answer: A.**
-
-**Q5 (Medium).** Which passes card details securely for approval?
-- A) Payment gateway  B) Shopping cart image  C) Search engine  D) Web browser history
-- **Answer: A.**
-
-**Q6 (Hard).** A company buying raw material from another through a portal is:
-- A) C2B  B) B2C  C) B2B  D) C2C
+- A) RBI  B) SBI  C) NPCI  D) SEBI
 - **Answer: C.**
 
+**Q3 (Easy).** Buying a book from Amazon is which model?
+- A) B2C  B) C2C  C) B2B  D) C2B
+- **Answer: A.**
+
+**Q4 (Medium).** What is the minimum amount for an RTGS transfer?
+- A) ₹1  B) ₹50,000  C) ₹2 lakh  D) ₹10 lakh
+- **Answer: C.**
+
+**Q5 (Medium).** Which system settles transfers in half-hourly batches?
+- A) RTGS  B) NEFT  C) UPI  D) IMPS
+- **Answer: B.**
+
+**Q6 (Medium).** Government departments buy goods online through:
+- A) ONDC  B) GeM  C) IRCTC  D) BHIM
+- **Answer: B.**
+
+**Q7 (Medium).** In which year was UPI launched?
+- A) 2010  B) 2014  C) 2016  D) 2019
+- **Answer: C.**
+
+**Q8 (Medium).** Buying through mobile phone apps is called:
+- A) E-business  B) M-commerce  C) Dropshipping  D) Barter
+- **Answer: B.**
+
+**Q9 (Hard).** India's own card payment network is:
+- A) Visa  B) RuPay  C) Mastercard  D) Maestro
+- **Answer: B.**
+
+**Q10 (Hard).** What is ONDC?
+- A) A bank  B) An open network for digital commerce  C) A credit card  D) A tax portal
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 33 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- NPCI: https://www.npci.org.in/$n$),
+- NPCI, UPI product overview: https://www.npci.org.in/what-we-do/upi/product-overview
+- RBI, NEFT and RTGS FAQs: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=60
+- ONDC: https://ondc.org/
+- DGT COPA CTS 3.0 (e-commerce module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('general-knowledge', 'india', 'India: polity, economy and science: exam notes', $n$> **Exam focus:** About **4 or 5 of the 100 questions** are general knowledge about India. The 2022 and 2024 papers asked **history dates and people**, **classical dances and artists**, **ISRO and its rockets**, **government schemes**, **national monuments** and **important days**. The Constitution, Parliament and the economy are steady favourites in every state exam.
 
 ## 1. Understand the topic
@@ -4873,194 +5087,350 @@ A web page is built from three layers:
 - PHP manual, basic syntax: https://www.php.net/manual/en/language.basic-syntax.php
 - DGT COPA CTS 3.0 (web design module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('java', 'basics', 'Java basics: exam notes', $n$## Concept explanation
-**Java** is an object-oriented language developed at **Sun Microsystems** by **James Gosling**, released in **1995**. Source code compiles to **bytecode**, which the **JVM** runs, so one program works on many systems.
+    ('java', 'basics', 'Java basics: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on Java basics. The papers asked **which variable names are valid** (`total_marks`) and **compiler vs interpreter** (a compiler changes the whole program before it runs). Also learn **JDK, JRE, JVM**, **bytecode**, **data types and their sizes** and **the main method**.
 
+## 1. Understand the topic
+**Java** is a **high-level, object-oriented** language.
+
+- Created by **James Gosling** at **Sun Microsystems**; released in **1995**. First named **Oak**. Owned by **Oracle** since 2010.
+- Motto: **"Write Once, Run Anywhere" (WORA)**: compiled Java runs on any machine that has a JVM. This is **platform independence**.
+- Used for Android apps, banking and enterprise software, web servers.
+- Source files end in **.java**; compiled files end in **.class**.
+
+## 2. Compiler, interpreter and the JVM
+| Translator | How it works | Examples |
+| --- | --- | --- |
+| **Compiler** | Changes the **whole source code** into machine code **before** it runs; lists all errors together | C, C++ |
+| **Interpreter** | Translates and runs **line by line**; stops at the first error | Python, JavaScript |
+| **Assembler** | Changes **assembly** language into machine code | |
+
+**Java uses both:**
 ```
- Hello.java --javac--> Hello.class (bytecode) --JVM--> output
+ Hello.java ──javac (compiler)──▶ Hello.class (bytecode) ──java (JVM)──▶ runs on any OS
 ```
 
-## Important definitions
-- **JVM**: Java Virtual Machine, runs bytecode.
-- **JRE**: JVM plus libraries needed to run programs.
-- **JDK**: JRE plus development tools such as javac.
-- **Statically typed**: every variable has a declared type.
+| Part | Full form | Contains |
+| --- | --- | --- |
+| **JVM** | Java Virtual Machine | Runs **bytecode**; one for each OS; has the **JIT** (Just-In-Time) compiler |
+| **JRE** | Java Runtime Environment | JVM + libraries: enough to **run** Java |
+| **JDK** | Java Development Kit | JRE + tools (**javac**, java, javadoc, jar): needed to **write** Java |
 
-## Important facts for the exam
-| Primitive | Size |
-| --- | --- |
-| byte | 1 byte |
-| short | 2 bytes |
-| int | 4 bytes |
-| long | 8 bytes |
-| float | 4 bytes |
-| double | 8 bytes |
-| char | 2 bytes (Unicode) |
-| boolean | true or false |
+- **JDK ⊃ JRE ⊃ JVM**.
+- **Bytecode** is the intermediate code in .class files; it is not machine code for any one CPU.
 
-- Entry point: `public static void main(String[] args)`.
-- The file name must match the **public class** name.
-
-## Comparisons and differences
-| == | equals() |
-| --- | --- |
-| Compares references for objects | Compares content (as for String) |
-
-| Java | JavaScript |
-| --- | --- |
-| Compiled to bytecode | Script run by an engine |
-| Static types | Dynamic types |
-
-## Practical example
+## 3. First program
 ```
-public class Hello {
-    public static void main(String[] args) {
-        int sum = 0;
-        for (int i = 1; i <= 3; i++) sum += i;
-        System.out.println("Sum = " + sum);
+public class Hello {                       // class name = file name (Hello.java)
+    public static void main(String[] args) {   // program starts here
+        System.out.println("Hello COPA");      // prints and moves to a new line
     }
 }
 ```
-Output: `Sum = 6`
+- Compile: `javac Hello.java`. Run: `java Hello`.
+- Every statement ends with a **semicolon**; blocks use **curly brackets { }**.
+- **Case sensitive**: `System` not `system`.
+- `System.out.print()` prints without a new line.
+- Comments: `//`, `/* */`, and `/** */` for documentation (javadoc).
 
-## Important exam points
-- `String` is a class, not a primitive, and is **immutable**.
-- Integer division drops the fraction: `7/2` is 3.
-- Array indexes start at 0; `arr.length` gives the size.
-- Statements end with `;`.
+## 4. Identifiers (names)
+- May use **letters, digits, underscore (_) and dollar ($)**.
+- **Cannot start with a digit**; no spaces or hyphens; cannot be a **keyword** (`class`, `int`, `public`, `static`...).
+- Valid: `total_marks`, `_count`, `$price`, `marks2`. Invalid: `2marks`, `total-marks`, `total marks`, `int`.
+- Conventions: classes in **PascalCase** (`StudentRecord`); variables and methods in **camelCase** (`totalMarks`); constants in **UPPER_CASE** (`MAX_SIZE`).
 
-## Commonly confused
-- **JDK vs JRE**: develop versus run.
-- **.java vs .class**: source versus bytecode.
+## 5. Data types
+**8 primitive types**
+| Type | Size | Example |
+| --- | --- | --- |
+| `byte` | 1 byte (8 bits) | −128 to 127 |
+| `short` | 2 bytes | |
+| **`int`** | **4 bytes** | `int age = 20;` |
+| `long` | 8 bytes | `long big = 9000000000L;` |
+| `float` | 4 bytes | `float f = 3.5f;` |
+| **`double`** | 8 bytes | `double pi = 3.14;` (default for decimals) |
+| **`char`** | **2 bytes** (Unicode) | `char c = 'A';` (single quotes) |
+| `boolean` | true / false | `boolean ok = true;` |
 
-## Quick revision
-1. Gosling, Sun, 1995.
-2. javac compiles, JVM runs.
-3. int is 4 bytes.
-4. char is 2 bytes.
-5. Use equals() for string content.
+- **Non-primitive (reference)** types: **String** (double quotes), arrays, classes.
+- **Constants** use `final`: `final double PI = 3.14;`.
+- **Type casting**: widening is automatic (int → double); narrowing needs a cast: `int x = (int) 9.7;` gives 9.
 
-## Practice questions
-**Q1 (Easy).** Which tool compiles Java source code?
-- A) javadoc only  B) javac  C) JVM  D) java
+## 6. Operators and control statements
+| Operator | Note |
+| --- | --- |
+| `+ - * / %` | `7 / 2` → **3** with ints (whole number); `7 % 2` → 1 |
+| `++`, `--` | `x++` uses then adds (post); `++x` adds then uses (pre) |
+| `==`, `!=`, `>`, `<` | Comparison |
+| `&&`, `!` | AND, NOT (OR is written with two vertical bars) |
+| `? :` | Ternary |
+| `+` with a String | Joins: `"Age " + 20` → "Age 20" |
+
+- **if / else if / else**, **switch** (with `case`, `break`, `default`).
+- Loops: **for**, **while**, **do-while** (runs at least once), **enhanced for** (`for (int m : marks)`).
+- `break` leaves a loop; `continue` skips to the next turn.
+- Arrays: `int[] marks = {82, 75, 91};` index from **0**; `marks.length` gives 3.
+- Input: `Scanner sc = new Scanner(System.in); int n = sc.nextInt();` (import `java.util.Scanner`).
+
+## 7. Asked in past papers
+- **`total_marks`** is a valid variable name in C and Java (no digit at the start, no space or hyphen).
+- A **compiler** changes the whole source code into machine code before it runs; an interpreter goes line by line.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Compiler vs interpreter** | Whole program first vs line by line |
+| **JDK vs JRE vs JVM** | Write and run vs run only vs the engine that runs bytecode |
+| **.java vs .class** | Source code vs bytecode |
+| **char vs String** | 'A', single quotes, 2 bytes vs "A", double quotes, an object |
+| **int vs double** | Whole numbers, 4 bytes vs decimals, 8 bytes |
+| **print vs println** | Same line vs new line after |
+| **x++ vs ++x** | Use then add vs add then use |
+| **while vs do-while** | May run zero times vs at least once |
+| **Java vs JavaScript** | Compiled, object-oriented language vs browser scripting language |
+
+> **Trap:** In Java, `char` is **2 bytes** (Unicode), not 1 byte as in C.
+
+## 9. Memory aids
+- **"Gosling, Sun, 1995, first called Oak."**
+- **"Write Once, Run Anywhere: thanks to the JVM."**
+- **"JDK is the Kitchen (to cook), JRE the Restaurant (to eat), JVM the stove."**
+- **"Names: no number first, no space, no hyphen."**
+
+## 10. One-minute revision
+1. Java: James Gosling, Sun Microsystems, 1995 (Oak); now Oracle.
+2. Platform independent: Write Once, Run Anywhere.
+3. javac compiles .java into .class bytecode; JVM runs it.
+4. JDK ⊃ JRE ⊃ JVM.
+5. Program starts at public static void main(String[] args).
+6. Names: letters, digits, _ and $; no digit first; not a keyword.
+7. 8 primitives: byte, short, int, long, float, double, char, boolean.
+8. int 4 bytes; double 8; char 2 (Unicode).
+9. 7 / 2 = 3 with ints.
+10. Compiler: whole program first; interpreter: line by line.
+
+## 11. Practice questions
+**Q1 (Easy).** Who created Java?
+- A) Guido van Rossum  B) James Gosling  C) Dennis Ritchie  D) Brendan Eich
 - **Answer: B.**
 
-**Q2 (Easy).** Which Java primitive type uses 8 bytes?
-- A) short  B) char  C) int  D) long
-- **Answer: D.**
-
-**Q3 (Medium).** Compiled Java code is called:
-- A) source code  B) markup  C) bytecode  D) machine code for one CPU
+**Q2 (Easy).** Which is a valid variable name in Java?
+- A) 2total  B) total-marks  C) total_marks  D) total marks
 - **Answer: C.**
 
-**Q4 (Medium).** What does `System.out.println(7 / 2);` print?
-- A) 3.5  B) 4  C) 3  D) 3.0
+**Q3 (Easy).** Which program changes the whole source code into machine code before it runs?
+- A) Interpreter  B) Compiler  C) Loader  D) Linker
+- **Answer: B.**
+
+**Q4 (Medium).** What does the Java compiler produce?
+- A) Machine code for one CPU  B) Bytecode (.class)  C) HTML  D) An .exe only
+- **Answer: B.**
+
+**Q5 (Medium).** Which runs Java bytecode?
+- A) JDK  B) JVM  C) javac  D) IDE
+- **Answer: B.**
+
+**Q6 (Medium).** What was Java first called?
+- A) Green  B) Oak  C) Pine  D) Coffee
+- **Answer: B.**
+
+**Q7 (Medium).** How many bytes does an int use in Java?
+- A) 1  B) 2  C) 4  D) 8
 - **Answer: C.**
 
-**Q5 (Medium).** Which is NOT a primitive type?
-- A) String  B) boolean  C) char  D) int
-- **Answer: A.**
+**Q8 (Medium).** What does `7 / 2` give when both are int?
+- A) 3.5  B) 3  C) 4  D) 1
+- **Answer: B.**
 
-**Q6 (Hard).** To compare the text of two String objects, use:
-- A) compareReference()  B) ==  C) =  D) equals()
-- **Answer: D.**
+**Q9 (Hard).** Which is needed to write and compile Java programs?
+- A) JVM only  B) JRE only  C) JDK  D) A browser
+- **Answer: C.**
+
+**Q10 (Hard).** How many bytes does a char use in Java?
+- A) 1  B) 2  C) 4  D) 8
+- **Answer: B.** Java uses Unicode characters.
 
 ## Sources
-- Java tutorials (Oracle): https://docs.oracle.com/javase/tutorial/
-- Official syllabus item "Python / Java language": MPESB 2026 rulebook, page 68. The DGT CTS 3.0 theory list covers Python only, so this note follows standard Java documentation.$n$),
-    ('java', 'oop', 'Java OOP: exam notes', $n$## Concept explanation
-**Object-oriented programming** models a program as objects that hold data and behaviour. A **class** is the blueprint; an **object** is one instance.
+- Oracle, The Java Tutorials: https://docs.oracle.com/javase/tutorial/
+- Oracle, primitive data types: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
+- DGT COPA CTS 3.0 (Java module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('java', 'oop', 'Java OOP: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on object-oriented programming in Java. Expect **the four pillars (encapsulation, inheritance, polymorphism, abstraction)**, **class vs object**, **constructors**, **overloading vs overriding**, **access modifiers** and **interfaces**.
+
+## 1. Understand the topic
+**Object-oriented programming (OOP)** builds programs from **objects**: things that hold **data (fields)** and **behaviour (methods)**.
+
+- A **class** is a **blueprint**; an **object** is a real thing made from it (an **instance**).
+- Example: class `Student` (blueprint) → objects `asha`, `ravi`.
 
 ```
-        Animal
-        /    \
-      Dog    Cat
+class Student {
+    String name;          // field (attribute)
+    int marks;
+    void show() {         // method (behaviour)
+        System.out.println(name + " " + marks);
+    }
+}
+Student asha = new Student();   // new creates an object
+asha.name = "Asha";
+asha.show();
 ```
 
-## Important definitions
-- **Encapsulation**: keeping data private and giving access through methods.
-- **Inheritance**: a class takes members of another (`extends`).
-- **Polymorphism**: one name, many behaviours.
-- **Abstraction**: showing what an object does and hiding how.
+**Four pillars of OOP**
+| Pillar | Meaning | In Java |
+| --- | --- | --- |
+| **Encapsulation** | **Wrap data and methods together** and **hide** data | `private` fields with public **getters and setters** |
+| **Inheritance** | A class **gets** fields and methods of another (**reuse**) | **`extends`** |
+| **Polymorphism** | **One name, many forms** | **Overloading** (compile time) and **overriding** (run time) |
+| **Abstraction** | Show **what** it does, hide **how** | **abstract classes** and **interfaces** |
 
-## Important facts for the exam
-- A **constructor** has the class name and no return type.
-- `this` means the current object; `super` means the parent.
-- `static` members belong to the class.
-- `final`: a variable cannot be reassigned, a method cannot be overridden, a class cannot be extended.
+## 2. Constructors
+A **constructor** sets up a new object.
+- Has the **same name as the class** and **no return type** (not even void).
+- Runs **automatically** when `new` is used.
+- If you write none, Java gives a **default constructor**.
+- Constructors can be **overloaded** (different parameters).
 
-| Modifier | Visible in |
+```
+class Student {
+    String name;
+    Student(String n) { name = n; }       // parameterised constructor
+}
+Student s = new Student("Asha");
+```
+- **`this`** refers to the current object (`this.name = name;`).
+- **`super`** refers to the parent class (`super()` calls the parent's constructor).
+
+## 3. Inheritance
+```
+class Person { String name; }
+class Student extends Person { int marks; }   // Student IS-A Person
+```
+
+| Type | Supported with classes? |
 | --- | --- |
-| private | same class |
-| (none) | same package |
-| protected | package and subclasses |
-| public | everywhere |
+| Single (A → B) | Yes |
+| Multilevel (A → B → C) | Yes |
+| Hierarchical (A → B, A → C) | Yes |
+| **Multiple** (B and C → D) | **No** for classes; **yes through interfaces** |
 
-## Comparisons and differences
+- Every class inherits from **`Object`** (the root class).
+- A **`final`** class cannot be inherited; a final method cannot be overridden; a final variable is a constant.
+
+## 4. Polymorphism
 | Overloading | Overriding |
 | --- | --- |
-| Same name, different parameters | Subclass redefines parent method |
-| Decided at compile time | Decided at run time |
+| Same method name, **different parameters** | Same name **and same parameters** |
+| In the **same class** | In a **child class** |
+| **Compile-time** (static) polymorphism | **Run-time** (dynamic) polymorphism |
+| `add(int, int)` and `add(double, double)` | Child's `show()` replaces parent's `show()` |
 
+## 5. Abstraction: abstract classes and interfaces
 | Abstract class | Interface |
 | --- | --- |
-| Can hold fields and constructors | No constructors |
-| A class extends one | A class implements many |
+| `abstract class Shape` | `interface Printable` |
+| Can have normal and **abstract** (bodyless) methods | Methods are abstract by default (Java 8+ allows default and static methods) |
+| Can have fields and constructors | Only constants (public static final) |
+| A class **extends one** | A class can **implement many** |
+| **Cannot create objects** of it | Cannot create objects of it |
 
-## Practical example
-```
-class Animal { String sound() { return "..."; } }
-class Dog extends Animal {
-    @Override String sound() { return "Woof"; }
-}
-// Animal a = new Dog();  a.sound() returns "Woof"
-```
+## 6. Access modifiers
+| Modifier | Same class | Same package | Subclass (other package) | Everywhere |
+| --- | --- | --- | --- | --- |
+| **private** | Yes | No | No | No |
+| default (none) | Yes | Yes | No | No |
+| **protected** | Yes | Yes | Yes | No |
+| **public** | Yes | Yes | Yes | Yes |
 
-## Important exam points
-- Java allows **single inheritance** of classes.
-- Objects are created with `new`.
-- An abstract class cannot be instantiated.
-- Unused objects are removed by **garbage collection**.
+- **`static`** members belong to the **class**, not each object (shared); `main` is static so it runs without an object.
+- A **package** groups classes (`java.util`, `java.io`); `import` brings them in.
 
-## Commonly confused
-- **Class vs object**: blueprint versus instance.
-- **extends vs implements**: inherit a class versus fulfil an interface.
+## 7. Exceptions and other terms
+- **Exception handling**: `try`, `catch`, `finally`, `throw` (throw one exception), `throws` (declare it in a method).
+- **Checked** exceptions (IOException) must be handled; **unchecked** ones (ArithmeticException for divide by zero, NullPointerException, ArrayIndexOutOfBoundsException) need not be.
+- **Garbage collection**: Java frees memory of unused objects **automatically**.
+- **Wrapper classes**: Integer, Double, Character (objects for primitives).
 
-## Quick revision
-1. Four pillars: encapsulation, inheritance, polymorphism, abstraction.
-2. Overload: parameters differ.
-3. Override: subclass redefines.
-4. One parent class only.
-5. Many interfaces allowed.
+## 8. Asked in past papers
+- No OOP-only question has been asked yet; these are the standard question types for this topic.
 
-## Practice questions
-**Q1 (Easy).** Which keyword creates an object?
-- A) new  B) static  C) class  D) this
-- **Answer: A.**
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Class vs object** | Blueprint vs real instance |
+| **Overloading vs overriding** | Different parameters, same class, compile time vs same parameters, child class, run time |
+| **extends vs implements** | Inherit a class vs use an interface |
+| **Abstract class vs interface** | One, can have fields and constructors vs many, constants only |
+| **private vs protected** | Own class only vs package and subclasses |
+| **this vs super** | Current object vs parent class |
+| **Constructor vs method** | Class name, no return type, runs with new vs any name, has a return type |
+| **throw vs throws** | Throws an exception vs declares one |
+| **final vs finally** | Cannot change vs block that always runs |
 
-**Q2 (Easy).** Which keyword makes one class inherit another?
-- A) import  B) super  C) implements  D) extends
-- **Answer: D.**
+> **Trap:** Java does **not** allow multiple inheritance of **classes** (to avoid the "diamond problem"). It is done with **interfaces**.
 
-**Q3 (Medium).** Keeping fields private and using get and set methods is:
-- A) compilation  B) overloading  C) encapsulation  D) inheritance
-- **Answer: C.**
+## 10. Memory aids
+- **"A PIE"**: Abstraction, Polymorphism, Inheritance, Encapsulation.
+- **"Overload = same class, more Loads of parameters; Override = child Overrules parent."**
+- **"Class is the cutter, object is the cookie."**
+- **"Constructor: class name, no return, runs on new."**
 
-**Q4 (Medium).** Two methods named `add` with different parameter lists show:
-- A) abstraction  B) overloading  C) casting  D) overriding
+## 11. One-minute revision
+1. Class = blueprint; object = instance made with new.
+2. Four pillars: encapsulation, inheritance, polymorphism, abstraction.
+3. Encapsulation: private fields + getters and setters.
+4. Inheritance: extends; no multiple inheritance of classes.
+5. Overloading: compile time; overriding: run time.
+6. Abstract class: extends one; interface: implements many.
+7. Constructor: same name as the class, no return type.
+8. this = current object; super = parent.
+9. private < default < protected < public.
+10. static belongs to the class; garbage collection is automatic.
+
+## 12. Practice questions
+**Q1 (Easy).** A blueprint from which objects are made is a:
+- A) Method  B) Class  C) Package  D) Variable
 - **Answer: B.**
 
-**Q5 (Medium).** A final class cannot be:
-- A) compiled  B) imported  C) extended  D) instantiated
+**Q2 (Easy).** Which keyword is used to inherit a class?
+- A) implements  B) extends  C) inherits  D) super
+- **Answer: B.**
+
+**Q3 (Easy).** Which keyword creates an object?
+- A) class  B) new  C) this  D) create
+- **Answer: B.**
+
+**Q4 (Medium).** Hiding data with private fields and public getters and setters is:
+- A) Inheritance  B) Encapsulation  C) Polymorphism  D) Recursion
+- **Answer: B.**
+
+**Q5 (Medium).** Two methods in one class have the same name but different parameters. This is:
+- A) Overriding  B) Overloading  C) Inheritance  D) Abstraction
+- **Answer: B.**
+
+**Q6 (Medium).** Which statement about a constructor is true?
+- A) It returns int  B) It has the same name as the class and no return type  C) It must be static  D) It is called by hand only
+- **Answer: B.**
+
+**Q7 (Medium).** Which access modifier makes a member visible only inside its own class?
+- A) public  B) protected  C) private  D) default
 - **Answer: C.**
 
-**Q6 (Hard).** `Animal a = new Dog(); a.sound();` runs the Dog version because of:
-- A) static binding  B) garbage collection  C) encapsulation  D) run-time polymorphism
-- **Answer: D.**
+**Q8 (Medium).** How does Java achieve multiple inheritance?
+- A) Through classes  B) Through interfaces  C) Through packages  D) It cannot at all
+- **Answer: B.**
+
+**Q9 (Hard).** Method overriding is an example of:
+- A) Compile-time polymorphism  B) Run-time polymorphism  C) Encapsulation  D) Abstraction only
+- **Answer: B.**
+
+**Q10 (Hard).** Which keyword refers to the parent class?
+- A) this  B) super  C) parent  D) base
+- **Answer: B.**
 
 ## Sources
-- Java tutorials (Oracle): https://docs.oracle.com/javase/tutorial/
-- Official syllabus item "Python / Java language": MPESB 2026 rulebook, page 68. The DGT CTS 3.0 theory list covers Python only, so this note follows standard Java documentation.$n$),
+- Oracle, Object-Oriented Programming Concepts: https://docs.oracle.com/javase/tutorial/java/concepts/
+- Oracle, controlling access to members of a class: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+- DGT COPA CTS 3.0 (Java module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('javascript', 'basics', 'JavaScript basics: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on JavaScript basics. The papers asked **= vs == vs ===**, **square brackets for arrays**, **the for loop**, **switch**, **Math.cos uses radians**, and **types of error** (syntax error = parsing error; runtime error = exception).
 
 ## 1. Understand the topic
@@ -7014,218 +7384,303 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - IANA port number registry: https://www.iana.org/assignments/service-names-port-numbers
 - RFC 1918 (private IPv4 addresses): https://www.rfc-editor.org/rfc/rfc1918
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('os-hardware', 'dos', 'DOS commands: exam notes', $n$## Concept explanation
-**MS-DOS** is an older text-based operating system: you type a command and press Enter. Windows still offers many DOS-style commands in the **Command Prompt** (`cmd`).
+    ('os-hardware', 'dos', 'DOS commands: exam notes', $n$> **Exam focus:** DOS gives **under 1 of the 100 questions**, but the same commands appear in Windows Command Prompt questions. The papers asked **DOS = Disk Operating System**, **.BAT = batch file** and **MORE shows a long file one screen at a time**. Learn **internal vs external commands**, **wildcards** and **the start-up files**.
 
-A DOS command is either **internal** or **external**. Internal commands are built into the command interpreter (`COMMAND.COM` in DOS). External commands are separate program files on the disk.
+## 1. Understand the topic
+**DOS** = **Disk Operating System**. **MS-DOS** (Microsoft, **1981**, for the IBM PC) is a **single-user, single-tasking** OS with a **CLI** (command line interface): you type commands at a prompt such as **`C:\\>`**.
 
-```
- C:\>  dir  /p
- ───   ───  ──
- prompt command switch
-```
+- Microsoft bought **86-DOS (QDOS)** from Seattle Computer Products and sold it as **MS-DOS**; IBM's version was **PC-DOS**.
+- Last stand-alone version: **MS-DOS 6.22** (1994). Windows **Command Prompt (cmd.exe)** keeps most DOS commands.
+- DOS commands are **not case sensitive** (`DIR` = `dir`).
+- File names in DOS followed the **8.3 rule**: up to 8 characters, a dot, and a 3-character extension (`REPORT.TXT`).
 
-## Important definitions
-- **Prompt**: text showing that DOS is waiting, for example `C:\>`.
-- **Switch**: option after a command, starting with `/`.
-- **Path**: location of a file, for example `C:\Data\a.txt`.
-- **Wildcard**: `*` matches any number of characters, `?` matches one.
-
-## Important facts for the exam
+## 2. Internal and external commands
 | Internal commands | External commands |
 | --- | --- |
-| DIR, CD, MD, RD, COPY, DEL, REN, TYPE, CLS, DATE, TIME, VER, VOL | FORMAT, CHKDSK, XCOPY, TREE, ATTRIB, LABEL, DISKCOPY |
+| Built into **COMMAND.COM** (loaded in memory) | Separate program files on disk (.COM or .EXE) |
+| Work without any other file | Need their file to be present |
+| `DIR`, `CD`, `MD`, `RD`, `COPY`, `DEL`, `REN`, `TYPE`, `CLS`, `DATE`, `TIME`, `VER`, `VOL`, `PATH`, `PROMPT`, `ECHO` | `FORMAT`, `CHKDSK`, `XCOPY`, `DISKCOPY`, `TREE`, `ATTRIB`, `MORE`, `SORT`, `FIND`, `EDIT`, `DELTREE`, `LABEL`, `SYS` |
 
-- Executable file types: `.COM`, `.EXE`, `.BAT`.
-- A batch file has the extension `.BAT` and runs commands in order. DOS runs `AUTOEXEC.BAT` at start-up.
-- Classic DOS names follow **8.3**: up to 8 characters, a dot, up to 3 for the extension.
-- Reserved characters in names include `\ / : * ? " < > |`.
-
-## Comparisons and differences
-| COPY | XCOPY |
+## 3. Commands to know
+| Command | Job |
 | --- | --- |
-| Copies files | Copies files and folder trees |
-| Internal | External |
+| **`DIR`** | List files and folders; `DIR /P` page by page; `DIR /W` wide; `DIR /S` include subfolders |
+| **`CD` (`CHDIR`)** | Change folder; `CD ..` up one level; `CD \\` to the root |
+| **`MD` (`MKDIR`)** | Make a folder |
+| **`RD` (`RMDIR`)** | Remove an **empty** folder |
+| **`COPY`** | Copy files; `COPY CON file.txt` creates a file from the keyboard (end with **Ctrl + Z** or F6) |
+| **`XCOPY`** | Copy folders with subfolders |
+| **`DEL` / `ERASE`** | Delete files |
+| **`REN`** | Rename |
+| **`TYPE`** | Show the contents of a text file |
+| **`MORE`** | Show text **one screen at a time** (`TYPE file.txt` piped into `MORE`, or `MORE < file.txt`) |
+| **`CLS`** | Clear the screen |
+| `DATE`, `TIME`, `VER`, `VOL` | Show or set date and time; DOS version; disk label and serial |
+| **`FORMAT`** | Prepare a disk (erases it); `FORMAT A: /S` also makes it bootable |
+| **`CHKDSK`** | Check a disk for errors |
+| **`ATTRIB`** | Show or change attributes: **R** read-only, **H** hidden, **S** system, **A** archive (`ATTRIB +H file`) |
+| `TREE` | Show the folder structure as a tree |
+| `DISKCOPY` | Copy a whole floppy disk |
+| `EDIT` | Text editor |
+| `HELP` or `command /?` | Help |
 
-| DEL | RD |
+## 4. Wildcards and redirection
+| Symbol | Meaning | Example |
+| --- | --- | --- |
+| `*` | Any number of characters | `DEL *.TMP` |
+| **`?`** | **One** character | `DIR FILE?.TXT` |
+| `>` | Send output to a file (overwrite) | `DIR > LIST.TXT` |
+| `>>` | Append output | |
+| `<` | Take input from a file | `SORT < NAMES.TXT` |
+| Pipe | Send one command's output into another (the vertical bar) | DIR piped into MORE |
+
+- `*.*` means **all files**.
+
+## 5. Files and start-up
+| File | Job |
 | --- | --- |
-| Deletes files | Removes an empty folder |
+| **IO.SYS** and **MSDOS.SYS** | Hidden system files loaded at boot |
+| **COMMAND.COM** | The **command interpreter**; holds the internal commands |
+| **CONFIG.SYS** | Settings: device drivers and memory, read at start-up |
+| **AUTOEXEC.BAT** | **Batch file that runs automatically** at start-up |
 
-## Practical example
-```
-C:\>md school
-C:\>cd school
-C:\school>copy con note.txt
-Hello class
-^Z
-        1 file(s) copied.
-C:\school>type note.txt
-Hello class
-```
-`copy con` creates a file from the keyboard. Press **Ctrl + Z** or **F6** to finish.
+**Extensions**
+| Extension | Type |
+| --- | --- |
+| **.BAT** | **Batch file**: a list of DOS commands run one after another |
+| **.COM** / **.EXE** | Executable programs |
+| .SYS | System files |
+| .TXT | Text |
 
-## Important exam points
-- `cd ..` goes up one level; `cd \` goes to the root.
-- `dir /w` wide list, `dir /p` page by page, `dir /s` includes subfolders.
-- `ren old.txt new.txt` renames. `del *.tmp` deletes all files ending in .tmp.
-- `>` writes output to a file, `>>` appends, `|` sends output to another command.
-- `help` or `command /?` shows usage.
+- Boot order of loading: **IO.SYS → MSDOS.SYS → CONFIG.SYS → COMMAND.COM → AUTOEXEC.BAT**.
+- **Drive letters**: A: and B: were floppy drives; **C:** is the first hard disk partition.
+- **Path**: `C:\COPA\NOTES\A.TXT`; `\\` separates folders (backslash); `..` = parent folder.
 
-## Commonly confused
-- **md / mkdir** create; **rd / rmdir** remove; **cd / chdir** change folder.
-- `*.*` means all files with any name and extension.
-- `?at.txt` matches `cat.txt` and `bat.txt`, but not `flat.txt`.
-- **VER** shows the OS version; **VOL** shows the disk label.
-- **FORMAT** erases a drive. **CHKDSK** checks it.
+## 6. Asked in past papers
+- DOS = **Disk Operating System**.
+- A **.BAT** file is a **batch file**.
+- **MORE** shows a long text file one screen at a time.
 
-## Quick revision
-1. DOS is a command line, single-user system.
-2. DIR, CD, COPY, DEL, CLS are internal.
-3. FORMAT, CHKDSK, XCOPY, ATTRIB are external.
-4. `*` many characters, `?` one character.
-5. 8.3 file naming.
-6. Batch files end in .BAT.
-7. `copy con` creates a small text file.
+## 7. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Internal vs external** | In COMMAND.COM vs a separate file on disk |
+| **COPY vs XCOPY** | Files vs folders with subfolders |
+| **DEL vs RD** | Files vs empty folders |
+| **TYPE vs MORE** | Shows the whole file vs one screen at a time |
+| `*` vs `?` | Many characters vs one character |
+| **CONFIG.SYS vs AUTOEXEC.BAT** | Settings and drivers vs commands run at start-up |
+| **FORMAT vs CHKDSK** | Erases and prepares vs checks for errors |
+| **MS-DOS vs Command Prompt** | Old OS vs a window inside Windows |
 
-## Practice questions
-**Q1 (Easy).** Which is an internal DOS command?
-- A) FORMAT  B) CHKDSK  C) CLS  D) XCOPY
+> **Trap:** `RD` removes only an **empty** folder. To remove a folder with files, old DOS used **DELTREE**; Windows uses `RD /S`.
+
+## 8. Memory aids
+- **"MD makes, CD changes, RD removes."**
+- **"MORE = more pages, one screen at a time."**
+- **"AUTOEXEC = AUTOmatically EXECuted."**
+- **"Star for many, question mark for one."**
+- **"BAT = a Batch of commands."**
+
+## 9. One-minute revision
+1. DOS = Disk Operating System; MS-DOS 1981; single-user, single-task, CLI.
+2. Prompt C:\\>; commands not case sensitive.
+3. 8.3 file names.
+4. Internal (in COMMAND.COM): DIR, CD, MD, RD, COPY, DEL, REN, TYPE, CLS.
+5. External (separate files): FORMAT, CHKDSK, XCOPY, ATTRIB, MORE, TREE.
+6. MORE shows one screen at a time.
+7. ATTRIB: R, H, S, A.
+8. Wildcards: * many, ? one.
+9. .BAT = batch file; AUTOEXEC.BAT runs at start-up.
+10. CONFIG.SYS holds drivers and settings.
+
+## 10. Practice questions
+**Q1 (Easy).** What does DOS stand for?
+- A) Data Operating System  B) Disk Operating System  C) Digital Output System  D) Direct Operating Software
+- **Answer: B.**
+
+**Q2 (Easy).** Which command clears the screen?
+- A) CLR  B) CLS  C) CLEAR  D) DEL
+- **Answer: B.**
+
+**Q3 (Easy).** What kind of file has the extension .BAT?
+- A) Backup file  B) Batch file  C) Binary file  D) Battery file
+- **Answer: B.**
+
+**Q4 (Medium).** Which command shows a long text file one screen at a time?
+- A) TYPE  B) MORE  C) DIR  D) EDIT
+- **Answer: B.**
+
+**Q5 (Medium).** Which is an external DOS command?
+- A) DIR  B) COPY  C) FORMAT  D) CLS
 - **Answer: C.**
 
-**Q2 (Easy).** In a batch file, which command prints a message on the screen?
-- A) ECHO  B) TREE  C) VOL  D) VER
+**Q6 (Medium).** Which file holds the internal commands?
+- A) CONFIG.SYS  B) AUTOEXEC.BAT  C) COMMAND.COM  D) IO.SYS
+- **Answer: C.**
+
+**Q7 (Medium).** Which wildcard stands for exactly one character?
+- A) *  B) ?  C) #  D) %
+- **Answer: B.**
+
+**Q8 (Medium).** Which batch file runs automatically when DOS starts?
+- A) CONFIG.SYS  B) AUTOEXEC.BAT  C) START.BAT  D) BOOT.INI
+- **Answer: B.**
+
+**Q9 (Hard).** Which command makes a file hidden?
+- A) ATTRIB +H  B) HIDE  C) REN /H  D) DIR /H
 - **Answer: A.**
 
-**Q3 (Medium).** `del ?a*.txt` deletes text files whose:
-- A) name starts with a  B) second character is a  C) name ends with a  D) name contains no a
-- **Answer: B.**
-
-**Q4 (Medium).** Which appends the folder listing to an existing file?
-- A) `dir > list.txt`  B) `dir | list.txt`  C) `dir < list.txt`  D) `dir >> list.txt`
-- **Answer: D.**
-
-**Q5 (Medium).** You are in `C:\A\B` and type `cd ..`. You are now in:
-- A) `C:\`  B) `C:\A`  C) `C:\A\B`  D) `C:\B`
-- **Answer: B.**
-
-**Q6 (Hard).** Which name is valid under the 8.3 rule?
-- A) result2026a.txt  B) my:file.doc  C) marks25.dat  D) a.html
-- **Answer: C.** `.html` has four characters.
+**Q10 (Hard).** `COPY CON note.txt` is used to:
+- A) Copy a file to the console  B) Create a file by typing at the keyboard  C) Connect a printer  D) Copy a folder
+- **Answer: B.** Finish with Ctrl + Z.
 
 ## Sources
-- DGT COPA CTS 3.0, page 15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Windows commands reference (Microsoft Learn): https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands
-- Internal/external grouping and 8.3 naming refer to classic MS-DOS.$n$),
-    ('os-hardware', 'hardware', 'Computer hardware basics: exam notes', $n$## Concept explanation
-**Hardware** is the physical part of a computer; **software** is the instructions it runs. Data goes in, is processed, is stored and comes out: the **IPO cycle**.
+- Microsoft, Windows commands reference: https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands
+- DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('os-hardware', 'hardware', 'Computer hardware basics: exam notes', $n$> **Exam focus:** This topic gives **under 1 of the 100 questions** in the operating-system section. The papers asked that **separate areas of one disk shown as C: and D: are partitions**. Learn **how the OS sees hardware**: partitions, file systems, drivers, Device Manager and Disk Management. The full hardware detail is in the **Computer hardware** subject notes.
+
+## 1. Understand the topic
+The **operating system** is the layer that lets programs use the hardware. It sees each device through a **driver**, each disk through **partitions and file systems**, and shows hardware status in tools such as **Device Manager**.
 
 ```
- Input → CPU (ALU + Control unit + Registers) → Output
-                     ↕
-          RAM (working)  ↔  Storage (permanent)
+ Application → Operating system (kernel + drivers) → Hardware
+                    │
+                    ├── Disk Management: partitions, drive letters, formats
+                    └── Device Manager: devices and drivers
 ```
 
-## Important definitions
-- **CPU**: central processing unit, carries out instructions.
-- **Motherboard**: main circuit board joining all parts.
-- **RAM**: working memory, lost when power is off.
-- **ROM**: non-volatile memory holding firmware.
-- **SMPS**: switched mode power supply, converts mains AC to low DC voltages.
-- **BIOS/UEFI**: firmware that starts the computer.
+## 2. Partitions and drive letters
+- A **partition** is a **separate section of a physical disk** that the OS shows as its own drive: one hard disk can appear as **C:** and **D:**.
+- Uses: keep the OS (C:) apart from data (D:), install two operating systems (**dual boot**), make recovery partitions.
+- A **volume** is a formatted partition with a drive letter.
+- Windows tools: **Disk Management** (`diskmgmt.msc`, or Win + X menu) to create, delete, extend, shrink and format; **DiskPart** in the command line.
 
-## Important facts for the exam
-| Unit | Size |
+| Partition style | Limits |
 | --- | --- |
-| Nibble | 4 bits |
-| Byte | 8 bits |
-| KB | 1024 bytes |
-| MB | 1024 KB |
-| GB | 1024 MB |
-| TB | 1024 GB |
+| **MBR** (Master Boot Record) | Disks up to **2 TB**; up to **4 primary** partitions (or 3 primary + 1 **extended** with logical drives); used with legacy BIOS |
+| **GPT** (GUID Partition Table) | Very large disks; up to **128** partitions in Windows; used with **UEFI** |
 
-- Speed order, fastest first: **registers, cache, RAM, SSD, hard disk**.
-- **Input**: keyboard, mouse, scanner, microphone, OMR, MICR, barcode reader.
-- **Output**: monitor, printer, speaker, plotter, projector.
-- **POST** (power on self test) checks hardware at start-up.
-- The **CMOS battery** keeps the clock and settings.
+- **Primary partition**: can hold a bootable OS. **Active** partition: the one the BIOS boots from (MBR). **Extended** partition: holds **logical drives**.
+- **Drive letters**: A: and B: were for floppies, so the first hard disk partition is **C:**.
 
-## Comparisons and differences
-| RAM | ROM |
+## 3. Formatting and file systems
+**Formatting** prepares a partition by writing a **file system**; it erases the data on it.
+
+| File system | Used by | Note |
+| --- | --- | --- |
+| FAT32 | Old Windows, pen drives | Max **4 GB per file** |
+| **NTFS** | **Windows** | Large files, permissions, encryption, compression |
+| exFAT | Pen drives, SD cards | Large files, works on Windows and Mac |
+| ext4 | Linux | |
+| APFS | macOS | |
+
+- **Quick format** only clears the file table; **full format** also checks for bad sectors.
+- **Cluster** (allocation unit): the smallest space a file can use.
+
+## 4. Drivers and Device Manager
+- A **device driver** is software that lets the OS talk to a device (printer, graphics card, Wi-Fi).
+- **Plug and Play (PnP)**: Windows finds new hardware and installs a driver by itself.
+- **Device Manager** (`devmgmt.msc`) lists every device:
+  - **Yellow exclamation mark**: driver problem or the device is not working.
+  - **Down arrow**: the device is **disabled**.
+  - Options: **Update driver**, **Roll Back Driver** (go back to the previous driver), Disable, Uninstall, Scan for hardware changes.
+- **System Information** (`msinfo32`) shows CPU, RAM, BIOS version; **dxdiag** shows graphics and sound details.
+- **Task Manager → Performance** shows CPU, memory, disk and network use live.
+
+## 5. Hardware basics the OS uses
+| Part | OS view |
 | --- | --- |
-| Volatile | Non-volatile |
-| Read and write | Mainly read |
-| Holds running programs | Holds start-up firmware |
+| CPU | Schedules processes on cores and threads |
+| RAM | Memory management; **virtual memory** (page file) when RAM is full |
+| Storage | Partitions, file systems, drive letters |
+| Input and output devices | Drivers; settings in Control Panel or Settings |
+| BIOS / UEFI | Starts the hardware, then hands over to the OS boot loader |
 
-| HDD | SSD |
+- Speed order: **registers > cache > RAM > SSD > hard disk**.
+- **32-bit** Windows can use only about **4 GB** of RAM; **64-bit** Windows can use far more.
+
+## 6. Asked in past papers
+- Separate areas of one hard disk shown as C: and D: are **partitions**.
+
+## 7. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Spinning platters | Flash memory |
-| Slower, cheaper per GB | Faster, no moving parts |
+| **Partition vs volume** | A section of the disk vs a formatted section with a letter |
+| **MBR vs GPT** | 2 TB, 4 primary partitions, BIOS vs huge disks, 128 partitions, UEFI |
+| **Primary vs extended partition** | Can boot an OS vs holds logical drives |
+| **Quick vs full format** | Clears the file table vs also checks for bad sectors |
+| **FAT32 vs NTFS** | 4 GB file limit vs large files and permissions |
+| **Disk Management vs Device Manager** | Partitions and formats vs devices and drivers |
+| **Update vs roll back driver** | Newer driver vs previous driver |
 
-| Impact printer | Non-impact printer |
-| --- | --- |
-| Dot matrix | Inkjet, laser |
+> **Trap:** Partitioning or formatting **erases data** on that partition. Back up first.
 
-## Practical example
-A PC shows the wrong date after every power cut. The CMOS battery is weak. Replace it and set the date again in BIOS setup.
+## 8. Memory aids
+- **"One disk, many rooms: partitions."**
+- **"Yellow ! = driver trouble; down arrow = disabled."**
+- **"MBR is the old 2 TB box; GPT is the big new one."**
+- **"diskmgmt for disks, devmgmt for devices."**
 
-## Important exam points
-- The **ALU** does arithmetic and logic; the **control unit** directs operations.
-- **Primary memory**: RAM and ROM. **Secondary**: HDD, SSD, optical disc, pen drive.
-- Electrical fire: use a **CO2** extinguisher, never water.
-- **PASS**: pull, aim, squeeze, sweep.
-- Wear an anti-static wrist strap when handling components.
+## 9. One-minute revision
+1. A partition is a section of a disk shown as its own drive (C:, D:).
+2. Disk Management (diskmgmt.msc) or DiskPart manage partitions.
+3. MBR: 2 TB, 4 primary; GPT: large disks, 128 partitions, UEFI.
+4. Formatting writes a file system and erases data.
+5. NTFS for Windows; FAT32 max 4 GB per file; exFAT for pen drives.
+6. Drivers let the OS use devices; Plug and Play installs them.
+7. Device Manager: yellow ! problem; down arrow disabled; roll back driver.
+8. msinfo32 shows system details.
+9. 32-bit Windows uses about 4 GB RAM.
+10. The full hardware notes are in the Computer hardware subject.
 
-## Commonly confused
-- **Memory vs storage**: RAM is temporary; disk is permanent.
-- **Cache vs virtual memory**: fast memory near the CPU versus disk space used as extra RAM.
-- **Firmware vs software**: firmware is stored in the device itself.
-- **Plotter vs printer**: a plotter draws large line drawings.
-- **Touch screen**: both input and output.
-
-## Quick revision
-1. Input, process, output, storage.
-2. ALU plus control unit plus registers make the CPU.
-3. RAM volatile, ROM non-volatile.
-4. 1 byte is 8 bits; 1 KB is 1024 bytes.
-5. Registers are the fastest storage.
-6. POST runs at start-up.
-7. CO2 for electrical fires.
-
-## More exam facts
-- **Input**: keyboard, mouse, scanner, microphone, webcam. **Output**: monitor, printer, speaker, projector.
-- **Primary memory**: RAM (volatile), ROM. **Secondary storage**: hard disk, SSD, pen drive, DVD.
-- 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB.
-- A **device driver** lets the operating system use a device. **Plug and Play** sets it up automatically.
-- Network speed is in **bps** (kbps, Mbps, Gbps); CPU speed in **GHz**.
-
-## Practice questions
-**Q1 (Easy).** How many nibbles are in 2 bytes?
-- A) 2  B) 8  C) 4  D) 16
-- **Answer: C.**
-
-**Q2 (Medium).** Which lists memory from fastest to slowest?
-- A) Cache, registers, RAM, HDD  B) Registers, cache, RAM, HDD  C) RAM, cache, registers, HDD  D) Registers, RAM, cache, HDD
+## 10. Practice questions
+**Q1 (Easy).** A hard disk appears as drives C: and D:. What are these separate areas called?
+- A) Sectors  B) Partitions  C) Clusters  D) Tracks
 - **Answer: B.**
 
-**Q3 (Easy).** Which is a secondary storage device?
-- A) RAM  B) Cache  C) Register  D) SSD
-- **Answer: D.**
-
-**Q4 (Medium).** How many MB are in 3 GB?
-- A) 3072  B) 3000  C) 1024  D) 3024
-- **Answer: A.** 3 × 1024.
-
-**Q5 (Medium).** A bank reads the special numbers printed on cheques using:
-- A) OMR  B) MICR  C) Barcode reader  D) Plotter
+**Q2 (Easy).** Software that lets the OS use a printer is a:
+- A) Compiler  B) Driver  C) Browser  D) Codec
 - **Answer: B.**
 
-**Q6 (Hard).** Which part of the CPU decides which operation happens next?
-- A) ALU  B) Cache  C) Control unit  D) SMPS
-- **Answer: C.**
+**Q3 (Easy).** Which Windows file system supports permissions and large files?
+- A) FAT16  B) NTFS  C) FAT32  D) CDFS
+- **Answer: B.**
+
+**Q4 (Medium).** Which tool creates and formats partitions in Windows?
+- A) Device Manager  B) Disk Management  C) Task Manager  D) Paint
+- **Answer: B.**
+
+**Q5 (Medium).** In Device Manager, a yellow exclamation mark means:
+- A) Device disabled  B) Driver problem  C) Device is new  D) Device is fastest
+- **Answer: B.**
+
+**Q6 (Medium).** How many primary partitions can an MBR disk have?
+- A) 2  B) 4  C) 8  D) 128
+- **Answer: B.**
+
+**Q7 (Medium).** What is the largest single file FAT32 can hold?
+- A) 2 GB  B) 4 GB  C) 32 GB  D) No limit
+- **Answer: B.**
+
+**Q8 (Medium).** Which option returns to the previous driver after a bad update?
+- A) Disable  B) Roll Back Driver  C) Uninstall  D) Scan for changes
+- **Answer: B.**
+
+**Q9 (Hard).** Which partition style is used with UEFI for very large disks?
+- A) MBR  B) GPT  C) FAT  D) NTFS
+- **Answer: B.**
+
+**Q10 (Hard).** About how much RAM can 32-bit Windows use?
+- A) 2 GB  B) 4 GB  C) 16 GB  D) 128 GB
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 14-15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Units use the binary convention common in exams (1 KB = 1024 bytes).$n$),
+- Microsoft, Disk Management: https://learn.microsoft.com/windows-server/storage/disk-management/overview-of-disk-management
+- Microsoft, Device Manager: https://support.microsoft.com/windows
+- DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('os-hardware', 'linux', 'Linux: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** are on Linux. The papers asked **folder jobs** (`/etc` settings, `/var` logs, `/usr/include` C headers), **wildcards** (`[a-c]`), **Linus Torvalds and Finland**, **Red Hat**, **open source** and **interprocess communication**. Commands and file permissions are the other favourites.
 
 ## 1. Understand the topic
@@ -7340,7 +7795,7 @@ Linux has **one tree starting at `/`** (root); there are no drive letters.
 | --- | --- |
 | Open source, free | Proprietary, paid licence |
 | One tree from `/` | Drive letters (C:, D:) |
-| Paths use `/` | Paths use `\` |
+| Paths use `/` | Paths use `\\` |
 | File names are **case sensitive** (A.txt and a.txt differ) | Not case sensitive |
 | File systems ext4, XFS | NTFS, FAT32 |
 | Administrator = root | Administrator account |
@@ -7360,7 +7815,7 @@ Linux has **one tree starting at `/`** (root); there are no drive letters.
 | **`/etc` vs `/var`** | Settings vs logs and changing data |
 | **`/bin` vs `/usr/bin`** | Essential commands vs other installed programs |
 | **`>` vs `>>`** | Overwrite vs append |
-| **`*` vs `?`** | Any text vs one character |
+| `*` vs `?` | Any text vs one character |
 | **`chmod` vs `chown`** | Permissions vs owner |
 | **`cp` vs `mv`** | Copy (original stays) vs move or rename |
 | **`$` vs `#` prompt** | Normal user vs root |
@@ -7434,107 +7889,152 @@ Linux has **one tree starting at `/`** (root); there are no drive letters.
 - Filesystem Hierarchy Standard 3.0: https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
 - DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('os-hardware', 'powershell', 'PowerShell: exam notes', $n$## Concept explanation
-**PowerShell** is Microsoft's command line shell and scripting language. Unlike Command Prompt, which passes plain text, PowerShell passes **objects** with properties from one command to the next.
+    ('os-hardware', 'powershell', 'PowerShell: exam notes', $n$> **Exam focus:** PowerShell gives **under 1 of the 100 questions**. Learn **what PowerShell is**, **the Verb-Noun cmdlet pattern**, **common cmdlets and their aliases**, **variables with $**, **.ps1 scripts and execution policy**, and how it differs from Command Prompt.
 
-Its commands are called **cmdlets** and are named **Verb-Noun**.
+## 1. Understand the topic
+**PowerShell** is Microsoft's **command-line shell and scripting language** for automating Windows (and now Linux and macOS).
 
-```
- Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
- ──────────    ─────────────────────────    ─────────────────────
- get objects        sort them                  keep five
-```
+- First released in **2006** (Windows PowerShell 1.0), led by **Jeffrey Snover** (project name **Monad**).
+- **Windows PowerShell 5.1** comes with Windows; **PowerShell 7** (open source, cross-platform, `pwsh`) is the newer edition.
+- Built on **.NET**: commands pass **objects**, not just text. This is the big difference from Command Prompt and Linux shells.
+- Scripts are saved as **.ps1** files.
+- Open it from Start, **Win + X** menu, or **Windows Terminal**. The prompt looks like `PS C:\Users\Asha>`.
+- **Not case sensitive**: `get-process` = `Get-Process`.
 
-## Important definitions
-- **Cmdlet**: a built-in PowerShell command such as `Get-Date`.
-- **Pipeline** (`|`): sends output objects to the next command.
-- **Alias**: a short name for a cmdlet.
-- **Variable**: starts with `$`, for example `$name = "Ravi"`.
-- **Script file**: extension **.ps1**.
-- **Execution policy**: a setting that controls whether scripts may run.
+## 2. Cmdlets: Verb-Noun
+PowerShell commands are called **cmdlets** ("command-lets") and are named **Verb-Noun**.
 
-## Important facts for the exam
-| Cmdlet | Purpose | Alias |
+| Cmdlet | Alias (short name) | Job |
 | --- | --- | --- |
-| Get-ChildItem | List files and folders | dir, ls, gci |
-| Set-Location | Change folder | cd, sl |
-| Get-Location | Show current folder | pwd, gl |
-| Get-Content | Show file contents | type, cat, gc |
-| Copy-Item | Copy | copy, cp |
-| Move-Item | Move | move, mv |
-| Remove-Item | Delete | del, rm |
-| New-Item | Create file or folder | ni |
-| Clear-Host | Clear screen | cls, clear |
-| Get-Help | Help for a command | help |
+| **`Get-Help`** | `help` | Help on a command (`Get-Help Get-Process -Examples`) |
+| **`Get-Command`** | `gcm` | List available commands |
+| **`Get-ChildItem`** | **`dir`, `ls`**, `gci` | List files and folders |
+| **`Set-Location`** | **`cd`** | Change folder |
+| `Get-Location` | `pwd` | Show current folder |
+| `New-Item` | `ni` | Create a file or folder (`New-Item notes -ItemType Directory`) |
+| **`Copy-Item`** | `copy`, `cp` | Copy |
+| `Move-Item` | `move`, `mv` | Move |
+| `Rename-Item` | `ren` | Rename |
+| **`Remove-Item`** | `del`, `rm` | Delete |
+| **`Get-Content`** | `type`, `cat` | Show a file's contents |
+| `Set-Content` / `Add-Content` | | Write / append text to a file |
+| `Clear-Host` | **`cls`**, `clear` | Clear the screen |
+| **`Get-Process`** | `ps` | List running programs |
+| `Stop-Process` | `kill` | End a program (`Stop-Process -Name notepad`) |
+| **`Get-Service`** | | List Windows services; `Start-Service`, `Stop-Service`, `Restart-Service` |
+| `Write-Output` / `Write-Host` | `echo` | Print text |
+| `Get-Date` | | Date and time |
+| `Test-Connection` | | Like ping |
+| `Get-NetIPAddress` | | IP addresses (like ipconfig) |
 
-- `ls`, `cat`, `cp`, `mv`, `rm` are aliases in **Windows** PowerShell; on Linux and macOS these names run the system's own programs.
+- **Common verbs**: Get, Set, New, Remove, Start, Stop, Add, Clear, Test.
+- **Parameters** start with a hyphen: `-Name`, `-Path`, `-Recurse`, `-Force`.
+- **`Get-Alias`** lists the short names.
+- **Tab** completes command and file names.
 
-## Comparisons and differences
-| Command Prompt | PowerShell |
+## 3. Pipeline, variables and scripts
+- The **pipeline** (a vertical bar) passes **objects** from one cmdlet to the next. Example: `Get-Process`, piped into `Sort-Object CPU -Descending`, piped into `Select-Object -First 5` shows the five busiest programs.
+- Useful pipeline cmdlets: **`Where-Object`** (filter), **`Sort-Object`**, **`Select-Object`**, `Measure-Object`, `Format-Table`, `Export-Csv`.
+- **Variables start with `$`**: `$name = "Asha"`. Special: `$true`, `$false`, `$null`, `$_` (the current object in the pipeline).
+- Comparison operators are words: **`-eq`, `-ne`, `-gt`, `-lt`, `-ge`, `-le`, `-like`** (not `==` or `>`).
+- Comments start with **`#`**.
+- Loops and decisions: `if`, `elseif`, `else`, `foreach`, `for`, `while`, `switch`.
+
+**Running scripts**
+- **Execution policy** controls whether scripts may run: **Restricted** (default on Windows client: no scripts), **RemoteSigned** (local scripts run; downloaded ones must be signed), AllSigned, Unrestricted, Bypass.
+- Check it with **`Get-ExecutionPolicy`**; change it with `Set-ExecutionPolicy RemoteSigned` (as administrator).
+- Run a script in the current folder with **`.\script.ps1`**.
+- **PowerShell ISE** was the old script editor; **VS Code** is used now.
+
+## 4. PowerShell vs Command Prompt
+| Command Prompt (cmd.exe) | PowerShell |
 | --- | --- |
-| Text output | Object output |
-| Batch files .bat | Scripts .ps1 |
-| Few built-in commands | Cmdlets, .NET access |
+| From MS-DOS days | 2006, built on .NET |
+| Commands pass **text** | Cmdlets pass **objects** |
+| `.bat` / `.cmd` batch files | **`.ps1`** scripts |
+| `dir`, `cd`, `copy` | Same words work as **aliases** for Verb-Noun cmdlets |
+| Limited scripting | Full scripting language, remote management |
 
-## Practical example
-```
-PS C:\> New-Item -ItemType Directory -Name lab
-PS C:\> Set-Location lab
-PS C:\lab> Set-Content a.txt "Hello"
-PS C:\lab> Get-Content a.txt
-Hello
-```
+## 5. Asked in past papers
+- No PowerShell question has been asked yet; it is in the CTS 3.0 syllabus as part of operating systems.
 
-## Important exam points
-- `Get-Command` lists available commands. `Get-Member` shows an object's properties and methods.
-- `Get-Process` lists processes; `Stop-Process` ends one. `Get-Service` lists services.
-- Comparison operators: `-eq`, `-ne`, `-gt`, `-lt`, `-ge`, `-le`. PowerShell does not use `==`.
-- `#` starts a comment.
-- PowerShell is **not case-sensitive** for command names.
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Cmdlet vs alias** | Full Verb-Noun name vs short name (`Get-ChildItem` vs `dir`) |
+| **.ps1 vs .bat** | PowerShell script vs Command Prompt batch file |
+| **`-eq` vs `=`** | Compares vs assigns |
+| **Restricted vs RemoteSigned** | No scripts vs local scripts run |
+| **Get-Content vs Set-Content** | Reads vs writes |
+| **Windows PowerShell 5.1 vs PowerShell 7** | Built into Windows vs open source, cross-platform |
+| **Write-Host vs Write-Output** | Only shows on screen vs sends to the pipeline |
 
-## Commonly confused
-- **Get-Help vs Get-Command**: explains one command versus finds commands.
-- **Set-Content vs Add-Content**: overwrite versus append.
-- `>` in PowerShell redirects output; it does not mean "greater than". Use `-gt`.
+> **Trap:** In PowerShell, `>` is **redirection to a file**, not "greater than". For comparison write **`-gt`**.
 
-## Quick revision
-1. Cmdlets are Verb-Noun.
-2. The pipeline carries objects.
-3. Scripts end in .ps1.
-4. Get-ChildItem lists; Set-Location changes folder.
-5. Get-Help explains; Get-Member inspects.
-6. Use -eq and -gt for comparison.
-7. Execution policy controls scripts.
+## 7. Memory aids
+- **"Verb-Noun, like Get-Process: do what, to what."**
+- **"Dollar for variables."**
+- **"Words for comparing: -eq, -gt, -lt."**
+- **"Restricted at first: scripts stay off."**
+- **"Dot-slash to run a script here: .\script.ps1."**
 
-## Practice questions
-**Q1 (Easy).** PowerShell script files use the extension:
-- A) .bat  B) .sh  C) .exe  D) .ps1
-- **Answer: D.**
+## 8. One-minute revision
+1. PowerShell: Microsoft shell and scripting language, 2006, Jeffrey Snover.
+2. Built on .NET; passes objects.
+3. Cmdlets named Verb-Noun.
+4. Get-Help, Get-Command, Get-ChildItem (dir, ls), Set-Location (cd).
+5. Copy-Item, Move-Item, Remove-Item, Get-Content.
+6. Get-Process, Stop-Process, Get-Service.
+7. Variables start with $; comments with #.
+8. Comparisons: -eq, -ne, -gt, -lt.
+9. Scripts are .ps1; default policy Restricted; Get-ExecutionPolicy.
+10. PowerShell 7 is open source and cross-platform.
 
-**Q2 (Easy).** Which follows the cmdlet naming style?
-- A) Get-Service  B) ServiceGet  C) get_service  D) ListService.exe
-- **Answer: A.**
-
-**Q3 (Medium).** Which cmdlet shows the properties of objects in the pipeline?
-- A) Get-Help  B) Get-Member  C) Get-Content  D) Get-Location
+## 9. Practice questions
+**Q1 (Easy).** PowerShell commands are called:
+- A) Applets  B) Cmdlets  C) Macros  D) Batches
 - **Answer: B.**
 
-**Q4 (Medium).** Which tests whether `$x` equals 5?
-- A) `$x == 5`  B) `$x = 5`  C) `$x -eq 5`  D) `$x equals 5`
-- **Answer: C.** `=` assigns a value.
+**Q2 (Easy).** What is the file extension of a PowerShell script?
+- A) .bat  B) .ps1  C) .sh  D) .exe
+- **Answer: B.**
 
-**Q5 (Medium).** To add a line to a file without erasing it, use:
-- A) Set-Content  B) New-Item  C) Clear-Content  D) Add-Content
-- **Answer: D.**
-
-**Q6 (Hard).** What passes through the PowerShell pipeline?
-- A) Objects  B) Only plain text  C) Only file names  D) Only numbers
+**Q3 (Easy).** Which cmdlet shows help?
+- A) Get-Help  B) Show-Help  C) Help-Me  D) Find-Command
 - **Answer: A.**
 
+**Q4 (Medium).** PowerShell cmdlet names follow which pattern?
+- A) Noun-Verb  B) Verb-Noun  C) Verb only  D) Noun only
+- **Answer: B.**
+
+**Q5 (Medium).** Which cmdlet lists files and folders?
+- A) Get-Process  B) Get-ChildItem  C) Get-Service  D) Set-Location
+- **Answer: B.**
+
+**Q6 (Medium).** PowerShell variables start with:
+- A) #  B) @  C) $  D) %
+- **Answer: C.**
+
+**Q7 (Medium).** Which operator checks "greater than" in PowerShell?
+- A) >  B) -gt  C) gt  D) =>
+- **Answer: B.**
+
+**Q8 (Medium).** Which cmdlet ends a running program?
+- A) Remove-Item  B) Stop-Process  C) Clear-Host  D) Get-Process
+- **Answer: B.**
+
+**Q9 (Hard).** What is the default execution policy on Windows client PCs?
+- A) Unrestricted  B) Restricted  C) Bypass  D) AllSigned
+- **Answer: B.**
+
+**Q10 (Hard).** What do PowerShell commands pass to each other through the pipeline?
+- A) Plain text only  B) Objects  C) Files  D) Images
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- PowerShell documentation (Microsoft Learn): https://learn.microsoft.com/powershell/scripting/overview
-- About aliases: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_aliases$n$),
+- Microsoft Learn, What is PowerShell?: https://learn.microsoft.com/powershell/scripting/overview
+- Microsoft Learn, about Execution Policies: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies
+- DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('os-hardware', 'windows', 'Windows operating system: exam notes', $n$> **Exam focus:** About **6 of the 100 questions** come from Windows and operating-system basics. Most asked: **Windows key shortcuts**, **which tool does a job** (Task Manager, Disk Management, Control Panel), **file systems**, **Recycle Bin**, **boot and power options** and **Windows history**.
 
 ## 1. Understand the topic
@@ -7762,194 +8262,401 @@ An **operating system (OS)** is system software that manages the hardware and le
 - DGT COPA CTS 3.0, pages 13-15 (operating system scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Windows keyboard shortcuts: https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
-    ('python', 'basics', 'Python basics: exam notes', $n$## Concept explanation
-**Python** is a high-level, interpreted language created by **Guido van Rossum** and first released in **1991**. Blocks are shown by **indentation**, not braces.
+    ('python', 'basics', 'Python basics: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on Python basics. Expect **who made Python**, **valid variable names**, **data types and `type()`**, operators (`//`, `%` and the power sign), **lists vs tuples vs dictionaries**, and **what a short line of code prints**.
 
-```
-name = input("Name: ")
-print("Hello", name)
-```
+## 1. Understand the topic
+**Python** is a **high-level, interpreted, general-purpose** language known for simple, readable code.
 
-## Important definitions
-- **Interpreter**: runs code without a separate compile step by the user.
-- **Variable**: a name bound to a value; no type declaration.
-- **Casting**: converting a type, such as `int("5")`.
-- **IDLE**: the editor that comes with Python.
+- Created by **Guido van Rossum**; first released in **1991**. Named after the comedy show *Monty Python's Flying Circus*, not the snake.
+- **Interpreted**: runs line by line (the interpreter is **CPython**). Files end in **.py**.
+- **Dynamically typed**: no need to declare types; `x = 5` makes an int.
+- **Indentation** (usually 4 spaces) marks blocks instead of curly brackets. Wrong indentation gives an **IndentationError**.
+- **Case sensitive**: `Name` and `name` are different.
+- Python 3 is current; Python 2 ended in 2020.
+- Used for data science, AI, web (Django, Flask), automation and scripting.
+- The interactive prompt is **`>>>`** (IDLE comes with Python).
 
-## Important facts for the exam
-| Type | Example | Changeable |
+## 2. Variables and names
+- Rules: letters, digits and underscore; **cannot start with a digit**; no spaces or hyphens; cannot be a **keyword**.
+- Valid: `total_marks`, `_count`, `marks2`. Invalid: `2marks`, `total-marks`, `total marks`, `class`.
+- **Keywords** (35 in Python 3): `if`, `else`, `elif`, `for`, `while`, `def`, `return`, `class`, `import`, `True`, `False`, `None`, `and`, `or`, `not`, `in`, `is`, `lambda`, `try`, `except`, `pass`, `break`, `continue`...
+- Many at once: `a, b = 5, 10`. Swap: `a, b = b, a`.
+- Comments start with **`#`**. Triple quotes `""" """` make a **docstring** or multi-line string.
+
+## 3. Data types
+| Type | Example | `type()` shows |
 | --- | --- | --- |
-| int, float, bool | 5, 2.5, True | no |
-| str | "abc" | no |
-| list | [1, 2] | yes |
-| tuple | (1, 2) | no |
-| set | {1, 2} | yes |
-| dict | {"a": 1} | yes |
+| Integer | `25` | `<class 'int'>` |
+| Float | `3.14` | `float` |
+| Complex | `2 + 3j` | `complex` |
+| String | `"COPA"` or `'COPA'` | `str` |
+| Boolean | `True`, `False` (capital T and F) | `bool` |
+| **List** | `[1, 2, 3]` | `list` (**mutable**: can change) |
+| **Tuple** | `(1, 2, 3)` | `tuple` (**immutable**: cannot change) |
+| **Set** | `{1, 2, 3}` | `set` (no repeats, no order) |
+| **Dictionary** | `{"name": "Asha", "age": 20}` | `dict` (**key : value** pairs) |
+| None | `None` | `NoneType` |
 
-- Comments start with `#`. Source files end in `.py`.
-- `input()` always returns a **string**.
+- Conversion: `int("5")` → 5, `float(3)` → 3.0, `str(10)` → "10", `list("ab")` → ['a', 'b'].
+- `len("COPA")` → 4.
 
-## Comparisons and differences
-| Operator | Meaning | Example |
+## 4. Operators
+| Operator | Meaning | Example → result |
 | --- | --- | --- |
-| / | true division | 7/2 = 3.5 |
-| // | floor division | 7//2 = 3 |
-| % | remainder | 7%2 = 1 |
-| ** | power | 2**3 = 8 |
+| `+ - *` | Add, subtract, multiply | `7 * 2` → 14 |
+| `/` | Division, **always a float** | `7 / 2` → 3.5 |
+| **`//`** | **Floor division** (whole part) | `7 // 2` → 3 |
+| **`%`** | **Modulus** (remainder) | `7 % 2` → 1 |
+| `**` (two stars) | **Power** | `2 ** 3` → 8 |
+| `== != > < >= <=` | Comparison | `5 == 5` → True |
+| `and or not` | Logical (words, not symbols) | `True and False` → False |
+| `in`, `not in` | Membership | `"a" in "cat"` → True |
+| `is` | Same object | |
+| `+=`, `-=` | Update | `x += 1` |
 
-| == | is |
+- Order: `**` first, then `* / // %`, then `+ -`. So `2 + 3 * 2 ** 2` = 2 + 3 × 4 = **14**.
+- Python has **no `++`** operator; write `x += 1`.
+
+## 5. Input and output
+```
+name = input("Your name: ")    # input() always returns a string
+age = int(input("Age: "))      # convert to a number
+print("Hello", name)           # Hello Asha  (space between items)
+print("A", "B", sep="-")       # A-B
+print("No new line", end="")
+print(f"{name} is {age}")      # f-string
+```
+
+## 6. Strings, lists and dictionaries
+**Strings** are **immutable** and indexed from **0**; negative index counts from the end.
+```
+s = "PYTHON"
+s[0]     → 'P'      s[-1]   → 'N'
+s[0:3]   → 'PYT'    (slice: start included, end excluded)
+s[::-1]  → 'NOHTYP' (reversed)
+s.lower(), s.upper(), s.replace("P", "J"), s.split(","), s.strip()
+"ab" * 3 → 'ababab'     "ab" + "cd" → 'abcd'
+```
+
+**Lists**
+```
+marks = [82, 75, 91]
+marks.append(60)       # add at the end  → [82, 75, 91, 60]
+marks.insert(0, 50)    # add at position 0
+marks.remove(75)       # remove by value
+marks.pop()            # remove and return the last item
+marks.sort()           # sort in place
+len(marks), max(marks), min(marks), sum(marks)
+```
+
+**Dictionaries**
+```
+d = {"name": "Asha", "age": 20}
+d["name"]       → 'Asha'
+d["city"] = "Indore"      # add a key
+d.keys(), d.values(), d.items(), d.get("age")
+```
+Keys must be unique and immutable.
+
+## 7. Errors
+| Error | Cause |
 | --- | --- |
-| Same value | Same object |
+| **SyntaxError** | Breaks the language rules (missing colon or bracket) |
+| **IndentationError** | Wrong spaces at the start of a line |
+| **NameError** | Using a variable that was never made |
+| **TypeError** | Wrong type, e.g. `"5" + 2` |
+| **ValueError** | Right type, wrong value, e.g. `int("abc")` |
+| **ZeroDivisionError** | Dividing by 0 |
+| **IndexError** | List index out of range |
+| KeyError | Missing dictionary key |
 
-## Practical example
-```
-s = "COMPUTER"
-print(s[0], s[-1], s[0:4], len(s))
-```
-Output: `C R COMP 8`
+## 8. Asked in past papers
+- No Python-only question has been asked yet. The C/Java question on **valid variable names** (`total_marks` is valid; no digit at the start, no space or hyphen) follows the same rules in Python.
 
-## Important exam points
-- Indexing starts at 0; negative indexes count from the end.
-- A slice stops **before** the end index.
-- `{}` makes an empty dictionary; `set()` an empty set.
-- Python is **case-sensitive**.
+## 9. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **List vs tuple** | `[ ]`, mutable vs `( )`, immutable |
+| **Dictionary vs set** | Key : value pairs vs unique values only |
+| **/ vs //** | 7 / 2 = 3.5 vs 7 // 2 = 3 |
+| **% vs //** | Remainder vs whole quotient |
+| **`=` vs `==`** | Assigns vs compares |
+| **append vs insert** | At the end vs at a given position |
+| **remove vs pop** | By value vs by position (last by default) |
+| **SyntaxError vs runtime errors** | Before running vs while running |
+| **Python vs Java** | Interpreted, indentation, dynamic types vs compiled to bytecode, braces, declared types |
 
-## Commonly confused
-- **List vs tuple**: changeable versus fixed.
-- **= vs ==**: assign versus compare.
-- **"5" + "2"** gives "52"; `"5" * 3` gives "555".
+> **Trap:** `input()` always returns a **string**. `input() + 5` gives a TypeError; use `int(input())`.
 
-## Quick revision
-1. Created by Guido van Rossum.
-2. Indentation defines blocks.
-3. input() returns str.
-4. // floors the result.
-5. Tuples cannot change.
+## 10. Memory aids
+- **"Guido, 1991, Monty Python."**
+- **"List can be Lengthened (mutable); Tuple is Tied (immutable)."**
+- **"Double slash drops the decimal; percent keeps the remainder."**
+- **"Index starts at zero, slice stops before the end."**
 
-## Practice questions
-**Q1 (Easy).** Which of these cannot be changed after creation?
-- A) dict  B) set  C) tuple  D) list
+## 11. One-minute revision
+1. Python: Guido van Rossum, 1991; interpreted; .py files.
+2. Indentation marks blocks; case sensitive; # for comments.
+3. Names: no digit at the start, no spaces, not a keyword.
+4. Types: int, float, str, bool, list, tuple, set, dict, None.
+5. / float division; // floor division; % remainder; `**` power.
+6. input() returns a string.
+7. Strings and tuples are immutable; lists and dicts are mutable.
+8. s[0] first; s[-1] last; s[::-1] reverse.
+9. append, insert, remove, pop, sort for lists.
+10. Errors: Syntax, Indentation, Name, Type, Value, ZeroDivision, Index.
+
+## 12. Practice questions
+**Q1 (Easy).** Who created Python?
+- A) Dennis Ritchie  B) Guido van Rossum  C) James Gosling  D) Bjarne Stroustrup
+- **Answer: B.**
+
+**Q2 (Easy).** Which symbol starts a comment in Python?
+- A) //  B) #  C) /*  D) --
+- **Answer: B.**
+
+**Q3 (Easy).** Which is a valid variable name?
+- A) 2marks  B) total-marks  C) total_marks  D) class
 - **Answer: C.**
 
-**Q2 (Easy).** After `x = input()` the user types 5. What is `x * 3`?
-- A) 8  B) "555"  C) an error  D) 15
-- **Answer: B.** input() returns a string.
+**Q4 (Medium).** What does `7 // 2` give?
+- A) 3.5  B) 3  C) 1  D) 4
+- **Answer: B.**
 
-**Q3 (Medium).** What is the value of `17 // 5`?
-- A) 2  B) 4  C) 3.4  D) 3
-- **Answer: D.**
+**Q5 (Medium).** What does `2 ** 3` give?
+- A) 6  B) 8  C) 9  D) 5
+- **Answer: B.**
 
-**Q4 (Medium).** If `s = "PYTHON"`, then `s[1:4]` is:
-- A) "YTH"  B) "YTHO"  C) "THO"  D) "PYT"
-- **Answer: A.**
-
-**Q5 (Medium).** What is `10 % 3 + 2 * 3 ** 2`?
-- A) 37  B) 81  C) 27  D) 19
-- **Answer: D.** Power first, then multiply and remainder.
-
-**Q6 (Hard).** What is the value of `-7 // 2`?
-- A) -3.5  B) -4  C) -3  D) 3
-- **Answer: B.** Floor division rounds down.
-
-## Sources
-- DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Python tutorial: https://docs.python.org/3/tutorial/$n$),
-    ('python', 'control-flow', 'Python control flow and functions: exam notes', $n$## Concept explanation
-**Control flow** decides which lines run and how often. **Functions** package code for reuse.
-
-```
-condition ? -> yes: block A
-            -> no : block B
-```
-
-## Important definitions
-- **Iteration**: one pass of a loop.
-- **Parameter**: name in the function definition. **Argument**: value passed.
-- **Module**: a `.py` file of reusable code.
-- **Docstring**: a string that documents a function.
-
-## Important facts for the exam
-| Statement | Use |
-| --- | --- |
-| if / elif / else | Choose a branch |
-| for | Loop over a sequence |
-| while | Loop while true |
-| break | Leave the loop |
-| continue | Skip to the next pass |
-| pass | Do nothing |
-| return | Send back a value |
-
-- `range(5)` gives 0 to 4; `range(2,10,3)` gives 2, 5, 8.
-- A function without `return` returns **None**.
-- File modes: `r` read, `w` write (erases), `a` append, `x` create new, `b` binary.
-
-## Comparisons and differences
-| for | while |
-| --- | --- |
-| Known sequence | Unknown number of passes |
-
-| *args | **kwargs |
-| --- | --- |
-| Extra positional values as a tuple | Extra named values as a dict |
-
-## Practical example
-```
-def grade(m, pass_mark=33):
-    return "Pass" if m >= pass_mark else "Fail"
-
-for m in [20, 50]:
-    print(grade(m))
-
-squares = [x*x for x in range(4)]
-print(squares)
-```
-Output: `Fail`, `Pass`, `[0, 1, 4, 9]`
-
-## Important exam points
-- A loop's `else` runs only if the loop was **not** ended by break.
-- `with open(...)` closes the file automatically.
-- `import math` then `math.sqrt(16)` gives 4.0.
-- Errors are handled with `try` and `except`.
-
-## Commonly confused
-- **break vs continue**: stop the loop versus skip one pass.
-- **print vs return**: show versus give back a value.
-
-## Quick revision
-1. elif means else if.
-2. range excludes the end.
-3. def defines a function.
-4. w mode overwrites.
-5. No return gives None.
-
-## Practice questions
-**Q1 (Easy).** Which keyword defines a function?
-- A) function  B) func  C) lambda only  D) def
-- **Answer: D.**
-
-**Q2 (Easy).** Which statement leaves a loop at once?
-- A) pass  B) return outside a function  C) continue  D) break
-- **Answer: D.**
-
-**Q3 (Medium).** How many times does `for i in range(3, 12, 3)` run?
-- A) 12  B) 3  C) 9  D) 4
-- **Answer: B.** The values are 3, 6 and 9.
-
-**Q4 (Medium).** A function that has no return statement returns:
-- A) None  B) False  C) ""  D) 0
-- **Answer: A.**
-
-**Q5 (Medium).** Which file mode adds data at the end without erasing?
-- A) w  B) x  C) a  D) r
+**Q6 (Medium).** Which data type cannot be changed after it is made?
+- A) List  B) Dictionary  C) Tuple  D) Set
 - **Answer: C.**
 
-**Q6 (Hard).** What is `[x for x in range(6) if x % 2]`?
-- A) [1, 3, 5]  B) [0, 2, 4]  C) [2, 4, 6]  D) [1, 2, 3, 4, 5]
-- **Answer: A.** A remainder of 1 counts as true.
+**Q7 (Medium).** What does `"PYTHON"[-1]` give?
+- A) 'P'  B) 'N'  C) 'O'  D) Error
+- **Answer: B.**
+
+**Q8 (Medium).** What type of value does `input()` return?
+- A) int  B) float  C) str  D) bool
+- **Answer: C.**
+
+**Q9 (Hard).** What is the value of `2 + 3 * 2 ** 2`?
+- A) 20  B) 14  C) 36  D) 100
+- **Answer: B.** Power first (4), then 3 × 4 = 12, then + 2.
+
+**Q10 (Hard).** `int("abc")` raises which error?
+- A) TypeError  B) ValueError  C) NameError  D) SyntaxError
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, pages 34-35 (topic scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Python control flow: https://docs.python.org/3/tutorial/controlflow.html$n$),
+- The Python Tutorial: https://docs.python.org/3/tutorial/
+- Python keywords: https://docs.python.org/3/reference/lexical_analysis.html#keywords
+- DGT COPA CTS 3.0 (Python module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('python', 'control-flow', 'Python control flow and functions: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** is on Python control flow and functions. Expect **what a loop prints**, **`range()`**, **`break` vs `continue` vs `pass`**, **`def` and `return`**, **default arguments**, **`try`/`except`** and **modules (`import`)**.
+
+## 1. Understand the topic
+**Control flow** decides which lines run and how many times. Python uses a **colon (:)** at the end of the header line and **indentation** for the block.
+
+```
+if condition:        ← colon
+    statement        ← indented block (4 spaces)
+statement            ← back outside the block
+```
+
+## 2. Decisions: if, elif, else
+```
+marks = 72
+if marks >= 75:
+    grade = "A"
+elif marks >= 60:     # "else if" is written elif
+    grade = "B"
+else:
+    grade = "C"
+# grade is "B"
+```
+
+- Short form (conditional expression): `result = "Pass" if marks >= 33 else "Fail"`.
+- **match-case** (Python 3.10+) works like switch in other languages.
+- Python has **no switch** statement and **no do-while** loop.
+
+## 3. Loops
+**for loop** goes over a sequence:
+```
+for i in range(5):        # 0 1 2 3 4
+for i in range(2, 6):     # 2 3 4 5
+for i in range(1, 10, 3): # 1 4 7
+for i in range(5, 0, -1): # 5 4 3 2 1
+for ch in "abc":          # a b c
+for x in [10, 20]:        # 10 20
+```
+
+| `range()` | Gives |
+| --- | --- |
+| `range(stop)` | 0 up to stop − 1 |
+| `range(start, stop)` | start up to stop − 1 (**stop is excluded**) |
+| `range(start, stop, step)` | jumps by step; negative step counts down |
+
+**while loop** repeats while a condition is true:
+```
+n = 1
+while n <= 3:
+    print(n)     # 1 2 3
+    n += 1       # without this the loop never ends (infinite loop)
+```
+
+**Jump statements**
+| Statement | Effect |
+| --- | --- |
+| **`break`** | **Leaves** the loop at once |
+| **`continue`** | **Skips the rest of this turn** and goes to the next |
+| **`pass`** | **Does nothing**; a placeholder where a statement is required |
+| `else` on a loop | Runs when the loop ends **without** `break` |
+
+```
+for i in range(1, 6):
+    if i == 3: continue
+    if i == 5: break
+    print(i)          # prints 1 2 4
+```
+
+## 4. Functions
+```
+def add(a, b=10):          # def + name + parameters; b has a default value
+    """Return the sum."""   # docstring
+    return a + b
+
+add(5)        → 15     # b uses its default
+add(5, 2)     → 7      # positional arguments
+add(b=1, a=2) → 3      # keyword arguments
+```
+
+| Term | Meaning |
+| --- | --- |
+| **def** | Keyword that defines a function |
+| **Parameter** | Name in the definition (`a`, `b`) |
+| **Argument** | Value passed in the call (`5`, `2`) |
+| **return** | Sends a value back; a function without return gives **None** |
+| **Default argument** | Used when no value is passed; must come **after** the others |
+| `*args` / `**kwargs` | Any number of positional / keyword arguments |
+| **lambda** | Small one-line nameless function: `square = lambda x: x * x` |
+| **Local / global** | Made inside a function vs outside; `global` keyword changes a global inside a function |
+| **Recursion** | A function that calls itself (factorial) |
+
+**Built-in functions:** `print()`, `input()`, `len()`, `type()`, `int()`, `range()`, `sum()`, `max()`, `min()`, `abs()`, `round()`, `sorted()`.
+
+## 5. Modules and files
+```
+import math
+math.sqrt(16)       → 4.0
+math.pi             → 3.141592...
+from random import randint
+randint(1, 6)       → a number from 1 to 6 (both included)
+```
+- A **module** is a .py file; a **package** is a folder of modules. **pip** installs packages (`pip install numpy`).
+- Common: `math`, `random`, `datetime`, `os`, `sys`; data science: **NumPy**, **pandas**, **Matplotlib**.
+
+**Files**
+```
+with open("data.txt", "r") as f:   # "r" read, "w" write (overwrites), "a" append
+    text = f.read()                # with closes the file by itself
+```
+
+## 6. Handling errors
+```
+try:
+    x = int(input("Number: "))
+    print(10 / x)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+except ValueError:
+    print("Not a number")
+else:
+    print("No error")     # runs only if no exception
+finally:
+    print("Always runs")
+```
+- **`raise`** throws an exception yourself.
+
+## 7. Asked in past papers
+- No Python control-flow question has been asked yet; these are the usual Class 11-12 level question types.
+
+## 8. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **break vs continue vs pass** | Leave the loop vs skip one turn vs do nothing |
+| **for vs while** | Over a sequence, known count vs while a condition holds |
+| **range(5) vs range(1, 5)** | 0-4 vs 1-4 |
+| **Parameter vs argument** | In the definition vs in the call |
+| **return vs print** | Gives a value back vs only shows it |
+| **except vs finally** | Runs on an error vs always runs |
+| **"w" vs "a" file mode** | Overwrites vs adds at the end |
+| **import math vs from math import sqrt** | Use `math.sqrt` vs use `sqrt` directly |
+
+> **Trap:** `range(1, 5)` stops at **4**. The stop value is never included.
+
+## 9. Memory aids
+- **"Break = exit, Continue = next, Pass = nothing."**
+- **"range stops one short."**
+- **"Colon then indent."**
+- **"Try it, Except trouble, Else good, Finally always."**
+
+## 10. One-minute revision
+1. if, elif, else; colon and indentation.
+2. No switch (use match-case in 3.10+) and no do-while.
+3. range(start, stop, step); stop excluded.
+4. while needs a changing condition, or it loops forever.
+5. break leaves; continue skips; pass does nothing.
+6. def name(parameters): ... return value.
+7. Default arguments come last; no return gives None.
+8. lambda = one-line function.
+9. import math; pip installs packages.
+10. try, except, else, finally; raise throws an error.
+
+## 11. Practice questions
+**Q1 (Easy).** Which keyword defines a function in Python?
+- A) function  B) def  C) func  D) define
+- **Answer: B.**
+
+**Q2 (Easy).** What does `range(5)` give?
+- A) 1 to 5  B) 0 to 5  C) 0 to 4  D) 1 to 4
+- **Answer: C.**
+
+**Q3 (Easy).** Which keyword is Python's "else if"?
+- A) elseif  B) elif  C) else if  D) ef
+- **Answer: B.**
+
+**Q4 (Medium).** Which statement skips the rest of the current loop turn?
+- A) break  B) continue  C) pass  D) return
+- **Answer: B.**
+
+**Q5 (Medium).** What does `list(range(2, 10, 3))` give?
+- A) [2, 5, 8]  B) [2, 5, 8, 11]  C) [3, 6, 9]  D) [2, 4, 6, 8]
+- **Answer: A.**
+
+**Q6 (Medium).** What does a function return if it has no return statement?
+- A) 0  B) None  C) False  D) An error
+- **Answer: B.**
+
+**Q7 (Medium).** Which statement is a placeholder that does nothing?
+- A) pass  B) break  C) continue  D) skip
+- **Answer: A.**
+
+**Q8 (Medium).** In `try ... except ... finally`, which block always runs?
+- A) try  B) except  C) else  D) finally
+- **Answer: D.**
+
+**Q9 (Hard).** What does this print? `for i in range(1, 6):` then `if i == 3: continue`, `if i == 5: break`, `print(i)`
+- A) 1 2 3 4  B) 1 2 4  C) 1 2 4 5  D) 1 2
+- **Answer: B.**
+
+**Q10 (Hard).** For `def add(a, b=10): return a + b`, what is `add(5)`?
+- A) 5  B) 10  C) 15  D) Error
+- **Answer: C.** b takes its default value 10.
+
+## Sources
+- The Python Tutorial, control flow: https://docs.python.org/3/tutorial/controlflow.html
+- The Python Tutorial, errors and exceptions: https://docs.python.org/3/tutorial/errors.html
+- DGT COPA CTS 3.0 (Python module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('reasoning', 'logic', 'Relations, directions and statements: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** test logical reasoning beyond series. The 2022 and 2024 papers asked **analogies**: 64 : 512 :: 25 : ? (square to cube) and Japan : Tokyo :: Nepal : ? (country to capital). Odd one out, blood relations, directions, ranking, statements (syllogisms), calendars and clocks are the other usual Class 10 level types. Coding-decoding is in the Series note.
 
 ## 1. Understand the topic
@@ -8747,101 +9454,146 @@ A **circular reference** is a formula that refers to its own cell, directly or i
 - DGT COPA CTS 3.0, pages 20-22 (spreadsheet scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Microsoft Excel functions (by category): https://support.microsoft.com/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb
 - Facts asked in the MPESB COPA papers of 2022 and 2024, checked against Microsoft's help pages.$n$),
-    ('spreadsheets', 'power-query', 'Power Query and Power BI: exam notes', $n$## Concept explanation
-**Power Query** imports data, cleans it and loads it, remembering every step so the same work repeats with one **Refresh**. **Power BI** turns data into interactive reports and dashboards.
+    ('spreadsheets', 'power-query', 'Power Query and Power BI: exam notes', $n$> **Exam focus:** Power Query and Power BI give **under 1 of the 100 questions**; they are new in the CTS 3.0 syllabus. Learn **what Power Query does (get and clean data)**, **where it is in Excel (Data → Get & Transform Data)**, **common transformations**, **the M language**, and **Power BI's parts and file type**.
+
+## 1. Understand the topic
+**Power Query** is a tool built into **Excel** (2016 and later) and **Power BI** that **gets data from many sources, cleans and reshapes it, and loads it** for analysis. This process is **ETL**: **Extract, Transform, Load**.
 
 ```
- Connect → Transform → Load → Refresh later
- (source)  (clean)     (sheet or data model)
+ Sources (Excel, CSV, web, database, folder)
+        │  Get Data (Extract)
+        ▼
+ Power Query Editor: clean and reshape (Transform) → Applied Steps recorded
+        │  Close & Load (Load)
+        ▼
+ Excel table / Data Model / Power BI report   ← Refresh repeats all steps on new data
 ```
 
-This is often called **ETL**: extract, transform, load.
+- In Excel: **Data tab → Get & Transform Data → Get Data** (From File, From Database, From Web...). In older Excel 2010-2013 it was a free **add-in**.
+- Every action is saved as a step in **Applied Steps**, so the cleaning can be **repeated with one Refresh**: no need to redo it each month.
+- Behind the scenes, steps are written in the **M language** (Power Query Formula Language); view it in the **Advanced Editor**.
 
-## Important definitions
-- **Query**: saved set of steps that gets and shapes data.
-- **Applied steps**: the list of changes, in order.
-- **M language**: the formula language of Power Query.
-- **DAX**: formula language for calculations in the data model and Power BI.
-- **Data model**: related tables used together.
-- **Dashboard**: one screen of key charts and figures.
-
-## Important facts for the exam
-- In Excel, find Power Query under **Data → Get & Transform Data**.
-- Sources include Excel files, CSV, text, folders, databases and web pages.
-- The source file is **not changed** by the transformations.
-
-| Operation | Meaning |
+## 2. Common transformations
+| Task | Power Query feature |
 | --- | --- |
-| Append | Stack rows of two tables |
-| Merge | Join columns using a matching key |
-| Unpivot | Turn columns into rows |
-| Group By | Summarise rows |
-| Split Column | Break one column into several |
+| Remove unwanted columns | Remove Columns / Choose Columns |
+| Remove blank or repeated rows | Remove Rows → Remove Blank Rows / **Remove Duplicates** |
+| Use the first row as headings | **Use First Row as Headers** |
+| Fix data types | Change **Data Type** (text, whole number, date) |
+| Split "Asha Sharma" into two columns | **Split Column** (by delimiter) |
+| Join two columns | Merge Columns |
+| Clean text | Trim, Clean, UPPERCASE, lowercase, Capitalize Each Word |
+| Replace wrong values | **Replace Values** |
+| Fill empty cells from above | **Fill Down** |
+| Turn columns into rows | **Unpivot Columns** (and Pivot Column for the reverse) |
+| Add a calculated column | **Add Column → Custom Column** / Column From Examples |
+| Summarise | **Group By** |
+| Join two tables side by side (like VLOOKUP) | **Merge Queries** |
+| Stack tables one below another | **Append Queries** |
+| Combine all files in a folder | Get Data → From **Folder** → Combine |
 
-## Comparisons and differences
-| Append | Merge |
+- **Merge vs Append**: Merge adds **columns** by matching a key (a join); Append adds **rows**.
+- **Close & Load To...** chooses: table in a sheet, PivotTable, **Only Create Connection**, or the **Data Model**.
+
+## 3. Power Pivot and the Data Model
+- **Power Pivot** is an Excel add-in that builds a **Data Model**: several tables linked by **relationships**, holding millions of rows.
+- Calculations in Power Pivot and Power BI use **DAX** (**Data Analysis Expressions**): `Total Sales = SUM(Sales[Amount])`.
+- A **measure** is a calculation done on the fly (sum, average); a **calculated column** is stored row by row.
+
+## 4. Power BI
+**Power BI** is Microsoft's **business intelligence** tool for interactive **reports and dashboards**.
+
+| Part | Job |
 | --- | --- |
-| Adds rows | Adds columns |
-| Like SQL UNION | Like SQL JOIN |
+| **Power BI Desktop** | Free Windows app to build reports; files are **.pbix** |
+| **Power BI Service** | Online (app.powerbi.com) to publish, share and make **dashboards** |
+| Power BI Mobile | View reports on phones |
 
-| Power Query | Power Pivot |
+- Inside Desktop: **Power Query** (get and clean data) → **model** (relationships, DAX) → **report** (visuals).
+- Three views: **Report**, **Data (Table)**, **Model**.
+- **Visuals**: bar, column, line, pie, card (one number), table, matrix, map, **slicer** (filter buttons).
+- A **report** has many pages; a **dashboard** (in the Service) is one page of pinned tiles.
+- **Scheduled refresh** updates data automatically in the Service.
+
+## 5. Asked in past papers
+- No Power Query or Power BI question has been asked yet; they joined the syllabus with CTS 3.0.
+
+## 6. Easily confused
+| These | The deciding difference |
 | --- | --- |
-| Gets and cleans data | Models and calculates |
-| M | DAX |
+| **Power Query vs Power Pivot** | Gets and cleans data vs models and calculates |
+| **M vs DAX** | Power Query steps vs calculations in models |
+| **Merge vs Append** | Adds columns (join) vs adds rows (stack) |
+| **Pivot vs Unpivot** | Rows into columns vs columns into rows |
+| **Report vs dashboard** | Many pages, built in Desktop vs one page of tiles in the Service |
+| **.pbix vs .xlsx** | Power BI file vs Excel workbook |
+| **Refresh vs redo** | Repeats saved steps on new data vs doing it all again by hand |
 
-## Practical example
-Each month a new CSV of sales arrives in one folder. Create one query on the **folder**, remove blank rows and set data types. Next month, copy the file in and press **Refresh**.
+> **Trap:** Power Query does **not** change the original source file. It cleans a **copy** of the data and loads the result.
 
-## Important exam points
-- Set the correct **data type** for each column.
-- Steps can be renamed, deleted or reordered.
-- **Power BI Desktop** builds reports; the Power BI service shares them online.
-- A **slicer** is a clickable filter.
-- Relationships link tables on a common field.
+## 7. Memory aids
+- **"ETL: Extract, Transform, Load."**
+- **"Merge marries tables side by side; Append adds below."**
+- **"M for Mashup (Power Query), DAX for Data Analysis."**
+- **"pbix = Power BI eXchange file."**
 
-## Commonly confused
-- **Refresh vs re-enter**: refresh re-runs the steps on the current source.
-- **Query vs formula**: a query shapes whole tables; a formula works in cells.
-- **Report vs dashboard**: a report can have many pages; a Power BI dashboard is a single page.
+## 8. One-minute revision
+1. Power Query: get, clean, reshape and load data (ETL).
+2. Excel: Data → Get & Transform Data → Get Data.
+3. Applied Steps record every action; Refresh repeats them.
+4. Language: M (Advanced Editor).
+5. Transformations: remove duplicates, split column, fill down, unpivot, group by.
+6. Merge = join columns; Append = stack rows.
+7. Power Pivot builds a Data Model; DAX calculations.
+8. Power BI Desktop (.pbix) builds reports; Service shares them.
+9. Views: Report, Data, Model.
+10. Slicers filter visuals; dashboards are one page of tiles.
 
-## Quick revision
-1. Power Query does ETL.
-2. Its language is M.
-3. DAX is for the data model.
-4. Append adds rows.
-5. Merge joins columns.
-6. Refresh repeats the steps.
-7. Slicers filter visually.
-
-## Practice questions
-**Q1 (Easy).** The formula language behind Power Query is:
-- A) DAX  B) M  C) VBA  D) SQL only
+## 9. Practice questions
+**Q1 (Easy).** Which tool in Excel gets and cleans data from many sources?
+- A) Goal Seek  B) Power Query  C) Macro Recorder  D) Format Painter
 - **Answer: B.**
 
-**Q2 (Medium).** January and February sales have the same columns. To make one long table:
-- A) Merge  B) Split  C) Append  D) Unpivot
+**Q2 (Easy).** In which Excel tab is Get & Transform Data found?
+- A) Home  B) Insert  C) Data  D) Review
 - **Answer: C.**
 
-**Q3 (Medium).** To add customer city to an orders table using CustomerID:
-- A) Merge  B) Append  C) Group By  D) Freeze Panes
-- **Answer: A.**
-
-**Q4 (Medium).** Columns Jan, Feb, Mar should become rows under a Month column. Use:
-- A) Pivot chart  B) Sort  C) Append  D) Unpivot
-- **Answer: D.**
-
-**Q5 (Easy).** After the source file changes, you:
-- A) rebuild the query  B) press Refresh  C) retype the data  D) delete the steps
+**Q3 (Easy).** What is the file extension of a Power BI Desktop file?
+- A) .xlsx  B) .pbix  C) .pptx  D) .csv
 - **Answer: B.**
 
-**Q6 (Hard).** Measures in a Power BI data model are written in:
-- A) DAX  B) HTML  C) M only  D) CSS
-- **Answer: A.**
+**Q4 (Medium).** In ETL, what does T stand for?
+- A) Table  B) Transform  C) Transfer  D) Test
+- **Answer: B.**
+
+**Q5 (Medium).** Which language records Power Query steps?
+- A) DAX  B) M  C) SQL  D) VBA
+- **Answer: B.**
+
+**Q6 (Medium).** Which feature stacks one table below another?
+- A) Merge Queries  B) Append Queries  C) Group By  D) Pivot Column
+- **Answer: B.**
+
+**Q7 (Medium).** Which feature turns month columns into rows?
+- A) Pivot Column  B) Unpivot Columns  C) Transpose only  D) Fill Down
+- **Answer: B.**
+
+**Q8 (Medium).** Which language is used for measures in Power BI and Power Pivot?
+- A) M  B) DAX  C) Python only  D) HTML
+- **Answer: B.**
+
+**Q9 (Hard).** Where are a query's recorded actions listed?
+- A) Name Box  B) Applied Steps  C) Formula Auditing  D) Status bar
+- **Answer: B.**
+
+**Q10 (Hard).** Which Power BI visual adds filter buttons to a report?
+- A) Card  B) Slicer  C) Matrix  D) Gauge
+- **Answer: B.**
 
 ## Sources
-- DGT COPA CTS 3.0, page 28: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- Power Query documentation: https://learn.microsoft.com/power-query/
-- DAX reference: https://learn.microsoft.com/dax/$n$),
+- Microsoft, About Power Query in Excel: https://support.microsoft.com/office/about-power-query-in-excel-7104fbee-9e62-4cb9-a02e-5bfb1a6c536a
+- Microsoft Learn, What is Power BI?: https://learn.microsoft.com/power-bi/fundamentals/power-bi-overview
+- DGT COPA CTS 3.0 (spreadsheet module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf$n$),
     ('word-ppt', 'presentations', 'Presentations: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from presentation software (PowerPoint). Most asked: **slide-show keys** (F5, Shift + F5, Esc, B, W), **views** (Normal, Slide Sorter, Presenter View), **Slide Master**, **transition vs animation**, **Custom Slide Show**, **Rehearse Timings** and **file extensions**.
 
 ## 1. Understand the topic

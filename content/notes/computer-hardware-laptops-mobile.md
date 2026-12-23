@@ -36,7 +36,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | **ARM** | The RISC design used in almost all phone processors |
 | **Mobile OS** | **Android** (Google, Linux kernel, 2008) and **iOS** (Apple, iPhone 2007); **iPadOS** for iPads |
 | App stores | Google Play Store; Apple App Store |
-| **IMEI** | **15-digit** number that identifies a phone; dial **`*#06#`** to see it |
+| **IMEI** | **15-digit** number that identifies a phone; dial `*#06#` to see it |
 | SIM / eSIM | Card or built-in chip that identifies you to the mobile network |
 | Storage | Internal flash (UFS), microSD card |
 | Screen | Capacitive touch; AMOLED or LCD |
@@ -82,7 +82,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 4. Fn key controls brightness, volume, Wi-Fi.
 5. SoC holds CPU, GPU and modem; ARM design.
 6. Android (Google, Linux kernel) and iOS (Apple).
-7. IMEI: 15 digits; *#06#.
+7. IMEI: 15 digits; `*#06#`.
 8. Bluetooth about 10 m; NFC a few cm.
 9. NavIC is India's navigation system.
 10. 5G launched in India on 1 October 2022.

@@ -219,7 +219,7 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 - **"Very Tiny Integrated Micro AI"**: Vacuum tubes, Transistors, ICs, Microprocessors, AI, for generations 1 to 5.
 - **"Bit Nibbles Byte"**: 1, 4, 8.
 - **"Speed RCR-SH"**: Registers, Cache, RAM, SSD, Hard disk.
-- **"! @ # $ %"** sit on 1 to 5; **"^ & *"** on 6 to 8.
+- **"! @ # $ %"** sit on 1 to 5; `^ & *` on 6 to 8.
 
 ## 14. One-minute revision
 1. Computer = input, process, output, storage; CPU is the brain.

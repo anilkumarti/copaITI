@@ -112,7 +112,7 @@ Linux has **one tree starting at `/`** (root); there are no drive letters.
 | --- | --- |
 | Open source, free | Proprietary, paid licence |
 | One tree from `/` | Drive letters (C:, D:) |
-| Paths use `/` | Paths use `\` |
+| Paths use `/` | Paths use `\\` |
 | File names are **case sensitive** (A.txt and a.txt differ) | Not case sensitive |
 | File systems ext4, XFS | NTFS, FAT32 |
 | Administrator = root | Administrator account |
@@ -132,7 +132,7 @@ Linux has **one tree starting at `/`** (root); there are no drive letters.
 | **`/etc` vs `/var`** | Settings vs logs and changing data |
 | **`/bin` vs `/usr/bin`** | Essential commands vs other installed programs |
 | **`>` vs `>>`** | Overwrite vs append |
-| **`*` vs `?`** | Any text vs one character |
+| `*` vs `?` | Any text vs one character |
 | **`chmod` vs `chown`** | Permissions vs owner |
 | **`cp` vs `mv`** | Copy (original stays) vs move or rename |
 | **`$` vs `#` prompt** | Normal user vs root |

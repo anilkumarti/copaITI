@@ -1,101 +1,146 @@
-## Concept explanation
-**PowerShell** is Microsoft's command line shell and scripting language. Unlike Command Prompt, which passes plain text, PowerShell passes **objects** with properties from one command to the next.
+> **Exam focus:** PowerShell gives **under 1 of the 100 questions**. Learn **what PowerShell is**, **the Verb-Noun cmdlet pattern**, **common cmdlets and their aliases**, **variables with $**, **.ps1 scripts and execution policy**, and how it differs from Command Prompt.
 
-Its commands are called **cmdlets** and are named **Verb-Noun**.
+## 1. Understand the topic
+**PowerShell** is Microsoft's **command-line shell and scripting language** for automating Windows (and now Linux and macOS).
 
-```
- Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
- ──────────    ─────────────────────────    ─────────────────────
- get objects        sort them                  keep five
-```
+- First released in **2006** (Windows PowerShell 1.0), led by **Jeffrey Snover** (project name **Monad**).
+- **Windows PowerShell 5.1** comes with Windows; **PowerShell 7** (open source, cross-platform, `pwsh`) is the newer edition.
+- Built on **.NET**: commands pass **objects**, not just text. This is the big difference from Command Prompt and Linux shells.
+- Scripts are saved as **.ps1** files.
+- Open it from Start, **Win + X** menu, or **Windows Terminal**. The prompt looks like `PS C:\Users\Asha>`.
+- **Not case sensitive**: `get-process` = `Get-Process`.
 
-## Important definitions
-- **Cmdlet**: a built-in PowerShell command such as `Get-Date`.
-- **Pipeline** (`|`): sends output objects to the next command.
-- **Alias**: a short name for a cmdlet.
-- **Variable**: starts with `$`, for example `$name = "Ravi"`.
-- **Script file**: extension **.ps1**.
-- **Execution policy**: a setting that controls whether scripts may run.
+## 2. Cmdlets: Verb-Noun
+PowerShell commands are called **cmdlets** ("command-lets") and are named **Verb-Noun**.
 
-## Important facts for the exam
-| Cmdlet | Purpose | Alias |
+| Cmdlet | Alias (short name) | Job |
 | --- | --- | --- |
-| Get-ChildItem | List files and folders | dir, ls, gci |
-| Set-Location | Change folder | cd, sl |
-| Get-Location | Show current folder | pwd, gl |
-| Get-Content | Show file contents | type, cat, gc |
-| Copy-Item | Copy | copy, cp |
-| Move-Item | Move | move, mv |
-| Remove-Item | Delete | del, rm |
-| New-Item | Create file or folder | ni |
-| Clear-Host | Clear screen | cls, clear |
-| Get-Help | Help for a command | help |
+| **`Get-Help`** | `help` | Help on a command (`Get-Help Get-Process -Examples`) |
+| **`Get-Command`** | `gcm` | List available commands |
+| **`Get-ChildItem`** | **`dir`, `ls`**, `gci` | List files and folders |
+| **`Set-Location`** | **`cd`** | Change folder |
+| `Get-Location` | `pwd` | Show current folder |
+| `New-Item` | `ni` | Create a file or folder (`New-Item notes -ItemType Directory`) |
+| **`Copy-Item`** | `copy`, `cp` | Copy |
+| `Move-Item` | `move`, `mv` | Move |
+| `Rename-Item` | `ren` | Rename |
+| **`Remove-Item`** | `del`, `rm` | Delete |
+| **`Get-Content`** | `type`, `cat` | Show a file's contents |
+| `Set-Content` / `Add-Content` | | Write / append text to a file |
+| `Clear-Host` | **`cls`**, `clear` | Clear the screen |
+| **`Get-Process`** | `ps` | List running programs |
+| `Stop-Process` | `kill` | End a program (`Stop-Process -Name notepad`) |
+| **`Get-Service`** | | List Windows services; `Start-Service`, `Stop-Service`, `Restart-Service` |
+| `Write-Output` / `Write-Host` | `echo` | Print text |
+| `Get-Date` | | Date and time |
+| `Test-Connection` | | Like ping |
+| `Get-NetIPAddress` | | IP addresses (like ipconfig) |
 
-- `ls`, `cat`, `cp`, `mv`, `rm` are aliases in **Windows** PowerShell; on Linux and macOS these names run the system's own programs.
+- **Common verbs**: Get, Set, New, Remove, Start, Stop, Add, Clear, Test.
+- **Parameters** start with a hyphen: `-Name`, `-Path`, `-Recurse`, `-Force`.
+- **`Get-Alias`** lists the short names.
+- **Tab** completes command and file names.
 
-## Comparisons and differences
-| Command Prompt | PowerShell |
+## 3. Pipeline, variables and scripts
+- The **pipeline** (a vertical bar) passes **objects** from one cmdlet to the next. Example: `Get-Process`, piped into `Sort-Object CPU -Descending`, piped into `Select-Object -First 5` shows the five busiest programs.
+- Useful pipeline cmdlets: **`Where-Object`** (filter), **`Sort-Object`**, **`Select-Object`**, `Measure-Object`, `Format-Table`, `Export-Csv`.
+- **Variables start with `$`**: `$name = "Asha"`. Special: `$true`, `$false`, `$null`, `$_` (the current object in the pipeline).
+- Comparison operators are words: **`-eq`, `-ne`, `-gt`, `-lt`, `-ge`, `-le`, `-like`** (not `==` or `>`).
+- Comments start with **`#`**.
+- Loops and decisions: `if`, `elseif`, `else`, `foreach`, `for`, `while`, `switch`.
+
+**Running scripts**
+- **Execution policy** controls whether scripts may run: **Restricted** (default on Windows client: no scripts), **RemoteSigned** (local scripts run; downloaded ones must be signed), AllSigned, Unrestricted, Bypass.
+- Check it with **`Get-ExecutionPolicy`**; change it with `Set-ExecutionPolicy RemoteSigned` (as administrator).
+- Run a script in the current folder with **`.\script.ps1`**.
+- **PowerShell ISE** was the old script editor; **VS Code** is used now.
+
+## 4. PowerShell vs Command Prompt
+| Command Prompt (cmd.exe) | PowerShell |
 | --- | --- |
-| Text output | Object output |
-| Batch files .bat | Scripts .ps1 |
-| Few built-in commands | Cmdlets, .NET access |
+| From MS-DOS days | 2006, built on .NET |
+| Commands pass **text** | Cmdlets pass **objects** |
+| `.bat` / `.cmd` batch files | **`.ps1`** scripts |
+| `dir`, `cd`, `copy` | Same words work as **aliases** for Verb-Noun cmdlets |
+| Limited scripting | Full scripting language, remote management |
 
-## Practical example
-```
-PS C:\> New-Item -ItemType Directory -Name lab
-PS C:\> Set-Location lab
-PS C:\lab> Set-Content a.txt "Hello"
-PS C:\lab> Get-Content a.txt
-Hello
-```
+## 5. Asked in past papers
+- No PowerShell question has been asked yet; it is in the CTS 3.0 syllabus as part of operating systems.
 
-## Important exam points
-- `Get-Command` lists available commands. `Get-Member` shows an object's properties and methods.
-- `Get-Process` lists processes; `Stop-Process` ends one. `Get-Service` lists services.
-- Comparison operators: `-eq`, `-ne`, `-gt`, `-lt`, `-ge`, `-le`. PowerShell does not use `==`.
-- `#` starts a comment.
-- PowerShell is **not case-sensitive** for command names.
+## 6. Easily confused
+| These | The deciding difference |
+| --- | --- |
+| **Cmdlet vs alias** | Full Verb-Noun name vs short name (`Get-ChildItem` vs `dir`) |
+| **.ps1 vs .bat** | PowerShell script vs Command Prompt batch file |
+| **`-eq` vs `=`** | Compares vs assigns |
+| **Restricted vs RemoteSigned** | No scripts vs local scripts run |
+| **Get-Content vs Set-Content** | Reads vs writes |
+| **Windows PowerShell 5.1 vs PowerShell 7** | Built into Windows vs open source, cross-platform |
+| **Write-Host vs Write-Output** | Only shows on screen vs sends to the pipeline |
 
-## Commonly confused
-- **Get-Help vs Get-Command**: explains one command versus finds commands.
-- **Set-Content vs Add-Content**: overwrite versus append.
-- `>` in PowerShell redirects output; it does not mean "greater than". Use `-gt`.
+> **Trap:** In PowerShell, `>` is **redirection to a file**, not "greater than". For comparison write **`-gt`**.
 
-## Quick revision
-1. Cmdlets are Verb-Noun.
-2. The pipeline carries objects.
-3. Scripts end in .ps1.
-4. Get-ChildItem lists; Set-Location changes folder.
-5. Get-Help explains; Get-Member inspects.
-6. Use -eq and -gt for comparison.
-7. Execution policy controls scripts.
+## 7. Memory aids
+- **"Verb-Noun, like Get-Process: do what, to what."**
+- **"Dollar for variables."**
+- **"Words for comparing: -eq, -gt, -lt."**
+- **"Restricted at first: scripts stay off."**
+- **"Dot-slash to run a script here: .\script.ps1."**
 
-## Practice questions
-**Q1 (Easy).** PowerShell script files use the extension:
-- A) .bat  B) .sh  C) .exe  D) .ps1
-- **Answer: D.**
+## 8. One-minute revision
+1. PowerShell: Microsoft shell and scripting language, 2006, Jeffrey Snover.
+2. Built on .NET; passes objects.
+3. Cmdlets named Verb-Noun.
+4. Get-Help, Get-Command, Get-ChildItem (dir, ls), Set-Location (cd).
+5. Copy-Item, Move-Item, Remove-Item, Get-Content.
+6. Get-Process, Stop-Process, Get-Service.
+7. Variables start with $; comments with #.
+8. Comparisons: -eq, -ne, -gt, -lt.
+9. Scripts are .ps1; default policy Restricted; Get-ExecutionPolicy.
+10. PowerShell 7 is open source and cross-platform.
 
-**Q2 (Easy).** Which follows the cmdlet naming style?
-- A) Get-Service  B) ServiceGet  C) get_service  D) ListService.exe
-- **Answer: A.**
-
-**Q3 (Medium).** Which cmdlet shows the properties of objects in the pipeline?
-- A) Get-Help  B) Get-Member  C) Get-Content  D) Get-Location
+## 9. Practice questions
+**Q1 (Easy).** PowerShell commands are called:
+- A) Applets  B) Cmdlets  C) Macros  D) Batches
 - **Answer: B.**
 
-**Q4 (Medium).** Which tests whether `$x` equals 5?
-- A) `$x == 5`  B) `$x = 5`  C) `$x -eq 5`  D) `$x equals 5`
-- **Answer: C.** `=` assigns a value.
+**Q2 (Easy).** What is the file extension of a PowerShell script?
+- A) .bat  B) .ps1  C) .sh  D) .exe
+- **Answer: B.**
 
-**Q5 (Medium).** To add a line to a file without erasing it, use:
-- A) Set-Content  B) New-Item  C) Clear-Content  D) Add-Content
-- **Answer: D.**
-
-**Q6 (Hard).** What passes through the PowerShell pipeline?
-- A) Objects  B) Only plain text  C) Only file names  D) Only numbers
+**Q3 (Easy).** Which cmdlet shows help?
+- A) Get-Help  B) Show-Help  C) Help-Me  D) Find-Command
 - **Answer: A.**
 
+**Q4 (Medium).** PowerShell cmdlet names follow which pattern?
+- A) Noun-Verb  B) Verb-Noun  C) Verb only  D) Noun only
+- **Answer: B.**
+
+**Q5 (Medium).** Which cmdlet lists files and folders?
+- A) Get-Process  B) Get-ChildItem  C) Get-Service  D) Set-Location
+- **Answer: B.**
+
+**Q6 (Medium).** PowerShell variables start with:
+- A) #  B) @  C) $  D) %
+- **Answer: C.**
+
+**Q7 (Medium).** Which operator checks "greater than" in PowerShell?
+- A) >  B) -gt  C) gt  D) =>
+- **Answer: B.**
+
+**Q8 (Medium).** Which cmdlet ends a running program?
+- A) Remove-Item  B) Stop-Process  C) Clear-Host  D) Get-Process
+- **Answer: B.**
+
+**Q9 (Hard).** What is the default execution policy on Windows client PCs?
+- A) Unrestricted  B) Restricted  C) Bypass  D) AllSigned
+- **Answer: B.**
+
+**Q10 (Hard).** What do PowerShell commands pass to each other through the pipeline?
+- A) Plain text only  B) Objects  C) Files  D) Images
+- **Answer: B.**
+
 ## Sources
-- DGT COPA CTS 3.0, page 15: https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
-- PowerShell documentation (Microsoft Learn): https://learn.microsoft.com/powershell/scripting/overview
-- About aliases: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_aliases
+- Microsoft Learn, What is PowerShell?: https://learn.microsoft.com/powershell/scripting/overview
+- Microsoft Learn, about Execution Policies: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies
+- DGT COPA CTS 3.0 (operating system module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
