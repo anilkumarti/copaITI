@@ -267,6 +267,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           ? <Link href={`/challenges/${attempt.challenge_id}`} className="btn">See the head-to-head</Link>
           : (
             <div className="result-actions">
+              {attempt.daily_day && attempt.status === 'submitted' && <Link href="/learn/vinotes/challenge" className="btn">Next: VI Challenge</Link>}
               {!user.guest && <ChallengeFriendButton attemptId={attempt.id} score={`${attempt.score}/${attempt.max_score}`} otherHref={challengeHref} />}
               <Link href={isReal ? (examRef ? `/practice/pyq/${examRef}` : '/practice/pyq') : '/practice'} className="btn secondary">{examRef ? 'Practise this paper again' : 'Practise again'}</Link>
             </div>

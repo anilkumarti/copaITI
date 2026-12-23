@@ -4,7 +4,9 @@ import { useState } from 'react';
 import type { VIQuestion } from '@/lib/vinotes';
 import { VI_BEST_KEY, readBest } from './VIBest';
 
-type Item = { q: VIQuestion; order: number[] };
+// href / chapter are set by the VI Challenge, whose questions come from several chapters.
+export type VIPracticeQuestion = VIQuestion & { href?: string; chapter?: string };
+type Item = { q: VIPracticeQuestion; order: number[] };
 type Answer = { item: Item; picked: number };
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -19,18 +21,21 @@ function shuffle<T>(list: T[]): T[] {
 }
 
 // Options are shuffled each round, so the right answer is not always in the same place.
-const deal = (qs: VIQuestion[]): Item[] => shuffle(qs).map((q) => ({ q, order: shuffle([0, 1, 2, 3]) }));
+const deal = (qs: VIPracticeQuestion[]): Item[] => shuffle(qs).map((q) => ({ q, order: shuffle([0, 1, 2, 3]) }));
 
 // Practice for one chapter: one question at a time, the answer and its reason straight away,
 // then a score with the questions to revise. Only the best score is saved, in this browser.
-export default function VIPractice({ slug, questions, sections }: { slug: string; questions: VIQuestion[]; sections: Record<string, string> }) {
+export default function VIPractice({ slug, questions, sections, heading = 'Practice questions', intro, quick: allowQuick = true, startLabel }: {
+  slug: string; questions: VIPracticeQuestion[]; sections: Record<string, string>; heading?: string; intro?: string; quick?: boolean; startLabel?: string;
+}) {
+  const reviseHref = (q: VIPracticeQuestion) => q.href ?? (sections[q.section] ? `#${sections[q.section]}` : undefined);
   const [deck, setDeck] = useState<Item[] | null>(null);
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [best, setBest] = useState<number | null>(null);
   const [newBest, setNewBest] = useState(false);
 
-  const start = (qs: VIQuestion[]) => {
+  const start = (qs: VIPracticeQuestion[]) => {
     setDeck(deal(qs));
     setAt(0);
     setAnswers([]);
@@ -56,12 +61,12 @@ export default function VIPractice({ slug, questions, sections }: { slug: string
     return (
       <div className="card vin-practice vin-start">
         <div>
-          <h2>Practice questions</h2>
-          <p className="muted">{questions.length} questions on this chapter. Each answer shows why, and links to the part of the notes to revise.</p>
+          <h2>{heading}</h2>
+          <p className="muted">{intro ?? `${questions.length} questions on this chapter. Each answer shows why, and links to the part of the notes to revise.`}</p>
         </div>
         <div className="vin-start-btns">
-          <button type="button" className="btn" onClick={() => start(questions)}>All {questions.length} questions</button>
-          {quick < questions.length && <button type="button" className="btn secondary" onClick={() => start(shuffle(questions).slice(0, quick))}>Quick {quick}</button>}
+          <button type="button" className="btn" onClick={() => start(questions)}>{startLabel ?? `All ${questions.length} questions`}</button>
+          {allowQuick && quick < questions.length && <button type="button" className="btn secondary" onClick={() => start(shuffle(questions).slice(0, quick))}>Quick {quick}</button>}
         </div>
       </div>
     );
@@ -93,7 +98,7 @@ export default function VIPractice({ slug, questions, sections }: { slug: string
                 <li key={item.q.q}>
                   <b>{item.q.q}</b>
                   <span>Answer: {item.q.o[item.q.a]}. {item.q.why}</span>
-                  {sections[item.q.section] && <a href={`#${sections[item.q.section]}`}>Revise: {item.q.section}</a>}
+                  {reviseHref(item.q) && <a href={reviseHref(item.q)}>Revise: {item.q.chapter ? `${item.q.chapter} › ` : ''}{item.q.section}</a>}
                 </li>
               ))}
             </ul>
@@ -121,7 +126,7 @@ export default function VIPractice({ slug, questions, sections }: { slug: string
   return (
     <div className="card vin-practice">
       <div className="vin-q-head">
-        <span className="muted">Question {at + 1} of {deck.length}</span>
+        <span className="muted">Question {at + 1} of {deck.length}{item.q.chapter ? ` · ${item.q.chapter}` : ''}</span>
         <span className="muted">{right} right so far</span>
       </div>
       <div className="vin-progress" aria-hidden="true"><span style={{ width: `${(100 * answers.length) / deck.length}%` }} /></div>
@@ -141,7 +146,7 @@ export default function VIPractice({ slug, questions, sections }: { slug: string
         <div className={`vin-feedback ${item.order[given.picked] === item.q.a ? 'right' : 'wrong'}`} role="status">
           <p className="vin-verdict">{item.order[given.picked] === item.q.a ? 'Right.' : `Not quite. The answer is ${LETTERS[item.order.indexOf(item.q.a)]}: ${item.q.o[item.q.a]}.`}</p>
           <p>{item.q.why}</p>
-          {sections[item.q.section] && <a href={`#${sections[item.q.section]}`}>Revise: {item.q.section}</a>}
+          {reviseHref(item.q) && <a href={reviseHref(item.q)}>Revise: {item.q.chapter ? `${item.q.chapter} › ` : ''}{item.q.section}</a>}
         </div>
       )}
       <div className="vin-start-btns">

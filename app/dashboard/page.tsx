@@ -2,6 +2,7 @@ import QuickFactsList from '@/components/QuickFactsList';
 import Link from 'next/link';
 import { Suspense, type ReactNode } from 'react';
 import { setDailyGoal, startDaily, startFullMock, startTopicQuiz } from '@/app/actions';
+import VIChallengeTodo from '@/app/learn/vinotes/VIChallengeTodo';
 import Celebrate from '@/components/Celebrate';
 import ForecastCard from '@/components/ForecastCard';
 import Icon from '@/components/Icon';
@@ -18,6 +19,7 @@ import { getHome, getMocks, pctOf, progressText, type TopicRow } from '@/lib/ove
 import { LAST_WEEK_PLAN } from '@/lib/plan';
 import { getProfile, nameOf, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import { VI_CHALLENGE_SIZE } from '@/lib/vinotes/challenge';
 
 export const metadata = { title: 'Home' };
 
@@ -86,6 +88,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
               </form>
             </li>
           )}
+          {daily?.status === 'submitted' && <VIChallengeTodo day={home.today} size={VI_CHALLENGE_SIZE} />}
         </ul>
       </div>
 

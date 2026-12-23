@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { requireUser } from '@/lib/session';
 import { VI_CHAPTERS } from '@/lib/vinotes';
+import { VI_CHALLENGE_SIZE } from '@/lib/vinotes/challenge';
 import VIBest from './VIBest';
 import './vinotes.css';
 
@@ -20,6 +21,11 @@ export default async function VINotesPage() {
           <div className="sub">Chapter notes written for the exam, each with its own practice questions. New chapters are added here as they come.</div>
         </div>
       </div>
+      <Link href="/learn/vinotes/challenge" className="card vin-promo">
+        <span className="vin-promo-icon" aria-hidden="true">VI</span>
+        <span className="vin-promo-text"><b>VI Challenge</b><small className="muted">{VI_CHALLENGE_SIZE} questions a day from these chapters, on what you are studying. Opens after the Daily challenge.</small></span>
+        <span className="vin-go" aria-hidden="true">Open →</span>
+      </Link>
       <div className="vin-list">
         {VI_CHAPTERS.map((c) => (
           <Link key={c.slug} href={`/learn/vinotes/${c.slug}`} className="card vin-chapter">

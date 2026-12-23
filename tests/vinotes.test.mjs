@@ -69,3 +69,25 @@ test('vinotes: key facts in the Cloud Computing and MS Word answers', () => {
   assert.equal(answer(MS_WORD_QUESTIONS, 'Which key opens the Save As'), 'F12');
   assert.equal(answer(MS_WORD_QUESTIONS, 'How do you type the Indian Rupee'), 'Type 20B9 and press Alt + X');
 });
+
+const { pickVIChallenge, VI_CHALLENGE_SIZE } = await import('../lib/vinotes/challenge.ts');
+
+test('vinotes: VI Challenge picks 15 questions from the chapters being studied', () => {
+  assert.equal(VI_CHALLENGE_SIZE, 15);
+  assert.ok(!chapters.some((c) => c.slug === 'challenge'), 'a chapter slug would clash with /learn/vinotes/challenge');
+  const word = pickVIChallenge(chapters, ['word-ppt'], '2026-12-24');
+  assert.equal(word.questions.length, 15);
+  assert.ok(word.fromStudying);
+  assert.ok(word.questions.every((q) => q.slug === 'ms-word'));
+  assert.equal(new Set(word.questions.map((q) => q.q)).size, 15);
+  // Same day, same set; a new day, a different set.
+  assert.deepEqual(pickVIChallenge(chapters, ['word-ppt'], '2026-12-24').questions.map((q) => q.q), word.questions.map((q) => q.q));
+  assert.notDeepEqual(pickVIChallenge(chapters, ['word-ppt'], '2026-12-25').questions.map((q) => q.q), word.questions.map((q) => q.q));
+  // Two studied subjects share the set; nothing studied (or no chapter for it) uses every chapter.
+  const two = pickVIChallenge(chapters, ['word-ppt', 'cloud-sdlc'], '2026-12-24');
+  assert.deepEqual([...new Set(two.questions.map((q) => q.slug))].sort(), ['cloud-computing', 'ms-word']);
+  const none = pickVIChallenge(chapters, ['excel'], '2026-12-24');
+  assert.equal(none.fromStudying, false);
+  assert.equal(new Set(none.questions.map((q) => q.slug)).size, chapters.length);
+  assert.equal(none.questions.length, 15);
+});
