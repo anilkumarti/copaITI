@@ -149,3 +149,22 @@
 @media (max-width: 760px) {
   .pf-expected { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* Question bank coverage */
+.pf-bank-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.pf-bank-head .btn { width: auto; }
+.pf-bank-nums { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: 0.95rem; }
+.pf-bank-nums b { font-size: 1.35rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.pf-bank-nums .ok b { color: var(--success); }
+.pf-bank-nums .never b { color: var(--warning); }
+.pf-done { color: var(--success); font-weight: 600; }
+.pf-table td[data-label="Not tried"] { white-space: nowrap; }
+@media (max-width: 760px) { .pf-bank-head form, .pf-bank-head .btn { width: 100%; } }
+
+/* Hideable AI plan card */
+.pf-head-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.pf-hide-btn { min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--brand-600); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.pf-hide-btn:hover { background: var(--surface-2); }
+.pf-hidden { padding-top: 10px; padding-bottom: 10px; }
+.pf-hidden .card-head { margin-bottom: 0; }
+.pf-hidden-tag { font-weight: 500; font-size: 0.85rem; }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { startMistakesAttempt, startTopicQuiz } from '@/app/actions';
+import { startAttempt, startMistakesAttempt, startTopicQuiz } from '@/app/actions';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { shareKey, TOPIC_MARKS, topicShares } from '@/lib/examWeights';
@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server';
 import AiPlan from './AiPlan';
 import { Columns, Meter, SplitBar, TrendChart } from './charts';
 import CopyPrompts from './CopyPrompts';
+import HideableCard from './HideableCard';
 import '../performance.css';
 
 export const metadata = { title: 'Subject performance' };
@@ -60,7 +61,14 @@ export default async function PerformancePage(props: { params: Promise<{ subject
   const line = fc?.subjects[0];
   const expected = line && line.max >= 0.5 && fc.answered > 0 ? { got: Math.round(line.expected * 10) / 10, max: Math.round(line.max * 10) / 10 } : null;
 
-  const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full', { expected }), weak: improvementPrompt(data, all, 'weak', { expected }) } : null;
+  // The question bank: how many published questions each topic has, and how many the student has ever answered (all time).
+  const bankBy = new Map(allTopics.filter((t) => t.subject_slug === data.subject.slug).map((t) => [t.topic_id, { available: t.available, seen: Math.min(t.seen, t.available) }]));
+  const bank = data.topics.map((t) => bankBy.get(t.id) ?? { available: 0, seen: 0 });
+  const bankTotal = bank.reduce((s, b) => s + b.available, 0);
+  const bankSeen = bank.reduce((s, b) => s + b.seen, 0);
+  const never = bankTotal - bankSeen;
+
+  const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full', { expected, bank }), weak: improvementPrompt(data, all, 'weak', { expected, bank }) } : null;
   const lists = questionLists(data);
   const topicName = (i: number) => (data.topics[i] ? biText(data.topics[i].name_en, data.topics[i].name_hi, language) : 'Other');
   const practiceHref = `/practice/${data.subject.id}`;
@@ -89,12 +97,11 @@ export default async function PerformancePage(props: { params: Promise<{ subject
       ) : (
         <>
           {prompts && (
-            <section className="card pf-ai-card" aria-labelledby="pf-ai">
-              <div className="card-head"><h2 id="pf-ai">Personal AI improvement plan</h2><span className="hint">From your whole history, not just this period</span></div>
+            <HideableCard id="pf-ai" storageKey={`perf-ai-hidden:${data.subject.slug}`} title="Personal AI improvement plan" hint="From your whole history, not just this period" className="pf-ai-card">
               <AiPlan slug={data.subject.slug} subject={data.subject.name_en} expected={expected} guest={!!user.guest} />
               <div className="pf-or"><span>or use ChatGPT, Claude or Gemini for full notes and new MCQs</span></div>
               <CopyPrompts full={prompts.full} weak={prompts.weak} subject={data.subject.name_en} />
-            </section>
+            </HideableCard>
           )}
 
           {r.tests === 0 ? (
@@ -113,6 +120,35 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                       <Meter value={(100 * expected.got) / expected.max} />
                       <small className="muted">{data.subject.name_en} is about {expected.max} of the 100 exam questions (estimate). This is what you would score on them at your current level, worked out the same way as the Score forecast on Home.</small>
                     </div>
+                  </div>
+                )}
+                {bankTotal > 0 && (
+                  <div className="card pf-bank">
+                    <div className="pf-bank-head">
+                      <div>
+                        <div className="pf-exp-label">Question bank · all time</div>
+                        <div className="pf-bank-nums">
+                          <span><b>{bankTotal}</b> questions</span>
+                          <span className="ok"><b>{bankSeen}</b> attempted</span>
+                          <span className="never"><b>{never}</b> never attempted</span>
+                        </div>
+                      </div>
+                      {never > 0 && (
+                        <form action={startAttempt}>
+                          <input type="hidden" name="track" value={data.subject.track} />
+                          <input type="hidden" name="subject_id" value={data.subject.id} />
+                          <input type="hidden" name="mode" value="practice" />
+                          <input type="hidden" name="count" value={Math.min(20, never)} />
+                          <input type="hidden" name="unattempted" value="on" />
+                          <SubmitButton className="btn" pendingText="Starting…">Practise {Math.min(20, never)} new {Math.min(20, never) === 1 ? 'question' : 'questions'}</SubmitButton>
+                        </form>
+                      )}
+                    </div>
+                    <div className="pf-split" role="img" aria-label={`${bankSeen} of ${bankTotal} questions attempted`}>
+                      {bankSeen > 0 && <i className="ok" style={{ width: `${(100 * bankSeen) / bankTotal}%` }} />}
+                      {never > 0 && <i className="skip" style={{ width: `${(100 * never) / bankTotal}%` }} />}
+                    </div>
+                    <p className="muted pf-small">{Math.round((100 * bankSeen) / bankTotal)}% of the {data.subject.name_en} questions in the app answered at least once. The topic table below shows what is left in each topic.</p>
                   </div>
                 )}
                 <div className="grid pf-grid">
@@ -226,13 +262,14 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                 <div className="card-head"><h2 id="pf-topics">Topic by topic</h2><span className="hint">Syllabus topics · different questions, latest answer</span></div>
                 <div className="pf-table">
                   <table>
-                    <thead><tr><th>Topic</th><th>Accuracy</th><th className="n">Done</th><th className="n">Right</th><th className="n">Wrong</th><th className="n">Tests</th><th>Trend</th><th>Status</th></tr></thead>
+                    <thead><tr><th>Topic</th><th>Accuracy</th><th className="n">Done</th><th className="n">Right</th><th className="n">Wrong</th><th className="n">Tests</th><th className="n">Not tried</th><th>Trend</th><th>Status</th></tr></thead>
                     <tbody>
                       {[...r.topics].sort((a, b) => order(a.status) - order(b.status) || (a.accuracy ?? 101) - (b.accuracy ?? 101)).map((t) => (
                         <tr key={t.topic.id} className={t.status === 'weak' ? 'weak' : ''}>
                           <td data-label="" className="pf-name"><Link href={`/learn/${t.topic.id}`}>{biText(t.topic.name_en, t.topic.name_hi, language)}</Link>{t.weight >= 1 && <small className="muted"> · ≈{Math.round(t.weight)} in exam</small>}</td>
                           <td data-label="Accuracy" className="pf-acc"><Meter value={t.accuracy} tone={STATUS[t.status].tone} /> {t.accuracy === null ? '–' : `${t.accuracy}%`}</td>
                           <td data-label="Done" className="n">{t.unique}</td><td data-label="Right" className="n">{t.correct}</td><td data-label="Wrong" className="n">{t.wrong}</td><td data-label="Tests" className="n">{t.tests}</td>
+                          <NotTried b={bankBy.get(t.topic.id)} />
                           <td data-label="Trend">{t.trend === null ? <span className="muted">–</span> : <span className={t.trend >= 5 ? 'pf-up' : t.trend <= -5 ? 'pf-down' : 'muted'}>{t.trend >= 5 ? '▲' : t.trend <= -5 ? '▼' : '•'} {signed(t.trend)}</span>}</td>
                           <td data-label="Status"><span className={`chip ${STATUS[t.status].tone}`}>{STATUS[t.status].label}</span></td>
                         </tr>
@@ -290,6 +327,12 @@ function QuestionItem({ m, topic }: { m: PerfMistake; topic: string }) {
       {m.explanation && <p className="pf-why">{m.explanation}</p>}
     </li>
   );
+}
+
+function NotTried({ b }: { b?: { available: number; seen: number } }) {
+  if (!b || b.available === 0) return <td data-label="Not tried" className="n">–</td>;
+  const left = b.available - b.seen;
+  return <td data-label="Not tried" className={`n${left === 0 ? ' pf-done' : ''}`} title={`${b.seen} of ${b.available} questions in this topic attempted`}>{left === 0 ? '✓ all' : `${left} of ${b.available}`}</td>;
 }
 
 const order = (s: Status) => ({ weak: 0, average: 1, strong: 2, new: 3 })[s];

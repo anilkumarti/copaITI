@@ -298,7 +298,7 @@ function questionBlock(m: PerfMistake, topic: string, n: number): string {
   return `${n}. [${topic}] ${m.stem}\n${opts}\n   My wrong answer: ${chosen ? `${m.chosen}) ${chosen}` : 'none (I guessed it right)'} · Correct: ${m.correct}) ${optionText(m, m.correct)} · ${facts}${m.explanation ? `\n   Explanation in the app: ${m.explanation}` : ''}`;
 }
 
-export type PromptExtra = { expected?: { got: number; max: number } | null };
+export type PromptExtra = { expected?: { got: number; max: number } | null; bank?: { available: number; seen: number }[] }; // bank: by topic index
 
 export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'weak', extra: PromptExtra = {}): string {
   const name = data.subject.name_en;
@@ -327,6 +327,10 @@ export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'w
   L.push(`Tests with ${name} questions: ${all.tests}`);
   L.push(`Different questions attempted: ${all.unique.questions} (right ${all.unique.correct}, wrong ${all.unique.wrong}, skipped ${all.unique.skipped})`);
   L.push(`Accuracy: ${all.accuracy ?? '-'}% · Score with each test's marking: ${all.scorePct ?? '-'}% (${all.marks} of ${all.maxMarks} marks) · Skipped ${all.answers.skipped} of ${all.answers.shown} questions shown`);
+  if (extra.bank) {
+    const av = extra.bank.reduce((s, b) => s + b.available, 0), sn = extra.bank.reduce((s, b) => s + Math.min(b.seen, b.available), 0);
+    if (av > 0) L.push(`Question bank in the app: ${av} ${name} questions; I have attempted ${sn} and never attempted ${av - sn}.`);
+  }
   if (extra.expected) L.push(`Expected marks from ${name} in the real exam at my current level: about ${extra.expected.got} of ${extra.expected.max}.`);
   if (all.answers.rated > 0) L.push(`Confidence: ${all.answers.sureWrong} wrong answers I was sure of; ${all.answers.guessed} of ${all.answers.rated} rated answers were guesses (${all.answers.lucky} of them happened to be right).`);
   if (all.improvement) L.push(`Recent trend: ${all.improvement.now}% accuracy in my last 5 tests vs ${all.improvement.before}% in the 5 before (${all.improvement.delta >= 0 ? '+' : ''}${all.improvement.delta} points).`);
@@ -337,7 +341,8 @@ export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'w
   if (full) {
     L.push('=== TOPIC BY TOPIC (syllabus topics) ===');
     all.topics.forEach((r, i) => {
-      const w = weight(i) >= 0.5 ? ` · ≈${Math.round(weight(i))} exam Qs` : '';
+      const b = extra.bank?.[i];
+      const w = `${weight(i) >= 0.5 ? ` · ≈${Math.round(weight(i))} exam Qs` : ''}${b && b.available > 0 ? ` · ${Math.max(0, b.available - b.seen)} of ${b.available} bank questions never attempted` : ''}`;
       if (r.unique === 0) { L.push(`- ${r.topic.name_en}: not practised yet${w}`); return; }
       L.push(`- ${r.topic.name_en}${w}: ${r.accuracy ?? '-'}% accuracy (${r.correct} right, ${r.wrong} wrong, ${r.skipped} skipped, ${r.tests} tests), ${STATUS_TEXT[r.status]}${r.trend !== null ? `, trend ${r.trend >= 0 ? '+' : ''}${r.trend} points` : ''}${r.sureWrong ? `, ${r.sureWrong} sure-but-wrong` : ''}${r.guessRate !== null ? `, ${r.guessRate}% guessed` : ''}`);
     });
