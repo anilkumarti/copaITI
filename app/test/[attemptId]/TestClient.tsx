@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import LangSwitch from '@/components/LangSwitch';
+import SeeIt from '@/components/SeeIt';
 import { coachStep, nextOpen } from '@/lib/examCoach';
 import { Bi, type HindiQuestion, type Lang } from '@/lib/lang';
 import { createClient } from '@/lib/supabase/browser';
@@ -540,6 +541,7 @@ export default function TestClient(props: Props) {
                   <b>Correct answer: {fb.correct}</b>
                   {!current.key && <p>You looked before answering, so this counts as not attempted.</p>}
                   {fb.explanation && <p><Bi en={fb.explanation} hi={q.hi ? fb.explanationHi : null} lang={lang} /></p>}
+                  <SeeIt text={`${q.stem} ${q.options.find((o) => o.key === fb.correct)?.en ?? ''} ${fb.explanation ?? ''}`} newTab />
                   {current.key === fb.correct && current.confidence === 'guessed' && <p>A lucky guess. It comes back tomorrow in your revision.</p>}
                 </div>
               )}

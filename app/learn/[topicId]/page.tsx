@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SeeIt from '@/components/SeeIt';
 import { notFound } from 'next/navigation';
 import { startMistakesAttempt, startPastQuestions, startTopicQuiz } from '@/app/actions';
 import CopyPrompt from '@/components/CopyPrompt';
@@ -89,6 +90,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           <ReadAloud segments={noteSpeech(body)} containerId="note-reader" title="Listen to this note" resumeKey={`note-${note.id}`} />
           <NoteToc text={body} />
           <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader /></div>
+          <SeeIt text={note.body ?? ''} max={8} order="most" label="See these in real photos" />
           <AskNote noteId={note.id} guest={user.guest} />
           <p><Link href={`/notes/${note.id}`}>Report a mistake in this note</Link></p>
         </>

@@ -227,6 +227,26 @@ export const PRINTERS: VisualItem[] = [
     similar: ['ink-cartridge', 'laser'],
   },
   {
+    id: 'paper-feed', section: 'printers', title: 'Paper feed and rollers', importance: 'medium',
+    images: [
+      P('paper-rollers', 'Grey rubber paper-feed rollers on a metal shaft inside a printer', 'Inside a printer: rubber feed rollers on their shaft, seen from the back'),
+      P('paper-rollers-row', 'A row of black rubber rollers across the paper path of an opened inkjet printer', 'An opened inkjet printer: the row of feed rollers the paper passes over'),
+    ],
+    what: 'The rollers, trays and guides that pull one sheet at a time from the tray, move it past the print head or drum, and push it out.',
+    identify: 'Rubber-covered wheels on a metal shaft, set across the paper path. The pickup roller sits over the input tray, feed rollers are further in, and small exit rollers are near the output slot.',
+    use: 'Every printer, photocopier and scanner with an automatic document feeder (ADF).',
+    facts: [
+      'Pickup roller: grabs the top sheet from the tray.',
+      'Separation pad or roller: stops two sheets going in together (a double feed).',
+      'Feed rollers move the paper in small, exact steps, one line of printing at a time.',
+      'Worn, shiny or dirty rollers cause paper jams and misfeeds. Cleaning them with a lint-free cloth (dry, or slightly damp) often fixes it.',
+      'Laser printers also have a hot fuser roller and a pressure roller that melt the toner onto the paper.',
+      'Tractor feed pulls continuous paper by its sprocket holes (dot matrix printers); friction feed grips single sheets between rollers.',
+    ],
+    remember: 'Jams and double feeds? Check the rollers first.',
+    similar: ['inkjet', 'toner', 'dot-matrix'],
+  },
+  {
     id: 'cmyk', section: 'printers', title: 'CMYK printing colours', importance: 'high',
     images: [D('cmyk', 'Cyan, magenta, yellow and black colour swatches'), P('cmyk-dots', 'Magnified colour laser print showing tiny cyan, magenta, yellow and black dots', 'Under a magnifier, a colour print is tiny C, M, Y and K dots')],
     what: 'The four ink colours colour printers use: Cyan, Magenta, Yellow and Key (black).',

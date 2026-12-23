@@ -63,13 +63,55 @@ test('the hardware syllabus areas are all covered', () => {
     'usb-a', 'usb-b', 'usb-c', 'micro-usb', 'mini-usb', 'hdmi', 'vga', 'dvi', 'displayport', 'rj45', 'rj11', 'ps2', 'audio-jack', 'toslink', 'serial', 'parallel', 'sata-ports', 'm2-slot', 'thunderbolt', 'firewire', 'power-inlet',
     'sata-cable', 'sata-power', 'ide-cable', 'ethernet-cable', 'hdmi-cable', 'vga-cable', 'usb-cables', 'dp-cable', 'power-cord', 'audio-cables', 'fibre', 'atx24',
     'sym-ground', 'sym-ac', 'sym-dc', 'sym-resistor', 'sym-capacitor', 'sym-diode', 'sym-led', 'sym-transistor', 'sym-fuse', 'sym-switch', 'sym-battery', 'sym-power', 'wire-mains',
-    'inkjet', 'laser', 'dot-matrix', 'thermal-printer', 'ink-cartridge', 'toner', 'cmyk', 'rgb-cmyk', 'plotter',
+    'inkjet', 'laser', 'dot-matrix', 'thermal-printer', 'ink-cartridge', 'toner', 'paper-feed', 'cmyk', 'rgb-cmyk', 'plotter',
     'keyboard', 'mouse', 'scanner', 'barcode', 'ocr', 'omr', 'micr', 'webcam', 'microphone', 'monitor', 'projector', 'speakers', 'touchscreen',
     'tape', 'floppy', 'cd', 'dvd', 'bluray', 'pen-drive', 'sd-card', 'external-hdd',
     'crt', 'lcd', 'led-display', 'oled', 'panel-types',
     'form-factors', 'ram-slots', 'pcie-slots', 'liquid-cooling', 'ups', 'gen-vacuum', 'gen-transistor', 'gen-ic', 'gen-micro', 'hub', 'switch', 'router']) {
     assert.ok(ids.has(id), `missing concept ${id}`);
   }
+});
+
+// Width and height of a WebP file (lossy VP8, lossless VP8L or extended VP8X).
+function webpSize(file) {
+  const b = readFileSync(file);
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (kind === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  if (kind === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  throw new Error(`${file}: unknown WebP kind ${kind}`);
+}
+
+test('photo labels fit their picture and every label set is used', async () => {
+  const { LABELS } = await import('../lib/visulator/hardware-labels.ts');
+  const used = new Set(s.items.flatMap((i) => i.images.filter((im) => im.kind === 'photo' && im.labels).map((im) => im.file)));
+  for (const [file, l] of Object.entries(LABELS)) {
+    assert.ok(used.has(file), `labels for ${file} are not shown on any concept`);
+    const [w, h] = webpSize(`${root}public/visulator/hardware/${file}.webp`);
+    assert.ok(Math.abs(l.ratio - w / h) < 0.01, `${file}: ratio ${l.ratio.toFixed(3)} but the file is ${w}×${h}`);
+    assert.ok(l.marks.length >= 2, `${file}: marks`);
+    const keys = new Set();
+    for (const [x, y, text, key] of l.marks) {
+      assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100, `${file}: mark ${text} is off the picture`);
+      assert.ok(text.length > 3, `${file}: mark text`);
+      const k = key ?? 'n';
+      assert.ok(key === undefined || !keys.has(k), `${file}: key ${key} used twice`);
+      keys.add(k);
+    }
+  }
+});
+
+test('"See it" links point at real concepts and skip software words', async () => {
+  const { seeIt, SEE_IT_IDS } = await import('../lib/visulator/seeit.ts');
+  for (const id of SEE_IT_IDS) assert.ok(ids.has(id), `see-it id ${id} is not a concept`);
+  assert.equal(new Set(SEE_IT_IDS).size, SEE_IT_IDS.length, 'duplicate see-it id');
+  const found = (t) => seeIt(t, 9).map((h) => h.id);
+  assert.deepEqual(found('Which port connects a monitor? HDMI, not VGA.'), ['monitor', 'hdmi', 'vga']);
+  assert.deepEqual(found('A CR2032 cell keeps the CMOS settings.'), ['cmos-battery']);
+  assert.deepEqual(found('DDR4 RAM; laptops use SO-DIMM.'), ['ram', 'ram-sodimm']);
+  for (const t of ['MS Word is a word processor.', 'Python IDE', 'the HTML form POST method', 'a switch statement in C', 'IPS and IDS', 'program memory'])
+    assert.deepEqual(found(t), [], t);
+  assert.equal(seeIt('HDMI VGA DVI DisplayPort USB-C').length, 3, 'at most 3 by default');
 });
 
 test('marks are private, switch on and off, and a row with no mark is removed', async () => {

@@ -536,6 +536,16 @@ export const CREDITS: Record<string, { author: string; licence: string; source: 
     "licence": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:ATX_PS_12V_(P4)_Connector.jpg"
   },
+  "paper-rollers": {
+    "author": "Klosito",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paper_feed_rollers_from_the_back_side.JPG"
+  },
+  "paper-rollers-row": {
+    "author": "Klosito",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paper_rollers_of_inkjet.JPG"
+  },
   "parallel": {
     "author": "Duncan Lithgow",
     "licence": "Public domain",
@@ -845,6 +855,11 @@ export const CREDITS: Record<string, { author: string; licence: string; source: 
     "author": "Anıl Öztaş",
     "licence": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:USB-3.0-Typ-B-Stecker_--_2014_--_1709.jpg"
+  },
+  "usb-blue-2": {
+    "author": "RoundupResistance",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_USB_port_without_USB_3.0_contacts.jpg"
   },
   "usb-c": {
     "author": "Wikideas1",

@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { retryWrong, startMistakesAttempt, startReview } from '@/app/actions';
 import Celebrate from '@/components/Celebrate';
 import Icon from '@/components/Icon';
+import SeeIt from '@/components/SeeIt';
 import LangSwitch from '@/components/LangSwitch';
 import MockNote from '@/components/MockNote';
 import ReadAloud from '@/components/ReadAloud';
@@ -397,6 +398,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
                   })}
                 </ul>
                 {r.explanation_en && <div className="explain"><Bi en={r.explanation_en} hi={hi ? r.explanation_hi : null} lang={language} /></div>}
+                <SeeIt text={`${r.stem_en} ${r.options.find((o) => o.key === r.correct_key)?.en ?? ''} ${r.explanation_en ?? ''}`} />
                 <div className="review-tools">
                   <button type="button" className="star-btn" data-ra-play={idx} title="Listen to this question and its explanation"><Icon name="speaker" size={16} /> Listen</button>
                   {!user.guest && questionId && <span><StarButton questionId={questionId} initial={starred.has(questionId)} /></span>}

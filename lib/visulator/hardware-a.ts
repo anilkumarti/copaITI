@@ -100,7 +100,7 @@ export const COMPONENTS: VisualItem[] = [
   {
     id: 'hdd', section: 'components', title: 'Hard disk drive (HDD)', importance: 'high',
     images: [
-      P('hdd', 'An opened hard disk showing the shiny platter and the read/write arm'),
+      P('hdd', 'An opened hard disk with its platter removed, showing the read/write arm and the spindle motor', 'Opened, with the platter taken out: the arm and the spindle motor'),
       P('hdd-closed', 'A closed 3.5-inch SATA hard disk with its label and circuit board', 'A 3.5-inch desktop hard disk, closed'),
     ],
     what: 'A magnetic storage device that keeps data on spinning metal platters. It is non-volatile secondary storage.',
@@ -299,7 +299,7 @@ export const COMPONENTS: VisualItem[] = [
     id: 'cabinet', section: 'components', title: 'Cabinet (computer case)', importance: 'medium',
     images: [
       P('cabinet', 'Front of a tower computer case with drive bays and buttons'),
-      P('cabinet-back', 'Back of an ATX tower case: power supply, port panel and slot covers', 'The back: SMPS at the top, rear port panel, expansion slot covers'),
+      P('cabinet-back', 'Back of an ATX tower case: rear port panel at the top, expansion slots in the middle, power supply at the bottom', 'The back: rear port panel, expansion slots, and the SMPS at the bottom'),
       P('cabinet-inside', 'Inside an older PC showing the motherboard, drives and power supply', 'Inside a PC: motherboard, drives and power supply'),
     ],
     what: 'The metal and plastic box that holds and protects all the internal parts. Often wrongly called the “CPU”.',
@@ -349,10 +349,12 @@ export const PORTS: VisualItem[] = [
     id: 'usb-a', section: 'ports', title: 'USB Type-A (2.0, 3.0, 3.1)', importance: 'high',
     images: [
       P('usb-a', 'A phone charger with a USB Type-A port above a USB-C port', 'A charger: USB Type-A port (top) and USB-C port (bottom)'),
+      P('cabinet-back', 'Back of a desktop PC with black USB 2.0 ports and blue USB 3.x ports on the rear panel', 'Back of a PC: black ports are USB 2.0 (mark 1), blue ones USB 3.x (mark 4)'),
+      P('usb-blue-2', 'A blue USB Type-A port with only the four USB 2.0 contacts inside', 'Careful: this port is blue but has only the 4 USB 2.0 contacts, so it is not USB 3.0'),
       P('usb-family', 'USB plugs side by side: Micro-B, Mini-B, Type-A socket, Type-A plug and Type-B plug', 'The USB family: Micro and Mini (left), Type-A (middle), Type-B (right)'),
     ],
     what: 'The common flat rectangular USB port found on computers and chargers.',
-    identify: 'A flat rectangle about 12 × 4.5 mm with a plastic tongue inside. It fits only one way up. A blue insert means USB 3.0 (5 Gbps); teal or red often means a faster or always-on port.',
+    identify: 'A flat rectangle about 12 × 4.5 mm with a plastic tongue inside. It fits only one way up. A blue insert usually means USB 3.0 (5 Gbps), and teal or red often a faster or always-on port, but the sure sign is the 5 extra contacts set deeper inside.',
     use: 'Keyboards, mice, pen drives, printers, phone chargers and external disks.',
     facts: [
       'USB = Universal Serial Bus. It is hot-pluggable (plug in without switching off) and plug-and-play.',

@@ -1,0 +1,9 @@
+/* "See it" links from questions and notes to Visulator photos */
+.see-it { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 0.86rem; }
+.see-it-label { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--muted); }
+.see-it-chip {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-weight: 650; text-decoration: none;
+  color: var(--brand-600, #2563eb); background: color-mix(in srgb, var(--brand-600, #2563eb) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-600, #2563eb) 30%, transparent);
+}
+.see-it-chip:hover { background: color-mix(in srgb, var(--brand-600, #2563eb) 16%, transparent); }

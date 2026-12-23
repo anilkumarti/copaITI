@@ -10,7 +10,12 @@ export type VisualPhoto = {
   alt: string;
   caption?: string;
   credit: { author: string; licence: string; source: string };
+  labels?: PhotoLabels; // numbered parts drawn over the photo
 };
+
+// [x %, y %, what it is] or [x %, y %, what it is, letter shown instead of the number]
+export type PhotoMark = [number, number, string] | [number, number, string, string];
+export type PhotoLabels = { ratio: number; marks: PhotoMark[] };
 
 // A diagram drawn in the app (symbols, colour charts) where a photo cannot show the idea.
 export type VisualDrawing = { kind: 'drawing'; drawing: string; alt: string; caption?: string };

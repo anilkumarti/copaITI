@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { startQb, submitQb, toggleBookmark } from './actions';
+import SeeIt from '@/components/SeeIt';
 
 type Prefs = { mode: 'practice' | 'test'; count: string; negative: '0' | '0.25' };
 const DEFAULT: Prefs = { mode: 'practice', count: '25', negative: '0' };
@@ -138,6 +139,7 @@ export function Player({ attemptId, title, mode, negative, questions, lang: star
           <div className={`notice ${chosen === q.correct ? 'ok' : 'error'}`} role="status">
             {chosen === q.correct ? 'Correct.' : `Not quite. The answer is ${q.correct}.`}
             {(q.explanation_en || q.explanation_hi) && <p>{text(q.explanation_en ?? '', q.explanation_hi)}</p>}
+            <SeeIt text={`${q.stem_en} ${q.options.find((o) => o.key === q.correct)?.en ?? ''} ${q.explanation_en ?? ''}`} newTab />
           </div>
         )}
         <div className="qb-q-actions">
