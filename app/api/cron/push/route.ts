@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 // Runs once a day in the evening (vercel.json): queues streak reminders, then sends everything still waiting.
 // Vercel sends "Authorization: Bearer <CRON_SECRET>"; anything else is refused.
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET;
+  const secret = process.env.CRON_SECRET?.trim(); // a pasted value may end with a line break
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) return NextResponse.json({ error: 'not allowed' }, { status: 401 });
   if (!pushConfigured() || !serverKey()) return NextResponse.json({ error: 'push is not set up' }, { status: 503 });
   const supabase = anonClient();

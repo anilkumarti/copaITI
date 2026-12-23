@@ -11,13 +11,14 @@ const b64u = (b: Buffer) => b.toString('base64url');
 const unb64u = (s: string) => Buffer.from(s, 'base64url');
 const hmac = (key: Buffer, data: Buffer) => createHmac('sha256', key).update(data).digest();
 
-export const pushConfigured = () => !!process.env.VAPID_PRIVATE_KEY;
+const privateKey = () => (process.env.VAPID_PRIVATE_KEY ?? '').trim(); // a pasted value may end with a line break
+export const pushConfigured = () => !!privateKey();
 
 // The signed token that tells the push service this server owns the key the browser subscribed with.
-export function vapidAuth(endpoint: string, publicKey: string, privateKey = process.env.VAPID_PRIVATE_KEY ?? '', now = Date.now()) {
+export function vapidAuth(endpoint: string, publicKey: string, privateKeyValue = privateKey(), now = Date.now()) {
   const pub = unb64u(publicKey);
   const key = createPrivateKey({
-    key: { kty: 'EC', crv: 'P-256', d: privateKey, x: b64u(pub.subarray(1, 33)), y: b64u(pub.subarray(33, 65)) },
+    key: { kty: 'EC', crv: 'P-256', d: privateKeyValue, x: b64u(pub.subarray(1, 33)), y: b64u(pub.subarray(33, 65)) },
     format: 'jwk',
   });
   const head = b64u(Buffer.from(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
