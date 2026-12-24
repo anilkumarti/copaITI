@@ -5,11 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import { startAttempt } from '@/app/actions';
 import { markRevised, resetSyllabus, saveTopicNote, setSubtopicStatus, setTopicStatus } from './actions';
-import { groupProgress, IMPORTANCE_LABEL, VERIFY_MIN_ACCURACY, VERIFY_MIN_ATTEMPTED, type Importance, type Syllabus, type SubjectView, type TopicView } from '@/lib/syllabus';
+import { groupProgress, IMPORTANCE_LABEL, practiceOf, studyNext, VERIFY_MIN_ACCURACY, VERIFY_MIN_ATTEMPTED, WEAK_BELOW, type Importance, type Syllabus, type SubjectView, type TopicView } from '@/lib/syllabus';
 import Icon from '@/components/Icon';
 import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 
-type Filter = 'all' | 'pending' | 'done' | 'high' | 'revise';
+type Filter = 'all' | 'pending' | 'done' | 'high' | 'revise' | 'proven' | 'recheck' | 'unpractised';
 type Track = 'all' | 'trade' | 'non_trade';
 const IMP_CLS: Record<Importance, string> = { high: 'bad', medium: 'warn', low: 'neutral' };
 
@@ -51,6 +51,9 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
     if (filter === 'done' && t.status !== 'done') return false;
     if (filter === 'high' && !(t.importance === 'high' && t.status !== 'done')) return false;
     if (filter === 'revise' && !t.reviseDue) return false;
+    if (filter === 'proven' && !(t.verified && t.status !== 'done')) return false;
+    if (filter === 'recheck' && !t.tickedButWeak) return false;
+    if (filter === 'unpractised' && t.attempted > 0) return false;
     if (!needle) return true;
     return s.name.toLowerCase().includes(needle) || t.name.toLowerCase().includes(needle) || t.desc.toLowerCase().includes(needle) || t.subtopics.some((x) => x.name.toLowerCase().includes(needle));
   };
@@ -89,7 +92,17 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
               <WeightBadge w={t.weight} />
               {t.status === 'in_progress' && <span className="badge neutral">{ticked}/{t.subtopics.length} concepts</span>}
               {t.reviseDue && <span className="badge warn">Revise now</span>}
+              {can && <PracticeChip t={t} />}
             </div>
+            {can && t.verified && t.status !== 'done' && !noList && (
+              <div className="syl-hint good">
+                Your practice shows you know this ({t.accuracy}% right in {t.attempted} answers).
+                <button type="button" className="syl-link" disabled={pending} onClick={() => run(() => setTopicStatus(t.id, 'done'))}>Tick it as done</button>
+              </div>
+            )}
+            {can && t.tickedButWeak && (
+              <div className="syl-hint bad">Ticked as done, but only {t.accuracy}% right in {t.attempted} answers. Worth another look before the exam.</div>
+            )}
           </div>
         </div>
         {open && (
@@ -163,6 +176,7 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
           <WeightBadge w={s.weight} />
           <span className="muted">{done} of {s.topics.length} {s.topics.length === 1 ? 'topic' : 'topics'} done{s.item ? ` · ${s.item}` : ''}</span>
         </div>
+        {can && !s.optional && <SubjectPractice s={s} />}
         {!s.optional && <Bar value={s.pct} tone={s.pct === 100 ? 'good' : ''} label={`${s.name} completed`} />}
         {open && (
           <>
@@ -200,6 +214,7 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
           <div><div className="syl-track-top"><b>Trade (75 questions)</b><span>{trade.pct}%</span></div><Bar value={trade.pct} label="Trade part completed" /></div>
           <div><div className="syl-track-top"><b>General (25 questions)</b><span>{general.pct}%</span></div><Bar value={general.pct} label="General part completed" /></div>
         </div>
+        {can && <HeroPractice data={data} />}
         <details className="wt-note">
           <summary>How completion is calculated</summary>
           <ul>
@@ -209,6 +224,8 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
           </ul>
         </details>
       </div>
+
+      {can && <StudyNext data={data} />}
 
       <WeightNote />
 
@@ -225,7 +242,13 @@ export default function SyllabusClient({ data }: { data: Syllabus }) {
           <option value="done">Completed</option>
           <option value="high">High importance, pending</option>
           <option value="revise">Revise now</option>
+          {can && <option value="proven">Practice says I know it, not ticked</option>}
+          {can && <option value="recheck">Ticked, but weak in practice</option>}
+          {can && <option value="unpractised">Not practised yet</option>}
         </select>
+        <button type="button" className="btn secondary syl-expand" onClick={() => setOpenSubjects(openSubjects.size >= all.length ? new Set() : new Set(all.map((x) => x.id)))}>
+          {openSubjects.size >= all.length ? 'Collapse all' : 'Expand all'}
+        </button>
       </div>
 
       {visible.length === 0 ? (
@@ -264,5 +287,77 @@ function NoteBox({ topic, onSave, pending }: { topic: TopicView; onSave: (v: str
       </label>
       {v !== topic.note && <button type="button" className="btn secondary" disabled={pending} onClick={() => onSave(v)}>Save note</button>}
     </div>
+  );
+}
+
+function PracticeChip({ t }: { t: TopicView }) {
+  if (t.questionCount === 0) return null;
+  if (t.attempted === 0 && t.seen === 0) return <span className="badge neutral">Not practised · {t.questionCount} Qs</span>;
+  if (t.attempted === 0) return <span className="badge neutral">{t.seen}/{t.questionCount} tried</span>;
+  const tone = t.attempted < VERIFY_MIN_ATTEMPTED ? 'neutral' : (t.accuracy ?? 0) >= VERIFY_MIN_ACCURACY ? 'good' : (t.accuracy ?? 0) < WEAK_BELOW ? 'bad' : 'warn';
+  return <span className={`badge ${tone}`} title={`${t.seen} of ${t.questionCount} questions tried`}>{t.accuracy}% right · {t.seen}/{t.questionCount} tried</span>;
+}
+
+function SubjectPractice({ s }: { s: SubjectView }) {
+  const p = practiceOf(s.topics);
+  return (
+    <div className="syl-practice">
+      {p.attempted === 0 && p.seen === 0 ? <span className="muted">Not practised yet.</span> : p.accuracy === null ? <span className="muted">Practice: <b>{p.seen}</b> of {p.available} questions tried ({p.coverage}%)</span> : (
+        <span className="muted">Practice: <b>{p.accuracy}%</b> right · <b>{p.seen}</b> of {p.available} questions tried ({p.coverage}%)</span>
+      )}
+      <Link href={`/performance/${s.slug}`}>Performance →</Link>
+    </div>
+  );
+}
+
+function HeroPractice({ data }: { data: Syllabus }) {
+  const counted = data.subjects.filter((s) => !s.optional);
+  const p = practiceOf(counted.flatMap((s) => s.topics));
+  const topics = counted.flatMap((s) => s.topics);
+  const proven = topics.filter((t) => t.verified).length;
+  const unticked = topics.filter((t) => t.verified && t.status !== 'done').length;
+  return (
+    <div className="syl-hero-practice">
+      <div className="syl-track-top"><b>Question bank practised</b><span>{p.coverage}%</span></div>
+      <Bar value={p.coverage} tone="good" label="Question bank practised" />
+      <div className="muted syl-small">
+        {p.seen} of {p.available} questions answered{p.accuracy !== null ? `, ${p.accuracy}% right` : ''} · {proven} {proven === 1 ? 'topic' : 'topics'} proven in practice ({VERIFY_MIN_ATTEMPTED}+ answers at {VERIFY_MIN_ACCURACY}%+)
+        {unticked > 0 && <> · <b>{unticked} of them not ticked yet</b>. Use the filter “Practice says I know it” to tick them.</>}
+        {' '}<Link href="/performance">Performance by subject →</Link>
+      </div>
+    </div>
+  );
+}
+
+function StudyNext({ data }: { data: Syllabus }) {
+  const list = studyNext(data.subjects);
+  if (list.length === 0) return null;
+  return (
+    <section className="card syl-next" aria-labelledby="syl-next">
+      <div className="card-head"><h2 id="syl-next">Study next</h2><span className="hint">Most exam weight, not yet done or proven</span></div>
+      <ol>
+        {list.map(({ s, t }) => (
+          <li key={t.id}>
+            <div>
+              <b>{t.name}</b>
+              <small className="muted">{s.name} · <WeightBadge w={t.weight} />{t.attempted > 0 ? ` · ${t.accuracy}% right in ${t.attempted} answers` : ' · not practised yet'}</small>
+            </div>
+            <div className="syl-next-actions">
+              <Link className="btn" href={`/learn/${t.id}`}>Study</Link>
+              {t.questionCount > 0 && (
+                <form action={startAttempt}>
+                  <input type="hidden" name="track" value={s.track} />
+                  <input type="hidden" name="subject_id" value={s.id} />
+                  <input type="hidden" name="topic_id" value={t.id} />
+                  <input type="hidden" name="mode" value="practice" />
+                  <input type="hidden" name="count" value={Math.min(20, t.questionCount)} />
+                  <button className="btn secondary" type="submit">Practise {Math.min(20, t.questionCount)}</button>
+                </form>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

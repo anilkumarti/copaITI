@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { startFullMock, startScenarioAttempt } from '@/app/actions';
 import Icon from '@/components/Icon';
 import MockNote from '@/components/MockNote';
+import RehearsalCard from '@/components/RehearsalCard';
+import { getRehearsals } from '@/lib/rehearsalData';
 import SubmitButton from '@/components/SubmitButton';
 import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
 import WeightBadge, { WeightNote } from '@/components/WeightBadge';
@@ -18,10 +20,11 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const { error } = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }] = await Promise.all([
+  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }, rehearsals] = await Promise.all([
     getTopics(), getProfile(), getMocks(), supabase.rpc('paper_batch_counts'),
     supabase.from('attempts').select('id, deadline').eq('user_id', user.id).eq('track', 'full').eq('status', 'in_progress').order('started_at', { ascending: false }).limit(1),
     supabase.rpc('scenario_counts'),
+    getRehearsals(),
   ]);
   // Scenario questions per trade subject; empty until migration 0048 has run.
   const scenarioIn = new Map(((scen ?? []) as { subject_id: string; n: number }[]).map((r) => [r.subject_id, r.n]));
@@ -56,6 +59,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
         </div>
       </section>
       <MockNote />
+      <RehearsalCard list={rehearsals} now={Date.now()} compact />
 
       <div className="tool-grid">
         <Link href="/practice/pyq" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous Year Questions</b><span className="muted">The real COPA papers, by year, shift, subject or topic</span></Link>

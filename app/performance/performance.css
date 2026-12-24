@@ -169,3 +169,10 @@
 .pf-hidden { padding-top: 10px; padding-bottom: 10px; }
 .pf-hidden .card-head { margin-bottom: 0; }
 .pf-hidden-tag { font-weight: 500; font-size: 0.85rem; }
+
+/* All subjects page */
+.pf-stat-name { font-size: 1.15rem; line-height: 1.25; }
+.pf-hub-sub { display: block; font-weight: 400; font-size: 0.78rem; }
+.pf-hub td.pf-name a { color: inherit; }
+.pf-hub td.pf-name a:hover b { color: var(--brand-600); text-decoration: underline; }
+@media (min-width: 761px) { .pf-hub .chip { white-space: nowrap; } }

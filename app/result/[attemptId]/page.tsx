@@ -7,6 +7,9 @@ import Icon from '@/components/Icon';
 import SeeIt from '@/components/SeeIt';
 import LangSwitch from '@/components/LangSwitch';
 import MockNote from '@/components/MockNote';
+import RehearsalCompare from '@/components/RehearsalCompare';
+import { compare } from '@/lib/rehearsal';
+import { getRehearsals } from '@/lib/rehearsalData';
 import ReadAloud from '@/components/ReadAloud';
 import StarButton from '@/components/StarButton';
 import SubmitButton from '@/components/SubmitButton';
@@ -103,6 +106,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const starred = new Set(((stars?.data ?? []) as { question_id: string }[]).map((r) => r.question_id));
   const streak = (daily?.data as { streak?: number } | null)?.streak ?? 0;
   const mocks = mockData ? summariseMocks((mockData.data ?? []) as Mock[]) : null;
+  const rehearsal = attempt.purpose === 'rehearsal' && attempt.status === 'submitted' ? compare(await getRehearsals(12), attempt.id) : null;
   const language = asLang(profile?.language);
   const hindiOf = new Map(items.map((r) => [r.question_no, approvedHindi({ ...r, hi_status: placeOf.get(r.question_no)?.question_versions?.hi_status })]));
   const hasHindi = [...hindiOf.values()].some(Boolean);
@@ -303,6 +307,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           {isMock && <MockNote />}
         </div>
       )}
+
+      {rehearsal && <RehearsalCompare c={rehearsal} />}
 
       <div className="next-step" role="region" aria-label="What to do next">
         <div>

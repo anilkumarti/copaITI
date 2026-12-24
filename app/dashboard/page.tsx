@@ -5,6 +5,8 @@ import { setDailyGoal, startDaily, startFullMock, startTopicQuiz } from '@/app/a
 import VIChallengeTodo from '@/app/learn/vinotes/VIChallengeTodo';
 import Celebrate from '@/components/Celebrate';
 import ForecastCard from '@/components/ForecastCard';
+import RehearsalCard, { rehearsalSoon } from '@/components/RehearsalCard';
+import { getRehearsals } from '@/lib/rehearsalData';
 import Icon from '@/components/Icon';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
@@ -26,8 +28,8 @@ export const metadata = { title: 'Home' };
 export default async function HomePage(props: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await props.searchParams;
   const user = await requireUser();
-  const [home, profile, { data: rankData }, mocks, { data: evidence, error: evidenceError }] = await Promise.all([
-    getHome(), getProfile(), createClient().rpc('my_rank'), getMocks(), createClient().rpc('forecast_data'),
+  const [home, profile, { data: rankData }, mocks, { data: evidence, error: evidenceError }, rehearsals] = await Promise.all([
+    getHome(), getProfile(), createClient().rpc('my_rank'), getMocks(), createClient().rpc('forecast_data'), getRehearsals(),
   ]);
   const rank = rankData as { rank: number; of: number; accuracy: number } | null;
   if (!home) return null;
@@ -70,6 +72,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       {milestone && <Celebrate id={`streak-${milestone}`} message={`${milestone}-day streak!`} />}
 
       <DoNow now={doNow(home, plan, focus)} language={language} />
+      {!user.guest && rehearsalSoon(rehearsals, Date.now()) && <RehearsalCard list={rehearsals} now={Date.now()} compact />}
 
       <div className="card">
         <div className="card-head"><h2>Today</h2><Link href="/plan" className="hint">{plan ? 'See your plan' : 'Make a study plan'}</Link></div>

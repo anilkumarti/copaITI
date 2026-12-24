@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { LoaderBlock } from '@/components/Loader';
 import MockNote from '@/components/MockNote';
+import RehearsalCard from '@/components/RehearsalCard';
+import { getRehearsals } from '@/lib/rehearsalData';
 import SubmitButton from '@/components/SubmitButton';
 import { startFullMock } from '@/app/actions';
 import { attemptTitle } from '@/lib/attempts';
@@ -19,7 +21,8 @@ const PER_PAGE = 20;
 export default async function ProgressPage(props: { searchParams: Promise<{ tests?: string }> }) {
   const { tests } = await props.searchParams;
   await requireUser();
-  const s = summariseMocks(await getMocks());
+  const [mocks, rehearsals] = await Promise.all([getMocks(), getRehearsals()]);
+  const s = summariseMocks(mocks);
 
   return (
     <>
@@ -29,6 +32,8 @@ export default async function ProgressPage(props: { searchParams: Promise<{ test
           <div className="sub">Real results from your tests. Nothing here is a prediction.</div>
         </div>
       </div>
+
+      <RehearsalCard list={rehearsals} now={Date.now()} compact />
 
       <div className="card">
         <div className="card-head"><h2>Full mocks</h2><span className="hint">75 trade + 25 general, 2 hours</span></div>
@@ -82,7 +87,7 @@ async function Practice({ mocksDone }: { mocksDone: number }) {
   return (
     <>
       <div className="card">
-        <div className="card-head"><h2>Practice by subject</h2><span className="hint">Weakest first</span></div>
+        <div className="card-head"><h2>Practice by subject</h2><Link href="/performance" className="hint">Full performance by subject →</Link></div>
         <SubjectBars groups={bySubject(topics)} />
         <p className="muted" style={{ marginBottom: 0 }}>
           These numbers count questions you answered. The <Link href="/syllabus">syllabus tracker</Link> is separate: it counts the parts you ticked as studied, so the two will not match.

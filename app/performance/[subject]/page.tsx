@@ -4,13 +4,13 @@ import { startAttempt, startMistakesAttempt, startTopicQuiz } from '@/app/action
 import SeeIt from '@/components/SeeIt';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
-import { shareKey, TOPIC_MARKS, topicShares } from '@/lib/examWeights';
-import { forecast, type ForecastRow } from '@/lib/forecast';
+import { shareKey, topicShares } from '@/lib/examWeights';
 import { formatDate } from '@/lib/format';
 import { asLang, biText } from '@/lib/lang';
 import { getTopics } from '@/lib/overview';
 import { analyse, asRange, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
 import { getProfile, requireUser } from '@/lib/session';
+import { evidenceMap, subjectExpected } from '@/lib/subjectExpected';
 import { createClient } from '@/lib/supabase/server';
 import AiPlan from './AiPlan';
 import { Columns, Meter, SplitBar, TrendChart } from './charts';
@@ -51,16 +51,8 @@ export default async function PerformancePage(props: { params: Promise<{ subject
 
   const r = analyse(data, { range, weights });
   const all = range === 'all' ? r : analyse(data, { range: 'all', weights });
-  // Expected exam marks from this subject: the Score forecast's method (first answers, recent ones counting more), this subject only.
-  type Evidence = Pick<ForecastRow, 'n' | 'c' | 'w' | 'wc'> & { topic_id: string };
-  const ev = new Map(((evidence ?? []) as Evidence[]).map((e) => [e.topic_id, e]));
-  const subjectMarks = TOPIC_MARKS[data.subject.slug];
-  const fc = subjectMarks ? forecast(data.topics.map((t) => ({
-    topic_id: t.id, topic_slug: t.slug, name_en: t.name_en, subject_id: data.subject.id, subject_slug: data.subject.slug, subject_en: data.subject.name_en,
-    n: 0, c: 0, w: 0, wc: 0, ...ev.get(t.id),
-  })), { [data.subject.slug]: subjectMarks }, []) : null;
-  const line = fc?.subjects[0];
-  const expected = line && line.max >= 0.5 && fc.answered > 0 ? { got: Math.round(line.expected * 10) / 10, max: Math.round(line.max * 10) / 10 } : null;
+  // Expected exam marks from this subject: the Score forecast's method, this subject only.
+  const expected = subjectExpected(data.subject, data.topics, evidenceMap(evidence));
 
   // The question bank: how many published questions each topic has, and how many the student has ever answered (all time).
   const bankBy = new Map(allTopics.filter((t) => t.subject_slug === data.subject.slug).map((t) => [t.topic_id, { available: t.available, seen: Math.min(t.seen, t.available) }]));
@@ -78,7 +70,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
     <div className="pf">
       <div className="page-head">
         <div>
-          <div className="crumbs"><Link href="/practice">Practice</Link> › <Link href={practiceHref}>{name}</Link> › Performance</div>
+          <div className="crumbs"><Link href="/performance">All subjects</Link> › <Link href={practiceHref}>{name}</Link> › Performance</div>
           <h1>{name} performance</h1>
           <div className="sub">Every test with {data.subject.name_en} questions: practice, topic quizzes, papers, full mocks, daily challenges and revision.</div>
         </div>

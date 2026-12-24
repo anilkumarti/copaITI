@@ -349,6 +349,13 @@ export async function startFullMock() {
   redirect(`/test/${data}`);
 }
 
+// Weekly exam-day rehearsal: a full mock that can only be started on Sunday from 10:00 to 10:30 India time.
+export async function startRehearsal() {
+  const { data, error } = await createClient().rpc('start_rehearsal');
+  if (error || !data) redirect(`/rehearsal?error=${encodeURIComponent(error?.message ?? 'Could not start the rehearsal')}`);
+  redirect(`/test/${data}`);
+}
+
 export async function reportQuestion(attemptId: string, position: number, reason: string, note: string): Promise<{ ok: boolean; error?: string }> {
   const { error } = await createClient().rpc('report_question', { p_attempt: attemptId, p_position: position, p_reason: reason, p_note: note });
   return error ? { ok: false, error: error.message } : { ok: true };

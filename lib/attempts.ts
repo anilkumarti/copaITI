@@ -14,6 +14,7 @@ export type AttemptKind = {
 
 // One name for a test wherever it is listed: Home, the test screen, its result and Progress.
 export function attemptTitle(a: AttemptKind): string {
+  if (a.purpose === 'rehearsal') return 'Weekly rehearsal';
   if (a.track === 'full') return 'Full mock';
   if (a.daily_day) return 'Daily challenge';
   if (a.purpose === 'review') return "Today's revision";
