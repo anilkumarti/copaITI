@@ -70,7 +70,7 @@ export default function AiReviewPrompt({ parts, weak, short, compact = false, at
         <p className="muted">
           Copies your real result with every wrong, guessed and skipped question in full: the question, all options, your answer, the right answer and the explanation.
           The AI then writes notes on the concepts behind your mistakes and new practice questions.
-          {short && <> <b>Copy Short Answer Prompt</b> asks the AI for a medium-length answer: 3 to 4 lines per mistake, with the right answer, why, and one fact to remember.</>}
+          {short && <> <b>Copy Short Answer Prompt</b> asks the AI for a medium-length answer: 4 to 6 lines per mistake, with the right answer, why, a related fact and a tip to remember it.</>}
           {attemptId && <> Or tap <b>Quick AI fix list</b> for a short list of exactly what to fix, right here.</>}
         </p>
       )}
