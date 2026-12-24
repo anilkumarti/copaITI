@@ -198,3 +198,15 @@
 .pf-hub td.pf-name a { color: inherit; }
 .pf-hub td.pf-name a:hover b { color: var(--brand-600); text-decoration: underline; }
 @media (min-width: 761px) { .pf-hub .chip { white-space: nowrap; } }
+/* Phones: a status that wraps reads as a tag, not a tall bubble. */
+@media (max-width: 760px) { .pf-hub .chip { display: inline-block; border-radius: 10px; padding: 4px 10px; line-height: 1.3; } }
+
+/* Time period picker as an iOS segmented control: same links, same order, one row. */
+.pf-ranges { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(118, 118, 128, 0.12); max-width: 100%; }
+.pf-ranges .chip { flex: 1 1 0; border: 0; background: transparent; box-shadow: none; border-radius: 9px; padding: 7px 14px; white-space: nowrap; text-align: center; font-weight: 600; color: var(--text-2); }
+.pf-ranges .chip:hover { background: rgba(255, 255, 255, 0.55); }
+.pf-ranges .chip.on, .pf-ranges .chip.on:hover { background: #fff; color: var(--text); border: 0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 1px 1px rgba(15, 23, 42, 0.05); }
+@media (max-width: 760px) {
+  .pf-ranges { display: flex; width: 100%; }
+  .pf-ranges .chip { padding: 8px 2px; font-size: 0.8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
