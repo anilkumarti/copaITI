@@ -22,6 +22,8 @@ export function attemptTone(a: { track: string; purpose: string | null; daily: b
 
 export function nowTone(now: Now): Tone {
   if (now.kind === 'resume') return attemptTone(now.attempt);
+  if (now.kind === 'daily') return 'daily';
+  if (now.kind === 'weak') return 'topic';
   if (now.kind === 'revise') return 'revise';
   if (now.kind === 'mock') return 'mock';
   return 'topic';

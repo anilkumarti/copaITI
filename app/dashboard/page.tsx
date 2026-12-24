@@ -73,7 +73,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       {home.today_answered >= goal && <Celebrate id={`goal-${home.today}`} message="Daily goal reached. Great work!" />}
       {milestone && <Celebrate id={`streak-${milestone}`} message={`${milestone}-day streak!`} />}
 
-      <DoNow now={doNow(home, plan, focus)} language={language} />
+      <DoNow now={doNow(home, plan, focus, new Set(rows.filter((t) => t.n_wk !== undefined && t.n > t.n_wk).map((t) => t.topic_id)))} language={language} />
       {!user.guest && rehearsalSoon(rehearsals, Date.now()) && <RehearsalCard list={rehearsals} now={Date.now()} compact />}
 
       <div className="card">
@@ -135,8 +135,18 @@ function DoNow({ now, language }: { now: Now; language: Lang }) {
   if (now.kind === 'resume') {
     const a = now.attempt;
     title = attemptTitle({ ...a, daily_day: a.daily ? 'today' : null, paper: a.title });
-    body = `You answered ${a.answered} of ${a.total}. Carry on from there.`;
-    action = <Link href={`/test/${a.id}`} className="btn light">Continue</Link>;
+    const all = a.total > 0 && a.answered >= a.total;
+    body = all ? `All ${a.total} answered. Submit to see your score.` : `You answered ${a.answered} of ${a.total}. Carry on from there.`;
+    action = <Link href={`/test/${a.id}`} className="btn light">{all ? 'Submit your answers' : 'Continue'}</Link>;
+  } else if (now.kind === 'daily') {
+    title = 'Daily challenge';
+    body = now.started ? 'You have started today\'s 10 questions. Finish them to keep your streak.' : 'Today\'s 10 questions, about 5 minutes. Same paper for everyone, so you can compare.';
+    action = <form action={startDaily}><SubmitButton className="btn light" pendingText="Opening…">{now.started ? 'Continue' : 'Start'}</SubmitButton></form>;
+  } else if (now.kind === 'weak') {
+    const t = now.topic;
+    title = `Fix a weak topic: ${biText(t.name_en, t.name_hi, language)}`;
+    body = `${pctOf(t.correct, t.attempted)}% right in ${t.attempted} answers${now.recent ? ', studied this week' : ''}. ${weightText(t.subject_slug, t.topic_slug)}. A 10-question quiz.`;
+    action = <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic_id} /><SubmitButton className="btn light" pendingText="Opening…">Start quiz</SubmitButton></form>;
   } else if (now.kind === 'revise') {
     title = 'Revise what is due';
     body = `${now.due} ${now.due === 1 ? 'item is' : 'items are'} ready. About 10 minutes is enough.`;
