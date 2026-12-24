@@ -10,6 +10,8 @@ import { getRehearsals } from '@/lib/rehearsalData';
 import Icon from '@/components/Icon';
 import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
+import { nowTone, TONE_LABEL } from '@/lib/doNowTone';
+import './do-now.css';
 import { topicCards } from '@/lib/cards';
 import { isOptional, shareKey, syllabusProgress, TOPIC_MARKS, weightText } from '@/lib/examWeights';
 import { forecast, mockPercent, type ForecastRow } from '@/lib/forecast';
@@ -128,6 +130,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
 }
 
 function DoNow({ now, language }: { now: Now; language: Lang }) {
+  const tone = nowTone(now);
   let title: string, body: string, action: ReactNode;
   if (now.kind === 'resume') {
     const a = now.attempt;
@@ -149,9 +152,9 @@ function DoNow({ now, language }: { now: Now; language: Lang }) {
     action = <Link href={`/learn/${t.topic_id}`} className="btn light">Open topic</Link>;
   }
   return (
-    <section className="next-step" aria-labelledby="do-now">
+    <section className={`next-step glass tone-${tone}`} aria-labelledby="do-now">
       <div>
-        <div className="next-eyebrow">Do this now</div>
+        <div className="next-eyebrow">Do this now{!title.toLowerCase().startsWith(TONE_LABEL[tone].toLowerCase()) && <span className="next-kind">{TONE_LABEL[tone]}</span>}</div>
         <h2 className="next-title" id="do-now" style={{ color: 'inherit' }}>{title}</h2>
         <div className="next-body">{body}</div>
       </div>
