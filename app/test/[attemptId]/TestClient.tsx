@@ -525,8 +525,10 @@ export default function TestClient(props: Props) {
                 );
               })}
 
-              {current.key && !isLocked && (
-                <div className="cbt-sure" role="group" aria-label="How sure are you? Optional">
+              {/* Kept in place (hidden) until an option is chosen, so choosing one never pushes the buttons below down
+                  just as the student taps them. */}
+              {!isLocked && (
+                <div className={`cbt-sure${current.key ? '' : ' idle'}`} role="group" aria-label="How sure are you? Optional" aria-hidden={!current.key || undefined}>
                   <span>How sure are you?</span>
                   {SURE.map((c) => (
                     <button key={c.id} type="button" className={current.confidence === c.id ? `on ${c.id}` : ''} aria-pressed={current.confidence === c.id}

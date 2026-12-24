@@ -298,3 +298,6 @@ body:has(.cbt) .container { max-width: 1200px; }
 @media (prefers-reduced-motion: reduce) {
   .cbt *, .cbt *::before, .cbt *::after { animation: none !important; transition: none !important; }
 }
+
+/* Reserves the row's space before an option is chosen (see TestClient), so the action buttons do not jump. */
+.cbt-sure.idle { visibility: hidden; }
