@@ -297,8 +297,8 @@ export function buildWeakTopicsPrompt(input: PromptInput): string {
 }
 
 /**
- * The short prompt: every question to revise in one compact line, and strict instructions to answer
- * briefly, so the AI gives a quick fix list instead of long notes. Questions that do not fit are counted, not cut.
+ * The short prompt: every question to revise in one compact line, and instructions for a medium-length answer
+ * (3 to 4 lines per question), shorter than full notes but with the reason behind each answer. Questions that do not fit are counted, not cut.
  */
 export function buildShortPrompt(input: PromptInput, limit = PART_LIMIT): string {
   const lang = input.language ?? 'en';
@@ -308,11 +308,15 @@ export function buildShortPrompt(input: PromptInput, limit = PART_LIMIT): string
     `You are an expert instructor for the ${EXAM} examination.`,
     `Below are the questions I got wrong, guessed or skipped in a test (${input.correct}/${input.total} correct${input.accuracy !== null ? `, ${input.accuracy}% accuracy` : ''}).`,
     '',
-    'Keep your answer SHORT and TO THE POINT:',
-    '- For each question, give only 1–2 lines: the correct answer and the one key fact or rule to remember.',
-    '- No introductions, no long explanations, no extra theory, no headings except topic names.',
-    '- Group the questions by topic. Add a memory trick only where it really helps.',
-    '- End with a list of at most 5 facts I must memorise, one line each.',
+    'Keep your answer MEDIUM LENGTH: clear and complete, but not long notes.',
+    '- Group the questions by topic, with the topic name as a heading.',
+    '- For each question, write 3 to 4 short lines (about 40 to 70 words):',
+    '  1. The correct answer.',
+    '  2. Why it is correct, in one or two simple sentences.',
+    '  3. Why my answer was wrong, in one line (leave this out if I did not answer).',
+    '  4. One fact, rule or memory trick to remember it.',
+    '- Do not write introductions, conclusions, long theory or extra examples.',
+    '- End with "Must remember": 5 to 8 one-line facts from these mistakes.',
     '- If you believe an answer key below is wrong, say so in one line.',
     lang === 'hi' ? '- Write in simple Hindi, keeping technical terms in English.' : '- Write in simple English.',
     '',

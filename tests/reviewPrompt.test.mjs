@@ -81,9 +81,9 @@ test('the weak-topics prompt is short and has no question text', () => {
   assert.ok(!t.includes('Sample question'));
 });
 
-test('the short prompt asks for brief answers and lists each question to revise on one line', () => {
+test('the short prompt asks for medium-length answers and lists each question to revise on one line', () => {
   const t = buildShortPrompt(base);
-  assert.ok(t.includes('SHORT and TO THE POINT'));
+  assert.ok(t.includes('MEDIUM LENGTH') && t.includes('3 to 4 short lines'));
   assert.deepEqual([...t.matchAll(/^- Q(\d+) /gm)].map((m) => Number(m[1])), [1, 2, 3, 4]);
   assert.ok(t.includes('Mine: not answered | Correct: A. one'));
   assert.ok(!t.includes('Because of rule'), 'no long explanations');
