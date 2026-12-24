@@ -1960,3 +1960,8 @@ tbody tr:hover td { background: #f8fafc; }
 }
 .syl-controls { grid-template-columns: auto 1fr 240px auto; }
 @media (max-width: 760px) { .syl-controls { grid-template-columns: 1fr; } }
+
+/* Full forms and definitions test (subject practice page) */
+.term-missed { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; }
+.term-again { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.term-again .btn { width: auto; }

@@ -4,6 +4,9 @@ import { startAttempt, startTopicQuiz } from '@/app/actions';
 import PaperCard from '@/components/PaperCard';
 import SubmitButton from '@/components/SubmitButton';
 import ChallengeTest from './ChallengeTest';
+import TermTest from './TermTest';
+import { FULL_FORM_BANK } from '@/lib/fullForms';
+import { termsOf } from '@/lib/termTest';
 import { weightOf } from '@/lib/examWeights';
 import WeightBadge from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
@@ -26,6 +29,7 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
   const language = asLang(profile?.language);
   const withQuestions = subject.topics.filter((t) => t.available > 0);
   const total = withQuestions.reduce((a, t) => a + t.available, 0);
+  const terms = termsOf(FULL_FORM_BANK, subject.slug).length;
   const ordered = [...papers].sort((a, b) => Number(a.status === 'attempted') - Number(b.status === 'attempted'));
 
   return (
@@ -104,6 +108,13 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
       )}
 
       <ChallengeTest subjectId={subject.id} topics={subject.topics.map((t) => ({ id: t.topic_id, name: t.name_en }))} signedIn={!user.guest} />
+
+      {terms >= 4 && (
+        <details className="card custom-test" style={{ marginTop: 16 }}>
+          <summary><b>Full forms and definitions</b> <span className="muted">· {terms} terms from this subject</span></summary>
+          <TermTest subjectSlug={subject.slug} />
+        </details>
+      )}
     </>
   );
 }
