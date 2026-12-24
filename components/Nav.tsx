@@ -1,8 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 // The same six places on every screen size. `also` lists pages that belong under an item.
 const items: { href: string; label: string; also: string[]; icon: ReactNode }[] = [
@@ -68,16 +68,29 @@ const items: { href: string; label: string; also: string[]; icon: ReactNode }[] 
   },
 ];
 
+// With a mouse or keyboard, a menu link fetches its page's data when the pointer rests on it or it gets focus,
+// so the click opens the page at once. Done on intent rather than for all six links on every page, which would
+// build six pages on the server each time. Not on touch: a tap comes too soon after, and the page outline shows instantly.
+function useWarm() {
+  const router = useRouter();
+  const go = (href: string) => router.prefetch(href, { kind: 'full' });
+  return (href: string) => ({
+    onPointerEnter: (e: ReactPointerEvent) => { if (e.pointerType === 'mouse') go(href); },
+    onFocus: (e: ReactFocusEvent<HTMLAnchorElement>) => { if (e.currentTarget.matches(':focus-visible')) go(href); },
+  });
+}
+
 const isActive = (pathname: string, item: (typeof items)[number]) => [item.href, ...item.also].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
 // Links in the top bar (tablet and laptop).
 export function Nav() {
   const pathname = usePathname();
+  const warm = useWarm();
   return (
     <nav aria-label="Main" className="nav-top">
       {items.map((item) => {
         const active = isActive(pathname, item);
-        return <Link key={item.href} href={item.href} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>{item.label}</Link>;
+        return <Link key={item.href} href={item.href} {...warm(item.href)} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>{item.label}</Link>;
       })}
     </nav>
   );
@@ -86,12 +99,13 @@ export function Nav() {
 // Tab bar fixed to the bottom of the screen on phones.
 export function BottomNav() {
   const pathname = usePathname();
+  const warm = useWarm();
   return (
     <nav aria-label="Main" className="bottom-nav">
       {items.map((item) => {
         const active = isActive(pathname, item);
         return (
-          <Link key={item.href} href={item.href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
+          <Link key={item.href} href={item.href} {...warm(item.href)} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
             {item.icon}
             <span>{item.label}</span>
           </Link>

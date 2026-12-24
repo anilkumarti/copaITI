@@ -32,6 +32,9 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // A page opened in the last 30 seconds opens again from the browser's copy, for quick back-and-forth between tabs.
+  // Saving an answer or any other server action clears these copies, so nothing stale is shown after a change.
+  experimental: { staleTimes: { dynamic: 30 } },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

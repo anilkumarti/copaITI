@@ -38,8 +38,12 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const user = await getSessionUser();
-  const profile = await getProfile();
-  const account = user ? { guest: user.guest, name: nameOf(user, profile) } : null;
+  // Profile and the challenge banner are fetched side by side: this layout runs before every full page load.
+  const [profile, bannerRes] = await Promise.all([
+    getProfile(),
+    user && !user.guest ? createClient().rpc('challenge_banner') : null,
+  ]);
+  const account = user ? { id: user.id, guest: user.guest, name: nameOf(user, profile) } : null;
   let prompt: { subjects: PromptSubject[]; current: string[] } | null = null;
   // Once a day, unless the student keeps their subjects or has a study plan, which already says what to do.
   if (profile && !profile.plan_minutes && profile.focus_asked_on !== istDay() && (profile.focus_mode !== 'keep' || !profile.focus_asked_on)) {
@@ -50,7 +54,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     };
   }
   // Challenges this student still has to take, shown as a banner at the top.
-  const banner = user && !user.guest ? ((await createClient().rpc('challenge_banner')).data ?? []) as BannerChallenge[] : [];
+  const banner = (bannerRes?.data ?? []) as BannerChallenge[];
   return (
     <html lang="en" className={inter.variable}>
       <body>
@@ -63,7 +67,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
         {user && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
-        <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} />
+        <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>
     </html>
   );

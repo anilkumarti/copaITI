@@ -1,17 +1,17 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { createClient } from '@/lib/supabase/browser';
+import { useEffect, useState } from 'react';
+import { browserClient } from '@/lib/supabase/lazy';
 import Icon from '@/components/Icon';
 
 type Streak = { day: string; current: number; best: number };
 
 // Shows the daily visit streak. The first visit of each day records it, pops the badge and shows a short toast.
 // Later pages the same day read it from this browser, so the server is called once a day.
-export default function StreakBadge() {
+// The user comes from the server-rendered page, so no sign-in check is made from the browser.
+export default function StreakBadge({ userId }: { userId: string }) {
   const pathname = usePathname();
-  const supabase = useMemo(() => createClient(), []);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [pop, setPop] = useState(false);
   const [toast, setToast] = useState(false);
@@ -19,13 +19,9 @@ export default function StreakBadge() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user || cancelled) return;
-
+      if (cancelled) return;
       const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-      const key = `copa:streak:${user.id}`;
+      const key = `copa:streak:${userId}`;
       try {
         const cached = JSON.parse(window.localStorage.getItem(key) ?? 'null') as Streak | null;
         if (cached?.day === today) {
@@ -36,7 +32,7 @@ export default function StreakBadge() {
         // Storage may be blocked; the server call below still works.
       }
 
-      const { data, error } = await supabase.rpc('touch_streak');
+      const { data, error } = await (await browserClient()).rpc('touch_streak');
       const row = Array.isArray(data) ? data[0] : data;
       if (error || !row || cancelled) return;
       const next = { day: today, current: row.current_streak as number, best: row.best_streak as number };
@@ -55,7 +51,7 @@ export default function StreakBadge() {
     return () => {
       cancelled = true;
     };
-  }, [pathname, supabase]);
+  }, [pathname, userId]);
 
   if (!streak) return null;
   const label = `${streak.current}-day streak. Best: ${streak.best} days.`;

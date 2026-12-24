@@ -2,31 +2,27 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { createClient } from '@/lib/supabase/browser';
+import { useEffect, useState } from 'react';
+import { browserClient } from '@/lib/supabase/lazy';
 
 const SHOW_VISITORS_FROM = 100; // a small number looks worse than none
 
 // Live "online now" count (Supabase Realtime presence) and total unique visitors.
 // Not shown on the test screen or the admin area. Live counts only load for signed-in students.
 
-export default function SiteFooter({ signedIn = false, hasNav = false }: { signedIn?: boolean; hasNav?: boolean }) {
+export default function SiteFooter({ signedIn = false, hasNav = false, userId = null }: { signedIn?: boolean; hasNav?: boolean; userId?: string | null }) {
   const pathname = usePathname();
   const hidden = pathname.startsWith('/test/') || pathname.startsWith('/admin');
-  const supabase = useMemo(() => createClient(), []);
   const [online, setOnline] = useState(0);
   const [visitors, setVisitors] = useState<number | null>(null);
 
   useEffect(() => {
-    if (hidden) return;
+    if (hidden || !userId) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
     (async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user || cancelled) return;
-
+      const supabase = await browserClient();
+      if (cancelled) return;
       const channel = supabase.channel('online', { config: { presence: { key: crypto.randomUUID() } } });
       channel
         .on('presence', { event: 'sync' }, () => setOnline(Object.keys(channel.presenceState()).length))
@@ -44,7 +40,7 @@ export default function SiteFooter({ signedIn = false, hasNav = false }: { signe
       cancelled = true;
       cleanup?.();
     };
-  }, [hidden, supabase]);
+  }, [hidden, userId]);
 
   if (hidden) return null;
   const showVisitors = visitors !== null && visitors >= SHOW_VISITORS_FROM;

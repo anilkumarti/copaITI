@@ -3,10 +3,10 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { LANGS, type Lang } from '@/lib/lang';
-import { createClient } from '@/lib/supabase/browser';
+import { browserClient } from '@/lib/supabase/lazy';
 
 export async function saveLanguage(userId: string, language: Lang) {
-  await createClient().from('profiles').update({ language }).eq('id', userId);
+  await (await browserClient()).from('profiles').update({ language }).eq('id', userId);
 }
 
 // English / हिंदी / Both. Without onChange it saves the choice and reloads the page's text.

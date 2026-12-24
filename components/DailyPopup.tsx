@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Modal from '@/components/Modal';
 import { istDay } from '@/lib/focus';
 import { approvedHindi, Bi, biText, type Lang } from '@/lib/lang';
-import { createClient } from '@/lib/supabase/browser';
+import { browserClient } from '@/lib/supabase/lazy';
 
 type Question = {
   kind: 'daily' | 'bonus';
@@ -45,7 +45,6 @@ const write = (store: 'localStorage' | 'sessionStorage', key: string, value: str
 export default function DailyPopup({ userId, language, wait }: { userId: string; language: Lang; wait: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
-  const supabase = useMemo(() => createClient(), []);
   const [q, setQ] = useState<Question | null>(null);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -59,14 +58,14 @@ export default function DailyPopup({ userId, language, wait }: { userId: string;
   const offKey = `copa:popup-off:${userId}`;
 
   const load = useCallback(async () => {
-    const { data, error: failed } = await supabase.rpc('popup_question');
+    const { data, error: failed } = await (await browserClient()).rpc('popup_question');
     if (failed) return false;
     setAnswer(null);
     setPicked(null);
     setError(null);
     setQ((data as Question | null) ?? null);
     return true;
-  }, [supabase]);
+  }, []);
 
   // Session storage lasts as long as the open tab or app window, so moving between pages never brings it back.
   useEffect(() => {
@@ -93,7 +92,7 @@ export default function DailyPopup({ userId, language, wait }: { userId: string;
     setBusy(true);
     setPicked(key);
     setError(null);
-    const { data, error: failed } = await supabase.rpc('popup_answer', { p_kind: q.kind, p_vid: q.vid, p_key: key });
+    const { data, error: failed } = await (await browserClient()).rpc('popup_answer', { p_kind: q.kind, p_vid: q.vid, p_key: key });
     setBusy(false);
     if (failed) {
       setPicked(null);
