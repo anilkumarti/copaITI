@@ -6,6 +6,13 @@ import { makePlan } from './planActions';
 
 type Saved = { plan: PerfPlan; at: string };
 
+// Colour a focus topic by the accuracy the AI quoted ("40% accuracy"): red below 50, amber below 70, else green.
+function level(why: string | undefined) {
+  const n = Number(/(\d{1,3})%\s*accura/i.exec(why ?? '')?.[1]);
+  if (!Number.isFinite(n)) return 'lv-none';
+  return n < 50 ? 'lv-low' : n < 70 ? 'lv-mid' : 'lv-high';
+}
+
 // "Make my study plan": the AI reads the student's own results in this subject and answers here, no copying needed.
 // The last plan is kept in this browser so it is still there after a reload.
 export default function AiPlan({ slug, subject, expected, guest }: { slug: string; subject: string; expected: { got: number; max: number } | null; guest: boolean }) {
@@ -40,12 +47,12 @@ export default function AiPlan({ slug, subject, expected, guest }: { slug: strin
       {p && (
         <div className="pf-plan-body">
           {p.summary && <p className="pf-plan-sum">{p.summary}</p>}
-          {p.today && <p className="pf-plan-today"><b>Next 30 minutes:</b> {p.today}</p>}
+          {p.today && <p className="pf-plan-today"><b>Next 30 minutes</b> {p.today}</p>}
           {p.focus.length > 0 && (
             <ol className="pf-plan-focus">
               {p.focus.map((f) => (
-                <li key={f.topic}>
-                  <b>{f.topic}</b>{f.why && <small> · {f.why}</small>}
+                <li key={f.topic} className={level(f.why)}>
+                  <b>{f.topic}</b>{f.why && <small>{f.why}</small>}
                   <ul>{f.steps.map((s) => <li key={s}>{s}</li>)}</ul>
                 </li>
               ))}
@@ -54,7 +61,7 @@ export default function AiPlan({ slug, subject, expected, guest }: { slug: strin
           {p.misconceptions.length > 0 && (
             <div className="pf-plan-mis">
               <b>Misconceptions to fix</b>
-              <ul>{p.misconceptions.map((m) => <li key={m.wrong}><span className="pf-x">✗ {m.wrong}</span><span className="pf-ok">✓ {m.right}</span></li>)}</ul>
+              <ul>{p.misconceptions.map((m) => <li key={m.wrong}><span className="pf-x"><i aria-hidden>✗</i> {m.wrong}</span><span className="pf-ok"><i aria-hidden>✓</i> {m.right}</span></li>)}</ul>
             </div>
           )}
           <p className="muted pf-small">Made by AI from your answers and the app&apos;s explanations. Check anything that looks wrong against your notes.</p>
