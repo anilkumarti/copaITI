@@ -14,7 +14,6 @@ import { evidenceMap, subjectExpected } from '@/lib/subjectExpected';
 import { createClient } from '@/lib/supabase/server';
 import AiPlan from './AiPlan';
 import { Columns, Meter, SplitBar, TrendChart } from './charts';
-import CopyPrompts from './CopyPrompts';
 import HideableCard from './HideableCard';
 import '../performance.css';
 
@@ -91,9 +90,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
         <>
           {prompts && (
             <HideableCard id="pf-ai" storageKey={`perf-ai-hidden:${data.subject.slug}`} title="Personal AI improvement plan" hint="From your whole history, not just this period" className="pf-ai-card">
-              <AiPlan slug={data.subject.slug} subject={data.subject.name_en} expected={expected} guest={!!user.guest} />
-              <div className="pf-or"><span>or use ChatGPT, Claude or Gemini for full notes and new MCQs</span></div>
-              <CopyPrompts full={prompts.full} weak={prompts.weak} subject={data.subject.name_en} />
+              <AiPlan slug={data.subject.slug} subject={data.subject.name_en} expected={expected} guest={!!user.guest} prompts={prompts} />
             </HideableCard>
           )}
 

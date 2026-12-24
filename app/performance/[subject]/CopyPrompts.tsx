@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -23,7 +23,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 // The two prompts are built on the server from the student's whole history in this subject; this only copies them.
-export default function CopyPrompts({ full, weak, subject }: { full: string; weak: string; subject: string }) {
+export default function CopyPrompts({ full, weak, subject, lead }: { full: string; weak: string; subject: string; lead?: ReactNode }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [shown, setShown] = useState<'full' | 'weak' | null>(null);
 
@@ -38,13 +38,13 @@ export default function CopyPrompts({ full, weak, subject }: { full: string; wea
   return (
     <div className="pf-ai">
       <div className="pf-ai-buttons">
+        {lead}
         <button type="button" className="btn" onClick={() => copy('full')}>Copy AI Improvement Prompt</button>
         <button type="button" className="btn secondary" onClick={() => copy('weak')}>Copy Weak Topics Only</button>
         <button type="button" className="pf-link" onClick={() => setShown(shown ? null : 'full')} aria-expanded={shown !== null}>{shown ? 'Hide preview' : 'Preview'}</button>
       </div>
       <p className="muted pf-small">
-        Built from all your {subject} answers: topic accuracy, weak and strong topics, and the actual questions you got wrong or guessed.
-        {` About ${Math.round(full.length / 1000)}k characters.`}
+        The copy buttons give a prompt for ChatGPT, Claude or Gemini, built from all your {subject} answers (about {Math.round(full.length / 1000)}k characters).
       </p>
       <div aria-live="polite">{msg && <p className={`pf-toast${msg.ok ? '' : ' bad'}`}>{msg.ok ? '✓ ' : ''}{msg.text}</p>}</div>
       {shown && (

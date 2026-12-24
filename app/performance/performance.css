@@ -94,6 +94,8 @@
   .pf-two { grid-template-columns: 1fr; gap: 0; }
   .pf-bars li { grid-template-columns: 72px 1fr auto; }
   .pf-ai-buttons .btn { flex: 1 1 100%; }
+  .pf-ai-buttons .pf-make { order: 2; }
+  .pf-ai-buttons .pf-link { order: 3; }
   .pf-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; }
   .pf-table td { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 0; text-align: left; }
   .pf-table td:last-child { justify-content: flex-start; padding-top: 0; }
@@ -158,6 +160,13 @@
 .pf-plan-mis .pf-ok { color: var(--success); }
 .pf-plan-mis i { font-style: normal; font-weight: 700; }
 @media (max-width: 640px) { .pf-plan-focus > li { padding-left: 46px; } .pf-plan-focus small { margin: 4px 0 0; border-radius: 8px; } }
+.pf-plan .pf-ai .pf-small { margin: 8px 0 0; }
+.pf-plan-made { margin: 4px 0 0; }
+.pf-plan-body.short { gap: 10px; }
+.pf-plan-body.short .pf-plan-focus > li { padding-top: 10px; padding-bottom: 10px; }
+.pf-plan-body.short .pf-plan-focus > li::before { top: 9px; }
+.pf-plan-more { justify-self: start; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand-600) 35%, var(--border)); background: var(--brand-50); color: var(--brand-700); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.pf-plan-more:hover { background: var(--brand-100); }
 .pf-plan .btn:disabled { opacity: 0.7; }
 
 @media (max-width: 760px) {
