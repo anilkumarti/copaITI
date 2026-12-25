@@ -152,7 +152,7 @@ export default function QuickSet({ userId, language, auto }: { userId: string; l
   }
 
   return (
-    <Modal open onClose={close} className="dp-blur" title="Quick set" footer={footer}>
+    <Modal open onClose={close} className="dp-blur qs-modal" title={<><Icon name="bolt" size={18} /> Quick set</>} footer={footer}>
       <div ref={body} tabIndex={-1} className="dp qs" aria-busy={busy}>
         {!set && busy && <p className="muted">Picking questions from your topics…</p>}
         {set && (
@@ -213,7 +213,7 @@ export default function QuickSet({ userId, language, auto }: { userId: string; l
   );
 }
 
-// The header button. It only shows while quick sets are switched on in the profile.
+// The header button, for every signed-in student. The profile switch only decides whether a set also opens by itself.
 export function QuickSetButton() {
   return (
     <button type="button" className="streak-badge qs-btn" onClick={openQuickSet} aria-label="Quick set of questions" title="Quick set">

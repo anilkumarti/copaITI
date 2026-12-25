@@ -13,7 +13,7 @@ export default function SiteHeader({
   account,
   signOutAdminAction,
 }: {
-  account: { id: string; guest: boolean; name: string; quickSets?: boolean } | null;
+  account: { id: string; guest: boolean; name: string } | null;
   signOutAdminAction: () => Promise<void>;
 }) {
   const pathname = usePathname();
@@ -82,7 +82,7 @@ export default function SiteHeader({
           </Link>
           {!onLogin && (
             <div className="topbar-right">
-              {account?.quickSets && <QuickSetButton />}
+              {account && <QuickSetButton />}
               {account && <StreakBadge userId={account.id} />}
               <Nav />
               {account?.guest ? (

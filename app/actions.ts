@@ -353,7 +353,7 @@ export async function updateQuickSets(formData: FormData) {
     .eq('id', user.id);
   if (error) back('/profile', 'error', 'Could not save quick sets');
   revalidatePath('/', 'layout');
-  back('/profile', 'ok', formData.get('on') === 'on' ? 'Quick sets are on' : 'Quick sets are off');
+  back('/profile', 'ok', formData.get('on') === 'on' ? 'Quick sets will open by themselves when you open the app' : 'Quick sets open only from the bolt button at the top');
 }
 
 // Full mock: 75 trade + 25 general questions in 2 hours. An unfinished one is opened again.

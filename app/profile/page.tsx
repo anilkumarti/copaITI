@@ -9,6 +9,7 @@ import { subjectStyle } from '@/lib/subjectStyle';
 import Icon from '@/components/Icon';
 import ReminderSettings from '@/components/ReminderSettings';
 import PushSettings from '@/components/PushSettings';
+import QuickSetSwitch from '@/components/QuickSetSwitch';
 
 export const metadata = { title: 'Your profile' };
 
@@ -111,13 +112,11 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
         <div className="card-head"><h2>Quick sets</h2><span className="hint">Short practice in a popup</span></div>
         <form action={updateQuickSets} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
           <p className="muted" style={{ margin: 0 }}>
-            A set of questions from the topics you are studying now, most of all the ones where you make mistakes. It opens when you open the app
-            (instead of the one-question popup) and from the <Icon name="bolt" size={14} /> button at the top. Finish a set and the next one is ready.
+            A set of questions from the topics you are studying now, most of all the ones where you make mistakes. Open it any time from
+            the <Icon name="bolt" size={14} /> button at the top. Finish a set and the next one is ready.
           </p>
-          <label className="qs-switch">
-            <input type="checkbox" role="switch" name="on" defaultChecked={!!focus?.quick_sets} />
-            Show quick sets
-          </label>
+          <QuickSetSwitch on={!!focus?.quick_sets} />
+          <p className="muted" style={{ margin: '-6px 0 0', fontSize: '0.88rem' }}>While this is on, the set opens instead of the one-question popup.</p>
           <label className="field">
             Questions in each set
             <select name="size" defaultValue={String(focus?.quick_set_size ?? 15)}>

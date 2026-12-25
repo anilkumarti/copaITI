@@ -44,8 +44,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     getProfile(),
     user && !user.guest ? createClient().rpc('challenge_banner') : null,
   ]);
-  const quickSets = !!user && !!profile?.quick_sets;
-  const account = user ? { id: user.id, guest: user.guest, name: nameOf(user, profile), quickSets } : null;
+  const quickSets = !!user && !!profile?.quick_sets; // the set opens by itself with the app
+  const account = user ? { id: user.id, guest: user.guest, name: nameOf(user, profile) } : null;
   let prompt: { subjects: PromptSubject[]; current: string[] } | null = null;
   // Once a day, unless the student keeps their subjects or has a study plan, which already says what to do.
   if (profile && !profile.plan_minutes && profile.focus_asked_on !== istDay() && (profile.focus_mode !== 'keep' || !profile.focus_asked_on)) {
@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
         {/* With quick sets on, the set opens with the app instead of the one-question popup. */}
         {user && !quickSets && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
-        {user && quickSets && <QuickSet key={user.id} userId={user.id} language={asLang(profile?.language)} auto={!prompt} />}
+        {user && <QuickSet key={`qs-${user.id}`} userId={user.id} language={asLang(profile?.language)} auto={quickSets && !prompt} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>
