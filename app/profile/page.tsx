@@ -4,7 +4,7 @@ import SubmitButton from '@/components/SubmitButton';
 import { formatDate } from '@/lib/format';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
-import { changePassword, deleteAccount, signOut, updateFocus, updateProfile } from '../actions';
+import { changePassword, deleteAccount, signOut, updateFocus, updateProfile, updateQuickSets } from '../actions';
 import { subjectStyle } from '@/lib/subjectStyle';
 import Icon from '@/components/Icon';
 import ReminderSettings from '@/components/ReminderSettings';
@@ -104,6 +104,27 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             </select>
           </label>
           <div><SubmitButton pendingText="Saving…">Save focus subjects</SubmitButton></div>
+        </form>
+      </div>
+
+      <div className="card" id="quick-sets">
+        <div className="card-head"><h2>Quick sets</h2><span className="hint">Short practice in a popup</span></div>
+        <form action={updateQuickSets} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
+          <p className="muted" style={{ margin: 0 }}>
+            A set of questions from the topics you are studying now, most of all the ones where you make mistakes. It opens when you open the app
+            (instead of the one-question popup) and from the <Icon name="bolt" size={14} /> button at the top. Finish a set and the next one is ready.
+          </p>
+          <label className="qs-switch">
+            <input type="checkbox" role="switch" name="on" defaultChecked={!!focus?.quick_sets} />
+            Show quick sets
+          </label>
+          <label className="field">
+            Questions in each set
+            <select name="size" defaultValue={String(focus?.quick_set_size ?? 15)}>
+              {[5, 10, 15, 20, 25, 30].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <div><SubmitButton pendingText="Saving…">Save quick sets</SubmitButton></div>
         </form>
       </div>
 

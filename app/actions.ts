@@ -342,6 +342,20 @@ export async function updateFocus(formData: FormData) {
   back('/profile', 'ok', subjects.length ? 'Focus subjects saved' : 'Focus cleared');
 }
 
+const QUICK_SIZES = [5, 10, 15, 20, 25, 30];
+
+// Quick sets: the switch and how many questions each set has.
+export async function updateQuickSets(formData: FormData) {
+  const user = await requireUser();
+  const size = Number(formData.get('size'));
+  const { error } = await createClient().from('profiles')
+    .update({ quick_sets: formData.get('on') === 'on', quick_set_size: QUICK_SIZES.includes(size) ? size : 15 })
+    .eq('id', user.id);
+  if (error) back('/profile', 'error', 'Could not save quick sets');
+  revalidatePath('/', 'layout');
+  back('/profile', 'ok', formData.get('on') === 'on' ? 'Quick sets are on' : 'Quick sets are off');
+}
+
 // Full mock: 75 trade + 25 general questions in 2 hours. An unfinished one is opened again.
 export async function startFullMock() {
   const { data, error } = await createClient().rpc('start_full_mock');

@@ -14,7 +14,7 @@ export function attemptTone(a: { track: string; purpose: string | null; daily: b
   if (a.purpose === 'challenge') return 'challenge';
   if (a.purpose === 'official' || a.purpose === 'past') return 'pyq';
   if (a.purpose === 'review' || a.purpose === 'saved') return 'revise';
-  if (a.purpose === 'mistakes') return 'mistakes';
+  if (a.purpose === 'mistakes' || a.purpose === 'quickset') return 'mistakes';
   if (a.purpose === 'scenario') return 'scenario';
   if (a.purpose === 'quiz') return 'topic';
   return 'practice';

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
 import StreakBadge from './StreakBadge';
+import { QuickSetButton } from './QuickSet';
 import BackButton from './BackButton';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
@@ -12,7 +13,7 @@ export default function SiteHeader({
   account,
   signOutAdminAction,
 }: {
-  account: { id: string; guest: boolean; name: string } | null;
+  account: { id: string; guest: boolean; name: string; quickSets?: boolean } | null;
   signOutAdminAction: () => Promise<void>;
 }) {
   const pathname = usePathname();
@@ -81,6 +82,7 @@ export default function SiteHeader({
           </Link>
           {!onLogin && (
             <div className="topbar-right">
+              {account?.quickSets && <QuickSetButton />}
               {account && <StreakBadge userId={account.id} />}
               <Nav />
               {account?.guest ? (

@@ -1944,3 +1944,18 @@ tbody tr:hover td { background: #f8fafc; }
 .term-missed { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; }
 .term-again { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .term-again .btn { width: auto; }
+
+/* ---- quick set popup and header button */
+.qs-btn { border: 0; cursor: pointer; min-height: 32px; font: inherit; }
+.qs-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.qs-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.qs-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--surface); cursor: pointer; }
+.qs-dot.right { background: #16a34a; border-color: #16a34a; }
+.qs-dot.wrong { background: #dc2626; border-color: #dc2626; }
+.qs-dot.now { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.qs-tag { color: #b45309; font-weight: 600; }
+.qs-result { text-align: center; padding: 8px 0 4px; }
+.qs-score { font-size: 1.15rem; margin: 0 0 6px; }
+.qs-score b { font-size: 2rem; color: var(--brand); }
+.qs-switch { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.qs-switch input { width: 20px; height: 20px; accent-color: var(--brand-600); }

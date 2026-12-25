@@ -6,6 +6,7 @@ import PwaRegister from '@/components/PwaRegister';
 import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
 import DailyPopup from '@/components/DailyPopup';
+import QuickSet from '@/components/QuickSet';
 import ChallengeBanner, { type BannerChallenge } from '@/components/ChallengeBanner';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { istDay } from '@/lib/focus';
@@ -43,7 +44,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     getProfile(),
     user && !user.guest ? createClient().rpc('challenge_banner') : null,
   ]);
-  const account = user ? { id: user.id, guest: user.guest, name: nameOf(user, profile) } : null;
+  const quickSets = !!user && !!profile?.quick_sets;
+  const account = user ? { id: user.id, guest: user.guest, name: nameOf(user, profile), quickSets } : null;
   let prompt: { subjects: PromptSubject[]; current: string[] } | null = null;
   // Once a day, unless the student keeps their subjects or has a study plan, which already says what to do.
   if (profile && !profile.plan_minutes && profile.focus_asked_on !== istDay() && (profile.focus_mode !== 'keep' || !profile.focus_asked_on)) {
@@ -65,7 +67,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {account && <ReminderWatcher />}
         <PullToRefresh />
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
-        {user && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
+        {/* With quick sets on, the set opens with the app instead of the one-question popup. */}
+        {user && !quickSets && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
+        {user && quickSets && <QuickSet key={user.id} userId={user.id} language={asLang(profile?.language)} auto={!prompt} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>
