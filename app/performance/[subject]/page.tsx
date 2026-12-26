@@ -8,12 +8,13 @@ import { shareKey, topicShares } from '@/lib/examWeights';
 import { formatDate } from '@/lib/format';
 import { asLang, biText } from '@/lib/lang';
 import { getTopics } from '@/lib/overview';
-import { analyse, asRange, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
+import { analyse, asRange, trendInsights, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
 import { getProfile, requireUser } from '@/lib/session';
 import { evidenceMap, subjectExpected } from '@/lib/subjectExpected';
 import { createClient } from '@/lib/supabase/server';
 import AiPlan from './AiPlan';
-import { Columns, Meter, SplitBar, TrendChart } from './charts';
+import { Columns, Meter, SplitBar } from './charts';
+import TrendChart from './TrendChart';
 import HideableCard from './HideableCard';
 import '../performance.css';
 
@@ -209,8 +210,8 @@ export default async function PerformancePage(props: { params: Promise<{ subject
               </section>
 
               <section className="card" aria-labelledby="pf-trend">
-                <div className="card-head"><h2 id="pf-trend">Accuracy and score by test</h2><span className="hint">{r.trend.length < r.tests ? `Last ${r.trend.length} tests` : 'Oldest to newest'} · tap a point to open the test</span></div>
-                <TrendChart points={r.trend} />
+                <div className="card-head"><h2 id="pf-trend">How your accuracy is moving</h2><span className="hint">{r.trend.length < r.tests ? `Last ${r.trend.length} tests` : 'Oldest to newest'} · tap a point to open the test</span></div>
+                <TrendChart points={r.trend} titles={r.trend.map((t) => { const row = r.history.find((h) => h.test.id === t.id); return row ? testName(row) : 'Test'; })} ins={trendInsights(r.trend)} />
               </section>
 
               <div className="pf-two">

@@ -47,6 +47,7 @@ export type TopicRow = {
 };
 export type Weak = { topic: PerfTopic; accuracy: number | null; priority: Priority; points: number; reasons: string[] };
 export type Strong = { topic: PerfTopic; accuracy: number; reasons: string[] };
+export type TrendPoint = { id: string; at: string; accuracy: number | null; scorePct: number; n: number; answered: number; correct: number; negative: boolean };
 export type Bucket = { label: string; answered: number; correct: number; accuracy: number | null };
 
 export type Report = {
@@ -60,7 +61,7 @@ export type Report = {
   avgTestScore: number | null; // %, mean of each test's score
   completion: number | null; // %
   improvement: { now: number; before: number; delta: number } | null; // accuracy, last 5 tests vs the 5 before
-  trend: { id: string; at: string; accuracy: number | null; scorePct: number; n: number }[];
+  trend: TrendPoint[];
   weekly: Bucket[]; monthly: Bucket[];
   levels: { level: number; name: string; answered: number; correct: number; accuracy: number | null }[];
   best: TestRow | null; worst: TestRow | null;
@@ -241,7 +242,7 @@ export function analyse(data: PerfData, opts: { range: Range; now?: number; weig
     avgTestScore: tests.length ? Math.round(tests.reduce((s, r) => s + r.scorePct, 0) / tests.length) : null,
     completion: pct(totals.answered, totals.shown),
     improvement,
-    trend: tests.slice(-40).map((r) => ({ id: r.test.id, at: r.test.at, accuracy: r.accuracy, scorePct: r.scorePct, n: r.shown })),
+    trend: tests.slice(-40).map((r) => ({ id: r.test.id, at: r.test.at, accuracy: r.accuracy, scorePct: r.scorePct, n: r.shown, answered: r.answered, correct: r.correct, negative: r.test.negative })),
     weekly, monthly, levels, best, worst, topics, weak, strong,
     history: [...tests].reverse(),
   };
@@ -386,4 +387,57 @@ export function improvementPrompt(data: PerfData, all: Report, kind: 'full' | 'w
   L.push(`${full ? 5 : 4}. A ${full ? 7 : 3}-day revision plan, about 45 minutes a day, ending with a short mixed test.`);
   L.push('Use only facts that are correct for the COPA syllabus (for example 1 KB = 1024 bytes). If an answer key in my data looks wrong, say so instead of teaching it.');
   return L.join('\n');
+}
+
+// ---- Trend insights (the accuracy chart) ---------------------------------------------------------
+// Small sets swing a lot (1 of 5 is 20 points), so averages here are weighted by questions answered.
+export const SHORT_SET = 10;
+export type TrendInsights = {
+  average: number | null; // all answers in these tests
+  rolling: (number | null)[]; // per test: accuracy over it and up to 4 tests before, by answers
+  recent: { now: number; before: number; delta: number; size: number } | null; // last N tests vs the N before
+  best: { i: number; accuracy: number } | null; worst: { i: number; accuracy: number } | null; // tests of 10+ questions when there are some
+  steady: 'steady' | 'mixed' | 'swings' | null; // spread of the weighted line around the average
+  short: number; // tests of fewer than 10 questions
+  scoreDiffers: boolean; // negative marking changed some score, so the score line says something
+  headline: string;
+};
+
+const wacc = (ps: TrendPoint[]) => {
+  const a = ps.reduce((s, p) => s + p.answered, 0);
+  return a ? (100 * ps.reduce((s, p) => s + p.correct, 0)) / a : null;
+};
+
+export function trendInsights(points: TrendPoint[]): TrendInsights {
+  const answered = points.filter((p) => p.answered > 0);
+  const avg = wacc(answered);
+  const rolling = points.map((p, i) => {
+    if (!p.answered) return null;
+    const v = wacc(points.slice(Math.max(0, i - 4), i + 1).filter((q) => q.answered > 0));
+    return v === null ? null : Math.round(v);
+  });
+  const size = answered.length >= 20 ? 10 : answered.length >= 8 ? Math.floor(answered.length / 2) : 0;
+  let recent: TrendInsights['recent'] = null;
+  if (size) {
+    const now = wacc(answered.slice(-size)), before = wacc(answered.slice(-2 * size, -size));
+    if (now !== null && before !== null) recent = { now: Math.round(now), before: Math.round(before), delta: Math.round(now) - Math.round(before), size };
+  }
+  const full = points.map((p, i) => ({ p, i })).filter(({ p }) => p.accuracy !== null && p.n >= SHORT_SET);
+  const pool = full.length ? full : points.map((p, i) => ({ p, i })).filter(({ p }) => p.accuracy !== null);
+  const pick = (better: (a: number, b: number) => boolean) => pool.reduce<{ i: number; accuracy: number } | null>((m, { p, i }) => (!m || better(p.accuracy as number, m.accuracy) ? { i, accuracy: p.accuracy as number } : m), null);
+  const vals = rolling.filter((v): v is number => v !== null);
+  let steady: TrendInsights['steady'] = null;
+  if (avg !== null && vals.length >= 5) {
+    const sd = Math.sqrt(vals.reduce((s, v) => s + (v - avg) ** 2, 0) / vals.length);
+    steady = sd <= 6 ? 'steady' : sd <= 12 ? 'mixed' : 'swings';
+  }
+  const average = avg === null ? null : Math.round(avg);
+  const short = points.filter((p) => p.n < SHORT_SET).length;
+  let headline = '';
+  if (average === null) headline = 'Answer some questions to see your trend.';
+  else if (recent && recent.delta >= 5) headline = `Improving: ${recent.now}% in your last ${recent.size} tests, up ${recent.delta} points from the ${recent.size} before.`;
+  else if (recent && recent.delta <= -5) headline = `Slipping: ${recent.now}% in your last ${recent.size} tests, down ${-recent.delta} points from the ${recent.size} before.`;
+  else if (recent) headline = `Holding steady around ${recent.now}% in your last ${recent.size} tests (${recent.delta >= 0 ? '+' : ''}${recent.delta} points).`;
+  else headline = `${average}% of your answers right so far. A few more tests will show which way you are going.`;
+  return { average, rolling, recent, best: pick((a, b) => a > b), worst: pick((a, b) => a < b), steady, short, scoreDiffers: points.some((p) => p.accuracy !== null && Math.abs(p.scorePct - p.accuracy) >= 1 && p.negative), headline };
 }

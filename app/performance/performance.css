@@ -210,3 +210,23 @@
   .pf-ranges { display: flex; width: 100%; }
   .pf-ranges .chip { padding: 8px 2px; font-size: 0.8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Accuracy trend */
+.pf-trend-head { margin: 4px 0 12px; font-weight: 650; font-size: 1.02rem; }
+.pf-trend-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pf-trend-stats > div { background: var(--surface-2, #f6f8fc); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.pf-trend-stats span { font-size: 0.78rem; color: var(--muted); }
+.pf-trend-stats b { font-size: 1.2rem; line-height: 1.25; }
+.pf-trend-stats small { font-size: 0.76rem; color: var(--muted); }
+.pf-trend-stats small.up { color: var(--success, #15803d); font-weight: 600; }
+.pf-trend-stats small.down { color: var(--danger, #b91c1c); font-weight: 600; }
+.pf-legend i.dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(37, 99, 235, 0.35); border: 1.5px solid var(--brand-600); }
+.pf-legend i.dash { background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 9px); height: 2px; }
+.pf-trend-plot { position: relative; }
+.pf-tip { position: absolute; top: 4px; transform: translateX(-50%); pointer-events: none; background: var(--card, #fff); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); padding: 8px 10px; display: grid; gap: 2px; font-size: 0.8rem; min-width: 190px; max-width: 240px; z-index: 2; }
+.pf-tip > b { font-size: 0.86rem; }
+.pf-trend-note { font-size: 0.8rem; margin: 6px 0 0; }
+@media (max-width: 640px) { .pf-trend-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-cols { grid-auto-columns: minmax(0, 84px); justify-content: start; }
+@media (max-width: 640px) { .pf-cols .pf-col-lbl { font-size: 0.68rem; white-space: normal; line-height: 1.15; text-align: center; } .pf-cols { gap: 4px; } }
+@media (max-width: 640px) { .pf-cols .pf-col-lbl { min-height: 2.3em; display: flex; align-items: flex-start; justify-content: center; } }
