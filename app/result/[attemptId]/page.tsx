@@ -255,6 +255,10 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const weakPrompt = buildWeakTopicsPrompt(promptInput);
   const shortPrompt = buildShortPrompt(promptInput);
   const promptEl = <AiReviewPrompt parts={promptParts} weak={weakPrompt} short={shortPrompt} attemptId={user.guest ? undefined : attempt.id} />;
+  // Counts for the answer review header and its filter.
+  const reviewCount = { right: 0, wrong: 0, none: 0 };
+  for (const r of items) reviewCount[r.selected_key === null || notScored(r.question_no) ? 'none' : r.is_correct ? 'right' : 'wrong']++;
+  const filterKinds = [reviewCount.right, reviewCount.wrong, reviewCount.none].filter((n) => n > 0).length;
   const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
 
   return (
@@ -334,32 +338,28 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         </div>
       </div>
 
-      {feel.length > 0 && (
-        <div className="card">
-          <div className="card-head"><h2>Guess check</h2><span className="hint">How sure you said you were</span></div>
-          <ul className="feel-list">
-            {feel.map((f) => <li key={f.c}><b>{f.c === 'sure' ? 'Sure' : f.c === 'unsure' ? 'Unsure' : 'Guessed'}</b><span>{f.right} of {f.n} right</span></li>)}
-          </ul>
-          <p className="muted" style={{ marginBottom: 0 }}>
-            {lucky > 0 ? `${lucky} ${lucky === 1 ? 'mark was a lucky guess' : 'marks were lucky guesses'}. ${lucky === 1 ? 'It comes' : 'They come'} back tomorrow in your revision.`
-              : sure && sure.right < sure.n ? `You were sure of ${sure.n - sure.right} wrong ${sure.n - sure.right === 1 ? 'answer' : 'answers'}. Read ${sure.n - sure.right === 1 ? 'that explanation' : 'those explanations'} first.`
-              : 'Answers you were not sure of come back in your revision.'}
-          </p>
-        </div>
-      )}
-
-      {goodScore ? <>{shareEl}{reviseEl}</> : <>{reviseEl}{shareEl}</>}
-      {promptEl}
-
-      {attempt.incorrect > 0 && (
-        <form action={isReal ? retryWrong : startMistakesAttempt} className="sticky-retry">
-          <input type="hidden" name="attempt" value={attempt.id} />
-          <SubmitButton className="btn" pendingText="Starting…">Retry {attempt.incorrect} {attempt.incorrect === 1 ? 'mistake' : 'mistakes'}</SubmitButton>
-        </form>
-      )}
-
-      <details className="review-fold">
-        <summary><span>Question review</span><small>{items.length} questions · tap to open</small></summary>
+      <details className="review-fold" id="answers" open={items.length <= 10}>
+        <summary>
+          <span className="rf-icon" aria-hidden="true"><Icon name="eye" size={20} /></span>
+          <span className="rf-text">
+            <b>Check your answers</b>
+            <small>Each question with your answer, the right answer and why · {items.length} {items.length === 1 ? 'question' : 'questions'}</small>
+            <span className="rf-counts">
+              {reviewCount.wrong > 0 && <span className="rf-c bad">{reviewCount.wrong} wrong</span>}
+              {reviewCount.none > 0 && <span className="rf-c warn">{reviewCount.none} not answered</span>}
+              {reviewCount.right > 0 && <span className="rf-c ok">{reviewCount.right} right</span>}
+            </span>
+          </span>
+          <span className="rf-open" aria-hidden="true"><span className="rf-show">Show answers</span><span className="rf-hide">Hide</span> ▾</span>
+        </summary>
+        {filterKinds > 1 && (
+          <div className="rf-filter" role="radiogroup" aria-label="Show">
+            <input type="radio" name="rf" id="rf-all" defaultChecked /><label htmlFor="rf-all">All {items.length}</label>
+            {reviewCount.wrong > 0 && <><input type="radio" name="rf" id="rf-wrong" /><label htmlFor="rf-wrong">Wrong {reviewCount.wrong}</label></>}
+            {reviewCount.none > 0 && <><input type="radio" name="rf" id="rf-none" /><label htmlFor="rf-none">Not answered {reviewCount.none}</label></>}
+            {reviewCount.right > 0 && <><input type="radio" name="rf" id="rf-right" /><label htmlFor="rf-right">Right {reviewCount.right}</label></>}
+          </div>
+        )}
         {hasHindi && <div style={{ marginBottom: 12 }}><LangSwitch value={language} userId={user.id} /></div>}
         <AiReviewPrompt parts={promptParts} weak={weakPrompt} short={shortPrompt} compact />
         <ReadAloud segments={speech} labels={speechLabels} containerId="review-reader" title="Listen to the explanations" sticky={false} />
@@ -420,6 +420,31 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           })}
         </div>
       </details>
+
+      {feel.length > 0 && (
+        <div className="card">
+          <div className="card-head"><h2>Guess check</h2><span className="hint">How sure you said you were</span></div>
+          <ul className="feel-list">
+            {feel.map((f) => <li key={f.c}><b>{f.c === 'sure' ? 'Sure' : f.c === 'unsure' ? 'Unsure' : 'Guessed'}</b><span>{f.right} of {f.n} right</span></li>)}
+          </ul>
+          <p className="muted" style={{ marginBottom: 0 }}>
+            {lucky > 0 ? `${lucky} ${lucky === 1 ? 'mark was a lucky guess' : 'marks were lucky guesses'}. ${lucky === 1 ? 'It comes' : 'They come'} back tomorrow in your revision.`
+              : sure && sure.right < sure.n ? `You were sure of ${sure.n - sure.right} wrong ${sure.n - sure.right === 1 ? 'answer' : 'answers'}. Read ${sure.n - sure.right === 1 ? 'that explanation' : 'those explanations'} first.`
+              : 'Answers you were not sure of come back in your revision.'}
+          </p>
+        </div>
+      )}
+
+      {goodScore ? <>{shareEl}{reviseEl}</> : <>{reviseEl}{shareEl}</>}
+      {promptEl}
+
+      {attempt.incorrect > 0 && (
+        <form action={isReal ? retryWrong : startMistakesAttempt} className="sticky-retry">
+          <input type="hidden" name="attempt" value={attempt.id} />
+          <SubmitButton className="btn" pendingText="Starting…">Retry {attempt.incorrect} {attempt.incorrect === 1 ? 'mistake' : 'mistakes'}</SubmitButton>
+        </form>
+      )}
+
     </>
   );
 }
