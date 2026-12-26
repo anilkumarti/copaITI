@@ -2110,3 +2110,16 @@ tbody tr:hover td { background: #f8fafc; }
   .wp-list li { break-inside: avoid; }
   .wp-topic { break-before: auto; }
 }
+
+/* Quick set: the tapped option shows at once while the answer is checked */
+.qs-modal .dp-opt { transition: border-color 0.15s, background-color 0.15s, opacity 0.15s, box-shadow 0.15s; }
+.qs-modal .dp-opt:active:not(:disabled) { transform: scale(0.99); }
+.qs-modal .dp-opt.picking { border-color: #5fb79c; background: #eaf6f1; box-shadow: 0 0 0 3px rgba(95, 183, 156, 0.18); }
+.qs-modal .dp-opt.picking > b { color: #2f7d68; }
+.qs-modal .qs-waiting .dp-opt:not(.picking) { opacity: 0.55; }
+.qs-checking { display: inline-flex; align-items: center; gap: 6px; color: #2f7d68; }
+.qs-checking > span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(47, 125, 104, 0.25); border-top-color: #2f7d68; animation: qs-spin 0.7s linear infinite; }
+@keyframes qs-spin { to { transform: rotate(360deg); } }
+.qs-modal .dp-opt.right, .qs-modal .dp-opt.wrong { animation: qs-reveal 0.25s ease-out; }
+@keyframes qs-reveal { from { transform: scale(0.985); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .qs-checking > span, .qs-modal .dp-opt.right, .qs-modal .dp-opt.wrong { animation: none; } .qs-modal .dp-opt:active { transform: none; } }

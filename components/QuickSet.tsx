@@ -77,6 +77,7 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
   const [pace, setPace] = useState(false);
   const [left, setLeft] = useState(PACE_SECONDS);
   const [speaking, setSpeaking] = useState(false);
+  const [picking, setPicking] = useState<string | null>(null); // the option just tapped, shown at once while it is saved
   const answered = useRef(false);
   const body = useRef<HTMLDivElement>(null);
   const hidden = HIDE.some((p) => pathname.startsWith(p));
@@ -180,10 +181,12 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
 
   const choose = useCallback(async (key: string) => {
     if (!set || !q || busy || q.correct_key) return;
+    setPicking(key || null);
     setBusy(true);
     setError(null);
     const { data, error: failed } = await (await browserClient()).rpc('quick_answer', { p_attempt: set.attempt, p_vid: q.vid, p_key: key });
     setBusy(false);
+    setPicking(null);
     if (failed || !data) {
       setError(failed?.message === 'This set is already finished' ? 'This set was finished on another screen. Start the next set.' : 'Could not save your answer. Check your connection and tap again.');
       return;
@@ -381,13 +384,14 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
             </p>
             {lang !== 'en' && !hi && <p className="qs-nohi">इस प्रश्न का हिंदी अनुवाद अभी तैयार नहीं है। Hindi is not ready for this question yet.</p>}
             <div className="dp-stem" id="qs-stem"><Bi en={q.stem_en} hi={hi?.stem} lang={lang} /></div>
-            <div role="group" aria-labelledby="qs-stem" className="dp-options">
+            <div role="group" aria-labelledby="qs-stem" className={`dp-options${picking && !q.correct_key ? ' qs-waiting' : ''}`} aria-busy={!!picking}>
               {q.options.map((o) => {
-                const state = q.correct_key ? (o.key === q.correct_key ? 'right' : o.key === q.picked ? 'wrong' : '') : '';
+                const state = q.correct_key ? (o.key === q.correct_key ? 'right' : o.key === q.picked ? 'wrong' : '') : picking === o.key ? 'picking' : '';
                 return (
-                  <button key={o.key} type="button" className={`dp-opt ${state}`} disabled={busy || !!q.correct_key} onClick={() => choose(o.key)}>
+                  <button key={o.key} type="button" className={`dp-opt ${state}`} disabled={busy || !!q.correct_key} aria-pressed={picking === o.key || q.picked === o.key} onClick={() => choose(o.key)}>
                     <b>{o.key}</b>
                     <span><Bi en={o.en} hi={hi?.options[o.key]} lang={lang} /></span>
+                    {state === 'picking' && <i className="qs-checking"><span aria-hidden="true" />Checking</i>}
                     {state === 'right' && <i>Correct</i>}
                     {state === 'wrong' && <i>Your answer</i>}
                   </button>
