@@ -8,7 +8,7 @@ import { shareKey, topicShares } from '@/lib/examWeights';
 import { formatDate } from '@/lib/format';
 import { asLang, biText } from '@/lib/lang';
 import { getTopics } from '@/lib/overview';
-import { analyse, asRange, trendInsights, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
+import { analyse, answersIn, freeMarks, lossReasons, PACE_SEC, retention, asRange, trendInsights, improvementPrompt, optionText, questionLists, RANGES, type PerfData, type PerfMistake, type Priority, type Status, type TestRow } from '@/lib/performance';
 import { getProfile, requireUser } from '@/lib/session';
 import { evidenceMap, subjectExpected } from '@/lib/subjectExpected';
 import { createClient } from '@/lib/supabase/server';
@@ -16,6 +16,7 @@ import AiPlan from './AiPlan';
 import { Columns, Meter, SplitBar } from './charts';
 import TrendChart from './TrendChart';
 import HideableCard from './HideableCard';
+import TargetPlanner from './TargetPlanner';
 import '../performance.css';
 import VisualLink from '@/components/VisualLink';
 
@@ -32,6 +33,13 @@ function testName(r: TestRow): string {
   const t = r.test;
   return attemptTitle({ track: t.track, mode: t.mode, purpose: t.purpose, daily_day: t.daily_day, batch: t.batch, paper: t.paper, topic: t.topic, subject: t.subject });
 }
+
+const LOSS = [
+  { key: 'careless', label: 'careless', why: 'You were sure, or answered in under 20 seconds, and it was wrong.', fix: 'Fix: read the question to the end and check every option before you tap.' },
+  { key: 'unknown', label: 'didn’t know', why: 'You marked these Unsure or Guess.', fix: 'Fix: study these topics’ notes, then quiz them again.' },
+  { key: 'slow', label: 'too slow', why: 'Over 2 minutes on one question, and still wrong.', fix: 'Fix: skip and come back. In the exam, 72 seconds is the average you have.' },
+  { key: 'unrated', label: 'no reason recorded', why: 'Normal pace, and no Sure, Unsure or Guess marked.', fix: 'Fix: mark your confidence while answering, so the app can tell careless from not known.' },
+] as const;
 
 export default async function PerformancePage(props: { params: Promise<{ subject: string }>; searchParams: Promise<{ range?: string }> }) {
   const [{ subject: slug }, { range: rangeParam }] = await Promise.all([props.params, props.searchParams]);
@@ -64,8 +72,13 @@ export default async function PerformancePage(props: { params: Promise<{ subject
 
   const prompts = all.tests > 0 ? { full: improvementPrompt(data, all, 'full', { expected, bank }), weak: improvementPrompt(data, all, 'weak', { expected, bank }) } : null;
   const lists = questionLists(data);
+  const inRange = answersIn(data, range);
+  const losses = lossReasons(data, inRange);
+  const kept = retention(data);
+  const blanks = freeMarks(inRange);
   const topicName = (i: number) => (data.topics[i] ? biText(data.topics[i].name_en, data.topics[i].name_hi, language) : 'Other');
   const practiceHref = `/practice/${data.subject.id}`;
+  const topicNameOf = (t: { name_en: string; name_hi: string | null }) => biText(t.name_en, t.name_hi, language);
 
   return (
     <div className="pf">
@@ -114,6 +127,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                     </div>
                   </div>
                 )}
+                {expected && <TargetPlanner topics={all.topics} got={expected.got} max={expected.max} subject={data.subject.name_en} />}
                 {bankTotal > 0 && (
                   <div className="card pf-bank">
                     <div className="pf-bank-head">
@@ -165,6 +179,81 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                   <SplitBar correct={r.unique.correct} wrong={r.unique.wrong} skipped={r.unique.skipped} />
                   <p className="muted pf-small">Each different question is counted once, by your latest answer. A question you skipped counts as skipped only if you never answered it.</p>
                 </div>
+              </section>
+
+              <div className="pf-two">
+                <section className="card" aria-labelledby="pf-loss">
+                  <div className="card-head"><h2 id="pf-loss">Why you lose marks</h2><span className="hint">{losses.wrong} wrong {losses.wrong === 1 ? 'answer' : 'answers'} in this period</span></div>
+                  {losses.wrong === 0 ? <p className="muted">No wrong answers in this period.</p> : (
+                    <>
+                      <div className="pf-split pf-loss-bar" role="img" aria-label={LOSS.map((k) => `${losses.kinds[k.key].n} ${k.label}`).join(', ')}>
+                        {LOSS.map((k) => losses.kinds[k.key].n > 0 && <i key={k.key} className={`loss-${k.key}`} style={{ width: `${(100 * losses.kinds[k.key].n) / losses.wrong}%` }} />)}
+                      </div>
+                      <ul className="pf-loss">
+                        {LOSS.filter((k) => losses.kinds[k.key].n > 0).map((k) => (
+                          <li key={k.key}>
+                            <span className={`pf-loss-dot loss-${k.key}`} aria-hidden="true" />
+                            <div>
+                              <b>{losses.kinds[k.key].n} {k.label}</b> <span className="muted">· {Math.round((100 * losses.kinds[k.key].n) / losses.wrong)}%</span>
+                              <small>{k.why}</small>
+                              {losses.kinds[k.key].topics.length > 0 && <small className="pf-loss-where">Most in: {losses.kinds[k.key].topics.map((t) => `${topicNameOf(t.topic)} (${t.n})`).join(', ')}</small>}
+                              <small className="pf-loss-fix">{k.fix}</small>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                      {losses.timed > 0 && (
+                        <p className="muted pf-small">
+                          Your pace: {losses.avgSec} seconds a question on average; the exam gives {PACE_SEC}.
+                          {losses.slowAll > 0 ? ` ${losses.slowAll} of ${losses.timed} answers took over 2 minutes.` : ''}
+                          {losses.kinds.unrated.n > 0 ? ' Tap Sure, Unsure or Guess when you answer, so fewer wrong answers stay without a reason.' : ''}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </section>
+                <section className="card" aria-labelledby="pf-free">
+                  <div className="card-head"><h2 id="pf-free">Free marks you’re leaving behind</h2><span className="hint">The real exam has no negative marking</span></div>
+                  {blanks.skipped === 0 ? (
+                    <p className="pf-free-big good"><b>0</b> blank answers in this period. Keep answering every question: a guess can only help.</p>
+                  ) : (
+                    <>
+                      <p className="pf-free-big"><b>{blanks.skipped}</b> blank {blanks.skipped === 1 ? 'answer' : 'answers'} <span className="muted">({blanks.skippedPct}% of questions shown{blanks.perTest !== null ? `, about ${blanks.perTest} a test` : ''})</span></p>
+                      <p>A blank always scores 0. A guess among 4 options is right 1 time in 4, so guessing on these would have given about <b>{blanks.worth} {blanks.worth === 1 ? 'mark' : 'marks'}</b> for free.</p>
+                    </>
+                  )}
+                  {blanks.guesses.n >= 4 && (
+                    <p className="muted pf-small">Your own guesses were right {blanks.guesses.right} of {blanks.guesses.n} times ({blanks.guesses.pct}%){(blanks.guesses.pct ?? 0) > 25 ? ', better than chance. Your first instinct is worth trusting.' : '.'}</p>
+                  )}
+                  <p className="pf-small pf-free-rule"><b>In the exam:</b> never leave a question blank. Cut the options you know are wrong, then pick one of the rest. With 2 left, a guess is right half the time.</p>
+                </section>
+              </div>
+
+              <section className="card" aria-labelledby="pf-kept">
+                <div className="card-head"><h2 id="pf-kept">Still remember it?</h2><span className="hint">All time · questions you got right, asked again a week or more later</span></div>
+                {kept.checked < 5 ? (
+                  <p className="muted">Not enough yet: this needs questions you got right that came back at least a week later.{kept.waiting > 0 ? ` ${kept.waiting} ${kept.waiting === 1 ? 'question you got right is' : 'questions you got right are'} ready to check.` : ''} Revision and mixed tests bring them back.</p>
+                ) : (
+                  <>
+                    <p className="pf-kept-head">
+                      <b className={kept.pct! >= 80 ? 'pf-up' : kept.pct! >= 60 ? '' : 'pf-down'}>{kept.pct}%</b>
+                      <span>still right a week or more later <span className="muted">({kept.kept} of {kept.checked})</span>. {kept.pct! >= 80 ? 'You hold on to what you learn.' : kept.pct! >= 60 ? 'Some of it is slipping away.' : 'Much of what you learn is being forgotten. Revise sooner.'}</span>
+                    </p>
+                    <ul className="pf-kept">
+                      {kept.topics.filter((t) => t.checked >= 3 || t.waiting > 0).slice(0, 6).map((t) => (
+                        <li key={t.topic.id}>
+                          <Link href={`/learn/${t.topic.id}`}><b>{topicNameOf(t.topic)}</b></Link>
+                          <span>{t.checked >= 3 ? <><Meter value={t.pct} tone={t.pct >= 80 ? 'good' : t.pct >= 60 ? 'mid' : 'bad'} /> {t.kept} of {t.checked} kept</> : <span className="muted">too few checks yet</span>}</span>
+                          <span className="muted">{t.waiting > 0 ? `${t.waiting} due a check` : ''}</span>
+                          {(t.pct < 80 && t.checked >= 3) || t.waiting >= 3 ? (
+                            <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic.id} /><SubmitButton className="btn secondary small" pendingText="Starting…">Check now</SubmitButton></form>
+                          ) : <span />}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="muted pf-small">Studying a topic again just before you would forget it is one of the best-tested ways to remember it on exam day. Your Revise list does this for mistakes; “Check now” does it for what you got right.</p>
+                  </>
+                )}
               </section>
 
               <div className="pf-two">

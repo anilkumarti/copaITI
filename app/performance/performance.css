@@ -231,3 +231,41 @@
 @media (max-width: 640px) { .pf-cols .pf-col-lbl { font-size: 0.68rem; white-space: normal; line-height: 1.15; text-align: center; } .pf-cols { gap: 4px; } }
 @media (max-width: 640px) { .pf-cols .pf-col-lbl { min-height: 2.3em; display: flex; align-items: flex-start; justify-content: center; } }
 .pf-weak-head .vz-link { color: var(--brand-700); margin-right: auto; }
+
+/* Why you lose marks, free marks, still remember it, target planner */
+.pf-loss-bar { margin: 4px 0 12px; }
+.loss-careless { background: #d97706; }
+.loss-unknown { background: #7c3aed; }
+.loss-slow { background: #0284c7; }
+.loss-unrated { background: #94a3b8; }
+.pf-split i.loss-careless, .pf-split i.loss-unknown, .pf-split i.loss-slow, .pf-split i.loss-unrated { display: block; height: 100%; }
+.pf-loss { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pf-loss li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; align-items: start; }
+.pf-loss-dot { width: 12px; height: 12px; border-radius: 4px; margin-top: 4px; }
+.pf-loss small { display: block; color: var(--text-2); line-height: 1.45; margin-top: 2px; }
+.pf-loss .pf-loss-where { color: var(--text); }
+.pf-loss .pf-loss-fix { color: var(--brand-700); font-weight: 600; }
+.pf-free-big { font-size: 1.05rem; margin: 0 0 8px; }
+.pf-free-big b { font-size: 1.8rem; color: var(--danger); margin-right: 4px; }
+.pf-free-big.good b { color: var(--success); }
+.pf-free-rule { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--brand-50); line-height: 1.5; }
+.pf-kept-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.pf-kept-head > b { font-size: 1.8rem; }
+.pf-kept { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pf-kept li { display: grid; grid-template-columns: minmax(140px, 1.3fr) minmax(150px, 1fr) minmax(80px, auto) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); }
+.pf-kept li a { color: inherit; }
+.pf-kept li > span:nth-child(2) { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+.pf-kept .pf-meter { flex: 0 0 70px; }
+@media (max-width: 640px) { .pf-kept li { grid-template-columns: 1fr auto; } .pf-kept li > span:nth-child(3) { grid-column: 1; } }
+.pf-target-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: end; }
+.pf-target-pick { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pf-target-pick button { min-width: 42px; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-weight: 700; cursor: pointer; color: var(--text-2); }
+.pf-target-pick button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pf-target-sum { display: grid; justify-items: end; gap: 2px; text-align: right; }
+@media (max-width: 640px) { .pf-target-sum { justify-items: start; text-align: left; } }
+.pf-target-steps { margin: 12px 0 6px; padding-left: 22px; display: grid; gap: 6px; }
+.pf-target-steps li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; }
+.pf-target-steps li a { color: inherit; }
+.pf-target-steps li .muted { grid-column: 1; font-size: 0.86rem; }
+.pf-target-steps li > b { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.pf-kept li > span:nth-child(2) { justify-self: start; justify-content: flex-start; } .pf-kept .pf-meter { width: 70px; margin: 0; }

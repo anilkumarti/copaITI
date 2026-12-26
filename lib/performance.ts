@@ -441,3 +441,136 @@ export function trendInsights(points: TrendPoint[]): TrendInsights {
   else headline = `${average}% of your answers right so far. A few more tests will show which way you are going.`;
   return { average, rolling, recent, best: pick((a, b) => a > b), worst: pick((a, b) => a < b), steady, short, scoreDiffers: points.some((p) => p.accuracy !== null && Math.abs(p.scorePct - p.accuracy) >= 1 && p.negative), headline };
 }
+
+// ---- Where marks go: why answers are wrong, what is being forgotten, blanks, and a target -------------
+// The real exam: 100 questions in 120 minutes (72 seconds each), 4 options, no negative marking.
+export const PACE_SEC = 72;
+const RUSHED_MS = 20_000; // a wrong answer this quick, not marked as a guess, is treated as careless
+const SLOW_MS = 120_000; // an answer this slow costs time the exam does not give
+
+export type LossKind = 'careless' | 'unknown' | 'slow' | 'unrated';
+export type LossTopic = { topic: PerfTopic; n: number };
+export type Losses = {
+  wrong: number; // wrong answers in the period
+  kinds: Record<LossKind, { n: number; topics: LossTopic[] }>;
+  slowAll: number; timed: number; // answers (right or wrong) over SLOW_MS, out of the timed ones
+  avgSec: number | null; // average seconds per answered question, timed ones only
+};
+
+// Every wrong answer gets one reason, using the confidence the student gave and the time it took.
+//  careless: marked "sure", or answered in under 20 s without calling it a guess
+//  unknown:  marked "unsure" or "guess"
+//  slow:     over 2 minutes (and none of the above)
+//  unrated:  none of these signals
+export function lossReasons(data: PerfData, answers: PerfAnswer[]): Losses {
+  const per: Record<LossKind, Map<number, number>> = { careless: new Map(), unknown: new Map(), slow: new Map(), unrated: new Map() };
+  let wrong = 0, slowAll = 0, timed = 0, msSum = 0, msN = 0;
+  for (const a of answers) {
+    const [, , topic, , state, conf, , , ms] = a;
+    if (state !== 0 && ms > 0) { timed++; msSum += ms; msN++; if (ms >= SLOW_MS) slowAll++; }
+    if (state !== 1) continue;
+    wrong++;
+    const kind: LossKind = conf === 1 || (conf === 0 && ms > 0 && ms < RUSHED_MS) ? 'careless'
+      : conf === 2 || conf === 3 ? 'unknown'
+      : ms >= SLOW_MS ? 'slow' : 'unrated';
+    per[kind].set(topic, (per[kind].get(topic) ?? 0) + 1);
+  }
+  const kinds = {} as Losses['kinds'];
+  for (const k of Object.keys(per) as LossKind[]) {
+    const topics = [...per[k].entries()].map(([t, n]) => ({ topic: data.topics[t], n })).filter((x) => x.topic).sort((a, b) => b.n - a.n);
+    kinds[k] = { n: topics.reduce((s, x) => s + x.n, 0), topics: topics.slice(0, 3) };
+  }
+  return { wrong, kinds, slowAll, timed, avgSec: msN ? Math.round(msSum / msN / 1000) : null };
+}
+
+export type RetentionTopic = { topic: PerfTopic; checked: number; kept: number; pct: number; waiting: number };
+export type Retention = { checked: number; kept: number; pct: number | null; topics: RetentionTopic[]; waiting: number };
+
+// Still remember it? A question counts once it was right, and is checked again by the next answer to it at least
+// `gapDays` later: kept if that answer is right. "Waiting" are questions right once, over `gapDays` ago, not seen since.
+export function retention(data: PerfData, opts: { now?: number; gapDays?: number } = {}): Retention {
+  const now = opts.now ?? Date.now();
+  const gap = (opts.gapDays ?? 7) * DAY;
+  const at = data.tests.map((t) => Date.parse(t.at));
+  const byQ = new Map<number, { t: number; ok: boolean; topic: number }[]>();
+  for (const a of data.answers) {
+    if (a[4] === 0) continue;
+    const l = byQ.get(a[1]) ?? [];
+    l.push({ t: at[a[0]], ok: a[4] === 2, topic: a[2] });
+    byQ.set(a[1], l);
+  }
+  const per = new Map<number, { checked: number; kept: number; waiting: number }>();
+  const bump = (topic: number) => { let p = per.get(topic); if (!p) { p = { checked: 0, kept: 0, waiting: 0 }; per.set(topic, p); } return p; };
+  for (const list of byQ.values()) {
+    list.sort((a, b) => a.t - b.t);
+    const first = list.findIndex((x) => x.ok);
+    if (first < 0) continue;
+    const later = list.slice(first + 1).find((x) => x.t - list[first].t >= gap);
+    const p = bump(list[first].topic);
+    if (later) { p.checked++; if (later.ok) p.kept++; }
+    else if (list.length === first + 1 && now - list[first].t >= gap) p.waiting++;
+  }
+  const topics = [...per.entries()]
+    .filter(([t]) => data.topics[t])
+    .map(([t, p]) => ({ topic: data.topics[t], ...p, pct: p.checked ? Math.round((100 * p.kept) / p.checked) : 100 }))
+    .sort((a, b) => (a.checked >= 3 ? a.pct : 101) - (b.checked >= 3 ? b.pct : 101) || b.waiting - a.waiting);
+  const checked = topics.reduce((s, x) => s + x.checked, 0), kept = topics.reduce((s, x) => s + x.kept, 0);
+  return { checked, kept, pct: checked ? Math.round((100 * kept) / checked) : null, topics, waiting: topics.reduce((s, x) => s + x.waiting, 0) };
+}
+
+export type FreeMarks = {
+  shown: number; skipped: number; skippedPct: number | null; perTest: number | null; tests: number; // tests with a blank
+  guesses: { n: number; right: number; pct: number | null }; // answers marked "guess"
+  worth: number; // marks a guess on each blank would bring on average (1 in 4)
+};
+
+// Blank answers cost marks in the real exam, which has no negative marking: a guess is right 1 time in 4 on average.
+export function freeMarks(answers: PerfAnswer[]): FreeMarks {
+  const tests = new Set<number>();
+  let skipped = 0, gn = 0, gr = 0;
+  for (const a of answers) {
+    if (a[4] === 0) { skipped++; tests.add(a[0]); }
+    if (a[5] === 3 && a[4] !== 0) { gn++; if (a[4] === 2) gr++; }
+  }
+  const all = new Set(answers.map((a) => a[0])).size;
+  return {
+    shown: answers.length, skipped, skippedPct: pct(skipped, answers.length), tests: tests.size,
+    perTest: all ? round1(skipped / all) : null,
+    guesses: { n: gn, right: gr, pct: pct(gr, gn) },
+    worth: round1(skipped / 4),
+  };
+}
+
+export type PlanStep = { topic: PerfTopic; weight: number; from: number; to: number; gain: number; tried: number };
+export type TargetPlan = { target: number; now: number; gap: number; steps: PlanStep[]; reachable: boolean };
+
+// Target planner for one subject. target is out of max (the subject's share of the 100 exam marks). Each topic can be
+// raised to `ceiling` accuracy; the topics that add most marks come first, until the gap is covered.
+export function targetPlan(topics: TopicRow[], now: number, max: number, targetPct: number, ceiling = 90): TargetPlan {
+  const target = round1((max * targetPct) / 100);
+  const gap = round1(target - now);
+  const base = (() => { const c = topics.reduce((s, r) => s + r.correct, 0), n = topics.reduce((s, r) => s + r.correct + r.wrong, 0); return n ? (100 * c) / n : 50; })();
+  const options = topics
+    .filter((r) => r.weight > 0)
+    .map((r) => {
+      const tried = r.correct + r.wrong;
+      const from = Math.round(r.accuracy !== null && tried >= 3 ? r.accuracy : base); // too few answers: assume the subject's level
+      const to = Math.max(from, ceiling);
+      return { topic: r.topic, weight: r.weight, from, to, gain: round1((r.weight * (to - from)) / 100), tried };
+    })
+    .filter((s) => s.gain >= 0.1)
+    .sort((a, b) => b.gain - a.gain);
+  const steps: PlanStep[] = [];
+  let sum = 0;
+  for (const s of options) { if (sum >= gap) break; steps.push(s); sum += s.gain; }
+  return { target, now, gap, steps: gap > 0 ? steps : [], reachable: gap <= 0 || sum >= gap - 0.05 };
+}
+
+// The answers inside a period, as analyse() uses them.
+export function answersIn(data: PerfData, range: Range, now = Date.now()): PerfAnswer[] {
+  const days = RANGES.find((r) => r.key === range)?.days ?? null;
+  if (days === null) return data.answers;
+  const from = now - days * DAY;
+  const at = data.tests.map((t) => Date.parse(t.at));
+  return data.answers.filter((a) => at[a[0]] >= from);
+}
