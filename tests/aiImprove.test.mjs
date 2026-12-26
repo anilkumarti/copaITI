@@ -33,3 +33,16 @@ test('Hindi is kept and encoded; a prompt too long for a link gets no link', () 
   assert.equal(chatGptUrl(long), null);
   assert.ok(long.length > MAX_AI_URL);
 });
+
+test('the weak-points prompt says what it covers and never claims a chosen answer', async () => {
+  const { buildWeakPointsPrompt } = await import('../lib/aiImprove.ts');
+  const item = (times) => ({ stem: 'Which port carries video and audio?', key: 'C', answer: 'HDMI', explanation: 'HDMI carries both.', times });
+  const p = buildWeakPointsPrompt([{ name: 'Ports', subject: 'Hardware', items: [item(3), item(1)] }, { name: 'CPU', subject: 'Hardware', items: [item(1)] }], { questions: 40, topics: 9 });
+  assert.match(p, /covers my 2 weakest topics: 3 questions in 2 topics\. In all I have 40 such questions in 9 topics/);
+  assert.match(p, /1 of these I got wrong more than once/);
+  assert.match(p, /Topic: Ports \(Hardware\)\n1\. Which port[\s\S]*Correct answer: C\. HDMI[\s\S]*I got this wrong 3 times/);
+  assert.match(p, /my chosen wrong option was not recorded/);
+  assert.ok(!/My answer:/.test(p));
+  const one = buildWeakPointsPrompt([{ name: 'CPU', subject: 'Hardware', items: [item(1)] }], { questions: 1, topics: 1 });
+  assert.match(one, /covers all my weak topics/);
+});

@@ -2137,3 +2137,9 @@ tbody tr:hover td { background: #f8fafc; }
 @media (prefers-reduced-motion: reduce) { .qs-ai-btn { transition: none; } .qs-ai-btn:hover { transform: none; } }
 .ai-improve-card { padding: 16px 18px; }
 .ai-improve-card .qs-ai { margin: 0 auto; max-width: 520px; }
+.wp-ai { padding: 16px 18px; }
+.wp-ai .qs-ai { margin: 0 auto; max-width: 520px; }
+.qs-ai.compact { margin: 0 0 0 auto; max-width: none; width: auto; justify-items: end; }
+.qs-ai.compact .qs-ai-btn { width: auto; min-height: 40px; padding: 8px 14px; font-size: 0.92rem; border-radius: 12px; }
+.qs-ai.compact .qs-ai-note { max-width: 420px; }
+@media (max-width: 560px) { .qs-ai.compact { margin: 6px 0 0; width: 100%; justify-items: stretch; } .qs-ai.compact .qs-ai-btn { width: 100%; } }

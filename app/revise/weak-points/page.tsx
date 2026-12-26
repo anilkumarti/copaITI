@@ -3,6 +3,8 @@ import { startMistakesAttempt } from '@/app/actions';
 import PrintButton from '@/components/PrintButton';
 import ReadAloud from '@/components/ReadAloud';
 import SubmitButton from '@/components/SubmitButton';
+import ImproveWithAi from '@/components/ImproveWithAi';
+import { buildWeakPointsPrompt, type AiWeakTopic } from '@/lib/aiImprove';
 import { asLang, Bi, biText } from '@/lib/lang';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -28,6 +30,20 @@ export default async function WeakPointsPage() {
       return `${hi ? q.stem_hi : q.stem_en} ${hi ? 'उत्तर' : 'Answer'}: ${(hi && q.answer_hi) || q.answer_en}. ${(hi && q.explanation_hi) || q.explanation_en || ''}`;
     }).join(' '));
 
+  // "Improve with AI": the 3 weakest topics at the top, and each topic on its own.
+  const forAi = (t: Topic): AiWeakTopic => ({
+    name: t.name,
+    subject: t.subject,
+    items: t.items.map((q) => ({
+      stem: q.stem_en, stemHi: lang !== 'en' ? q.stem_hi : null,
+      key: q.key, answer: q.answer_en, answerHi: lang !== 'en' ? q.answer_hi : null,
+      explanation: q.explanation_en, times: q.times,
+    })),
+  });
+  const all = { questions: total, topics: topics.length };
+  const top = topics.slice(0, 3);
+  const topPrompt = top.length ? buildWeakPointsPrompt(top.map(forAi), all) : '';
+
   return (
     <>
       <div className="page-head">
@@ -52,6 +68,13 @@ export default async function WeakPointsPage() {
           <nav className="wp-jump no-print" aria-label="Topics">
             {topics.map((t) => <a key={t.id} href={`#wp-${t.id}`}>{biText(t.name, t.name_hi, one)} <span>{t.items.length}</span></a>)}
           </nav>
+          <div className="card wp-ai no-print">
+            <ImproveWithAi
+              prompt={topPrompt}
+              label={top.length < topics.length ? `Improve my ${top.length} weakest topics with AI` : 'Improve with AI'}
+              sub={`Opens ChatGPT with the ${top.reduce((n, t) => n + t.items.length, 0)} questions from ${top.map((t) => t.name).join(', ')}, with the right answers and why, so it can explain the concepts and give you new practice questions.${top.length < topics.length ? ' Each topic below has its own button too.' : ''}`}
+            />
+          </div>
           <div className="no-print"><ReadAloud segments={speech} labels={topics.map((t) => t.name)} containerId="wp-reader" title="Listen to my weak points" sticky={false} resumeKey="weak-points" /></div>
           <div id="wp-reader">
             {topics.map((t, i) => (
@@ -76,6 +99,7 @@ export default async function WeakPointsPage() {
                     <SubmitButton className="btn secondary" pendingText="Starting…">Fix {Math.min(20, t.items.length)} now</SubmitButton>
                   </form>
                   <Link href={`/learn/${t.id}`}>Read the note</Link>
+                  <ImproveWithAi compact prompt={buildWeakPointsPrompt([forAi(t)], all)} label="Ask AI about this topic" />
                 </div>
               </section>
             ))}

@@ -117,3 +117,51 @@ export function chatGptUrl(prompt: string): string | null {
   const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
   return url.length <= MAX_AI_URL ? url : null;
 }
+
+// "Improve with AI" on the weak-points sheet: the student's open mistakes, by topic.
+// The sheet keeps the question, the right answer and why, and how often it was got wrong;
+// not the options or which wrong answer was picked, so the prompt says so instead of guessing.
+export type AiWeakItem = { stem: string; stemHi?: string | null; key: string; answer: string; answerHi?: string | null; explanation?: string | null; times: number };
+export type AiWeakTopic = { name: string; subject: string; items: AiWeakItem[] };
+
+export function buildWeakPointsPrompt(topics: AiWeakTopic[], all: { questions: number; topics: number }): string {
+  const n = topics.reduce((s, t) => s + t.items.length, 0);
+  const repeated = topics.reduce((s, t) => s + t.items.filter((q) => q.times > 1).length, 0);
+  const scope = topics.length === all.topics ? 'all my weak topics' : topics.length === 1 ? 'one of my weak topics' : `my ${topics.length} weakest topics`;
+  const stats = [
+    `- These are questions I got wrong in practice and have not yet fixed (got right on two different days).`,
+    `- This prompt covers ${scope}: ${n} questions in ${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}. In all I have ${all.questions} such questions in ${all.topics} topics.`,
+    repeated ? `- ${repeated} of these I got wrong more than once.` : null,
+    `- By topic: ${topics.map((t) => `${t.name} (${t.subject}) ${t.items.length}`).join(', ')}`,
+  ].filter(Boolean).join('\n');
+
+  const sections = topics.map((t) => `Topic: ${t.name} (${t.subject})\n` + t.items.map((q, i) => [
+    `${i + 1}. ${q.stem}${q.stemHi ? `\n   (Hindi: ${q.stemHi})` : ''}`,
+    `   Correct answer: ${q.key}. ${q.answer}${q.answerHi ? ` / ${q.answerHi}` : ''}`,
+    q.explanation ? `   Explanation given by the app: ${q.explanation}` : null,
+    q.times > 1 ? `   Note: I got this wrong ${q.times} times.` : null,
+  ].filter(Boolean).join('\n')).join('\n\n'));
+
+  return [
+    'You are an expert instructor preparing students for the MP ITI Training Officer (COPA) 2027 examination.',
+    'Below are my weak points from my exam preparation app. Help me understand them and stop repeating these mistakes.',
+    `My Weak Points:\n${stats}`,
+    `My Incorrect Answers (the questions I keep getting wrong, with the right answer; my chosen wrong option was not recorded):\n\n${sections.join('\n\n')}`,
+    `Your Task:
+1. Identify the concepts and subtopics where I need improvement, based on these questions.
+2. Explain the underlying concepts in simple, exam-oriented language. Focus on understanding rather than memorising answers.
+3. For each question, briefly explain why the correct answer is right and which wrong options students usually confuse it with.
+4. Highlight important facts, technical differences, definitions and common exam traps that I should remember.
+5. Point out where these mistakes suggest a conceptual gap or confusion between similar concepts. Questions I got wrong more than once matter most.
+6. Give me 5 new practice MCQs based on my weakest areas, with answers and brief explanations at the end.`,
+    `Important Instructions:
+- Focus on my actual weaknesses, not the entire syllabus.
+- Keep explanations clear, practical and relevant to the MP ITI Training Officer (COPA) examination.
+- Use headings, bullet points and tables wherever they improve readability.
+- Maintain a balanced level of detail: not too short that concepts remain unclear, and not so long that revision becomes boring.
+- Prioritise high-value exam concepts.
+- Do not invent questions, answers or performance data.
+- If information is unavailable, work with the available data rather than making assumptions.`,
+    'My objective is to understand my mistakes, strengthen weak concepts and avoid repeating the same mistakes in future tests.',
+  ].join('\n\n');
+}
