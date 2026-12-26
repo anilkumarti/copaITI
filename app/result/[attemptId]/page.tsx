@@ -25,6 +25,8 @@ import ReportAi from './ReportAi';
 import ReportQuestion from './ReportQuestion';
 import ShareCard from './ShareCard';
 import AiReviewPrompt from '@/components/AiReviewPrompt';
+import ImproveWithAi from '@/components/ImproveWithAi';
+import { buildImprovePrompt } from '@/lib/aiImprove';
 import { levelName } from '@/lib/papers';
 import { buildReviewPrompts, buildShortPrompt, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
 
@@ -62,7 +64,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
 
   const { data: attempt } = await supabase
     .from('attempts')
-    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, daily_day, submitted_at, purpose, batch, challenge_id, papers(title, exam_ref), topics(name_en), subjects(name_en)')
+    .select('id, mode, track, status, score, max_score, correct, incorrect, unattempted, accuracy, time_taken_sec, negative_marks, daily_day, submitted_at, purpose, batch, challenge_id, papers(title, exam_ref), topics(name_en), subjects(name_en)')
     .eq('id', attemptId)
     .maybeSingle();
   if (!attempt) notFound();
@@ -259,6 +261,34 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const reviewCount = { right: 0, wrong: 0, none: 0 };
   for (const r of items) reviewCount[r.selected_key === null || notScored(r.question_no) ? 'none' : r.is_correct ? 'right' : 'wrong']++;
   const filterKinds = [reviewCount.right, reviewCount.wrong, reviewCount.none].filter((n) => n > 0).length;
+  // "Improve with AI": this attempt only, with what was really recorded (questions the board cancelled are left out).
+  const scored = items.filter((r) => !notScored(r.question_no));
+  const needsHelp = scored.some((r) => !r.is_correct || (r.selected_key && answerOf.get(r.question_version_id)?.confidence && answerOf.get(r.question_version_id)?.confidence !== 'sure'));
+  const improvePrompt = needsHelp ? buildImprovePrompt({
+    title,
+    subject: named(attempt.subjects),
+    marks: `${attempt.score} out of ${attempt.max_score}`,
+    accuracy: attempt.accuracy !== null ? `${attempt.accuracy}%` : null,
+    negativeMarking: !!attempt.negative_marks,
+    timeTaken: attempt.time_taken_sec ? minutes : null,
+    fixedOldMistakes: 0,
+    questions: scored.map((r) => {
+      const hi = language !== 'en' ? hindiOf.get(r.question_no) : null;
+      const a = answerOf.get(r.question_version_id);
+      return {
+        topic: r.topic_name_en,
+        stem: r.stem_en,
+        stemHi: hi?.stem ?? null,
+        options: r.options.map((o) => ({ key: o.key, text: o.en, textHi: hi?.options[o.key] ?? null })),
+        picked: r.selected_key,
+        correct: r.correct_key,
+        explanation: r.explanation_en,
+        wrongBefore: (wrongBefore.get(r.question_version_id) ?? 0) > 0,
+        confidence: r.selected_key ? a?.confidence ?? null : null,
+        seconds: a?.time_spent_ms ? Math.round(a.time_spent_ms / 1000) : null,
+      };
+    }),
+  }) : null;
   const fresh = attempt.submitted_at ? Date.now() - Date.parse(attempt.submitted_at) < 10 * 60 * 1000 : false;
 
   return (
@@ -337,6 +367,12 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           <Link href="/dashboard" className="btn outline-light">Home</Link>
         </div>
       </div>
+
+      {improvePrompt && (
+        <div className="card ai-improve-card">
+          <ImproveWithAi prompt={improvePrompt} sub="Opens ChatGPT with the questions you got wrong, skipped or guessed in this test, your answers and the right ones, so it can explain your mistakes and give you new practice questions." />
+        </div>
+      )}
 
       <details className="review-fold" id="answers" open={items.length <= 10}>
         <summary>

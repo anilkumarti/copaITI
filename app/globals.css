@@ -2135,3 +2135,5 @@ tbody tr:hover td { background: #f8fafc; }
 .qs-ai-note p { margin: 0 0 6px; }
 .qs-ai-note textarea { width: 100%; font: inherit; font-size: 0.8rem; border: 1px solid #d8d0f3; border-radius: 8px; padding: 8px; }
 @media (prefers-reduced-motion: reduce) { .qs-ai-btn { transition: none; } .qs-ai-btn:hover { transform: none; } }
+.ai-improve-card { padding: 16px 18px; }
+.ai-improve-card .qs-ai { margin: 0 auto; max-width: 520px; }

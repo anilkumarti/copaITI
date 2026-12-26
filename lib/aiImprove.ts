@@ -11,6 +11,7 @@ export type AiQuestion = {
   explanation?: string | null;
   wrongBefore?: boolean; // the student had got this question wrong before this set
   confidence?: 'sure' | 'unsure' | 'guessed' | null;
+  seconds?: number | null; // time spent on it, when recorded
 };
 
 export type AiSet = {
@@ -18,6 +19,9 @@ export type AiSet = {
   questions: AiQuestion[];
   fixedOldMistakes?: number;
   timeTaken?: string | null; // only when it is really known
+  subject?: string | null;
+  marks?: string | null; // e.g. "62 out of 100" when the marking is not 1 a question
+  accuracy?: string | null;
   negativeMarking?: boolean;
 };
 
@@ -33,6 +37,7 @@ function block(q: AiQuestion, n: number, withMine: boolean): string {
     ...q.options.map((o) => `   ${o.key}. ${o.text}${o.textHi ? ` / ${o.textHi}` : ''}`),
   ];
   if (withMine) lines.push(`   My answer: ${optionText(q, q.picked)}`);
+  if (q.seconds) lines.push(`   Time I spent: ${q.seconds} s`);
   lines.push(`   Correct answer: ${optionText(q, q.correct)}`);
   if (q.explanation) lines.push(`   Explanation given by the app: ${q.explanation}`);
   const notes = [q.wrongBefore && 'I had also got this wrong before', q.confidence === 'guessed' && 'I guessed', q.confidence === 'unsure' && 'I was unsure'].filter(Boolean);
@@ -61,7 +66,9 @@ export function buildImprovePrompt(set: AiSet): string {
 
   const stats = [
     `- Test: ${set.title}, ${qs.length} questions`,
-    `- Marks: ${right.length} out of ${qs.length} (1 mark each${set.negativeMarking ? ', with negative marking' : ', no negative marking'})`,
+    set.subject ? `- Subject: ${set.subject}` : null,
+    set.marks ? `- Marks: ${set.marks}${set.negativeMarking ? ' (with negative marking)' : ' (no negative marking)'}` : `- Marks: ${right.length} out of ${qs.length} (1 mark each${set.negativeMarking ? ', with negative marking' : ', no negative marking'})`,
+    set.accuracy ? `- Accuracy on the questions I answered: ${set.accuracy}` : null,
     `- Correct: ${right.length}`,
     `- Incorrect: ${wrong.length}`,
     `- Not answered: ${skipped.length}`,
