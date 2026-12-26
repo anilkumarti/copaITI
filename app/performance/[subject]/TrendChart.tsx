@@ -81,7 +81,7 @@ export default function TrendChart({ points, titles, ins }: { points: TrendPoint
               fill={q.n < SHORT_SET ? 'var(--card, #fff)' : ACC} fillOpacity={q.n < SHORT_SET ? 1 : 0.35}
               stroke={ACC} strokeOpacity={0.7} strokeWidth="1.5" />
           ))}
-          {points.length > 1 && <polyline points={path(ins.rolling)} fill="none" stroke={ACC} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+          {points.length > 1 && <polyline className="pf-line-draw" pathLength={1} points={path(ins.rolling)} fill="none" stroke={ACC} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
           {last !== null && (
             <g>
               <circle cx={x(lastI)} cy={y(last)} r="5" fill={ACC} stroke="#fff" strokeWidth="2" />

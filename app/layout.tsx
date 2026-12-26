@@ -5,6 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import PwaRegister from '@/components/PwaRegister';
 import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
+import Motion from '@/components/Motion';
 import DailyPopup from '@/components/DailyPopup';
 import QuickSet from '@/components/QuickSet';
 import PushPrompt from '@/components/PushPrompt';
@@ -19,6 +20,7 @@ import { signOutAdmin } from './admin/actions';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import './glass.css';
+import './motion.css';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
@@ -59,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Challenges this student still has to take, shown as a banner at the top.
   const banner = (bannerRes?.data ?? []) as BannerChallenge[];
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader account={account} signOutAdminAction={signOutAdmin} />
@@ -67,6 +69,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <PwaRegister signedIn={!!account} />
         {account && <ReminderWatcher />}
         <PullToRefresh />
+        <Motion />
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
         {/* With quick sets on, the set opens with the app instead of the one-question popup. */}
         {user && !quickSets && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
