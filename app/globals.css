@@ -2173,3 +2173,26 @@ tbody tr:hover td { background: #f8fafc; }
 .vz-banner small { color: var(--muted); }
 .vz-banner-go { font-weight: 700; color: #0284c7; white-space: nowrap; }
 .vz-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 10px; font-size: 0.85rem; }
+
+/* Top bar "Challenge a friend" (components/ChallengeButton.tsx), in place of the streak flame */
+.topbar:not(.admin) .streak-badge.ch-btn { position: relative; cursor: pointer; border: 0; font: inherit; font-weight: 700; background: linear-gradient(180deg, #eef2ff, #e0e7ff); color: #3730a3; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(79, 70, 229, 0.18); }
+.topbar:not(.admin) .streak-badge.ch-btn:hover { background: #e0e7ff; }
+.ch-btn .ico, .ch-btn svg { color: #4f46e5; }
+.ch-btn-text { margin-left: 2px; }
+.ch-btn-dot { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #4f46e5; color: #fff; font-size: 0.68rem; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 640px) { .ch-btn-text { display: none; } }
+.ch-quick { display: grid; gap: 12px; }
+.ch-quick p { margin: 0; }
+.ch-quick-waiting { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #eef2ff; color: #3730a3; font-weight: 700; }
+.ch-quick-field { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ch-quick-field select { padding: 10px; border-radius: 10px; border: 1px solid var(--border); font: inherit; background: var(--surface); }
+.ch-quick-size { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ch-quick-size button { display: grid; gap: 2px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); font: inherit; font-weight: 700; cursor: pointer; color: var(--text); }
+.ch-quick-size button small { color: var(--muted); font-weight: 500; }
+.ch-quick-size button.on { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
+.ch-quick-send { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.ch-quick .btn.ch-wa { background: #16a34a; border-color: #16a34a; color: #fff; box-shadow: none; }
+.ch-quick .btn.ch-wa:hover { background: #15803d; }
+.ch-quick-made { font-size: 0.9rem; line-height: 1.5; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.ch-quick-url { display: block; width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); font: inherit; font-size: 0.82rem; background: var(--surface); }
+.ch-quick-more { font-size: 0.88rem; font-weight: 600; }

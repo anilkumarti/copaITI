@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { pushSoon } from '@/lib/pushSend';
 import { createClient } from '@/lib/supabase/server';
+import { getSessionUser } from '@/lib/session';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CODE = /^[0-9a-f]{12}$/;
@@ -115,4 +116,33 @@ export async function acceptAndStart(f: FormData) {
   if (error || !data) back(`/challenges/${id}`, error?.message ?? 'Could not start');
   revalidatePath('/', 'layout');
   redirect(`/test/${data}`);
+}
+
+// For the top-bar "Challenge" button: the subjects to choose from and how many challenges are waiting for this student.
+export async function quickChallengeInfo(): Promise<{ subjects: { id: string; name: string }[]; waiting: number }> {
+  const user = await getSessionUser();
+  if (!user || user.guest) return { subjects: [], waiting: 0 };
+  const supabase = createClient();
+  const [{ data: subjects }, { count }] = await Promise.all([
+    supabase.from('subjects').select('id, name_en, slug, track').order('track', { ascending: false }).order('sort_order'),
+    supabase.from('challenges').select('id', { count: 'exact', head: true }).eq('opponent_id', user.id).eq('status', 'pending'),
+  ]);
+  return {
+    subjects: ((subjects ?? []) as { id: string; name_en: string; slug: string }[]).filter((s) => s.slug !== 'ai-tools').map((s) => ({ id: s.id, name: s.name_en })),
+    waiting: count ?? 0,
+  };
+}
+
+// One tap from the top bar: a subject test of 10 or 25 questions as an invite link, returned for WhatsApp or copying.
+export async function quickChallenge(subject: string, size: number): Promise<{ ok: true; id: string; path: string } | { ok: false; error: string }> {
+  const user = await getSessionUser();
+  if (!user || user.guest) return { ok: false, error: 'Challenges need a free account.' };
+  if (!UUID.test(subject)) return { ok: false, error: 'Choose a subject first.' };
+  const supabase = createClient();
+  const { data: id, error } = await supabase.rpc('create_challenge', { p_kind: 'subject', p_username: null, p_paper: null, p_batch: size === 25 ? 25 : 10, p_ref: subject, p_negative: false });
+  if (error || !id) return { ok: false, error: error?.message ?? 'Could not create the challenge' };
+  const { data: row } = await supabase.from('challenges').select('invite_code').eq('id', id as string).single();
+  const code = (row as { invite_code: string | null } | null)?.invite_code;
+  revalidatePath('/challenges');
+  return { ok: true, id: id as string, path: code ? `/challenges/join/${code}` : `/challenges/${id}` };
 }

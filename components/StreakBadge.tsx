@@ -10,7 +10,8 @@ type Streak = { day: string; current: number; best: number };
 // Shows the daily visit streak. The first visit of each day records it, pops the badge and shows a short toast.
 // Later pages the same day read it from this browser, so the server is called once a day.
 // The user comes from the server-rendered page, so no sign-in check is made from the browser.
-export default function StreakBadge({ userId }: { userId: string }) {
+// With hidden, it only records the visit and shows the once-a-day toast; the count lives on Profile and the leaderboard.
+export default function StreakBadge({ userId, hidden = false }: { userId: string; hidden?: boolean }) {
   const pathname = usePathname();
   const [streak, setStreak] = useState<Streak | null>(null);
   const [pop, setPop] = useState(false);
@@ -57,9 +58,11 @@ export default function StreakBadge({ userId }: { userId: string }) {
   const label = `${streak.current}-day streak. Best: ${streak.best} days.`;
   return (
     <>
-      <span className={`streak-badge${pop ? ' pop' : ''}`} title={label} aria-label={label}>
-        <Icon name="flame" size={16} filled /> {streak.current}
-      </span>
+      {!hidden && (
+        <span className={`streak-badge${pop ? ' pop' : ''}`} title={label} aria-label={label}>
+          <Icon name="flame" size={16} filled /> {streak.current}
+        </span>
+      )}
       {toast && (
         <div className="streak-toast" role="status">
           {streak.current === 1

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BottomNav, Nav } from './Nav';
 import StreakBadge from './StreakBadge';
+import ChallengeButton from './ChallengeButton';
 import { QuickSetButton } from './QuickSet';
 import BackButton from './BackButton';
 import BrandMark from '@/components/BrandMark';
@@ -84,7 +85,8 @@ export default function SiteHeader({
           {!onLogin && (
             <div className="topbar-right">
               {account && <QuickSetButton />}
-              {account && <StreakBadge userId={account.id} />}
+              {account && <StreakBadge userId={account.id} hidden />}
+              {account && !account.guest && <ChallengeButton />}
               <Nav />
               {account?.guest ? (
                 <>

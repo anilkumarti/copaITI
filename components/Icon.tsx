@@ -12,6 +12,7 @@ const P: Record<string, string> = {
   repeat: 'M17 2l3 3-3 3M20 5H8a4 4 0 00-4 4v1M7 22l-3-3 3-3M4 19h12a4 4 0 004-4v-1',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3 -5.5 3 1-6.2L3 9.6l6.2-.9z',
+  swords: 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2',
   trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3',
   check: 'M5 12l5 5 9-10',
   monitor: 'M3 4h18v12H3zM8 20h8M12 16v4',
