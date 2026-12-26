@@ -18,6 +18,7 @@ import { createClient } from '@/lib/supabase/server';
 import { shortTitle } from '@/lib/titles';
 import NoteCard from '../../notes/NoteCard';
 import AskNote from './AskNote';
+import VisualLink from '@/components/VisualLink';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -69,6 +70,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           <div className="sub">Expected weightage: <WeightBadge w={weightOf(t.subject_slug, t.topic_slug)} info /> <span className="muted">· subject</span> <WeightBadge w={weightOf(t.subject_slug)} info /></div>
         </div>
       </div>
+      <VisualLink topic={t.name_en} banner />
       {error && <div className="notice error" role="alert">{error}</div>}
 
       <div className="card topic-card">

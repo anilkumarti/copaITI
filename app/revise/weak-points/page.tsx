@@ -8,6 +8,7 @@ import { buildWeakPointsPrompt, type AiWeakTopic } from '@/lib/aiImprove';
 import { asLang, Bi, biText } from '@/lib/lang';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import VisualLink from '@/components/VisualLink';
 
 export const metadata = { title: 'My weak points' };
 
@@ -81,7 +82,7 @@ export default async function WeakPointsPage() {
               <section key={t.id} id={`wp-${t.id}`} className="card wp-topic" data-ra={i}>
                 <div className="card-head">
                   <h2>{biText(t.name, t.name_hi, one)} <span className="wp-count">{t.items.length}</span></h2>
-                  <span className="hint">{t.subject}</span>
+                  <span className="hint">{t.subject} <VisualLink topic={t.name} /></span>
                 </div>
                 <ol className="wp-list">
                   {t.items.map((q) => (

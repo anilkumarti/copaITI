@@ -29,6 +29,8 @@ import ImproveWithAi from '@/components/ImproveWithAi';
 import { buildImprovePrompt } from '@/lib/aiImprove';
 import { levelName } from '@/lib/papers';
 import { buildReviewPrompts, buildShortPrompt, buildWeakTopicsPrompt, type PromptInput } from '@/lib/reviewPrompt';
+import VisualLink from '@/components/VisualLink';
+import { visualFor } from '@/lib/visulator/topics';
 
 export const metadata = { title: 'Test result' };
 
@@ -202,6 +204,9 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           </Link>
         ))}
       </div>
+      {revise.some((t) => visualFor(t.name)) && (
+        <div className="vz-links"><span className="muted">See the parts in real photos:</span>{revise.filter((t) => visualFor(t.name)).map((t) => <VisualLink key={t.id} topic={t.name} label={visualFor(t.name)!.title} />)}</div>
+      )}
     </div>
   );
   const shareEl = Number(attempt.max_score ?? 0) > 0 && (

@@ -230,3 +230,4 @@
 .pf-cols { grid-auto-columns: minmax(0, 84px); justify-content: start; }
 @media (max-width: 640px) { .pf-cols .pf-col-lbl { font-size: 0.68rem; white-space: normal; line-height: 1.15; text-align: center; } .pf-cols { gap: 4px; } }
 @media (max-width: 640px) { .pf-cols .pf-col-lbl { min-height: 2.3em; display: flex; align-items: flex-start; justify-content: center; } }
+.pf-weak-head .vz-link { color: var(--brand-700); margin-right: auto; }

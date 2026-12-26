@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/format';
 import { getReviewStatus } from '@/lib/overview';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import VisualLink from '@/components/VisualLink';
 
 type MistakeSummary = {
   total: number;
@@ -84,7 +85,7 @@ export default async function RevisePage(props: { searchParams: Promise<{ error?
                 <li key={t.id}>
                   <div className="mk-name">
                     <Link href={`/learn/${t.id}`}>{t.name}</Link>
-                    <span className="muted">{t.subject}</span>
+                    <span className="muted">{t.subject} <VisualLink topic={t.name} /></span>
                   </div>
                   <span className="mk-n" aria-label={`${t.n} mistakes`}>{t.n}</span>
                   <span className="mk-bar" aria-hidden="true"><span style={{ width: `${Math.max(6, Math.round((100 * t.n) / ms.topics[0].n))}%` }} /></span>

@@ -17,6 +17,7 @@ import { Columns, Meter, SplitBar } from './charts';
 import TrendChart from './TrendChart';
 import HideableCard from './HideableCard';
 import '../performance.css';
+import VisualLink from '@/components/VisualLink';
 
 export const metadata = { title: 'Subject performance' };
 
@@ -175,6 +176,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                         <li key={w.topic.id} className={w.priority}>
                           <div className="pf-weak-head">
                             <Link href={`/learn/${w.topic.id}`}><b>{biText(w.topic.name_en, w.topic.name_hi, language)}</b></Link>
+                            <VisualLink topic={w.topic.name_en} />
                             <span className={`pf-pri ${w.priority}`}>{PRIORITY[w.priority]}</span>
                           </div>
                           <small>{w.reasons.join(' · ')}</small>
@@ -257,7 +259,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                     <tbody>
                       {[...r.topics].sort((a, b) => order(a.status) - order(b.status) || (a.accuracy ?? 101) - (b.accuracy ?? 101)).map((t) => (
                         <tr key={t.topic.id} className={t.status === 'weak' ? 'weak' : ''}>
-                          <td data-label="" className="pf-name"><Link href={`/learn/${t.topic.id}`}>{biText(t.topic.name_en, t.topic.name_hi, language)}</Link>{t.weight >= 1 && <small className="muted"> · ≈{Math.round(t.weight)} in exam</small>}</td>
+                          <td data-label="" className="pf-name"><Link href={`/learn/${t.topic.id}`}>{biText(t.topic.name_en, t.topic.name_hi, language)}</Link>{t.weight >= 1 && <small className="muted"> · ≈{Math.round(t.weight)} in exam</small>} <VisualLink topic={t.topic.name_en} label="Photos" /></td>
                           <td data-label="Accuracy" className="pf-acc"><Meter value={t.accuracy} tone={STATUS[t.status].tone} /> {t.accuracy === null ? '–' : `${t.accuracy}%`}</td>
                           <td data-label="Done" className="n">{t.unique}</td><td data-label="Right" className="n">{t.correct}</td><td data-label="Wrong" className="n">{t.wrong}</td><td data-label="Tests" className="n">{t.tests}</td>
                           <NotTried b={bankBy.get(t.topic.id)} />
