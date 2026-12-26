@@ -1,26 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { pushStatus, removePush, savePush, testPush, type PushPrefs } from '@/app/profile/pushActions';
-import { VAPID_PUBLIC_KEY } from '@/lib/pushKey';
+import { removePush, testPush, type PushPrefs } from '@/app/profile/pushActions';
+import { detectPush as detect, PUSH_OFF_KEY, savedPush, turnOnPush, type PushState } from '@/lib/pushClient';
 
-type State = 'loading' | 'unsupported' | 'ios-install' | 'blocked' | 'off' | 'on';
-
-const keyBytes = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
-const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => !!a && a.byteLength === b.length && new Uint8Array(a).every((x, i) => x === b[i]);
-
-async function registration() {
-  return (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register('/sw.js'));
-}
-
-function detect(): State {
-  if (typeof window === 'undefined') return 'loading';
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone;
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) return 'ios-install';
-  if (!('serviceWorker' in navigator) || !('PushManager' in window) || typeof Notification === 'undefined') return 'unsupported';
-  if (Notification.permission === 'denied') return 'blocked';
-  return 'off';
-}
+type State = PushState;
 
 // Phone notifications for challenges and the streak. compact: a one-line prompt for the challenge screens.
 export default function PushSettings({ compact = false }: { compact?: boolean }) {
@@ -35,8 +19,7 @@ export default function PushSettings({ compact = false }: { compact?: boolean })
     if (s !== 'off') { setState(s); return; }
     (async () => {
       try {
-        const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
-        const saved = sub && Notification.permission === 'granted' ? await pushStatus(sub.endpoint) : null;
+        const saved = await savedPush();
         if (saved) { setPrefs(saved); setState('on'); } else setState('off');
       } catch { setState('off'); }
     })();
@@ -45,36 +28,15 @@ export default function PushSettings({ compact = false }: { compact?: boolean })
 
   const turnOn = async (next = prefs) => {
     setBusy(true); setMsg('');
-    let step = 'permission';
-    try {
-      if (Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') {
-        setState(Notification.permission === 'denied' ? 'blocked' : 'off');
-        return;
-      }
-      step = 'app worker';
-      await registration();
-      // Subscribe through the active worker: a worker that is still installing cannot subscribe.
-      const reg = await navigator.serviceWorker.ready;
-      step = 'subscribe';
-      const key = keyBytes(VAPID_PUBLIC_KEY);
-      let sub = await reg.pushManager.getSubscription();
-      if (sub && !sameKey(sub.options?.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
-      try {
-        sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-      } catch {
-        // A stale subscription from an older key can block a new one: clear it and try once more.
-        await (await reg.pushManager.getSubscription())?.unsubscribe();
-        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-      }
-      step = 'save';
-      const r = await savePush(sub.toJSON(), next);
-      if (!r.ok) { setMsg(r.error ?? 'Could not turn notifications on.'); return; }
+    const r = await turnOnPush(next);
+    if (r.ok) {
       setPrefs(next); setState('on');
       setMsg(compact ? 'Done. You will be notified on this device.' : 'Notifications are on for this device.');
-    } catch (e) {
-      const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : String(e).slice(0, 160);
-      setMsg(`This browser could not turn notifications on (step: ${step}; ${detail}). Try Chrome, or install the app first.`);
-    } finally { setBusy(false); }
+    } else {
+      if (r.state) setState(r.state);
+      if (r.error) setMsg(r.error);
+    }
+    setBusy(false);
   };
 
   const turnOff = async () => {
@@ -82,6 +44,7 @@ export default function PushSettings({ compact = false }: { compact?: boolean })
     try {
       const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
       if (sub) { await removePush(sub.endpoint); await sub.unsubscribe(); }
+      try { window.localStorage.setItem(PUSH_OFF_KEY, '1'); } catch { /* ignore */ }
       setState('off'); setMsg('Notifications are off for this device.');
     } catch { setMsg('Could not turn them off. Try again.'); } finally { setBusy(false); }
   };

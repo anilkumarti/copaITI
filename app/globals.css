@@ -2143,3 +2143,19 @@ tbody tr:hover td { background: #f8fafc; }
 .qs-ai.compact .qs-ai-btn { width: auto; min-height: 40px; padding: 8px 14px; font-size: 0.92rem; border-radius: 12px; }
 .qs-ai.compact .qs-ai-note { max-width: 420px; }
 @media (max-width: 560px) { .qs-ai.compact { margin: 6px 0 0; width: 100%; justify-items: stretch; } .qs-ai.compact .qs-ai-btn { width: 100%; } }
+
+/* One-time ask to turn on phone notifications */
+.push-ask { display: grid; gap: 10px; text-align: center; }
+.push-ask-bell { font-size: 2.2rem; line-height: 1; }
+.push-ask p { margin: 0; }
+.push-ask ol { text-align: left; margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.push-ask-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+.push-ask-actions .btn { min-width: 120px; }
+
+/* Home: today's plan beyond revision and the daily challenge, folded */
+.todo-more { border-top: 1px solid var(--border); margin-top: 0; }
+.todo-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 10px; font-weight: 650; color: var(--brand-600); }
+.todo-more > summary::-webkit-details-marker { display: none; }
+.todo-more > summary span { flex: 1; }
+.todo-more > summary small { color: var(--muted); font-weight: 500; }
+.todo-more > .todo { margin-top: 0; }

@@ -57,6 +57,16 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
   const fc = forecast(rows, TOPIC_MARKS, fullMocks);
   const answered = rows.reduce((a, t) => a + t.n, 0);
 
+  // Today's plan beyond revision and the daily challenge, shown folded on the home page.
+  const more: { key: string; done: boolean; title: string; sub: string; href: string }[] = [
+    ...(plan?.today ?? []).flatMap((p) => {
+      const t = byId.get(p.id);
+      return t ? [{ key: p.id, done: p.done, title: biText(t.name_en, t.name_hi, language), sub: `${weightText(t.subject_slug, t.topic_slug)} · notes, cards and a quiz`, href: `/learn/${t.topic_id}` }] : [];
+    }),
+    ...(plan?.stage === 'last-week' ? LAST_WEEK_PLAN.filter((d) => d.day === plan.daysLeft).map((d) => ({ key: `lw-${d.day}`, done: false, title: d.what, sub: 'Last 7 days: no new topics', href: d.href })) : []),
+    ...(plan && plan.mock !== 'done' && plan.stage !== 'last-week' ? [{ key: 'mock', done: false, title: 'Full mock this week', sub: '2 hours. Any day before Sunday ends', href: '/practice#mock' }] : []),
+  ];
+
   return (
     <div className="dash">
       <div className="page-head">
@@ -85,14 +95,9 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
             <Link href="/leaderboard">{rank ? 'Leaderboard' : 'See how you compare with other students'}</Link>
           </p>
         )}
+        {/* Always in view: revision and the daily challenge. The rest of today's plan folds away. */}
         <ul className="todo">
           <Todo done={revisionDone(home.review) && home.review.done_today > 0} title="Revise" sub={home.review.due_questions + home.review.due_cards > 0 ? `${home.review.due_questions + home.review.due_cards} due` : home.review.done_today > 0 ? 'Done for today' : 'Nothing due yet'} href="/revise" />
-          {plan?.today.map((p) => {
-            const t = byId.get(p.id);
-            return t && <Todo key={p.id} done={p.done} title={biText(t.name_en, t.name_hi, language)} sub={`${weightText(t.subject_slug, t.topic_slug)} · notes, cards and a quiz`} href={`/learn/${t.topic_id}`} />;
-          })}
-          {plan?.stage === 'last-week' && LAST_WEEK_PLAN.filter((d) => d.day === plan.daysLeft).map((d) => <Todo key={d.day} done={false} title={d.what} sub="Last 7 days: no new topics" href={d.href} />)}
-          {plan && plan.mock !== 'done' && plan.stage !== 'last-week' && <Todo done={false} title="Full mock this week" sub="2 hours. Any day before Sunday ends" href="/practice#mock" />}
           {daily && (
             <li className={daily.status === 'submitted' ? 'done' : ''}>
               <i aria-hidden="true">{daily.status === 'submitted' ? '✓' : ''}</i>
@@ -102,8 +107,19 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
               </form>
             </li>
           )}
-          {daily?.status === 'submitted' && <VIChallengeTodo day={home.today} size={VI_CHALLENGE_SIZE} />}
         </ul>
+        {more.length > 0 && (
+          <details className="todo-more">
+            <summary>
+              <span>More for today</span>
+              <small>{more.filter((m) => m.done).length} of {more.length} done</small>
+            </summary>
+            <ul className="todo">
+              {more.map((m) => <Todo key={m.key} done={m.done} title={m.title} sub={m.sub} href={m.href} />)}
+              {daily?.status === 'submitted' && <VIChallengeTodo day={home.today} size={VI_CHALLENGE_SIZE} />}
+            </ul>
+          </details>
+        )}
       </div>
 
       {!user.guest && <SyllabusCard topics={home.topics} language={language} />}

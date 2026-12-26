@@ -7,6 +7,7 @@ import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
 import DailyPopup from '@/components/DailyPopup';
 import QuickSet from '@/components/QuickSet';
+import PushPrompt from '@/components/PushPrompt';
 import ChallengeBanner, { type BannerChallenge } from '@/components/ChallengeBanner';
 import FocusPrompt, { type PromptSubject } from '@/components/FocusPrompt';
 import { istDay } from '@/lib/focus';
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* With quick sets on, the set opens with the app instead of the one-question popup. */}
         {user && !quickSets && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
         {user && <QuickSet key={`qs-${user.id}`} userId={user.id} language={asLang(profile?.language)} auto={quickSets && !prompt} every={profile?.quick_set_every ?? 'visit'} />}
+        {account && !account.guest && <PushPrompt key={`push-${account.id}`} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>
