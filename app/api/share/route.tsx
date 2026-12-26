@@ -30,7 +30,7 @@ export async function GET(req: Request) {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', padding: 70 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-              <div style={{ width: 84, height: 84, borderRadius: 22, background: '#fff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 42, fontWeight: 800 }}>CI</div>
+              <svg width="84" height="84" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1E3A8A" /><path d="M41 21.5A14 14 0 1 0 41 42.5" fill="none" stroke="#fff" strokeWidth="6.5" strokeLinecap="round" /><rect x="38" y="29" width="13" height="6" rx="3" fill="#38BDF8" /></svg>
               <div style={{ display: 'flex', fontSize: 42, fontWeight: 700 }}>COPA ITI Prep</div>
             </div>
             <div style={{ display: 'flex', padding: '12px 28px', borderRadius: 999, background: 'rgba(255,255,255,0.2)', fontSize: 32, fontWeight: 700 }}>{title}</div>

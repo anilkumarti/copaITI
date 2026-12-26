@@ -3,6 +3,7 @@ import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 import { signUp } from '../actions';
+import BrandMark from '@/components/BrandMark';
 
 export default async function SignupPage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
@@ -14,7 +15,7 @@ export default async function SignupPage(props: { searchParams: Promise<{ error?
   return (
     <div className="auth-wrap" style={{ marginTop: -28 }}>
       <div className="auth-card">
-        <span className="brand-mark">CI</span>
+        <BrandMark />
         <h1>Create your account</h1>
         <p className="lead">Save your results, streak and progress under your email.</p>
 

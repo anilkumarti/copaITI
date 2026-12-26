@@ -3,6 +3,7 @@ import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { createClient } from '@/lib/supabase/server';
 import { resetPassword } from '../actions';
+import BrandMark from '@/components/BrandMark';
 
 // Reached from the emailed link, which opens a short recovery session first.
 export default async function ResetPasswordPage(props: { searchParams: Promise<{ error?: string }> }) {
@@ -15,7 +16,7 @@ export default async function ResetPasswordPage(props: { searchParams: Promise<{
   return (
     <div className="auth-wrap" style={{ marginTop: -28 }}>
       <div className="auth-card">
-        <span className="brand-mark">CI</span>
+        <BrandMark />
         <h1>Choose a new password</h1>
         <form action={resetPassword}>
           <label className="field">

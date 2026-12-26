@@ -5,6 +5,7 @@ import { serverKeyFingerprint } from '@/lib/serverKey';
 import { getProfile, getSessionUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import { signOutAdmin } from '../actions';
+import BrandMark from '@/components/BrandMark';
 
 export const metadata = { title: { default: 'Admin', template: '%s · COPA ITI Admin' } };
 
@@ -16,7 +17,7 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
     return (
       <div className="auth-wrap" style={{ marginTop: -28 }}>
         <div className="auth-card">
-          <span className="brand-mark">CI</span>
+          <BrandMark />
           <h1>No admin access</h1>
           <p className="lead">
             {user?.guest ? 'Guest sessions cannot open the admin area.' : 'This account is not an admin.'} Ask the site owner to

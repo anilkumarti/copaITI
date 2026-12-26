@@ -6,6 +6,7 @@ import { BottomNav, Nav } from './Nav';
 import StreakBadge from './StreakBadge';
 import { QuickSetButton } from './QuickSet';
 import BackButton from './BackButton';
+import BrandMark from '@/components/BrandMark';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
@@ -29,7 +30,7 @@ export default function SiteHeader({
         <div className="topbar-inner">
           {!onLogin && pathname !== '/admin' && <BackButton pathname={pathname} admin />}
           <Link href={onLogin ? '/admin/login' : '/admin'} className="brand">
-            <span className="brand-mark">CI</span>
+            <BrandMark />
             <span className="brand-text">COPA ITI Admin</span>
           </Link>
           {!onLogin && (
@@ -65,7 +66,7 @@ export default function SiteHeader({
     return (
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand"><span className="brand-mark">CI</span><span className="brand-text" translate="no">COPA ITI Prep</span></Link>
+          <Link href="/" className="brand"><BrandMark /><span className="brand-text" translate="no">COPA ITI Prep</span></Link>
           <div className="topbar-right"><Link href="/login" className="signout">Sign in</Link><Link href="/signup" className="signup-btn">Sign up</Link></div>
         </div>
       </header>
@@ -77,7 +78,7 @@ export default function SiteHeader({
         <div className="topbar-inner">
           {!onLogin && !ROOTS.includes(pathname) && <BackButton pathname={pathname} />}
           <Link href={account ? '/dashboard' : '/'} className="brand">
-            <span className="brand-mark">CI</span>
+            <BrandMark />
             <span className="brand-text" translate="no">COPA ITI Prep</span>
           </Link>
           {!onLogin && (

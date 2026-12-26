@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import SubmitButton from '@/components/SubmitButton';
 import { forgotPassword } from '../actions';
+import BrandMark from '@/components/BrandMark';
 
 export default async function ForgotPasswordPage(props: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const searchParams = await props.searchParams;
   return (
     <div className="auth-wrap" style={{ marginTop: -28 }}>
       <div className="auth-card">
-        <span className="brand-mark">CI</span>
+        <BrandMark />
         <h1>Reset your password</h1>
         <p className="lead">Enter your email and we will send you a link to choose a new password.</p>
         {searchParams.ok ? (

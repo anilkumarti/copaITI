@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/lazy';
+import BrandMark from '@/components/BrandMark';
 
 const SHOW_VISITORS_FROM = 100; // a small number looks worse than none
 
@@ -48,7 +49,7 @@ export default function SiteFooter({ signedIn = false, hasNav = false, userId = 
     <footer className={`site-footer${hasNav ? ' with-nav' : ''}`}>
       <div className="foot-grid">
         <div className="foot-brand">
-          <div className="foot-logo"><span className="brand-mark">CI</span> COPA ITI Prep</div>
+          <div className="foot-logo"><BrandMark /> COPA ITI Prep</div>
           <p>Free practice papers, full mocks, notes and daily revision for the MP ITI Training Officer (COPA) recruitment exam.</p>
         </div>
         <nav className="foot-col" aria-label="Footer">

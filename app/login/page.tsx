@@ -3,6 +3,7 @@ import PasswordInput from '@/components/PasswordInput';
 import SubmitButton from '@/components/SubmitButton';
 import { getSessionUser } from '@/lib/session';
 import { signInAsGuest, signInWithPassword } from '../actions';
+import BrandMark from '@/components/BrandMark';
 
 export const metadata = { title: 'Sign in' };
 
@@ -14,7 +15,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
     <div className="auth-wrap auth-split-wrap" style={{ marginTop: -28 }}>
       <div className="auth-split">
         <aside className="auth-hero">
-          <span className="brand-mark">CI</span>
+          <BrandMark />
           <h2>Prepare for the MP ITI Training Officer (COPA) exam</h2>
           <ul className="auth-points">
             <li><b>Full mocks</b> like the real exam: 100 questions in 2 hours</li>
