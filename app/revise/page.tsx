@@ -6,6 +6,15 @@ import { dueCards } from '@/lib/cards';
 import { formatDate } from '@/lib/format';
 import { getReviewStatus } from '@/lib/overview';
 import { requireUser } from '@/lib/session';
+import { createClient } from '@/lib/supabase/server';
+
+type MistakeSummary = {
+  total: number;
+  fixed_week: number;
+  wrong_week: number;
+  topic_count: number;
+  topics: { id: string; name: string; name_hi: string | null; subject: string; n: number }[];
+};
 
 export const metadata = { title: 'Revise' };
 
@@ -24,7 +33,8 @@ const TOOLS = [
 export default async function RevisePage(props: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await props.searchParams;
   await requireUser();
-  const [s, cards] = await Promise.all([getReviewStatus(), dueCards()]);
+  const [s, cards, { data: m }] = await Promise.all([getReviewStatus(), dueCards(), createClient().rpc('mistake_summary')]);
+  const ms = m as MistakeSummary | null;
   const questions = Math.min(s?.due_questions ?? 0, 10);
   const minutes = Math.max(2, Math.round(cards.length * 0.2 + questions * 0.7));
   const parts = [cards.length > 0 && `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`, questions > 0 && `${questions} ${questions === 1 ? 'question' : 'questions'}`].filter(Boolean).join(' and ');
@@ -53,9 +63,44 @@ export default async function RevisePage(props: { searchParams: Promise<{ error?
       </div>
 
       {s && s.mistakes > 0 && (
-        <div className="card row-card">
-          <div><h2>{s.mistakes} {s.mistakes === 1 ? 'mistake' : 'mistakes'} to fix</h2><p className="muted">A question leaves this list after you get it right on two different days.</p></div>
-          <form action={startMistakesAttempt}><SubmitButton className="btn secondary" pendingText="Starting…">Retry {Math.min(20, s.mistakes)}</SubmitButton></form>
+        <div className="card mistakes-card">
+          <div className="mk-head">
+            <div>
+              <h2>{s.mistakes} {s.mistakes === 1 ? 'mistake' : 'mistakes'} to fix</h2>
+              <p className="muted">A question leaves this list after you get it right on two different days. Fix one topic at a time.</p>
+            </div>
+            {ms && (ms.fixed_week > 0 || ms.wrong_week > 0) && (
+              <div className="mk-week" aria-label="This week">
+                <span className="mk-eyebrow">This week</span>
+                <span className="mk-fixed"><b>{ms.fixed_week}</b> fixed</span>
+                <span className="mk-new"><b>{ms.wrong_week}</b> got wrong</span>
+                <span className="mk-verdict">{ms.fixed_week > ms.wrong_week ? 'The list is shrinking.' : ms.fixed_week === ms.wrong_week ? 'Holding steady.' : 'Fix a topic below to turn this round.'}</span>
+              </div>
+            )}
+          </div>
+          {ms && ms.topics.length > 0 && (
+            <ul className="mk-topics">
+              {ms.topics.map((t) => (
+                <li key={t.id}>
+                  <div className="mk-name">
+                    <Link href={`/learn/${t.id}`}>{t.name}</Link>
+                    <span className="muted">{t.subject}</span>
+                  </div>
+                  <span className="mk-n" aria-label={`${t.n} mistakes`}>{t.n}</span>
+                  <span className="mk-bar" aria-hidden="true"><span style={{ width: `${Math.max(6, Math.round((100 * t.n) / ms.topics[0].n))}%` }} /></span>
+                  <form action={startMistakesAttempt}>
+                    <input type="hidden" name="topic" value={t.id} />
+                    <SubmitButton className="btn secondary small" pendingText="Starting…">Fix {Math.min(20, t.n)}</SubmitButton>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mk-foot">
+            <form action={startMistakesAttempt}><SubmitButton className="btn secondary" pendingText="Starting…">Mixed: retry {Math.min(20, s.mistakes)}</SubmitButton></form>
+            <Link href="/revise/weak-points" className="btn">My weak-points sheet</Link>
+            {ms && ms.topic_count > ms.topics.length && <span className="muted">and {ms.topic_count - ms.topics.length} more {ms.topic_count - ms.topics.length === 1 ? 'topic' : 'topics'} on the sheet</span>}
+          </div>
         </div>
       )}
 

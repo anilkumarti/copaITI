@@ -2059,3 +2059,54 @@ tbody tr:hover td { background: #f8fafc; }
   .review-fold > summary { flex-wrap: wrap; }
   .rf-open { flex: 1 1 100%; text-align: center; }
 }
+
+/* ---- Revise: mistakes by topic */
+.mistakes-card { display: grid; gap: 14px; }
+.mk-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.mk-head h2 { margin: 0 0 4px; }
+.mk-head p { margin: 0; }
+.mk-week { display: grid; grid-template-columns: auto auto; gap: 2px 14px; align-content: start; padding: 10px 14px; border-radius: 14px; background: #f5f9ff; border: 1px solid #dbe7fb; min-width: 220px; }
+.mk-eyebrow { grid-column: 1 / -1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.mk-fixed b { color: #1f7a4a; font-size: 1.3rem; }
+.mk-new b { color: #b42318; font-size: 1.3rem; }
+.mk-verdict { grid-column: 1 / -1; font-size: 0.85rem; color: var(--muted); }
+.mk-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mk-topics li { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(60px, 160px) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.mk-name { display: grid; min-width: 0; }
+.mk-name a { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-name .muted { font-size: 0.8rem; }
+.mk-n { font-weight: 800; font-size: 1.15rem; color: #b42318; text-align: right; font-variant-numeric: tabular-nums; }
+.mk-bar { height: 8px; border-radius: 999px; background: #f6e7e4; overflow: hidden; }
+.mk-bar > span { display: block; height: 100%; border-radius: 999px; background: #e8a49b; }
+.mk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn.small { padding: 6px 12px; min-height: 34px; font-size: 0.88rem; }
+@media (max-width: 640px) {
+  .mk-topics li { grid-template-columns: minmax(0, 1fr) auto; }
+  .mk-bar { grid-column: 1 / -1; grid-row: 2; }
+  .mk-n { display: none; }
+  .mk-week { width: 100%; }
+  .mk-foot .btn { flex: 1 1 100%; }
+}
+
+/* ---- My weak points sheet */
+.wp-jump { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 14px; padding-bottom: 4px; }
+.wp-jump a { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.wp-jump a span { color: #b42318; margin-left: 4px; }
+.wp-count { font-size: 0.85rem; color: #b42318; background: #fdecea; border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: middle; }
+.wp-list { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+.wp-list li { padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+.wp-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.wp-q { margin: 0 0 6px; color: var(--text); font-weight: 600; }
+.wp-a { margin: 0 0 4px; color: #1f7a4a; }
+.wp-why { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.wp-times { margin: 4px 0 0; font-size: 0.78rem; font-weight: 700; color: #b45309; }
+.wp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.wp-topic { scroll-margin-top: 90px; }
+
+@media print {
+  .topbar, .bottom-nav, footer, .no-print, .sticky-retry, .ra-bar, nextjs-portal { display: none !important; }
+  body { background: #fff !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; background: #fff !important; break-inside: auto; }
+  .wp-list li { break-inside: avoid; }
+  .wp-topic { break-before: auto; }
+}
