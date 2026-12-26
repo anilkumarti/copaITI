@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Modal from '@/components/Modal';
 import Icon from '@/components/Icon';
 import { approvedHindi, Bi, biText, type Lang } from '@/lib/lang';
 import { browserClient } from '@/lib/supabase/lazy';
 import { dueToOpen, nextOpen, PACE_SECONDS, setSummary, whyPicked, type Every } from '@/lib/quickSet';
 import { hasDevanagari, prepareForSpeech, splitChunks, voiceScore } from '@/lib/speech';
+import { buildImprovePrompt, chatGptUrl } from '@/lib/aiImprove';
 
 type Question = {
   pos: number;
@@ -367,6 +368,7 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
             <p className="muted">
               {missed === 0 ? 'Every one right. The next set brings new questions from your topics.' : 'Tap a topic to read its note. Missed questions also come back in revision until you get them right.'}
             </p>
+            <ImproveWithAi set={set} lang={lang} fixed={summary.fixed} />
             <Link href={`/result/${set.attempt}`} onClick={close}>See all answers</Link>
           </div>
         ) : q ? (
@@ -413,6 +415,64 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
       </div>
     </Modal>
   );
+}
+
+// "Improve with AI": opens ChatGPT with a prompt built from this set's own questions and answers.
+// A prompt too long for a link is copied in full instead, and ChatGPT opens empty for pasting.
+function ImproveWithAi({ set, lang, fixed }: { set: QuickSetData; lang: Lang; fixed: number }) {
+  const [note, setNote] = useState<'copied' | 'manual' | null>(null);
+  const prompt = useMemoPrompt(set, lang, fixed);
+  const url = chatGptUrl(prompt);
+  const copyAndOpen = async () => {
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setNote('copied');
+    } catch {
+      setNote('manual');
+    }
+  };
+  return (
+    <div className="qs-ai">
+      {url ? (
+        <a className="qs-ai-btn" href={url} target="_blank" rel="noopener noreferrer">
+          <Icon name="sparkle" size={18} /> Improve with AI
+        </a>
+      ) : (
+        <button type="button" className="qs-ai-btn" onClick={copyAndOpen}>
+          <Icon name="sparkle" size={18} /> Improve with AI
+        </button>
+      )}
+      <p className="qs-ai-sub">Opens ChatGPT with the questions you missed in this set, your answers and the right ones, ready to explain.</p>
+      {note === 'copied' && <p className="qs-ai-note" role="status">Your full prompt is copied. In ChatGPT, paste it into the message box (Ctrl+V or Cmd+V, or long-press and Paste on a phone) and send.</p>}
+      {note === 'manual' && (
+        <div className="qs-ai-note" role="status">
+          <p>Copy this prompt and paste it into ChatGPT:</p>
+          <textarea readOnly value={prompt} rows={6} onFocus={(e) => e.currentTarget.select()} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function useMemoPrompt(set: QuickSetData, lang: Lang, fixed: number) {
+  return useMemo(() => buildImprovePrompt({
+    title: set.topic_name ? `Quick set on ${set.topic_name}` : 'Quick set from my current topics',
+    fixedOldMistakes: fixed,
+    questions: set.questions.map((q) => {
+      const hi = lang !== 'en' ? approvedHindi(q) : null;
+      return {
+        topic: q.topic_en,
+        stem: q.stem_en,
+        stemHi: hi?.stem ?? null,
+        options: q.options.map((o) => ({ key: o.key, text: o.en, textHi: hi?.options[o.key] ?? null })),
+        picked: q.picked,
+        correct: q.correct_key ?? '',
+        explanation: q.explanation_en,
+        wrongBefore: q.mistake,
+      };
+    }),
+  }), [set, lang, fixed]);
 }
 
 // The header button, for every signed-in student, with the number of old mistakes waiting.
