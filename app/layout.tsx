@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {prompt && <FocusPrompt subjects={prompt.subjects} current={prompt.current} />}
         {/* With quick sets on, the set opens with the app instead of the one-question popup. */}
         {user && !quickSets && <DailyPopup key={user.id} userId={user.id} language={asLang(profile?.language)} wait={!!prompt} />}
-        {user && <QuickSet key={`qs-${user.id}`} userId={user.id} language={asLang(profile?.language)} auto={quickSets && !prompt} />}
+        {user && <QuickSet key={`qs-${user.id}`} userId={user.id} language={asLang(profile?.language)} auto={quickSets && !prompt} every={profile?.quick_set_every ?? 'visit'} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>

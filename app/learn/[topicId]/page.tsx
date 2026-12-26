@@ -2,6 +2,7 @@ import Link from 'next/link';
 import SeeIt from '@/components/SeeIt';
 import { notFound } from 'next/navigation';
 import { startMistakesAttempt, startPastQuestions, startTopicQuiz } from '@/app/actions';
+import { TopicQuickSetButton } from '@/components/QuickSet';
 import CopyPrompt from '@/components/CopyPrompt';
 import LangSwitch from '@/components/LangSwitch';
 import ReadAloud from '@/components/ReadAloud';
@@ -77,6 +78,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
         </div>
         <div className="topic-actions">
           {t.available > 0 && <form action={startTopicQuiz}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn" pendingText="Starting…">Quiz: {Math.min(10, t.available)} questions</SubmitButton></form>}
+          {t.available > 0 && <TopicQuickSetButton topicId={topicId} />}
           {t.cards > 0 && <Link href={`/flashcards/${topicId}`} className="btn secondary">{t.cards} flashcards</Link>}
           {past > 0 && <form action={startPastQuestions}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn secondary" pendingText="Starting…">Past-paper questions ({past})</SubmitButton></form>}
           {mistakes > 0 && <form action={startMistakesAttempt}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn secondary" pendingText="Starting…">Fix {mistakes} {mistakes === 1 ? 'mistake' : 'mistakes'}</SubmitButton></form>}

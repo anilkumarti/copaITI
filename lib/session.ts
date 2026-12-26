@@ -30,6 +30,8 @@ export type Profile = {
   focus_asked_on: string | null;
   quick_sets?: boolean;
   quick_set_size?: number;
+  quick_set_every?: 'visit' | '3h' | 'day';
+  quick_set_remind?: boolean;
 };
 
 // The student's own settings row, also read once per page.
@@ -38,7 +40,7 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
   if (!user) return null;
   const { data } = await createClient()
     .from('profiles')
-    .select('display_name, role, language, target_date, daily_goal, plan_minutes, plan_started_on, focus_subjects, focus_mode, focus_asked_on, quick_sets, quick_set_size')
+    .select('display_name, role, language, target_date, daily_goal, plan_minutes, plan_started_on, focus_subjects, focus_mode, focus_asked_on, quick_sets, quick_set_size, quick_set_every, quick_set_remind')
     .eq('id', user.id)
     .maybeSingle();
   return (data as Profile | null) ?? null;

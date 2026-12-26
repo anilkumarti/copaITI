@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { createDb } from './db.mjs';
-import { nextOpen } from '../lib/quickSet.ts';
+import { createHash } from 'node:crypto';
+import { dueToOpen, nextOpen, setSummary, whyPicked } from '../lib/quickSet.ts';
 
 let t, student, fresh, net, word;
 
@@ -88,6 +89,72 @@ test('mistakes fill at most two thirds of a set', async () => {
   assert.ok(mistakes <= 7 && mistakes >= 6, `${mistakes} mistakes in a set of 10`);
 });
 
+const KEY = 'quick-set-test-key';
+const json = async (u, sql, args) => Object.values((await t.as(u, sql, args))[0])[0];
+
+test('a set on one topic uses only that topic, and offers the topics being studied as chips', async () => {
+  const s = await json(student, `select quick_set(true, $1)`, [word.topic]);
+  assert.equal(s.topic, word.topic);
+  for (const q of s.questions) assert.equal(q.topic_id, word.topic);
+  const ids = s.topics.map((c) => c.id);
+  assert.ok(ids.includes(net.topic) && ids.includes(word.topic), 'both studied topics are chips');
+  assert.ok(s.topics.every((c) => typeof c.mistakes === 'number'));
+  const back = await json(student, `select quick_set(false)`);
+  assert.equal(back.attempt, s.attempt, 'the topic set continues when reopened from the header');
+  const [{ topic_id }] = await t.owner(`select topic_id from attempts where id = $1`, [s.attempt]);
+  assert.equal(topic_id, word.topic);
+});
+
+test('each question says why it was picked', async () => {
+  const s = await json(student, `select quick_set(true)`);
+  assert.ok(s.questions.some((q) => q.mistake), 'old mistakes');
+  assert.ok(s.questions.every((q) => typeof q.seen === 'boolean'));
+  assert.ok(s.questions.some((q) => q.topic_pct !== null), 'topic accuracy where known');
+});
+
+test('time ran out saves a question as not answered; the missed ones can be tried again', async () => {
+  const s = await json(student, `select quick_set(true)`);
+  const timedOut = await answer(student, s, s.questions[0], '');
+  assert.equal(timedOut.picked, null);
+  assert.equal(timedOut.correct_key, 'B');
+  await answer(student, s, s.questions[1], 'A');
+  for (const q of s.questions.slice(2)) await answer(student, s, q, 'B');
+  const [{ unattempted, incorrect }] = await t.owner(`select unattempted, incorrect from attempts where id = $1`, [s.attempt]);
+  assert.deepEqual([unattempted, incorrect], [1, 1]);
+  const r = await json(student, `select quick_retry($1)`, [s.attempt]);
+  assert.deepEqual(r.questions.map((q) => q.vid).sort(), [s.questions[0].vid, s.questions[1].vid].sort());
+  assert.ok(r.questions.every((q) => q.correct_key === null));
+  for (const q of r.questions) await answer(student, r, q, 'B');
+  await assert.rejects(json(student, `select quick_retry($1)`, [r.attempt]), /Nothing to try again/);
+  await assert.rejects(json(fresh, `select quick_retry($1)`, [s.attempt]), /Finish the set first/, 'only your own sets');
+});
+
+test('the header count is the old mistakes still open', async () => {
+  const n = await json(student, `select quick_badge()`);
+  const [{ c }] = await t.owner(`select count(*)::int as c from review_items where user_id = $1 and reason = 'wrong' and step < 2 and due_on is not null`, [student.id]);
+  assert.equal(n, c);
+  assert.ok(n > 0);
+  assert.equal(await json(fresh, `select quick_badge()`), 0);
+});
+
+test('how often and the reminder are the student\'s own settings; one evening reminder at most', async () => {
+  await assert.rejects(t.as(student, `update profiles set quick_set_every = 'hourly' where id = $1`, [student.id]), /quick_set_every/);
+  await t.as(student, `update profiles set quick_set_every = 'day', quick_set_remind = true where id = $1`, [student.id]);
+  await t.owner(`insert into app_config (key, value) values ('server_key', $1) on conflict (key) do update set value = excluded.value`,
+    [createHash('sha256').update(KEY).digest('hex')]);
+  await t.as(student, `select push_save($1, $2, $3, false, false)`, ['https://push.example.test/student', 'B'.repeat(87), 'a'.repeat(22)]);
+  await assert.rejects(t.as(student, `select push_queue_quicksets('nope')`), /not allowed/);
+  // A set was already started today, so nothing is sent.
+  assert.equal(await json(student, `select push_queue_quicksets($1)`, [KEY]), 0);
+  await t.owner(`update attempts set started_at = started_at - interval '2 days' where user_id = $1 and purpose = 'quickset'`, [student.id]);
+  assert.equal(await json(student, `select push_queue_quicksets($1)`, [KEY]), 1);
+  assert.equal(await json(student, `select push_queue_quicksets($1)`, [KEY]), 0, 'not twice a day');
+  const sent = await json(student, `select push_take($1)`, [KEY]);
+  assert.equal(sent.length, 1, 'sent even with streak and challenge messages switched off');
+  assert.match(sent[0].body, /questions/);
+  assert.equal(sent[0].url, '/dashboard?quickset=1');
+});
+
 test('someone who has not studied yet gets a clear message, and only signed-in students can use it', async () => {
   await assert.rejects(set(fresh), /Practise a topic first/);
   await t.owner(`select set_config('request.jwt.claims', '', false)`);
@@ -100,4 +167,24 @@ test('the next question to answer', () => {
   assert.equal(nextOpen([k('B'), k(null), k(null)], 1), 2);
   assert.equal(nextOpen([k(null), k('B'), k('B')], 2), 0, 'goes round to the start');
   assert.equal(nextOpen([k('B'), k('B')], 0), -1);
+});
+
+test('when the set opens by itself', () => {
+  const now = new Date(2026, 11, 25, 20, 0).getTime();
+  assert.equal(dueToOpen('visit', null, now), true);
+  assert.equal(dueToOpen('visit', '1', now), false, 'once per visit (older value from the first version)');
+  assert.equal(dueToOpen('3h', String(now - 2 * 3600e3), now), false);
+  assert.equal(dueToOpen('3h', String(now - 3 * 3600e3), now), true);
+  assert.equal(dueToOpen('day', String(new Date(2026, 11, 25, 7, 0).getTime()), now), false);
+  assert.equal(dueToOpen('day', String(new Date(2026, 11, 24, 23, 0).getTime()), now), true);
+});
+
+test('why a question was picked, and the end-of-set summary', () => {
+  assert.equal(whyPicked({ mistake: true, seen: true, topic_pct: 40 }).label, 'Old mistake');
+  assert.equal(whyPicked({ mistake: false, seen: false, topic_pct: 54 }).label, 'New · 54%');
+  assert.equal(whyPicked({ mistake: false, seen: true, topic_pct: null }).kind, 'seen');
+  const q = (topic, picked, mistake = false) => ({ topic_id: topic, topic_en: topic, topic_hi: null, picked, correct_key: 'B', mistake });
+  const s = setSummary([q('ram', 'B', true), q('ram', 'A', true), q('rom', 'B'), q('rom', null), q('rom', 'A'), q('cpu', 'B')]);
+  assert.deepEqual([s.total, s.right, s.fixed], [6, 3, 1]);
+  assert.deepEqual(s.topics.map((x) => [x.id, x.right, x.total]), [['rom', 1, 3], ['ram', 1, 2], ['cpu', 1, 1]], 'weakest first');
 });

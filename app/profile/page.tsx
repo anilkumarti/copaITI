@@ -123,6 +123,19 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
               {[5, 10, 15, 20, 25, 30].map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
+          <label className="field">
+            How often it opens by itself
+            <select name="every" defaultValue={focus?.quick_set_every ?? 'visit'}>
+              <option value="visit">Each time I open the app</option>
+              <option value="3h">At most every 3 hours</option>
+              <option value="day">Once a day</option>
+            </select>
+          </label>
+          <label style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <input type="checkbox" name="remind" defaultChecked={!!focus?.quick_set_remind} />
+            Send an evening reminder to my phone when I have not done a set that day
+          </label>
+          {!isGuest && <p className="muted" style={{ margin: '-6px 0 0', fontSize: '0.85rem' }}>The reminder needs phone notifications, which you can turn on in the next card.</p>}
           <div><SubmitButton pendingText="Saving…">Save quick sets</SubmitButton></div>
         </form>
       </div>
