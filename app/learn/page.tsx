@@ -10,6 +10,8 @@ import { asLang, biText } from '@/lib/lang';
 import { bySubject, getTopics, progressText, progressTone, pctOf, FEW } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
 import { subjectStyle } from '@/lib/subjectStyle';
+import DriveAudio from '@/components/DriveAudio';
+import { lessonsAt, lessonsForTopic } from '@/lib/audioLessons';
 
 export const metadata = { title: 'Learn' };
 
@@ -43,7 +45,7 @@ export default async function LearnPage() {
         <span className="pod-promo-icon" aria-hidden="true">🎧</span>
         <span className="pod-promo-text">
           <b>Podcasts</b>
-          <span className="muted">Listen to the notes on the bus or while you rest. Each episode keeps your place.</span>
+          <span className="muted">Audio lessons you can listen to on the bus or while you rest. Networking has 7 parts.</span>
         </span>
         <span className="pod-promo-go" aria-hidden="true">Open →</span>
       </Link>
@@ -64,13 +66,18 @@ export default async function LearnPage() {
               <span className="subj-stats"><WeightBadge w={weightOf(g.slug)} /> {g.topics.length} {g.topics.length === 1 ? 'topic' : 'topics'}</span>
             </summary>
             <div className="topic-list">
+              {lessonsAt(g.slug, 'start').map((l) => <DriveAudio key={l.id} lesson={l} compact />)}
               {g.topics.map((t) => (
-                <Link key={t.topic_id} href={`/learn/${t.topic_id}`} className="topic-row topic-link-row">
+                <div key={t.topic_id} className="topic-with-audio">
+                <Link href={`/learn/${t.topic_id}`} className="topic-row topic-link-row">
                   <span className="topic-name">{biText(t.name_en, t.name_hi, language)}</span>
                   <span className="muted topic-stats">{!isOptional(g.slug) && <WeightBadge w={weightOf(g.slug, t.topic_slug)} />} {progressText(t)}</span>
                   {t.attempted >= FEW && <span className={`bar ${progressTone(t)}`} aria-hidden="true"><span style={{ width: `${pctOf(t.correct, t.attempted)}%` }} /></span>}
                 </Link>
+                {lessonsForTopic(g.slug, t.topic_slug).map((l) => <DriveAudio key={l.id} lesson={l} compact />)}
+                </div>
               ))}
+              {lessonsAt(g.slug, 'end').map((l) => <DriveAudio key={l.id} lesson={l} compact />)}
             </div>
           </details>
         ))}

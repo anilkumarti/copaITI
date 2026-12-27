@@ -10,7 +10,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `media-src 'self' blob: ${supabase}`.trim(), // podcast audio streams from Supabase Storage
+  "frame-src https://drive.google.com", // audio lessons play in Drive's own player
   `connect-src 'self' ${supabase} ${supabaseWs}${isDev ? ' ws://localhost:*' : ''}`.trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",

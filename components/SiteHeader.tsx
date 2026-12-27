@@ -48,7 +48,6 @@ export default function SiteHeader({
                 {link('/admin/sheets', 'Sheets import', pathname.startsWith('/admin/sheets'))}
                 {link('/admin/syllabus', 'Syllabus', pathname.startsWith('/admin/syllabus'))}
                 {link('/admin/notes', 'Notes', pathname.startsWith('/admin/notes'))}
-                {link('/admin/podcasts', 'Podcasts', pathname.startsWith('/admin/podcasts'))}
                 {link('/admin/announcements', 'Announcements', pathname.startsWith('/admin/announcements'))}
                 {link('/admin/users', 'Users', pathname.startsWith('/admin/users'))}
               </nav>

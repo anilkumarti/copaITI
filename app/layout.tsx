@@ -6,7 +6,6 @@ import PwaRegister from '@/components/PwaRegister';
 import ReminderWatcher from '@/components/ReminderWatcher';
 import PullToRefresh from '@/components/PullToRefresh';
 import Motion from '@/components/Motion';
-import PodcastPlayer from '@/components/PodcastPlayer';
 import DailyPopup from '@/components/DailyPopup';
 import QuickSet from '@/components/QuickSet';
 import PushPrompt from '@/components/PushPrompt';
@@ -78,7 +77,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {user && <QuickSet key={`qs-${user.id}`} userId={user.id} language={asLang(profile?.language)} auto={quickSets && !prompt} every={profile?.quick_set_every ?? 'visit'} />}
         {account && !account.guest && <PushPrompt key={`push-${account.id}`} />}
         <main id="main" tabIndex={-1} className="container">{children}</main>
-        {account && <PodcastPlayer userId={account.id} />}
         <SiteFooter signedIn={!!account && !account.guest} hasNav={!!account} userId={account?.id ?? null} />
       </body>
     </html>
