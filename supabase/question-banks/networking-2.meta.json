@@ -1,0 +1,2002 @@
+[
+ {
+  "n": 1,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": "ISO/IEC 7498-1"
+ },
+ {
+  "n": 2,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 3,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 4,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 5,
+  "topic": "osi-tcpip",
+  "subtopic": "PDUs",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 6,
+  "topic": "osi-tcpip",
+  "subtopic": "PDUs",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 7,
+  "topic": "osi-tcpip",
+  "subtopic": "Encapsulation",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 8,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.2"
+ },
+ {
+  "n": 9,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 10,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 11,
+  "topic": "osi-tcpip",
+  "subtopic": "Error detection",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.3"
+ },
+ {
+  "n": 12,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layers",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 13,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI history",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": "ISO 7498 (1984)"
+ },
+ {
+  "n": 14,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP/IP model",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 1122"
+ },
+ {
+  "n": 15,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP/IP model",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 16,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 9293"
+ },
+ {
+  "n": 17,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 9293"
+ },
+ {
+  "n": 18,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 19,
+  "topic": "osi-tcpip",
+  "subtopic": "TCP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 20,
+  "topic": "osi-tcpip",
+  "subtopic": "UDP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 21,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 1035"
+ },
+ {
+  "n": 22,
+  "topic": "osi-tcpip",
+  "subtopic": "IP header",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 23,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 792"
+ },
+ {
+  "n": 24,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 903"
+ },
+ {
+  "n": 25,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 5905"
+ },
+ {
+  "n": 26,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 27,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 28,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 29,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 30,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 31,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 5321"
+ },
+ {
+  "n": 32,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 1939"
+ },
+ {
+  "n": 33,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 9051"
+ },
+ {
+  "n": 34,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 2131"
+ },
+ {
+  "n": 35,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 8314"
+ },
+ {
+  "n": 36,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "IANA port registry"
+ },
+ {
+  "n": 37,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 38,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 39,
+  "topic": "osi-tcpip",
+  "subtopic": "Ports",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "RFC 959"
+ },
+ {
+  "n": 40,
+  "topic": "osi-tcpip",
+  "subtopic": "HTTP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 41,
+  "topic": "osi-tcpip",
+  "subtopic": "HTTP",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": "RFC 9110"
+ },
+ {
+  "n": 42,
+  "topic": "osi-tcpip",
+  "subtopic": "HTTP",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": "RFC 9110"
+ },
+ {
+  "n": 43,
+  "topic": "osi-tcpip",
+  "subtopic": "HTTP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 9110"
+ },
+ {
+  "n": 44,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 45,
+  "topic": "osi-tcpip",
+  "subtopic": "Switching",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 46,
+  "topic": "osi-tcpip",
+  "subtopic": "Switching",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 47,
+  "topic": "osi-tcpip",
+  "subtopic": "Ethernet",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.3"
+ },
+ {
+  "n": 48,
+  "topic": "osi-tcpip",
+  "subtopic": "Protocols",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 951"
+ },
+ {
+  "n": 49,
+  "topic": "osi-tcpip",
+  "subtopic": "Routing",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 50,
+  "topic": "osi-tcpip",
+  "subtopic": "Routing",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 4271"
+ },
+ {
+  "n": 51,
+  "topic": "osi-tcpip",
+  "subtopic": "Routing",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 52,
+  "topic": "osi-tcpip",
+  "subtopic": "Performance",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 53,
+  "topic": "osi-tcpip",
+  "subtopic": "Performance",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 54,
+  "topic": "osi-tcpip",
+  "subtopic": "Performance",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 55,
+  "topic": "osi-tcpip",
+  "subtopic": "Modes",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 56,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv4",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 57,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv4 classes",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 58,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv4 classes",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 59,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv4 classes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 5771"
+ },
+ {
+  "n": 60,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv4 classes",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 61,
+  "topic": "osi-tcpip",
+  "subtopic": "Private IP",
+  "difficulty": 4,
+  "importance": "High",
+  "reference": "RFC 1918"
+ },
+ {
+  "n": 62,
+  "topic": "osi-tcpip",
+  "subtopic": "Private IP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 1918"
+ },
+ {
+  "n": 63,
+  "topic": "osi-tcpip",
+  "subtopic": "Public IP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 64,
+  "topic": "osi-tcpip",
+  "subtopic": "Masks",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 65,
+  "topic": "osi-tcpip",
+  "subtopic": "Network ID",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 66,
+  "topic": "osi-tcpip",
+  "subtopic": "Broadcast",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 67,
+  "topic": "osi-tcpip",
+  "subtopic": "Network ID",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 68,
+  "topic": "osi-tcpip",
+  "subtopic": "CIDR",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 4632"
+ },
+ {
+  "n": 69,
+  "topic": "osi-tcpip",
+  "subtopic": "CIDR",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 70,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 71,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 72,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 73,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 74,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 75,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 76,
+  "topic": "osi-tcpip",
+  "subtopic": "Subnetting",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 77,
+  "topic": "osi-tcpip",
+  "subtopic": "Binary",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 78,
+  "topic": "osi-tcpip",
+  "subtopic": "Masks",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 79,
+  "topic": "osi-tcpip",
+  "subtopic": "Gateway",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 80,
+  "topic": "osi-tcpip",
+  "subtopic": "Gateway",
+  "difficulty": 4,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 81,
+  "topic": "osi-tcpip",
+  "subtopic": "Broadcast",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 82,
+  "topic": "osi-tcpip",
+  "subtopic": "IP assignment",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 83,
+  "topic": "osi-tcpip",
+  "subtopic": "NAT",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 84,
+  "topic": "osi-tcpip",
+  "subtopic": "NAT",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 3022"
+ },
+ {
+  "n": 85,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 5952"
+ },
+ {
+  "n": 86,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 4291"
+ },
+ {
+  "n": 87,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 4291"
+ },
+ {
+  "n": 88,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 4291"
+ },
+ {
+  "n": 89,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "RFC 4862"
+ },
+ {
+  "n": 90,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 91,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "RFC 5952"
+ },
+ {
+  "n": 92,
+  "topic": "osi-tcpip",
+  "subtopic": "IPv6",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 93,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 94,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 95,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 96,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 97,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 98,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 99,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 100,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 101,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 102,
+  "topic": "osi-tcpip",
+  "subtopic": "Commands",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 103,
+  "topic": "devices",
+  "subtopic": "Network basics",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 104,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 105,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "IEEE 802.11n"
+ },
+ {
+  "n": 106,
+  "topic": "devices",
+  "subtopic": "Network types",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 107,
+  "topic": "devices",
+  "subtopic": "Network types",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 108,
+  "topic": "devices",
+  "subtopic": "Network types",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 109,
+  "topic": "devices",
+  "subtopic": "Network types",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.1Q"
+ },
+ {
+  "n": 110,
+  "topic": "devices",
+  "subtopic": "Network types",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 111,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 112,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 113,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 114,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "IEEE 802.5"
+ },
+ {
+  "n": 115,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 116,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 117,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 118,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 119,
+  "topic": "devices",
+  "subtopic": "Topology",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 120,
+  "topic": "devices",
+  "subtopic": "Media",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 121,
+  "topic": "devices",
+  "subtopic": "Media",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 122,
+  "topic": "devices",
+  "subtopic": "Fibre",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 123,
+  "topic": "devices",
+  "subtopic": "Fibre",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 124,
+  "topic": "devices",
+  "subtopic": "Fibre",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 125,
+  "topic": "devices",
+  "subtopic": "Fibre",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 126,
+  "topic": "devices",
+  "subtopic": "Fibre",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 127,
+  "topic": "devices",
+  "subtopic": "Coaxial",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 128,
+  "topic": "devices",
+  "subtopic": "Cables",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": "TIA-568"
+ },
+ {
+  "n": 129,
+  "topic": "devices",
+  "subtopic": "Media",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 130,
+  "topic": "devices",
+  "subtopic": "Ethernet names",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.3"
+ },
+ {
+  "n": 131,
+  "topic": "devices",
+  "subtopic": "Ethernet names",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": "IEEE 802.3u"
+ },
+ {
+  "n": 132,
+  "topic": "devices",
+  "subtopic": "Ethernet names",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": "IEEE 802.3"
+ },
+ {
+  "n": 133,
+  "topic": "devices",
+  "subtopic": "Switch",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 134,
+  "topic": "devices",
+  "subtopic": "Switch",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 135,
+  "topic": "devices",
+  "subtopic": "Router",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 136,
+  "topic": "devices",
+  "subtopic": "Router",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 137,
+  "topic": "devices",
+  "subtopic": "Bridge",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 138,
+  "topic": "devices",
+  "subtopic": "Switch",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 139,
+  "topic": "devices",
+  "subtopic": "Media converter",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 140,
+  "topic": "devices",
+  "subtopic": "Cabling",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 141,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 142,
+  "topic": "devices",
+  "subtopic": "Proxy",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 143,
+  "topic": "devices",
+  "subtopic": "NIC",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 144,
+  "topic": "devices",
+  "subtopic": "Switch",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "IEEE 802.1D"
+ },
+ {
+  "n": 145,
+  "topic": "devices",
+  "subtopic": "Cable testing",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "TIA-568"
+ },
+ {
+  "n": 146,
+  "topic": "devices",
+  "subtopic": "Cabling",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "IEEE 802.3"
+ },
+ {
+  "n": 147,
+  "topic": "devices",
+  "subtopic": "Cabling",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 148,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": "IEEE 802.11"
+ },
+ {
+  "n": 149,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": "Wi-Fi Alliance"
+ },
+ {
+  "n": 150,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 151,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 152,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 153,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 154,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "Wi-Fi Alliance"
+ },
+ {
+  "n": 155,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 156,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 157,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 158,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 159,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "Bluetooth SIG"
+ },
+ {
+  "n": 160,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "Bluetooth SIG"
+ },
+ {
+  "n": 161,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "IEEE 802.11"
+ },
+ {
+  "n": 162,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": "IEEE 802.11"
+ },
+ {
+  "n": 163,
+  "topic": "devices",
+  "subtopic": "Wireless",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 164,
+  "topic": "devices",
+  "subtopic": "Signals",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 165,
+  "topic": "devices",
+  "subtopic": "Mobile",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 166,
+  "topic": "devices",
+  "subtopic": "Mobile",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 167,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 168,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 169,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 170,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 171,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 172,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 173,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 4,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 174,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 175,
+  "topic": "devices",
+  "subtopic": "Sharing",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 176,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 177,
+  "topic": "internet",
+  "subtopic": "Bodies",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 178,
+  "topic": "internet",
+  "subtopic": "Bodies",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 179,
+  "topic": "internet",
+  "subtopic": "Bodies",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 180,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 181,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 182,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 183,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 184,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 185,
+  "topic": "internet",
+  "subtopic": "History",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 186,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 187,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "ITU-T V.92"
+ },
+ {
+  "n": 188,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 189,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 190,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 191,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 192,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": "ITU-T I-series"
+ },
+ {
+  "n": 193,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 194,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 195,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 196,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 4,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 197,
+  "topic": "internet",
+  "subtopic": "Access",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 198,
+  "topic": "internet",
+  "subtopic": "WWW",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 199,
+  "topic": "internet",
+  "subtopic": "URL",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": "RFC 3986"
+ },
+ {
+  "n": 200,
+  "topic": "internet",
+  "subtopic": "Domains",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 201,
+  "topic": "internet",
+  "subtopic": "Domains",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 202,
+  "topic": "internet",
+  "subtopic": "Domains",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 203,
+  "topic": "internet",
+  "subtopic": "DNS",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 204,
+  "topic": "internet",
+  "subtopic": "DNS",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 1035"
+ },
+ {
+  "n": 205,
+  "topic": "internet",
+  "subtopic": "DNS",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": "RFC 1035"
+ },
+ {
+  "n": 206,
+  "topic": "internet",
+  "subtopic": "DNS",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 207,
+  "topic": "internet",
+  "subtopic": "Domains",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 208,
+  "topic": "internet",
+  "subtopic": "Domains",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 209,
+  "topic": "internet",
+  "subtopic": "Hosting",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 210,
+  "topic": "internet",
+  "subtopic": "WWW",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 211,
+  "topic": "internet",
+  "subtopic": "WWW",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 212,
+  "topic": "internet",
+  "subtopic": "WWW",
+  "difficulty": 1,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 213,
+  "topic": "internet",
+  "subtopic": "WWW",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 214,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 215,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 216,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 217,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 218,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 219,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 220,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 221,
+  "topic": "internet",
+  "subtopic": "Browsers",
+  "difficulty": 1,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 222,
+  "topic": "internet",
+  "subtopic": "Search",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 223,
+  "topic": "internet",
+  "subtopic": "Search",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 224,
+  "topic": "internet",
+  "subtopic": "Search",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 225,
+  "topic": "internet",
+  "subtopic": "Search",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 226,
+  "topic": "internet",
+  "subtopic": "Search",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 227,
+  "topic": "internet",
+  "subtopic": "Media",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 228,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 229,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 230,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 231,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 232,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 233,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 234,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 235,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "Google Gmail Help"
+ },
+ {
+  "n": 236,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": "RFC 2045"
+ },
+ {
+  "n": 237,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 238,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 239,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 240,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 241,
+  "topic": "internet",
+  "subtopic": "Email",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 242,
+  "topic": "internet",
+  "subtopic": "Communication",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 243,
+  "topic": "internet",
+  "subtopic": "Communication",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 244,
+  "topic": "internet",
+  "subtopic": "Communication",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 245,
+  "topic": "internet",
+  "subtopic": "Communication",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 246,
+  "topic": "internet",
+  "subtopic": "e-Governance",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 247,
+  "topic": "internet",
+  "subtopic": "e-Governance",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 248,
+  "topic": "internet",
+  "subtopic": "IoT",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 249,
+  "topic": "internet",
+  "subtopic": "Security",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 250,
+  "topic": "internet",
+  "subtopic": "Software",
+  "difficulty": 2,
+  "importance": "Low",
+  "reference": ""
+ }
+]
