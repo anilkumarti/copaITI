@@ -61,11 +61,13 @@ export default function Motion() {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.search === location.search) return; // same page or a #jump
+      // Files and API links (calendar, CSV exports) download instead of changing the page, so the address never changes.
+      if (url.pathname.startsWith('/api/') || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
       const from = location.href;
       clearInterval(poll); clearTimeout(giveUp);
       setBar('run');
       poll = setInterval(() => { if (location.href !== from) finish(); }, 80);
-      giveUp = setTimeout(finish, 10000);
+      giveUp = setTimeout(finish, 6000);
     };
     document.addEventListener('click', onClick);
     window.addEventListener('popstate', finish);
@@ -102,11 +104,12 @@ export default function Motion() {
         countUp(c);
       }
     };
-    const show = (el: Element, delay = 0) => {
+    const show = (el: Element, delay = 0, instant = false) => {
       const cover = waiting.get(el);
       if (!cover) return;
       waiting.delete(el);
       cover.cancel();
+      if (instant) return; // printing: show it as it is, at once
       // Bars, charts and other animations inside start over, so they fill as the card comes in.
       for (const a of el.getAnimations({ subtree: true })) {
         if ((a.effect as KeyframeEffect | null)?.target === el) continue;
@@ -122,7 +125,7 @@ export default function Motion() {
         io.unobserve(e.target);
         show(e.target, Math.min(k++, 5) * 60);
       }
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0 }); // 0: very tall cards can never show a set share of themselves
 
     const scan = () => {
       const below = innerHeight;
@@ -142,7 +145,7 @@ export default function Motion() {
     let queued: ReturnType<typeof setTimeout> | undefined;
     const mo = new MutationObserver(() => { clearTimeout(queued); queued = setTimeout(scan, 120); });
     mo.observe(main, { childList: true, subtree: true });
-    const showAll = () => [...waiting.keys()].forEach((el) => show(el));
+    const showAll = () => [...waiting.keys()].forEach((el) => show(el, 0, true));
     window.addEventListener('beforeprint', showAll);
     return () => {
       cancelAnimationFrame(first); clearTimeout(queued); timers.forEach(clearTimeout);
