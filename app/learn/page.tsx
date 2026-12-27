@@ -39,6 +39,14 @@ export default async function LearnPage() {
         </span>
         <span className="ffb-promo-go" aria-hidden="true">Open →</span>
       </Link>
+      <Link href="/podcasts" className="card pod-promo">
+        <span className="pod-promo-icon" aria-hidden="true">🎧</span>
+        <span className="pod-promo-text">
+          <b>Podcasts</b>
+          <span className="muted">Listen to the notes on the bus or while you rest. Each episode keeps your place.</span>
+        </span>
+        <span className="pod-promo-go" aria-hidden="true">Open →</span>
+      </Link>
       <Link href="/learn/vinotes" className="card vin-promo">
         <span className="vin-promo-icon" aria-hidden="true">VI</span>
         <span className="vin-promo-text">

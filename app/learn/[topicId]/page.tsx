@@ -6,6 +6,9 @@ import { TopicQuickSetButton } from '@/components/QuickSet';
 import CopyPrompt from '@/components/CopyPrompt';
 import LangSwitch from '@/components/LangSwitch';
 import ReadAloud from '@/components/ReadAloud';
+import PlayEpisode from '@/components/PlayEpisode';
+import { publishedEpisodes } from '@/lib/podcastsServer';
+import { byTitle } from '@/lib/podcasts';
 import SubmitButton from '@/components/SubmitButton';
 import { weightOf } from '@/lib/examWeights';
 import WeightBadge from '@/components/WeightBadge';
@@ -41,7 +44,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
   const next = topics.slice(at + 1).find((x) => x.subject_id === t.subject_id);
 
   const supabase = createClient();
-  const [noteRes, listRes, pastRes, mistakeRes, paperRes, profile, info] = await Promise.all([
+  const [noteRes, listRes, pastRes, mistakeRes, paperRes, profile, info, pods] = await Promise.all([
     t.note_id ? supabase.from('notes').select('id, title, body, title_hi, body_hi, hi_status').eq('id', t.note_id).maybeSingle() : null,
     supabase.rpc('list_notes', { p_topic: topicId, p_limit: 50 }),
     supabase.rpc('past_question_counts'),
@@ -49,6 +52,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
     supabase.from('papers').select('id, title, question_count').eq('topic_id', topicId).eq('status', 'published').order('created_at'),
     getProfile(),
     loadTopic(supabase, topicId),
+    publishedEpisodes([topicId]).then((l) => l.sort(byTitle)),
   ]);
   const note = noteRes?.data as Note | null | undefined;
   const others = ((listRes.data ?? []) as NoteRow[]).filter((n) => n.id !== t.note_id);
@@ -71,6 +75,18 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
         </div>
       </div>
       <VisualLink topic={t.name_en} banner />
+      {pods.length > 0 && (
+        <section className="pod-topic" aria-label="Podcast of this topic">
+          <span className="pod-topic-icon" aria-hidden="true">🎧</span>
+          <div className="pod-topic-text">
+            <b>{pods.length === 1 ? 'Podcast of this topic' : `${pods.length} podcasts of this topic`}</b>
+            <small>{pods.map((p) => p.title).join(' · ')}</small>
+          </div>
+          <div className="pod-topic-btns">
+            {pods.map((p) => <PlayEpisode key={p.id} e={{ id: p.id, title: p.title, src: p.src, topicId: p.topicId, topicName: p.topicName, seconds: p.seconds }} done={p.done} className="btn" label={pods.length > 1 ? undefined : p.done ? 'Listen again' : 'Listen'} />)}
+          </div>
+        </section>
+      )}
       {error && <div className="notice error" role="alert">{error}</div>}
 
       <div className="card topic-card">
