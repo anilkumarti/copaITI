@@ -8,7 +8,12 @@
 
 export const TOPIC_MARKS: Record<string, Record<string, number>> = {
   'word-ppt': { word: 9, presentations: 4 },
-  networking: { 'osi-tcpip': 5, devices: 4, internet: 4 },
+  // Networking split into ten topics (migration 0067). The 13 marks follow the 41 networking questions of the three
+  // 2024 papers in the repo, sorted into the new topics by the same rules, and scaled to 13: a small sample, so low confidence.
+  networking: {
+    'network-basics': 2.2, internet: 2.2, 'osi-tcpip': 1.9, 'protocols-ports': 1.6, 'transmission-media': 1.3, devices: 1.3,
+    'ip-addressing': 1.3, 'email-communication': 0.6, 'wireless-mobile': 0.3, 'commands-troubleshooting': 0.3,
+  },
   'os-hardware': { windows: 6, linux: 2, dos: 0.5, powershell: 0.25, hardware: 0.25 },
   spreadsheets: { 'basic-formulas': 6.8, advanced: 2, 'power-query': 0.2 },
   'computer-hardware': {
@@ -67,7 +72,7 @@ const GENERAL: Record<string, { y24: number; y22: number; label: string }> = {
 // Topic splits that the past papers support, with their confidence. Any other topic is not shown.
 const TOPIC_CONF: Record<string, Confidence> = {
   'word-ppt/word': 'high', 'word-ppt/presentations': 'medium',
-  'networking/osi-tcpip': 'medium', 'networking/devices': 'medium', 'networking/internet': 'medium',
+  ...Object.fromEntries(Object.keys(TOPIC_MARKS.networking).map((t) => [`networking/${t}`, 'low' as Confidence])),
   'os-hardware/windows': 'high', 'os-hardware/linux': 'low', 'os-hardware/dos': 'low',
   'spreadsheets/basic-formulas': 'high', 'spreadsheets/advanced': 'low', 'spreadsheets/power-query': 'low',
   'cyber-security/security': 'medium', 'cyber-security/it-act': 'low',

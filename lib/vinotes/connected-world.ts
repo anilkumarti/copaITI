@@ -7,7 +7,7 @@ export const CONNECTED_WORLD = {
   title: 'Connected World',
   addedOn: '2026-12-23',
   // Syllabus topics this chapter covers, as "subject-slug/topic-slug" from TOPIC_MARKS.
-  topics: ['networking/devices', 'networking/osi-tcpip', 'networking/internet', 'basic-computer/networks-web'],
+  topics: ['networking/network-basics', 'networking/transmission-media', 'networking/devices', 'networking/osi-tcpip', 'networking/protocols-ports', 'networking/ip-addressing', 'networking/wireless-mobile', 'networking/commands-troubleshooting', 'networking/internet', 'networking/email-communication', 'basic-computer/networks-web'],
   syllabus: [
     'Computer network, LAN, MAN, WAN',
     'Basic network protocols',
