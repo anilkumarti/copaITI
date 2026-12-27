@@ -131,8 +131,18 @@ export default function TestClient(props: Props) {
   }, []);
 
   // Autosave: changed answers go to the server every second. Failed batches are kept and retried.
+  // Only one save runs at a time: two saves at once could land out of order (an older choice winning),
+  // and Submit must wait for a save still on its way, or the server grades the test without that answer.
+  const inflight = useRef<Promise<boolean> | null>(null);
   const flush = useCallback(async (): Promise<boolean> => {
+    while (inflight.current) await inflight.current.catch(() => false);
     if (dirty.current.size === 0) return true;
+    const run = saveBatch();
+    inflight.current = run;
+    try { return await run; } finally { if (inflight.current === run) inflight.current = null; }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attemptId, userId, supabase, persistDirty]);
+  const saveBatch = async (): Promise<boolean> => {
     const batch = Array.from(dirty.current.entries());
     dirty.current = new Map();
     const rows = batch.map(([vid, a]) => ({
@@ -145,9 +155,14 @@ export default function TestClient(props: Props) {
       time_spent_ms: Math.min(spent.current.get(vid) ?? 0, MAX_SPENT_MS),
       updated_at: new Date().toISOString(),
     }));
-    const { error: saveError } = await supabase
-      .from('attempt_answers')
-      .upsert(rows, { onConflict: 'attempt_id,question_version_id' });
+    let saveError: unknown = null;
+    try {
+      ({ error: saveError } = await supabase
+        .from('attempt_answers')
+        .upsert(rows, { onConflict: 'attempt_id,question_version_id' }));
+    } catch (e) {
+      saveError = e; // a dropped connection can throw instead of returning an error
+    }
     if (saveError) {
       batch.forEach(([vid, a]) => { if (!dirty.current.has(vid)) dirty.current.set(vid, a); });
       persistDirty();
@@ -157,7 +172,7 @@ export default function TestClient(props: Props) {
     persistDirty();
     setError(null);
     return true;
-  }, [attemptId, userId, supabase, persistDirty]);
+  };
 
   // Time on the question that is open now, counted each second while the page is visible. It stops once
   // the answer is shown, because reading an explanation is not answering time.

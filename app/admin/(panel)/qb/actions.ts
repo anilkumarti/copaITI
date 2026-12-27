@@ -3,7 +3,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { subjectMarks } from '@/lib/examWeights';
 import { COACH_CHAIN, GroqUnavailable, groqConfigured, groqJsonAny } from '@/lib/groq';
-import {
+import { allRows,
   DEFAULT_CRITERIA, ITEM_COLS, SOURCE_COLS, fetchPaper, fetchSource, getCriteria, itemKey, papersFor, questionOf, splitKey,
   type Criteria, type Item, type Source,
 } from '@/lib/qb';
@@ -266,9 +266,9 @@ export async function saveCriteria(c: Criteria): Promise<Res> {
 export async function findRepeatsAll(): Promise<Res> {
   if (!(await isAdmin())) return NOT_ADMIN;
   const supabase = createClient();
-  const [{ data: srcs }, { data: its }] = await Promise.all([
+  const [{ data: srcs }, its] = await Promise.all([
     supabase.from('qb_sources').select('id, drive_id, file_sha256, title, paper_id'),
-    supabase.from('qb_items').select('source_id, qno, repeat_papers, similar_keys, dup_of'),
+    allRows((f, t) => supabase.from('qb_items').select('source_id, qno, repeat_papers, similar_keys, dup_of').order('source_id').order('qno').range(f, t)),
   ]);
   const sources = (srcs ?? []) as Pick<Source, 'id' | 'drive_id' | 'file_sha256' | 'title' | 'paper_id'>[];
   const { map, failed } = await papersFor(sources);
@@ -280,7 +280,7 @@ export async function findRepeatsAll(): Promise<Res> {
   // The later paper's exact copy points at the earlier one, so the admin can mark it duplicate. Nothing changes status here.
   const order = new Map(sources.map((s) => [s.id, s.paper_id]));
   let updates = 0;
-  for (const it of (its ?? []) as { source_id: string; qno: number; repeat_papers: string[]; similar_keys: string[]; dup_of: string | null }[]) {
+  for (const it of its as { source_id: string; qno: number; repeat_papers: string[]; similar_keys: string[]; dup_of: string | null }[]) {
     const r = reps.get(itemKey(it.source_id, it.qno));
     if (!r) continue;
     const mine = paperOf.get(it.source_id) ?? '';

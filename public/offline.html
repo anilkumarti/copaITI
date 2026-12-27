@@ -17,7 +17,12 @@
     <div class="mark">CI</div>
     <h1 style="margin:0 0 8px">You are offline</h1>
     <p>This page needs a connection. A test you already opened can still be answered: your answers are kept on this device and sync when you are back online.</p>
-    <a href="/dashboard">Try again</a>
+    <a href="/dashboard" id="retry">Try again</a>
   </div>
+  <script>
+    // This page is shown in place of the one asked for, so the address is still that page: reload it, not Home.
+    document.getElementById('retry').addEventListener('click', function (e) { e.preventDefault(); location.reload(); });
+    window.addEventListener('online', function () { location.reload(); });
+  </script>
 </body>
 </html>

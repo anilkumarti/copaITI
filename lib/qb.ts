@@ -24,6 +24,18 @@ export const SOURCE_COLS = 'id, paper_id, title, exam, year, exam_date, shift, d
 export const ITEM_COLS = 'source_id, qno, official_id, track, status, subject, topic, outcome, importance, relevance, difficulty, qtype, answer_status, confidence, flags, repeat_papers, similar_keys, dup_of, ai, manual, override, changed_since_approval, admin_note, reviewed_at';
 
 export const itemKey = (sourceId: string, qno: number) => `${sourceId}:${qno}`;
+
+/** Every row of a query. Supabase returns at most 1,000 rows a request, so this reads page by page.
+ *  `page` must build a fresh, ordered query each time (a stable order keeps pages from overlapping). */
+export async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data } = await page(from, from + 999);
+    const rows = (data ?? []) as T[];
+    out.push(...rows);
+    if (rows.length < 1000) return out;
+  }
+}
 export function splitKey(key: string): { sourceId: string; qno: number } | null {
   const m = key.match(/^([0-9a-f-]{36}):(\d{1,3})$/i);
   return m ? { sourceId: m[1], qno: Number(m[2]) } : null;
@@ -86,12 +98,14 @@ export async function loadQuestions(keys: string[], opts: { admin?: boolean } = 
   if (!parts.length) return { list: [], failed: [] };
   const supabase = createClient();
   const ids = [...new Set(parts.map((p) => p.sourceId))];
-  const [{ data: srcs }, { data: items }] = await Promise.all([
+  const qnos = [...new Set(parts.map((p) => p.qno))];
+  const [{ data: srcs }, items] = await Promise.all([
     supabase.from('qb_sources').select(SOURCE_COLS).in('id', ids),
-    supabase.from('qb_items').select(ITEM_COLS).in('source_id', ids).in('qno', [...new Set(parts.map((p) => p.qno))]),
+    // Every paper × every number asked for, which can pass 1,000 rows once there are many papers.
+    allRows<Item>((f, t) => supabase.from('qb_items').select(ITEM_COLS).in('source_id', ids).in('qno', qnos).order('source_id').order('qno').range(f, t)),
   ]);
   const sources = (srcs ?? []) as Source[];
-  const byKey = new Map(((items ?? []) as Item[]).map((it) => [itemKey(it.source_id, it.qno), it]));
+  const byKey = new Map(items.map((it) => [itemKey(it.source_id, it.qno), it]));
   const { map, failed } = await papersFor(sources);
   const sById = new Map(sources.map((s) => [s.id, s]));
   const list: ShownQuestion[] = [];

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { itemKey, paperLabel } from '@/lib/qb';
+import { allRows, itemKey, paperLabel } from '@/lib/qb';
 import { IMPORTANCE_LABEL, type Importance } from '@/lib/qbCore';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -15,8 +15,10 @@ export default async function QbPerformancePage() {
   await requireUser();
   const supabase = createClient();
   const [{ data: ans }, { data: items }, { data: srcs }, { data: atts }, { count: bmCount }, { data: subs }, { data: tops }] = await Promise.all([
-    supabase.from('qb_answers').select('source_id, qno, choice, is_correct').not('choice', 'is', null),
-    supabase.from('qb_items').select('source_id, qno, subject, topic, importance'),
+    allRows<{ source_id: string; qno: number; choice: string | null; is_correct: boolean | null }>((f, t) => supabase.from('qb_answers').select('source_id, qno, choice, is_correct')
+      .not('choice', 'is', null).order('attempt_id').order('source_id').order('qno').range(f, t)).then((data) => ({ data })),
+    allRows<{ source_id: string; qno: number; subject: string | null; topic: string | null; importance: string | null }>((f, t) => supabase.from('qb_items')
+      .select('source_id, qno, subject, topic, importance').order('source_id').order('qno').range(f, t)).then((data) => ({ data })),
     supabase.from('qb_sources').select('id, title, exam_date, shift'),
     supabase.from('qb_attempts').select('id, title, status, score, correct, wrong, skipped, submitted_at').eq('status', 'submitted').order('submitted_at', { ascending: false }).limit(10),
     supabase.from('qb_bookmarks').select('qno', { count: 'exact', head: true }),

@@ -2,7 +2,7 @@
    Caches the app shell (scripts, styles, icons), an offline page, and test pages the student has opened,
    so a test can be reopened without a connection. Other pages are always fetched fresh.
    Test pages are cleared when the student signs out (the login page tells us). */
-const STATIC = 'copa-static-v1';
+const STATIC = 'copa-static-v2'; // v2: offline page that retries
 const PAGES = 'copa-pages-v1';
 
 self.addEventListener('install', (e) => {
@@ -36,8 +36,13 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     const isTest = url.pathname.startsWith('/test/');
+    // One quiet retry first: a single failed request on a patchy connection should not show the offline page.
+    const load = () => fetch(req).catch((err) => {
+      if (!self.navigator.onLine) throw err;
+      return new Promise((r) => setTimeout(r, 700)).then(() => fetch(req));
+    });
     e.respondWith(
-      fetch(req)
+      load()
         .then((res) => {
           if (isTest && res.ok) { const copy = res.clone(); caches.open(PAGES).then((c) => c.put(req, copy)); }
           return res;

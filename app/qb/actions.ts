@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { itemKey, loadQuestions, splitKey } from '@/lib/qb';
+import { allRows, itemKey, loadQuestions, splitKey } from '@/lib/qb';
 import { grade } from '@/lib/qbCore';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -22,26 +22,34 @@ export async function startQb(form: FormData) {
   const negative = f('negative') === '0.25' ? 0.25 : 0;
   const count = Math.min(200, Math.max(5, Number(f('count')) || 25));
 
-  let q = supabase.from('qb_items').select('source_id, qno').eq('status', 'approved');
-  if (/^[0-9a-f-]{36}$/i.test(source)) q = q.eq('source_id', source);
-  if (subject) q = q.eq('subject', subject);
-  if (topic) q = q.eq('topic', topic);
-  if (IMPORTANCE.includes(importance)) q = q.eq('importance', importance);
-  const [{ data: rows }, { data: srcs }] = await Promise.all([q.order('source_id').order('qno').limit(5000), supabase.from('qb_sources').select('id, year, title, exam_date, shift')]);
-  let keys = (rows ?? []).map((r) => itemKey(r.source_id, r.qno));
+  const items = () => {
+    let q = supabase.from('qb_items').select('source_id, qno').eq('status', 'approved');
+    if (/^[0-9a-f-]{36}$/i.test(source)) q = q.eq('source_id', source);
+    if (subject) q = q.eq('subject', subject);
+    if (topic) q = q.eq('topic', topic);
+    if (IMPORTANCE.includes(importance)) q = q.eq('importance', importance);
+    return q;
+  };
+  type Row = { source_id: string; qno: number };
+  const [rows, { data: srcs }] = await Promise.all([
+    allRows<Row>((f, t) => items().order('source_id').order('qno').range(f, t)),
+    supabase.from('qb_sources').select('id, year, title, exam_date, shift'),
+  ]);
+  let keys = rows.map((r) => itemKey(r.source_id, r.qno));
   if (/^\d{4}$/.test(year)) {
     const ids = new Set((srcs ?? []).filter((s) => String(s.year) === year).map((s) => s.id));
     keys = keys.filter((k) => ids.has(splitKey(k)!.sourceId));
   }
   if (only) {
     if (only === 'bookmarks') {
-      const { data: b } = await supabase.from('qb_bookmarks').select('source_id, qno');
-      const set = new Set((b ?? []).map((x) => itemKey(x.source_id, x.qno)));
+      const b = await allRows<Row>((f, t) => supabase.from('qb_bookmarks').select('source_id, qno').order('source_id').order('qno').range(f, t));
+      const set = new Set(b.map((x) => itemKey(x.source_id, x.qno)));
       keys = keys.filter((k) => set.has(k));
     } else {
-      const { data: a } = await supabase.from('qb_answers').select('source_id, qno, is_correct, attempt_id').not('choice', 'is', null);
-      const seen = new Set((a ?? []).map((x) => itemKey(x.source_id, x.qno)));
-      const wrong = new Set((a ?? []).filter((x) => x.is_correct === false).map((x) => itemKey(x.source_id, x.qno)));
+      const a = await allRows<Row & { is_correct: boolean | null }>((f, t) => supabase.from('qb_answers').select('source_id, qno, is_correct, attempt_id')
+        .not('choice', 'is', null).order('attempt_id').order('source_id').order('qno').range(f, t));
+      const seen = new Set(a.map((x) => itemKey(x.source_id, x.qno)));
+      const wrong = new Set(a.filter((x) => x.is_correct === false).map((x) => itemKey(x.source_id, x.qno)));
       keys = keys.filter((k) => (only === 'new' ? !seen.has(k) : wrong.has(k)));
     }
   }
@@ -83,7 +91,8 @@ export async function submitQb(attemptId: string, answers: Record<string, string
   });
   if (rows.length) {
     const { error } = await supabase.from('qb_answers').insert(rows);
-    if (error) return { ok: false, error: 'Could not save your answers. Try again.' };
+    // 23505: these answers were already saved by an earlier try that failed later on. Carry on and finish it.
+    if (error && error.code !== '23505') return { ok: false, error: 'Could not save your answers. Try again.' };
   }
   const { error } = await supabase.from('qb_attempts').update({
     status: 'submitted', submitted_at: new Date().toISOString(), seconds: Math.max(0, Math.min(86400, Math.round(seconds))),

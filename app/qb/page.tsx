@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { getCriteria, itemKey, loadQuestions, paperLabel, type Source } from '@/lib/qb';
+import { allRows, getCriteria, itemKey, loadQuestions, paperLabel, type Source } from '@/lib/qb';
 import { DIFFICULTY_LABEL, IMPORTANCE_LABEL, type Importance } from '@/lib/qbCore';
 import { getProfile, requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -29,14 +29,15 @@ export default async function QbPage(props: { searchParams: Promise<{ tab?: stri
     (async () => {
       const out: Meta[] = [];
       for (let from = 0; ; from += 1000) {
-        const { data } = await supabase.from('qb_items').select('source_id, qno, subject, topic, importance, difficulty').eq('status', 'approved').range(from, from + 999);
+        const { data } = await supabase.from('qb_items').select('source_id, qno, subject, topic, importance, difficulty').eq('status', 'approved').order('source_id').order('qno').range(from, from + 999);
         out.push(...((data ?? []) as Meta[]));
         if ((data?.length ?? 0) < 1000) break;
       }
       return out;
     })(),
-    supabase.from('qb_answers').select('source_id, qno, is_correct').not('choice', 'is', null),
-    supabase.from('qb_bookmarks').select('source_id, qno'),
+    allRows<{ source_id: string; qno: number; is_correct: boolean | null }>((f, t) => supabase.from('qb_answers').select('source_id, qno, is_correct')
+      .not('choice', 'is', null).order('attempt_id').order('source_id').order('qno').range(f, t)).then((data) => ({ data })),
+    allRows<{ source_id: string; qno: number }>((f, t) => supabase.from('qb_bookmarks').select('source_id, qno').order('source_id').order('qno').range(f, t)).then((data) => ({ data })),
     supabase.from('subjects').select('slug, name_en, track, sort_order').order('sort_order'),
     supabase.from('topics').select('slug, name_en, subject_id, subjects(slug)'),
   ]);
