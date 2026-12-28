@@ -188,3 +188,38 @@ test('why a question was picked, and the end-of-set summary', () => {
   assert.deepEqual([s.total, s.right, s.fixed], [6, 3, 1]);
   assert.deepEqual(s.topics.map((x) => [x.id, x.right, x.total]), [['rom', 1, 3], ['ram', 1, 2], ['cpu', 1, 1]], 'weakest first');
 });
+
+test('a set mixes the topic studied now with a topic learnt earlier, about 60:40, in mixed order', async () => {
+  const mixer = await t.user('mixer');
+  await t.owner(`update profiles set quick_set_size = 10 where id = $1`, [mixer.id]);
+  const [old] = await t.owner(`select distinct q.topic_id as topic, q.subject_id as subject, s.track from questions q join subjects s on s.id = q.subject_id where s.slug = 'reasoning' and q.status = 'published' and q.current_version_id is not null limit 1`);
+  // Reasoning was practised a month ago (all right), networking today.
+  const [{ id }] = await t.as(mixer, `select start_attempt($3, $1, $2, 'practice', 10, false) as id`, [old.subject, old.topic, old.track]);
+  const qs = await t.owner(`select question_version_id as vid from attempt_questions where attempt_id = $1`, [id]);
+  for (const q of qs) await t.as(mixer, `select reveal_answer($1, $2, 'B')`, [id, q.vid]);
+  await t.as(mixer, `select submit_attempt($1)`, [id]);
+  await t.owner(`update attempt_answers set updated_at = now() - interval '30 days' where attempt_id = $1`, [id]);
+  await studyNetworking(mixer);
+
+  const topics = [];
+  for (let i = 0; i < 4; i++) {
+    const s = await set(mixer, true);
+    assert.equal(s.questions.length, 10);
+    const tags = [];
+    for (const q of s.questions) tags.push((await topicOf(q.vid)) === old.topic ? 'E' : 'C');
+    assert.equal(tags.filter((x) => x === 'E').length, 4, 'four of ten from the earlier topic');
+    assert.ok(s.questions.filter((q) => tags[s.questions.indexOf(q)] === 'E').every((q) => q.seen), 'earlier questions answered before come first');
+    topics.push(tags.join(''));
+  }
+  // Positions are shuffled: the earlier questions are not always at the same end of the set.
+  assert.ok(new Set(topics).size > 1, `orders: ${topics.join(' ')}`);
+});
+
+test('with nothing learnt earlier, the whole set comes from the current topic', async () => {
+  const solo = await t.user('solo');
+  await t.owner(`update profiles set quick_set_size = 10 where id = $1`, [solo.id]);
+  await studyNetworking(solo);
+  const s = await set(solo, true);
+  assert.equal(s.questions.length, 10);
+  for (const q of s.questions) assert.equal(await topicOf(q.vid), net.topic);
+});
