@@ -223,3 +223,20 @@ test('with nothing learnt earlier, the whole set comes from the current topic', 
   assert.equal(s.questions.length, 10);
   for (const q of s.questions) assert.equal(await topicOf(q.vid), net.topic);
 });
+
+test('a topic practised a few days ago, still within two weeks, counts as learnt earlier', async () => {
+  const recent = await t.user('recent');
+  await t.owner(`update profiles set quick_set_size = 10 where id = $1`, [recent.id]);
+  const [old] = await t.owner(`select distinct q.topic_id as topic, q.subject_id as subject, s.track from questions q join subjects s on s.id = q.subject_id where s.slug = 'reasoning' and q.status = 'published' and q.current_version_id is not null limit 1`);
+  const [{ id }] = await t.as(recent, `select start_attempt($3, $1, $2, 'practice', 10, false) as id`, [old.subject, old.topic, old.track]);
+  const qs = await t.owner(`select question_version_id as vid from attempt_questions where attempt_id = $1`, [id]);
+  for (const q of qs) await t.as(recent, `select reveal_answer($1, $2, 'B')`, [id, q.vid]);
+  await t.as(recent, `select submit_attempt($1)`, [id]);
+  await t.owner(`update attempt_answers set updated_at = now() - interval '5 days' where attempt_id = $1`, [id]);
+  await studyNetworking(recent);
+  const s = await set(recent, true);
+  let earlier = 0;
+  for (const q of s.questions) if ((await topicOf(q.vid)) === old.topic) earlier++;
+  assert.equal(earlier, 4, 'four of ten from the topic practised five days ago');
+  assert.ok(s.topics.some((c) => c.id === old.topic), 'it is still offered as a chip');
+});
