@@ -10,6 +10,7 @@ import { termsOf } from '@/lib/termTest';
 import { weightOf } from '@/lib/examWeights';
 import WeightBadge from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
+import { recentTopic, type Activity } from '@/lib/currentSubject';
 import { bySubject, getTopics, progressText } from '@/lib/overview';
 import { loadPapers } from '@/lib/papers';
 import { getProfile, requireUser } from '@/lib/session';
@@ -23,12 +24,15 @@ export const metadata = { title: 'Practice by subject' };
 export default async function SubjectPage(props: { params: Promise<{ subjectId: string }>; searchParams: Promise<{ error?: string }> }) {
   const [{ subjectId }, { error }] = await Promise.all([props.params, props.searchParams]);
   const user = await requireUser();
-  const [topics, papers, profile] = await Promise.all([getTopics(), loadPapers(createClient(), { subjectId }), getProfile()]);
+  const [topics, papers, profile, { data: evidence }] = await Promise.all([getTopics(), loadPapers(createClient(), { subjectId }), getProfile(), createClient().rpc('forecast_data')]);
   const subject = bySubject(topics).find((s) => s.id === subjectId);
   if (!subject) notFound();
   const language = asLang(profile?.language);
   const withQuestions = subject.topics.filter((t) => t.available > 0);
   const total = withQuestions.reduce((a, t) => a + t.available, 0);
+  // The custom test opens on the topic of this subject answered most this week (else all topics).
+  const activity = new Map<string, Activity>(((evidence ?? []) as { topic_id: string; n: number; n_wk?: number }[]).map((e) => [e.topic_id, { recent: e.n - (e.n_wk ?? 0), earlier: 0 }]));
+  const startTopic = recentTopic(withQuestions, [subject.id], activity)?.topic_id ?? '';
   const terms = termsOf(FULL_FORM_BANK, subject.slug).length;
   const ordered = [...papers].sort((a, b) => Number(a.status === 'attempted') - Number(b.status === 'attempted'));
 
@@ -73,7 +77,7 @@ export default async function SubjectPage(props: { params: Promise<{ subjectId: 
 
             <label className="field">
               Topic
-              <select name="topic_id" defaultValue="">
+              <select name="topic_id" defaultValue={startTopic}>
                 <option value="">All topics in this subject ({total})</option>
                 {withQuestions.map((t) => (
                   <option key={t.topic_id} value={t.topic_id}>{t.name_en} ({t.available})</option>

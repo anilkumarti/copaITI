@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { startFullMock, startScenarioAttempt } from '@/app/actions';
 import Icon from '@/components/Icon';
 import MockNote from '@/components/MockNote';
+import QuickTest, { type QuickTestSubject } from '@/components/QuickTest';
+import { currentSubjects, recentTopic, type Activity } from '@/lib/currentSubject';
+import { weakTopics } from '@/lib/home';
 import RehearsalCard from '@/components/RehearsalCard';
 import { getRehearsals } from '@/lib/rehearsalData';
 import SubmitButton from '@/components/SubmitButton';
@@ -20,11 +23,12 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const { error } = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }, rehearsals] = await Promise.all([
+  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }, rehearsals, { data: evidence }] = await Promise.all([
     getTopics(), getProfile(), getMocks(), supabase.rpc('paper_batch_counts'),
     supabase.from('attempts').select('id, deadline').eq('user_id', user.id).eq('track', 'full').eq('status', 'in_progress').order('started_at', { ascending: false }).limit(1),
     supabase.rpc('scenario_counts'),
     getRehearsals(),
+    supabase.rpc('forecast_data'),
   ]);
   // Scenario questions per trade subject; empty until migration 0048 has run.
   const scenarioIn = new Map(((scen ?? []) as { subject_id: string; n: number }[]).map((r) => [r.subject_id, r.n]));
@@ -41,12 +45,29 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const subjects = bySubject(topics).sort((a, b) =>
     Number(focus.includes(b.id)) - Number(focus.includes(a.id)) || Number(isOptional(a.slug)) - Number(isOptional(b.slug)) || subjectMarks(b.slug) - subjectMarks(a.slug));
 
+  // "Your test" opens on the subject being studied now, at the topic answered most this week.
+  const activity = new Map<string, Activity>(((evidence ?? []) as { topic_id: string; n: number; n_wk?: number; w_wk?: number }[])
+    .map((e) => [e.topic_id, { recent: e.n - (e.n_wk ?? 0), earlier: e.w_wk ?? 0 }]));
+  const current = currentSubjects(topics, focus, activity);
+  const weak = new Set(weakTopics(topics).map((t) => t.topic_id));
+  const quick: QuickTestSubject[] = subjects
+    .map((s) => ({
+      id: s.id, name: biText(s.name_en, s.name_hi, language), track: s.track, current: current.includes(s.id),
+      topics: s.topics.filter((t) => t.available > 0).map((t) => ({ id: t.topic_id, name: biText(t.name_en, t.name_hi, language), available: t.available, weak: weak.has(t.topic_id) })),
+    }))
+    .filter((s) => s.topics.length > 0)
+    .sort((a, b) => Number(b.current) - Number(a.current));
+  const startSubject = quick[0]?.id ?? '';
+  const startTopic = recentTopic(topics, [startSubject], activity, (t) => t.available > 0)?.topic_id ?? '';
+
   return (
     <>
       <div className="page-head"><div><h1>Practice</h1></div></div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
-      <section className="next-step" id="mock" aria-labelledby="full-mock">
+      <div className="qt-hero">
+      {quick.length > 0 && <QuickTest subjects={quick} start={{ subject: startSubject, topic: startTopic }} />}
+      <section className="next-step qt-mock" id="mock" aria-labelledby="full-mock">
         <div>
           <div className="next-eyebrow">Like the real exam</div>
           <h2 className="next-title" id="full-mock" style={{ color: 'inherit' }}>Full mock test</h2>
@@ -58,6 +79,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
           <Link href="/challenges/new" className="btn outline-light">Challenge a friend</Link>
         </div>
       </section>
+      </div>
       <MockNote />
       <RehearsalCard list={rehearsals} now={Date.now()} compact />
 

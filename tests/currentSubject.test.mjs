@@ -36,3 +36,11 @@ test('quick revision opens the topic studied most recently, with cards', () => {
   assert.equal(topicToRevise(topics, ['net'], null, 'recent', [T('word1', 'word'), T('net2', 'net')])?.topic_id, 'net2', 'no activity: the first fallback in the subject');
   assert.equal(topicToRevise(topics, ['hw'], act({ hw1: [0, 1], hw2: [0, 5] }), 'earlier')?.topic_id, 'hw2');
 });
+
+test('a test starts on the current-subject topic answered most this week', async () => {
+  const { recentTopic } = await import('../lib/currentSubject.ts');
+  const a = act({ net1: [3, 0], net2: [8, 0], hw1: [20, 0] });
+  assert.equal(recentTopic(topics, ['net'], a)?.topic_id, 'net2');
+  assert.equal(recentTopic(topics, ['net'], a, (t) => t.topic_id !== 'net2')?.topic_id, 'net1', 'a topic with no questions is skipped');
+  assert.equal(recentTopic(topics, ['word'], a), undefined, 'nothing answered: no topic, so the whole subject');
+});

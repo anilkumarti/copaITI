@@ -52,3 +52,10 @@ export function topicToRevise<T extends StudyTopic & { cards: number }>(topics: 
   if (best && score(best) > 0) return best;
   return fallback.find((t) => t.cards > 0 && subjects.includes(t.subject_id)) ?? pool[0];
 }
+
+/** The topic in these subjects the student answered most in the last 7 days, among those that pass `ok`; none if no answers. */
+export function recentTopic<T extends StudyTopic>(topics: T[], subjects: string[], activity: Map<string, Activity> | null, ok: (t: T) => boolean = () => true): T | undefined {
+  const score = (t: T) => activity?.get(t.topic_id)?.recent ?? 0;
+  const best = topics.filter((t) => subjects.includes(t.subject_id) && ok(t)).sort((a, b) => score(b) - score(a))[0];
+  return best && score(best) > 0 ? best : undefined;
+}
