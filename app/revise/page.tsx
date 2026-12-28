@@ -20,7 +20,7 @@ type MistakeSummary = {
 export const metadata = { title: 'Revise' };
 
 const TOOLS = [
-  { href: '/revise/visulator', icon: 'eye', title: 'Visulator', sub: 'Real photos of ports, cables and devices' },
+  { href: '/revise/visulator', icon: 'eye', title: 'Visulator', sub: 'Photos and diagrams: hardware and networking' },
   { href: '/podcasts', icon: 'headphones', title: 'Podcasts', sub: 'Audio of the notes, for the bus or a rest' },
   { href: '/revise/listen', icon: 'speaker', title: 'Listen and revise', sub: 'Hands-free, with time to think' },
   { href: '/flashcards', icon: 'repeat', title: 'Flashcards', sub: 'Any topic, whenever you like' },

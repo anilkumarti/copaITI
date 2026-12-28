@@ -48,11 +48,11 @@ export default async function VisualSubjectPage(props: Props) {
 
   return (
     <>
-      <div className="crumbs"><Link href="/revise">Revise</Link> › Visulator</div>
+      <div className="crumbs"><Link href="/revise">Revise</Link> › <Link href="/revise/visulator">Visulator</Link> › {s.title}</div>
       <section className="vz-top">
         <div className="vz-top-text">
           <h1><Icon name="eye" size={24} /> Visulator</h1>
-          <p className="muted">{s.title}: {total} real photos. Spot each part the way a question shows it.</p>
+          <p className="muted">{s.title}: {total} {s.slug === 'hardware' ? 'real photos' : 'photos and diagrams'}. Spot each one the way a question shows it.</p>
           <div className="vz-meter" aria-label={`${learned} of ${total} learned`}>
             <span className="vz-progress"><span style={{ width: `${Math.round((100 * learned) / total)}%` }} /></span>
             <b>{learned}</b><span className="muted">of {total} learned</span>

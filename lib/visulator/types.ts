@@ -34,6 +34,7 @@ export type VisualItem = {
   facts: string[];
   remember?: string;
   similar?: string[]; // ids of concepts that look alike
+  quiz?: false; // false: a reference chart (a table of ports, say) that the naming quiz leaves out
 };
 
 export type VisualSection = { slug: string; title: string; blurb: string; icon: string };

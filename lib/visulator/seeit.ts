@@ -3,7 +3,7 @@
 // A term with no lower-case letters (RAM, HDMI) must match its case; others ignore case. Terms match whole words only.
 // Words that also name software ideas in the syllabus are left out or made longer: POST (HTTP), IDE (editor), word processor, IPS (security).
 
-export type SeeItHit = { id: string; title: string };
+export type SeeItHit = { id: string; title: string; href: string };
 
 const TERMS: [id: string, title: string, terms: string[]][] = [
   ['cpu', 'CPU', ['CPU', 'microprocessor', 'central processing unit']],
@@ -143,13 +143,68 @@ const TERMS: [id: string, title: string, terms: string[]][] = [
   ['post-card', 'POST card', ['POST card', 'POST code', 'power-on self-test', 'power on self test']],
 ];
 
+// Networking ideas, opening the Networking Visulator. Network hardware (hub, switch, router, cables) stays above.
+// Common English words are made longer ("star topology", "network bridge"); PAN is left out (PAN card).
+const NET_TERMS: [id: string, title: string, terms: string[]][] = [
+  ['bus', 'Bus topology', ['bus topology']],
+  ['star', 'Star topology', ['star topology']],
+  ['ring', 'Ring topology', ['ring topology', 'token ring']],
+  ['mesh', 'Mesh topology', ['mesh topology', 'full mesh']],
+  ['tree', 'Tree topology', ['tree topology', 'hierarchical topology']],
+  ['hybrid', 'Hybrid topology', ['hybrid topology']],
+  ['network-types', 'LAN, MAN and WAN', ['LAN', 'WAN', 'MAN', 'local area network', 'wide area network', 'metropolitan area network', 'personal area network']],
+  ['p2p-client-server', 'Peer-to-peer and client-server', ['peer-to-peer', 'peer to peer', 'client-server', 'client server']],
+  ['intranet-vpn', 'Intranet, extranet and VPN', ['intranet', 'extranet', 'VPN', 'virtual private network']],
+  ['straight-crossover', 'Straight and crossover cables', ['straight-through cable', 'cross-over cable']],
+  ['repeater', 'Repeater', ['repeater', 'repeaters', 'range extender']],
+  ['bridge', 'Bridge', ['network bridge', 'bridges and switches']],
+  ['gateway', 'Gateway', ['gateway', 'default gateway']],
+  ['firewall', 'Firewall', ['firewall', 'firewalls']],
+  ['osi', 'OSI model', ['OSI', 'OSI model', 'seven layers', '7 layers', 'presentation layer', 'session layer', 'data link layer', 'physical layer', 'network layer', 'transport layer', 'application layer']],
+  ['tcpip', 'TCP/IP model', ['TCP/IP', 'TCP/IP model', 'internet layer']],
+  ['ports', 'Port numbers', ['port number', 'port numbers']],
+  ['tcp-udp', 'TCP and UDP', ['UDP', 'connectionless', 'connection-oriented']],
+  ['handshake', 'Three-way handshake', ['three-way handshake', '3-way handshake', 'SYN']],
+  ['dhcp', 'DHCP', ['DHCP', 'APIPA']],
+  ['dns', 'DNS', ['DNS', 'domain name system']],
+  ['ipv4', 'IPv4 address', ['IPv4', 'IP address', 'IP addresses']],
+  ['ip-classes', 'IP address classes', ['class A', 'class B', 'class C', 'class D']],
+  ['private-ip', 'Private IP addresses', ['private IP', 'loopback', '127.0.0.1', 'NAT', '192.168']],
+  ['subnet', 'Subnet mask', ['subnet', 'subnet mask', 'subnetting', 'CIDR', '255.255.255.0']],
+  ['ipv6', 'IPv6 address', ['IPv6']],
+  ['mac-address', 'MAC address', ['MAC address', 'physical address', 'MAC addresses']],
+  ['wifi', 'Wi-Fi standards', ['802.11', '802.11n', '802.11ac', 'WPA2', 'WPA3', 'WEP', 'SSID']],
+  ['bluetooth', 'Bluetooth', ['Bluetooth']],
+  ['hotspot', 'Hotspot', ['hotspot', 'tethering', 'data card']],
+  ['mobile-gens', '1G to 5G', ['2G', '3G', '4G', '5G', 'LTE', 'GSM', 'CDMA', 'VoLTE']],
+  ['sat-dish', 'Satellite internet', ['VSAT', 'satellite internet']],
+  ['wireless-range', 'Wireless ranges', ['NFC', 'infrared']],
+  ['ipconfig', 'ipconfig', ['ipconfig', 'ifconfig']],
+  ['ping', 'ping', ['ping', 'ICMP']],
+  ['tracert', 'tracert', ['tracert', 'traceroute']],
+  ['netstat', 'netstat', ['netstat']],
+  ['nslookup', 'nslookup', ['nslookup']],
+  ['arp', 'arp', ['ARP', 'arp -a']],
+  ['file-sharing', 'Sharing folders', ['UNC path', 'shared folder', 'network drive', 'map network drive']],
+  ['url', 'Parts of a URL', ['URL', 'uniform resource locator']],
+  ['domains', 'Domain names', ['domain name', 'TLD', 'top-level domain', 'top level domain', '.com', '.in']],
+  ['browser', 'Web browser', ['web browser', 'browser', 'browsers', 'incognito']],
+  ['https', 'HTTP and HTTPS', ['HTTP', 'HTTPS', 'SSL', 'TLS']],
+  ['email-address', 'E-mail address', ['e-mail address', 'email address']],
+  ['email-flow', 'SMTP, POP3 and IMAP', ['SMTP', 'POP3', 'POP', 'IMAP']],
+  ['cc-bcc', 'CC and BCC', ['BCC', 'carbon copy', 'blind carbon copy', 'Reply All']],
+  ['phishing', 'Phishing e-mail', ['phishing', 'spam mail', 'spam e-mail', 'smishing', 'vishing']],
+];
+
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-const RULES = TERMS.map(([id, title, terms]) => ({
-  id, title,
+const rule = (subject: string) => ([id, title, terms]: [string, string, string[]]) => ({
+  id, title, href: seeItHref(id, subject),
   res: terms.map((t) => new RegExp(`(?<![A-Za-z0-9-])${esc(t)}(?![A-Za-z0-9-])`, /[a-z]/.test(t) ? 'gi' : 'g')),
-}));
+});
+const RULES = [...TERMS.map(rule('hardware')), ...NET_TERMS.map(rule('networking'))];
 
 export const SEE_IT_IDS = TERMS.map((t) => t[0]);
+export const NET_SEE_IT_IDS = NET_TERMS.map((t) => t[0]);
 
 /** The concepts named in a text: in the order they first appear, or (for long notes) the most mentioned first. */
 export function seeIt(text: string, max = 3, order: 'first' | 'most' = 'first'): SeeItHit[] {
@@ -158,10 +213,12 @@ export function seeIt(text: string, max = 3, order: 'first' | 'most' = 'first'):
   for (const r of RULES) {
     let at = Infinity, n = 0;
     for (const re of r.res) for (const m of text.matchAll(re)) { n++; if (m.index < at) at = m.index; }
-    if (n > 0) hits.push({ id: r.id, title: r.title, at, n });
+    if (n > 0) hits.push({ id: r.id, title: r.title, href: r.href, at, n });
   }
   hits.sort((a, b) => (order === 'most' ? b.n - a.n : 0) || a.at - b.at);
-  return hits.slice(0, max).map(({ id, title }) => ({ id, title }));
+  return hits.slice(0, max).map(({ id, title, href }) => ({ id, title, href }));
 }
 
-export const seeItHref = (id: string) => `/revise/visulator/hardware/${id}`;
+export function seeItHref(id: string, subject = 'hardware') {
+  return `/revise/visulator/${subject}/${id}`;
+}

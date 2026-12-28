@@ -205,7 +205,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         ))}
       </div>
       {revise.some((t) => visualFor(t.name)) && (
-        <div className="vz-links"><span className="muted">See the parts in real photos:</span>{revise.filter((t) => visualFor(t.name)).map((t) => <VisualLink key={t.id} topic={t.name} label={visualFor(t.name)!.title} />)}</div>
+        <div className="vz-links"><span className="muted">See these topics in pictures:</span>{revise.filter((t) => visualFor(t.name)).map((t) => <VisualLink key={t.id} topic={t.name} label={visualFor(t.name)!.title} />)}</div>
       )}
     </div>
   );

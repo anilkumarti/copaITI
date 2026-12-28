@@ -285,3 +285,15 @@
 /* "See the photos" links on other pages */
 .vz-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; color: var(--brand-700); white-space: nowrap; }
 .vz-link:hover { text-decoration: underline; }
+
+/* Subject picker (Hardware, Networking) */
+.vz-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+.card.vz-subject { display: grid; grid-template-rows: auto 1fr; gap: 12px; margin: 0; padding: 0; overflow: hidden; color: inherit; transition: box-shadow 0.15s, transform 0.15s; }
+.card.vz-subject:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-2px); }
+.vz-subject-img { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--border); overflow: hidden; }
+.vz-subject-img img { width: 100%; height: 100%; object-fit: cover; }
+.vz-subject-img .vz-drawing { padding: 10px 20px; height: 100%; }
+.vz-subject-img .vz-svg { max-height: 100%; }
+.vz-subject-text { display: grid; gap: 6px; padding: 0 16px 16px; }
+.vz-subject-text b { font-size: 1.15rem; color: var(--brand); }
+.vz-subject-meta { font-size: 0.85rem; font-weight: 600; }

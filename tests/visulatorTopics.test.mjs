@@ -11,7 +11,7 @@ const { visibleItems, passes, listQuery } = await import('../lib/visulator/index
 test('every topic pack names real concepts and sections, and is not empty', () => {
   const ids = new Set(HARDWARE.items.map((i) => i.id));
   const secs = new Set(HARDWARE.sections.map((x) => x.slug));
-  for (const p of TOPIC_PACKS) {
+  for (const p of TOPIC_PACKS.filter((x) => (x.subject ?? 'hardware') === 'hardware')) {
     for (const id of p.items ?? []) assert.ok(ids.has(id), `${p.slug}: unknown concept ${id}`);
     for (const s of p.sections ?? []) assert.ok(secs.has(s), `${p.slug}: unknown section ${s}`);
     assert.ok(visibleItems(HARDWARE, {}, 'all', null, p.slug).length >= 4, `${p.slug} has too few photos for a quiz`);
@@ -22,7 +22,7 @@ test('every topic pack names real concepts and sections, and is not empty', () =
 test('topic names as the app shows them find their photos', () => {
   assert.equal(visualFor('Output devices')?.href, '/revise/visulator/hardware?topic=output-devices');
   assert.equal(visualFor(' Ports and connectors ')?.title, 'Ports and connectors');
-  assert.equal(visualFor('Network devices')?.href, '/revise/visulator/hardware?topic=network-hardware');
+  assert.equal(visualFor('Network hardware')?.href, '/revise/visulator/hardware?topic=network-hardware');
   assert.equal(visualFor('Linux'), null);
   assert.equal(visualFor(null), null);
   const out = visibleItems(HARDWARE, {}, 'all', null, 'output-devices').map((i) => i.id);

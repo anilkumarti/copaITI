@@ -23,12 +23,14 @@ export default async function VisualQuizPage(props: Props) {
   const pack = topicPack(sp.topic);
   const topic = pack?.slug ?? null;
   const section = !topic && s.sections.some((x) => x.slug === sp.section) ? sp.section! : null;
-  let pool = visibleItems(s, marks, show, section, topic);
-  if (pool.length < 4) pool = visibleItems(s, marks, 'all', section, topic);
+  // Reference charts (a table of ports, say) have no single thing to name, so the quiz leaves them out.
+  const quizzable = (list: typeof s.items) => list.filter((i) => i.quiz !== false);
+  let pool = quizzable(visibleItems(s, marks, show, section, topic));
+  if (pool.length < 4) pool = quizzable(visibleItems(s, marks, 'all', section, topic));
   const q = listQuery({ show, section, topic });
 
   // Every concept can be a wrong choice; look-alikes and the same section are picked first.
-  const cards: QuizCard[] = s.items.map((i) => {
+  const cards: QuizCard[] = quizzable(s.items).map((i) => {
     const im = i.images[0];
     return {
       id: i.id, title: i.title, section: i.section, similar: i.similar ?? [], identify: i.identify,

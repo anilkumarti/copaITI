@@ -1,9 +1,10 @@
 import { HARDWARE } from './hardware';
+import { NETWORKING } from './networking';
 import type { VisualItem, VisualSubject } from './types';
 import { topicPack, type TopicPack } from './topics';
 
-// Subjects in the order they appear. Add Networking, Operating Systems and others here later.
-export const VISUAL_SUBJECTS: VisualSubject[] = [HARDWARE];
+// Subjects in the order they appear. Operating Systems and others can be added here later.
+export const VISUAL_SUBJECTS: VisualSubject[] = [HARDWARE, NETWORKING];
 
 export const visualSubject = (slug: string) => VISUAL_SUBJECTS.find((s) => s.slug === slug);
 

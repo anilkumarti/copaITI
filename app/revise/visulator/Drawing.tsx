@@ -1,6 +1,7 @@
 // Diagrams drawn in the app for ideas a photo cannot show well: circuit symbols, wire colours and printing colours.
 // Symbols follow IEC 60617 / IEC 60417; ANSI forms are shown where students meet both.
 import type { ReactNode } from 'react';
+import { NET_DRAWINGS } from './NetDrawings';
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
 
@@ -247,10 +248,12 @@ const DRAWINGS: Record<string, { label: string; node: ReactNode }> = {
   },
 };
 
-export const DRAWING_IDS = Object.keys(DRAWINGS);
+const ALL: Record<string, { label: string; node: ReactNode }> = { ...DRAWINGS, ...NET_DRAWINGS };
+
+export const DRAWING_IDS = Object.keys(ALL);
 
 export default function Drawing({ id }: { id: string }) {
-  const d = DRAWINGS[id];
+  const d = ALL[id];
   if (!d) return <div className="vz-missing">Missing drawing: {id}</div>;
   return <div className="vz-drawing">{d.node}</div>;
 }
