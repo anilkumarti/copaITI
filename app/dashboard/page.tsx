@@ -74,7 +74,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       return t ? [{ key: p.id, done: p.done, title: biText(t.name_en, t.name_hi, language), sub: `${weightText(t.subject_slug, t.topic_slug)} · notes, cards and a quiz`, href: `/learn/${t.topic_id}` }] : [];
     }),
     ...(plan?.stage === 'last-week' ? LAST_WEEK_PLAN.filter((d) => d.day === plan.daysLeft).map((d) => ({ key: `lw-${d.day}`, done: false, title: d.what, sub: 'Last 7 days: no new topics', href: d.href })) : []),
-    ...(plan && plan.mock !== 'done' && plan.stage !== 'last-week' ? [{ key: 'mock', done: false, title: 'Full mock this week', sub: '2 hours. Any day before Sunday ends', href: '/practice#mock' }] : []),
+    ...(plan && plan.mock !== 'done' && plan.stage !== 'last-week' ? [{ key: 'mock', done: false, title: 'Full mock this week', sub: '2 hours. Any day before Sunday ends', href: '/progress#mock' }] : []),
   ];
 
   return (

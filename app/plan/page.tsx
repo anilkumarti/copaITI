@@ -58,7 +58,7 @@ export default async function PlanPage(props: { searchParams: Promise<{ error?: 
             })}
           </ol>
           <p className="muted" style={{ marginBottom: 0 }}>
-            Every day also has revision first. {plan.mock === 'done' ? 'This week’s mock is done.' : <>Take <Link href="/practice#mock">one full mock</Link> this week.</>} If you miss a day, its topics move to the next one.
+            Every day also has revision first. {plan.mock === 'done' ? 'This week’s mock is done.' : <>Take <Link href="/progress#mock">one full mock</Link> this week.</>} If you miss a day, its topics move to the next one.
           </p>
         </div>
       )}

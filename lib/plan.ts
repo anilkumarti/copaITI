@@ -74,10 +74,10 @@ export function buildPlan(p: PlanInput): Plan {
 
 // What the last week before the exam is for. Two mocks, then only things already studied.
 export const LAST_WEEK_PLAN: { day: number; what: string; href: string; action: string }[] = [
-  { day: 7, what: 'Full mock 1, at the time of your real exam if you can', href: '/practice#mock', action: 'Full mock' },
+  { day: 7, what: 'Full mock 1, at the time of your real exam if you can', href: '/progress#mock', action: 'Full mock' },
   { day: 6, what: 'Review every question you missed in that mock', href: '/progress#tests', action: 'Open the result' },
   { day: 5, what: 'Mistakes and due revision', href: '/revise', action: 'Revise' },
-  { day: 4, what: 'Full mock 2. Aim for no blanks', href: '/practice#mock', action: 'Full mock' },
+  { day: 4, what: 'Full mock 2. Aim for no blanks', href: '/progress#mock', action: 'Full mock' },
   { day: 3, what: 'Review the second mock, then confused pairs and full forms', href: '/drills', action: 'Trainers' },
   { day: 2, what: 'Cheat sheet: commands, shortcuts and formulas', href: '/cheatsheet', action: 'Cheat sheet' },
   { day: 1, what: 'Light revision only. Check your admit card, ID and route, and sleep early', href: '/revise', action: 'Revise' },

@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { startFullMock, startScenarioAttempt } from '@/app/actions';
+import { startScenarioAttempt } from '@/app/actions';
 import Icon from '@/components/Icon';
-import MockNote from '@/components/MockNote';
 import QuickTest, { type QuickTestSubject } from '@/components/QuickTest';
 import { currentSubjects, recentTopic, type Activity } from '@/lib/currentSubject';
 import { weakTopics } from '@/lib/home';
@@ -11,8 +10,7 @@ import SubmitButton from '@/components/SubmitButton';
 import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
 import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
-import { mockHeadline, summariseMocks } from '@/lib/mocks';
-import { bySubject, getMocks, getTopics } from '@/lib/overview';
+import { bySubject, getTopics } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
@@ -23,9 +21,8 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const { error } = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [topics, profile, mocks, { data: counts }, { data: openRows }, { data: scen }, rehearsals, { data: evidence }] = await Promise.all([
-    getTopics(), getProfile(), getMocks(), supabase.rpc('paper_batch_counts'),
-    supabase.from('attempts').select('id, deadline').eq('user_id', user.id).eq('track', 'full').eq('status', 'in_progress').order('started_at', { ascending: false }).limit(1),
+  const [topics, profile, { data: counts }, { data: scen }, rehearsals, { data: evidence }] = await Promise.all([
+    getTopics(), getProfile(), supabase.rpc('paper_batch_counts'),
     supabase.rpc('scenario_counts'),
     getRehearsals(),
     supabase.rpc('forecast_data'),
@@ -34,8 +31,6 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const scenarioIn = new Map(((scen ?? []) as { subject_id: string; n: number }[]).map((r) => [r.subject_id, r.n]));
   const scenarioTotal = [...scenarioIn.values()].reduce((a, b) => a + b, 0);
   const { data: invites } = user.guest ? { data: 0 } : await supabase.rpc('challenge_invites_count');
-  const open = openRows?.[0];
-  const mockOpen = !!open && (!open.deadline || Date.parse(open.deadline) > Date.now());
   const focus = profile?.focus_subjects ?? [];
   const language = asLang(profile?.language);
 
@@ -65,22 +60,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
       <div className="page-head"><div><h1>Practice</h1></div></div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
-      <div className="qt-hero">
       {quick.length > 0 && <QuickTest subjects={quick} start={{ subject: startSubject, topic: startTopic }} />}
-      <section className="next-step qt-mock" id="mock" aria-labelledby="full-mock">
-        <div>
-          <div className="next-eyebrow">Like the real exam</div>
-          <h2 className="next-title" id="full-mock" style={{ color: 'inherit' }}>Full mock test</h2>
-          <div className="next-body">75 trade and 25 general questions in 2 hours. No negative marking.</div>
-          {mocks.length > 0 && <div className="next-body"><Link href="/progress" style={{ color: 'inherit' }}>{mockHeadline(summariseMocks(mocks))}</Link></div>}
-        </div>
-        <div className="next-actions">
-          <form action={startFullMock}><SubmitButton className="btn light" pendingText="Opening…">{mockOpen ? 'Continue mock' : 'Start a mock'}</SubmitButton></form>
-          <Link href="/challenges/new" className="btn outline-light">Challenge a friend</Link>
-        </div>
-      </section>
-      </div>
-      <MockNote />
       <RehearsalCard list={rehearsals} now={Date.now()} compact />
 
       <div className="tool-grid">

@@ -8,7 +8,7 @@ import SubmitButton from '@/components/SubmitButton';
 export type QuickTestTopic = { id: string; name: string; available: number; weak: boolean };
 export type QuickTestSubject = { id: string; name: string; track: string; current: boolean; topics: QuickTestTopic[] };
 
-const COUNTS = [10, 25, 50, 100];
+const COUNTS = [5, 10, 25, 50, 100];
 const SECONDS_EACH = 72; // exam mode: the real paper's 2 hours for 100 questions
 
 // "Your test": a custom test in a few taps, set up for what the student is studying now.
@@ -26,7 +26,9 @@ export default function QuickTest({ subjects, start }: { subjects: QuickTestSubj
   const minutes = Math.round((n * SECONDS_EACH) / 60);
 
   return (
-    <form action={startAttempt} className="card qt" aria-labelledby="qt-title">
+    <div className="qt-wrap">
+    <span className="qt-blob a" aria-hidden="true" /><span className="qt-blob b" aria-hidden="true" /><span className="qt-blob c" aria-hidden="true" />
+    <form action={startAttempt} className="qt" aria-labelledby="qt-title">
       <input type="hidden" name="track" value={subject.track} />
       <input type="hidden" name="subject_id" value={subject.id} />
       <input type="hidden" name="topic_id" value={topic?.id ?? ''} />
@@ -34,7 +36,7 @@ export default function QuickTest({ subjects, start }: { subjects: QuickTestSubj
       <input type="hidden" name="mode" value={mode} />
 
       <div className="qt-head">
-        <h2 id="qt-title"><Icon name="bolt" size={20} /> Your test</h2>
+        <h2 id="qt-title"><span className="qt-icon" aria-hidden="true"><Icon name="bolt" size={19} /></span> Your test</h2>
         <label className="qt-subject">
           <span className="sr-only">Subject</span>
           <select value={subject.id} onChange={(e) => { setSubjectId(e.target.value); setTopicId(''); }}>
@@ -90,5 +92,6 @@ export default function QuickTest({ subjects, start }: { subjects: QuickTestSubj
         ? <button type="button" className="btn qt-start" disabled>No questions here yet</button>
         : <SubmitButton className="btn qt-start" pendingText="Starting…">{`Start ${n} question${n === 1 ? '' : 's'} · ${topic ? topic.name : `All ${subject.name}`}`}</SubmitButton>}
     </form>
+    </div>
   );
 }

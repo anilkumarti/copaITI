@@ -35,7 +35,7 @@ export default async function ProgressPage(props: { searchParams: Promise<{ test
 
       <RehearsalCard list={rehearsals} now={Date.now()} compact />
 
-      <div className="card">
+      <div className="card" id="mock">
         <div className="card-head"><h2>Full mocks</h2><span className="hint">75 trade + 25 general, 2 hours</span></div>
         <p className="mock-head">
           <b>{mockHeadline(s)}</b>{s.scores.length > 0 && ' out of 100'}.
