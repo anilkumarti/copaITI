@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { chatGptUrl } from '@/lib/aiImprove';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -35,16 +36,33 @@ export default function CopyPrompts({ full, weak, subject, lead }: { full: strin
     window.setTimeout(() => setMsg(null), 4000);
   }
 
+  // Opens ChatGPT with the full prompt already in its message box. A prompt too long for a link is
+  // copied instead and ChatGPT opens empty, ready to paste. Nothing is sent until the student presses send.
+  const url = chatGptUrl(full);
+  function openChatGpt() {
+    const copying = copyText(full); // start while this page still has focus
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+    copying.then((ok) => {
+      setMsg(ok
+        ? { ok, text: 'Prompt copied and ChatGPT opened. Paste it into the message box (Ctrl+V or Cmd+V, or long-press and Paste on a phone) and send.' }
+        : { ok, text: 'ChatGPT opened, but the prompt could not be copied. Use "Preview" and copy the text by hand.' });
+      window.setTimeout(() => setMsg(null), 9000);
+    });
+  }
+
   return (
     <div className="pf-ai">
       <div className="pf-ai-buttons">
         {lead}
-        <button type="button" className="btn" onClick={() => copy('full')}>Copy AI Improvement Prompt</button>
+        {url
+          ? <a className="btn pf-gpt" href={url} target="_blank" rel="noopener noreferrer">Open in ChatGPT ↗</a>
+          : <button type="button" className="btn pf-gpt" onClick={openChatGpt}>Open in ChatGPT ↗</button>}
+        <button type="button" className="btn secondary" onClick={() => copy('full')}>Copy AI Improvement Prompt</button>
         <button type="button" className="btn secondary" onClick={() => copy('weak')}>Copy Weak Topics Only</button>
         <button type="button" className="pf-link" onClick={() => setShown(shown ? null : 'full')} aria-expanded={shown !== null}>{shown ? 'Hide preview' : 'Preview'}</button>
       </div>
       <p className="muted pf-small">
-        The copy buttons give a prompt for ChatGPT, Claude or Gemini, built from all your {subject} answers (about {Math.round(full.length / 1000)}k characters).
+        Open in ChatGPT, or copy the prompt for ChatGPT, Claude or Gemini. It is built from all your {subject} answers (about {Math.round(full.length / 1000)}k characters).
       </p>
       <div aria-live="polite">{msg && <p className={`pf-toast${msg.ok ? '' : ' bad'}`}>{msg.ok ? '✓ ' : ''}{msg.text}</p>}</div>
       {shown && (

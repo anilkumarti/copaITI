@@ -6,6 +6,9 @@
 .pf-ai-card { border-color: color-mix(in srgb, var(--brand-600) 30%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--brand-600) 6%, var(--surface)), var(--surface) 60%); }
 .pf-ai-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pf-ai-buttons .btn { width: auto; }
+/* Open in ChatGPT: ChatGPT green, darkened so white text passes contrast, so it reads as a different action from the copy buttons. */
+.pf-ai-buttons .btn.pf-gpt { background: #0a7d61; border-color: #0a7d61; color: #fff; text-decoration: none; }
+.pf-ai-buttons .btn.pf-gpt:hover { background: #08664f; border-color: #08664f; }
 .pf-toast { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; background: var(--success-bg, #f0fdf4); color: var(--success); border: 1px solid #bbf7d0; animation: pf-in 0.2s ease-out; }
 .pf-toast.bad { background: var(--danger-bg, #fef2f2); color: var(--danger); border-color: #fecaca; }
 .pf-ai .chips { margin: 12px 0 8px; }
