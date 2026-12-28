@@ -48,7 +48,7 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const quick: QuickTestSubject[] = subjects
     .map((s) => ({
       id: s.id, name: biText(s.name_en, s.name_hi, language), track: s.track, current: current.includes(s.id),
-      topics: s.topics.filter((t) => t.available > 0).map((t) => ({ id: t.topic_id, name: biText(t.name_en, t.name_hi, language), available: t.available, weak: weak.has(t.topic_id) })),
+      topics: s.topics.filter((t) => t.available > 0).map((t) => ({ id: t.topic_id, name: biText(t.name_en, t.name_hi, language), available: t.available, seen: t.seen, weak: weak.has(t.topic_id) })),
     }))
     .filter((s) => s.topics.length > 0)
     .sort((a, b) => Number(b.current) - Number(a.current));

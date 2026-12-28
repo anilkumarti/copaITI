@@ -173,7 +173,9 @@ export async function startBatchAttempt(formData: FormData) {
 export async function startAttempt(formData: FormData) {
   const track = String(formData.get('track'));
   const subjectId = String(formData.get('subject_id'));
-  const topicId = String(formData.get('topic_id') ?? '') || null;
+  // "Your test" can send several topics; every other form sends one topic or none.
+  const topicIds = [...new Set(formData.getAll('topic_ids').map(String).filter((v) => UUID.test(v)))];
+  const topicId = topicIds.length === 1 ? topicIds[0] : String(formData.get('topic_id') ?? '') || null;
   const mode = String(formData.get('mode'));
   const count = Number(formData.get('count') ?? 25);
   const negative = formData.get('negative') === 'on';
@@ -189,6 +191,8 @@ export async function startAttempt(formData: FormData) {
     p_count: count,
     p_negative: negative,
     ...(unattempted ? { p_unattempted: true } : {}),
+    // Sent only for several topics, so every other test is started exactly as before.
+    ...(topicIds.length > 1 ? { p_topic_ids: topicIds } : {}),
   });
   if (error || !data) {
     redirect(`/practice/${subjectId}?error=${encodeURIComponent(error?.message ?? 'Could not start')}`);
