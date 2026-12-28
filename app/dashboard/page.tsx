@@ -17,6 +17,7 @@ import { isOptional, shareKey, syllabusProgress, TOPIC_MARKS, weightText } from 
 import { forecast, mockPercent, type ForecastRow } from '@/lib/forecast';
 import { COUNTS_FROM } from '@/lib/mocks';
 import { greetingNow } from '@/lib/format';
+import { currentFirst, currentSubjects, previousSubject, topicToRevise, type Activity } from '@/lib/currentSubject';
 import { doNow, nextTopic, planFor, revisionDone, weakTopics, type Now } from '@/lib/home';
 import { asLang, Bi, biText, type Lang } from '@/lib/lang';
 import { getHome, getMocks, pctOf, progressText, type TopicRow } from '@/lib/overview';
@@ -40,11 +41,9 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
   const focus = profile?.focus_subjects ?? [];
   const goal = profile?.daily_goal ?? 20;
   const plan = profile?.plan_minutes ? planFor(home, profile.plan_minutes, profile.target_date) : null;
-  const weak = weakTopics(home.topics).slice(0, 3);
   const streak = home.streak?.current ?? 0;
   const milestone = [100, 50, 30, 14, 7, 3].find((n) => streak >= n);
   const byId = new Map(home.topics.map((t) => [t.topic_id, t]));
-  const factsTopic = plan?.today[0] ? byId.get(plan.today[0].id) : nextTopic(home.topics.filter((t) => t.cards > 0), focus);
   const daily = home.daily;
   // First answers per topic, weighted by recency (forecast_data). If that call fails, fall back to the plain lifetime totals.
   type Evidence = Pick<ForecastRow, 'n' | 'c' | 'w' | 'wc' | 'n_wk' | 'w_wk' | 'wc_wk'> & { topic_id: string };
@@ -53,6 +52,17 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
     ...t,
     ...(ev ? { n: 0, c: 0, w: 0, wc: 0, n_wk: 0, w_wk: 0, wc_wk: 0, ...ev.get(t.topic_id) } : { n: t.attempted, c: t.correct, w: t.attempted, wc: t.correct }),
   }));
+  // What the student is on now (their "Currently studying" choice, else last week's practice) comes first on Home;
+  // the subject they studied before that keeps one small share, so it does not fade.
+  const activity: Map<string, Activity> | null = ev ? new Map([...ev].map(([id, e]) => [id, { recent: e.n - (e.n_wk ?? 0), earlier: e.w_wk ?? 0 }])) : null;
+  const current = currentSubjects(home.topics, focus, activity, home.today_topics.map((t) => t.topic_id));
+  const previous = previousSubject(home.topics, current, activity);
+  const weak = currentFirst(weakTopics(home.topics), current, 3, 2);
+  const planTopicToday = plan?.today[0] ? byId.get(plan.today[0].id) : undefined;
+  const factsTopic = current.length
+    ? topicToRevise(home.topics, current, activity, 'recent', [planTopicToday, nextTopic(home.topics.filter((t) => t.cards > 0), current)].filter((t): t is TopicRow => !!t))
+    : planTopicToday ?? nextTopic(home.topics.filter((t) => t.cards > 0), focus);
+  const earlierTopic = previous ? topicToRevise(home.topics, [previous], activity, 'earlier') : undefined;
   const fullMocks = mocks.filter((m) => m.answered >= COUNTS_FROM).map((m) => ({ at: m.at, pct: mockPercent(m) }));
   const fc = forecast(rows, TOPIC_MARKS, fullMocks);
   const answered = rows.reduce((a, t) => a + t.n, 0);
@@ -122,7 +132,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         )}
       </div>
 
-      {!user.guest && <SyllabusCard topics={home.topics} language={language} />}
+      {!user.guest && <SyllabusCard topics={home.topics} language={language} current={current} />}
 
       {weak.length > 0 && (
         <div className="card">
@@ -139,6 +149,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       )}
 
       {factsTopic && factsTopic.cards > 0 && <Suspense fallback={null}><QuickFacts topic={factsTopic} language={language} day={home.today} /></Suspense>}
+      {earlierTopic && earlierTopic.cards > 0 && earlierTopic.topic_id !== factsTopic?.topic_id && <Suspense fallback={null}><QuickFacts topic={earlierTopic} language={language} day={home.today} earlier /></Suspense>}
 
       <ForecastCard f={fc} answered={answered} />
     </div>
@@ -223,26 +234,29 @@ function Goal({ done, goal, days, today, streak }: { done: number; goal: number;
 }
 
 // The topic's shared cards for Quick revision; the list shows five at a time and moves on each time it is opened.
-async function QuickFacts({ topic, language }: { topic: TopicRow; language: Lang; day: string }) {
+// earlier: a topic from the subject studied before the current one, so it stays fresh.
+async function QuickFacts({ topic, language, earlier = false }: { topic: TopicRow; language: Lang; day: string; earlier?: boolean }) {
   const cards = await topicCards(topic.topic_id, topic.name_en);
   return (
     <QuickFactsList
       topicId={topic.topic_id}
-      title={`Facts on ${biText(topic.name_en, topic.name_hi, language)}`}
+      title={`${earlier ? 'Keep fresh: ' : ''}Facts on ${biText(topic.name_en, topic.name_hi, language)}`}
       facts={cards.map((c) => ({ id: c.id, front: <Bi en={c.front_en} hi={c.front_hi} lang={language} />, back: <Bi en={c.back_en} hi={c.back_hi} lang={language} /> }))}
     />
   );
 }
 
 // Weighted syllabus completion from the student's own ticks (same rule as the Syllabus tracker).
-function SyllabusCard({ topics, language }: { topics: TopicRow[]; language: Lang }) {
+// Unfinished topics: two from the subject being studied now (when it has any left), then the biggest elsewhere.
+function SyllabusCard({ topics, language, current }: { topics: TopicRow[]; language: Lang; current: string[] }) {
   const done = (t: TopicRow) => t.subtopics > 0 && t.subtopics_done === t.subtopics;
   const p = syllabusProgress(topics.map((t) => ({ subject: t.subject_slug, topic: t.topic_slug, done: done(t) })));
   const subjects = [...new Map(topics.filter((t) => !isOptional(t.subject_slug)).sort((a, b) => Number(b.track === 'trade') - Number(a.track === 'trade') || a.subject_order - b.subject_order).map((t) => [t.subject_slug, t])).values()];
-  const next = topics
+  const left = topics
     .filter((t) => !isOptional(t.subject_slug) && !done(t))
-    .sort((a, b) => (p.shares.get(shareKey(b.subject_slug, b.topic_slug))?.share ?? 0) - (p.shares.get(shareKey(a.subject_slug, a.topic_slug))?.share ?? 0))
-    .slice(0, 3);
+    .sort((a, b) => (p.shares.get(shareKey(b.subject_slug, b.topic_slug))?.share ?? 0) - (p.shares.get(shareKey(a.subject_slug, a.topic_slug))?.share ?? 0));
+  const next = currentFirst(left, current, 3, 2);
+  const ownFirst = next.some((t) => current.includes(t.subject_id));
   return (
     <div className="card dash-syl">
       <div className="card-head"><h2>Syllabus progress</h2><Link href="/syllabus" className="hint">Open tracker</Link></div>
@@ -253,7 +267,7 @@ function SyllabusCard({ topics, language }: { topics: TopicRow[]; language: Lang
       <div className={`bar ${p.pct === 100 ? 'good' : ''}`} role="progressbar" aria-label="Syllabus completed" aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${p.pct}%` }} /></div>
       {next.length > 0 && (
         <div className="mini-list">
-          <small className="muted">Not done yet, biggest first</small>
+          <small className="muted">{ownFirst ? 'Not done yet: your current subject first' : 'Not done yet, biggest first'}</small>
           {next.map((t) => (
             <div key={t.topic_id} className="mini-row">
               <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{biText(t.subject_en, t.subject_hi, language)} · {weightText(t.subject_slug, t.topic_slug).toLowerCase()}</small></Link>
