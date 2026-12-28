@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { startAttempt } from '@/app/actions';
 import Icon from '@/components/Icon';
@@ -7,7 +8,7 @@ import SubmitButton from '@/components/SubmitButton';
 
 // seen: questions in the topic the student has answered at least once.
 export type QuickTestTopic = { id: string; name: string; available: number; seen: number; weak: boolean };
-export type QuickTestSubject = { id: string; name: string; track: string; current: boolean; topics: QuickTestTopic[] };
+export type QuickTestSubject = { id: string; slug: string; name: string; track: string; current: boolean; topics: QuickTestTopic[] };
 
 const COUNTS = [5, 10, 25, 50, 100];
 const SECONDS_EACH = 72; // exam mode: the real paper's 2 hours for 100 questions
@@ -94,6 +95,7 @@ export default function QuickTest({ subjects, start }: { subjects: QuickTestSubj
           <div className="qt-progress-text">
             <b>{subject.name}</b>
             <span>{pct(subjectTried, subjectTotal)}% of {subjectTotal} questions attempted</span>
+            <Link href={`/performance/${subject.slug}`} className="qt-perf">View performance <span aria-hidden="true">→</span></Link>
           </div>
           <div className="qt-stats">
             <div className="qt-stat"><b>{subjectTried}</b><span>attempted</span></div>

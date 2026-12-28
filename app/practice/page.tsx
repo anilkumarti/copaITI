@@ -47,32 +47,17 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const weak = new Set(weakTopics(topics).map((t) => t.topic_id));
   const quick: QuickTestSubject[] = subjects
     .map((s) => ({
-      id: s.id, name: biText(s.name_en, s.name_hi, language), track: s.track, current: current.includes(s.id),
+      id: s.id, slug: s.slug, name: biText(s.name_en, s.name_hi, language), track: s.track, current: current.includes(s.id),
       topics: s.topics.filter((t) => t.available > 0).map((t) => ({ id: t.topic_id, name: biText(t.name_en, t.name_hi, language), available: t.available, seen: t.seen, weak: weak.has(t.topic_id) })),
     }))
     .filter((s) => s.topics.length > 0)
     .sort((a, b) => Number(b.current) - Number(a.current));
   const startSubject = quick[0]?.id ?? '';
   const startTopic = recentTopic(topics, [startSubject], activity, (t) => t.available > 0)?.topic_id ?? '';
-  // "View performance" for the subjects being studied now (else the one "Your test" opens on), as on each subject's page.
-  const studying = subjects.filter((s) => (current.length ? current.includes(s.id) : s.id === startSubject));
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1>Practice</h1>
-          {studying.length > 0 && (
-            <div className="perf-links">
-              {studying.map((s) => (
-                <Link key={s.id} href={`/performance/${s.slug}`} className="btn secondary">
-                  View performance · {biText(s.name_en, s.name_hi, language)} <span aria-hidden="true">→</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      <div className="page-head"><div><h1>Practice</h1></div></div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
       {quick.length > 0 && <QuickTest subjects={quick} start={{ subject: startSubject, topic: startTopic }} />}

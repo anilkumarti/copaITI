@@ -2359,8 +2359,7 @@ tbody tr:hover td { background: #f8fafc; }
   .nb-table:not(.vin-notes .nb-table) td:first-child { font-weight: 600; color: var(--text); }
 }
 
-
-/* Practice: "View performance" for the subjects being studied now. */
-.perf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.perf-links .btn { display: inline-flex; width: auto; gap: 6px; }
-@media (max-width: 640px) { .perf-links .btn { flex: 1 1 100%; justify-content: center; } }
+/* Your test: the picked subject's performance page, under its progress line. */
+.qt-perf { display: inline-flex; justify-self: start; align-items: center; gap: 4px; margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #2b46b8; text-decoration: none; }
+.qt-perf:hover { text-decoration: underline; }
+.qt-progress-text .qt-perf span { font-size: inherit; color: inherit; }
