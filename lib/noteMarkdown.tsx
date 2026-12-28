@@ -45,6 +45,9 @@ function repairCollapsedTables(lines: string[]): string[] {
 // A backslash at the end of a line is a Markdown hard-break marker that chat apps add; it is not content.
 const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1').replace(/[ \t]*\\$/gm, '');
 
+// A column name as plain text, for the label a phone shows above each table value.
+const label = (t: string) => t.replace(/\*\*|`/g, '').trim();
+
 // Pipes inside `code` belong to the code, not to the table, so hide them while splitting.
 const hidePipes = (t: string) => t.replace(/`[^`]*`/g, (m) => m.replace(/\|/g, '\u0001'));
 const showPipes = (t: string) => t.replace(/\u0001/g, '|');
@@ -153,7 +156,8 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
         <div key={k++} className="nb-table">
           <table>
             <thead><tr>{head.map((c, n) => <th key={n}>{inline(c, `th${n}`)}</th>)}</tr></thead>
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m}>{inline(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
+            {/* data-label: on phones each row shows as a card, with the column name above each value. */}
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m} data-label={label(head[m] ?? '')}>{inline(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),
