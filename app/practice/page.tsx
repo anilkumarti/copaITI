@@ -54,10 +54,25 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
     .sort((a, b) => Number(b.current) - Number(a.current));
   const startSubject = quick[0]?.id ?? '';
   const startTopic = recentTopic(topics, [startSubject], activity, (t) => t.available > 0)?.topic_id ?? '';
+  // "View performance" for the subjects being studied now (else the one "Your test" opens on), as on each subject's page.
+  const studying = subjects.filter((s) => (current.length ? current.includes(s.id) : s.id === startSubject));
 
   return (
     <>
-      <div className="page-head"><div><h1>Practice</h1></div></div>
+      <div className="page-head">
+        <div>
+          <h1>Practice</h1>
+          {studying.length > 0 && (
+            <div className="perf-links">
+              {studying.map((s) => (
+                <Link key={s.id} href={`/performance/${s.slug}`} className="btn secondary">
+                  View performance · {biText(s.name_en, s.name_hi, language)} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
       {quick.length > 0 && <QuickTest subjects={quick} start={{ subject: startSubject, topic: startTopic }} />}
