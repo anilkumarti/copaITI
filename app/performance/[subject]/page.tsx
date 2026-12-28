@@ -78,6 +78,10 @@ export default async function PerformancePage(props: { params: Promise<{ subject
   const blanks = freeMarks(inRange);
   const topicName = (i: number) => (data.topics[i] ? biText(data.topics[i].name_en, data.topics[i].name_hi, language) : 'Other');
   const practiceHref = `/practice/${data.subject.id}`;
+  // The chart's comparison (last 10 tests against the 10 before, weighted by answers), so the Improvement card agrees with it.
+  const ins = trendInsights(r.trend);
+  // Monthly bars say something only once there are answers in two or more months.
+  const months = r.monthly.filter((b) => b.answered > 0).length;
   const topicNameOf = (t: { name_en: string; name_hi: string | null }) => biText(t.name_en, t.name_hi, language);
 
   return (
@@ -95,6 +99,14 @@ export default async function PerformancePage(props: { params: Promise<{ subject
           <Link key={x.key} href={x.key === 'all' ? `/performance/${slug}` : `/performance/${slug}?range=${x.key}`} className={`chip${x.key === range ? ' on' : ''}`} aria-current={x.key === range ? 'page' : undefined} scroll={false}>{x.label}</Link>
         ))}
       </nav>
+
+      {all.tests > 0 && r.tests > 0 && (
+        <nav className="pf-jump" aria-label="Sections on this page">
+          {[['pf-overall', 'Overall'], ['pf-weak', 'Study next'], ['pf-topics', 'Topics'], ['pf-loss', 'Why marks go'], ['pf-fixq', 'Questions to fix'], ['pf-trend', 'Trend']].map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{label}</a>
+          ))}
+        </nav>
+      )}
 
       {all.tests === 0 ? (
         <div className="card empty">
@@ -161,9 +173,9 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                   <Stat label="Accuracy" value={r.accuracy === null ? '–' : `${r.accuracy}%`} sub="Right ÷ answered. Skips not counted." meter={r.accuracy} />
                   <Stat label="Score" value={r.scorePct === null ? '–' : `${r.scorePct}%`} sub="Marks ÷ marks available, negative marking included" meter={r.scorePct} />
                   <Stat label="Completion" value={r.completion === null ? '–' : `${r.completion}%`} sub="Answered ÷ questions shown" meter={r.completion} />
-                  <Stat label="Improvement" value={r.improvement ? `${signed(r.improvement.delta)} pts` : '–'}
-                    sub={r.improvement ? `Accuracy: last 5 tests ${r.improvement.now}%, 5 before ${r.improvement.before}%` : 'Needs 10 tests with enough answers'}
-                    tone={r.improvement ? (r.improvement.delta > 0 ? 'good' : r.improvement.delta < 0 ? 'bad' : '') : ''} />
+                  <Stat label="Improvement" value={ins.recent ? `${signed(ins.recent.delta)} pts` : '–'}
+                    sub={ins.recent ? `Accuracy: last ${ins.recent.size} tests ${ins.recent.now}%, ${ins.recent.size} before ${ins.recent.before}%` : 'Needs 8 tests with answers'}
+                    tone={ins.recent ? (ins.recent.delta >= 5 ? 'good' : ins.recent.delta <= -5 ? 'bad' : '') : ''} />
                   <Stat label="Tests attempted" value={String(r.tests)} sub="With at least one question from this subject" />
                   <Stat label="Questions attempted" value={String(r.unique.questions)} sub={`Different questions. ${r.answers.shown} shown in all tests together.`} />
                   <Stat label="Marks obtained" value={`${r.marks}`} sub={`Out of ${r.maxMarks} available`} />
@@ -179,6 +191,68 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                   <SplitBar correct={r.unique.correct} wrong={r.unique.wrong} skipped={r.unique.skipped} />
                   <p className="muted pf-small">Each different question is counted once, by your latest answer. A question you skipped counts as skipped only if you never answered it.</p>
                 </div>
+              </section>
+
+              <div className="pf-two">
+                <section className="card" aria-labelledby="pf-weak">
+                  <div className="card-head"><h2 id="pf-weak">What to study next</h2><span className="hint">Most marks at stake first</span></div>
+                  {r.weak.length === 0 ? <p className="muted">No weak area stands out in this period. Keep taking mixed tests.</p> : (
+                    <ol className="pf-weak">
+                      {r.weak.slice(0, 8).map((w) => (
+                        <li key={w.topic.id} className={w.priority}>
+                          <div className="pf-weak-head">
+                            <Link href={`/learn/${w.topic.id}`}><b>{biText(w.topic.name_en, w.topic.name_hi, language)}</b></Link>
+                            <VisualLink topic={w.topic.name_en} />
+                            <span className={`pf-pri ${w.priority}`}>{PRIORITY[w.priority]}</span>
+                          </div>
+                          <small>{w.reasons.join(' · ')}</small>
+                          <div className="pf-fix">
+                            <form action={startTopicQuiz}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn secondary" pendingText="Starting…">Quiz this topic</SubmitButton></form>
+                            {(w.topic.fix ?? 0) > 0 && (
+                              <form action={startMistakesAttempt}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn light" pendingText="Starting…">Fix {w.topic.fix} {w.topic.fix === 1 ? 'mistake' : 'mistakes'}</SubmitButton></form>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </section>
+                <section className="card" aria-labelledby="pf-strong">
+                  <div className="card-head"><h2 id="pf-strong">Your strengths</h2></div>
+                  {r.strong.length === 0 ? <p className="muted">Strengths appear once a topic has 10 or more answers at 80% or better, or clear improvement.</p> : (
+                    <ul className="pf-strong">
+                      {r.strong.slice(0, 8).map((s) => (
+                        <li key={s.topic.id}><b>{biText(s.topic.name_en, s.topic.name_hi, language)}</b><small>{s.reasons.join(' · ')}</small></li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              </div>
+
+              <section className="card" aria-labelledby="pf-topics">
+                <div className="card-head"><h2 id="pf-topics">Topic by topic</h2><span className="hint">Syllabus topics · different questions, latest answer</span></div>
+                <div className="pf-table">
+                  <table>
+                    <thead><tr><th>Topic</th><th>Accuracy</th><th className="n">Done</th><th className="n">Right</th><th className="n">Wrong</th><th className="n">Tests</th><th className="n">Not tried</th><th>Trend</th><th>Status</th></tr></thead>
+                    <tbody>
+                      {[...r.topics].sort((a, b) => order(a.status) - order(b.status) || (a.accuracy ?? 101) - (b.accuracy ?? 101)).map((t) => (
+                        <tr key={t.topic.id} className={t.status === 'weak' ? 'weak' : ''}>
+                          <td data-label="" className="pf-name"><Link href={`/learn/${t.topic.id}`}>{biText(t.topic.name_en, t.topic.name_hi, language)}</Link>{t.weight >= 1 && <small className="muted"> · ≈{Math.round(t.weight)} in exam</small>} <VisualLink topic={t.topic.name_en} label="Pictures" /></td>
+                          <td data-label="Accuracy" className="pf-acc"><Meter value={t.accuracy} tone={STATUS[t.status].tone} /> {t.accuracy === null ? '–' : `${t.accuracy}%`}</td>
+                          <td data-label="Done" className="n">{t.unique}</td><td data-label="Right" className="n">{t.correct}</td><td data-label="Wrong" className="n">{t.wrong}</td><td data-label="Tests" className="n">{t.tests}</td>
+                          <NotTried b={bankBy.get(t.topic.id)} />
+                          <td data-label="Trend">{t.trend === null ? <span className="muted">–</span> : <span className={t.trend >= 5 ? 'pf-up' : t.trend <= -5 ? 'pf-down' : 'muted'}>{t.trend >= 5 ? '▲' : t.trend <= -5 ? '▼' : '•'} {signed(t.trend)}</span>}</td>
+                          <td data-label="Status">
+                            {t.unique === 0 ? (
+                              <form action={startTopicQuiz} className="pf-start"><input type="hidden" name="topic" value={t.topic.id} /><span className="chip">Not started</span> <SubmitButton className="btn secondary small" pendingText="…">Start</SubmitButton></form>
+                            ) : <span className={`chip ${STATUS[t.status].tone}`}>{STATUS[t.status].label}</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="muted pf-small">Strong: 80% or more. Average: 60 to 79%. Weak: under 60%. A topic needs 5 different questions answered to get a status. Trend compares your later answers in the topic with your earlier ones.</p>
               </section>
 
               <div className="pf-two">
@@ -229,6 +303,14 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                 </section>
               </div>
 
+              <section className="card" aria-labelledby="pf-fixq">
+                <div className="card-head"><h2 id="pf-fixq">Questions to fix</h2><span className="hint">All time · each question in one list</span></div>
+                {all.answers.rated === 0 && <p className="muted pf-small" style={{ marginTop: 0 }}>Tip: tap Sure, Unsure or Guessed while answering. Then this page can show the answers you were sure of but got wrong, and your lucky guesses.</p>}
+                <QuestionGroup title="Sure, but wrong" note="You were confident and still wrong. These are misunderstandings: fix them first." list={lists.sureWrong} topicName={topicName} tone="bad" open />
+                <QuestionGroup title="Questions you keep missing" note="Wrong two or more times." list={lists.keepMissing} topicName={topicName} tone="mid" open={lists.sureWrong.length === 0} />
+                <QuestionGroup title="Lucky guesses" note="You guessed and got them right, so you may not really know them." list={lists.lucky} topicName={topicName} tone="" />
+              </section>
+
               <section className="card" aria-labelledby="pf-kept">
                 <div className="card-head"><h2 id="pf-kept">Still remember it?</h2><span className="hint">All time · questions you got right, asked again a week or more later</span></div>
                 {kept.checked < 5 ? (
@@ -256,64 +338,22 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                 )}
               </section>
 
-              <div className="pf-two">
-                <section className="card" aria-labelledby="pf-weak">
-                  <div className="card-head"><h2 id="pf-weak">What to study next</h2><span className="hint">Most marks at stake first</span></div>
-                  {r.weak.length === 0 ? <p className="muted">No weak area stands out in this period. Keep taking mixed tests.</p> : (
-                    <ol className="pf-weak">
-                      {r.weak.slice(0, 8).map((w) => (
-                        <li key={w.topic.id} className={w.priority}>
-                          <div className="pf-weak-head">
-                            <Link href={`/learn/${w.topic.id}`}><b>{biText(w.topic.name_en, w.topic.name_hi, language)}</b></Link>
-                            <VisualLink topic={w.topic.name_en} />
-                            <span className={`pf-pri ${w.priority}`}>{PRIORITY[w.priority]}</span>
-                          </div>
-                          <small>{w.reasons.join(' · ')}</small>
-                          <div className="pf-fix">
-                            <form action={startTopicQuiz}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn secondary" pendingText="Starting…">Quiz this topic</SubmitButton></form>
-                            {(w.topic.fix ?? 0) > 0 && (
-                              <form action={startMistakesAttempt}><input type="hidden" name="topic" value={w.topic.id} /><SubmitButton className="btn light" pendingText="Starting…">Fix {w.topic.fix} {w.topic.fix === 1 ? 'mistake' : 'mistakes'}</SubmitButton></form>
-                            )}
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </section>
-                <section className="card" aria-labelledby="pf-strong">
-                  <div className="card-head"><h2 id="pf-strong">Your strengths</h2></div>
-                  {r.strong.length === 0 ? <p className="muted">Strengths appear once a topic has 10 or more answers at 80% or better, or clear improvement.</p> : (
-                    <ul className="pf-strong">
-                      {r.strong.slice(0, 8).map((s) => (
-                        <li key={s.topic.id}><b>{biText(s.topic.name_en, s.topic.name_hi, language)}</b><small>{s.reasons.join(' · ')}</small></li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              </div>
-
-              <section className="card" aria-labelledby="pf-fixq">
-                <div className="card-head"><h2 id="pf-fixq">Questions to fix</h2><span className="hint">All time · each question in one list</span></div>
-                {all.answers.rated === 0 && <p className="muted pf-small" style={{ marginTop: 0 }}>Tip: tap Sure, Unsure or Guessed while answering. Then this page can show the answers you were sure of but got wrong, and your lucky guesses.</p>}
-                <QuestionGroup title="Sure, but wrong" note="You were confident and still wrong. These are misunderstandings: fix them first." list={lists.sureWrong} topicName={topicName} tone="bad" open />
-                <QuestionGroup title="Questions you keep missing" note="Wrong two or more times." list={lists.keepMissing} topicName={topicName} tone="mid" open={lists.sureWrong.length === 0} />
-                <QuestionGroup title="Lucky guesses" note="You guessed and got them right, so you may not really know them." list={lists.lucky} topicName={topicName} tone="" />
-              </section>
-
               <section className="card" aria-labelledby="pf-trend">
                 <div className="card-head"><h2 id="pf-trend">How your accuracy is moving</h2><span className="hint">{r.trend.length < r.tests ? `Last ${r.trend.length} tests` : 'Oldest to newest'} · tap a point to open the test</span></div>
-                <TrendChart points={r.trend} titles={r.trend.map((t) => { const row = r.history.find((h) => h.test.id === t.id); return row ? testName(row) : 'Test'; })} ins={trendInsights(r.trend)} />
+                <TrendChart points={r.trend} titles={r.trend.map((t) => { const row = r.history.find((h) => h.test.id === t.id); return row ? testName(row) : 'Test'; })} ins={ins} />
               </section>
 
-              <div className="pf-two">
+              <div className={months >= 2 ? 'pf-two' : undefined}>
                 <section className="card" aria-labelledby="pf-week">
-                  <div className="card-head"><h2 id="pf-week">Weekly</h2><span className="hint">Accuracy · answers</span></div>
+                  <div className="card-head"><h2 id="pf-week">Weekly</h2><span className="hint">Accuracy · answers{months < 2 ? ' · monthly bars appear once you have two months of answers' : ''}</span></div>
                   <Columns buckets={r.weekly} label="Accuracy in each of the last 8 weeks" />
                 </section>
-                <section className="card" aria-labelledby="pf-month">
-                  <div className="card-head"><h2 id="pf-month">Monthly</h2><span className="hint">Accuracy · answers</span></div>
-                  <Columns buckets={r.monthly} label="Accuracy in each of the last 6 months" />
-                </section>
+                {months >= 2 && (
+                  <section className="card" aria-labelledby="pf-month">
+                    <div className="card-head"><h2 id="pf-month">Monthly</h2><span className="hint">Accuracy · answers</span></div>
+                    <Columns buckets={r.monthly} label="Accuracy in each of the last 6 months" />
+                  </section>
+                )}
               </div>
 
               <div className="pf-two">
@@ -340,27 +380,6 @@ export default async function PerformancePage(props: { params: Promise<{ subject
                 </section>
               </div>
 
-              <section className="card" aria-labelledby="pf-topics">
-                <div className="card-head"><h2 id="pf-topics">Topic by topic</h2><span className="hint">Syllabus topics · different questions, latest answer</span></div>
-                <div className="pf-table">
-                  <table>
-                    <thead><tr><th>Topic</th><th>Accuracy</th><th className="n">Done</th><th className="n">Right</th><th className="n">Wrong</th><th className="n">Tests</th><th className="n">Not tried</th><th>Trend</th><th>Status</th></tr></thead>
-                    <tbody>
-                      {[...r.topics].sort((a, b) => order(a.status) - order(b.status) || (a.accuracy ?? 101) - (b.accuracy ?? 101)).map((t) => (
-                        <tr key={t.topic.id} className={t.status === 'weak' ? 'weak' : ''}>
-                          <td data-label="" className="pf-name"><Link href={`/learn/${t.topic.id}`}>{biText(t.topic.name_en, t.topic.name_hi, language)}</Link>{t.weight >= 1 && <small className="muted"> · ≈{Math.round(t.weight)} in exam</small>} <VisualLink topic={t.topic.name_en} label="Pictures" /></td>
-                          <td data-label="Accuracy" className="pf-acc"><Meter value={t.accuracy} tone={STATUS[t.status].tone} /> {t.accuracy === null ? '–' : `${t.accuracy}%`}</td>
-                          <td data-label="Done" className="n">{t.unique}</td><td data-label="Right" className="n">{t.correct}</td><td data-label="Wrong" className="n">{t.wrong}</td><td data-label="Tests" className="n">{t.tests}</td>
-                          <NotTried b={bankBy.get(t.topic.id)} />
-                          <td data-label="Trend">{t.trend === null ? <span className="muted">–</span> : <span className={t.trend >= 5 ? 'pf-up' : t.trend <= -5 ? 'pf-down' : 'muted'}>{t.trend >= 5 ? '▲' : t.trend <= -5 ? '▼' : '•'} {signed(t.trend)}</span>}</td>
-                          <td data-label="Status"><span className={`chip ${STATUS[t.status].tone}`}>{STATUS[t.status].label}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="muted pf-small">Strong: 80% or more. Average: 60 to 79%. Weak: under 60%. A topic needs 5 different questions answered to get a status. Trend compares your later answers in the topic with your earlier ones.</p>
-              </section>
             </>
           )}
         </>
