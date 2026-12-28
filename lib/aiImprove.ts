@@ -111,7 +111,10 @@ export function buildImprovePrompt(set: AiSet): string {
 }
 
 // Longer links can be refused, so above this the full prompt is copied instead (never cut short).
-export const MAX_AI_URL = 16000; // chatgpt.com accepted 30,000 in a check; this leaves room
+// chatgpt.com answered links of 60,000 characters (Dec 2026) and refused 80,000, which with a signed-in
+// user's cookies is the server's header limit; 45,000 leaves room for those cookies.
+// An English prompt of about 30k characters fits.
+export const MAX_AI_URL = 45000;
 
 export function chatGptUrl(prompt: string): string | null {
   const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;

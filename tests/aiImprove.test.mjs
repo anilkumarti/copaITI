@@ -29,7 +29,7 @@ test('Hindi is kept and encoded; a prompt too long for a link gets no link', () 
   const url = chatGptUrl(p);
   assert.ok(url && url.startsWith('https://chatgpt.com/?q='));
   assert.equal(decodeURIComponent(url.slice('https://chatgpt.com/?q='.length)), p);
-  const long = buildImprovePrompt({ title: 'Quick set', questions: Array.from({ length: 30 }, (_, i) => q(`Topic ${i}`, 'A', { explanation: 'x'.repeat(700) })) });
+  const long = buildImprovePrompt({ title: 'Quick set', questions: Array.from({ length: 80 }, (_, i) => q(`Topic ${i}`, 'A', { explanation: 'x'.repeat(700) })) });
   assert.equal(chatGptUrl(long), null);
   assert.ok(long.length > MAX_AI_URL);
 });

@@ -36,8 +36,8 @@ export default function CopyPrompts({ full, weak, subject, lead }: { full: strin
     window.setTimeout(() => setMsg(null), 4000);
   }
 
-  // Opens ChatGPT with the full prompt already in its message box. A prompt too long for a link is
-  // copied instead and ChatGPT opens empty, ready to paste. Nothing is sent until the student presses send.
+  // Opens ChatGPT with the full prompt, which ChatGPT sends at once (a 35k-character prompt arrived whole in a
+  // Dec 2026 check). Only a prompt too long for a link (very rare) is copied instead, and ChatGPT opens empty.
   const url = chatGptUrl(full);
   function openChatGpt() {
     const copying = copyText(full); // start while this page still has focus
