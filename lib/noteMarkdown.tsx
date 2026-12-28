@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { NoteQuestion, NoteQuizScore } from '@/components/NoteQuiz';
 import { questionSpeech, readNoteQuestion } from './noteQuiz';
 import { speakable } from './speech';
+import ExploreGpt from '@/components/ExploreGpt';
+import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
@@ -76,7 +78,8 @@ function textKey(text: string): string {
   return (h >>> 0).toString(36);
 }
 
-function parse(text: string, quizKey = textKey(text)): { out: ReactNode[]; speech: string[] } {
+// explore: the note's topic, to give each main heading an "Explore in ChatGPT" link for that section.
+function parse(text: string, quizKey = textKey(text), explore?: ExploreContext): { out: ReactNode[]; speech: string[] } {
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
   const fences: string[] = [];
   const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
@@ -115,7 +118,13 @@ function parse(text: string, quizKey = textKey(text)): { out: ReactNode[]; speec
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       const level = h[1].length;
-      add(level <= 2 ? <h3 key={k++} className="nb-h" id={level === 2 ? slug(h[2]) : undefined}>{inline(h[2], `h${k}`)}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
+      let gpt: ReactNode = null;
+      if (explore && level <= 2) {
+        let end = i + 1;
+        while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end++;
+        gpt = <ExploreGpt heading={h[2]} ctx={explore} excerpt={sectionExcerpt(lines.slice(i + 1, end))} />;
+      }
+      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{inline(h[2], `h${k}`)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
 
@@ -190,8 +199,9 @@ function parse(text: string, quizKey = textKey(text)): { out: ReactNode[]; speec
 export const noteSpeech = (text: string): string[] => parse(text).speech;
 
 // With reader on, every block gets a number (data-ra) and a small listen button, which Read Aloud picks up.
-export function NoteBody({ text, reader = false }: { text: string; reader?: boolean }) {
-  const { out } = parse(text);
+// explore: the note's topic (and subject); each main heading then gets an "Explore in ChatGPT" link.
+export function NoteBody({ text, reader = false, explore }: { text: string; reader?: boolean; explore?: ExploreContext }) {
+  const { out } = parse(text, undefined, explore);
   if (!reader) return <div className="note-body">{out}</div>;
   return (
     <div className="note-body reader">

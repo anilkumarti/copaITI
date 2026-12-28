@@ -58,7 +58,7 @@ export default async function NotePage(
 
       <NoteToc text={note.body} />
       <div className="card" id="note-reader">
-        <NoteBody text={note.body} reader />
+        <NoteBody text={note.body} reader explore={{ topic: topic?.name_en ?? note.title, subject: topic?.subjects?.name_en }} />
       </div>
 
       <div className="card note-actions">
