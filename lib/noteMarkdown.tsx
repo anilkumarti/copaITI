@@ -8,6 +8,11 @@ import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
 import { peekSplit, type PeekSet } from './visulator/peek';
+import SimpleTip from '@/components/SimpleTip';
+import { tipHeading, type SimpleTip as Tip } from './simpleTips';
+
+// tips: "In simple words" cards for this note's main headings, keyed by the heading without its number.
+export type NoteTips = { map: Record<string, Tip>; hindiFirst?: boolean };
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
@@ -93,7 +98,7 @@ function textKey(text: string): string {
 
 // explore: the note's topic, to give each main heading an "Explore in ChatGPT" link for that section.
 // peek: make the first mention of each cable, device or tool in a section open its picture (networking notes).
-function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek?: PeekSet): { out: ReactNode[]; speech: string[] } {
+function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek?: PeekSet, tips?: NoteTips): { out: ReactNode[]; speech: string[] } {
   const pk = peek ? { seen: new Set<string>(), set: peek } : undefined;
   const ink = (t: string, key: string) => inline(t, key, pk);
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
@@ -148,7 +153,9 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
         gpt = <ExploreGpt heading={h[2]} ctx={explore} excerpt={sectionExcerpt(lines.slice(i + 1, end))} />;
       }
       if (level <= 2) pk?.seen.clear();
-      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{ink(h[2], `h${k}`)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{ink(h[2], `h${k}`)}</h4>, `${h[2]}.`);
+      const tip = level <= 2 ? tips?.map[tipHeading(h[2])] : undefined;
+      const title = (n: number) => { const words = ink(h[2], `h${n}`); return tip ? <SimpleTip tip={tip} hindiFirst={tips?.hindiFirst}>{words}</SimpleTip> : words; };
+      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{title(k)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{ink(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
 
@@ -227,8 +234,8 @@ export const noteSpeech = (text: string): string[] => parse(text).speech;
 
 // With reader on, every block gets a number (data-ra) and a small listen button, which Read Aloud picks up.
 // explore: the note's topic (and subject); each main heading then gets an "Explore in ChatGPT" link.
-export function NoteBody({ text, reader = false, explore, peek }: { text: string; reader?: boolean; explore?: ExploreContext; peek?: PeekSet }) {
-  const { out } = parse(text, undefined, explore, peek);
+export function NoteBody({ text, reader = false, explore, peek, tips }: { text: string; reader?: boolean; explore?: ExploreContext; peek?: PeekSet; tips?: NoteTips }) {
+  const { out } = parse(text, undefined, explore, peek, tips);
   if (!reader) return <div className="note-body">{out}</div>;
   return (
     <div className="note-body reader">

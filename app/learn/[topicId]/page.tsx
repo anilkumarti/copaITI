@@ -22,6 +22,7 @@ import { shortTitle } from '@/lib/titles';
 import NoteCard from '../../notes/NoteCard';
 import AskNote from './AskNote';
 import VisualLink from '@/components/VisualLink';
+import { tipsFor } from '@/lib/simpleTips';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -44,7 +45,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
   const next = topics.slice(at + 1).find((x) => x.subject_id === t.subject_id);
 
   const supabase = createClient();
-  const [noteRes, listRes, pastRes, mistakeRes, paperRes, profile, info] = await Promise.all([
+  const [noteRes, listRes, pastRes, mistakeRes, paperRes, profile, info, tipRes] = await Promise.all([
     t.note_id ? supabase.from('notes').select('id, title, body, title_hi, body_hi, hi_status').eq('id', t.note_id).maybeSingle() : null,
     supabase.rpc('list_notes', { p_topic: topicId, p_limit: 50 }),
     supabase.rpc('past_question_counts'),
@@ -52,6 +53,8 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
     supabase.from('papers').select('id, title, question_count').eq('topic_id', topicId).eq('status', 'published').order('created_at'),
     getProfile(),
     loadTopic(supabase, topicId),
+    // Asked on its own, so a missing column (before its migration runs) only means "tips on".
+    supabase.from('profiles').select('simple_tips').eq('id', user.id).maybeSingle(),
   ]);
   const audio = lessonsForTopic(t.subject_slug, t.topic_slug);
   const note = noteRes?.data as Note | null | undefined;
@@ -64,6 +67,8 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
   const language = asLang(profile?.language);
   const hindi = note?.hi_status === 'approved' && note.body_hi ? note.body_hi : null;
   const body = language !== 'en' && hindi ? hindi : note?.body ?? '';
+  // "In simple words" cards match the English headings, so they show with the English note only.
+  const tipMap = body !== hindi && (tipRes.data as { simple_tips?: boolean } | null)?.simple_tips !== false ? tipsFor(t.subject_slug, t.topic_slug) : undefined;
 
   return (
     <>
@@ -102,7 +107,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           {hindi && <div style={{ margin: '0 0 12px' }}><LangSwitch value={language} userId={user.id} /></div>}
           <ReadAloud segments={noteSpeech(body)} containerId="note-reader" title="Listen to this note" resumeKey={`note-${note.id}`} />
           <NoteToc text={body} />
-          <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader explore={{ topic: t.name_en, subject: t.subject_en }} peek={body !== hindi ? peekSetFor(t.subject_slug, t.topic_slug) : undefined} /></div>
+          <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader explore={{ topic: t.name_en, subject: t.subject_en }} peek={body !== hindi ? peekSetFor(t.subject_slug, t.topic_slug) : undefined} tips={tipMap && { map: tipMap, hindiFirst: language === 'hi' }} /></div>
           <SeeIt text={note.body ?? ''} max={8} order="most" label="See these in real photos" />
           <AskNote noteId={note.id} guest={user.guest} />
           <p><Link href={`/notes/${note.id}`}>Report a mistake in this note</Link></p>

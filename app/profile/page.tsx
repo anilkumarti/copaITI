@@ -10,6 +10,7 @@ import Icon from '@/components/Icon';
 import ReminderSettings from '@/components/ReminderSettings';
 import PushSettings from '@/components/PushSettings';
 import QuickSetSwitch from '@/components/QuickSetSwitch';
+import SimpleTipSwitch from '@/components/SimpleTipSwitch';
 
 export const metadata = { title: 'Your profile' };
 
@@ -17,12 +18,15 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
   const searchParams = await props.searchParams;
   const supabase = createClient();
   const user = await requireUser();
-  const [{ data: profile }, { data: stats }, { data: subjData }, focus] = await Promise.all([
+  const [{ data: profile }, { data: stats }, { data: subjData }, focus, { data: tipData }] = await Promise.all([
     supabase.from('profiles').select('display_name, phone, language, target_date, role, created_at').eq('id', user.id).maybeSingle(),
     supabase.rpc('my_dashboard'),
     supabase.from('subjects').select('id, name_en, slug, track').order('track').order('sort_order'),
     getProfile(),
+    // Asked on its own, so a missing column (before its migration runs) only means "tips on".
+    supabase.from('profiles').select('simple_tips').eq('id', user.id).maybeSingle(),
   ]);
+  const tipsOn = (tipData as { simple_tips?: boolean } | null)?.simple_tips !== false;
   const isGuest = user.guest;
   const focusSubjects = focus?.focus_subjects ?? [];
   const isAdmin = profile?.role === 'admin';
@@ -138,6 +142,17 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
           {!isGuest && <p className="muted" style={{ margin: '-6px 0 0', fontSize: '0.85rem' }}>The reminder needs phone notifications, which you can turn on in the next card.</p>}
           <div><SubmitButton pendingText="Saving…">Save quick sets</SubmitButton></div>
         </form>
+      </div>
+
+      <div className="card" id="tips">
+        <div className="card-head"><h2>Simple-words tips</h2><span className="hint">In notes</span></div>
+        <div style={{ display: 'grid', gap: 10, maxWidth: 560 }}>
+          <p className="muted" style={{ margin: 0 }}>
+            Rest the mouse on a note heading, or tap the small bulb beside it on a phone, to see that section explained in
+            simple English or Hindi. Ready for Networking now; more subjects are coming.
+          </p>
+          <SimpleTipSwitch on={tipsOn} userId={user.id} />
+        </div>
       </div>
 
       {!isGuest && <PushSettings />}

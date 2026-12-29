@@ -1,0 +1,41 @@
+/* "In simple words" card on note headings (components/SimpleTip.tsx). */
+.st-wrap { position: relative; display: inline; }
+.st-text { cursor: help; }
+.st-btn {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 24px; height: 24px; margin-left: 6px; padding: 0; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #b7791f 40%, var(--border)); background: color-mix(in srgb, #f6c344 14%, var(--surface));
+  color: #9a6412; cursor: pointer; position: relative; top: -2px;
+}
+.st-btn:hover, .st-btn.on { background: color-mix(in srgb, #f6c344 32%, var(--surface)); }
+.st-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* A bigger touch target on phones, without a bigger circle. */
+.st-btn::after { content: ''; position: absolute; inset: -10px; }
+
+.st-card {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30;
+  display: block; width: min(440px, calc(100vw - 48px));
+  padding: 12px 14px 10px; border-radius: 14px; border: 1px solid color-mix(in srgb, #b7791f 30%, var(--border));
+  background: color-mix(in srgb, #fff8e6 70%, var(--surface)); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  font-size: 0.95rem; font-weight: 400; line-height: 1.55; color: var(--text); text-align: left;
+  animation: st-in 0.14s ease-out;
+}
+@keyframes st-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 0.82rem; color: #9a6412; }
+.st-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.st-tabs button { border: 0; background: none; padding: 2px 10px; font-size: 0.78rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.st-tabs button.on { background: var(--brand); color: #fff; }
+.st-body { display: block; }
+.st-body:lang(hi) { font-size: 1rem; line-height: 1.7; }
+.st-off { display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+
+.st-sheet .st-head { justify-content: flex-start; }
+.st-sheet .st-tabs { margin-left: auto; }
+.st-close { border: 0; background: none; font-size: 1rem; line-height: 1; padding: 4px 6px; color: var(--muted); cursor: pointer; }
+/* Phone: a sheet across the bottom of the screen, above the bottom bar. */
+.st-card.st-sheet {
+  position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60;
+  width: auto; max-height: 55vh; overflow-y: auto;
+}
+@media (prefers-reduced-motion: reduce) { .st-card { animation: none; } }
+@media print { .st-btn, .st-card { display: none; } }
