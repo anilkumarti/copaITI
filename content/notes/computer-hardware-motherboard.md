@@ -50,6 +50,10 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 - The board decides the **RAM type** (DDR4 or DDR5) and **maximum RAM**.
 - **BIOS updates** may be needed for newer CPUs.
 
+Try it: read the job and tap the part that does it.
+
+{{tool:parts}}
+
 ## 5. Asked in past papers
 - No question so far has been only about the motherboard. Questions about its parts (BIOS chip, CMOS battery, slots, ports) come up under those topics.
 

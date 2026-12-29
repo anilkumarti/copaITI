@@ -1061,6 +1061,10 @@ When you press the power button, a small program in a chip on the motherboard st
 - **Flashing the BIOS** updates it from the maker's file. A power cut during flashing can **brick** the board; use a UPS. Some boards have **dual BIOS**.
 - The **MBR** (Master Boot Record) is the first sector of a disk and holds the boot loader and partition table.
 
+Try it: follow the computer from the power button to the login screen. Compare UEFI with legacy BIOS.
+
+{{tool:boot}}
+
 ## 7. Asked in past papers
 - The BIOS is stored in **flash ROM** on a modern motherboard.
 - The **BIOS** checks the hardware (through **POST**) before the operating system starts.
@@ -1186,6 +1190,10 @@ The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It c
 - **Execute**: the ALU or other part does it.
 - **Store**: write the result back.
 
+Try it: step through one full machine cycle.
+
+{{tool:cycle}}
+
 ## 4. Performance terms
 | Term | Meaning |
 | --- | --- |
@@ -1216,6 +1224,10 @@ The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It c
 - **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.
 - India's own processors: **SHAKTI** (IIT Madras) and **AJIT** (IIT Bombay).
 - **GPU** (Graphics Processing Unit) handles graphics and AI work with thousands of small cores.
+
+Try it: read the job and tap the part that does it.
+
+{{tool:parts}}
 
 ## 6. Asked in past papers
 - The **control unit** tells the ALU what to do.
@@ -1353,6 +1365,10 @@ A computer stores everything as **bits**: **0 and 1** (off and on). Number syste
  1001001₂ → 001 001 001 → 1 1 1  → 111₈   (= 73)
  10101111₂ → 1010 1111  → A F    → AF₁₆   (= 175)
 ```
+
+Try it: type any number to see it in all four bases, with the working.
+
+{{tool:numconv}}
 
 ## 4. Binary arithmetic
 | Sum | Result |
@@ -1570,6 +1586,10 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | **Peripheral** | A device connected outside the main unit | Printer, scanner |
 | Liveware / humanware | People using the computer | Users |
 
+Try it: watch the IPO cycle and the machine cycle work out one sum.
+
+{{tool:cycle}}
+
 ## 7. Asked in past papers
 - **PARAM** is the series of supercomputers made by **C-DAC**; **PARAM 8000 (1991)** was India's first supercomputer.
 
@@ -1711,6 +1731,10 @@ An **input device** sends data or commands **into** the computer. It changes wha
 | Digital camera | Image sensor (CCD or CMOS); resolution in megapixels |
 | Graphics tablet | Drawing with a pen for designers |
 | Sensors | Temperature, motion, light: inputs for IoT |
+
+Try it: is each device for input, output or both?
+
+{{tool:io}}
 
 ## 6. Asked in past papers
 - **MICR** is mostly used on **bank cheques**.
@@ -1989,6 +2013,10 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 - **Access time** is measured in **nanoseconds (ns)**; lower is faster.
 - **CMOS** memory keeps BIOS settings, powered by a small **coin battery** (CR2032).
 
+Try it: sort memory into volatile and non-volatile, then put it in order of speed.
+
+{{tool:memory}}
+
 ## 5. Asked in past papers
 - **DDR** stands for **Double Data Rate**.
 - RAM is volatile; ROM keeps its contents without power.
@@ -2121,6 +2149,10 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 - The CPU, socket and **chipset must match** (an Intel LGA 1700 CPU needs an LGA 1700 board).
 - The board decides the **RAM type** (DDR4 or DDR5) and **maximum RAM**.
 - **BIOS updates** may be needed for newer CPUs.
+
+Try it: read the job and tap the part that does it.
+
+{{tool:parts}}
 
 ## 5. Asked in past papers
 - No question so far has been only about the motherboard. Questions about its parts (BIOS chip, CMOS battery, slots, ports) come up under those topics.
@@ -2411,6 +2443,10 @@ An **output device** shows or gives the results of processing to the user.
 | Braille embosser | Raised dots for blind readers |
 | Haptic devices | Output by touch or vibration |
 
+Try it: is each device for input, output or both?
+
+{{tool:io}}
+
 ## 5. Asked in past papers
 - **CRT** stands for **Cathode Ray Tube**.
 - **PostScript** is a language that describes a page to a printer.
@@ -2523,6 +2559,10 @@ An **output device** shows or gives the results of processing to the user.
 12. **Tidy cables** with ties for airflow; close the case.
 13. Connect monitor, keyboard, mouse and power; switch on; enter **BIOS setup** (Del or F2) to check that the CPU, RAM and drives are detected.
 14. Install the **operating system** and then the **drivers** (chipset first, then graphics, sound, LAN).
+
+Try it: put the steps in the usual order.
+
+{{tool:assembly}}
 
 ## 3. Key points
 | Point | Why |
@@ -2686,6 +2726,10 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 | **Wi-Fi** | Wireless LAN (IEEE 802.11) |
 | **NFC** | A few cm; tap-to-pay |
 | **IrDA** (infrared) | Line of sight; old remotes and phones |
+
+Try it: read the description and tap the port.
+
+{{tool:portid}}
 
 ## 6. Asked in past papers
 - A pen drive goes into the **USB** port. (VGA is for a monitor; RJ-45 is for a network cable.)
@@ -3565,6 +3609,10 @@ A computer hardware lab needs tools to **open, fit, test and repair** PCs and ne
 | Windows Memory Diagnostic | Tests RAM |
 | msconfig | Start-up and boot options |
 | Reset this PC | Reinstalls Windows (keep or remove files) |
+
+Try it: read the symptom and tap the likely cause.
+
+{{tool:fix}}
 
 ## 6. Asked in past papers
 - Repeating the same steps until the fault is gone makes troubleshooting **iterative**.
@@ -9000,6 +9048,10 @@ The **operating system** is the layer that lets programs use the hardware. It se
 
 - Speed order: **registers > cache > RAM > SSD > hard disk**.
 - **32-bit** Windows can use only about **4 GB** of RAM; **64-bit** Windows can use far more.
+
+Try it: follow the computer from the power button to the login screen. Compare UEFI with legacy BIOS.
+
+{{tool:boot}}
 
 ## 6. Asked in past papers
 - Separate areas of one hard disk shown as C: and D: are **partitions**.

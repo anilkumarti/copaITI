@@ -43,6 +43,10 @@ The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It c
 - **Execute**: the ALU or other part does it.
 - **Store**: write the result back.
 
+Try it: step through one full machine cycle.
+
+{{tool:cycle}}
+
 ## 4. Performance terms
 | Term | Meaning |
 | --- | --- |
@@ -73,6 +77,10 @@ The **CPU** (**Central Processing Unit**) is the **brain of the computer**. It c
 - **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.
 - India's own processors: **SHAKTI** (IIT Madras) and **AJIT** (IIT Bombay).
 - **GPU** (Graphics Processing Unit) handles graphics and AI work with thousands of small cores.
+
+Try it: read the job and tap the part that does it.
+
+{{tool:parts}}
 
 ## 6. Asked in past papers
 - The **control unit** tells the ALU what to do.

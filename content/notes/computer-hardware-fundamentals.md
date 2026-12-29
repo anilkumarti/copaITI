@@ -74,6 +74,10 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | **Peripheral** | A device connected outside the main unit | Printer, scanner |
 | Liveware / humanware | People using the computer | Users |
 
+Try it: watch the IPO cycle and the machine cycle work out one sum.
+
+{{tool:cycle}}
+
 ## 7. Asked in past papers
 - **PARAM** is the series of supercomputers made by **C-DAC**; **PARAM 8000 (1991)** was India's first supercomputer.
 

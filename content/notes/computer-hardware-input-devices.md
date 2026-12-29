@@ -61,6 +61,10 @@ An **input device** sends data or commands **into** the computer. It changes wha
 | Graphics tablet | Drawing with a pen for designers |
 | Sensors | Temperature, motion, light: inputs for IoT |
 
+Try it: is each device for input, output or both?
+
+{{tool:io}}
+
 ## 6. Asked in past papers
 - **MICR** is mostly used on **bank cheques**.
 - The main disadvantage of MICR is that **the machines are expensive** (and only a few characters are allowed).

@@ -65,7 +65,7 @@ test('the networking notes place each tool once, and every practice question sti
       assert.equal(q.q.n, n + 1, `${f}: questions are numbered in order`);
     });
   }
-  assert.equal(used.size, NOTE_TOOLS.length);
+  assert.deepEqual([...used].sort(), NOTE_TOOLS.slice(0, 8).sort(), 'every network tool is used in a networking note');
 });
 
 test('protocol walkthroughs: every step is complete and agrees with the port table', async () => {

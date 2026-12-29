@@ -64,6 +64,10 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 | **NFC** | A few cm; tap-to-pay |
 | **IrDA** (infrared) | Line of sight; old remotes and phones |
 
+Try it: read the description and tap the port.
+
+{{tool:portid}}
+
 ## 6. Asked in past papers
 - A pen drive goes into the **USB** port. (VGA is for a monitor; RJ-45 is for a network cable.)
 

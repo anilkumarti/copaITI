@@ -64,6 +64,10 @@ An **output device** shows or gives the results of processing to the user.
 | Braille embosser | Raised dots for blind readers |
 | Haptic devices | Output by touch or vibration |
 
+Try it: is each device for input, output or both?
+
+{{tool:io}}
+
 ## 5. Asked in past papers
 - **CRT** stands for **Cathode Ray Tube**.
 - **PostScript** is a language that describes a page to a printer.

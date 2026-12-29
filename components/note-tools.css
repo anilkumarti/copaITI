@@ -81,3 +81,20 @@
 .nt-switch { margin: 16px 0 -8px; }
 .nt-missed { margin: 4px 0 0; padding-left: 20px; font-size: 0.9rem; }
 .nt-missed li { margin: 3px 0; }
+
+/* Put in order */
+.nt-order { margin: 0 0 8px; padding-left: 24px; }
+.nt-order li { margin: 4px 0; }
+.nt-order .muted { font-size: 0.85rem; }
+.nt-pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.nt-pool .nq-opt { justify-content: flex-start; text-align: left; }
+/* Number converter */
+.nt-div { margin: 6px 0; padding: 8px 10px; font-size: 0.85rem; line-height: 1.45; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow-x: auto; }
+.nt-steps b { display: block; margin-top: 10px; }
+.nt-steps p { margin: 4px 0; }
+.nt-grid.nt-four { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .nt-grid.nt-four { grid-template-columns: repeat(4, 1fr); } }
+.nt-seg.wrap { flex-wrap: wrap; }
+/* Note lists are indented; these lists are layout, not text. */
+.nt ol.nt-places, .nt ol.nt-says { padding: 0; margin-left: 0; margin-right: 0; }
+.nt-places li { overflow-wrap: break-word; hyphens: auto; }

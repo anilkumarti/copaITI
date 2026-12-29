@@ -28,6 +28,10 @@
 13. Connect monitor, keyboard, mouse and power; switch on; enter **BIOS setup** (Del or F2) to check that the CPU, RAM and drives are detected.
 14. Install the **operating system** and then the **drivers** (chipset first, then graphics, sound, LAN).
 
+Try it: put the steps in the usual order.
+
+{{tool:assembly}}
+
 ## 3. Key points
 | Point | Why |
 | --- | --- |

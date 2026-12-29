@@ -60,6 +60,10 @@
 - **Access time** is measured in **nanoseconds (ns)**; lower is faster.
 - **CMOS** memory keeps BIOS settings, powered by a small **coin battery** (CR2032).
 
+Try it: sort memory into volatile and non-volatile, then put it in order of speed.
+
+{{tool:memory}}
+
 ## 5. Asked in past papers
 - **DDR** stands for **Double Data Rate**.
 - RAM is volatile; ROM keeps its contents without power.

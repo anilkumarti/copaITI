@@ -60,6 +60,10 @@ The **operating system** is the layer that lets programs use the hardware. It se
 - Speed order: **registers > cache > RAM > SSD > hard disk**.
 - **32-bit** Windows can use only about **4 GB** of RAM; **64-bit** Windows can use far more.
 
+Try it: follow the computer from the power button to the login screen. Compare UEFI with legacy BIOS.
+
+{{tool:boot}}
+
 ## 6. Asked in past papers
 - Separate areas of one hard disk shown as C: and D: are **partitions**.
 

@@ -1,6 +1,7 @@
 // Data and maths behind the interactive tools in the networking notes ({{tool:…}} lines in a note).
 
-export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp'] as const;
+// Network tools first, then the hardware ones (data in hwTools.ts).
+export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp', 'boot', 'cycle', 'numconv', 'memory', 'assembly', 'parts', 'portid', 'fix', 'io'] as const;
 export type NoteToolName = (typeof NOTE_TOOLS)[number];
 export const isNoteTool = (s: string): s is NoteToolName => (NOTE_TOOLS as readonly string[]).includes(s);
 

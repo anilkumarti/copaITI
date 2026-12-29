@@ -53,6 +53,10 @@ When you press the power button, a small program in a chip on the motherboard st
 - **Flashing the BIOS** updates it from the maker's file. A power cut during flashing can **brick** the board; use a UPS. Some boards have **dual BIOS**.
 - The **MBR** (Master Boot Record) is the first sector of a disk and holds the boot loader and partition table.
 
+Try it: follow the computer from the power button to the login screen. Compare UEFI with legacy BIOS.
+
+{{tool:boot}}
+
 ## 7. Asked in past papers
 - The BIOS is stored in **flash ROM** on a modern motherboard.
 - The **BIOS** checks the hardware (through **POST**) before the operating system starts.

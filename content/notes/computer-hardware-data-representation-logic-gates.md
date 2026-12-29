@@ -53,6 +53,10 @@ A computer stores everything as **bits**: **0 and 1** (off and on). Number syste
  10101111₂ → 1010 1111  → A F    → AF₁₆   (= 175)
 ```
 
+Try it: type any number to see it in all four bases, with the working.
+
+{{tool:numconv}}
+
 ## 4. Binary arithmetic
 | Sum | Result |
 | --- | --- |

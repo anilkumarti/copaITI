@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PROTO_TASKS, SECURE_PAIRS, TCP_UDP, parseSubnet, type NoteToolName, type Walkthrough } from '@/lib/netTools';
+import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -14,6 +15,15 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'email') return <Walk w={EMAIL_PATH} />;
   if (name === 'pick') return <Drill title="Which protocol does this job?" items={PICK_ITEMS} shuffleOptions />;
   if (name === 'tcpudp') return <TcpUdp />;
+  if (name === 'boot') return <Walk w={BOOT} />;
+  if (name === 'cycle') return <Walk w={CPU_CYCLE} />;
+  if (name === 'numconv') return <NumConv />;
+  if (name === 'memory') return <Switch parts={[['Volatile or not?', <Drill key="v" title="Does it lose its data when the power goes off?" items={VOLATILE_ITEMS} />], ['Fastest to slowest', <Order key="o" task={MEMORY_ORDER} />]]} />;
+  if (name === 'assembly') return <Order task={ASSEMBLY_ORDER} />;
+  if (name === 'parts') return <Drill title="Which part does this job?" items={PART_TASKS} shuffleOptions />;
+  if (name === 'portid') return <Drill title="Which port is this?" items={PORT_TASKS} shuffleOptions />;
+  if (name === 'fix') return <Drill title="What is the likely cause?" items={FIX_TASKS} shuffleOptions />;
+  if (name === 'io') return <Drill title="Input, output or both?" items={IO_ITEMS} />;
   return <DevicePicker />;
 }
 
@@ -206,7 +216,10 @@ function DevicePicker() {
 }
 
 // ---------- Step-by-step walkthrough ----------
-function Walk({ w }: { w: Walkthrough }) {
+type AnyStep = Walkthrough['modes'][number]['steps'][number] | HwStep;
+const tagsOf = (s: AnyStep): string[] => ('tags' in s ? s.tags : [s.proto, ...(s.port && s.port !== 'none' ? [`Port ${s.port}`] : []), s.transport === 'none' ? 'No TCP/UDP' : s.transport, s.layer]);
+
+function Walk({ w }: { w: Walkthrough | HwWalk }) {
   const [mode, setMode] = useState(0);
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -223,9 +236,11 @@ function Walk({ w }: { w: Walkthrough }) {
   return (
     <Box title={w.title}>
       <div className="nt-row">
-        <div className="nt-seg" role="group" aria-label="Version">
-          {w.modes.map((m, i) => <button key={m.label} type="button" className={i === mode ? 'on' : ''} aria-pressed={i === mode} onClick={() => pickMode(i)}>{m.label}</button>)}
-        </div>
+        {w.modes.length > 1 ? (
+          <div className="nt-seg" role="group" aria-label="Version">
+            {w.modes.map((m, i) => <button key={m.label} type="button" className={i === mode ? 'on' : ''} aria-pressed={i === mode} onClick={() => pickMode(i)}>{m.label}</button>)}
+          </div>
+        ) : <span />}
         <button type="button" className="btn secondary nt-small" onClick={() => { if (last) setAt(0); setPlaying((p) => !p); }}>{playing ? 'Pause' : last ? 'Play again' : 'Play'}</button>
       </div>
       <ol className="nt-places" aria-label="Where the data goes">
@@ -233,17 +248,12 @@ function Walk({ w }: { w: Walkthrough }) {
       </ol>
       <div className="nt-walk" aria-live="polite">
         <h4 className="nt-walk-h"><span className="muted">Step {at + 1} of {steps.length}</span> {step.title}</h4>
-        <div className="nt-tags">
-          <span className="nt-tag strong">{step.proto}</span>
-          {step.port && step.port !== 'none' && <span className="nt-tag">Port {step.port}</span>}
-          <span className="nt-tag">{step.transport === 'none' ? 'No TCP/UDP' : step.transport}</span>
-          <span className="nt-tag">{step.layer}</span>
-        </div>
+        <div className="nt-tags">{tagsOf(step).map((t, i) => <span key={t} className={`nt-tag${i === 0 ? ' strong' : ''}`}>{t}</span>)}</div>
         <ol className="nt-says">
           {step.says.map((m) => {
             const back = m.startsWith('< ');
             const [a, b] = back ? [step.to, step.from] : [step.from, step.to];
-            return <li key={m} className={back ? 'back' : ''}><span className="nt-says-dir">{w.places[a]} → {w.places[b]}</span><code>{back ? m.slice(2) : m}</code></li>;
+            return <li key={m} className={back ? 'back' : ''}><span className="nt-says-dir">{a === b ? `Inside the ${w.places[a]}` : `${w.places[a]} → ${w.places[b]}`}</span><code>{back ? m.slice(2) : m}</code></li>;
           })}
         </ol>
         <p className="nt-walk-why">{step.why}</p>
@@ -323,16 +333,105 @@ const SECURE_ITEMS: DrillItem[] = SECURE_PAIRS.map((p, i) => ({
 }));
 
 function TcpUdp() {
-  const [part, setPart] = useState<'tcp' | 'secure'>('tcp');
+  return <Switch parts={[['TCP or UDP?', <Drill key="tcp" title="Does this app use TCP or UDP?" items={TCP_UDP_ITEMS} />], ['Secure versions', <Drill key="secure" title="Match each protocol to its secure version" items={SECURE_ITEMS} shuffleOptions />]]} />;
+}
+
+// Two tools in one place, with a switch above them.
+function Switch({ parts }: { parts: [string, React.ReactNode][] }) {
+  const [at, setAt] = useState(0);
   return (
     <div>
-      <div className="nt-seg nt-switch" role="group" aria-label="Drill">
-        <button type="button" className={part === 'tcp' ? 'on' : ''} aria-pressed={part === 'tcp'} onClick={() => setPart('tcp')}>TCP or UDP?</button>
-        <button type="button" className={part === 'secure' ? 'on' : ''} aria-pressed={part === 'secure'} onClick={() => setPart('secure')}>Secure versions</button>
+      <div className="nt-seg nt-switch" role="group" aria-label="Choose a drill">
+        {parts.map(([label], i) => <button key={label} type="button" className={i === at ? 'on' : ''} aria-pressed={i === at} onClick={() => setAt(i)}>{label}</button>)}
       </div>
-      {part === 'tcp'
-        ? <Drill key="tcp" title="Does this app use TCP or UDP?" items={TCP_UDP_ITEMS} />
-        : <Drill key="secure" title="Match each protocol to its secure version" items={SECURE_ITEMS} shuffleOptions />}
+      {parts[at][1]}
     </div>
+  );
+}
+
+// ---------- Put things in order ----------
+function Order({ task }: { task: OrderTask }) {
+  const n = task.steps.length;
+  const [pool, setPool] = useState(() => task.steps.map((_, i) => i).reverse()); // a fixed first order, so server and browser match
+  const [placed, setPlaced] = useState<number[]>([]);
+  const [wrong, setWrong] = useState<number | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  useEffect(() => { setPool(shuffle(task.steps.map((_, i) => i))); }, [task]);
+  const tap = (i: number) => {
+    if (i === placed.length) { setPlaced((p) => [...p, i]); setPool((p) => p.filter((x) => x !== i)); setWrong(null); }
+    else { setWrong(i); setMistakes((m) => m + 1); }
+  };
+  const restart = () => { setPool(shuffle(task.steps.map((_, i) => i))); setPlaced([]); setWrong(null); setMistakes(0); };
+  const done = placed.length === n;
+  return (
+    <Box title={task.title}>
+      <ol className="nt-order">
+        {placed.map((i) => <li key={i}><b>{task.steps[i].label}</b> <span className="muted">{task.steps[i].note}</span></li>)}
+      </ol>
+      {!done && (
+        <>
+          <p className="nt-hint">Tap step {placed.length + 1} of {n}. {task.hint}</p>
+          <div className="nt-pool">
+            {pool.map((i) => <button key={i} type="button" className={`nq-opt${wrong === i ? ' wrong' : ''}`} onClick={() => tap(i)}>{wrong === i ? '✗ ' : ''}{task.steps[i].label}</button>)}
+          </div>
+          <p className="nt-hint" aria-live="polite">{wrong !== null ? `Not yet: “${task.steps[wrong].label}” comes later.` : ''}</p>
+        </>
+      )}
+      {done && (
+        <div className="nt-done" aria-live="polite">
+          <b>{mistakes === 0 ? 'Perfect order!' : `Done, with ${mistakes} wrong ${mistakes === 1 ? 'tap' : 'taps'}.`}</b>
+          <button type="button" className="btn secondary nt-small" onClick={restart}>Try again, shuffled</button>
+        </div>
+      )}
+    </Box>
+  );
+}
+
+// ---------- Number systems ----------
+const SUB: Record<Base, string> = { 2: '₂', 8: '₈', 10: '₁₀', 16: '₁₆' };
+function NumConv() {
+  const [base, setBase] = useState<Base>(10);
+  const [text, setText] = useState('73');
+  const r = parseBase(text, base);
+  const n = typeof r === 'number' ? r : null;
+  const shown = text.trim().toUpperCase();
+  return (
+    <Box title="Number system converter">
+      <div className="nt-seg" role="group" aria-label="The number is in">
+        {BASES.map((b) => <button key={b.base} type="button" className={b.base === base ? 'on' : ''} aria-pressed={b.base === base} aria-label={b.name} onClick={() => { if (n !== null) setText(n.toString(b.base).toUpperCase()); setBase(b.base); }}>{b.name.slice(0, 3)}<sub>{b.base}</sub></button>)}
+      </div>
+      <label className="nt-label" htmlFor="nt-num" style={{ marginTop: 10 }}>Type a {BASES.find((b) => b.base === base)!.name.toLowerCase()} number (up to 65535)</label>
+      <input id="nt-num" className="nt-input" value={text} onChange={(e) => setText(e.target.value)} inputMode={base === 16 ? 'text' : 'numeric'} autoComplete="off" spellCheck={false} />
+      {typeof r !== 'number' ? <p className="nt-error" role="alert">{r.error}</p> : (
+        <>
+          <dl className="nt-grid nt-four" style={{ marginTop: 12 }}>
+            {BASES.map((b) => <div key={b.base}><dt>{b.name}</dt><dd>{r.toString(b.base).toUpperCase()}<sub>{b.base}</sub></dd></div>)}
+          </dl>
+          <div className="nt-steps">
+            {base !== 10 && (
+              <>
+                <b>To decimal: multiply each digit by its place value and add</b>
+                <p className="nt-bin"><code>{placeValues(shown, base).map((p) => `${p.value}×${p.place}`).join(' + ')} = {r}</code></p>
+              </>
+            )}
+            {base === 10 && (
+              <>
+                <b>To binary: divide by 2, read the remainders from the bottom up</b>
+                <pre className="nt-div">{divisionSteps(r, 2).map(([x, q, d]) => `${String(x).padStart(5)} ÷ 2 = ${String(q).padEnd(5)} r ${d}`).join('\n')}</pre>
+                <p className="nt-bin">→ {r}{SUB[10]} = <code>{r.toString(2)}</code>{SUB[2]}</p>
+              </>
+            )}
+            <b>Binary in groups: 3 bits for octal, 4 bits for hex</b>
+            <p className="nt-bin"><code>{binaryGroups(r, 3).map((g) => g.bits).join(' ')}</code> → {binaryGroups(r, 3).map((g) => g.digit).join(' ')} = {r.toString(8)}{SUB[8]}</p>
+            <p className="nt-bin"><code>{binaryGroups(r, 4).map((g) => g.bits).join(' ')}</code> → {binaryGroups(r, 4).map((g) => g.digit).join(' ')} = {r.toString(16).toUpperCase()}{SUB[16]}</p>
+          </div>
+        </>
+      )}
+      <div className="nt-chips" aria-label="Examples">
+        {([[10, '73'], [2, '11001'], [16, '2F'], [8, '111'], [2, '10101111']] as [Base, string][]).map(([b, v]) => (
+          <button key={`${b}${v}`} type="button" className={`nt-chip${b === base && v === shown ? ' on' : ''}`} onClick={() => { setBase(b); setText(v); }}>{v}{SUB[b]}</button>
+        ))}
+      </div>
+    </Box>
   );
 }

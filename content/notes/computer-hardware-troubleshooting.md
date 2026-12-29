@@ -61,6 +61,10 @@
 | msconfig | Start-up and boot options |
 | Reset this PC | Reinstalls Windows (keep or remove files) |
 
+Try it: read the symptom and tap the likely cause.
+
+{{tool:fix}}
+
 ## 6. Asked in past papers
 - Repeating the same steps until the fault is gone makes troubleshooting **iterative**.
 
