@@ -45,13 +45,13 @@ test('tool data is complete and consistent', () => {
 });
 
 test('the networking notes place each tool once, and every practice question still parses', () => {
-  const want = { 'networking-ip-addressing': 'subnet', 'networking-osi-tcpip': 'osi', 'networking-protocols-ports': 'ports', 'networking-devices': 'devices' };
+  const want = { 'networking-ip-addressing': ['subnet'], 'networking-osi-tcpip': ['osi', 'pick'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'pick'], 'networking-devices': ['devices'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'] };
   const used = new Set();
   for (const name of ['commands-troubleshooting', 'devices', 'email-communication', 'internet', 'ip-addressing', 'network-basics', 'osi-tcpip', 'protocols-ports', 'transmission-media', 'wireless-mobile']) {
     const f = `networking-${name}`;
     const body = readFileSync(new URL(`../content/notes/${f}.md`, import.meta.url), 'utf8');
     const tools = [...body.matchAll(/^\{\{tool:([a-z-]+)\}\}$/gm)].map((m) => m[1]);
-    assert.deepEqual(tools, want[f] ? [want[f]] : [], f);
+    assert.deepEqual(tools, want[f] ?? [], f);
     tools.forEach((x) => { assert.ok(NOTE_TOOLS.includes(x)); used.add(x); });
     assert.match(body, /^## \d+\. Exam insights$/m, `${f} has exam insights`);
     const heads = [...body.matchAll(/^## (\d+)\. /gm)].map((m) => Number(m[1]));
@@ -66,4 +66,42 @@ test('the networking notes place each tool once, and every practice question sti
     });
   }
   assert.equal(used.size, NOTE_TOOLS.length);
+});
+
+test('protocol walkthroughs: every step is complete and agrees with the port table', async () => {
+  const { JOURNEY, EMAIL_PATH, PORT_CARDS } = await import('../lib/netTools.ts');
+  const ports = new Map(PORT_CARDS.map((c) => [c.name, c.port]));
+  for (const w of [JOURNEY, EMAIL_PATH]) {
+    assert.equal(w.places.length, 4);
+    for (const m of w.modes) {
+      assert.ok(m.steps.length >= 3, m.label);
+      for (const s of m.steps) {
+        assert.ok(s.from !== s.to && w.places[s.from] && w.places[s.to], s.title);
+        assert.ok(s.says.length >= 1 && s.why.length > 30, s.title);
+        // Email apps hand mail to their server on 587 (submission); 25 is between servers.
+        if (ports.has(s.proto) && !(s.proto === 'SMTP' && s.port === '587')) assert.ok(s.port.startsWith(ports.get(s.proto)), `${s.title}: ${s.proto} ${s.port}`);
+      }
+    }
+  }
+  const https = JOURNEY.modes[0].steps.map((s) => s.proto);
+  assert.deepEqual(https.slice(0, 5), ['DHCP', 'ARP', 'DNS', 'TCP', 'TLS']);
+  assert.ok(!JOURNEY.modes[1].steps.some((s) => s.proto === 'TLS'), 'plain HTTP has no TLS step');
+  assert.deepEqual(EMAIL_PATH.modes.map((m) => m.steps.at(-1).proto), ['IMAP', 'POP3', 'HTTPS']);
+});
+
+test('protocol drills have one right answer among distinct options', async () => {
+  const { PROTO_TASKS, TCP_UDP, SECURE_PAIRS, NOTE_TOOLS } = await import('../lib/netTools.ts');
+  for (const t of PROTO_TASKS) {
+    assert.equal(t.options.length, 4, t.job);
+    assert.equal(new Set(t.options).size, 4, t.job);
+    assert.ok(t.options.includes(t.answer), t.job);
+  }
+  assert.ok(PROTO_TASKS.length >= 15);
+  assert.ok(TCP_UDP.filter((t) => t.answer === 'TCP').length >= 4 && TCP_UDP.filter((t) => t.answer === 'UDP').length >= 4);
+  assert.equal(new Set(SECURE_PAIRS.map((p) => p.secure)).size, SECURE_PAIRS.length);
+  for (const t of ['journey', 'email', 'pick', 'tcpudp']) assert.ok(NOTE_TOOLS.includes(t));
+  for (const [f, tools] of [['networking-protocols-ports', ['journey', 'tcpudp', 'ports', 'pick']], ['networking-email-communication', ['email']], ['networking-internet', ['journey']], ['networking-osi-tcpip', ['osi', 'pick']]]) {
+    const body = readFileSync(new URL(`../content/notes/${f}.md`, import.meta.url), 'utf8');
+    assert.deepEqual([...body.matchAll(/^\{\{tool:([a-z]+)\}\}$/gm)].map((m) => m[1]), tools, f);
+  }
 });

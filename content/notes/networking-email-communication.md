@@ -53,6 +53,10 @@
 
 A **DNS MX record** names the **mail server** for a domain.
 
+Try it: follow one email from sender to receiver. Compare IMAP, POP3 and webmail.
+
+{{tool:email}}
+
 ## 5. Ways to use email
 
 - **Webmail**: read and send mail **inside a web browser** without installing anything: **Gmail, Outlook.com, Yahoo Mail, Rediffmail**.

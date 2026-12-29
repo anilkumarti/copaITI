@@ -60,6 +60,10 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 
 **History of FTP:** the first FTP specification was **RFC 114** by **Abhay Bhushan** (1971); the current standard is **RFC 959** (1985).
 
+Try it: step through what happens when you open a website.
+
+{{tool:journey}}
+
 ## 4. Email
 - An email address is **username@domain** (name@example.com). The **@** sign separates the user name from the domain and must be in every address.
 - **Fields:** **To** (main receivers), **CC** (carbon copy: others who should see it; **everyone sees CC addresses**), **BCC** (**blind** carbon copy: hidden; **only the sender** sees BCC addresses), **Subject**, **Body**, **Attachment** (paperclip icon).

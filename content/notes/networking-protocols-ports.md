@@ -12,6 +12,10 @@ A **port number** (0 to 65535) tells the computer **which program** should get t
 | 1024–49151 | Registered ports | 3306 MySQL, 3389 RDP |
 | 49152–65535 | Dynamic / private (temporary) | Used by your browser for one connection |
 
+Try it: step through every protocol your PC uses to open one web page. Choose HTTP to see what is missing.
+
+{{tool:journey}}
+
 ## 2. TCP and UDP (Transport layer)
 
 | | **TCP** (Transmission Control Protocol) | **UDP** (User Datagram Protocol) |
@@ -23,6 +27,10 @@ A **port number** (0 to 65535) tells the computer **which program** should get t
 | Used by | Web (HTTP/HTTPS), email, FTP, SSH | **DNS queries, DHCP, video/voice streaming, online games, TFTP, SNMP** |
 
 **TCP three-way handshake:** **SYN → SYN-ACK → ACK**. Closing uses **FIN** and ACK. **Flow control** (sliding window) stops a fast sender from flooding a slow receiver.
+
+Try it: sort everyday apps into TCP or UDP, then match each protocol to its secure version.
+
+{{tool:tcpudp}}
 
 ## 3. Important protocols and port numbers
 
@@ -64,6 +72,10 @@ Try it: flip the cards until you know every port both ways (port → protocol an
 - **Routing protocols**: **RIP** (counts hops, maximum 15), **OSPF** (link-state, inside one organisation), **BGP** (between ISPs; the routing protocol of the internet).
 - **HTTP status codes:** **200** OK, **301** moved permanently, **404 not found**, **500** server error.
 - **HTTP methods:** **GET** asks for a page (data in the URL); **POST** sends form data in the request body.
+
+Try it: read the job and tap the protocol that does it.
+
+{{tool:pick}}
 
 ## 5. Exam insights
 **Learn ports in families, not as a list:**

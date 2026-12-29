@@ -7226,6 +7226,10 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 
 A **DNS MX record** names the **mail server** for a domain.
 
+Try it: follow one email from sender to receiver. Compare IMAP, POP3 and webmail.
+
+{{tool:email}}
+
 ## 5. Ways to use email
 
 - **Webmail**: read and send mail **inside a web browser** without installing anything: **Gmail, Outlook.com, Yahoo Mail, Rediffmail**.
@@ -7409,6 +7413,10 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 | **VoIP** | Voice over IP | Phone calls over the internet | — |
 
 **History of FTP:** the first FTP specification was **RFC 114** by **Abhay Bhushan** (1971); the current standard is **RFC 959** (1985).
+
+Try it: step through what happens when you open a website.
+
+{{tool:journey}}
 
 ## 4. Email
 - An email address is **username@domain** (name@example.com). The **@** sign separates the user name from the domain and must be in every address.
@@ -8053,6 +8061,10 @@ Try it: tap a layer to see its data unit, devices, protocols and a common exam q
 - **NAT** lets many private addresses share one public IP.
 - Useful commands: **ipconfig** (Windows) / **ifconfig** or `ip a` (Linux) show your own address; **ipconfig /all** shows the MAC; **nslookup** queries DNS; **netstat** lists connections.
 
+Try it: read the job and tap the protocol that does it.
+
+{{tool:pick}}
+
 ## 7. Topologies
 | Topology | Layout | Good | Bad |
 | --- | --- | --- | --- |
@@ -8232,6 +8244,10 @@ A **port number** (0 to 65535) tells the computer **which program** should get t
 | 1024–49151 | Registered ports | 3306 MySQL, 3389 RDP |
 | 49152–65535 | Dynamic / private (temporary) | Used by your browser for one connection |
 
+Try it: step through every protocol your PC uses to open one web page. Choose HTTP to see what is missing.
+
+{{tool:journey}}
+
 ## 2. TCP and UDP (Transport layer)
 
 | | **TCP** (Transmission Control Protocol) | **UDP** (User Datagram Protocol) |
@@ -8243,6 +8259,10 @@ A **port number** (0 to 65535) tells the computer **which program** should get t
 | Used by | Web (HTTP/HTTPS), email, FTP, SSH | **DNS queries, DHCP, video/voice streaming, online games, TFTP, SNMP** |
 
 **TCP three-way handshake:** **SYN → SYN-ACK → ACK**. Closing uses **FIN** and ACK. **Flow control** (sliding window) stops a fast sender from flooding a slow receiver.
+
+Try it: sort everyday apps into TCP or UDP, then match each protocol to its secure version.
+
+{{tool:tcpudp}}
 
 ## 3. Important protocols and port numbers
 
@@ -8284,6 +8304,10 @@ Try it: flip the cards until you know every port both ways (port → protocol an
 - **Routing protocols**: **RIP** (counts hops, maximum 15), **OSPF** (link-state, inside one organisation), **BGP** (between ISPs; the routing protocol of the internet).
 - **HTTP status codes:** **200** OK, **301** moved permanently, **404 not found**, **500** server error.
 - **HTTP methods:** **GET** asks for a page (data in the URL); **POST** sends form data in the request body.
+
+Try it: read the job and tap the protocol that does it.
+
+{{tool:pick}}
 
 ## 5. Exam insights
 **Learn ports in families, not as a list:**

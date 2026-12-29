@@ -1,6 +1,6 @@
 // Data and maths behind the interactive tools in the networking notes ({{tool:…}} lines in a note).
 
-export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices'] as const;
+export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp'] as const;
 export type NoteToolName = (typeof NOTE_TOOLS)[number];
 export const isNoteTool = (s: string): s is NoteToolName => (NOTE_TOOLS as readonly string[]).includes(s);
 
@@ -115,4 +115,148 @@ export const DEVICE_TASKS: DeviceTask[] = [
   { job: 'Stops broadcasts: each of its interfaces is a separate broadcast domain.', answer: 'Router', why: 'Routers do not forward broadcasts.' },
   { job: 'Your PC sends all traffic for other networks to this device (the default gateway).', answer: 'Router', why: 'The default gateway is the router on your own network.' },
   { job: 'Makes one collision domain of all the computers plugged into it.', answer: 'Hub', why: 'Every port shares the same signal, so collisions happen.' },
+];
+
+// ---------- Step-by-step walkthroughs (open a website, send an email) ----------
+export type WalkStep = {
+  from: number; to: number; // indexes into the walkthrough's places
+  title: string; proto: string; port: string; transport: 'TCP' | 'UDP' | 'none'; layer: string;
+  says: string[]; // the messages on the wire, in order; a leading '< ' means the reply goes back (to → from)
+  why: string; tip?: string;
+};
+export type Walkthrough = { title: string; places: string[]; modes: { label: string; steps: WalkStep[] }[] };
+
+const DHCP: WalkStep = { from: 0, to: 1, title: 'Get an IP address', proto: 'DHCP', port: '67, 68', transport: 'UDP', layer: 'Application (7)',
+  says: ['DISCOVER: is there a DHCP server?', '< OFFER: you can have 192.168.1.20', 'REQUEST: I will take 192.168.1.20', '< ACK: it is yours, with mask, gateway and DNS'],
+  why: 'A PC joining the network has no IP address yet, so it broadcasts. The home router answers with an IP address, subnet mask, default gateway and DNS server.',
+  tip: 'DORA: Discover, Offer, Request, Acknowledge. Server port 67, client port 68.' };
+const ARP: WalkStep = { from: 0, to: 1, title: 'Find the router’s MAC address', proto: 'ARP', port: 'none', transport: 'none', layer: 'Data Link / Network (2–3)',
+  says: ['Broadcast: who has 192.168.1.1? Tell 192.168.1.20', '< Reply: 192.168.1.1 is at a4:2b:b0:11:22:33'],
+  why: 'Frames on a LAN are sent to MAC addresses. Everything for the internet goes to the default gateway, so the PC needs the router’s MAC.',
+  tip: 'ARP turns an IP address into a MAC address. RARP did the reverse.' };
+const DNS: WalkStep = { from: 0, to: 2, title: 'Look up the name', proto: 'DNS', port: '53', transport: 'UDP', layer: 'Application (7)',
+  says: ['Query: what is the IP address of www.example.com?', '< Answer: www.example.com is 203.0.113.10 (an A record)'],
+  why: 'People type names; computers need IP addresses. The DNS server answers from its cache or asks the root, .com and example.com servers in turn.',
+  tip: 'A record = IPv4, AAAA = IPv6, MX = mail server, CNAME = another name.' };
+const handshake = (port: string): WalkStep => ({ from: 0, to: 3, title: 'Open a connection', proto: 'TCP', port, transport: 'TCP', layer: 'Transport (4)',
+  says: ['SYN: can we talk?', '< SYN-ACK: yes, can we?', 'ACK: yes'],
+  why: 'TCP sets up a connection before any data moves, so lost pieces can be resent and kept in order. Your PC uses a temporary port (such as 51514) on its side.',
+  tip: 'Three-way handshake: SYN → SYN-ACK → ACK.' });
+const close: WalkStep = { from: 0, to: 3, title: 'Close the connection', proto: 'TCP', port: '', transport: 'TCP', layer: 'Transport (4)',
+  says: ['FIN: I am done', '< ACK', '< FIN: so am I', 'ACK'],
+  why: 'Each side closes its half of the connection. Browsers often keep it open a little to reuse it for the next page.',
+  tip: 'Connections start with SYN and end with FIN.' };
+
+export const JOURNEY: Walkthrough = {
+  title: 'What happens when you open www.example.com',
+  places: ['Your PC', 'Home router', 'DNS server', 'Web server'],
+  modes: [
+    { label: 'HTTPS', steps: [DHCP, ARP, DNS, handshake('443'),
+      { from: 0, to: 3, title: 'Make it secure', proto: 'TLS', port: '443', transport: 'TCP', layer: 'Presentation (6)',
+        says: ['Hello: these are the ciphers I know', '< Hello + certificate: I am www.example.com', 'Keys agreed: everything from now on is encrypted'],
+        why: 'The browser checks the certificate was signed by a trusted authority for this exact name, then both sides agree on keys. That is the padlock.',
+        tip: 'TLS replaced SSL. HTTPS = HTTP inside TLS, port 443.' },
+      { from: 0, to: 3, title: 'Ask for the page', proto: 'HTTPS', port: '443', transport: 'TCP', layer: 'Application (7)',
+        says: ['GET / HTTP/1.1  Host: www.example.com'],
+        why: 'The request names the page (/) and the site. It travels encrypted, so nobody on the way can read it.',
+        tip: 'GET asks for a page; POST sends form data.' },
+      { from: 3, to: 0, title: 'Get the page back', proto: 'HTTPS', port: '443', transport: 'TCP', layer: 'Application (7)',
+        says: ['200 OK  Content-Type: text/html', '<html>…</html>'],
+        why: 'The browser draws the HTML, then asks for each picture, style sheet and script it names, often over the same connection.',
+        tip: '200 OK, 301 moved, 404 not found, 500 server error.' },
+      { ...close, port: '443' }] },
+    { label: 'HTTP (not secure)', steps: [DHCP, ARP, DNS, handshake('80'),
+      { from: 0, to: 3, title: 'Ask for the page', proto: 'HTTP', port: '80', transport: 'TCP', layer: 'Application (7)',
+        says: ['GET / HTTP/1.1  Host: www.example.com'],
+        why: 'With plain HTTP there is no TLS step, so anyone on the same Wi-Fi or at the ISP could read or change the page and any password typed.',
+        tip: 'Browsers mark HTTP pages “Not secure”.' },
+      { from: 3, to: 0, title: 'Get the page back', proto: 'HTTP', port: '80', transport: 'TCP', layer: 'Application (7)',
+        says: ['200 OK  Content-Type: text/html', '<html>…</html>'],
+        why: 'The same page comes back, but in plain text that anyone on the way can read or change.', tip: '200 OK, 301 moved, 404 not found, 500 server error.' },
+      { ...close, port: '80' }] },
+  ],
+};
+
+const smtpOut = (secureNote: string): WalkStep => ({ from: 0, to: 1, title: 'Send to your mail server', proto: 'SMTP', port: '587', transport: 'TCP', layer: 'Application (7)',
+  says: ['MAIL FROM: asha@mail-a.in', 'RCPT TO: ravi@mail-b.in', 'DATA: subject, body, attachments (MIME)', '< 250 OK: queued'],
+  why: `Your email app logs in and hands the message to your own provider’s server. ${secureNote}`,
+  tip: 'SMTP only sends (push). Clients use 587; servers use 25.' });
+const relay: WalkStep = { from: 1, to: 2, title: 'Server passes it on', proto: 'SMTP', port: '25', transport: 'TCP', layer: 'Application (7)',
+  says: ['DNS: what is the MX record for mail-b.in?', 'SMTP to that server: here is mail for ravi'],
+  why: 'Your server looks up the receiver’s mail server with a DNS MX record, then relays the message to it with SMTP. It waits in Ravi’s mailbox.',
+  tip: 'MX record = mail exchanger, the mail server of a domain.' };
+export const EMAIL_PATH: Walkthrough = {
+  title: 'How an email travels',
+  places: ['Asha (sender)', 'mail-a.in server', 'mail-b.in server', 'Ravi (receiver)'],
+  modes: [
+    { label: 'IMAP', steps: [smtpOut('Secure versions use TLS.'), relay,
+      { from: 3, to: 2, title: 'Read it with IMAP', proto: 'IMAP', port: '143 (993 secure)', transport: 'TCP', layer: 'Application (7)',
+        says: ['LOGIN ravi', 'SELECT INBOX', 'FETCH the new message', '< The message (a copy; it stays on the server)', 'Mark as read: the server remembers'],
+        why: 'The mail stays on the server. Ravi’s phone and laptop both show the same folders, and reading it on one marks it read on the other.',
+        tip: 'IMAP = keep on server and sync on every device.' }] },
+    { label: 'POP3', steps: [smtpOut('Secure versions use TLS.'), relay,
+      { from: 3, to: 2, title: 'Download it with POP3', proto: 'POP3', port: '110 (995 secure)', transport: 'TCP', layer: 'Application (7)',
+        says: ['USER ravi / PASS …', 'RETR 1: send me message 1', '< Message 1: subject, body, attachments', 'DELE 1: delete it from the server'],
+        why: 'The mail is downloaded to one device and usually deleted from the server, so the phone will not see what the laptop downloaded.',
+        tip: 'POP3 = download to one device. Works offline afterwards.' }] },
+    { label: 'Webmail', steps: [
+      { from: 0, to: 1, title: 'Send from the website', proto: 'HTTPS', port: '443', transport: 'TCP', layer: 'Application (7)',
+        says: ['POST /send: to ravi@mail-b.in, subject, body'],
+        why: 'In Gmail or Outlook on the web, the browser talks HTTPS to the mail website. The provider’s own server then sends it on with SMTP.',
+        tip: 'Webmail needs only a browser; no email app or POP3/IMAP setting.' },
+      relay,
+      { from: 3, to: 2, title: 'Read it in the browser', proto: 'HTTPS', port: '443', transport: 'TCP', layer: 'Application (7)',
+        says: ['GET /inbox', '< 200 OK: the inbox page'],
+        why: 'The mail stays on the server, like IMAP, and the inbox is just a web page.', tip: 'SMTP still moves mail between servers.' }] },
+  ],
+};
+
+// ---------- Which protocol does it? ----------
+export type ProtoTask = { job: string; answer: string; options: string[]; why: string };
+export const PROTO_TASKS: ProtoTask[] = [
+  { job: 'Gives a PC its IP address, mask, gateway and DNS automatically.', answer: 'DHCP', options: ['DHCP', 'DNS', 'ARP', 'NTP'], why: 'DHCP, UDP 67 (server) and 68 (client).' },
+  { job: 'Turns www.google.com into an IP address.', answer: 'DNS', options: ['DHCP', 'DNS', 'HTTP', 'ARP'], why: 'DNS, port 53, mostly UDP.' },
+  { job: 'Finds the MAC address that belongs to an IP address on the LAN.', answer: 'ARP', options: ['RARP', 'ARP', 'DNS', 'ICMP'], why: 'ARP works inside one LAN and has no port. RARP did the opposite.' },
+  { job: 'Carries the ping command and “destination unreachable” messages.', answer: 'ICMP', options: ['ICMP', 'SNMP', 'UDP', 'Telnet'], why: 'ICMP is a Network-layer protocol; it has no port number.' },
+  { job: 'Sends an email from your app to the mail server.', answer: 'SMTP', options: ['POP3', 'IMAP', 'SMTP', 'MIME'], why: 'SMTP sends; port 25 between servers, 587 from clients.' },
+  { job: 'Downloads email to one device and removes it from the server.', answer: 'POP3', options: ['IMAP', 'POP3', 'SMTP', 'FTP'], why: 'POP3, port 110 (995 secure).' },
+  { job: 'Keeps email on the server so phone and laptop show the same folders.', answer: 'IMAP', options: ['IMAP', 'POP3', 'SMTP', 'HTTP'], why: 'IMAP, port 143 (993 secure).' },
+  { job: 'Lets an email carry a photo, a PDF or Hindi text.', answer: 'MIME', options: ['SMTP', 'MIME', 'FTP', 'HTML'], why: 'MIME is a format inside the email, not a transport; it has no port.' },
+  { job: 'Uploads a website’s files to a server with a username and password.', answer: 'FTP', options: ['TFTP', 'FTP', 'HTTP', 'SMB'], why: 'FTP, port 21 for commands and 20 for data.' },
+  { job: 'Copies a boot file to a network device with no login at all.', answer: 'TFTP', options: ['FTP', 'TFTP', 'SFTP', 'SSH'], why: 'Trivial FTP, UDP port 69.' },
+  { job: 'Logs in to a remote Linux server with everything encrypted.', answer: 'SSH', options: ['Telnet', 'SSH', 'RDP', 'FTP'], why: 'SSH, TCP port 22. Telnet (23) sends the password in plain text.' },
+  { job: 'Shows a Windows computer’s whole desktop from another PC.', answer: 'RDP', options: ['RDP', 'SSH', 'Telnet', 'SMB'], why: 'Remote Desktop Protocol, port 3389.' },
+  { job: 'Keeps the clocks of all computers in step.', answer: 'NTP', options: ['NTP', 'SNMP', 'DHCP', 'SMTP'], why: 'Network Time Protocol, UDP port 123.' },
+  { job: 'Lets an administrator watch the health of switches and routers.', answer: 'SNMP', options: ['SMTP', 'SNMP', 'ICMP', 'LDAP'], why: 'SNMP, UDP 161 (traps on 162). Do not mix it up with SMTP.' },
+  { job: 'Shares folders and printers between Windows PCs.', answer: 'SMB', options: ['SMB', 'FTP', 'NFS', 'HTTP'], why: 'Server Message Block, port 445.' },
+  { job: 'Shows a web page with the padlock in the address bar.', answer: 'HTTPS', options: ['HTTP', 'HTTPS', 'FTP', 'SSL'], why: 'HTTPS is HTTP inside TLS, port 443.' },
+  { job: 'Checks a username in a company directory such as Active Directory.', answer: 'LDAP', options: ['LDAP', 'DNS', 'SNMP', 'DHCP'], why: 'LDAP, port 389.' },
+  { job: 'Connected a home PC to the internet over a dial-up line, with a login.', answer: 'PPP', options: ['SLIP', 'PPP', 'ARP', 'TCP'], why: 'PPP replaced SLIP and added error checking and authentication.' },
+];
+
+// ---------- TCP or UDP, and secure pairs ----------
+export type TcpUdpItem = { app: string; answer: 'TCP' | 'UDP'; why: string };
+export const TCP_UDP: TcpUdpItem[] = [
+  { app: 'Opening a web page', answer: 'TCP', why: 'Every byte of the page must arrive, in order (HTTP/HTTPS).' },
+  { app: 'Live video call', answer: 'UDP', why: 'A late frame is useless; skipping it is better than waiting for a resend.' },
+  { app: 'Downloading a file', answer: 'TCP', why: 'One missing piece would break the file.' },
+  { app: 'A DNS lookup', answer: 'UDP', why: 'One small question and answer; asking again is cheaper than a handshake.' },
+  { app: 'Sending an email', answer: 'TCP', why: 'SMTP needs the whole message delivered.' },
+  { app: 'Online multiplayer game', answer: 'UDP', why: 'Speed matters more than every position update.' },
+  { app: 'Getting an IP address (DHCP)', answer: 'UDP', why: 'The PC has no IP yet, so it broadcasts; TCP cannot broadcast.' },
+  { app: 'Remote login with SSH', answer: 'TCP', why: 'Every keystroke must arrive, in order.' },
+  { app: 'Live cricket stream', answer: 'UDP', why: 'Live streams drop late packets instead of pausing.' },
+  { app: 'Uploading files with FTP', answer: 'TCP', why: 'FTP needs reliable delivery.' },
+  { app: 'Booting a device with TFTP', answer: 'UDP', why: 'TFTP is the simple file transfer that runs on UDP 69.' },
+  { app: 'Watching the network with SNMP', answer: 'UDP', why: 'Small, frequent status messages; UDP 161.' },
+];
+
+export type SecurePair = { plain: string; plainPort: string; secure: string; securePort: string; note: string };
+export const SECURE_PAIRS: SecurePair[] = [
+  { plain: 'HTTP', plainPort: '80', secure: 'HTTPS', securePort: '443', note: 'Web pages inside TLS.' },
+  { plain: 'Telnet', plainPort: '23', secure: 'SSH', securePort: '22', note: 'Telnet sends passwords as plain text.' },
+  { plain: 'FTP', plainPort: '20, 21', secure: 'SFTP', securePort: '22', note: 'SFTP runs inside SSH. (FTPS is FTP with TLS.)' },
+  { plain: 'POP3', plainPort: '110', secure: 'POP3S', securePort: '995', note: 'POP3 over TLS.' },
+  { plain: 'IMAP', plainPort: '143', secure: 'IMAPS', securePort: '993', note: 'IMAP over TLS.' },
+  { plain: 'SMTP', plainPort: '25', secure: 'SMTP with TLS', securePort: '587 (or 465)', note: 'Email apps send on 587 with STARTTLS.' },
 ];

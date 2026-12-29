@@ -113,6 +113,10 @@ Try it: tap a layer to see its data unit, devices, protocols and a common exam q
 - **NAT** lets many private addresses share one public IP.
 - Useful commands: **ipconfig** (Windows) / **ifconfig** or `ip a` (Linux) show your own address; **ipconfig /all** shows the MAC; **nslookup** queries DNS; **netstat** lists connections.
 
+Try it: read the job and tap the protocol that does it.
+
+{{tool:pick}}
+
 ## 7. Topologies
 | Topology | Layout | Good | Bad |
 | --- | --- | --- | --- |
