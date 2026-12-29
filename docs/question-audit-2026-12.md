@@ -110,8 +110,10 @@ Keyword counts over the kept questions found these CTS points thin or missing. `
 | Chargeback, payment gateway, authorisation, order processing | 0 to 2 | 4 |
 | Scenario Manager, sheet links, protection, Power Pivot | 1 to 2 | 4 |
 
-Still thin after this, for a later set: DOS internal and external commands, current affairs 2025-26, MP GK beyond
-history (21 kept).
+`question-banks/gap-set-3.sql` adds 43 more: 17 on DOS (internal and external commands, FORMAT, TREE, PATH, PROMPT,
+redirection, FIND, FC, AUTOEXEC.BAT, CONFIG.SYS, COMMAND.COM) and 26 on Madhya Pradesh beyond history (geography,
+rivers and dams, wildlife, tribes and festivals, crafts, legislature, industry and minerals). Facts that change
+often, such as the number of districts or scheme amounts, are left out. Still thin: current affairs 2025-26.
 
 ## Applying it
 

@@ -131,3 +131,35 @@ test('it loads as one published paper, once, with every topic found', async () =
   await t.db.exec(bankSql);
   assert.equal((await count()).n, 57, 'running it again adds nothing');
 });
+
+// Gap set 3: DOS commands and Madhya Pradesh general knowledge, the two areas still thin after the audit.
+const bank3Sql = readFileSync(new URL('supabase/question-banks/gap-set-3.sql', root), 'utf8');
+const bank3 = JSON.parse(readFileSync(new URL('supabase/question-banks/gap-set-3.json', root), 'utf8'));
+
+test('the gap-set-3 bank is well formed and covers both areas', () => {
+  const qs = bank3.questions;
+  assert.equal(qs.length, 43);
+  assert.equal(new Set(qs.map((q) => q.stem_en.toLowerCase().trim())).size, qs.length, 'no repeated stems');
+  for (const q of qs) {
+    assert.ok(['os-hardware/dos', 'general-knowledge/mp-history'].includes(`${q.subject}/${q.topic}`), q.stem_en);
+    assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options.map((o) => o.en)).size, 4, `options differ: ${q.stem_en}`);
+    assert.ok(q.options.some((o) => o.key === q.correct));
+    assert.ok(q.explanation_en.length > 20);
+    assert.equal(q.negative_marks, 0);
+  }
+  assert.equal(qs.filter((q) => q.topic === 'dos').length, 17);
+  assert.equal(qs.filter((q) => q.topic === 'mp-history').length, 26);
+});
+
+test('gap set 3 loads once, with each question on its own subject track', async () => {
+  await t.db.exec(bank3Sql);
+  const rows = async () => t.owner(`
+    select s.slug, q.track, count(*)::int n from questions q join subjects s on s.id = q.subject_id
+    join papers p on p.id = q.paper_id where p.title = $1 group by 1, 2 order by 1`, [bank3.title]);
+  const first = await rows();
+  assert.deepEqual(first.map((r) => [r.slug, r.n]), [['general-knowledge', 26], ['os-hardware', 17]]);
+  for (const r of first) assert.equal(r.track, r.slug === 'general-knowledge' ? 'non_trade' : 'trade');
+  await t.db.exec(bank3Sql);
+  assert.deepEqual((await rows()).map((r) => r.n), [26, 17], 'running it again adds nothing');
+});

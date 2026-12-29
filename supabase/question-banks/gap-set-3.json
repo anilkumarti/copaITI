@@ -1,0 +1,1210 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Syllabus gap practice set 3 (DOS and Madhya Pradesh)",
+ "questions": [
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "A DOS command that is built into COMMAND.COM, so no separate file is needed on disk, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "An external command"
+    },
+    {
+     "key": "B",
+     "en": "An internal command"
+    },
+    {
+     "key": "C",
+     "en": "A batch command"
+    },
+    {
+     "key": "D",
+     "en": "A device driver"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Internal commands (DIR, COPY, DEL, CD, MD, CLS, TYPE, REN) load with COMMAND.COM and stay in memory. External commands are separate .COM or .EXE files on disk.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which of these is an internal DOS command?",
+   "options": [
+    {
+     "key": "A",
+     "en": "FORMAT"
+    },
+    {
+     "key": "B",
+     "en": "DIR"
+    },
+    {
+     "key": "C",
+     "en": "XCOPY"
+    },
+    {
+     "key": "D",
+     "en": "CHKDSK"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "DIR is part of COMMAND.COM. FORMAT, XCOPY and CHKDSK are external: each is its own program file.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Why does an external command such as FORMAT fail with \"Bad command or file name\" on some systems?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Its program file is not in the current directory or the PATH"
+    },
+    {
+     "key": "B",
+     "en": "It is not allowed on floppy disks"
+    },
+    {
+     "key": "C",
+     "en": "It must be typed in lower case"
+    },
+    {
+     "key": "D",
+     "en": "It works only in Windows"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "External commands are files on disk. DOS finds them only in the current directory or in a folder listed in PATH.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command prepares a new disk for use by creating a file system on it, erasing what was there?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LABEL"
+    },
+    {
+     "key": "B",
+     "en": "DISKCOPY"
+    },
+    {
+     "key": "C",
+     "en": "FORMAT"
+    },
+    {
+     "key": "D",
+     "en": "VOL"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "FORMAT A: creates a fresh file system. /S also copies the system files to make the disk bootable, and /Q does a quick format.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command shows the folder structure of a drive as a graphical tree?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DIR /W"
+    },
+    {
+     "key": "B",
+     "en": "PATH"
+    },
+    {
+     "key": "C",
+     "en": "TREE"
+    },
+    {
+     "key": "D",
+     "en": "MD"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "TREE shows the directory structure; TREE /F lists the files in each folder too.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command shows the volume label and serial number of a disk?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LABEL"
+    },
+    {
+     "key": "B",
+     "en": "VER"
+    },
+    {
+     "key": "C",
+     "en": "DATE"
+    },
+    {
+     "key": "D",
+     "en": "VOL"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "VOL only shows them; LABEL creates, changes or deletes the label. VER shows the DOS version.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command sets the list of folders searched for program files?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PROMPT"
+    },
+    {
+     "key": "B",
+     "en": "PATH"
+    },
+    {
+     "key": "C",
+     "en": "SET HOME"
+    },
+    {
+     "key": "D",
+     "en": "CD"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "PATH C:\\DOS;C:\\UTILS lets you run programs in those folders from anywhere. Typed alone, PATH shows the current list.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command changes the DOS prompt to show the current drive and folder, such as C:\\GAMES>?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PATH $P$G"
+    },
+    {
+     "key": "B",
+     "en": "SET $P"
+    },
+    {
+     "key": "C",
+     "en": "CD $G"
+    },
+    {
+     "key": "D",
+     "en": "PROMPT $P$G"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In PROMPT, $P shows the current drive and path and $G shows the > sign.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does DIR > LIST.TXT do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Shows LIST.TXT on screen"
+    },
+    {
+     "key": "B",
+     "en": "Saves the directory listing in LIST.TXT instead of showing it"
+    },
+    {
+     "key": "C",
+     "en": "Adds LIST.TXT to the listing"
+    },
+    {
+     "key": "D",
+     "en": "Deletes LIST.TXT"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The > symbol redirects output to a file, replacing the file if it exists. >> adds to the end, and < takes input from a file.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command searches for a text string inside files?",
+   "options": [
+    {
+     "key": "A",
+     "en": "FIND"
+    },
+    {
+     "key": "B",
+     "en": "TYPE"
+    },
+    {
+     "key": "C",
+     "en": "TREE"
+    },
+    {
+     "key": "D",
+     "en": "ATTRIB"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "FIND \"error\" LOG.TXT shows the lines that contain \"error\". /I ignores case and /C counts the matching lines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command compares two files and shows the differences between them?",
+   "options": [
+    {
+     "key": "A",
+     "en": "COMP /W"
+    },
+    {
+     "key": "B",
+     "en": "DIFF"
+    },
+    {
+     "key": "C",
+     "en": "CMP"
+    },
+    {
+     "key": "D",
+     "en": "FC"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "FC (File Compare) lists the lines that differ. COMP is an older command that compares files byte by byte.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which batch file runs automatically every time DOS starts?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CONFIG.BAT"
+    },
+    {
+     "key": "B",
+     "en": "START.BAT"
+    },
+    {
+     "key": "C",
+     "en": "AUTOEXEC.BAT"
+    },
+    {
+     "key": "D",
+     "en": "COMMAND.BAT"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "AUTOEXEC.BAT is read after CONFIG.SYS at boot and usually sets PATH, PROMPT and loads programs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS startup file loads device drivers and sets values such as FILES and BUFFERS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AUTOEXEC.BAT"
+    },
+    {
+     "key": "B",
+     "en": "COMMAND.COM"
+    },
+    {
+     "key": "C",
+     "en": "IO.SYS"
+    },
+    {
+     "key": "D",
+     "en": "CONFIG.SYS"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "CONFIG.SYS holds DEVICE=, FILES= and BUFFERS= lines. It is read before AUTOEXEC.BAT.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which file is the DOS command interpreter that reads and runs what you type?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CONFIG.SYS"
+    },
+    {
+     "key": "B",
+     "en": "AUTOEXEC.BAT"
+    },
+    {
+     "key": "C",
+     "en": "COMMAND.COM"
+    },
+    {
+     "key": "D",
+     "en": "MSDOS.SYS"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "COMMAND.COM shows the prompt, holds the internal commands and runs batch files. IO.SYS and MSDOS.SYS are the hidden system files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command opens a full-screen text editor in MS-DOS 5 and later?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TYPE"
+    },
+    {
+     "key": "B",
+     "en": "EDLIN /F"
+    },
+    {
+     "key": "C",
+     "en": "WRITE"
+    },
+    {
+     "key": "D",
+     "en": "EDIT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "EDIT opens the MS-DOS Editor. EDLIN was the older line editor.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command shows how much memory is free and used?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CHKDSK /M"
+    },
+    {
+     "key": "B",
+     "en": "VER"
+    },
+    {
+     "key": "C",
+     "en": "SYS"
+    },
+    {
+     "key": "D",
+     "en": "MEM"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "MEM reports conventional, upper and extended memory. MEM /C lists the programs loaded in memory.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command copies the system files to a disk so that it can boot DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "FORMAT /Q"
+    },
+    {
+     "key": "B",
+     "en": "SYS"
+    },
+    {
+     "key": "C",
+     "en": "BOOT"
+    },
+    {
+     "key": "D",
+     "en": "DISKCOPY"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "SYS A: makes an already formatted disk bootable. FORMAT A: /S formats and adds the system files in one step.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "By area, Madhya Pradesh is the ______ largest state of India.",
+   "options": [
+    {
+     "key": "A",
+     "en": "First"
+    },
+    {
+     "key": "B",
+     "en": "Third"
+    },
+    {
+     "key": "C",
+     "en": "Second"
+    },
+    {
+     "key": "D",
+     "en": "Fifth"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Rajasthan is the largest state by area and Madhya Pradesh comes second. MP became second after Chhattisgarh was formed in 2000.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which is the highest peak of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Amarkantak"
+    },
+    {
+     "key": "B",
+     "en": "Guru Shikhar"
+    },
+    {
+     "key": "C",
+     "en": "Dhupgarh"
+    },
+    {
+     "key": "D",
+     "en": "Mahendragiri"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Dhupgarh (about 1,350 m) is near Pachmarhi in the Satpura range. Guru Shikhar is in Rajasthan.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Narmada flows between which two ranges in Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Vindhya and Satpura"
+    },
+    {
+     "key": "B",
+     "en": "Aravalli and Vindhya"
+    },
+    {
+     "key": "C",
+     "en": "Satpura and Western Ghats"
+    },
+    {
+     "key": "D",
+     "en": "Maikal and Aravalli"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The Narmada flows west through a rift valley between the Vindhya range to the north and the Satpura range to the south, into the Arabian Sea.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Gandhi Sagar Dam in Madhya Pradesh is on which river?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Chambal"
+    },
+    {
+     "key": "B",
+     "en": "Narmada"
+    },
+    {
+     "key": "C",
+     "en": "Betwa"
+    },
+    {
+     "key": "D",
+     "en": "Tapti"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Gandhi Sagar is in Mandsaur district on the Chambal. Indira Sagar and Omkareshwar dams are on the Narmada.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Madhya Pradesh shares its borders with how many states?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Four"
+    },
+    {
+     "key": "B",
+     "en": "Six"
+    },
+    {
+     "key": "C",
+     "en": "Seven"
+    },
+    {
+     "key": "D",
+     "en": "Five"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Uttar Pradesh, Chhattisgarh, Maharashtra, Gujarat and Rajasthan. MP is landlocked.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "In which national park of Madhya Pradesh were cheetahs from Namibia released in September 2022?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Kanha National Park"
+    },
+    {
+     "key": "B",
+     "en": "Satpura National Park"
+    },
+    {
+     "key": "C",
+     "en": "Kuno National Park"
+    },
+    {
+     "key": "D",
+     "en": "Pench National Park"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Kuno, in Sheopur district, received cheetahs from Namibia in 2022 and from South Africa in 2023 under Project Cheetah.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Kanha National Park is best known for saving which animal, the state animal of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Barasingha (hard-ground swamp deer)"
+    },
+    {
+     "key": "B",
+     "en": "Asiatic lion"
+    },
+    {
+     "key": "C",
+     "en": "One-horned rhinoceros"
+    },
+    {
+     "key": "D",
+     "en": "Wild ass"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Kanha, in Mandla and Balaghat districts, brought the hard-ground barasingha back from near extinction.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Madhya Pradesh is often called the \"Tiger State\" because:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The tiger is its state animal"
+    },
+    {
+     "key": "B",
+     "en": "It has the only tiger reserve in India"
+    },
+    {
+     "key": "C",
+     "en": "It has the largest number of tigers among Indian states"
+    },
+    {
+     "key": "D",
+     "en": "It was the first state to ban hunting"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The All India Tiger Estimation of 2018 and 2022 counted the most tigers in MP. Its state animal is the barasingha.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which is the largest tribe of Madhya Pradesh by population?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gond"
+    },
+    {
+     "key": "B",
+     "en": "Bhil"
+    },
+    {
+     "key": "C",
+     "en": "Baiga"
+    },
+    {
+     "key": "D",
+     "en": "Sahariya"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Census 2011 counted the Bhils as MP's largest Scheduled Tribe, followed by the Gonds.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Bhagoria, a festival held before Holi, is celebrated mainly by the tribes of which region?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rewa and Sidhi"
+    },
+    {
+     "key": "B",
+     "en": "Gwalior and Bhind"
+    },
+    {
+     "key": "C",
+     "en": "Jhabua and Alirajpur"
+    },
+    {
+     "key": "D",
+     "en": "Sagar and Damoh"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Bhagoria haats are held by the Bhil and Bhilala tribes of western MP, mainly in Jhabua and Alirajpur.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Tansen Samaroh, a festival of Hindustani classical music, is held every year in which city?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gwalior"
+    },
+    {
+     "key": "B",
+     "en": "Bhopal"
+    },
+    {
+     "key": "C",
+     "en": "Ujjain"
+    },
+    {
+     "key": "D",
+     "en": "Khajuraho"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It is held near Tansen's tomb in Gwalior. Tansen was one of the nine jewels of Akbar's court.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Rai is a folk dance of which region of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Malwa"
+    },
+    {
+     "key": "B",
+     "en": "Bundelkhand"
+    },
+    {
+     "key": "C",
+     "en": "Nimar"
+    },
+    {
+     "key": "D",
+     "en": "Baghelkhand"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Rai is performed in Bundelkhand (Sagar, Chhatarpur, Tikamgarh) to the beat of the mridang.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Chanderi, famous for its handwoven sarees, is in which district?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Khargone"
+    },
+    {
+     "key": "B",
+     "en": "Dhar"
+    },
+    {
+     "key": "C",
+     "en": "Sidhi"
+    },
+    {
+     "key": "D",
+     "en": "Ashoknagar"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Chanderi sarees have a GI tag. Maheshwari sarees come from Maheshwar in Khargone district.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Jangarh Singh Shyam is known for bringing which art form of Madhya Pradesh to the world?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Madhubani painting"
+    },
+    {
+     "key": "B",
+     "en": "Gond painting"
+    },
+    {
+     "key": "C",
+     "en": "Warli painting"
+    },
+    {
+     "key": "D",
+     "en": "Pithora painting"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Jangarh Singh Shyam, from Patangarh in Dindori district, created the Jangarh Kalam style of Gond art.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "How many seats does Madhya Pradesh have in the Lok Sabha?",
+   "options": [
+    {
+     "key": "A",
+     "en": "25"
+    },
+    {
+     "key": "B",
+     "en": "29"
+    },
+    {
+     "key": "C",
+     "en": "40"
+    },
+    {
+     "key": "D",
+     "en": "11"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "MP elects 29 members to the Lok Sabha and 11 to the Rajya Sabha. Its Vidhan Sabha has 230 seats.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "How many seats are there in the Madhya Pradesh Vidhan Sabha?",
+   "options": [
+    {
+     "key": "A",
+     "en": "320"
+    },
+    {
+     "key": "B",
+     "en": "200"
+    },
+    {
+     "key": "C",
+     "en": "230"
+    },
+    {
+     "key": "D",
+     "en": "403"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The Madhya Pradesh Legislative Assembly has 230 elected seats. It is unicameral, with no Legislative Council.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Who was the first Chief Minister of the present state of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pandit Ravishankar Shukla"
+    },
+    {
+     "key": "B",
+     "en": "Dwarka Prasad Mishra"
+    },
+    {
+     "key": "C",
+     "en": "Kailash Nath Katju"
+    },
+    {
+     "key": "D",
+     "en": "Arjun Singh"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ravishankar Shukla became Chief Minister when the state was formed on 1 November 1956.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "In which year was Chhattisgarh carved out of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1956"
+    },
+    {
+     "key": "B",
+     "en": "1998"
+    },
+    {
+     "key": "C",
+     "en": "2000"
+    },
+    {
+     "key": "D",
+     "en": "2005"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Chhattisgarh became a separate state on 1 November 2000, the same day MP celebrates its foundation day.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Where is the Bank Note Press of Madhya Pradesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dewas"
+    },
+    {
+     "key": "B",
+     "en": "Indore"
+    },
+    {
+     "key": "C",
+     "en": "Jabalpur"
+    },
+    {
+     "key": "D",
+     "en": "Satna"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Bank Note Press, Dewas prints currency notes. The Security Paper Mill that makes note paper is at Narmadapuram (Hoshangabad).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Pithampur, near Indore, is called the \"Detroit of India\" because it is a hub of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Textile mills"
+    },
+    {
+     "key": "B",
+     "en": "Diamond cutting"
+    },
+    {
+     "key": "C",
+     "en": "Software companies"
+    },
+    {
+     "key": "D",
+     "en": "The automobile industry"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Pithampur, in Dhar district, has many vehicle and auto-parts makers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Singrauli is called the \"energy capital\" of India because of its:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Coal mines and thermal power plants"
+    },
+    {
+     "key": "B",
+     "en": "Solar parks only"
+    },
+    {
+     "key": "C",
+     "en": "Nuclear plants"
+    },
+    {
+     "key": "D",
+     "en": "Oil refineries"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Singrauli has large coalfields and some of the country's biggest thermal power stations.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Malanjkhand in Balaghat district is known for mining:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Copper"
+    },
+    {
+     "key": "B",
+     "en": "Diamond"
+    },
+    {
+     "key": "C",
+     "en": "Gold"
+    },
+    {
+     "key": "D",
+     "en": "Bauxite"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Malanjkhand has one of India's largest open-cast copper mines. Diamonds come from Panna.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The NEPA newsprint mill of Madhya Pradesh is at:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narmadapuram"
+    },
+    {
+     "key": "B",
+     "en": "Nepanagar"
+    },
+    {
+     "key": "C",
+     "en": "Dewas"
+    },
+    {
+     "key": "D",
+     "en": "Katni"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Nepanagar, in Burhanpur district, has India's first newsprint mill, started in 1956.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Which city of Madhya Pradesh has been ranked the cleanest city of India for several years in a row in Swachh Survekshan?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bhopal"
+    },
+    {
+     "key": "B",
+     "en": "Jabalpur"
+    },
+    {
+     "key": "C",
+     "en": "Gwalior"
+    },
+    {
+     "key": "D",
+     "en": "Indore"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Indore has topped the Swachh Survekshan rankings every year since 2017.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "The Omkareshwar Jyotirlinga is on an island in which river?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narmada"
+    },
+    {
+     "key": "B",
+     "en": "Shipra"
+    },
+    {
+     "key": "C",
+     "en": "Chambal"
+    },
+    {
+     "key": "D",
+     "en": "Betwa"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Omkareshwar is in Khandwa district on Mandhata island in the Narmada. Mahakaleshwar at Ujjain is on the Shipra.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "general-knowledge",
+   "topic": "mp-history",
+   "stem_en": "Malwa plateau's black soil is best suited to which crops, making MP a leading producer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tea and coffee"
+    },
+    {
+     "key": "B",
+     "en": "Soybean and cotton"
+    },
+    {
+     "key": "C",
+     "en": "Rubber and coconut"
+    },
+    {
+     "key": "D",
+     "en": "Jute and rice"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Black (regur) soil holds moisture well. MP is known as the \"Soya State\" of India.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  }
+ ]
+}
