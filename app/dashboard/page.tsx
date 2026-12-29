@@ -89,9 +89,13 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         </div>
         <div className="dh-pills">
           <span className={`dh-pill streak${streak > 0 ? ' on' : ''}`} title={`Best streak: ${home.streak?.best ?? streak} days`}><Icon name="flame" size={16} /> <b>{streak}</b> {streak === 1 ? 'day' : 'days'} streak</span>
-          {!user.guest && (rank
-            ? <Link href="/leaderboard" className="dh-pill rank"><Icon name="trophy" size={16} /> Rank <b>#{rank.rank}</b> of {rank.of}</Link>
-            : <Link href="/leaderboard" className="dh-pill rank"><Icon name="trophy" size={16} /> Leaderboard</Link>)}
+          {!user.guest && (
+            <Link href="/leaderboard" className="dh-lb" aria-label={rank ? `Leaderboard: you are ranked ${rank.rank} of ${rank.of}` : 'Leaderboard'}>
+              <Icon name="trophy" size={17} /> Leaderboard
+              {rank && <span className="dh-lb-rank">#{rank.rank}<small> of {rank.of}</small></span>}
+              <span className="dh-lb-go" aria-hidden="true">→</span>
+            </Link>
+          )}
         </div>
       </div>
 

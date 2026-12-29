@@ -19,6 +19,17 @@
 .dh-pill.rank .ico { color: #7c3aed; }
 .dh-pill.rank b { color: #4c1d95; }
 .dh-pill.rank:hover { background: #ede9fe; }
+.dh-lb { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  color: #fff; background: linear-gradient(135deg, #7c3aed, #4f46e5); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s; }
+.dh-lb:hover { color: #fff; text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.dh-lb .ico { color: #fde68a; }
+.dh-lb-rank { padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-weight: 800; }
+.dh-lb-rank small { font-weight: 600; font-size: 0.78rem; opacity: 0.85; }
+.dh-lb-go { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); transition: transform 0.15s; }
+.dh-lb:hover .dh-lb-go { transform: translateX(2px); }
+.dh-lb:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dh-lb, .dh-lb-go { transition: none; } .dh-lb:hover { transform: none; } }
 
 /* Today: frosted glass over soft colour, like Practice, Learn and Revise. */
 .dh-today { position: relative; isolation: isolate; padding: 14px; border-radius: 24px; overflow: hidden; overflow: clip;
@@ -81,6 +92,7 @@
   .dash { gap: 16px; }
   .dh-pills { width: 100%; }
   .dh-pill { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 0.84rem; }
+  .dh-lb { flex: 1 1 auto; justify-content: center; font-size: 0.86rem; }
   .dh-today { padding: 8px; border-radius: 20px; }
   .dh-today-card { padding: 16px 14px 10px; }
   .dh-goal-ring { width: 64px; height: 64px; }
