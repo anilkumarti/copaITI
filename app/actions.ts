@@ -223,8 +223,9 @@ export async function startScenarioAttempt(formData?: FormData) {
 }
 
 // Questions due for revision today, topped up from weak topics.
-export async function startReview() {
-  await open('start_review_attempt', { p_count: 10 }, '/revise');
+export async function startReview(formData?: FormData) {
+  const n = Number(formData?.get('count'));
+  await open('start_review_attempt', { p_count: [10, 20, 30].includes(n) ? n : 10 }, '/revise');
 }
 
 // Ten questions on one topic at the level that suits the student now.
