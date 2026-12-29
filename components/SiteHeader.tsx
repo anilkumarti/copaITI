@@ -8,6 +8,7 @@ import ChallengeButton from './ChallengeButton';
 import { QuickSetButton } from './QuickSet';
 import BackButton from './BackButton';
 import BrandMark from '@/components/BrandMark';
+import './navbar.css';
 
 // Site header and phone tab bar. Hidden during a test so the exam gets the whole screen,
 // reduced to the brand on sign-in pages, and switched to admin links inside /admin.
@@ -75,19 +76,20 @@ export default function SiteHeader({
   }
   return (
     <>
-      <header className="topbar">
+      <header className="topbar nb">
         <div className="topbar-inner">
           {!onLogin && !ROOTS.includes(pathname) && <BackButton pathname={pathname} />}
           <Link href={account ? '/dashboard' : '/'} className="brand">
             <BrandMark />
             <span className="brand-text" translate="no">COPA ITI Prep</span>
           </Link>
+          {!onLogin && <Nav />}
           {!onLogin && (
             <div className="topbar-right">
               {account && <QuickSetButton />}
               {account && <StreakBadge userId={account.id} hidden />}
               {account && !account.guest && <ChallengeButton />}
-              <Nav />
+              <span className="nb-sep" aria-hidden="true" />
               {account?.guest ? (
                 <>
                   <Link href="/login" className="signout">Sign in</Link>

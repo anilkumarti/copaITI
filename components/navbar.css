@@ -1,0 +1,55 @@
+/* Student top bar: brand on the left, the six places as one segmented pill in the middle, quick actions and profile
+   on the right. Selectors start with .topbar.nb so they win over the older layered header rules. */
+.topbar.nb { background: rgba(255, 255, 255, 0.82); border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 8px 24px rgba(15, 23, 42, 0.05); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .topbar.nb { background: rgba(255, 255, 255, 0.97); } }
+.topbar.nb .topbar-inner { max-width: 1280px; height: 64px; gap: 16px; justify-content: flex-start; }
+.topbar.nb .brand { flex: none; font-size: 1.02rem; }
+.topbar.nb .topbar-right { margin-left: auto; flex: none; gap: 8px; }
+
+/* The six places. */
+.topbar.nb .nav-top { display: flex; align-items: center; gap: 2px; margin: 0 auto; padding: 4px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.045); box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05); }
+.topbar.nb .nav-top .nav-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600; color: #5d6879; white-space: nowrap; background: transparent; box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.topbar.nb .nav-top .nav-link:hover { color: #0f172a; background: rgba(255, 255, 255, 0.75); text-decoration: none; }
+.topbar.nb .nav-top .nav-link.active { color: var(--brand-600, #1d4ed8); background: #fff; font-weight: 700;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(37, 99, 235, 0.1), 0 0 0 1px rgba(37, 99, 235, 0.1); }
+.nb-ico { display: inline-flex; }
+.nb-ico svg { width: 17px; height: 17px; }
+.topbar.nb .nav-link:not(.active) .nb-ico { opacity: 0.8; }
+
+/* Right side: quick set, challenge, a thin divider, then the profile. */
+.nb-sep { width: 1px; height: 24px; background: rgba(15, 23, 42, 0.1); margin: 0 2px; }
+.topbar.nb .topbar-right .streak-badge { min-height: 34px; padding: 5px 11px; border-radius: 999px; }
+.topbar.nb .profile-chip { gap: 8px; padding: 3px 12px 3px 3px; border-radius: 999px; background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); transition: box-shadow 0.15s, border-color 0.15s; }
+.topbar.nb .profile-chip:hover { background: #fff; border-color: rgba(37, 99, 235, 0.25); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+.topbar.nb .avatar { width: 30px; height: 30px; font-size: 0.88rem; color: #fff; background: linear-gradient(145deg, #4f7bff, #2546c8); }
+.topbar.nb .profile-name { font-size: 0.88rem; }
+
+/* Narrower laptops and tablets: drop icons, then names, so everything stays on one line. */
+@media (max-width: 1240px) { .topbar.nb .nb-ico { display: none; } .topbar.nb .profile-name { max-width: 90px; } }
+@media (max-width: 1060px) {
+  .topbar.nb .profile-name, .topbar.nb .ch-btn-text { display: none; }
+  .topbar.nb .profile-chip { padding: 3px; }
+  .topbar.nb .nav-top .nav-link { padding: 7px 10px; font-size: 0.86rem; }
+  .topbar.nb .topbar-inner { gap: 10px; }
+}
+@media (max-width: 860px) and (min-width: 641px) {
+  .topbar.nb .brand-text, .topbar.nb .nb-sep { display: none; }
+  .topbar.nb .nav-top .nav-link { padding: 6px 8px; font-size: 0.82rem; }
+  .topbar.nb .topbar-right { gap: 6px; }
+}
+
+/* Phones: the six places are in the bottom tab bar, so the top bar keeps brand and actions. */
+@media (max-width: 640px) {
+  .topbar.nb .topbar-inner { height: 56px; }
+  .topbar.nb .nav-top, .topbar.nb .nb-sep { display: none; }
+  .topbar.nb .profile-chip { padding: 2px; }
+  .topbar.nb .avatar { width: 32px; height: 32px; }
+  .topbar.nb .topbar-right .streak-badge { min-height: 32px; padding: 4px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .topbar.nb .nav-top .nav-link, .topbar.nb .profile-chip { transition: none; } }

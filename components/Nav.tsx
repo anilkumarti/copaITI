@@ -90,7 +90,7 @@ export function Nav() {
     <nav aria-label="Main" className="nav-top">
       {items.map((item) => {
         const active = isActive(pathname, item);
-        return <Link key={item.href} href={item.href} {...warm(item.href)} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>{item.label}</Link>;
+        return <Link key={item.href} href={item.href} {...warm(item.href)} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}><span className="nb-ico">{item.icon}</span>{item.label}</Link>;
       })}
     </nav>
   );
