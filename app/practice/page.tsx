@@ -10,10 +10,11 @@ import SubmitButton from '@/components/SubmitButton';
 import { isOptional, subjectMarks, weightOf } from '@/lib/examWeights';
 import WeightBadge, { WeightNote } from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
-import { bySubject, getTopics } from '@/lib/overview';
+import { bySubject, FEW, getTopics, pctOf } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
 import { subjectStyle } from '@/lib/subjectStyle';
 import { createClient } from '@/lib/supabase/server';
+import './practice.css';
 
 export const metadata = { title: 'Practice' };
 
@@ -55,28 +56,64 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
   const startSubject = quick[0]?.id ?? '';
   const startTopic = recentTopic(topics, [startSubject], activity, (t) => t.available > 0)?.topic_id ?? '';
 
+  // Totals for the header, and per-subject progress for the cards.
+  const stat = (ts: typeof topics) => ts.reduce((a, t) => ({ avail: a.avail + t.available, seen: a.seen + Math.min(t.seen, t.available), att: a.att + t.attempted, ok: a.ok + t.correct }), { avail: 0, seen: 0, att: 0, ok: 0 });
+  const all = stat(topics);
+  const groups = [
+    { key: 'trade', title: 'Trade subjects', list: subjects.filter((s) => s.track === 'trade') },
+    { key: 'general', title: 'General subjects', list: subjects.filter((s) => s.track !== 'trade') },
+  ].filter((g) => g.list.length > 0);
+  const ways = [
+    { href: '/practice/pyq', icon: 'calendar', hue: 222, title: 'Previous Year Questions', text: 'The real COPA papers, by year, shift, subject or topic' },
+    { href: '/practice/previous', icon: 'compass', hue: 168, title: 'Based on past papers', text: 'New questions on the facts the 2024 papers asked' },
+    { href: '/revise', icon: 'repeat', hue: 12, title: 'Your mistakes', text: 'Questions you got wrong, when they are due' },
+    { href: '/challenges', icon: 'trophy', hue: 38, title: 'Challenges', text: 'Take the same test as a friend and compare every answer', badge: Number(invites) > 0 ? `${invites} new` : '' },
+  ];
+
   return (
-    <>
-      <div className="page-head"><div><h1>Practice</h1></div></div>
+    <div className="pr">
+      <div className="pr-head">
+        <div>
+          <h1>Practice</h1>
+          <p>{all.avail > 0 ? <>{all.avail.toLocaleString('en-IN')} questions across {subjects.length} subjects · <b>{(all.avail - all.seen).toLocaleString('en-IN')}</b> you have not seen yet</> : 'Pick a topic and start.'}</p>
+        </div>
+        {all.avail > 0 && (
+          <div className="pr-pills">
+            <span className="pr-pill"><b>{Math.round((100 * all.seen) / all.avail)}%</b> seen</span>
+            {all.att >= FEW && <span className="pr-pill acc"><b>{pctOf(all.ok, all.att)}%</b> correct</span>}
+          </div>
+        )}
+      </div>
       {error && <div className="notice error" role="alert">{error}</div>}
 
       {quick.length > 0 && <QuickTest subjects={quick} start={{ subject: startSubject, topic: startTopic }} />}
       <RehearsalCard list={rehearsals} now={Date.now()} compact />
 
-      <div className="tool-grid">
-        <Link href="/practice/pyq" className="card tool-card"><Icon name="calendar" size={22} /><b>Previous Year Questions</b><span className="muted">The real COPA papers, by year, shift, subject or topic</span></Link>
-        <Link href="/practice/previous" className="card tool-card"><Icon name="compass" size={22} /><b>Based on past papers</b><span className="muted">New questions on the facts the 2024 papers asked</span></Link>
-        <Link href="/revise" className="card tool-card"><Icon name="repeat" size={22} /><b>Your mistakes</b><span className="muted">Questions you got wrong, when they are due</span></Link>
-        <Link href="/challenges" className="card tool-card"><Icon name="trophy" size={22} /><b>Challenges{Number(invites) > 0 ? ` · ${invites} new` : ''}</b><span className="muted">Take the same test as a friend and compare every answer</span></Link>
-      </div>
+      <section aria-labelledby="pr-ways">
+        <h2 id="pr-ways" className="pr-title">More ways to practise</h2>
+        <div className="pr-ways">
+          {ways.map((w) => (
+            <Link key={w.href} href={w.href} className="pr-way" style={{ ['--h' as string]: w.hue }}>
+              <span className="tile-icon" style={{ ['--h' as string]: w.hue }} aria-hidden="true"><Icon name={w.icon} size={22} /></span>
+              <span className="pr-way-text"><b>{w.title}{w.badge && <em className="pr-new">{w.badge}</em>}</b><span>{w.text}</span></span>
+              <span className="pr-go" aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {scenarioTotal > 0 && (
-        <div className="card scenario-card" id="scenarios">
-          <div className="card-head"><h2>Scenario practice</h2><span className="hint">{scenarioTotal} questions</span></div>
-          <p className="muted" style={{ marginTop: 0 }}>
-            The 2026 COPA papers asked more questions like &ldquo;A technician finds&hellip; what should be done first?&rdquo; than plain definitions. Practise that style here.
-          </p>
-          <form action={startScenarioAttempt} className="subject-form">
+        <div className="card pr-scen" id="scenarios">
+          <div className="pr-scen-head">
+            <span className="tile-icon" style={{ ['--h' as string]: 265 }} aria-hidden="true"><Icon name="puzzle" size={22} /></span>
+            <div>
+              <h2>Scenario practice <span className="pr-count">{scenarioTotal} questions</span></h2>
+              <p className="muted">
+                The 2026 COPA papers asked more questions like &ldquo;A technician finds&hellip; what should be done first?&rdquo; than plain definitions. Practise that style here.
+              </p>
+            </div>
+          </div>
+          <form action={startScenarioAttempt} className="pr-scen-form">
             <label className="field">
               Subject
               <select name="subject" defaultValue="">
@@ -94,28 +131,46 @@ export default async function PracticePage(props: { searchParams: Promise<{ erro
                 <option value="30">30</option>
               </select>
             </label>
-            <div className="actions"><SubmitButton className="btn" pendingText="Opening…">Start scenario practice</SubmitButton></div>
+            <SubmitButton className="btn" pendingText="Opening…">Start scenario practice</SubmitButton>
           </form>
         </div>
       )}
 
-      <h2 className="block-title">By subject</h2>
-      <WeightNote />
-      <div className="tiles">
-        {subjects.map((s) => {
-          const n = papersIn.get(s.id)?.size ?? 0;
-          return (
-            <Link key={s.id} href={`/practice/${s.id}`} className="tile">
-              <span className="tile-top">
-                <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={24} /></span>
-                {focus.includes(s.id) && <span className="badge exam">Studying</span>}
-              </span>
-              <span className="name">{biText(s.name_en, s.name_hi, language)}</span>
-              <span className="meta" style={{ marginTop: 'auto' }}><WeightBadge w={weightOf(s.slug)} /> {n === 0 ? 'no papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'}`}</span>
-            </Link>
-          );
-        })}
-      </div>
-    </>
+      <section aria-labelledby="pr-subjects">
+        <h2 id="pr-subjects" className="pr-title">By subject</h2>
+        <WeightNote />
+        {groups.map((g) => (
+          <div key={g.key} className="pr-group">
+            <h3>{g.title} <span>{g.list.length}</span></h3>
+            <div className="pr-subs">
+              {g.list.map((s) => {
+                const n = papersIn.get(s.id)?.size ?? 0;
+                const st = stat(s.topics);
+                const seenPct = st.avail > 0 ? Math.round((100 * st.seen) / st.avail) : 0;
+                const acc = st.att >= FEW ? pctOf(st.ok, st.att) : null;
+                return (
+                  <Link key={s.id} href={`/practice/${s.id}`} className={`pr-sub${focus.includes(s.id) ? ' now' : ''}`}>
+                    <span className="pr-sub-top">
+                      <span className="tile-icon" style={{ ['--h' as string]: subjectStyle(s.slug).hue }} aria-hidden="true"><Icon name={subjectStyle(s.slug).icon} size={22} /></span>
+                      <span className="pr-sub-name">
+                        <b>{biText(s.name_en, s.name_hi, language)}</b>
+                        <small>{s.topics.length} {s.topics.length === 1 ? 'topic' : 'topics'} · {n === 0 ? 'no papers yet' : `${n} ${n === 1 ? 'paper' : 'papers'}`}</small>
+                      </span>
+                      {focus.includes(s.id) && <span className="badge exam">Studying</span>}
+                    </span>
+                    <span className="pr-bar" role="progressbar" aria-label="Questions seen" aria-valuemin={0} aria-valuemax={100} aria-valuenow={seenPct}><i style={{ width: `${seenPct}%` }} /></span>
+                    <span className="pr-sub-foot">
+                      <span>{st.avail === 0 ? 'Questions coming soon' : <><b>{st.seen}</b> of {st.avail} seen</>}</span>
+                      {acc !== null && <span className={`pr-acc${acc < 40 ? ' bad' : acc < 60 ? ' warn' : ''}`}>{acc}% correct</span>}
+                    </span>
+                    <span className="pr-sub-weight"><WeightBadge w={weightOf(s.slug)} /></span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
   );
 }

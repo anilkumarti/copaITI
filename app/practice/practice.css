@@ -1,0 +1,80 @@
+/* Practice: header with totals, the Your test card, more ways to practise, scenario practice, subjects by track. */
+.pr { display: grid; gap: 22px; }
+.pr > .notice, .pr > .card { margin: 0; }
+
+.pr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.pr-head h1 { margin: 0; }
+.pr-head p { margin: 4px 0 0; color: var(--muted); }
+.pr-head p b { color: var(--text, #0f172a); }
+.pr-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-pill { display: inline-flex; align-items: baseline; gap: 5px; padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+  color: #1e40af; background: #eff4ff; border: 1px solid #d6e2ff; }
+.pr-pill b { font-weight: 800; }
+.pr-pill.acc { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
+
+.pr-title { margin: 0 0 12px; font-size: 1.15rem; font-weight: 800; }
+
+/* More ways to practise: coloured cards with an arrow. */
+.pr-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 1100px) { .pr-ways { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pr-way { flex-wrap: wrap; align-content: flex-start; } .pr-way .pr-go { position: absolute; right: 16px; top: 22px; } .pr-way-text { flex-basis: 100%; } }
+.pr-way { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; text-decoration: none; color: var(--text, #0f172a); overflow: hidden; overflow: clip;
+  background: linear-gradient(135deg, hsl(var(--h) 90% 97%), #fff 70%); border: 1px solid hsl(var(--h) 60% 90%);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s; }
+.pr-way:hover { transform: translateY(-2px); border-color: hsl(var(--h) 60% 80%); box-shadow: 0 10px 24px hsl(var(--h) 60% 40% / 0.13); }
+.pr-way .tile-icon { width: 44px; height: 44px; flex: none; border-radius: 12px; }
+.pr-way-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.pr-way-text b { font-weight: 750; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pr-way-text > span { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+.pr-new { font-style: normal; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; color: #fff; background: #ea580c; }
+.pr-go { color: hsl(var(--h) 50% 70%); font-weight: 800; transition: transform 0.15s, color 0.15s; }
+.pr-way:hover .pr-go { color: hsl(var(--h) 60% 35%); transform: translateX(3px); }
+
+/* Scenario practice. */
+.pr-scen { padding: 20px 22px; }
+.pr-scen-head { display: flex; gap: 14px; align-items: flex-start; }
+.pr-scen-head .tile-icon { width: 44px; height: 44px; flex: none; border-radius: 12px; }
+.pr-scen-head h2 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pr-scen-head p { margin: 4px 0 0; font-size: 0.9rem; }
+.pr-count { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #5b21b6; background: #f5f3ff; border: 1px solid #ddd6fe; }
+.pr-scen-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pr-scen-form .field { margin: 0; }
+.pr-scen-form .btn { white-space: nowrap; }
+
+/* Subjects, grouped by track. */
+.pr-group + .pr-group { margin-top: 20px; }
+.pr-group h3 { margin: 14px 0 10px; font-size: 0.78rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.pr-group h3 span { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; background: #eef2f7; color: #475569; letter-spacing: 0; }
+.pr-subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.pr-sub { display: grid; gap: 10px; padding: 16px; border-radius: 18px; text-decoration: none; color: var(--text, #0f172a);
+  background: var(--surface, #fff); border: 1px solid rgba(203, 213, 225, 0.75); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s; }
+.pr-sub:hover { transform: translateY(-2px); border-color: #c7d4f0; box-shadow: 0 10px 24px rgba(30, 58, 138, 0.1); }
+.pr-sub.now { border-color: #c7d2fe; background: linear-gradient(160deg, #f5f7ff, #fff 60%); }
+.pr-sub-top { display: flex; align-items: center; gap: 12px; }
+.pr-sub-top .tile-icon { width: 44px; height: 44px; flex: none; border-radius: 12px; }
+.pr-sub-top .badge { margin-left: auto; align-self: flex-start; flex: none; }
+.pr-sub-name { display: grid; gap: 2px; min-width: 0; }
+.pr-sub-name b { font-weight: 700; line-height: 1.3; }
+.pr-sub-name small { font-size: 0.8rem; color: var(--muted); }
+.pr-bar { display: block; height: 6px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+.pr-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6d8dff, #4f6bff); min-width: 0; transition: width 0.6s ease; }
+.pr-sub-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; color: var(--muted); }
+.pr-sub-foot b { color: var(--text, #0f172a); }
+.pr-acc { font-size: 0.75rem; font-weight: 750; padding: 2px 8px; border-radius: 999px; color: #166534; background: #f0fdf4; }
+.pr-acc.warn { color: #92400e; background: #fffbeb; }
+.pr-acc.bad { color: #b91c1c; background: #fef2f2; }
+.pr-sub-weight { font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) { .pr-way, .pr-sub, .pr-go, .pr-bar i { transition: none; } .pr-way:hover, .pr-sub:hover { transform: none; } }
+@media (max-width: 700px) {
+  .pr-scen-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pr-scen-form .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .pr { gap: 18px; }
+  .pr-ways { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pr-way { padding: 12px 14px; }
+  .pr-subs { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pr-sub { padding: 14px; }
+  .pr-scen { padding: 16px; }
+}
