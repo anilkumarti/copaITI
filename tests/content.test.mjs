@@ -39,5 +39,5 @@ test('publishing a past paper opens it, and Hindi drafts wait for approval', asy
 
 test('notes and flashcards load for every topic', async () => {
   const [r] = await t.owner(`select (select count(*)::int from notes where official) as notes, (select count(distinct topic_id)::int from flashcards where status = 'published') as decks`);
-  assert.deepEqual(r, { notes: 55, decks: 55 });
+  assert.deepEqual(r, { notes: 62, decks: 55 });
 });

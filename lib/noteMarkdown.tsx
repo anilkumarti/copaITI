@@ -4,6 +4,8 @@ import { questionSpeech, readNoteQuestion } from './noteQuiz';
 import { speakable } from './speech';
 import ExploreGpt from '@/components/ExploreGpt';
 import { sectionExcerpt, type ExploreContext } from './explorePrompt';
+import NoteTool from '@/components/NoteTools';
+import { isNoteTool } from './netTools';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
@@ -58,6 +60,9 @@ const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\
 const slug = (t: string) => 'n-' + t.toLowerCase().replace(/\*\*|`/g, '').replace(/[^a-z0-9\u0900-\u097f]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
 // Boxes written as "> **Exam focus:** …", "> **Trap:** …" or "> **Remember:** …".
+// A line that places an interactive tool.
+const TOOL_LINE = /^\s*\{\{tool:([a-z-]+)\}\}\s*$/;
+
 const CALLOUT: [RegExp, string][] = [[/^\*\*(exam focus|परीक्षा)/i, 'focus'], [/^\*\*(trap|watch out|ध्यान)/i, 'trap'], [/^\*\*(remember|tip|याद)/i, 'tip']];
 
 // The note's main sections (## headings), for the contents list.
@@ -101,6 +106,13 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
     const fence = line.match(/^\u0002(\d+)$/);
     if (fence) {
       add(<pre key={k++} className="nb-code"><code>{fences[Number(fence[1])]}</code></pre>, 'Code or diagram, shown on screen.');
+      i++; continue;
+    }
+
+    // "{{tool:subnet}}" on its own line places an interactive tool (see lib/netTools.ts). Unknown names show nothing.
+    const tool = line.match(TOOL_LINE);
+    if (tool) {
+      if (isNoteTool(tool[1])) add(<NoteTool key={k++} name={tool[1]} />, 'Interactive tool, shown on screen.');
       i++; continue;
     }
 
@@ -188,7 +200,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
     }
 
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !TOOL_LINE.test(lines[i]) && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
     add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
   }
   // The score box sits right after the last question. Its spoken text is empty, so it is skipped when read aloud.

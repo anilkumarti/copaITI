@@ -38,6 +38,10 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - Memory trick, bottom to top: **Please Do Not Throw Sausage Pizza Away**. Top to bottom: **All People Seem To Need Data Processing**.
 - The Data Link layer has two sub-layers: **LLC** (Logical Link Control) and **MAC** (Media Access Control).
 
+Try it: tap a layer to see its data unit, devices, protocols and a common exam question.
+
+{{tool:osi}}
+
 ## 3. TCP/IP model and OSI side by side
 | TCP/IP layer | Matching OSI layers | Protocols |
 | --- | --- | --- |
@@ -138,7 +142,29 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 
 **Peer-to-peer** networks have no central server; every computer is equal. **Client–server** networks have a server that provides services to clients.
 
-## 9. Asked in past papers
+## 9. Exam insights
+**What happens when you open a website** (the whole model in one story):
+1. **DNS** (Application, UDP 53) turns the name into an IP address.
+2. **TCP** (Transport) opens a connection with the **three-way handshake: SYN → SYN-ACK → ACK**, to port **443**.
+3. **TLS** encrypts the session (Presentation job; TLS 1.3 needs one round trip).
+4. **IP** (Network) puts source and destination IP addresses on each packet; routers forward it hop by hop, and **TTL** drops by 1 at each router.
+5. **ARP** finds the MAC address of the **default gateway**; Ethernet or Wi-Fi (Data Link) puts it in the frame, with an **FCS/CRC** for error checks.
+6. The NIC sends **bits** as electrical, light or radio signals (Physical).
+
+| If the question mentions… | The layer is |
+| --- | --- |
+| Port number, segment, flow control, TCP/UDP | **4 Transport** |
+| IP address, routing, packet, router, TTL | **3 Network** |
+| MAC address, frame, switch, CRC | **2 Data Link** |
+| Encryption, compression, format translation | **6 Presentation** |
+| Dialogue control, checkpoints, session setup | **5 Session** |
+| Cable, voltage, hub, repeater, bits | **1 Physical** |
+
+> **Trap:** The **IP address changes never** along the path, but the **MAC addresses change at every router**, because each hop is a new frame.
+
+> **Remember:** TCP = **phone call** (connect first, every word confirmed). UDP = **post card** (just send it). Video calls, DNS lookups and online games use UDP because speed matters more than resending.
+
+## 10. Asked in past papers
 - Data passing from one computer to the next in a **closed loop** is a **ring** topology.
 - **UDP** is faster than TCP but does not confirm delivery.
 - A radio broadcast is **simplex**; a walkie-talkie is **half duplex**; a telephone is **full duplex**.
@@ -162,7 +188,7 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - A **tree** topology joins star networks through one main cable.
 - **RPC** runs a procedure on another computer.
 
-## 10. Easily confused
+## 11. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **MAC vs IP address** | 48-bit fixed hardware address for the local link vs 32/128-bit logical address across networks |
@@ -179,14 +205,14 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 
 > **Trap:** "Fourth layer" counts **from the bottom** (Transport). Counting from the top, the fourth layer is also Transport, because 7 layers have Transport in the middle. The **third** from the bottom is **Network**; the third from the top is **Session**.
 
-## 11. Memory aids
+## 12. Memory aids
 - **Please Do Not Throw Sausage Pizza Away** (1 → 7).
 - **Bits → Frames → Packets → Segments → Data** ("Big Fat Pigs Sit Down").
 - **Hub 1, Switch 2, Router 3**.
 - **48 – 32 – 128**: MAC, IPv4, IPv6 bits.
 - **Ports**: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
 
-## 12. One-minute revision
+## 13. One-minute revision
 1. OSI 7 layers (ISO); TCP/IP 4 layers (Internet).
 2. Bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.
 3. Router layer 3; switch and bridge layer 2; hub and repeater layer 1.
@@ -198,7 +224,7 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 9. Ring = loop; mesh = everyone linked, n(n−1)/2; bus needs terminators; tree = stars on a bus.
 10. Simplex radio; half duplex walkie-talkie; full duplex telephone.
 
-## 13. Practice questions
+## 14. Practice questions
 **Q1 (Easy).** Which OSI layer is responsible for routing packets between networks?
 - A) Data Link  B) Transport  C) Network  D) Session
 - **Answer: C.** Routers and IP work at the Network layer.
@@ -238,6 +264,14 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 **Q10 (Hard).** Which protocol replaced SLIP and added authentication and error detection?
 - A) PPTP  B) PPP  C) HDLC  D) ARP
 - **Answer: B.** PPP = Point-to-Point Protocol.
+
+**Q11 (Medium).** What is the correct order of the TCP three-way handshake?
+- A) ACK, SYN, SYN-ACK  B) SYN, SYN-ACK, ACK  C) SYN, ACK, FIN  D) SYN-ACK, SYN, ACK
+- **Answer: B.**
+
+**Q12 (Hard).** As a packet crosses three routers, which address stays the same from source to destination?
+- A) Source MAC  B) Destination MAC  C) Destination IP  D) All of them change
+- **Answer: C.** MAC addresses are rewritten at every hop; the IP addresses stay (unless NAT is used).
 
 ## Sources
 - DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf

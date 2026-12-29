@@ -40,6 +40,10 @@ Network devices join computers and carry data between them. The easiest way to r
 
 > **Trap:** A **hub** sends data to **all** ports; a **switch** sends it **only** to the right port. A **router** connects **different networks**; a **switch** connects devices **inside one network**.
 
+Try it: read the job and tap the device that does it.
+
+{{tool:devices}}
+
 ## 3. Twisted-pair cables
 Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most common LAN cable; **STP** (shielded) has foil for noisy places.
 
@@ -122,7 +126,31 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 - **Collision domain**: devices whose signals can collide; **switches split collision domains**. **Broadcast domain**: devices that receive a broadcast; **routers split broadcast domains**.
 - **VLAN**: one physical switch split into separate logical networks.
 
-## 9. Asked in past papers
+## 9. Exam insights
+**Choose the device by the question's key word:**
+
+| Key word in the question | Device | Layer |
+| --- | --- | --- |
+| "Regenerates / amplifies the signal" | **Repeater** | 1 |
+| "Sends to all ports", "multiport repeater" | **Hub** | 1 |
+| "Uses MAC address table", "sends to one port" | **Switch** | 2 |
+| "Joins two LAN segments", "filters by MAC" | **Bridge** | 2 |
+| "Joins different networks", "uses IP / best path" | **Router** | 3 |
+| "Different protocols", "translates" | **Gateway** | All (up to 7) |
+| "Bridge + router" | **Brouter** | 2 and 3 |
+| "Digital ↔ analog over phone line" | **Modem** | 1 |
+| "Wireless devices join a wired LAN" | **Access point** | 2 |
+
+**Domains (asked as "which device breaks…"):**
+- A **hub** = 1 collision domain and 1 broadcast domain for all its ports.
+- A **switch** gives **each port its own collision domain**, but all ports are still **one broadcast domain** (unless VLANs are used).
+- A **router** gives **each interface its own broadcast domain**.
+
+**Your home "router"** is really several devices in one box: router + switch (the LAN ports) + Wi-Fi access point + DHCP server + firewall + NAT, and often a modem or ONT.
+
+> **Trap:** A **layer-3 switch** can route, but a question asking "which device connects two different networks" still wants **router**.
+
+## 10. Asked in past papers
 - **802.11** is the Wi-Fi family; 802.3 Ethernet, 802.5 token ring, 802.15 Bluetooth.
 - A twisted-pair cable joins a computer with an **RJ-45** connector; RJ-11 is for telephones.
 - A **hub** works at the **Physical** layer.
@@ -136,7 +164,7 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 - A **brouter** works as both bridge and router.
 - **10GBASE-LR** carries 10 Gbps over single-mode fibre up to 10 km.
 
-## 10. Easily confused
+## 11. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **Hub vs switch** | Sends to all ports (layer 1) vs only to the destination port by MAC (layer 2) |
@@ -151,14 +179,14 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 | **UTP vs STP** | No shield vs foil shield against interference |
 | **Peer-to-peer vs client–server** | All equal vs central server |
 
-## 11. Memory aids
+## 12. Memory aids
 - **"Hubs Shout, Switches Whisper, Routers Read maps"**: hub to all, switch to one, router by IP.
 - **Layer by letters**: **R**epeater and hub **1**; **B**ridge and **S**witch **2**; **R**outer **3**; **G**ateway **all**.
 - **RJ-45 = 4 pairs, 8 pins, LAN**; **RJ-11 = 1 phone line**.
 - **75 ohm = TV**; **50 ohm = old Ethernet**.
 - **S-L-E** for 10G fibre: **S**hort, **L**ong (10 km), **E**xtended (40 km).
 
-## 12. One-minute revision
+## 13. One-minute revision
 1. Repeater and hub: layer 1. Bridge and switch: layer 2. Router: layer 3. Gateway: all layers.
 2. Switch sends to one port by MAC; hub sends to all.
 3. Router joins different networks by IP; gateway joins different protocols.
@@ -170,7 +198,7 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 9. 802.3 Ethernet, 802.11 Wi-Fi, 802.15 Bluetooth.
 10. P2P = all equal; client–server = central server.
 
-## 13. Practice questions
+## 14. Practice questions
 **Q1 (Easy).** Which device sends data only to the port where the destination computer is connected?
 - A) Hub  B) Repeater  C) Switch  D) Modem
 - **Answer: C.** A hub sends to every port.
@@ -210,6 +238,14 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 **Q10 (Hard).** What is the impedance of RG-59 coaxial cable?
 - A) 50 ohm  B) 75 ohm  C) 93 ohm  D) 100 ohm
 - **Answer: B.** RG-58 is 50 ohm.
+
+**Q11 (Medium).** A 24-port switch with no VLANs has how many broadcast domains?
+- A) 1  B) 2  C) 12  D) 24
+- **Answer: A.** Each port is its own collision domain, but a switch forwards broadcasts to every port.
+
+**Q12 (Hard).** Which device joins networks that use different protocols and translates between them?
+- A) Bridge  B) Repeater  C) Gateway  D) Hub
+- **Answer: C.**
 
 ## Sources
 - DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf

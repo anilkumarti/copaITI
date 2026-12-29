@@ -101,7 +101,27 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 - **IoT** (Internet of Things): everyday devices connected to the internet.
 - **Saving a Word document as a web page** uses **HTML** (.htm/.html), so it opens directly in a browser.
 
-## 8. Asked in past papers
+## 8. Exam insights
+**What a URL is made of** (`https://www.example.co.in:443/notes/page.html?id=7#top`):
+
+| Part | Name |
+| --- | --- |
+| `https` | **Scheme / protocol** |
+| `www` | Subdomain (host name) |
+| `example` | Second-level domain |
+| `.co.in` | **TLD** (country code .in with second level .co) |
+| `:443` | Port (usually hidden) |
+| `/notes/page.html` | Path |
+| `?id=7` | Query string |
+| `#top` | Fragment (a place in the page) |
+
+**How DNS finds an address:** your PC asks its **resolver** (often the ISP's or 8.8.8.8) → the resolver asks a **root server** → the **TLD server** (.in) → the domain's **authoritative server**, which gives the IP. The answer is **cached** for its TTL, so the next lookup is quick.
+
+**Common DNS records:** **A** (name → IPv4), **AAAA** (name → IPv6), **CNAME** (alias), **MX** (mail server), **NS** (name server), **PTR** (IP → name, reverse), **TXT** (text, used for SPF and verification).
+
+> **Trap:** The **internet** is the network of networks; the **web (WWW)** is one service on it. Email, FTP and video calls use the internet without being "the web".
+
+## 9. Asked in past papers
 - The first page of a website is the **home page**.
 - Every email address must contain **@**.
 - A **modem** changes digital signals to analog and back for a telephone line.
@@ -117,7 +137,7 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 - **ISOC** (1992) supports open standards and the IETF.
 - The first FTP specification was **RFC 114** (1971).
 
-## 9. Easily confused
+## 10. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **Internet vs WWW** | The worldwide network vs one service on it (linked web pages) |
@@ -135,13 +155,13 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 
 > **Trap:** Google Chrome is a **browser**; Google Search is a **search engine**. Questions often list "Google" alone: it means the search engine.
 
-## 10. Memory aids
+## 11. Memory aids
 - **"Send Mail To People" = SMTP sends**; **"POP it down" = POP3 downloads**; **"IMAP In Many Apps Parallel"** keeps mail synced.
 - **BCC = Blind**: receivers are blind to each other.
 - **Ports ladder**: 20-21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
 - **69 ARPANET, 89 Web, 95 India.**
 
-## 11. One-minute revision
+## 12. One-minute revision
 1. Internet = network of networks on TCP/IP; WWW = web pages over HTTP.
 2. Browser opens pages; search engine finds them.
 3. URL = protocol + domain + path; .in is India's TLD.
@@ -153,7 +173,7 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 9. ICANN manages names and numbers; ISOC supports IETF; W3C makes web standards.
 10. A modem converts digital to analog and back.
 
-## 12. Practice questions
+## 13. Practice questions
 **Q1 (Easy).** Which of these is a web browser?
 - A) Google Search  B) Mozilla Firefox  C) Bing  D) Yahoo Search
 - **Answer: B.** The others are search engines.
@@ -192,6 +212,14 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 
 **Q10 (Hard).** In https://www.example.co.in/about, what is ".in"?
 - A) Protocol  B) Path  C) Top-level domain  D) Port
+- **Answer: C.**
+
+**Q11 (Medium).** Which DNS record maps a name to an IPv6 address?
+- A) A  B) AAAA  C) MX  D) CNAME
+- **Answer: B.**
+
+**Q12 (Hard).** In `https://shop.example.com/cart?id=5`, what is `?id=5`?
+- A) The port  B) The path  C) The query string  D) The fragment
 - **Answer: C.**
 
 ## Sources

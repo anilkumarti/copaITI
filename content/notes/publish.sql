@@ -6753,6 +6753,171 @@ FROM students s INNER JOIN classes c ON s.class_id = c.id;
 - Microsoft Access forms: https://support.microsoft.com/office/create-a-form-in-access-5d550a3d-92e1-4f38-9772-7e7e21e80c6b
 - DGT COPA CTS 3.0 (database module): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'commands-troubleshooting', 'Network commands, sharing and troubleshooting: exam notes', $n$> **Exam focus:** Usually **0 to 1 of the 100 questions** (estimate from the 2024 papers) come from network commands and sharing, and the practical exam uses them every day. Most asked: **what ipconfig, ping, tracert, netstat, nslookup, arp, hostname and getmac show**, **Linux equivalents** (ifconfig, ip addr, traceroute), **what 169.254.x.x and "Request timed out" mean**, and **sharing files and printers** in Windows (workgroup, domain, SMB, Samba).
+
+## 1. Understand the topic
+
+When a network does not work, a technician checks it **layer by layer**: cable and link light → IP address → gateway → DNS → the website. Windows commands are typed in **Command Prompt (cmd)**; Linux commands in the **terminal**.
+
+## 2. Windows network commands
+
+| Command | What it does |
+| --- | --- |
+| **ipconfig** | Shows the **IP address, subnet mask and default gateway** |
+| **ipconfig /all** | Adds the **MAC (physical) address**, DHCP server, DNS servers and lease times |
+| **ipconfig /release** then **/renew** | **Gives up** the DHCP address, then **asks for a new one** |
+| **ipconfig /flushdns** | **Clears the saved DNS answers** (DNS cache) |
+| **ping** host | Tests if another computer **answers**, using **ICMP echo**; shows reply time and TTL |
+| **ping -t** | Keeps pinging **until stopped with Ctrl + C** |
+| **ping -n 10** | Sends 10 pings (Windows sends 4 by default) |
+| **tracert** host | Lists **every router (hop) on the way** to a host |
+| **pathping** host | Traces the route, then **measures packet loss at each router** |
+| **netstat -a / -an** | Lists **active TCP connections and listening ports** |
+| **nslookup** name | **Asks a DNS server** for a name's IP address |
+| **arp -a** | Shows the **ARP cache**: IP addresses and their MAC addresses |
+| **getmac** | Shows the MAC address of each network card |
+| **hostname** | Shows the **computer's name** |
+| **route print** | Shows the routing table |
+| **nbtstat** | Shows NetBIOS name information |
+| `net use Z: \\PC\Share` | Maps a shared folder to drive Z: |
+| **net share** | Lists the folders this PC is sharing |
+
+## 3. Linux equivalents
+
+| Windows | Linux |
+| --- | --- |
+| ipconfig | **ifconfig** (old) or **ip addr** (modern) |
+| tracert | **traceroute** |
+| ping (4 times) | ping (**keeps going until Ctrl + C**; use `-c 4` for 4) |
+| nslookup | nslookup or **dig** |
+| netstat | netstat or **ss** |
+| route print | **ip route** |
+
+## 4. Reading the results
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| Address **169.254.x.x** | **APIPA**: the PC **did not get an address from DHCP** | Check the cable, switch and DHCP server; ipconfig /renew |
+| **"Request timed out"** | **No reply came back within the time limit** (host off, firewall, broken link) | Check the host and firewall |
+| **"Destination host unreachable"** | A router (or your PC) has **no route** to that network | Check the gateway and addresses |
+| Can ping **8.8.8.8** but **cannot open sites by name** | **DNS problem** | Check DNS settings; ipconfig /flushdns; nslookup |
+| **"Connected, no internet"** | Wi-Fi/LAN link is fine, but **the router has no internet** | Check the ISP line or router |
+| Two PCs show an **IP address conflict** | Both were given the **same IP address** | Use DHCP or change one static address |
+| Link light **off** on the NIC or switch port | **No physical connection** | Check the cable and port |
+| **ping 127.0.0.1** fails | The **TCP/IP software** on the PC itself is faulty | Reset or reinstall the network stack |
+
+**Troubleshooting order (bottom-up):** ping 127.0.0.1 (own stack) → ping own IP → ping default gateway → ping an outside IP → ping a name (DNS).
+
+## 5. Sharing files and printers in Windows
+
+- **Workgroup**: a **peer-to-peer** group; each PC keeps its own user accounts; no central server.
+- **Domain**: user accounts and logins are controlled centrally by a **domain controller** running **Active Directory**.
+- **Network discovery**: the setting that lets this PC **see other computers and be seen**.
+- **Network profile**: choose **Public** (hidden, safer) on station or café Wi-Fi; **Private** at home or in the lab.
+- **Share a folder:** right-click → Properties → **Sharing** tab → Advanced Sharing.
+- **Share permissions** (Read, Change, Full Control) and **NTFS permissions** both apply; the user gets the **more restrictive** of the two.
+- A share name ending in **$** (for example Data$) is a **hidden share**: it does not show when browsing.
+- Open a share with a **UNC path**: `\\Computer\Share` (for example `\\LAB1\Reports` in the Run box).
+- **Mapping a network drive** = giving a shared folder a drive letter such as Z:.
+- Windows file and printer sharing uses **SMB** (Server Message Block), port 445.
+- **Samba** lets **Linux or UNIX share files and printers with Windows** using SMB.
+- **Printer sharing**: the PC the printer is attached to must be **switched on** and sharing it; or use a **network printer** with its own IP.
+
+## 6. Exam insights
+**Troubleshoot from the bottom up** (the order examiners expect):
+1. **Cable and lights**: is the link LED on? (Physical)
+2. **`ipconfig`**: is there an IP? **169.254.x.x = no DHCP**; 0.0.0.0 = no link.
+3. **`ping 127.0.0.1`**: the computer's own TCP/IP stack works.
+4. **`ping` the default gateway**: the local network works.
+5. **`ping 8.8.8.8`**: the internet works (by IP).
+6. **`ping google.com` / `nslookup google.com`**: **DNS** works. If step 5 works but this fails, the problem is DNS.
+7. **`tracert`**: where along the path the packets stop.
+
+| Symptom | Command that proves it | Fix |
+| --- | --- | --- |
+| New IP needed from DHCP | `ipconfig /release` then `/renew` | |
+| Website opens by IP but not by name | `nslookup`, `ipconfig /flushdns` | Fix DNS server setting |
+| "Request timed out" | `ping`, `tracert` | Firewall, cable or route |
+| Which programs use which ports | `netstat -ano` | |
+| MAC of the gateway | `arp -a` | |
+
+> **Trap:** `ping` uses **ICMP**, not TCP or UDP, so it has **no port number**. A firewall can block ping while the website still works.
+
+## 7. Asked in past papers
+
+- Software that lets Linux or UNIX share files and printers with Windows → **Samba**.
+
+## 8. Easily confused
+
+- **ping vs tracert**: ping = "are you there?"; tracert = "**which routers** are on the way?"
+- **tracert vs pathping**: pathping adds **packet loss at each hop**.
+- **ipconfig vs ifconfig**: Windows vs Linux.
+- **arp -a vs getmac**: arp -a shows **other** devices' MACs it has learned; getmac shows **your own**.
+- **Workgroup vs domain**: no central control vs central domain controller.
+- **169.254 vs 127.0.0.1**: DHCP failed vs loopback.
+
+## 9. Memory aids
+
+- "**I** **P**ing **T**he **N**et **N**ow": **I**pconfig, **P**ing, **T**racert, **N**etstat, **N**slookup, the five most asked.
+- **nslookup** = **n**ame **s**erver **lookup**.
+- **UNC** starts with **two backslashes**: "two doors to another PC".
+
+## 10. One-minute revision
+
+- ipconfig (/all, /release, /renew, /flushdns); ping (ICMP, -t); tracert; pathping; netstat; nslookup; arp -a; getmac; hostname.
+- Linux: ifconfig / ip addr, traceroute, dig.
+- 169.254 = no DHCP; timed out = no reply; IP OK but no names = DNS.
+- Workgroup = P2P; domain = domain controller (Active Directory).
+- `\\PC\Share`; map drive; $ = hidden share; SMB; Samba for Linux.
+
+## 11. Practice questions
+
+**Q1 (Easy).** Which Windows command shows the IP address, subnet mask and default gateway?
+- A) ping  B) ipconfig  C) tracert  D) hostname
+- **Answer: B.**
+
+**Q2 (Easy).** Which command tests whether another computer answers on the network?
+- A) ping  B) netstat  C) getmac  D) nslookup
+- **Answer: A.**
+
+**Q3 (Easy).** Which command shows the computer's name?
+- A) ipconfig  B) hostname  C) arp -a  D) route print
+- **Answer: B.**
+
+**Q4 (Medium).** A PC can ping 8.8.8.8 but cannot open any website by name. What is most likely wrong?
+- A) The cable  B) The network card  C) DNS  D) The monitor
+- **Answer: C.**
+
+**Q5 (Medium).** Which command lists every router a packet passes through?
+- A) ping  B) tracert  C) ipconfig  D) arp
+- **Answer: B.**
+
+**Q6 (Medium).** Which pair of commands gives up the DHCP address and asks for a new one?
+- A) ipconfig /all and /flushdns  B) ipconfig /release and /renew  C) ping -t and -n  D) netstat -a and -n
+- **Answer: B.**
+
+**Q7 (Medium).** What does a $ at the end of a Windows share name do?
+- A) Makes it read-only  B) Hides it from network browsing  C) Encrypts it  D) Charges for access
+- **Answer: B.**
+
+**Q8 (Hard).** In a Windows domain, logins are checked centrally by the:
+- A) DHCP server  B) Domain controller  C) DNS cache  D) Workgroup leader
+- **Answer: B.**
+
+**Q9 (Medium).** `ping 8.8.8.8` works but `ping google.com` fails. What is the most likely problem?
+- A) Network cable  B) DNS  C) Network card  D) Default gateway
+- **Answer: B.** Reaching an IP shows the network and internet work; only name lookup fails.
+
+**Q10 (Hard).** Which command shows open connections and the process IDs using them in Windows?
+- A) `ipconfig /all`  B) `netstat -ano`  C) `arp -a`  D) `tracert`
+- **Answer: B.**
+
+## Sources
+
+- Microsoft Learn, Windows commands reference (ipconfig, ping, tracert, netstat, nslookup): https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands
+- Samba project: https://www.samba.org
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('networking', 'devices', 'Network devices and cabling: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from network devices and cabling. Most asked: **which device does a job** (hub, switch, router, gateway, repeater, bridge, brouter), **the OSI layer of each device**, **connectors** (RJ-45, RJ-11, BNC, LC/SC/ST), **cable types** and their limits, **Wi-Fi and Ethernet standards**, and **peer-to-peer vs client–server**.
 
 ## 1. Understand the topic
@@ -6794,6 +6959,10 @@ Network devices join computers and carry data between them. The easiest way to r
 | Patch panel | 1 | Ends fixed building cables in a rack, so short patch cords can link them to a switch |
 
 > **Trap:** A **hub** sends data to **all** ports; a **switch** sends it **only** to the right port. A **router** connects **different networks**; a **switch** connects devices **inside one network**.
+
+Try it: read the job and tap the device that does it.
+
+{{tool:devices}}
 
 ## 3. Twisted-pair cables
 Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most common LAN cable; **STP** (shielded) has foil for noisy places.
@@ -6877,7 +7046,31 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 - **Collision domain**: devices whose signals can collide; **switches split collision domains**. **Broadcast domain**: devices that receive a broadcast; **routers split broadcast domains**.
 - **VLAN**: one physical switch split into separate logical networks.
 
-## 9. Asked in past papers
+## 9. Exam insights
+**Choose the device by the question's key word:**
+
+| Key word in the question | Device | Layer |
+| --- | --- | --- |
+| "Regenerates / amplifies the signal" | **Repeater** | 1 |
+| "Sends to all ports", "multiport repeater" | **Hub** | 1 |
+| "Uses MAC address table", "sends to one port" | **Switch** | 2 |
+| "Joins two LAN segments", "filters by MAC" | **Bridge** | 2 |
+| "Joins different networks", "uses IP / best path" | **Router** | 3 |
+| "Different protocols", "translates" | **Gateway** | All (up to 7) |
+| "Bridge + router" | **Brouter** | 2 and 3 |
+| "Digital ↔ analog over phone line" | **Modem** | 1 |
+| "Wireless devices join a wired LAN" | **Access point** | 2 |
+
+**Domains (asked as "which device breaks…"):**
+- A **hub** = 1 collision domain and 1 broadcast domain for all its ports.
+- A **switch** gives **each port its own collision domain**, but all ports are still **one broadcast domain** (unless VLANs are used).
+- A **router** gives **each interface its own broadcast domain**.
+
+**Your home "router"** is really several devices in one box: router + switch (the LAN ports) + Wi-Fi access point + DHCP server + firewall + NAT, and often a modem or ONT.
+
+> **Trap:** A **layer-3 switch** can route, but a question asking "which device connects two different networks" still wants **router**.
+
+## 10. Asked in past papers
 - **802.11** is the Wi-Fi family; 802.3 Ethernet, 802.5 token ring, 802.15 Bluetooth.
 - A twisted-pair cable joins a computer with an **RJ-45** connector; RJ-11 is for telephones.
 - A **hub** works at the **Physical** layer.
@@ -6891,7 +7084,7 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 - A **brouter** works as both bridge and router.
 - **10GBASE-LR** carries 10 Gbps over single-mode fibre up to 10 km.
 
-## 10. Easily confused
+## 11. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **Hub vs switch** | Sends to all ports (layer 1) vs only to the destination port by MAC (layer 2) |
@@ -6906,14 +7099,14 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 | **UTP vs STP** | No shield vs foil shield against interference |
 | **Peer-to-peer vs client–server** | All equal vs central server |
 
-## 11. Memory aids
+## 12. Memory aids
 - **"Hubs Shout, Switches Whisper, Routers Read maps"**: hub to all, switch to one, router by IP.
 - **Layer by letters**: **R**epeater and hub **1**; **B**ridge and **S**witch **2**; **R**outer **3**; **G**ateway **all**.
 - **RJ-45 = 4 pairs, 8 pins, LAN**; **RJ-11 = 1 phone line**.
 - **75 ohm = TV**; **50 ohm = old Ethernet**.
 - **S-L-E** for 10G fibre: **S**hort, **L**ong (10 km), **E**xtended (40 km).
 
-## 12. One-minute revision
+## 13. One-minute revision
 1. Repeater and hub: layer 1. Bridge and switch: layer 2. Router: layer 3. Gateway: all layers.
 2. Switch sends to one port by MAC; hub sends to all.
 3. Router joins different networks by IP; gateway joins different protocols.
@@ -6925,7 +7118,7 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 9. 802.3 Ethernet, 802.11 Wi-Fi, 802.15 Bluetooth.
 10. P2P = all equal; client–server = central server.
 
-## 13. Practice questions
+## 14. Practice questions
 **Q1 (Easy).** Which device sends data only to the port where the destination computer is connected?
 - A) Hub  B) Repeater  C) Switch  D) Modem
 - **Answer: C.** A hub sends to every port.
@@ -6966,9 +7159,194 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 - A) 50 ohm  B) 75 ohm  C) 93 ohm  D) 100 ohm
 - **Answer: B.** RG-58 is 50 ohm.
 
+**Q11 (Medium).** A 24-port switch with no VLANs has how many broadcast domains?
+- A) 1  B) 2  C) 12  D) 24
+- **Answer: A.** Each port is its own collision domain, but a switch forwards broadcasts to every port.
+
+**Q12 (Hard).** Which device joins networks that use different protocols and translates between them?
+- A) Bridge  B) Repeater  C) Gateway  D) Hub
+- **Answer: C.**
+
 ## Sources
 - DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - IEEE 802 LAN/MAN standards: https://www.ieee802.org
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'email-communication', 'Email and online communication: exam notes', $n$> **Exam focus:** About **1 of the 100 questions** (estimate from the 2024 papers) comes from email and online communication. Most asked: **parts of an email address** (the @ sign, user name, domain), **To, CC and BCC**, **attachments, drafts, forward and Reply All**, **SMTP, POP3 and IMAP**, **spam and netiquette**, and online tools such as **VoIP, video conferencing, DigiLocker and UMANG**.
+
+## 1. Understand the topic
+
+**Email (electronic mail)** sends messages and files from one person to another over the internet. It is **asynchronous**: the receiver reads it later. **Chat** and **video calls** are **real-time (synchronous)**.
+
+**Email address:** `ravi.kumar@example.com`
+
+- `ravi.kumar` = **user name** (mailbox);
+- **@** = "at"; **every email address must have exactly one @**;
+- `example.com` = **domain name of the mail server**.
+
+**Ray Tomlinson** sent the first network email in **1971** on ARPANET and **chose the @ sign**.
+
+## 2. Parts of an email
+
+| Field or part | Meaning |
+| --- | --- |
+| **From** | Sender's address |
+| **To** | Main receivers |
+| **CC** (**Carbon Copy**) | Extra receivers; **everyone can see these addresses** |
+| **BCC** (**Blind Carbon Copy**) | Hidden receivers: **others cannot see BCC addresses**; only the sender knows. Use it to mail 50 parents without showing their addresses to each other |
+| **Subject** | A **short line telling what the message is about** |
+| **Body** | The message itself |
+| **Attachment** | A **file sent along with the email** (paper-clip icon). Gmail allows **25 MB** directly; bigger files go as a Drive link |
+| **Signature** | Text **added automatically at the end** (name, post, phone) |
+
+## 3. Email folders and actions
+
+| Term | Meaning |
+| --- | --- |
+| **Inbox** | Received mail |
+| **Outbox** | Mail waiting to be sent |
+| **Sent** | Copies of mail you sent |
+| **Drafts** | **Written and saved but not yet sent** |
+| **Spam / Junk** | **Unwanted bulk mail**, filtered automatically |
+| **Trash / Bin** | Deleted mail (kept for a while) |
+| **Reply** | Answer only the sender |
+| **Reply All** | Answer **the sender and everyone in To and CC** |
+| **Forward** | Send a received email, **with its attachments**, to **a new person** |
+| **Archive** | Remove from the inbox without deleting |
+
+**"Delivery failed" / bounced mail** usually means the **receiver's address is wrong** or the mailbox is full.
+
+## 4. Email protocols
+
+| Protocol | Job | Port |
+| --- | --- | --- |
+| **SMTP** | **Sends** mail from the client to the server and between servers | 25 (587 for clients) |
+| **POP3** | **Downloads** mail to one device; usually **deletes it from the server** | 110 (995 secure) |
+| **IMAP** | **Keeps mail on the server** and **syncs folders and read status on every device** | 143 (993 secure) |
+| **MIME** | Lets email carry **attachments, pictures and non-English text** (such as Hindi) | n/a |
+
+A **DNS MX record** names the **mail server** for a domain.
+
+## 5. Ways to use email
+
+- **Webmail**: read and send mail **inside a web browser** without installing anything: **Gmail, Outlook.com, Yahoo Mail, Rediffmail**.
+- **Email client**: a program installed on the computer: **Microsoft Outlook, Mozilla Thunderbird**, Apple Mail.
+
+## 6. Netiquette (email and online manners)
+
+- Writing **IN CAPITAL LETTERS** is taken as **shouting**.
+- Always fill in a clear **subject**; keep messages short; check before **Reply All**.
+- Don't forward chain mails or open attachments from unknown senders (**phishing, viruses**).
+- Use **BCC** for large groups to protect privacy.
+
+## 7. Online communication tools
+
+| Tool | What it is | Examples |
+| --- | --- | --- |
+| **Instant messaging / chat** | Real-time text | WhatsApp, Telegram, Google Chat |
+| **VoIP** (**Voice over Internet Protocol**) | **Phone calls over the internet** | WhatsApp call, Skype |
+| **Video conferencing** | Live meeting with video | **Zoom**, **Google Meet**, Microsoft Teams, Jitsi |
+| **Social networking** | Sharing posts and contacts | Facebook, Instagram, X (microblogging) |
+| **Professional networking** | **Work contacts and job search** | **LinkedIn** |
+| **Blog / wiki** | Online journal / pages many users edit | Blogger, Wikipedia |
+| **Forum** | Topic-wise discussion board | Online help forums |
+
+**Government of India online services** (Digital India):
+
+- **DigiLocker**: a government service to **store and share official documents** (Aadhaar, marksheets, licence) digitally.
+- **UMANG** (Unified Mobile Application for New-age Governance): **one app giving many government services**.
+- **e-Hospital, e-Sign, BHIM UPI, MyGov** are other Digital India services.
+
+## 8. Exam insights
+**How one email travels:** your app sends it with **SMTP** to your mail server → that server looks up the **MX record** of the receiver's domain → delivers with SMTP to the receiver's server → the receiver reads it with **IMAP** (synced on all devices) or **POP3** (downloaded, usually removed from the server).
+
+| Task | Protocol | Port |
+| --- | --- | --- |
+| Send / relay mail | SMTP | 25 (587 for apps, with login) |
+| Read, keep on server, sync | IMAP | 143 (993 secure) |
+| Download to one device | POP3 | 110 (995 secure) |
+| Attachments, Hindi text | MIME | (a format, not a protocol with a port) |
+
+**Spotting a fake (phishing) email:** sender address does not match the company, urgent threats ("account blocked in 24 hours"), links whose real address differs from the text, requests for **OTP, PIN or password**, unexpected attachments (.exe, .zip, macro-enabled .docm). Anti-spoofing checks that mail servers use: **SPF, DKIM and DMARC**.
+
+> **Trap:** **Reply All** goes to everyone in To and CC, but **not to BCC** recipients. **Forward** sends the message, with attachments, to new people.
+
+## 9. Asked in past papers
+
+- Protocol that lets an email program **download** messages from the server → **POP3**.
+- Character that must be in every email address → **@**.
+
+## 10. Easily confused
+
+- **CC vs BCC**: CC addresses are **visible to all**; BCC addresses are **hidden**.
+- **Reply All vs Forward**: Reply All goes to the **same people**; Forward goes to a **new person** with attachments.
+- **POP3 vs IMAP**: POP3 **downloads** to one device; IMAP **stays on the server**, synced.
+- **SMTP vs POP3**: **S**MTP **S**ends; POP3 receives.
+- **Drafts vs Outbox**: Drafts = not sent yet by choice; Outbox = waiting to go.
+- **Webmail vs email client**: browser vs installed program.
+
+## 11. Memory aids
+
+- "**BCC = Be Careful, Concealed**": hidden addresses.
+- "**SMTP = Send Mail To People**".
+- **POP** = pick up your post and take it home; **IMAP** = I **M**anage **A**ll **P**laces (every device in sync).
+- CAPITALS = shouting.
+
+## 12. One-minute revision
+
+- user@domain; one @; Ray Tomlinson chose @ (1971).
+- To, CC (visible), BCC (hidden), Subject, Attachment (Gmail 25 MB), Signature.
+- Drafts = saved not sent; Forward = to new person with attachments; Reply All = sender + all.
+- SMTP sends (25); POP3 downloads (110); IMAP syncs (143); MIME = attachments and Hindi text; MX record = mail server.
+- VoIP = calls over internet; Zoom/Meet = video; LinkedIn = jobs; DigiLocker = documents; UMANG = many govt services.
+
+## 13. Practice questions
+
+**Q1 (Easy).** Which character must be in every email address?
+- A) #  B) &  C) @  D) %
+- **Answer: C.**
+
+**Q2 (Easy).** A file sent along with an email is called a/an:
+- A) Signature  B) Attachment  C) Draft  D) Subject
+- **Answer: B.**
+
+**Q3 (Easy).** In email, what does CC stand for?
+- A) Central Copy  B) Carbon Copy  C) Common Contact  D) Copy Control
+- **Answer: B.**
+
+**Q4 (Medium).** A teacher mails 40 parents and does not want them to see each other's addresses. Which field should hold the addresses?
+- A) To  B) CC  C) BCC  D) Subject
+- **Answer: C.**
+
+**Q5 (Medium).** Which protocol keeps mail on the server so a phone and a laptop show the same inbox?
+- A) POP3  B) SMTP  C) IMAP  D) FTP
+- **Answer: C.**
+
+**Q6 (Medium).** An email written and saved but not yet sent is kept in:
+- A) Inbox  B) Sent  C) Drafts  D) Spam
+- **Answer: C.**
+
+**Q7 (Medium).** What does VoIP stand for?
+- A) Video over Internet Protocol  B) Voice over Internet Protocol  C) Voice of Indian Post  D) Virtual Office IP
+- **Answer: B.**
+
+**Q8 (Hard).** Which standard lets an email carry pictures, attachments and Hindi text?
+- A) SMTP  B) MIME  C) POP3  D) HTML
+- **Answer: B.**
+
+**Q9 (Medium).** Which DNS record tells servers where to deliver email for a domain?
+- A) A  B) CNAME  C) MX  D) PTR
+- **Answer: C.**
+
+**Q10 (Hard).** Which three checks help mail servers detect spoofed senders?
+- A) SPF, DKIM, DMARC  B) SMTP, POP3, IMAP  C) MIME, HTML, CSS  D) TCP, UDP, IP
+- **Answer: A.**
+
+## Sources
+
+- RFC 5321 (SMTP), RFC 1939 (POP3), RFC 9051 (IMAP), RFC 2045 (MIME).
+- DigiLocker: https://www.digilocker.gov.in ; UMANG: https://web.umang.gov.in
+- Gmail Help, attachment size limits: https://support.google.com/mail/answer/6584
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('networking', 'internet', 'Internet services and protocols: exam notes', $n$> **Exam focus:** About **4 of the 100 questions** come from the Internet, the web and email. Most asked: **protocols and their ports** (HTTP, FTP, SMTP, POP3, IMAP, Telnet), **email fields** (CC, BCC), **browser vs search engine**, **internet history** (ARPANET, WWW) and **who runs the internet** (ICANN, ISOC, IETF).
 
@@ -7073,7 +7451,27 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 - **IoT** (Internet of Things): everyday devices connected to the internet.
 - **Saving a Word document as a web page** uses **HTML** (.htm/.html), so it opens directly in a browser.
 
-## 8. Asked in past papers
+## 8. Exam insights
+**What a URL is made of** (`https://www.example.co.in:443/notes/page.html?id=7#top`):
+
+| Part | Name |
+| --- | --- |
+| `https` | **Scheme / protocol** |
+| `www` | Subdomain (host name) |
+| `example` | Second-level domain |
+| `.co.in` | **TLD** (country code .in with second level .co) |
+| `:443` | Port (usually hidden) |
+| `/notes/page.html` | Path |
+| `?id=7` | Query string |
+| `#top` | Fragment (a place in the page) |
+
+**How DNS finds an address:** your PC asks its **resolver** (often the ISP's or 8.8.8.8) → the resolver asks a **root server** → the **TLD server** (.in) → the domain's **authoritative server**, which gives the IP. The answer is **cached** for its TTL, so the next lookup is quick.
+
+**Common DNS records:** **A** (name → IPv4), **AAAA** (name → IPv6), **CNAME** (alias), **MX** (mail server), **NS** (name server), **PTR** (IP → name, reverse), **TXT** (text, used for SPF and verification).
+
+> **Trap:** The **internet** is the network of networks; the **web (WWW)** is one service on it. Email, FTP and video calls use the internet without being "the web".
+
+## 9. Asked in past papers
 - The first page of a website is the **home page**.
 - Every email address must contain **@**.
 - A **modem** changes digital signals to analog and back for a telephone line.
@@ -7089,7 +7487,7 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 - **ISOC** (1992) supports open standards and the IETF.
 - The first FTP specification was **RFC 114** (1971).
 
-## 9. Easily confused
+## 10. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **Internet vs WWW** | The worldwide network vs one service on it (linked web pages) |
@@ -7107,13 +7505,13 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 
 > **Trap:** Google Chrome is a **browser**; Google Search is a **search engine**. Questions often list "Google" alone: it means the search engine.
 
-## 10. Memory aids
+## 11. Memory aids
 - **"Send Mail To People" = SMTP sends**; **"POP it down" = POP3 downloads**; **"IMAP In Many Apps Parallel"** keeps mail synced.
 - **BCC = Blind**: receivers are blind to each other.
 - **Ports ladder**: 20-21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
 - **69 ARPANET, 89 Web, 95 India.**
 
-## 11. One-minute revision
+## 12. One-minute revision
 1. Internet = network of networks on TCP/IP; WWW = web pages over HTTP.
 2. Browser opens pages; search engine finds them.
 3. URL = protocol + domain + path; .in is India's TLD.
@@ -7125,7 +7523,7 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 9. ICANN manages names and numbers; ISOC supports IETF; W3C makes web standards.
 10. A modem converts digital to analog and back.
 
-## 12. Practice questions
+## 13. Practice questions
 **Q1 (Easy).** Which of these is a web browser?
 - A) Google Search  B) Mozilla Firefox  C) Bing  D) Yahoo Search
 - **Answer: B.** The others are search engines.
@@ -7166,10 +7564,379 @@ The **World Wide Web (WWW)** is **one service on the Internet**: linked document
 - A) Protocol  B) Path  C) Top-level domain  D) Port
 - **Answer: C.**
 
+**Q11 (Medium).** Which DNS record maps a name to an IPv6 address?
+- A) A  B) AAAA  C) MX  D) CNAME
+- **Answer: B.**
+
+**Q12 (Hard).** In `https://shop.example.com/cart?id=5`, what is `?id=5`?
+- A) The port  B) The path  C) The query string  D) The fragment
+- **Answer: C.**
+
 ## Sources
 - DGT COPA CTS 3.0 (internet and email scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - IANA port numbers: https://www.iana.org/assignments/service-names-port-numbers
 - ICANN: https://www.icann.org · Internet Society: https://www.internetsociety.org
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'ip-addressing', 'IP addressing and subnetting: exam notes', $n$> **Exam focus:** About **1 to 2 of the 100 questions** (estimate from the 2024 papers) come from IP addressing. Most asked: **IPv4 is 32 bits, IPv6 is 128 bits**, **address classes and their ranges**, **default subnet masks**, **private addresses**, **IPv6 format** (8 groups of 4 hex digits, colons), **MAC address** (48 bits), and simple **subnetting** (hosts in a /24, /26, /28).
+
+## 1. Understand the topic
+
+Every device on a network needs an address so data can find it.
+
+- **IP address**: a **logical** address, set by software or DHCP; it **can change** when the device moves. Used by **routers** (Network layer).
+- **MAC address**: a **physical (hardware)** address **burned into the network card**; **48 bits**, written as 12 hex digits such as `00-1A-2B-3C-4D-5E`. Used by **switches** (Data Link layer).
+
+**Static IP** = typed in by hand, stays the same (servers, printers). **Dynamic IP** = given by **DHCP** for a lease period.
+
+## 2. IPv4
+
+- **32 bits**, written as **4 numbers (octets) separated by dots**: **dotted decimal**, for example `192.168.1.10`.
+- Each octet is **8 bits**, so each number is **0 to 255**.
+- About **4.3 billion** (2³²) addresses in all, which is why they ran out.
+
+**Binary place values for one octet:** 128 64 32 16 8 4 2 1. Example: `11000000` = 128 + 64 = **192**.
+
+## 3. Address classes
+
+| Class | First octet | Default mask | Prefix | Use |
+| --- | --- | --- | --- | --- |
+| **A** | **1–126** | 255.0.0.0 | /8 | Very large networks |
+| **B** | **128–191** | 255.255.0.0 | /16 | Medium networks |
+| **C** | **192–223** | **255.255.255.0** | **/24** | Small networks |
+| **D** | 224–239 | none | | **Multicast** |
+| **E** | 240–255 | none | | **Experimental / reserved** |
+
+**127.x.x.x** is the **loopback** range (127.0.0.1 = this computer, "localhost"), so Class A stops at 126.
+
+## 4. Special addresses
+
+| Address | Meaning |
+| --- | --- |
+| **Private ranges** (not used on the internet) | **10.0.0.0–10.255.255.255**, **172.16.0.0–172.31.255.255**, **192.168.0.0–192.168.255.255** |
+| **127.0.0.1** | Loopback (test your own network software) |
+| **169.254.x.x** | **APIPA / link-local**: the PC **could not reach a DHCP server** and gave itself an address |
+| **0.0.0.0** | "This network"; **0.0.0.0/0** in a routing table is the **default route** |
+| **255.255.255.255** | Limited broadcast to every host on the local network |
+
+**Public IP** = unique on the whole internet, given by the ISP. **NAT** (Network Address Translation) on the router lets **many private addresses share one public address**. **PAT** (NAT overload) tells them apart by **port numbers**. **Port forwarding** lets outside users reach one inside server.
+
+## 5. Subnet mask, network and gateway
+
+The **subnet mask** (also 32 bits) shows which part of the address is the **network** and which is the **host**. The 1-bits mark the network part.
+
+- `255.255.255.0` = 24 ones = **/24** (CIDR or slash notation).
+- **Network address**: all host bits 0 (for 192.168.1.25/24 → **192.168.1.0**). It cannot be given to a PC.
+- **Broadcast address**: all host bits 1 (→ **192.168.1.255**).
+- **Default gateway**: the address of the **router on your own network**; a PC sends all traffic for **other networks** to it.
+
+**CIDR** (Classless Inter-Domain Routing) writes the mask as a slash number and ignores the old classes.
+
+## 6. Subnetting quick rules
+
+- **Usable hosts = 2^(host bits) − 2** (minus the network and broadcast addresses).
+- Host bits = 32 − prefix.
+
+| Prefix | Mask | Host bits | Usable hosts | Block size |
+| --- | --- | --- | --- | --- |
+| /24 | 255.255.255.0 | 8 | **254** | 256 |
+| /25 | 255.255.255.128 | 7 | 126 | 128 |
+| /26 | 255.255.255.192 | 6 | **62** | 64 |
+| /27 | 255.255.255.224 | 5 | 30 | 32 |
+| /28 | 255.255.255.240 | 4 | **14** | 16 |
+| /29 | 255.255.255.248 | 3 | 6 | 8 |
+| /30 | 255.255.255.252 | 2 | **2** (router-to-router link) | 4 |
+
+**Example:** which network is 192.168.5.70/26 in? Block size 64: networks start at 0, 64, 128, 192. 70 is between 64 and 127, so the network is **192.168.5.64** and the broadcast is 192.168.5.127.
+
+**Valid masks** only use the octet values **0, 128, 192, 224, 240, 248, 252, 254, 255**, with all 255s first.
+
+Try it: type any address with a prefix, such as `192.168.5.70/26`, and check your own working.
+
+{{tool:subnet}}
+
+## 7. IPv6
+
+- **128 bits**, written as **8 groups of 4 hexadecimal digits separated by colons**: `2001:0db8:0000:0000:0000:0000:0000:0001`.
+- Short form: drop leading zeros in a group, and replace **one** run of all-zero groups with **`::`** → `2001:db8::1`.
+- **::1** = IPv6 loopback. **FE80::/10** = **link-local**. Addresses starting **2000::/3** are global (public).
+- IPv6 has **no broadcast**; it uses **multicast** and **anycast** instead.
+- **SLAAC** lets a device make its own address from the router's advertised prefix, without DHCP.
+- **Dual stack** = running IPv4 and IPv6 together.
+- Introduced because **IPv4 addresses were running out**; it also has built-in IPsec and simpler headers.
+
+## 8. Exam insights
+**How subnetting questions are solved in four steps** (no binary needed):
+1. Host bits = 32 − prefix. Usable hosts = 2^(host bits) − 2.
+2. **Block size** = 256 − the last mask octet that is not 0 or 255 (for /26: 256 − 192 = **64**).
+3. Networks start at multiples of the block size: 0, 64, 128, 192.
+4. The address falls in one block: its start is the **network**, the next block's start − 1 is the **broadcast**, everything between is usable.
+
+**Worked example:** 172.16.45.200/27 → mask 255.255.255.224, block 32 → blocks 192–223 → network **172.16.45.192**, broadcast **172.16.45.223**, usable **.193 to .222** (30 hosts).
+
+**Reverse question:** "Smallest subnet for 50 hosts?" Find the smallest 2ⁿ − 2 that is 50 or more: 2⁶ − 2 = 62, so 6 host bits → **/26**.
+
+| Question wording | What it really asks |
+| --- | --- |
+| "How many hosts / usable addresses" | 2ⁿ − 2 |
+| "How many addresses / IPs in the block" | 2ⁿ (no −2) |
+| "How many subnets from a /24 using /27" | 2^(27 − 24) = **8** |
+| "Which is a valid host address" | Not the network, not the broadcast, inside the range |
+
+> **Trap:** Class is decided **only by the first octet**. 172.32.1.1 is Class B but **public**; only 172.16–172.31 is private.
+
+> **Remember:** A PC with 169.254.x.x is not "on the internet with a strange IP": it **failed to get an address from DHCP**. Check the cable or the DHCP server first.
+
+## 9. Asked in past papers
+
+- Hex digits in each IPv6 group → **4**; how the 8 groups are separated → **colons**.
+- Bits in an IPv4 subnet mask → **32**.
+- Default subnet mask for Class C → **255.255.255.0**.
+
+## 10. Easily confused
+
+- **IP vs MAC**: IP = logical, 32/128 bits, can change; MAC = physical, **48 bits**, fixed in the NIC.
+- **IPv4 vs IPv6**: 32 vs **128** bits; dots vs **colons**; decimal vs **hex**; has broadcast vs **no broadcast**.
+- **127 vs 169.254**: 127.0.0.1 = loopback; 169.254 = **DHCP failed**.
+- **Network vs broadcast address**: host bits all 0 vs all 1; neither can be given to a PC.
+- **Class C range**: starts at **192**, not 191 (191 is still Class B).
+
+## 11. Memory aids
+
+- Class first octets: **A 1, B 128, C 192, D 224, E 240**: from 128, add 64, then 32, then 16.
+- Private ranges: "**10**, **172.16 to 31**, **192.168**".
+- **Hosts = 2ⁿ − 2.** "Two are always reserved: the network's name and its loudspeaker (broadcast)."
+- IPv6: **8 × 16 = 128**. IPv4: **4 × 8 = 32**.
+
+## 12. One-minute revision
+
+- IPv4 = 32 bits, 4 octets, 0–255, dotted decimal. IPv6 = 128 bits, 8 groups of 4 hex, colons, `::` once.
+- A 1–126 /8; B 128–191 /16; C 192–223 /24; D multicast; E experimental.
+- Private: 10/8, 172.16–31, 192.168. Loopback 127.0.0.1. APIPA 169.254.
+- Default gateway = your router. NAT shares one public IP.
+- /24 = 254 hosts; /26 = 62; /28 = 14; /30 = 2.
+
+## 13. Practice questions
+
+**Q1 (Easy).** How many bits are in an IPv4 address?
+- A) 16  B) 32  C) 64  D) 128
+- **Answer: B.**
+
+**Q2 (Easy).** Which of these is a private IP address?
+- A) 8.8.8.8  B) 192.168.10.5  C) 172.32.0.1  D) 100.1.1.1
+- **Answer: B.** 172.32 is outside 172.16–172.31.
+
+**Q3 (Easy).** The address 10.0.0.1 belongs to which class?
+- A) Class A  B) Class B  C) Class C  D) Class D
+- **Answer: A.**
+
+**Q4 (Medium).** A computer shows the address 169.254.20.7. What does this mean?
+- A) It has a public address  B) It could not get an address from DHCP  C) It is the loopback address  D) It is a multicast address
+- **Answer: B.**
+
+**Q5 (Medium).** How many usable host addresses are in a /27 network?
+- A) 32  B) 30  C) 62  D) 14
+- **Answer: B.** 2⁵ − 2 = 30.
+
+**Q6 (Medium).** What is the short form of 2001:0db8:0000:0000:0000:0000:0000:0005?
+- A) 2001:db8::5  B) 2001::db8::5  C) 2001:db8:5  D) 21:db8::5
+- **Answer: A.** `::` may appear only once.
+
+**Q7 (Medium).** How long is a MAC address?
+- A) 32 bits  B) 48 bits  C) 64 bits  D) 128 bits
+- **Answer: B.**
+
+**Q8 (Hard).** The host 10.1.1.130/25 is in which network?
+- A) 10.1.1.0  B) 10.1.1.64  C) 10.1.1.128  D) 10.1.1.192
+- **Answer: C.** Block size 128: networks start at 0 and 128.
+
+**Q9 (Medium).** How many usable host addresses does a /27 subnet have?
+- A) 32  B) 30  C) 62  D) 14
+- **Answer: B.** 5 host bits: 2⁵ − 2 = 30.
+
+**Q10 (Hard).** What is the broadcast address of 192.168.10.100/28?
+- A) 192.168.10.111  B) 192.168.10.127  C) 192.168.10.96  D) 192.168.10.255
+- **Answer: A.** Block 16: the block is 96–111, so 96 is the network and 111 the broadcast.
+
+## Sources
+
+- RFC 791 (IPv4), RFC 1918 (private addresses), RFC 4632 (CIDR), RFC 8200 (IPv6), RFC 5952 (IPv6 text format).
+- IANA IPv4 special-purpose address registry: https://www.iana.org/assignments/iana-ipv4-special-registry
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'network-basics', 'Network basics and topologies: exam notes', $n$> **Exam focus:** About **2 of the 100 questions** (estimate from the 2024 papers) come from network basics. Most asked: **topologies** (bus, star, ring, mesh, tree) and their weak points, **peer-to-peer vs client–server**, **LAN, MAN, WAN and PAN**, **intranet, extranet and VPN**, and **Ethernet basics** (IEEE 802.3, Xerox PARC, CSMA/CD).
+
+## 1. Understand the topic
+
+A **computer network** is two or more computers joined so they can **share data, files, printers and an internet connection**. Every network needs:
+
+- **nodes** (computers, printers, phones);
+- a **medium** to carry signals (cable or radio);
+- **devices** to join the nodes (switch, router, access point);
+- **protocols**, the rules both sides follow (TCP/IP).
+
+**Why networks are used:** resource sharing (one printer for the lab), file sharing, communication (email, chat), central backup, and sharing one internet line.
+
+## 2. Network types by size
+
+| Type | Full form | Covers | Example |
+| --- | --- | --- | --- |
+| **PAN** | Personal Area Network | A few metres around one person | Phone + Bluetooth earphones + smartwatch |
+| **LAN** | Local Area Network | One room, building or campus | ITI computer lab |
+| **MAN** | Metropolitan Area Network | A city | Cable TV network, city-wide bank branches |
+| **WAN** | Wide Area Network | Countries and continents | **The internet** (largest WAN) |
+
+Others asked: **CAN** (Campus Area Network, often counted as a LAN), **SAN** (Storage Area Network, joins servers to storage), **WLAN** (wireless LAN).
+
+## 3. Network models
+
+| | Peer-to-peer (P2P) | Client–server |
+| --- | --- | --- |
+| Central server | **None** | **Yes**, a dedicated server |
+| Role of each PC | **Every PC is both client and server** | Clients request, the server serves |
+| Cost | Cheap | Costly (server hardware, software) |
+| Security and backup | Each user manages their own | **Central**, easier to control |
+| Best for | Home, small office (up to about 10 PCs) | Large offices, banks, schools |
+| Windows name | **Workgroup** | **Domain** |
+
+## 4. Topologies
+
+**Topology** is the layout of a network. **Physical topology** = how cables actually run; **logical topology** = how data actually flows.
+
+| Topology | Layout | Strength | Weakness |
+| --- | --- | --- | --- |
+| **Bus** | All PCs on **one main cable (backbone)** with a **terminator at each end** | Least cable, cheap | **A break in the backbone stops the whole network**; slows down as PCs are added |
+| **Star** | Every PC on its own cable to a **central hub or switch** | Easy to add PCs; one cable fault affects one PC | **If the central device fails, all stop** |
+| **Ring** | Each PC joined to the next in a **closed loop**; data goes one way | No collisions (token passing) | One break can stop the ring (unless it is a dual ring, like **FDDI**) |
+| **Mesh** | Every PC joined to every other | **Most reliable**, many paths | Most cable and cost |
+| **Tree** | **Several star networks joined to one bus backbone** | Easy to expand in levels | Backbone failure cuts off branches |
+| **Hybrid** | A mix of two or more | Flexible | Complex |
+
+**Full mesh formula:** links = **n(n − 1) / 2**. For 5 PCs: 5 × 4 / 2 = **10 links**. Each PC needs **n − 1** ports.
+
+**Why terminators?** They **absorb the signal at the cable end so it does not reflect back** and corrupt data.
+
+**Token passing:** in a token ring, a small frame called the **token** goes round; only the PC holding the token can send. Standard: **IEEE 802.5**.
+
+## 5. Ethernet in brief
+
+- **Ethernet** is the standard for **wired LANs**, defined in **IEEE 802.3**.
+- Developed at **Xerox PARC** in the 1970s by **Robert Metcalfe** and David Boggs.
+- The original Ethernet shared one cable and used **CSMA/CD** (Carrier Sense Multiple Access with **Collision Detection**): listen, send, and if a collision happens, stop and retry after a random wait.
+- **Wi-Fi uses CSMA/CA** (Collision **Avoidance**) instead, because a radio cannot listen while it sends.
+- Modern Ethernet runs on a **star topology** with switches, full duplex, so collisions no longer happen.
+
+## 6. Intranet, extranet, internet and VPN
+
+| Term | Who can use it |
+| --- | --- |
+| **Internet** | Everyone in the world; public |
+| **Intranet** | **Only the organisation's own staff**; a private network using internet technology (web pages, email) |
+| **Extranet** | Part of an intranet **opened to chosen outsiders** such as suppliers, partners or dealers |
+| **VPN** (Virtual Private Network) | Makes a **secure, encrypted tunnel over the public internet** so a remote user can work as if inside the office LAN |
+
+## 7. Other basic terms
+
+- **Node**: any device on the network. **Host**: a node with an IP address that sends or receives data.
+- **Server**: a computer that provides a service (file, print, web, mail). **Client**: a computer that uses it.
+- **Bandwidth**: the most data a link can carry per second, in **bps** (bits per second). 1 Gbps = 1000 Mbps.
+- **Backbone**: the main high-speed cable or link that joins smaller networks.
+- **Network interface card (NIC)**: the card that joins a computer to the network.
+
+## 8. Exam insights
+**Counting questions on topologies** (asked often, with n devices):
+
+| Topology | Cables or links | Failure effect |
+| --- | --- | --- |
+| **Full mesh** | **n(n − 1) / 2** links; each device needs **n − 1** ports | Very reliable |
+| **Star** | **n** cables, all to the hub/switch | Centre fails → all fail; one cable fails → one PC |
+| **Ring** | **n** links | One break can stop the ring (unless dual ring) |
+| **Bus** | 1 backbone + n drop lines; **terminators** at both ends | Backbone break stops all |
+
+Example: a full mesh of **6** computers needs 6 × 5 / 2 = **15** links.
+
+**Client–server vs peer-to-peer at a glance:** central control, security and backups favour **client–server**; low cost and small size (up to about 10 PCs) favour **peer-to-peer**.
+
+**Transmission modes with everyday examples:** simplex = **TV broadcast, keyboard to PC**; half-duplex = **walkie-talkie**; full-duplex = **phone call**.
+
+> **Trap:** "Physical star, logical bus" is a **hub**-based network: it is wired as a star but every PC hears every signal, as on a bus.
+
+## 9. Asked in past papers
+
+- Which network model keeps files on a central computer that serves others → **client–server**.
+- In which network is every computer both client and server → **peer-to-peer**.
+- Why a bus needs terminators → **to stop signals reflecting back**.
+- Data passing from one computer to the next in a closed loop → **ring**.
+- Several star networks joined through one main cable → **tree**.
+- IEEE 802.3 describes → **Ethernet**; Ethernet was developed at → **Xerox PARC**.
+
+## 10. Easily confused
+
+- **Tree vs hybrid**: a tree is specifically **stars on a bus**; hybrid is any mix.
+- **Physical vs logical topology**: a hub-based star is **physically a star but logically a bus** (every PC hears every signal).
+- **Intranet vs extranet**: intranet = staff only; extranet = staff **plus selected outsiders**.
+- **CSMA/CD vs CSMA/CA**: **D** = Detect (wired Ethernet); **A** = Avoid (Wi-Fi).
+- **MAN vs WAN**: MAN is one **city**; WAN crosses **countries**.
+
+## 11. Memory aids
+
+- Size order: **P-L-M-W** (Personal, Local, Metropolitan, Wide): "**P**lease **L**et **M**e **W**in".
+- **Bus** = one road, a pothole stops all traffic. **Star** = a wheel hub, break the hub and all stop.
+- **Mesh links** = n(n − 1) / 2, the same as handshakes in a room.
+
+## 12. One-minute revision
+
+- PAN < LAN < MAN < WAN; the internet is the largest WAN.
+- P2P = no server, every PC is both; client–server = central server.
+- Bus: backbone + terminators; Star: central switch; Ring: closed loop, token; Mesh: most reliable; Tree: stars on a bus.
+- Ethernet = IEEE 802.3, Xerox PARC, CSMA/CD. Wi-Fi = 802.11, CSMA/CA.
+- Intranet = inside only; extranet = plus partners; VPN = secure tunnel over the internet.
+
+## 13. Practice questions
+
+**Q1 (Easy).** Which network covers a single computer lab?
+- A) WAN  B) MAN  C) LAN  D) PAN
+- **Answer: C.** A LAN covers a room, building or campus.
+
+**Q2 (Easy).** In which topology does every computer connect to a central switch?
+- A) Bus  B) Star  C) Ring  D) Mesh
+- **Answer: B.**
+
+**Q3 (Easy).** Which is the largest WAN in the world?
+- A) Intranet  B) The internet  C) Extranet  D) A city MAN
+- **Answer: B.**
+
+**Q4 (Medium).** How many links does a full mesh of 6 computers need?
+- A) 12  B) 15  C) 30  D) 36
+- **Answer: B.** 6 × 5 / 2 = 15.
+
+**Q5 (Medium).** A company lets its dealers log in to part of its private network to place orders. This part is an:
+- A) Intranet  B) Extranet  C) Internet  D) PAN
+- **Answer: B.** Selected outsiders get access.
+
+**Q6 (Medium).** What is the main weakness of a bus topology?
+- A) It needs the most cable  B) A break in the main cable stops the network  C) Each PC needs many ports  D) It cannot use Ethernet
+- **Answer: B.**
+
+**Q7 (Medium).** Which access method did the original Ethernet use?
+- A) Token passing  B) CSMA/CA  C) CSMA/CD  D) Polling
+- **Answer: C.**
+
+**Q8 (Hard).** A hub-based star network behaves logically like which topology?
+- A) Ring  B) Bus  C) Mesh  D) Tree
+- **Answer: B.** The hub repeats every signal to every PC, as on a shared bus.
+
+**Q9 (Medium).** How many links does a full mesh of 6 devices need?
+- A) 6  B) 12  C) 15  D) 30
+- **Answer: C.** 6 × 5 / 2 = 15.
+
+**Q10 (Hard).** Which topology needs terminators at both ends of the main cable?
+- A) Star  B) Ring  C) Bus  D) Mesh
+- **Answer: C.** Terminators stop the signal reflecting back along the bus.
+
+## Sources
+
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IEEE 802.3 Ethernet working group: https://www.ieee802.org/3/
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('networking', 'osi-tcpip', 'OSI and TCP/IP: exam notes', $n$> **Exam focus:** About **5 of the 100 questions** come from network models, addressing and topologies, and networking as a whole rose sharply in 2024. Most asked: **which OSI layer does a job**, **layer order**, **TCP vs UDP**, **IPv4/IPv6/MAC sizes**, **subnet masks and IP classes**, **topologies**, **transmission modes** and **protocols such as ARP, DHCP, PPP**.
 
@@ -7210,6 +7977,10 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - Order from the **bottom (1) to the top (7)**: Physical, Data Link, Network, **Transport (4th)**, Session, Presentation, Application.
 - Memory trick, bottom to top: **Please Do Not Throw Sausage Pizza Away**. Top to bottom: **All People Seem To Need Data Processing**.
 - The Data Link layer has two sub-layers: **LLC** (Logical Link Control) and **MAC** (Media Access Control).
+
+Try it: tap a layer to see its data unit, devices, protocols and a common exam question.
+
+{{tool:osi}}
 
 ## 3. TCP/IP model and OSI side by side
 | TCP/IP layer | Matching OSI layers | Protocols |
@@ -7311,7 +8082,29 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 
 **Peer-to-peer** networks have no central server; every computer is equal. **Client–server** networks have a server that provides services to clients.
 
-## 9. Asked in past papers
+## 9. Exam insights
+**What happens when you open a website** (the whole model in one story):
+1. **DNS** (Application, UDP 53) turns the name into an IP address.
+2. **TCP** (Transport) opens a connection with the **three-way handshake: SYN → SYN-ACK → ACK**, to port **443**.
+3. **TLS** encrypts the session (Presentation job; TLS 1.3 needs one round trip).
+4. **IP** (Network) puts source and destination IP addresses on each packet; routers forward it hop by hop, and **TTL** drops by 1 at each router.
+5. **ARP** finds the MAC address of the **default gateway**; Ethernet or Wi-Fi (Data Link) puts it in the frame, with an **FCS/CRC** for error checks.
+6. The NIC sends **bits** as electrical, light or radio signals (Physical).
+
+| If the question mentions… | The layer is |
+| --- | --- |
+| Port number, segment, flow control, TCP/UDP | **4 Transport** |
+| IP address, routing, packet, router, TTL | **3 Network** |
+| MAC address, frame, switch, CRC | **2 Data Link** |
+| Encryption, compression, format translation | **6 Presentation** |
+| Dialogue control, checkpoints, session setup | **5 Session** |
+| Cable, voltage, hub, repeater, bits | **1 Physical** |
+
+> **Trap:** The **IP address changes never** along the path, but the **MAC addresses change at every router**, because each hop is a new frame.
+
+> **Remember:** TCP = **phone call** (connect first, every word confirmed). UDP = **post card** (just send it). Video calls, DNS lookups and online games use UDP because speed matters more than resending.
+
+## 10. Asked in past papers
 - Data passing from one computer to the next in a **closed loop** is a **ring** topology.
 - **UDP** is faster than TCP but does not confirm delivery.
 - A radio broadcast is **simplex**; a walkie-talkie is **half duplex**; a telephone is **full duplex**.
@@ -7335,7 +8128,7 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - A **tree** topology joins star networks through one main cable.
 - **RPC** runs a procedure on another computer.
 
-## 10. Easily confused
+## 11. Easily confused
 | These | The deciding difference |
 | --- | --- |
 | **MAC vs IP address** | 48-bit fixed hardware address for the local link vs 32/128-bit logical address across networks |
@@ -7352,14 +8145,14 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 
 > **Trap:** "Fourth layer" counts **from the bottom** (Transport). Counting from the top, the fourth layer is also Transport, because 7 layers have Transport in the middle. The **third** from the bottom is **Network**; the third from the top is **Session**.
 
-## 11. Memory aids
+## 12. Memory aids
 - **Please Do Not Throw Sausage Pizza Away** (1 → 7).
 - **Bits → Frames → Packets → Segments → Data** ("Big Fat Pigs Sit Down").
 - **Hub 1, Switch 2, Router 3**.
 - **48 – 32 – 128**: MAC, IPv4, IPv6 bits.
 - **Ports**: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.
 
-## 12. One-minute revision
+## 13. One-minute revision
 1. OSI 7 layers (ISO); TCP/IP 4 layers (Internet).
 2. Bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.
 3. Router layer 3; switch and bridge layer 2; hub and repeater layer 1.
@@ -7371,7 +8164,7 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 9. Ring = loop; mesh = everyone linked, n(n−1)/2; bus needs terminators; tree = stars on a bus.
 10. Simplex radio; half duplex walkie-talkie; full duplex telephone.
 
-## 13. Practice questions
+## 14. Practice questions
 **Q1 (Easy).** Which OSI layer is responsible for routing packets between networks?
 - A) Data Link  B) Transport  C) Network  D) Session
 - **Answer: C.** Routers and IP work at the Network layer.
@@ -7412,10 +8205,560 @@ Going down at the sender, each layer adds its own header (**encapsulation**). Go
 - A) PPTP  B) PPP  C) HDLC  D) ARP
 - **Answer: B.** PPP = Point-to-Point Protocol.
 
+**Q11 (Medium).** What is the correct order of the TCP three-way handshake?
+- A) ACK, SYN, SYN-ACK  B) SYN, SYN-ACK, ACK  C) SYN, ACK, FIN  D) SYN-ACK, SYN, ACK
+- **Answer: B.**
+
+**Q12 (Hard).** As a packet crosses three routers, which address stays the same from source to destination?
+- A) Source MAC  B) Destination MAC  C) Destination IP  D) All of them change
+- **Answer: C.** MAC addresses are rewritten at every hop; the IP addresses stay (unless NAT is used).
+
 ## Sources
 - DGT COPA CTS 3.0, pages 11-13 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - IANA port number registry: https://www.iana.org/assignments/service-names-port-numbers
 - RFC 1918 (private IPv4 addresses): https://www.rfc-editor.org/rfc/rfc1918
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'protocols-ports', 'Protocols and port numbers: exam notes', $n$> **Exam focus:** About **1 to 2 of the 100 questions** (estimate from the 2024 papers) come from protocols and ports. Most asked: **TCP vs UDP**, **what each protocol does** (HTTP, FTP, SMTP, POP3, IMAP, DNS, DHCP, ARP, ICMP, Telnet, SSH), **well-known port numbers**, and older link protocols (**SLIP, PPP**) and **RPC**.
+
+## 1. Understand the topic
+
+A **protocol** is a set of rules for how two devices send and understand data. The internet uses the **TCP/IP suite**: many protocols, each doing one job.
+
+A **port number** (0 to 65535) tells the computer **which program** should get the data. An **IP address finds the computer; the port finds the program on it.** IP address + port together make a **socket**, for example 192.168.1.10:80.
+
+| Range | Name | Example |
+| --- | --- | --- |
+| **0–1023** | **Well-known ports** | 80 HTTP, 443 HTTPS |
+| 1024–49151 | Registered ports | 3306 MySQL, 3389 RDP |
+| 49152–65535 | Dynamic / private (temporary) | Used by your browser for one connection |
+
+## 2. TCP and UDP (Transport layer)
+
+| | **TCP** (Transmission Control Protocol) | **UDP** (User Datagram Protocol) |
+| --- | --- | --- |
+| Connection | **Connection-oriented**: sets up a connection first | **Connectionless**: just sends |
+| Reliability | **Reliable**: acknowledgements, resends lost data, keeps order | **No guarantee**: no acknowledgements, no resend |
+| Speed | Slower, more overhead (20-byte header) | **Faster**, low overhead (8-byte header) |
+| Data unit | **Segment** | **Datagram** |
+| Used by | Web (HTTP/HTTPS), email, FTP, SSH | **DNS queries, DHCP, video/voice streaming, online games, TFTP, SNMP** |
+
+**TCP three-way handshake:** **SYN → SYN-ACK → ACK**. Closing uses **FIN** and ACK. **Flow control** (sliding window) stops a fast sender from flooding a slow receiver.
+
+## 3. Important protocols and port numbers
+
+| Protocol | Full form | Job | Port |
+| --- | --- | --- | --- |
+| **FTP** | File Transfer Protocol | **Upload and download files** | **20 (data), 21 (control)** |
+| **SFTP** | SSH File Transfer Protocol | Secure file transfer over SSH | 22 |
+| **TFTP** | Trivial FTP | Simple file transfer, no login (UDP) | 69 |
+| **SSH** | Secure Shell | **Secure (encrypted) remote login** | **22** |
+| **Telnet** | Teletype Network | Remote login, **not encrypted** | **23** |
+| **SMTP** | Simple Mail Transfer Protocol | **Send** email | **25** (587 for clients) |
+| **DNS** | Domain Name System | Domain name → IP address | **53** (UDP and TCP) |
+| **DHCP** | Dynamic Host Configuration Protocol | **Gives IP addresses automatically** | 67 (server), 68 (client), UDP |
+| **HTTP** | HyperText Transfer Protocol | Web pages | **80** |
+| **POP3** | Post Office Protocol 3 | **Download** email to one device | **110** |
+| **NTP** | Network Time Protocol | Sets the clock | 123 |
+| **IMAP** | Internet Message Access Protocol | Read email **kept on the server**, synced on all devices | **143** |
+| **SNMP** | Simple Network Management Protocol | Monitor and manage network devices | 161 |
+| **HTTPS** | HTTP Secure (HTTP over TLS/SSL) | **Encrypted** web pages; padlock | **443** |
+| **SMB** | Server Message Block | Windows file and printer sharing | 445 |
+| **RDP** | Remote Desktop Protocol | Windows remote desktop | 3389 |
+
+Protocols **without a port** (they work below the Transport layer):
+
+- **IP** (Internet Protocol): addresses and routes packets (Network layer).
+- **ARP** (Address Resolution Protocol): finds the **MAC address for a known IP address** on the LAN. **RARP** does the reverse (MAC → IP).
+- **ICMP** (Internet Control Message Protocol): error and test messages; **used by ping and tracert**.
+
+Try it: flip the cards until you know every port both ways (port → protocol and protocol → port).
+
+{{tool:ports}}
+
+## 4. Older and other protocols asked
+
+- **SLIP** (Serial Line Internet Protocol): an early way to send IP packets over a **serial line** (dial-up modem). No error checking, no login.
+- **PPP** (Point-to-Point Protocol): **replaced SLIP**; adds **error checking and authentication** (PAP, CHAP). PPPoE is used on broadband.
+- **RPC** (Remote Procedure Call): a program **calls a procedure that actually runs on another computer**, as if it were local.
+- **BOOTP**: the older protocol that DHCP grew out of.
+- **Routing protocols**: **RIP** (counts hops, maximum 15), **OSPF** (link-state, inside one organisation), **BGP** (between ISPs; the routing protocol of the internet).
+- **HTTP status codes:** **200** OK, **301** moved permanently, **404 not found**, **500** server error.
+- **HTTP methods:** **GET** asks for a page (data in the URL); **POST** sends form data in the request body.
+
+## 5. Exam insights
+**Learn ports in families, not as a list:**
+
+| Family | Ports | Hook |
+| --- | --- | --- |
+| File transfer | **20/21 FTP**, **22 SFTP (via SSH)**, **69 TFTP (UDP)** | "21 = FTP's control desk, 20 = its data truck" |
+| Remote login | **22 SSH** (secure), **23 Telnet** (plain text), **3389 RDP** | SSH is one less than Telnet and much safer |
+| Email | **25 SMTP** send, **110 POP3**, **143 IMAP**; secure: **465/587**, **995**, **993** | "Send at 25, pop at 110, map at 143" |
+| Web | **80 HTTP**, **443 HTTPS**, 8080 alternate HTTP | |
+| Names and addresses | **53 DNS**, **67/68 DHCP** (UDP), **123 NTP** | |
+| Management | **161/162 SNMP** (UDP), **389 LDAP**, **445 SMB** | |
+
+- **Well-known ports: 0–1023**; registered: 1024–49151; dynamic (temporary client ports): 49152–65535.
+- A **socket** = IP address + port, for example `142.250.1.1:443`.
+- Protocols that need speed use **UDP**: DNS queries, DHCP, TFTP, SNMP, NTP, VoIP and video.
+
+> **Trap:** **DNS uses both**: UDP 53 for normal lookups, TCP 53 for zone transfers and large replies. If an option says "DNS uses only TCP", it is wrong.
+
+> **Remember:** Secure versions usually get a **new port**: HTTP 80 → HTTPS 443, POP3 110 → POP3S 995, IMAP 143 → IMAPS 993.
+
+## 6. Asked in past papers
+
+- Protocol made for uploading and downloading files → **FTP**.
+- Transport protocol faster than TCP that does not confirm delivery → **UDP**.
+- Early protocol for IP over a **serial line** → **SLIP**; its replacement with error checking and login → **PPP**.
+- A program calling a procedure that runs on another computer → **RPC**.
+
+## 7. Easily confused
+
+- **SMTP vs POP3 vs IMAP**: SMTP **sends**; POP3 **downloads** (usually removes from server); IMAP **keeps on server** and syncs.
+- **SSH vs Telnet**: both remote login; **SSH (22) is encrypted**, Telnet (23) is not.
+- **HTTP vs HTTPS**: 80 vs **443**; the S means TLS encryption.
+- **ARP vs DNS**: ARP: IP → **MAC**; DNS: **name → IP**.
+- **FTP 20 vs 21**: **21 = control (commands)**, 20 = data.
+- **DHCP vs DNS**: DHCP **gives** addresses; DNS **looks up** names.
+
+## 8. Memory aids
+
+- Ports in order: **20-21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS**. Say it as "**F**ile **S**ecure **T**elnet **S**end, **D**omain, **W**eb, **P**ost, **I**nbox, **S**ecure-web".
+- **UDP = "U Don't get Proof"** of delivery.
+- **POP** = post office: you **take the letter home**. **IMAP** = letter **stays in the office**, you read it there from any place.
+- TCP handshake: "**SYN**, **SYN-ACK**, **ACK**" = "Hello? Hello, I hear you. Good, let's talk."
+
+## 9. One-minute revision
+
+- TCP: connection-oriented, reliable, segments, handshake. UDP: connectionless, fast, datagrams; DNS, DHCP, streaming.
+- FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389.
+- ARP: IP → MAC. ICMP: ping. DHCP: automatic IP. DNS: name → IP.
+- SLIP → PPP (adds error check and login). RPC = run a procedure on another computer.
+- Well-known ports: 0–1023. IP + port = socket.
+
+## 10. Practice questions
+
+**Q1 (Easy).** Which port does HTTPS use by default?
+- A) 80  B) 21  C) 443  D) 25
+- **Answer: C.**
+
+**Q2 (Easy).** Which protocol gives IP addresses to computers automatically?
+- A) DNS  B) DHCP  C) FTP  D) ARP
+- **Answer: B.**
+
+**Q3 (Easy).** Which protocol sends email from a client to a mail server?
+- A) POP3  B) IMAP  C) SMTP  D) HTTP
+- **Answer: C.**
+
+**Q4 (Medium).** Which statement about UDP is true?
+- A) It sets up a connection first  B) It resends lost data  C) It does not confirm delivery  D) It is used for email
+- **Answer: C.**
+
+**Q5 (Medium).** What is the correct order of the TCP three-way handshake?
+- A) ACK, SYN, SYN-ACK  B) SYN, SYN-ACK, ACK  C) SYN, ACK, FIN  D) FIN, ACK, SYN
+- **Answer: B.**
+
+**Q6 (Medium).** Which protocol finds the MAC address that belongs to an IP address on a LAN?
+- A) RARP  B) DNS  C) ARP  D) ICMP
+- **Answer: C.**
+
+**Q7 (Medium).** Telnet and SSH both give remote login. Why is SSH preferred?
+- A) It is faster  B) It encrypts the session  C) It needs no password  D) It uses UDP
+- **Answer: B.**
+
+**Q8 (Hard).** Which port does FTP use for its control connection?
+- A) 20  B) 21  C) 22  D) 69
+- **Answer: B.** Port 20 carries the data.
+
+**Q9 (Medium).** Which port does Remote Desktop Protocol (RDP) use?
+- A) 22  B) 443  C) 3389  D) 8080
+- **Answer: C.**
+
+**Q10 (Hard).** Which pair of protocols both run over UDP?
+- A) HTTP and FTP  B) DHCP and TFTP  C) SMTP and SSH  D) Telnet and IMAP
+- **Answer: B.** DHCP (67/68) and TFTP (69) use UDP; the others use TCP.
+
+## Sources
+
+- IANA service name and port number registry: https://www.iana.org/assignments/service-names-port-numbers
+- RFC 793 / RFC 9293 (TCP), RFC 768 (UDP), RFC 1661 (PPP), RFC 1055 (SLIP).
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'transmission-media', 'Transmission media and cables: exam notes', $n$> **Exam focus:** About **1 to 2 of the 100 questions** (estimate from the 2024 papers) come from transmission media. Most asked: **guided vs unguided media**, **twisted pair categories** (Cat 5e, Cat 6), **coaxial cable types** (RG-58, RG-59), **optical fibre** (single-mode vs multimode, connectors LC/SC/ST), **connectors** (RJ-45, RJ-11, BNC) and **straight-through vs crossover** cables.
+
+## 1. Understand the topic
+
+A **transmission medium** is the path a signal travels on between two devices.
+
+- **Guided (wired) media**: the signal follows a physical path: **twisted pair, coaxial cable, optical fibre**.
+- **Unguided (wireless) media**: the signal travels through air or space: **radio waves, microwaves, infrared**.
+
+Copper cables carry **electrical signals**; fibre carries **light**; wireless carries **electromagnetic waves**.
+
+## 2. Twisted pair cable
+
+Pairs of insulated copper wires are **twisted together to reduce crosstalk and electromagnetic interference (EMI)**. A LAN cable has **4 pairs (8 wires)** and uses an **RJ-45** connector; a telephone line uses **RJ-11**.
+
+- **UTP** (Unshielded Twisted Pair): no shield; cheap; **most common LAN cable**.
+- **STP** (Shielded Twisted Pair): has a foil or braid shield; better against interference; costlier.
+
+| Category | Top speed (common use) | Notes |
+| --- | --- | --- |
+| Cat 3 | 10 Mbps | Old 10BASE-T Ethernet, telephones |
+| Cat 5 | 100 Mbps | Fast Ethernet |
+| **Cat 5e** | **1 Gbps** | "enhanced"; most common in labs |
+| **Cat 6** | 1 Gbps (10 Gbps up to about 55 m) | 250 MHz |
+| Cat 6a | 10 Gbps up to 100 m | 500 MHz |
+| Cat 7 / Cat 8 | 10 Gbps / 25–40 Gbps | shielded, data centres |
+
+**The 100 m rule:** one twisted-pair Ethernet run (switch to PC) should be at most **100 metres**. For longer runs use a **switch or repeater in between, or optical fibre**.
+
+## 3. Coaxial cable
+
+A **centre copper conductor**, then **insulation (dielectric)**, then a **braided metal shield**, then an **outer jacket**. The shield blocks interference.
+
+| Cable | Impedance | Use |
+| --- | --- | --- |
+| **RG-58** | **50 ohm** | **Thin Ethernet (10BASE2)**, up to 185 m |
+| RG-8 | 50 ohm | **Thick Ethernet (10BASE5)**, up to 500 m |
+| **RG-59** | **75 ohm** | **Cable TV**, CCTV |
+| RG-6 | 75 ohm | Cable TV, satellite dish, cable broadband |
+
+Connector: **BNC** (Bayonet Neill–Concelman); a **T-connector** joined PCs on thin Ethernet, and a **terminator** closed each end.
+
+## 4. Optical fibre
+
+Data travels as **pulses of light** through a glass or plastic **core**, kept inside by **total internal reflection** at the **cladding**.
+
+**Advantages:** highest bandwidth, longest distance, **immune to electrical interference**, hard to tap, light and thin. **Disadvantages:** costly, fragile, needs special tools to join (splicing).
+
+| | Single-mode (SMF) | Multimode (MMF) |
+| --- | --- | --- |
+| Core | Very thin (about **9 µm**) | Thicker (**50 or 62.5 µm**) |
+| Light source | **Laser** | **LED** or low-cost laser |
+| Distance | **Long (many km)** | Short (up to about 2 km, often 300–550 m at high speed) |
+| Use | ISP links, between cities, FTTH | Inside buildings, data centres |
+
+**Fibre connectors:** **LC** (Lucent / little connector, small, push-pull), **SC** (square, push-pull), **ST** (round, bayonet twist). A **media converter** joins copper RJ-45 to fibre.
+
+## 5. Ethernet naming
+
+Read **10BASE-T** as **10** Mbps, **BASE**band, **T**wisted pair.
+
+| Name | Speed | Medium | Max length |
+| --- | --- | --- | --- |
+| 10BASE5 | 10 Mbps | Thick coax | 500 m |
+| 10BASE2 | 10 Mbps | Thin coax (RG-58) | 185 m (about 200) |
+| 10BASE-T | 10 Mbps | Cat 3 UTP | 100 m |
+| **100BASE-TX** | **100 Mbps (Fast Ethernet)** | Cat 5 UTP | 100 m |
+| **1000BASE-T** | **1 Gbps (Gigabit)** | Cat 5e/6 UTP | 100 m |
+| 1000BASE-SX / LX | 1 Gbps | Multimode / single-mode fibre | 550 m / 5 km |
+| 10GBASE-SR / **LR** | 10 Gbps | Multimode / **single-mode fibre** | 300 m / **10 km** |
+
+## 6. Making LAN cables (T568A and T568B)
+
+| Pin | T568B colour | T568A colour |
+| --- | --- | --- |
+| 1 | White–orange | White–green |
+| 2 | Orange | Green |
+| 3 | White–green | White–orange |
+| 4 | Blue | Blue |
+| 5 | White–blue | White–blue |
+| 6 | Green | Orange |
+| 7 | White–brown | White–brown |
+| 8 | Brown | Brown |
+
+- **Straight-through cable**: **same standard on both ends** (B–B). Joins **unlike devices**: PC to switch, router to switch.
+- **Crossover cable**: **T568A on one end, T568B on the other**. Joins **like devices**: PC to PC, switch to switch. (Pins 1↔3 and 2↔6 cross.)
+- **Rollover (console) cable**: pins reversed 1↔8; joins a PC to the **console port** of a router or switch.
+- In 10/100 Mbps Ethernet, **pins 1, 2, 3 and 6** carry data; Gigabit uses all 8.
+- Tools: **crimping tool** (fixes RJ-45 plugs), **punch-down tool** (fixes wires into a patch panel or keystone jack), **cable tester**.
+- Modern switch ports have **Auto-MDIX**, so either cable type usually works.
+
+## 7. Unguided (wireless) media
+
+| Medium | Range and use |
+| --- | --- |
+| **Radio waves** | All directions; pass through walls; Wi-Fi, FM radio, mobile phones |
+| **Microwaves** | **Line of sight**; dish antennas on towers; satellite links |
+| **Infrared** | Very short range, **cannot pass through walls**; TV remote |
+
+## 8. Signal problems
+
+- **Attenuation**: the signal **gets weaker with distance**; fixed with a **repeater**.
+- **Crosstalk**: a signal leaking from one wire pair into another; reduced by **twisting**.
+- **EMI / noise**: interference from motors, power lines; reduced by **shielding** or fibre.
+
+## 9. Exam insights
+**Pick the cable by the situation:**
+
+| Situation | Best choice | Why |
+| --- | --- | --- |
+| Office LAN, under 100 m | **UTP Cat 6** | Cheap, easy, 1 Gbps (10 Gbps up to 55 m) |
+| Near motors, lifts, heavy machines | **STP** or **fibre** | Shielding or no EMI at all |
+| Between buildings, kilometres | **Single-mode fibre** | Low loss, very long reach |
+| Inside a data centre, short runs | **Multimode fibre** or Cat 6a | Cheaper optics, high speed |
+| Cable TV, CCTV | **Coaxial (RG-6 / RG-59)** | 75 Ω, carries video well |
+| No cable possible, across a valley | **Microwave** (line of sight) | Wireless link between towers |
+
+**Why each speed has a limit:** signals get weaker (**attenuation**), pick up noise (**EMI**) and leak into nearby pairs (**crosstalk**). Twisting the pairs, shielding and using light instead of electricity all fight these.
+
+**Straight-through or crossover?** Different kinds of device (PC ↔ switch, switch ↔ router) → **straight-through** (both ends T568B). Same kind (PC ↔ PC, switch ↔ switch) → **crossover** (T568A at one end, T568B at the other). Modern ports with **Auto-MDIX** work with either.
+
+> **Trap:** Fibre is immune to **electromagnetic interference**, but it is **not** immune to bending: a sharp bend loses light.
+
+## 10. Asked in past papers
+
+- Impedance of RG-59 → **75 ohm**; coax used in thin Ethernet (10BASE2) → **RG-58**.
+- Ethernet standard carrying 10 Gbps over single-mode fibre up to 10 km → **10GBASE-LR**.
+- Which is a fibre-optic connector → **LC**.
+
+## 11. Easily confused
+
+- **RJ-45 vs RJ-11**: RJ-45 = 8 pins, LAN; RJ-11 = 6 positions (usually 2 or 4 contacts: 6P2C / 6P4C), telephone.
+- **RG-58 vs RG-59**: 58 = **50 ohm**, Ethernet; 59 = **75 ohm**, TV.
+- **Single-mode vs multimode**: single = thin core, laser, **long**; multi = thick core, LED, short.
+- **Straight vs crossover**: unlike devices → straight; like devices → crossover.
+- **Attenuation vs crosstalk**: weakening vs leaking.
+
+## 12. Memory aids
+
+- "**Single** person goes **far** alone": single-mode = long distance.
+- "**59** is for **TV**" (RG-59, 75 ohm). "**58** is for **Ethernet**" (50 ohm).
+- **T568B** starts with **orange**: "**B**right **o**range first".
+- **10BASE-T**: speed, BASE, medium (T = twisted, F = fibre, 2 ≈ 200 m, 5 = 500 m).
+
+## 13. One-minute revision
+
+- Guided: twisted pair, coax, fibre. Unguided: radio, microwave, infrared.
+- UTP is the usual LAN cable; RJ-45; 100 m limit; Cat 5e/6 for gigabit.
+- Coax: centre conductor, insulation, braided shield, jacket; BNC connector.
+- Fibre: light, total internal reflection; SMF = laser, km; MMF = LED, short; LC/SC/ST.
+- Straight = unlike devices; crossover = like devices; rollover = console.
+
+## 14. Practice questions
+
+**Q1 (Easy).** Which connector is used on a twisted pair LAN cable?
+- A) RJ-11  B) RJ-45  C) BNC  D) LC
+- **Answer: B.**
+
+**Q2 (Easy).** Optical fibre carries data as:
+- A) Electric current  B) Radio waves  C) Pulses of light  D) Sound waves
+- **Answer: C.**
+
+**Q3 (Easy).** Why are the wires in a twisted pair cable twisted?
+- A) To make the cable stronger  B) To reduce crosstalk and interference  C) To carry light  D) To save copper
+- **Answer: B.**
+
+**Q4 (Medium).** What is the maximum recommended length of one UTP Ethernet run?
+- A) 50 m  B) 100 m  C) 185 m  D) 500 m
+- **Answer: B.**
+
+**Q5 (Medium).** Which cable joins two computers directly, without a switch, when the ports lack Auto-MDIX?
+- A) Straight-through  B) Crossover  C) Rollover  D) Coaxial
+- **Answer: B.** Like devices need a crossover cable.
+
+**Q6 (Medium).** Which fibre type uses a laser and carries signals over many kilometres?
+- A) Multimode  B) Single-mode  C) Plastic fibre  D) Coaxial fibre
+- **Answer: B.**
+
+**Q7 (Medium).** In 100BASE-TX, what does "T" stand for?
+- A) Thick coax  B) Twisted pair  C) Token  D) Terminator
+- **Answer: B.**
+
+**Q8 (Hard).** Microwave links between towers need:
+- A) A coaxial backbone  B) A clear line of sight  C) A crossover cable  D) Infrared repeaters
+- **Answer: B.**
+
+**Q9 (Medium).** Which cable would you choose next to heavy electric motors in a workshop?
+- A) Plain UTP  B) Optical fibre  C) Telephone cable  D) Any cable
+- **Answer: B.** Fibre carries light, so motors cannot interfere with it (STP is the copper choice).
+
+**Q10 (Hard).** Two PCs are joined directly without a switch, and the ports have no Auto-MDIX. Which cable is needed?
+- A) Straight-through  B) Crossover  C) Rollover (console)  D) Coaxial
+- **Answer: B.** Same kind of device at both ends.
+
+## Sources
+
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
+- IEEE 802.3 Ethernet working group: https://www.ieee802.org/3/
+- ANSI/TIA-568 cabling standard (T568A and T568B wiring).
+- Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
+    ('networking', 'wireless-mobile', 'Wireless and mobile networks: exam notes', $n$> **Exam focus:** Usually **0 to 1 of the 100 questions** (estimate from the 2024 papers) come from wireless and mobile networks, but the facts are short and easy marks. Most asked: **Wi-Fi is IEEE 802.11**, **SSID**, **Wi-Fi security (WEP, WPA, WPA2, WPA3)**, **2.4 GHz vs 5 GHz**, **Bluetooth** (piconet, 802.15), **hotspot and tethering**, and **mobile generations (1G to 5G)**.
+
+## 1. Understand the topic
+
+A **wireless network** sends data by **radio waves** instead of cables.
+
+- **WLAN** (Wireless LAN), called **Wi-Fi**, follows the **IEEE 802.11** family.
+- An **access point (AP)** or **Wi-Fi router** joins wireless devices to the wired LAN.
+- The **SSID** (Service Set Identifier) is the **name of the wireless network** you see in the list.
+
+**Modes:** **Infrastructure mode** = devices talk through an access point (normal). **Ad hoc mode** = devices talk **directly to each other without an access point**.
+
+## 2. Wi-Fi standards
+
+| Standard | Wi-Fi name | Band | Top speed (theory) | Year |
+| --- | --- | --- | --- | --- |
+| 802.11b | (Wi-Fi 1) | 2.4 GHz | 11 Mbps | 1999 |
+| 802.11a | (Wi-Fi 2) | 5 GHz | 54 Mbps | 1999 |
+| 802.11g | (Wi-Fi 3) | 2.4 GHz | 54 Mbps | 2003 |
+| **802.11n** | **Wi-Fi 4** | 2.4 and 5 GHz | 600 Mbps; brought **MIMO** | 2009 |
+| **802.11ac** | **Wi-Fi 5** | 5 GHz | about 3.5–6.9 Gbps | 2013 |
+| **802.11ax** | **Wi-Fi 6 / 6E** | 2.4 and 5 GHz (**6E adds 6 GHz**) | about 9.6 Gbps | 2019–2021 |
+| 802.11be | Wi-Fi 7 | 2.4, 5 and 6 GHz | about 46 Gbps | 2024 |
+
+**MIMO** (Multiple Input, Multiple Output) = **several antennas send and receive at the same time** for more speed.
+
+**2.4 GHz vs 5 GHz:** 2.4 GHz has **longer range and passes walls better** but is slower and crowded (only **channels 1, 6 and 11 do not overlap**). 5 GHz is **faster with shorter range**.
+
+**Access method:** Wi-Fi uses **CSMA/CA** (collision avoidance); wired Ethernet used CSMA/CD.
+
+## 3. Wi-Fi security
+
+| Method | Full form | Status |
+| --- | --- | --- |
+| Open | No password | Unsafe |
+| **WEP** | Wired Equivalent Privacy | **Broken; can be cracked in minutes; never use** |
+| WPA | Wi-Fi Protected Access (TKIP) | Old, weak |
+| **WPA2** | WPA2 with **AES** encryption | Still common and acceptable |
+| **WPA3** | Latest (2018), SAE handshake | **Strongest** |
+
+Other router settings:
+
+- **WPS** (Wi-Fi Protected Setup): join a device by **pressing a button** or typing a PIN; convenient but risky, so often turned off.
+- **MAC filtering**: allows **only listed MAC addresses** to join.
+- **Hiding the SSID** (turning off SSID broadcast): the name **does not show in the list**; users must type it. It is weak protection.
+- **Guest network**: separate Wi-Fi for visitors.
+
+**Better coverage:** place the access point **high and central**, away from metal and microwaves. A **range extender (repeater)** receives the signal and re-sends it to reach far rooms. A **mesh Wi-Fi** system uses several units working as one network.
+
+## 4. Bluetooth and other short-range wireless
+
+| Technology | Standard and range | Use |
+| --- | --- | --- |
+| **Bluetooth** | **IEEE 802.15.1**, **2.4 GHz**, about 10 m (class 2) | Earphones, mouse, file sharing; forms a **PAN** |
+| **Infrared (IrDA)** | Line of sight, under 1 m | TV remote, old phones |
+| **NFC** | Near Field Communication, about 4 cm | Tap-to-pay, phone pairing |
+| **Zigbee** | IEEE 802.15.4, low power | Smart home sensors |
+| **Li-Fi** | Uses **visible light from LED lamps** | Fast, cannot pass walls |
+| **RFID** | Radio tags | Library books, FASTag toll |
+
+A **piconet** is a Bluetooth network of **one master and up to 7 active slaves**. Several piconets joined form a **scatternet**. Bluetooth was named after the Danish king **Harald Bluetooth**.
+
+## 5. Hotspot and tethering
+
+- **Hotspot**: a place or device that gives internet over Wi-Fi.
+- **Mobile hotspot / tethering**: a phone **shares its mobile data** with a laptop over **Wi-Fi**, **USB** or **Bluetooth**.
+
+## 6. Mobile network generations
+
+| Generation | Key technology | Main feature |
+| --- | --- | --- |
+| **1G** (1980s) | AMPS | **Analog voice** only |
+| **2G** (1991) | **GSM**, CDMA | **Digital voice, SMS**; GPRS and EDGE gave slow data |
+| **3G** (2001) | UMTS, HSPA | **Mobile internet**, video calls |
+| **4G** (2009) | **LTE** (Long Term Evolution), WiMAX | **All-IP high-speed data**, HD video, VoLTE |
+| **5G** (2019; India from Oct 2022) | NR (New Radio) | **Very high speed, very low latency**, IoT, smart cities |
+
+- **GSM** = **Global System for Mobile communications**; uses a **SIM** (Subscriber Identity Module).
+- **CDMA** = Code Division Multiple Access.
+- **VoLTE** = Voice over LTE (calls over the 4G data network).
+- **IMEI** = the 15-digit number that identifies the phone handset.
+
+## 7. Exam insights
+**Wi-Fi generations to remember:**
+
+| Name | Standard | Band | Year |
+| --- | --- | --- | --- |
+| Wi-Fi 4 | 802.11n | 2.4 and 5 GHz | 2009 |
+| Wi-Fi 5 | **802.11ac** | 5 GHz | 2013 |
+| Wi-Fi 6 / 6E | **802.11ax** | 2.4, 5 (6E adds 6 GHz) | 2019 / 2020 |
+| Wi-Fi 7 | 802.11be | 2.4, 5 and 6 GHz | 2024 |
+
+**2.4 GHz vs 5 GHz:** 2.4 GHz goes **further and through walls** but is slower and crowded (only 3 non-overlapping channels: **1, 6 and 11**); 5 GHz is **faster** with more channels but shorter range.
+
+**Security, best to worst:** **WPA3** (SAE) > **WPA2** (AES) > WPA (TKIP) > **WEP** (broken). An **open network** has no encryption at all.
+
+**Mobile generations, one line each:** 1G analog voice; **2G GSM** digital voice and SMS; 3G mobile internet; **4G LTE** all-IP, VoLTE calls; **5G** very high speed and low latency (launched in India in **October 2022**).
+
+> **Trap:** Bluetooth is a **PAN** technology (about 10 m), on **2.4 GHz** like most Wi-Fi; it is not a kind of Wi-Fi.
+
+## 8. Asked in past papers
+
+- IEEE standard family for wireless LAN (Wi-Fi) → **802.11**.
+
+## 9. Easily confused
+
+- **802.11 vs 802.3 vs 802.15**: Wi-Fi vs **Ethernet** vs **Bluetooth/PAN**.
+- **SSID vs password**: SSID is only the **network name**.
+- **WEP vs WPA3**: WEP is the **weakest**, WPA3 the **strongest**.
+- **Hotspot vs access point**: an access point extends a LAN; a phone hotspot shares mobile data.
+- **Ad hoc vs infrastructure**: no AP vs through an AP.
+
+## 10. Memory aids
+
+- "**11 is in the air**" (802.11 = wireless); "**3 is on the wire**" (802.3 = Ethernet).
+- Security, worst to best: **W-E-P is "Weak, Easy, Pickable"**, then WPA, WPA2, **WPA3**.
+- Bluetooth piconet: **1 + 7 = 8** devices.
+- "Wi-Fi **6E** = **6** GHz Extended".
+
+## 11. One-minute revision
+
+- Wi-Fi = IEEE 802.11; SSID = network name; AP joins wireless to wired.
+- Wi-Fi 4 = 802.11n, Wi-Fi 5 = 802.11ac, Wi-Fi 6 = 802.11ax; 6E adds 6 GHz.
+- 2.4 GHz: longer range, channels 1/6/11; 5 GHz: faster, shorter range.
+- WEP broken; WPA2-AES fine; WPA3 strongest. WPS = push button.
+- Bluetooth 802.15.1, 2.4 GHz, piconet 1 + 7. 4G = LTE; GSM uses SIM.
+
+## 12. Practice questions
+
+**Q1 (Easy).** What is an SSID?
+- A) The Wi-Fi password  B) The name of a wireless network  C) The router's IP address  D) A type of antenna
+- **Answer: B.**
+
+**Q2 (Easy).** Which IEEE standard family covers Wi-Fi?
+- A) 802.3  B) 802.5  C) 802.11  D) 802.15
+- **Answer: C.**
+
+**Q3 (Easy).** Which Wi-Fi security option is the strongest?
+- A) WEP  B) WPA  C) WPA2  D) WPA3
+- **Answer: D.**
+
+**Q4 (Medium).** Compared with 2.4 GHz, the 5 GHz Wi-Fi band generally gives:
+- A) Longer range and lower speed  B) Higher speed and shorter range  C) The same speed and range  D) No support for laptops
+- **Answer: B.**
+
+**Q5 (Medium).** A Bluetooth piconet has one master and how many active slaves at most?
+- A) 3  B) 5  C) 7  D) 15
+- **Answer: C.**
+
+**Q6 (Medium).** A phone shares its mobile data with a laptop over USB. This is called:
+- A) Roaming  B) Tethering  C) Bridging  D) Pairing
+- **Answer: B.**
+
+**Q7 (Medium).** Which mobile generation brought all-IP high-speed data through LTE?
+- A) 2G  B) 3G  C) 4G  D) 1G
+- **Answer: C.**
+
+**Q8 (Hard).** Which access method do Wi-Fi networks use?
+- A) CSMA/CD  B) CSMA/CA  C) Token passing  D) Polling
+- **Answer: B.** A radio cannot detect collisions while sending, so it avoids them.
+
+**Q9 (Medium).** Which Wi-Fi band reaches furthest through walls?
+- A) 2.4 GHz  B) 5 GHz  C) 6 GHz  D) 60 GHz
+- **Answer: A.** Lower frequencies travel further and pass obstacles better.
+
+**Q10 (Hard).** Which Wi-Fi security uses SAE to protect the password exchange?
+- A) WEP  B) WPA (TKIP)  C) WPA2  D) WPA3
+- **Answer: D.**
+
+## Sources
+
+- IEEE 802.11 working group: https://www.ieee802.org/11/
+- Wi-Fi Alliance, Wi-Fi generations and WPA3: https://www.wi-fi.org
+- Bluetooth SIG, technology overview: https://www.bluetooth.com
+- DGT COPA CTS 3.0 (networking scope): https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf
 - Facts asked in the MPESB COPA papers of 2022 and 2024.$n$),
     ('os-hardware', 'dos', 'DOS commands: exam notes', $n$> **Exam focus:** DOS gives **under 1 of the 100 questions**, but the same commands appear in Windows Command Prompt questions. The papers asked **DOS = Disk Operating System**, **.BAT = batch file** and **MORE shows a long file one screen at a time**. Learn **internal vs external commands**, **wildcards** and **the start-up files**.
 
