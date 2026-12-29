@@ -15,7 +15,7 @@
 .vz-filters, .vz-compare-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
 
 
-.vz-imp { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; }
+.vz-imp { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; }
 .vz-imp.high { background: #fee2e2; color: #991b1b; }
 .vz-imp.medium { background: #fef3c7; color: #92400e; }
 .vz-imp.low { background: #e2e8f0; color: #334155; }

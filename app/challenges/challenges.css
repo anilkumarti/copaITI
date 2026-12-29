@@ -71,7 +71,7 @@
 .ch-opts li.right { border-color: #16a34a; background: #f0fdf4; }
 .ch-opts li.wrong { border-color: #fca5a5; background: #fef2f2; }
 .ch-who { display: flex; gap: 4px; }
-.ch-who em { font-style: normal; font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #fff; border: 1px solid var(--border); }
+.ch-who em { font-style: normal; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #fff; border: 1px solid var(--border); }
 .ch-why { background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
 
 .ch-legend { display: flex; gap: 16px; font-size: 0.85rem; margin-bottom: 8px; }
@@ -81,8 +81,8 @@
 .ch-topics { overflow-x: auto; }
 .ch-topics th[scope='row'] { display: grid; font-weight: 600; }
 .ch-topics td { white-space: nowrap; }
-.ch-topics tr.ahead th[scope='row'] span::after { content: ' ▲'; color: #2563eb; font-size: 0.7rem; }
-.ch-topics tr.behind th[scope='row'] span::after { content: ' ▼'; color: #d97706; font-size: 0.7rem; }
+.ch-topics tr.ahead th[scope='row'] span::after { content: ' ▲'; color: #2563eb; font-size: 0.75rem; }
+.ch-topics tr.behind th[scope='row'] span::after { content: ' ▼'; color: #d97706; font-size: 0.75rem; }
 .ch-barcol { width: 34%; min-width: 120px; }
 .ch-bar { height: 7px; border-radius: 4px; background: #f1f5f9; margin: 3px 0; overflow: hidden; }
 .ch-bar i { display: block; height: 100%; border-radius: 4px; }

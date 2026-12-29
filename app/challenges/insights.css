@@ -24,7 +24,7 @@
   background: conic-gradient(#4f46e5 calc(var(--p) * 1%), rgba(79, 70, 229, 0.13) 0); }
 .chp-ring > span { width: 84px; height: 84px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: grid; place-content: center; text-align: center; }
 .chp-ring b { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
-.chp-ring small { font-size: 0.72rem; color: #5b6b94; font-weight: 600; }
+.chp-ring small { font-size: 0.75rem; color: #5b6b94; font-weight: 600; }
 .chp-record { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .chp-record li { padding: 6px 11px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.95); }
 .chp-record b { font-weight: 800; font-size: 1rem; }
@@ -45,7 +45,7 @@
 .chp-tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #5d6879; text-decoration: none; }
 .chp-tabs a:hover { color: #0f172a; text-decoration: none; }
 .chp-tabs a.on { background: #fff; color: var(--brand-600, #1d4ed8); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
-.chp-tabs em { font-style: normal; font-size: 0.72rem; font-weight: 800; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: #e0e7ff; color: #3730a3; text-align: center; }
+.chp-tabs em { font-style: normal; font-size: 0.75rem; font-weight: 800; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: #e0e7ff; color: #3730a3; text-align: center; }
 .chp .ch-item { border-radius: 14px; box-shadow: none; border: 1px solid var(--border); transition: border-color 0.15s, box-shadow 0.15s; }
 .chp .ch-item:hover { border-color: #c7d2fe; box-shadow: 0 6px 16px rgba(55, 48, 163, 0.08); }
 .chp .ch-item a { justify-content: flex-start; }
@@ -136,7 +136,7 @@ i.me { background: #2563eb; } i.them { background: #d97706; }
 .chp-opps .btn { width: 100%; }
 
 /* New challenge: the topic picker. */
-.ch-new-tag { font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #4f46e5; color: #fff; vertical-align: 2px; margin-left: 4px; }
+.ch-new-tag { font-size: 0.75rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #4f46e5; color: #fff; vertical-align: 2px; margin-left: 4px; }
 .ch-tp { display: grid; gap: 10px; }
 .ch-tp-sizes { display: flex; gap: 6px; margin-top: 6px; }
 .ch-tp-sizes button { flex: 1; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: #334155; }

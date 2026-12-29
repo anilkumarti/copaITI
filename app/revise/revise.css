@@ -20,10 +20,10 @@
 .rv-ring.done .rv-ring-fill { stroke: #4ade80; }
 .rv-ring-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; }
 .rv-ring-text b { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.rv-ring-text small { font-size: 0.72rem; color: #c4c9f2; margin-top: 3px; }
+.rv-ring-text small { font-size: 0.75rem; color: #c4c9f2; margin-top: 3px; }
 .rv-ring.done .rv-ring-text { color: #4ade80; }
 .rv-today-main { display: grid; gap: 6px; min-width: 0; }
-.rv-eyebrow { font-size: 0.72rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; }
+.rv-eyebrow { font-size: 0.75rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; }
 .rv-hero h2 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; color: #fff; }
 .rv-today-main > p { margin: 0; color: #d4d8f7; max-width: 56ch; line-height: 1.5; }
 .rv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -44,12 +44,12 @@
 .rv-w7-head span { font-size: 0.76rem; color: #aab0e0; }
 .rv-w7-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 140px; }
 .rv-w7-bars li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; min-width: 0; }
-.rv-w7-n { font-size: 0.74rem; font-weight: 750; color: #dfe2fb; font-variant-numeric: tabular-nums; }
+.rv-w7-n { font-size: 0.75rem; font-weight: 750; color: #dfe2fb; font-variant-numeric: tabular-nums; }
 .rv-w7-bar { position: relative; width: 100%; max-width: 30px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
 .rv-w7-bar i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; background: #818cf8; }
 .rv-w7-bars li.now .rv-w7-bar i { background: linear-gradient(180deg, #fbbf24, #f97316); }
 .rv-w7-bars li.now .rv-w7-n { color: #fde68a; }
-.rv-w7-d { font-size: 0.72rem; color: #aab0e0; }
+.rv-w7-d { font-size: 0.75rem; color: #aab0e0; }
 .rv-w7-bars li.now .rv-w7-d { color: #fff; font-weight: 700; }
 .rv-w7-note { margin: 0; font-size: 0.8rem; color: #c4c9f2; line-height: 1.45; }
 
@@ -64,7 +64,7 @@
 .rv-steps li.top .rv-step-bar i { background: linear-gradient(180deg, #4ade80, #16a34a); }
 .rv-steps li.top .rv-step-n { color: #15803d; }
 .rv-steps b { font-size: 0.82rem; }
-.rv-steps small { font-size: 0.7rem; color: var(--muted); line-height: 1.2; }
+.rv-steps small { font-size: 0.75rem; color: var(--muted); line-height: 1.2; }
 .rv-note { margin: 12px 0 0; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
 
 .rv-pulse { display: grid; gap: 10px; align-content: start; }
@@ -82,7 +82,7 @@
 .rv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 .rv-facts > div { display: grid; padding: 9px 10px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
 .rv-facts b { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.rv-facts span { font-size: 0.72rem; color: var(--muted); line-height: 1.25; }
+.rv-facts span { font-size: 0.75rem; color: var(--muted); line-height: 1.25; }
 
 /* Mistakes by topic. */
 .rv-mk { padding: 20px; }
@@ -136,7 +136,7 @@
   .rv-ladder, .rv-pulse, .rv-mk { padding: 16px; }
   .rv-steps { height: 170px; gap: 4px; }
   .rv-steps small { display: none; }
-  .rv-steps b { font-size: 0.72rem; }
+  .rv-steps b { font-size: 0.75rem; }
   .rv-groups { grid-template-columns: 1fr; }
   .rv-mk-list li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; }
   .rv-mk-meter { grid-column: 2 / 3; grid-row: 2; grid-template-columns: auto minmax(0, 1fr); }

@@ -19,7 +19,7 @@
 .fcast-mark { position: absolute; top: -4px; width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: var(--brand); box-shadow: 0 0 0 2px #fff; }
 .fcast-target { position: absolute; top: -7px; width: 2px; height: 24px; margin-left: -1px; background: #0f172a; }
 .fcast-target::before { content: ''; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #0f172a; box-shadow: 0 0 0 2px #fff; }
-.fcast-ticks { position: relative; height: 18px; margin-top: 6px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fcast-ticks { position: relative; height: 18px; margin-top: 6px; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fcast-ticks span { position: absolute; transform: translateX(-50%); }
 .fcast-ticks span:first-child { transform: none; }
 .fcast-ticks span:last-child { transform: translateX(-100%); }

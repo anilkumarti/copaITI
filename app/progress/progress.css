@@ -31,7 +31,7 @@
 .pr-ring-fg { fill: none; stroke: hsl(var(--h) 85% 66%); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 0.8s ease; }
 .pr-ring-c { position: absolute; top: 12px; height: 92px; display: grid; place-items: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
 .pr-ring-l { font-weight: 700; font-size: 0.88rem; color: #fff; }
-.pr-ring-s { font-size: 0.74rem; color: #aab8e6; }
+.pr-ring-s { font-size: 0.75rem; color: #aab8e6; }
 .pr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pr-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; background: rgba(255, 255, 255, 0.1); color: #fff; }
 .pr-chip small { font-weight: 500; color: #aab8e6; }
@@ -39,7 +39,7 @@
 .pr-chip.ok { color: #8ff0c8; }
 .pr-chip.warn { color: #ffb4a8; }
 .pr-next { position: relative; z-index: 1; display: grid; align-content: start; gap: 6px; padding: 18px; border-radius: 20px; color: var(--text); background: #fff; box-shadow: 0 10px 28px rgba(8, 15, 45, 0.25); }
-.pr-next-k { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2d4fb3; }
+.pr-next-k { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2d4fb3; }
 .pr-next b { font-size: 1.15rem; line-height: 1.3; }
 .pr-next p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .pr-next-do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -88,7 +88,7 @@
 .pr-subject-bar { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
 .pr-subject-bar span { display: block; height: 100%; background: var(--brand-600); border-radius: 99px; }
 .pr-subject-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); }
-.pr-tag { justify-self: start; padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 750; }
+.pr-tag { justify-self: start; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 750; }
 .pr-tag.keep { color: #166534; background: #e7f7ee; } .pr-tag.wider { color: #1e40af; background: #eaf1ff; } .pr-tag.fix { color: #991b1b; background: #fdecec; }
 .pr-tag.build { color: #9a3412; background: #fff4e5; } .pr-tag.new { color: var(--muted); background: var(--surface-2); }
 
@@ -112,8 +112,8 @@
 .pr-week-track { position: relative; width: 100%; max-width: 34px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
 .pr-week-bar { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; transition: height 0.6s ease; }
 .pr-week-bar.good { background: #22a35a; } .pr-week-bar.mid { background: #e59a1a; } .pr-week-bar.bad { background: #dc4a4a; } .pr-week-bar.none { background: transparent; }
-.pr-week-l { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
-.pr-week-n { font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-week-l { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.pr-week-n { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pr-levels ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pr-levels li { display: grid; grid-template-columns: 90px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 0.86rem; }
 .pr-levels li b { text-align: right; font-variant-numeric: tabular-nums; }
@@ -187,11 +187,11 @@
   .pr-ring svg { width: 72px; height: 72px; }
   .pr-ring-c { top: 8px; height: 72px; font-size: 1.05rem; }
   .pr-ring-l { font-size: 0.78rem; }
-  .pr-ring-s { font-size: 0.68rem; }
+  .pr-ring-s { font-size: 0.75rem; }
   .pr-streak { grid-auto-flow: row; }
   .pr-miles { grid-template-columns: 1fr; }
   .pr-weeks { gap: 4px; height: 170px; }
-  .pr-week-l { font-size: 0.62rem; }
+  .pr-week-l { font-size: 0.75rem; }
   .pr-focus-row { grid-template-columns: 22px minmax(0, 1fr) auto; }
   .pr-focus-row form, .pr-focus-row > .btn { grid-column: 2 / -1; justify-self: start; }
   .pr-test { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 11px 8px; }
@@ -202,7 +202,7 @@
 /* Map labels beside each bubble; next-step follow-ups; subjects not started yet. */
 .pr-dot-t { fill: var(--text-2); font-size: 11px; font-weight: 700; }
 .pr-next-then { display: grid; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.88rem; }
-.pr-next-then > span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pr-next-then > span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .pr-next-then ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .pr-next-then a { font-weight: 650; text-decoration: none; }
 .pr-new { display: grid; gap: 10px; }

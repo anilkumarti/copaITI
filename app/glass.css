@@ -131,7 +131,8 @@ p, li { line-height: 1.6; }
     gap: 2px;
   }
   .bottom-nav a {
-    min-height: 54px; border-radius: 22px; gap: 2px; font-size: 0.68rem; font-weight: 600; color: #5d6879;
+    min-height: 54px; border-radius: 22px; gap: 2px; font-size: 0.75rem; font-weight: 600; color: #5d6879;
+    white-space: nowrap; letter-spacing: -0.015em; padding-inline: 0; min-width: 0; /* 6 labels at 12px on a 360px phone */
     transition: background var(--mid) var(--ease), color var(--fast), transform var(--fast) var(--ease);
     -webkit-tap-highlight-color: transparent;
   }

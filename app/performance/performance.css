@@ -59,7 +59,7 @@
 .pf-chart a:hover circle { r: 6; }
 
 .pf-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; }
-.pf-col { display: grid; justify-items: center; gap: 4px; font-size: 0.72rem; color: var(--muted); }
+.pf-col { display: grid; justify-items: center; gap: 4px; font-size: 0.75rem; color: var(--muted); }
 .pf-col-val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .pf-col-bar { display: flex; align-items: flex-end; width: 100%; max-width: 34px; height: 90px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
 .pf-col-bar i { display: block; width: 100%; background: var(--brand-600); border-radius: 4px 4px 0 0; }
@@ -75,7 +75,7 @@
 .pf-bw { display: grid; gap: 10px; }
 .pf-test { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; color: inherit; text-decoration: none; }
 .pf-test:hover { border-color: var(--brand-600); }
-.pf-test-lbl { grid-column: 1 / -1; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.pf-test-lbl { grid-column: 1 / -1; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 .pf-test.good .pf-test-lbl, .pf-test.good .pf-test-score { color: var(--success); }
 .pf-test.bad .pf-test-lbl, .pf-test.bad .pf-test-score { color: var(--danger); }
 .pf-test-score { grid-row: 2 / span 2; grid-column: 2; align-self: center; font-size: 1.5rem; font-weight: 800; }
@@ -102,7 +102,7 @@
   .pf-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; }
   .pf-table td { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 0; text-align: left; }
   .pf-table td:last-child { justify-content: flex-start; padding-top: 0; }
-  .pf-table td::before { font-size: 0.68rem; }
+  .pf-table td::before { font-size: 0.75rem; }
   .pf-table td.pf-name { display: block; grid-column: 1 / -1; font-weight: 700; padding-bottom: 2px; }
   .pf-table td.pf-acc { grid-column: span 2; }
   .pf-acc .pf-meter { width: 80px; }
@@ -231,7 +231,7 @@
 .pf-trend-note { font-size: 0.8rem; margin: 6px 0 0; }
 @media (max-width: 640px) { .pf-trend-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pf-cols { grid-auto-columns: minmax(0, 84px); justify-content: start; }
-@media (max-width: 640px) { .pf-cols .pf-col-lbl { font-size: 0.68rem; white-space: normal; line-height: 1.15; text-align: center; } .pf-cols { gap: 4px; } }
+@media (max-width: 640px) { .pf-cols .pf-col-lbl { font-size: 0.75rem; white-space: normal; line-height: 1.15; text-align: center; } .pf-cols { gap: 4px; } }
 @media (max-width: 640px) { .pf-cols .pf-col-lbl { min-height: 2.3em; display: flex; align-items: flex-start; justify-content: center; } }
 .pf-weak-head .vz-link { color: var(--brand-700); margin-right: auto; }
 

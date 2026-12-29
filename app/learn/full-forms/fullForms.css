@@ -40,7 +40,7 @@
 .ffb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
 .ffb-topic { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: hsl(var(--h, 215) 70% 96%); color: hsl(var(--h, 215) 55% 28%); border: 1px solid hsl(var(--h, 215) 55% 86%); }
 .ffb-topic:hover { text-decoration: none; background: hsl(var(--h, 215) 70% 92%); }
-.ffb-tag { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
+.ffb-tag { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
 .ffb-tag.pyq { background: var(--warning-bg); color: var(--warning); border-color: #fde68a; }
 .ffb-tag.seen { background: var(--brand-50); color: var(--brand-600); border-color: var(--brand-100); }
 .ffb-tag.trick { background: var(--purple-bg); color: var(--purple); border-color: #ddd6fe; }
@@ -127,3 +127,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ffb-face, .ffb-item, .ffb-bar span { transition: none; }
 }
+
+.ffb-more { display: block; margin: 16px auto 0; }

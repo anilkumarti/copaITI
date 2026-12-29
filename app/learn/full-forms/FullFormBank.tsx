@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { FULL_FORM_BANK, ffKey, ffSubject, sameAnswer, type FullForm } from '@/lib/fullForms';
 import './fullForms.css';
 
@@ -134,6 +134,8 @@ export default function FullFormBank({ topics }: { topics: Record<string, TopicI
   );
 }
 
+const FIRST = 60;
+
 function Browse({ pool, q, setQ, learnt, mark, topics }: { pool: FullForm[]; q: string; setQ: (v: string) => void; learnt: Set<string>; mark: (x: FullForm, on: boolean) => void; topics: Record<string, TopicInfo> }) {
   const term = q.trim().toLowerCase();
   const list = useMemo(() => {
@@ -142,6 +144,23 @@ function Browse({ pool, q, setQ, learnt, mark, topics }: { pool: FullForm[]; q: 
   }, [pool, term]);
   const letterOf = (x: FullForm) => { const c = x.s.replace(/[^A-Za-z0-9]/g, '')[0]?.toUpperCase() ?? '#'; return /[A-Z]/.test(c) ? c : '#'; };
   const letters = useMemo(() => [...new Set(list.map(letterOf))], [list]);
+  // 522 cards made the page about 125 phone screens long. Show the first ones and let the student ask for
+  // the rest; a search or a letter shows everything it needs. A new filter or search starts short again.
+  const [all, setAll] = useState(false);
+  useEffect(() => setAll(false), [pool, term]);
+  const shown = all || term ? list : list.slice(0, FIRST);
+  const [goTo, setGoTo] = useState<string | null>(null);
+  const jump = (l: string) => (e: MouseEvent) => {
+    if (all || document.getElementById(`ffb-${l}`)) return; // already on the page: let the link scroll
+    e.preventDefault();
+    setAll(true);
+    setGoTo(l); // scrolled to once the rest of the cards are on the page
+  };
+  useEffect(() => {
+    if (!goTo) return;
+    document.getElementById(`ffb-${goTo}`)?.scrollIntoView({ behavior: 'instant' }); // smooth over ~400 cards is too slow
+    setGoTo(null);
+  }, [goTo, all]);
 
   return (
     <>
@@ -151,14 +170,14 @@ function Browse({ pool, q, setQ, learnt, mark, topics }: { pool: FullForm[]; q: 
       </div>
       {letters.length > 1 && (
         <nav className="ffb-az" aria-label="Jump to a letter">
-          {letters.map((l) => <a key={l} href={`#ffb-${l}`}>{l}</a>)}
+          {letters.map((l) => <a key={l} href={`#ffb-${l}`} onClick={jump(l)}>{l}</a>)}
         </nav>
       )}
       {list.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>No full form matches “{q}”.</p></div>}
       <div className="ffb-grid">
-        {list.map((x, i) => {
+        {shown.map((x, i) => {
           const k = ffKey(x); const on = learnt.has(k); const hue = topics[x.topic]?.hue ?? 215;
-          const first = i === 0 || letterOf(list[i - 1]) !== letterOf(x);
+          const first = i === 0 || letterOf(shown[i - 1]) !== letterOf(x);
           return (
             <article key={k} id={first ? `ffb-${letterOf(x)}` : undefined} className={`ffb-item${on ? ' done' : ''}`} style={{ ['--h' as string]: hue }}>
               <div className="ffb-item-top">
@@ -173,6 +192,9 @@ function Browse({ pool, q, setQ, learnt, mark, topics }: { pool: FullForm[]; q: 
           );
         })}
       </div>
+      {shown.length < list.length && (
+        <button type="button" className="btn secondary ffb-more" onClick={() => setAll(true)}>Show all {list.length} full forms</button>
+      )}
     </>
   );
 }
