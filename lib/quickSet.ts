@@ -23,9 +23,11 @@ export function dueToOpen(every: Every, last: string | null, now: number): boole
 }
 
 // Why a question is in the set, shown beside it.
-export function whyPicked(q: { mistake: boolean; seen: boolean; topic_pct: number | null }): { kind: 'mistake' | 'new' | 'seen'; label: string; title: string } {
+export function whyPicked(q: { mistake: boolean; check?: boolean; review?: boolean; seen: boolean; topic_pct: number | null }): { kind: 'mistake' | 'check' | 'review' | 'new' | 'seen'; label: string; title: string } {
   const pct = q.topic_pct == null ? '' : ` You get ${q.topic_pct}% right in this topic.`;
-  if (q.mistake) return { kind: 'mistake', label: 'Old mistake', title: `You got this wrong before.${pct}` };
+  if (q.mistake) return { kind: 'mistake', label: 'Mistake to fix', title: `Your last answer to this was wrong.${pct}` };
+  if (q.check) return { kind: 'check', label: 'Check again', title: `You fixed this mistake before. Answer it right again to show it has stuck.${pct}` };
+  if (q.review) return { kind: 'review', label: 'Was unsure', title: `Last time you guessed or were unsure.${pct}` };
   if (!q.seen) return { kind: 'new', label: q.topic_pct == null ? 'New' : `New · ${q.topic_pct}%`, title: `A question you have not seen yet.${pct}` };
   return { kind: 'seen', label: 'Seen before', title: `You answered this a while ago.${pct}` };
 }

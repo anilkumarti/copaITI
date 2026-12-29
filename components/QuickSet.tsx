@@ -11,6 +11,7 @@ import { dueToOpen, nextOpen, PACE_SECONDS, setSummary, whyPicked, type Every } 
 import { hasDevanagari, prepareForSpeech, splitChunks, voiceScore } from '@/lib/speech';
 import { buildImprovePrompt } from '@/lib/aiImprove';
 import ImproveButton from '@/components/ImproveWithAi';
+import './quick-set.css';
 
 type Question = {
   pos: number;
@@ -27,6 +28,8 @@ type Question = {
   explanation_en: string | null;
   explanation_hi: string | null;
   mistake: boolean;
+  check?: boolean;
+  review?: boolean;
   seen: boolean;
   topic_pct: number | null;
 };
@@ -446,17 +449,20 @@ function useMemoPrompt(set: QuickSetData, lang: Lang, fixed: number) {
 // The header button, for every signed-in student, with the number of old mistakes waiting.
 export function QuickSetButton() {
   const [count, setCount] = useState<number | null>(null);
+  const [check, setCheck] = useState(0);
   useEffect(() => {
     let alive = true;
     const refresh = async () => {
-      const { data } = await (await browserClient()).rpc('quick_badge');
-      if (alive && typeof data === 'number') setCount(data);
+      const { data } = await (await browserClient()).rpc('quick_badge_detail');
+      const d = data as { fix?: number; check?: number } | null;
+      if (alive && d && typeof d.fix === 'number') { setCount(d.fix); setCheck(d.check ?? 0); }
     };
     void refresh();
     window.addEventListener(QUICK_SET_CHANGED, refresh);
     return () => { alive = false; window.removeEventListener(QUICK_SET_CHANGED, refresh); };
   }, []);
-  const label = count ? `Quick set: ${count} old ${count === 1 ? 'mistake' : 'mistakes'} waiting` : 'Quick set of questions';
+  const parts = [count ? `${count} ${count === 1 ? 'mistake' : 'mistakes'} to fix` : '', check ? `${check} to check again today` : ''].filter(Boolean);
+  const label = parts.length ? `Quick set: ${parts.join(' · ')}` : 'Quick set of questions';
   return (
     <button type="button" className="streak-badge qs-btn" onClick={() => openQuickSet()} aria-label={label} title={label}>
       <Icon name="bolt" size={16} />

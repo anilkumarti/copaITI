@@ -19,6 +19,11 @@ before(async () => {
 
 const set = async (u, fresh = false) => (await t.as(u, `select quick_set($1) as s`, [fresh]))[0].s;
 const answer = async (u, s, q, key) => (await t.as(u, `select quick_answer($1, $2, $3) as r`, [s.attempt, q.vid, key]))[0].r;
+/** As if a day had passed: answers are older and reviews due a day sooner, so yesterday's mistakes are due today. */
+const nextDay = async (u) => {
+  await t.owner(`update attempt_answers set updated_at = updated_at - interval '1 day' where user_id = $1`, [u.id]);
+  await t.owner(`update review_items set due_on = due_on - 1 where user_id = $1 and due_on is not null`, [u.id]);
+};
 const topicOf = async (vid) => (await t.owner(`select q.topic_id from question_versions v join questions q on q.id = v.question_id where v.id = $1`, [vid]))[0].topic_id;
 
 // A finished practice test on networking: 4 wrong (they become mistakes), 6 right.
@@ -41,6 +46,7 @@ test('quick sets are off until switched on, and the student can change only thei
 
 test('a set comes from the topic being studied, mistakes first, and never shows answers before they are picked', async () => {
   const wrong = await studyNetworking(student);
+  await nextDay(student);
   const s = await set(student);
   assert.equal(s.size, 10);
   assert.equal(s.questions.length, 10);
@@ -84,6 +90,7 @@ test('mistakes fill at most two thirds of a set', async () => {
   const qs = await t.owner(`select question_version_id as vid from attempt_questions where attempt_id = $1`, [id]);
   for (const q of qs) await t.as(student, `select reveal_answer($1, $2, 'A')`, [id, q.vid]);
   await t.as(student, `select submit_attempt($1)`, [id]);
+  await nextDay(student);
   const s = await set(student, true);
   const mistakes = s.questions.filter((q) => q.mistake).length;
   assert.ok(mistakes <= 7 && mistakes >= 6, `${mistakes} mistakes in a set of 10`);
@@ -106,6 +113,7 @@ test('a set on one topic uses only that topic, and offers the topics being studi
 });
 
 test('each question says why it was picked', async () => {
+  await nextDay(student);
   const s = await json(student, `select quick_set(true)`);
   assert.ok(s.questions.some((q) => q.mistake), 'old mistakes');
   assert.ok(s.questions.every((q) => typeof q.seen === 'boolean'));
@@ -129,10 +137,14 @@ test('time ran out saves a question as not answered; the missed ones can be trie
   await assert.rejects(json(fresh, `select quick_retry($1)`, [s.attempt]), /Finish the set first/, 'only your own sets');
 });
 
-test('the header count is the old mistakes still open', async () => {
+test('the header count is the mistakes whose latest answer is still wrong', async () => {
   const n = await json(student, `select quick_badge()`);
-  const [{ c }] = await t.owner(`select count(*)::int as c from review_items where user_id = $1 and reason = 'wrong' and step < 2 and due_on is not null`, [student.id]);
+  const [{ c }] = await t.owner(`select count(*)::int as c from review_items r where r.user_id = $1 and r.reason = 'wrong' and r.due_on is not null
+    and not coalesce((select aa.is_correct from attempt_answers aa join question_versions qv on qv.id = aa.question_version_id
+                      where aa.user_id = r.user_id and qv.question_id = r.item_id and aa.is_correct is not null order by aa.updated_at desc limit 1), false)`, [student.id]);
   assert.equal(n, c);
+  const d = await json(student, `select quick_badge_detail()`);
+  assert.equal(d.fix, n);
   assert.ok(n > 0);
   assert.equal(await json(fresh, `select quick_badge()`), 0);
 });
@@ -180,7 +192,9 @@ test('when the set opens by itself', () => {
 });
 
 test('why a question was picked, and the end-of-set summary', () => {
-  assert.equal(whyPicked({ mistake: true, seen: true, topic_pct: 40 }).label, 'Old mistake');
+  assert.equal(whyPicked({ mistake: true, seen: true, topic_pct: 40 }).label, 'Mistake to fix');
+  assert.equal(whyPicked({ mistake: false, check: true, seen: true, topic_pct: 40 }).label, 'Check again');
+  assert.equal(whyPicked({ mistake: false, review: true, seen: true, topic_pct: 40 }).kind, 'review');
   assert.equal(whyPicked({ mistake: false, seen: false, topic_pct: 54 }).label, 'New · 54%');
   assert.equal(whyPicked({ mistake: false, seen: true, topic_pct: null }).kind, 'seen');
   const q = (topic, picked, mistake = false) => ({ topic_id: topic, topic_en: topic, topic_hi: null, picked, correct_key: 'B', mistake });
@@ -239,4 +253,43 @@ test('a topic practised a few days ago, still within two weeks, counts as learnt
   for (const q of s.questions) if ((await topicOf(q.vid)) === old.topic) earlier++;
   assert.equal(earlier, 4, 'four of ten from the topic practised five days ago');
   assert.ok(s.topics.some((c) => c.id === old.topic), 'it is still offered as a chip');
+});
+
+test('a mistake answered right leaves the count at once and comes back later as a check', async () => {
+  const u = await t.user('fixer2');
+  const wrong = await studyNetworking(u);
+  assert.equal(await json(u, `select quick_badge()`), 4);
+  await nextDay(u);
+  const s = await set(u, true);
+  const mine = s.questions.filter((q) => wrong.includes(q.vid));
+  assert.equal(mine.length, 4, 'all four due mistakes are picked');
+  assert.ok(mine.every((q) => q.mistake && !q.check));
+  for (const q of s.questions) await answer(u, s, q, 'B');
+  assert.equal(await json(u, `select quick_badge()`), 0, 'right answers fix them straight away');
+  const [{ steps }] = await t.owner(`select array_agg(step order by step) as steps from review_items where user_id = $1 and reason = 'wrong'`, [u.id]);
+  assert.deepEqual(steps, [1, 1, 1, 1], 'the spaced checks go on: each is due again in 3 days');
+  const d = await json(u, `select quick_badge_detail()`);
+  assert.deepEqual([d.fix, d.check], [0, 0], 'nothing to check today');
+  await t.owner(`update review_items set due_on = (now() at time zone 'Asia/Kolkata')::date where user_id = $1`, [u.id]);
+  await t.owner(`update attempt_answers set updated_at = updated_at - interval '3 days' where user_id = $1`, [u.id]);
+  assert.equal((await json(u, `select quick_badge_detail()`)).check, 4);
+  const again = await set(u, true);
+  const back = again.questions.filter((q) => wrong.includes(q.vid));
+  assert.equal(back.length, 4, 'checks come back on their day');
+  assert.ok(back.every((q) => q.check && !q.mistake));
+});
+
+test('picking order: mistakes to fix, then checks, then new; not-due mistakes and just-answered questions wait', async () => {
+  const u = await t.user('orderer');
+  const wrong = await studyNetworking(u);
+  // Straight after the test: the mistakes are not due yet and were answered minutes ago, so new questions come first.
+  const now = await set(u, true);
+  const early = now.questions.filter((q) => wrong.includes(q.vid)).length;
+  assert.equal(early, 0, 'mistakes not due yet are not picked while new questions remain');
+  assert.ok(now.questions.every((q) => !q.mistake));
+  await t.as(u, `select quick_set(true)`); // closes the open set (nothing answered)
+  await nextDay(u);
+  const tiers = await t.owner(`select tier from quick_set_questions($1, 10) order by tier`, [u.id]);
+  assert.deepEqual(tiers.slice(0, 4).map((x) => x.tier), [1, 1, 1, 1], 'the four due mistakes come first');
+  assert.ok(tiers.slice(4).every((x) => x.tier >= 4), 'then new or seen questions');
 });
