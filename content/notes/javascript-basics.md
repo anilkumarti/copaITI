@@ -103,7 +103,13 @@ const square = (x) => x * x;            // arrow function
 
 **Math object:** `Math.round(4.5)` 5, `Math.floor(4.9)` 4, `Math.ceil(4.1)` 5, `Math.abs(-7)` 7, `Math.sqrt(16)` 4, `Math.max(2, 9)` 9, `Math.random()` a number from 0 up to 1. **`Math.sin`, `Math.cos`, `Math.tan` take angles in radians**, not degrees.
 
+**Dice roll:** `Math.floor(Math.random() * 6) + 1` gives a whole number from 1 to 6.
+
+**Date object:** `let d = new Date();` then `d.getFullYear()` (e.g. 2026), `d.getDate()` (day of month 1–31), `d.getDay()` (weekday, **0 = Sunday**), **`d.getMonth()` counts from 0** (January = 0, December = 11), `d.getHours()`.
+
 **Number conversion:** `parseInt("42px")` 42, `parseFloat("3.5")` 3.5, `Number("7")` 7; `NaN` means "Not a Number".
+
+**Git and GitHub (version control):** **Git** is a tool on your computer that saves versions of code; **GitHub** is a website that stores Git projects online for sharing. Common commands: `git init` (start), `git add` (stage), `git commit -m "msg"` (save a version), `git push` (upload), `git pull` (download changes), `git clone` (copy a project).
 
 ## 7. Types of error
 | Error | When | Example |

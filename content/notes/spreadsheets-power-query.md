@@ -79,7 +79,7 @@
 - **"ETL: Extract, Transform, Load."**
 - **"Merge marries tables side by side; Append adds below."**
 - **"M for Mashup (Power Query), DAX for Data Analysis."**
-- **"pbix = Power BI eXchange file."**
+- **".pbix = Power BI file; .xlsx = Excel file."**
 
 ## 8. One-minute revision
 1. Power Query: get, clean, reshape and load data (ETL).

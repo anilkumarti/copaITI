@@ -52,7 +52,7 @@ Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most 
 | Cat 6a | 10 Gbps up to 100 m | |
 | Cat 7 / 8 | 10 / 25–40 Gbps | Shielded, data centres |
 
-- A twisted-pair Ethernet cable ends in an **RJ-45** connector (**8 pins**, 4 pairs). A telephone line uses **RJ-11** (smaller, 4 or 6 positions).
+- A twisted-pair Ethernet cable ends in an **RJ-45** connector (**8 pins**, 4 pairs). A telephone line uses **RJ-11** (smaller: 6 positions, usually 2 or 4 contacts, 6P2C / 6P4C).
 - A copper Ethernet segment (UTP) can be at most **100 metres** long.
 - Colour standards: **T568A** and **T568B**.
 

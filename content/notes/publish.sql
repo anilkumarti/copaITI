@@ -732,6 +732,18 @@ A **computer network** is two or more devices connected so they can **share** da
 - **MeghRaj** is the Government of India's cloud initiative (**GI Cloud**), run by MeitY and NIC.
 - **DigiLocker** is a government cloud locker for documents such as marksheets and licences.
 
+**OpenStack** is free, **open-source** software for building your own (private or public) **IaaS** cloud. Main parts:
+
+| Component | Job |
+| --- | --- |
+| **Nova** | Compute: creates and runs virtual machines |
+| **Swift** | Object storage |
+| Cinder | Block storage (virtual disks) |
+| Neutron | Networking |
+| **Keystone** | Identity: users, logins and permissions |
+| Glance | VM images |
+| **Horizon** | Web dashboard |
+
 ## 5. Virtualisation and related ideas
 - **Virtualisation** runs **many virtual machines (VMs)** on one physical computer. It is the base technology of the cloud.
 - A **hypervisor** creates and runs VMs: **Type 1** (bare metal, on the hardware: VMware ESXi, Hyper-V) and **Type 2** (hosted, on an OS: VirtualBox, VMware Workstation).
@@ -3661,7 +3673,7 @@ The **Information Technology Act, 2000** (**IT Act** or **ITA-2000**) is India's
 | 4 | Legal recognition of **electronic records** | |
 | 17 | **Controller of Certifying Authorities (CCA)** | |
 | **43** | **Damage to a computer**: access without permission, copying data, virus, disruption | **Compensation** (civil) |
-| **43A** | A company **fails to protect sensitive personal data** | Compensation |
+| **43A** | A company **fails to protect sensitive personal data** | Compensation (the DPDP Act 2023 removes 43A once its data-protection rules take full effect) |
 | **65** | **Tampering with computer source code** | Up to 3 years or ₹2 lakh fine, or both |
 | **66** | **Computer related offences (hacking)**: acts of Section 43 done dishonestly | Up to 3 years or ₹5 lakh, or both |
 | 66A | Offensive messages | **Struck down** by the Supreme Court (**Shreya Singhal case, 24 March 2015**) |
@@ -4091,6 +4103,15 @@ Signs of infection: a slow computer, pop-ups, programs that open by themselves, 
 - **IFSC** is the 11-character code of a bank branch, needed for NEFT and RTGS.
 - A **payment gateway** (Razorpay, PayU, CCAvenue) links a website to banks and cards.
 
+**How an online order is processed:** customer places the order → payment is **authorised** (the bank checks and holds the amount) → seller confirms and packs → shipped with a **tracking number** → delivered → payment is **settled** (money actually moves to the seller, usually a day or more later).
+
+| Term | Means |
+| --- | --- |
+| **Authorisation** | The bank approves and blocks the amount on the card |
+| **Settlement** | The blocked money is actually transferred to the seller |
+| **Refund** | The **seller** returns the money (e.g. after a return) |
+| **Chargeback** | The **customer's bank** reverses the payment after a dispute |
+
 ## 4. Government platforms
 | Platform | Job |
 | --- | --- |
@@ -4495,7 +4516,7 @@ Learn each fact together with its **district**: examiners often ask "in which di
 | First Governor | Dr B. Pattabhi Sitaramayya |
 | High Court | **Jabalpur** (benches at Indore and Gwalior) |
 | Area | About 3.08 lakh sq km; **second largest** state after Rajasthan |
-| Districts / divisions | 55 / 10 |
+| Districts / divisions | **55 / 10** (2024) |
 | Vidhan Sabha seats | **230** |
 | Lok Sabha / Rajya Sabha seats | **29 / 11** |
 
@@ -4644,7 +4665,7 @@ Learn each fact together with its **district**: examiners often ask "in which di
 ## 12. One-minute revision
 1. Formed 1 November 1956; Chhattisgarh out on 1 November 2000.
 2. Capital Bhopal; High Court Jabalpur; 230 MLAs, 29 Lok Sabha, 11 Rajya Sabha.
-3. Second largest state by area; 55 districts.
+3. Second largest state by area; 55 districts (2024).
 4. Narmada: Amarkantak, flows west; Tapti: Multai; Chambal: Janapav.
 5. Highest peak Dhupgarh, Pachmarhi.
 6. UNESCO: Khajuraho (Chhatarpur), Sanchi and Bhimbetka (Raisen).
@@ -4981,6 +5002,12 @@ A web page is built from three layers:
 - **GET** puts the data in the URL (visible, short). **POST** sends it inside the request (hidden, for passwords and long data).
 
 ## 9. HTML5, XML and PHP
+**Static vs dynamic pages:** a **static** page is the same for every visitor (plain HTML files); a **dynamic** page is built by the server each time (PHP, a database), so it can change per user.
+
+**Ways to build a site:**
+- **WYSIWYG editors** ("What You See Is What You Get"): design on screen and the code is written for you, e.g. **Adobe Dreamweaver**, **KompoZer**.
+- **CMS** (Content Management System): add and edit pages from a browser without coding, e.g. **WordPress** (most used), **Joomla**, **Drupal**.
+
 **New in HTML5:** `<audio>`, `<video>`, `<canvas>`, `<header>`, `<footer>`, `<nav>`, `<section>`, `<article>`, input types `email`, `date`, `number`.
 
 **XML** = **eXtensible Markup Language**
@@ -5536,7 +5563,13 @@ const square = (x) => x * x;            // arrow function
 
 **Math object:** `Math.round(4.5)` 5, `Math.floor(4.9)` 4, `Math.ceil(4.1)` 5, `Math.abs(-7)` 7, `Math.sqrt(16)` 4, `Math.max(2, 9)` 9, `Math.random()` a number from 0 up to 1. **`Math.sin`, `Math.cos`, `Math.tan` take angles in radians**, not degrees.
 
+**Dice roll:** `Math.floor(Math.random() * 6) + 1` gives a whole number from 1 to 6.
+
+**Date object:** `let d = new Date();` then `d.getFullYear()` (e.g. 2026), `d.getDate()` (day of month 1–31), `d.getDay()` (weekday, **0 = Sunday**), **`d.getMonth()` counts from 0** (January = 0, December = 11), `d.getHours()`.
+
 **Number conversion:** `parseInt("42px")` 42, `parseFloat("3.5")` 3.5, `Number("7")` 7; `NaN` means "Not a Number".
+
+**Git and GitHub (version control):** **Git** is a tool on your computer that saves versions of code; **GitHub** is a website that stores Git projects online for sharing. Common commands: `git init` (start), `git add` (stage), `git commit -m "msg"` (save a version), `git push` (upload), `git pull` (download changes), `git clone` (copy a project).
 
 ## 7. Types of error
 | Error | When | Example |
@@ -6774,7 +6807,7 @@ Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most 
 | Cat 6a | 10 Gbps up to 100 m | |
 | Cat 7 / 8 | 10 / 25–40 Gbps | Shielded, data centres |
 
-- A twisted-pair Ethernet cable ends in an **RJ-45** connector (**8 pins**, 4 pairs). A telephone line uses **RJ-11** (smaller, 4 or 6 positions).
+- A twisted-pair Ethernet cable ends in an **RJ-45** connector (**8 pins**, 4 pairs). A telephone line uses **RJ-11** (smaller: 6 positions, usually 2 or 4 contacts, 6P2C / 6P4C).
 - A copper Ethernet segment (UTP) can be at most **100 metres** long.
 - Colour standards: **T568A** and **T568B**.
 
@@ -9535,7 +9568,7 @@ A **circular reference** is a formula that refers to its own cell, directly or i
 - **"ETL: Extract, Transform, Load."**
 - **"Merge marries tables side by side; Append adds below."**
 - **"M for Mashup (Power Query), DAX for Data Analysis."**
-- **"pbix = Power BI eXchange file."**
+- **".pbix = Power BI file; .xlsx = Excel file."**
 
 ## 8. One-minute revision
 1. Power Query: get, clean, reshape and load data (ETL).

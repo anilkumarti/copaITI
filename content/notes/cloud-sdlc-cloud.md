@@ -56,6 +56,18 @@
 - **MeghRaj** is the Government of India's cloud initiative (**GI Cloud**), run by MeitY and NIC.
 - **DigiLocker** is a government cloud locker for documents such as marksheets and licences.
 
+**OpenStack** is free, **open-source** software for building your own (private or public) **IaaS** cloud. Main parts:
+
+| Component | Job |
+| --- | --- |
+| **Nova** | Compute: creates and runs virtual machines |
+| **Swift** | Object storage |
+| Cinder | Block storage (virtual disks) |
+| Neutron | Networking |
+| **Keystone** | Identity: users, logins and permissions |
+| Glance | VM images |
+| **Horizon** | Web dashboard |
+
 ## 5. Virtualisation and related ideas
 - **Virtualisation** runs **many virtual machines (VMs)** on one physical computer. It is the base technology of the cloud.
 - A **hypervisor** creates and runs VMs: **Type 1** (bare metal, on the hardware: VMware ESXi, Hyper-V) and **Type 2** (hosted, on an OS: VirtualBox, VMware Workstation).

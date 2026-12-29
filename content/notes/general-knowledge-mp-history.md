@@ -20,7 +20,7 @@ Learn each fact together with its **district**: examiners often ask "in which di
 | First Governor | Dr B. Pattabhi Sitaramayya |
 | High Court | **Jabalpur** (benches at Indore and Gwalior) |
 | Area | About 3.08 lakh sq km; **second largest** state after Rajasthan |
-| Districts / divisions | 55 / 10 |
+| Districts / divisions | **55 / 10** (2024) |
 | Vidhan Sabha seats | **230** |
 | Lok Sabha / Rajya Sabha seats | **29 / 11** |
 
@@ -169,7 +169,7 @@ Learn each fact together with its **district**: examiners often ask "in which di
 ## 12. One-minute revision
 1. Formed 1 November 1956; Chhattisgarh out on 1 November 2000.
 2. Capital Bhopal; High Court Jabalpur; 230 MLAs, 29 Lok Sabha, 11 Rajya Sabha.
-3. Second largest state by area; 55 districts.
+3. Second largest state by area; 55 districts (2024).
 4. Narmada: Amarkantak, flows west; Tapti: Multai; Chambal: Janapav.
 5. Highest peak Dhupgarh, Pachmarhi.
 6. UNESCO: Khajuraho (Chhatarpur), Sanchi and Bhimbetka (Raisen).

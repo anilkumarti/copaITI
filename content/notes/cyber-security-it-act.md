@@ -25,7 +25,7 @@ The **Information Technology Act, 2000** (**IT Act** or **ITA-2000**) is India's
 | 4 | Legal recognition of **electronic records** | |
 | 17 | **Controller of Certifying Authorities (CCA)** | |
 | **43** | **Damage to a computer**: access without permission, copying data, virus, disruption | **Compensation** (civil) |
-| **43A** | A company **fails to protect sensitive personal data** | Compensation |
+| **43A** | A company **fails to protect sensitive personal data** | Compensation (the DPDP Act 2023 removes 43A once its data-protection rules take full effect) |
 | **65** | **Tampering with computer source code** | Up to 3 years or ₹2 lakh fine, or both |
 | **66** | **Computer related offences (hacking)**: acts of Section 43 done dishonestly | Up to 3 years or ₹5 lakh, or both |
 | 66A | Offensive messages | **Struck down** by the Supreme Court (**Shreya Singhal case, 24 March 2015**) |

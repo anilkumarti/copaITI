@@ -54,6 +54,15 @@
 - **IFSC** is the 11-character code of a bank branch, needed for NEFT and RTGS.
 - A **payment gateway** (Razorpay, PayU, CCAvenue) links a website to banks and cards.
 
+**How an online order is processed:** customer places the order → payment is **authorised** (the bank checks and holds the amount) → seller confirms and packs → shipped with a **tracking number** → delivered → payment is **settled** (money actually moves to the seller, usually a day or more later).
+
+| Term | Means |
+| --- | --- |
+| **Authorisation** | The bank approves and blocks the amount on the card |
+| **Settlement** | The blocked money is actually transferred to the seller |
+| **Refund** | The **seller** returns the money (e.g. after a return) |
+| **Chargeback** | The **customer's bank** reverses the payment after a dispute |
+
 ## 4. Government platforms
 | Platform | Job |
 | --- | --- |

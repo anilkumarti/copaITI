@@ -115,6 +115,12 @@ A web page is built from three layers:
 - **GET** puts the data in the URL (visible, short). **POST** sends it inside the request (hidden, for passwords and long data).
 
 ## 9. HTML5, XML and PHP
+**Static vs dynamic pages:** a **static** page is the same for every visitor (plain HTML files); a **dynamic** page is built by the server each time (PHP, a database), so it can change per user.
+
+**Ways to build a site:**
+- **WYSIWYG editors** ("What You See Is What You Get"): design on screen and the code is written for you, e.g. **Adobe Dreamweaver**, **KompoZer**.
+- **CMS** (Content Management System): add and edit pages from a browser without coding, e.g. **WordPress** (most used), **Joomla**, **Drupal**.
+
 **New in HTML5:** `<audio>`, `<video>`, `<canvas>`, `<header>`, `<footer>`, `<nav>`, `<section>`, `<article>`, input types `email`, `date`, `number`.
 
 **XML** = **eXtensible Markup Language**
