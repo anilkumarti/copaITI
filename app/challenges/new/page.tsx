@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import { getTopics } from '@/lib/overview';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
 import NewChallengeForm, { type Student } from './NewChallengeForm';
 import '../challenges.css';
+import '../insights.css';
 
 export const metadata = { title: 'New challenge' };
 
@@ -11,13 +13,15 @@ export default async function NewChallengePage(props: { searchParams: Promise<{ 
   const sp = await props.searchParams;
   const user = await requireUser();
   const supabase = createClient();
-  const [{ data: papers }, { data: officials }, { data: students }, { data: subjects }] = await Promise.all([
+  const [{ data: papers }, { data: officials }, { data: students }, { data: subjects }, topicRows] = await Promise.all([
     supabase.from('papers').select('id, title, question_count').eq('status', 'published').is('exam_ref', null).gt('question_count', 0).order('title').limit(300),
     supabase.from('papers').select('exam_ref, title, question_count').eq('status', 'published').not('exam_ref', 'is', null).order('exam_ref', { ascending: false }).limit(100),
     user.guest ? Promise.resolve({ data: [] }) : supabase.rpc('challenge_students'),
     supabase.from('subjects').select('id, name_en, slug, track').order('track', { ascending: false }).order('sort_order'),
+    user.guest ? Promise.resolve([]) : getTopics(),
   ]);
-  const kind = sp.kind === 'paper' || sp.kind === 'official' || sp.kind === 'subject' ? sp.kind : 'full_mock';
+  const kind = sp.kind === 'paper' || sp.kind === 'official' || sp.kind === 'subject' || sp.kind === 'topic' ? sp.kind : 'full_mock';
+  const topics = topicRows.filter((t) => t.available > 0).map((t) => ({ id: t.topic_id, subject: t.subject_id, name: t.name_en, available: t.available }));
   return (
     <>
       <div className="page-head">
@@ -38,6 +42,7 @@ export default async function NewChallengePage(props: { searchParams: Promise<{ 
           students={(students ?? []) as Student[]}
           papers={(papers ?? []) as { id: string; title: string; question_count: number }[]}
           officials={((officials ?? []) as { exam_ref: string; title: string; question_count: number }[])}
+          topics={topics}
           subjects={((subjects ?? []) as { id: string; name_en: string; slug: string }[]).filter((s) => s.slug !== 'ai-tools')}
         />
       )}

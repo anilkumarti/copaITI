@@ -7,11 +7,12 @@ import { createChallenge } from '../actions';
 type Paper = { id: string; title: string; question_count: number };
 type Official = { exam_ref: string; title: string; question_count: number };
 type Subject = { id: string; name_en: string };
+type Topic = { id: string; subject: string; name: string; available: number };
 export type Student = { id: string; name: string; username: string | null; active: string | null };
 const LEVELS = ['Mixed (whole paper)', 'More easy', 'Easy', 'Tough', 'More tough'];
 
-export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, students, papers, officials, subjects }: {
-  kind: 'full_mock' | 'paper' | 'official' | 'subject'; test: string; opponent: string; students: Student[]; papers: Paper[]; officials: Official[]; subjects: Subject[];
+export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, students, papers, officials, subjects, topics }: {
+  kind: 'full_mock' | 'paper' | 'official' | 'subject' | 'topic'; test: string; opponent: string; students: Student[]; papers: Paper[]; officials: Official[]; subjects: Subject[]; topics: Topic[];
 }) {
   const [kind, setKind] = useState(k0);
   const [how, setHow] = useState<'list' | 'link'>(students.length ? 'list' : 'link');
@@ -22,6 +23,14 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
   const [ref, setRef] = useState(k0 === 'official' ? t0 : officials[0]?.exam_ref ?? '');
   const [subject, setSubject] = useState(k0 === 'subject' && subjects.some((s) => s.id === t0.split(':')[0]) ? t0.split(':')[0] : subjects[0]?.id ?? '');
   const [size, setSize] = useState(k0 === 'subject' && [10, 25, 50].includes(Number(t0.split(':')[1])) ? Number(t0.split(':')[1]) : 25);
+  // Topic challenge: ?kind=topic&test=<topic id>[,<topic id>…]:<size> opens with those topics ticked.
+  const t0Topics = k0 === 'topic' ? t0.split(':')[0].split(',').filter((id) => topics.some((t) => t.id === id)) : [];
+  const [picked, setPicked] = useState<string[]>(t0Topics.slice(0, 6));
+  const [tSubject, setTSubject] = useState(topics.find((t) => t.id === t0Topics[0])?.subject ?? subjects.find((s) => topics.some((t) => t.subject === s.id))?.id ?? '');
+  const [tSize, setTSize] = useState(k0 === 'topic' && [5, 10, 25, 50].includes(Number(t0.split(':')[1])) ? Number(t0.split(':')[1]) : 10);
+  const subjectTopics = topics.filter((t) => t.subject === tSubject);
+  const pool = subjectTopics.filter((t) => picked.includes(t.id)).reduce((n, t) => n + t.available, 0);
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 6 ? p : [...p, id]));
 
   // Everyone is listed; the box only narrows the list by name or username.
   const shown = useMemo(() => {
@@ -30,7 +39,7 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
   }, [filter, students]);
   const chosen = students.find((x) => x.id === opponent);
 
-  const test = kind === 'paper' ? `${paper}:${level}` : kind === 'official' ? ref : kind === 'subject' ? `${subject}:${size}` : '';
+  const test = kind === 'paper' ? `${paper}:${level}` : kind === 'official' ? ref : kind === 'subject' ? `${subject}:${size}` : kind === 'topic' ? `${picked.join(',')}:${tSize}` : '';
   const ready = (how === 'link' || !!chosen) && (kind === 'full_mock' || test.split(':')[0] !== '');
 
   return (
@@ -45,6 +54,10 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
           <label className={`ch-opt${kind === 'subject' ? ' on' : ''}`}>
             <input type="radio" name="kind" value="subject" checked={kind === 'subject'} onChange={() => setKind('subject')} disabled={!subjects.length} />
             <b>One subject</b><small>10, 25 or 50 new questions from one subject, 72 seconds each. Questions neither of you has seen come first.</small>
+          </label>
+          <label className={`ch-opt${kind === 'topic' ? ' on' : ''}`}>
+            <input type="radio" name="kind" value="topic" checked={kind === 'topic'} onChange={() => setKind('topic')} disabled={!topics.length} />
+            <b>Topics <span className="ch-new-tag">New</span></b><small>Up to 6 topics from one subject, 5 to 50 questions, 72 seconds each. Ideal for the topic you are both studying.</small>
           </label>
           <label className={`ch-opt${kind === 'paper' ? ' on' : ''}`}>
             <input type="radio" name="kind" value="paper" checked={kind === 'paper'} onChange={() => setKind('paper')} disabled={!papers.length} />
@@ -81,6 +94,39 @@ export default function NewChallengeForm({ kind: k0, test: t0, opponent: o0, stu
                 {[10, 25, 50].map((n) => <option key={n} value={n}>{n} questions · {Math.round((n * 72) / 60)} min</option>)}
               </select>
             </label>
+          </div>
+        )}
+        {kind === 'topic' && (
+          <div className="ch-tp">
+            <div className="ch-row">
+              <label className="field">Subject
+                <select value={tSubject} onChange={(e) => { setTSubject(e.target.value); setPicked([]); }}>
+                  {subjects.filter((s) => topics.some((t) => t.subject === s.id)).map((s) => <option key={s.id} value={s.id}>{s.name_en}</option>)}
+                </select>
+              </label>
+              <div className="field">Questions
+                <div className="ch-tp-sizes" role="radiogroup" aria-label="Questions">
+                  {[5, 10, 25, 50].map((n) => (
+                    <button key={n} type="button" role="radio" aria-checked={tSize === n} className={tSize === n ? 'on' : ''} onClick={() => setTSize(n)}>{n}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="ch-tp-head"><b>Topics</b><span className="muted small">{picked.length ? `${picked.length} of 6 picked · ${pool} questions to draw from` : 'Pick 1 to 6'}</span></div>
+            <ul className="ch-tp-list">
+              {subjectTopics.map((t) => {
+                const on = picked.includes(t.id);
+                return (
+                  <li key={t.id}>
+                    <label className={on ? 'on' : ''}>
+                      <input type="checkbox" checked={on} onChange={() => toggle(t.id)} disabled={!on && picked.length >= 6} />
+                      <span>{t.name}</span><small className="muted">{t.available} Qs</small>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+            {picked.length > 0 && pool < tSize && <p className="muted small" style={{ margin: '8px 0 0' }}>These topics have {pool} questions, so the test will have {pool}.</p>}
           </div>
         )}
         {kind === 'official' && (
