@@ -460,7 +460,7 @@ export function QuickSetButton() {
   return (
     <button type="button" className="streak-badge qs-btn" onClick={() => openQuickSet()} aria-label={label} title={label}>
       <Icon name="bolt" size={16} />
-      {!!count && <span className="qs-count">{count > 99 ? '99+' : count}</span>}
+      {!!count && <span className="qs-count">{count}</span>}
     </button>
   );
 }
