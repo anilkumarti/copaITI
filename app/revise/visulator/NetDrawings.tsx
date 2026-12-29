@@ -359,16 +359,17 @@ const DRAWINGS: Record<string, { label: string; node: ReactNode }> = {
   'net-cable-cats': {
     label: 'Twisted-pair cable categories and their speeds',
     node: (
-      <Svg w={480} h={210} label="Cable categories Cat5 to Cat8 with speed and bandwidth">
+      <Svg w={480} h={236} label="Cable categories Cat3 to Cat8 with speed and bandwidth">
         <Table cols={[70, 160, 110, 120]} head={['Cat', 'Top speed', 'Bandwidth', 'Note']} rows={[
+          ['Cat3', '10 Mbps', '16 MHz', 'Phones, 10BASE-T'],
           ['Cat5', '100 Mbps', '100 MHz', 'Old Fast Ethernet'],
           ['Cat5e', '1 Gbps', '100 MHz', 'Most common'],
           ['Cat6', '1 Gbps (10 Gbps ≤ 55 m)', '250 MHz', 'Offices, labs'],
           ['Cat6a', '10 Gbps', '500 MHz', 'Up to 100 m'],
           ['Cat7', '10 Gbps', '600 MHz', 'Fully shielded'],
           ['Cat8', '25–40 Gbps', '2000 MHz', 'Data centres, ≤ 30 m'],
-        ]} hl={[1]} />
-        <T x={240} y={200} s={12} c={MUTED}>Ethernet over twisted pair: up to 100 m per cable run</T>
+        ]} hl={[2]} />
+        <T x={240} y={226} s={12} c={MUTED}>Ethernet over twisted pair: up to 100 m per cable run</T>
       </Svg>
     ),
   },

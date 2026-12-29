@@ -6,16 +6,20 @@ import ExploreGpt from '@/components/ExploreGpt';
 import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
+import PeekTerm from '@/components/Peek';
+import { peekSplit } from './visulator/peek';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
 
-function inline(text: string, key: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
+// peek: the concepts already made tappable in this section (networking notes only); plain text elsewhere.
+function inline(text: string, key: string, peek?: Set<string>): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).flatMap((part, i): ReactNode | ReactNode[] => {
     // Bold text can hold `code` (for example **`<a>`**), so format the inside too.
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`)}</strong>;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek)}</strong>;
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
-    return part;
+    if (!peek) return part;
+    return peekSplit(part, peek).map((p, n) => (typeof p === 'string' ? p : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
   });
 }
 
@@ -87,7 +91,10 @@ function textKey(text: string): string {
 }
 
 // explore: the note's topic, to give each main heading an "Explore in ChatGPT" link for that section.
-function parse(text: string, quizKey = textKey(text), explore?: ExploreContext): { out: ReactNode[]; speech: string[] } {
+// peek: make the first mention of each cable, device or tool in a section open its picture (networking notes).
+function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek = false): { out: ReactNode[]; speech: string[] } {
+  const seen = peek ? new Set<string>() : undefined;
+  const ink = (t: string, key: string) => inline(t, key, seen);
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
   const fences: string[] = [];
   const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
@@ -139,7 +146,8 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
         while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end++;
         gpt = <ExploreGpt heading={h[2]} ctx={explore} excerpt={sectionExcerpt(lines.slice(i + 1, end))} />;
       }
-      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{inline(h[2], `h${k}`)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{inline(h[2], `h${k}`)}</h4>, `${h[2]}.`);
+      if (level <= 2) seen?.clear();
+      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{ink(h[2], `h${k}`)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{ink(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
 
@@ -148,11 +156,13 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
       while (i < lines.length && /^\s*>/.test(lines[i])) { parts.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
       const body = parts.filter((t) => t.trim());
       const kind = CALLOUT.find(([re]) => re.test(body[0] ?? ''))?.[1] ?? 'tip';
+      // The exam-focus box is a summary list of everything; its words stay plain so the box does not fill with links.
+      const fmt = kind === 'focus' ? inline : ink;
       add(
         <div key={k++} className={`nb-callout ${kind}`}>
           {body.map((t, n) => (/^[-*•]\s+/.test(t)
-            ? <div key={n} className="nb-callout-li">{inline(t.replace(/^[-*•]\s+/, ''), `cl${n}`)}</div>
-            : <p key={n}>{inline(t, `cp${n}`)}</p>))}
+            ? <div key={n} className="nb-callout-li">{fmt(t.replace(/^[-*•]\s+/, ''), `cl${n}`)}</div>
+            : <p key={n}>{fmt(t, `cp${n}`)}</p>))}
         </div>,
         body.map((t) => t.replace(/^[-*•]\s+/, '')).join('. '),
       );
@@ -167,9 +177,9 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
       add(
         <div key={k++} className="nb-table">
           <table>
-            <thead><tr>{head.map((c, n) => <th key={n}>{inline(c, `th${n}`)}</th>)}</tr></thead>
+            <thead><tr>{head.map((c, n) => <th key={n}>{ink(c, `th${n}`)}</th>)}</tr></thead>
             {/* data-label: on phones each row shows as a card, with the column name above each value. */}
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m} data-label={label(head[m] ?? '')}>{inline(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m} data-label={label(head[m] ?? '')}>{ink(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),
@@ -185,7 +195,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
         <ul key={k++}>
           {items.map((t, n) => (/^\*\*(Answer|उत्तर)/.test(t)
             ? <li key={n} className="nb-answer"><details><summary>{t.startsWith('**उ') ? 'उत्तर देखें' : 'Show answer'}</summary>{inline(t, `li${n}`)}</details></li>
-            : <li key={n}>{inline(t, `li${n}`)}</li>))}
+            : <li key={n}>{ink(t, `li${n}`)}</li>))}
         </ul>,
         items.join('. '),
       );
@@ -195,13 +205,13 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext):
     if (/^\s*\d+[.)]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+[.)]\s+/, '')); i++; }
-      add(<ol key={k++}>{items.map((t, n) => <li key={n}>{inline(t, `ol${n}`)}</li>)}</ol>, items.map((t, n) => `${n + 1}. ${t}`).join('. '));
+      add(<ol key={k++}>{items.map((t, n) => <li key={n}>{ink(t, `ol${n}`)}</li>)}</ol>, items.map((t, n) => `${n + 1}. ${t}`).join('. '));
       continue;
     }
 
     const para: string[] = [];
     while (i < lines.length && lines[i].trim() && !TOOL_LINE.test(lines[i]) && !/^(\u0002|#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && isDivider(lines[i + 1]))) { para.push(lines[i]); i++; }
-    add(<p key={k++}>{inline(para.join(' '), `p${k}`)}</p>, para.join(' '));
+    add(<p key={k++}>{ink(para.join(' '), `p${k}`)}</p>, para.join(' '));
   }
   // The score box sits right after the last question. Its spoken text is empty, so it is skipped when read aloud.
   if (questions > 1) {
@@ -216,8 +226,8 @@ export const noteSpeech = (text: string): string[] => parse(text).speech;
 
 // With reader on, every block gets a number (data-ra) and a small listen button, which Read Aloud picks up.
 // explore: the note's topic (and subject); each main heading then gets an "Explore in ChatGPT" link.
-export function NoteBody({ text, reader = false, explore }: { text: string; reader?: boolean; explore?: ExploreContext }) {
-  const { out } = parse(text, undefined, explore);
+export function NoteBody({ text, reader = false, explore, peek = false }: { text: string; reader?: boolean; explore?: ExploreContext; peek?: boolean }) {
+  const { out } = parse(text, undefined, explore, peek);
   if (!reader) return <div className="note-body">{out}</div>;
   return (
     <div className="note-body reader">

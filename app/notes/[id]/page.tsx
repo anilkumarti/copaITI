@@ -19,7 +19,7 @@ export default async function NotePage(
   const user = await requireUser();
   const { data: note } = await supabase
     .from('notes')
-    .select('id, topic_id, author_id, author_name, official, title, body, difficulty, status, created_at, updated_at, topics(name_en, subjects(name_en))')
+    .select('id, topic_id, author_id, author_name, official, title, body, difficulty, status, created_at, updated_at, topics(name_en, subjects(name_en, slug))')
     .eq('id', params.id)
     .maybeSingle();
   if (!note) notFound();
@@ -29,7 +29,7 @@ export default async function NotePage(
     supabase.from('note_likes').select('*', { count: 'exact', head: true }).eq('note_id', note.id),
     supabase.from('note_likes').select('note_id').eq('note_id', note.id).eq('user_id', user.id).maybeSingle(),
   ]);
-  const topic = note.topics as unknown as { name_en: string; subjects: { name_en: string } | null } | null;
+  const topic = note.topics as unknown as { name_en: string; subjects: { name_en: string; slug: string } | null } | null;
   const isAdmin = profile?.role === 'admin';
   const isOwner = note.author_id === user.id;
   const isGuest = user.guest;
@@ -58,7 +58,7 @@ export default async function NotePage(
 
       <NoteToc text={note.body} />
       <div className="card" id="note-reader">
-        <NoteBody text={note.body} reader explore={{ topic: topic?.name_en ?? note.title, subject: topic?.subjects?.name_en }} />
+        <NoteBody text={note.body} reader explore={{ topic: topic?.name_en ?? note.title, subject: topic?.subjects?.name_en }} peek={topic?.subjects?.slug === 'networking'} />
       </div>
 
       <div className="card note-actions">
