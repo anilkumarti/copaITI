@@ -4,7 +4,7 @@
 .rv-head h1 { margin: 0; }
 .rv-head p { margin: 4px 0 0; color: var(--muted); }
 .rv-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; margin-bottom: 12px; }
-.rv-sec-head h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
+.rv-sec-head h2 { margin: 0; font-size: 1.08rem; font-weight: 750; letter-spacing: -0.01em; }
 .rv-sec-head span { font-size: 0.84rem; color: var(--muted); }
 
 /* Hero: today on the left, the next seven days on the right. Same dark panel as Progress. */

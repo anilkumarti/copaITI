@@ -70,13 +70,14 @@ export default function SiteFooter({ signedIn = false, hasNav = false, userId = 
             </>
           )}
         </nav>
-        <div className="foot-col">
+        {/* A pitch for visitors; signed-in students already know, so their footer stays short. */}
+        {!signedIn && <div className="foot-col">
           <h3>How it helps</h3>
           <span>Full mocks: 100 questions in 2 hours</span>
           <span>Notes, cards and a quiz for every topic</span>
           <span>Revision that brings back what you missed</span>
           <span>An explanation for every question</span>
-        </div>
+        </div>}
       </div>
       <div className="foot-bottom">
         <div className="foot-stats">

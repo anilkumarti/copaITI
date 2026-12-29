@@ -21,7 +21,7 @@ import { FocusList, Milestones, Ring, SubjectMap, Weeks, ZONES, toneOf, zoneOf, 
 
 export const metadata = { title: 'Progress' };
 
-const PER_PAGE = 20;
+const PER_PAGE = 8; // recent tests on the page; "Show all tests" lists the rest (20 made the page very long on a phone)
 const WEEKS = 8;
 const EXAM_SEC = 72;
 

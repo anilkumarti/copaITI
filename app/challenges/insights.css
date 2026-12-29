@@ -40,7 +40,7 @@
 /* Lists. */
 .chp-box { padding: 18px 20px; }
 .chp-box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
-.chp-box-head h2 { margin: 0; font-size: 1.15rem; }
+.chp-box-head h2 { margin: 0; font-size: 1.08rem; font-weight: 750; letter-spacing: -0.01em; }
 .chp-tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(15, 23, 42, 0.05); }
 .chp-tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: #5d6879; text-decoration: none; }
 .chp-tabs a:hover { color: #0f172a; text-decoration: none; }

@@ -108,6 +108,13 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           <ReadAloud segments={noteSpeech(body)} containerId="note-reader" title="Listen to this note" resumeKey={`note-${note.id}`} />
           <NoteToc text={body} />
           <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader explore={{ topic: t.name_en, subject: t.subject_en }} peek={body !== hindi ? peekSetFor(t.subject_slug, t.topic_slug) : undefined} tips={tipMap && { map: tipMap, hindiFirst: language === 'hi' }} /></div>
+          {/* The note is many screens long; the quiz is also offered where reading ends, not only at the top. */}
+          {t.available > 0 && (
+            <div className="note-end">
+              <span><b>Done reading?</b> Check what stuck.</span>
+              <form action={startTopicQuiz}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn" pendingText="Starting…">Quiz: {Math.min(10, t.available)} questions</SubmitButton></form>
+            </div>
+          )}
           <SeeIt text={note.body ?? ''} max={8} order="most" label="See these in real photos" />
           <AskNote noteId={note.id} guest={user.guest} />
           <p><Link href={`/notes/${note.id}`}>Report a mistake in this note</Link></p>

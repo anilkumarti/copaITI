@@ -162,7 +162,7 @@ a.card:active, .tile:active { transform: scale(0.985); }
 }
 .tile-icon { border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); }
 .card-head { margin-bottom: 14px; }
-.card-head h2 { font-size: 1.08rem; }
+.card-head h2 { font-size: 1.08rem; font-weight: 750; letter-spacing: -0.01em; } /* one card-title style on every page */
 .card-head h2::before { width: 4px; border-radius: 4px; background: linear-gradient(180deg, #3b82f6, #6366f1); }
 .card-head .hint { color: var(--muted); }
 .hero-card { background: var(--card); }

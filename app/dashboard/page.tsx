@@ -87,7 +87,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
           <p>{daysLeft === 0 ? 'Last day of your plan. Good luck.' : home.today_answered > 0 ? `${home.today_answered} ${home.today_answered === 1 ? 'question' : 'questions'} answered today. Keep going.` : 'Here is what to do today.'}</p>
         </div>
         <div className="dh-pills">
-          <span className={`dh-pill streak${streak > 0 ? ' on' : ''}`} title={`Best streak: ${home.streak?.best ?? streak} days`}><Icon name="flame" size={16} /> <b>{streak}</b> {streak === 1 ? 'day' : 'days'} streak</span>
+          <span className={`dh-pill streak${streak > 0 ? ' on' : ''}`} title={`Best streak: ${home.streak?.best ?? streak} days`}><Icon name="flame" size={16} /> <b>{streak}</b> {streak === 1 ? 'day' : 'days'}<span className="dh-pill-x"> streak</span></span>
           {!user.guest && (
             <Link href="/leaderboard" className="dh-lb" aria-label={rank ? `Leaderboard: you are ranked ${rank.rank} of ${rank.of}` : 'Leaderboard'}>
               <Icon name="trophy" size={17} /> Leaderboard
@@ -127,7 +127,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       <section className="dh-today" aria-labelledby="dh-today">
         <span className="dh-blob a" aria-hidden="true" /><span className="dh-blob b" aria-hidden="true" />
         <div className="dh-today-card">
-        <div className="dh-today-head"><h2 id="dh-today">Today</h2><Link href="/plan" className="dh-link">{plan ? 'See your plan' : 'Make a study plan'} <span aria-hidden="true">→</span></Link></div>
+        <div className="dh-today-head"><h2 id="dh-today">Today</h2>{plan && <Link href="/plan" className="dh-link">See your plan <span aria-hidden="true">→</span></Link>}</div>
         <Goal done={home.today_answered} goal={goal} days={home.days} today={home.today} streak={streak} />
         {/* Always in view: revision and the daily challenge. The rest of today's plan folds away. */}
         <ul className="todo">
@@ -356,7 +356,8 @@ async function QuickFacts({ topic, language, earlier = false }: { topic: TopicRo
   return (
     <QuickFactsList
       topicId={topic.topic_id}
-      title={`${earlier ? 'Keep fresh: ' : ''}Facts on ${biText(topic.name_en, topic.name_hi, language)}`}
+      heading={earlier ? 'Keep it fresh' : 'Quick revision'}
+      title={`Facts on ${biText(topic.name_en, topic.name_hi, language)}`}
       facts={cards.map((c) => ({ id: c.id, front: <Bi en={c.front_en} hi={c.front_hi} lang={language} />, back: <Bi en={c.back_en} hi={c.back_hi} lang={language} /> }))}
     />
   );
