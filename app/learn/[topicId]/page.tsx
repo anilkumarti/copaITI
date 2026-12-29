@@ -13,6 +13,7 @@ import { weightOf } from '@/lib/examWeights';
 import WeightBadge from '@/components/WeightBadge';
 import { asLang, biText } from '@/lib/lang';
 import { NoteBody, NoteToc, noteSpeech } from '@/lib/noteMarkdown';
+import { peekSetFor } from '@/lib/visulator/peek';
 import { loadTopic, topicPrompt, type NoteRow } from '@/lib/notes';
 import { FEW, getTopics, pctOf, progressText, progressTone } from '@/lib/overview';
 import { getProfile, requireUser } from '@/lib/session';
@@ -101,7 +102,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           {hindi && <div style={{ margin: '0 0 12px' }}><LangSwitch value={language} userId={user.id} /></div>}
           <ReadAloud segments={noteSpeech(body)} containerId="note-reader" title="Listen to this note" resumeKey={`note-${note.id}`} />
           <NoteToc text={body} />
-          <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader explore={{ topic: t.name_en, subject: t.subject_en }} peek={t.subject_slug === 'networking' && body !== hindi} /></div>
+          <div className="card" id="note-reader" lang={body === hindi ? 'hi' : undefined}><NoteBody text={body} reader explore={{ topic: t.name_en, subject: t.subject_en }} peek={body !== hindi ? peekSetFor(t.subject_slug, t.topic_slug) : undefined} /></div>
           <SeeIt text={note.body ?? ''} max={8} order="most" label="See these in real photos" />
           <AskNote noteId={note.id} guest={user.guest} />
           <p><Link href={`/notes/${note.id}`}>Report a mistake in this note</Link></p>

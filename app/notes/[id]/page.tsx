@@ -5,6 +5,7 @@ import SubmitButton from '@/components/SubmitButton';
 import { formatDateTime } from '@/lib/format';
 import ReadAloud from '@/components/ReadAloud';
 import { NoteBody, NoteToc, noteSpeech } from '@/lib/noteMarkdown';
+import { peekSetFor } from '@/lib/visulator/peek';
 import { noteLevel } from '@/lib/notes';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
@@ -19,7 +20,7 @@ export default async function NotePage(
   const user = await requireUser();
   const { data: note } = await supabase
     .from('notes')
-    .select('id, topic_id, author_id, author_name, official, title, body, difficulty, status, created_at, updated_at, topics(name_en, subjects(name_en, slug))')
+    .select('id, topic_id, author_id, author_name, official, title, body, difficulty, status, created_at, updated_at, topics(name_en, slug, subjects(name_en, slug))')
     .eq('id', params.id)
     .maybeSingle();
   if (!note) notFound();
@@ -29,7 +30,7 @@ export default async function NotePage(
     supabase.from('note_likes').select('*', { count: 'exact', head: true }).eq('note_id', note.id),
     supabase.from('note_likes').select('note_id').eq('note_id', note.id).eq('user_id', user.id).maybeSingle(),
   ]);
-  const topic = note.topics as unknown as { name_en: string; subjects: { name_en: string; slug: string } | null } | null;
+  const topic = note.topics as unknown as { name_en: string; slug: string; subjects: { name_en: string; slug: string } | null } | null;
   const isAdmin = profile?.role === 'admin';
   const isOwner = note.author_id === user.id;
   const isGuest = user.guest;
@@ -58,7 +59,7 @@ export default async function NotePage(
 
       <NoteToc text={note.body} />
       <div className="card" id="note-reader">
-        <NoteBody text={note.body} reader explore={{ topic: topic?.name_en ?? note.title, subject: topic?.subjects?.name_en }} peek={topic?.subjects?.slug === 'networking'} />
+        <NoteBody text={note.body} reader explore={{ topic: topic?.name_en ?? note.title, subject: topic?.subjects?.name_en }} peek={peekSetFor(topic?.subjects?.slug, topic?.slug)} />
       </div>
 
       <div className="card note-actions">

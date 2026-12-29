@@ -1,8 +1,11 @@
-// "Peek": in the networking notes, the first mention of a cable, connector, device or tool in each section can be
+// "Peek": in the networking and hardware notes, the first mention of a cable, connector, device or tool in each section can be
 // tapped to open its Visulator card in a pop-up. This is only the small word list; the cards load on the first tap.
 // Terms match whole words. A term with no lower-case letters (UTP, NIC) must match its case; others ignore case.
 
+import { TERMS as HW_TERMS } from './seeit';
+
 export type PeekRef = { subject: 'networking' | 'hardware'; id: string };
+export type PeekSet = 'networking' | 'hardware';
 
 const PEEK: [subject: PeekRef['subject'], id: string, terms: string[]][] = [
   // Cables and connectors
@@ -46,34 +49,55 @@ const PEEK: [subject: PeekRef['subject'], id: string, terms: string[]][] = [
   ['hardware', 'punch-down', ['punch-down tool', 'punch down tool', 'punch-down', 'krone']],
 ];
 
-export const PEEK_REFS: PeekRef[] = PEEK.map(([subject, id]) => ({ subject, id }));
+// Hardware notes use the Hardware Visulator's "See it" words, minus a few that name an idea rather than a thing
+// to look at (electrical resistance, a capacitor's capacitance) or that are too common in running text.
+const HW_SKIP = new Set(['resistance', 'capacitance', 'fuse', 'cyan', 'magenta', 'TRS', 'first generation', 'second generation', 'third generation', 'fourth generation', '4th generation']);
+const HARDWARE: typeof PEEK = HW_TERMS.map(([id, , terms]) => ['hardware', id, terms.filter((t) => !HW_SKIP.has(t))]);
+
+// Phrases where a listed word means something else (the chipset's "Platform Controller Hub" is not a network hub,
+// a camera's "CMOS" sensor is not the CMOS battery). Words inside them stay plain.
+const NOT_HERE = ['Platform Controller Hub', 'CCD or CMOS', 'CMOS sensor', 'CMOS image sensor'];
+
+export const PEEK_REFS: Record<PeekSet, PeekRef[]> = {
+  networking: PEEK.map(([subject, id]) => ({ subject, id })),
+  hardware: HARDWARE.map(([subject, id]) => ({ subject, id })),
+};
 
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const B = '(?<![A-Za-z0-9-])';
 const A = '(?![A-Za-z0-9-])';
-// Longest terms first, so "shielded twisted pair" wins over "twisted pair" and "Cat 5e" over "Cat 5".
-const ALL = PEEK.flatMap(([subject, id, terms]) => terms.map((t) => ({ t, ref: { subject, id } as PeekRef }))).sort((a, b) => b.t.length - a.t.length);
-const exact = new Map(ALL.filter((x) => !/[a-z]/.test(x.t)).map((x) => [x.t, x.ref]));
-const loose = new Map(ALL.filter((x) => /[a-z]/.test(x.t)).map((x) => [x.t.toLowerCase(), x.ref]));
-const RE_SRC = `${B}(?:${ALL.map((x) => (/[a-z]/.test(x.t) ? `(?i:${esc(x.t)})` : esc(x.t))).join('|')})${A}`;
 
-let re: RegExp | null = null;
-function pattern(): RegExp {
+type Matcher = { exact: Map<string, PeekRef>; loose: Map<string, PeekRef>; re: RegExp };
+const matchers = new Map<PeekSet, Matcher>();
+
+function matcher(set: PeekSet): Matcher {
+  let m = matchers.get(set);
+  if (m) return m;
+  // Longest terms first, so "shielded twisted pair" wins over "twisted pair" and "Cat 5e" over "Cat 5".
+  const all = (set === 'hardware' ? HARDWARE : PEEK).flatMap(([subject, id, terms]) => terms.map((t) => ({ t, ref: { subject, id } as PeekRef })))
+    .sort((a, b) => b.t.length - a.t.length);
+  const exact = new Map(all.filter((x) => !/[a-z]/.test(x.t)).map((x) => [x.t, x.ref]));
+  const loose = new Map(all.filter((x) => /[a-z]/.test(x.t)).map((x) => [x.t.toLowerCase(), x.ref]));
+  let re: RegExp;
   // Inline (?i:) groups need a recent engine; fall back to one case-insensitive pattern checked against the case rule.
-  if (!re) {
-    try { re = new RegExp(RE_SRC, 'g'); } catch { re = new RegExp(`${B}(?:${ALL.map((x) => esc(x.t)).join('|')})${A}`, 'gi'); }
-  }
-  re.lastIndex = 0;
-  return re;
+  try { re = new RegExp(`${B}(?:${all.map((x) => (/[a-z]/.test(x.t) ? `(?i:${esc(x.t)})` : esc(x.t))).join('|')})${A}`, 'g'); }
+  catch { re = new RegExp(`${B}(?:${all.map((x) => esc(x.t)).join('|')})${A}`, 'gi'); }
+  m = { exact, loose, re };
+  matchers.set(set, m);
+  return m;
 }
 
 export type PeekPart = string | { text: string; ref: PeekRef };
 
 /** Splits text into plain parts and tappable terms. A concept is tapped only once: `seen` remembers the ones used. */
-export function peekSplit(text: string, seen: Set<string>): PeekPart[] {
+export function peekSplit(text: string, seen: Set<string>, set: PeekSet = 'networking'): PeekPart[] {
+  const { exact, loose, re } = matcher(set);
+  re.lastIndex = 0;
   const out: PeekPart[] = [];
   let last = 0;
-  for (const m of text.matchAll(pattern())) {
+  const skip = NOT_HERE.flatMap((p) => { const i = text.indexOf(p); return i < 0 ? [] : [[i, i + p.length]]; });
+  for (const m of text.matchAll(re)) {
+    if (skip.some(([a, b]) => m.index >= a && m.index < b)) continue;
     const ref = exact.get(m[0]) ?? loose.get(m[0].toLowerCase());
     if (!ref) continue; // a case-only match the fallback found, such as "nic" for NIC
     const key = `${ref.subject}/${ref.id}`;
@@ -85,4 +109,11 @@ export function peekSplit(text: string, seen: Set<string>): PeekPart[] {
   }
   if (last < text.length) out.push(text.slice(last));
   return out;
+}
+
+/** Which word list a note uses, from its subject and topic slugs; none for other subjects. */
+export function peekSetFor(subject?: string | null, topic?: string | null): PeekSet | undefined {
+  if (subject === 'networking') return 'networking';
+  if (subject === 'computer-hardware' || (subject === 'os-hardware' && topic === 'hardware')) return 'hardware';
+  return undefined;
 }

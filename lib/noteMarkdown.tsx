@@ -7,19 +7,20 @@ import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
-import { peekSplit } from './visulator/peek';
+import { peekSplit, type PeekSet } from './visulator/peek';
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
 // (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
 
 // peek: the concepts already made tappable in this section (networking notes only); plain text elsewhere.
-function inline(text: string, key: string, peek?: Set<string>): ReactNode[] {
+type Peek = { seen: Set<string>; set: PeekSet };
+function inline(text: string, key: string, peek?: Peek): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).flatMap((part, i): ReactNode | ReactNode[] => {
     // Bold text can hold `code` (for example **`<a>`**), so format the inside too.
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek)}</strong>;
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
     if (!peek) return part;
-    return peekSplit(part, peek).map((p, n) => (typeof p === 'string' ? p : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
+    return peekSplit(part, peek.seen, peek.set).map((p, n) => (typeof p === 'string' ? p : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
   });
 }
 
@@ -92,9 +93,9 @@ function textKey(text: string): string {
 
 // explore: the note's topic, to give each main heading an "Explore in ChatGPT" link for that section.
 // peek: make the first mention of each cable, device or tool in a section open its picture (networking notes).
-function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek = false): { out: ReactNode[]; speech: string[] } {
-  const seen = peek ? new Set<string>() : undefined;
-  const ink = (t: string, key: string) => inline(t, key, seen);
+function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek?: PeekSet): { out: ReactNode[]; speech: string[] } {
+  const pk = peek ? { seen: new Set<string>(), set: peek } : undefined;
+  const ink = (t: string, key: string) => inline(t, key, pk);
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
   const fences: string[] = [];
   const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
@@ -146,7 +147,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
         while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end++;
         gpt = <ExploreGpt heading={h[2]} ctx={explore} excerpt={sectionExcerpt(lines.slice(i + 1, end))} />;
       }
-      if (level <= 2) seen?.clear();
+      if (level <= 2) pk?.seen.clear();
       add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{ink(h[2], `h${k}`)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{ink(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
@@ -226,7 +227,7 @@ export const noteSpeech = (text: string): string[] => parse(text).speech;
 
 // With reader on, every block gets a number (data-ra) and a small listen button, which Read Aloud picks up.
 // explore: the note's topic (and subject); each main heading then gets an "Explore in ChatGPT" link.
-export function NoteBody({ text, reader = false, explore, peek = false }: { text: string; reader?: boolean; explore?: ExploreContext; peek?: boolean }) {
+export function NoteBody({ text, reader = false, explore, peek }: { text: string; reader?: boolean; explore?: ExploreContext; peek?: PeekSet }) {
   const { out } = parse(text, undefined, explore, peek);
   if (!reader) return <div className="note-body">{out}</div>;
   return (

@@ -7,13 +7,16 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve: (s, c, next) => next(/^\.\/[\w-]+$/.test(s) && c.parentURL?.includes('/lib/visulator/') ? `${s}.ts` : s, c) });
 
 const { VISUAL_SUBJECTS, visualItem, visualSubject } = await import('../lib/visulator/index.ts');
-const { PEEK_REFS, peekSplit } = await import('../lib/visulator/peek.ts');
-const taps = (text, seen = new Set()) => peekSplit(text, seen).filter((p) => typeof p !== 'string').map((p) => `${p.text}=${p.ref.id}`);
+const { PEEK_REFS, peekSplit, peekSetFor } = await import('../lib/visulator/peek.ts');
+const taps = (text, seen = new Set(), set = 'networking') => peekSplit(text, seen, set).filter((p) => typeof p !== 'string').map((p) => `${p.text}=${p.ref.id}`);
 
 test('every tappable term opens a real Visulator card', () => {
   assert.ok(VISUAL_SUBJECTS.length >= 2);
-  for (const r of PEEK_REFS) assert.ok(visualItem(visualSubject(r.subject), r.id), `${r.subject}/${r.id}`);
-  assert.equal(new Set(PEEK_REFS.map((r) => `${r.subject}/${r.id}`)).size, PEEK_REFS.length, 'a card is listed twice');
+  for (const refs of Object.values(PEEK_REFS)) {
+    for (const r of refs) assert.ok(visualItem(visualSubject(r.subject), r.id), `${r.subject}/${r.id}`);
+    assert.equal(new Set(refs.map((r) => `${r.subject}/${r.id}`)).size, refs.length, 'a card is listed twice');
+  }
+  assert.ok(PEEK_REFS.hardware.length >= 100);
 });
 
 test('terms match whole words, the right card, and only once', () => {
@@ -42,5 +45,20 @@ test('the networking notes have something to tap in their cable and device secti
   for (const f of ['networking-transmission-media', 'networking-devices']) {
     const body = readFileSync(new URL(`../content/notes/${f}.md`, import.meta.url), 'utf8');
     assert.ok(taps(body).length >= 15, `${f}: ${taps(body).length}`);
+  }
+});
+
+test('hardware notes use the hardware word list, and look-alike phrases stay plain', () => {
+  assert.equal(peekSetFor('networking', 'transmission-media'), 'networking');
+  assert.equal(peekSetFor('computer-hardware', 'cpu'), 'hardware');
+  assert.equal(peekSetFor('os-hardware', 'hardware'), 'hardware');
+  assert.equal(peekSetFor('os-hardware', 'windows'), undefined);
+  assert.equal(peekSetFor('mp-gk', null), undefined);
+  assert.deepEqual(taps('The SMPS powers the motherboard and a SO-DIMM.', new Set(), 'hardware'), ['SMPS=smps', 'motherboard=motherboard', 'SO-DIMM=ram-sodimm']);
+  assert.deepEqual(taps('one PCH (Platform Controller Hub); sensor (CCD or CMOS)', new Set(), 'hardware'), []);
+  assert.deepEqual(taps('The CMOS battery and a hub.', new Set(), 'hardware'), ['CMOS battery=cmos-battery', 'hub=hub']);
+  for (const f of ['computer-hardware-motherboard', 'computer-hardware-ports-connectors', 'computer-hardware-input-devices']) {
+    const body = readFileSync(new URL(`../content/notes/${f}.md`, import.meta.url), 'utf8');
+    assert.ok(taps(body, new Set(), 'hardware').length >= 15, f);
   }
 });

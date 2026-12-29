@@ -5,7 +5,7 @@
 
 export type SeeItHit = { id: string; title: string; href: string };
 
-const TERMS: [id: string, title: string, terms: string[]][] = [
+export const TERMS: [id: string, title: string, terms: string[]][] = [
   ['cpu', 'CPU', ['CPU', 'microprocessor', 'central processing unit']],
   ['cpu-socket', 'CPU socket', ['CPU socket', 'ZIF socket', 'LGA', 'PGA']],
   ['motherboard', 'Motherboard', ['motherboard', 'mother board', 'mainboard', 'system board']],
