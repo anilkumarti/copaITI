@@ -231,7 +231,12 @@ test('home_data and topic_overview show only the student’s own work', async ()
   const [{ n }] = await t.owner(`select count(*)::int as n from topics`);
   assert.equal(h.topics.length, n);
   const mine = h.topics.find((x) => x.topic_id === net.topic);
-  const [own] = await t.owner(`select attempted, correct from topic_stats where user_id = $1 and topic_id = $2`, [student.id, net.topic]);
+  // Each question once, by its latest answer.
+  const [own] = await t.owner(`select count(*)::int as attempted, count(*) filter (where is_correct)::int as correct from (
+      select distinct on (qv.question_id) aa.is_correct from attempt_answers aa join attempts a on a.id = aa.attempt_id and a.status = 'submitted'
+      join question_versions qv on qv.id = aa.question_version_id join questions q on q.id = qv.question_id
+      where aa.user_id = $1 and q.topic_id = $2 and aa.selected_key is not null and aa.is_correct is not null
+      order by qv.question_id, a.submitted_at desc, aa.attempt_id desc) x`, [student.id, net.topic]);
   assert.deepEqual([mine.attempted, mine.correct, mine.available, mine.cards], [own.attempted, own.correct, 30, 2]);
   assert.ok(mine.seen > 0 && mine.seen <= 30);
   assert.equal(h.board_ready, true, 'this student has finished tests, so rankings are open');
@@ -269,4 +274,24 @@ test('guests can revise too, and deleting an account removes its schedule', asyn
   assert.equal((await item(guest, q)).step, 0);
   await t.owner(`delete from auth.users where id = $1`, [guest.id]);
   assert.equal(await item(guest, q), undefined);
+});
+
+test('accuracy counts each question once, by its latest answer: a fixed mistake counts as right', async () => {
+  const u = await t.user('fixer');
+  const qs = (await t.owner(`select id, (select correct_key from question_keys where question_version_id = current_version_id) as k from questions where topic_id = $1 and status = 'published' order by id limit 2`, [net.topic]));
+  const wrong = (k) => (k === 'A' ? 'B' : 'A');
+  const mine = async () => {
+    const [{ h }] = await t.as(u, `select home_data() as h`);
+    const r = h.topics.find((x) => x.topic_id === net.topic);
+    return [r.attempted, r.correct, r.seen];
+  };
+  await once(u, qs[0].id, wrong(qs[0].k));
+  await once(u, qs[1].id, qs[1].k);
+  assert.deepEqual(await mine(), [2, 1, 2], 'one wrong, one right');
+  await once(u, qs[0].id, qs[0].k);
+  assert.deepEqual(await mine(), [2, 2, 2], 'the mistake answered right now counts as right; still 2 questions');
+  await once(u, qs[1].id, wrong(qs[1].k));
+  assert.deepEqual(await mine(), [2, 1, 2], 'a later wrong answer counts as wrong');
+  const [st] = await t.owner(`select attempted, correct from topic_stats where user_id = $1 and topic_id = $2`, [u.id, net.topic]);
+  assert.deepEqual([st.attempted, st.correct], [4, 2], 'the running totals are kept as before');
 });
