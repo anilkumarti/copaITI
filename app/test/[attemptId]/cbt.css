@@ -149,8 +149,12 @@ body:has(.cbt) .container { max-width: 1200px; }
 
 .cbt-offline { background: #fff4d6; color: #5c4400; padding: 8px 14px; font-size: .88rem; border-bottom: 1px solid #f0d58a; }
 
-.cbt-qbtn, .cbt-sheet-head, .cbt-sheet-bg { display: none; }
+.cbt-qbtn, .cbt-submit-top, .cbt-sheet-head, .cbt-sheet-bg { display: none; }
 @media (max-width: 760px) {
+  .cbt-submit-top { display: inline-flex; align-items: center; background: #fff; color: var(--cbt-blue); border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 0.82rem; min-height: 40px; flex-shrink: 0; cursor: pointer; }
+  .cbt-submit-top:disabled { opacity: 0.6; }
+  /* Room for Submit: practice mode already shows itself through the Show answer button. */
+  .cbt-practice-tag { display: none; }
   .cbt-qbtn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 0.82rem; min-height: 40px; flex-shrink: 0; }
   .cbt-sheet-bg { display: block; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 44; }
   .cbt-side {

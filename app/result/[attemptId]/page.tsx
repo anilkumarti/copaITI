@@ -178,7 +178,10 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const mainSubject = [...subjectCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const challengeHref = isMock ? '/challenges/new' : mainSubject ? `/challenges/new?kind=subject&test=${mainSubject}:25` : null;
   const title = attemptTitle({ ...attempt, paper: (attempt.papers as unknown as { title: string } | null)?.title, topic: named(attempt.topics), subject: named(attempt.subjects) });
-  const accuracy = attempt.accuracy !== null ? `${attempt.accuracy}%` : '–';
+  // 100.00 reads as 100%, 66.67 as 66.7%.
+  const accuracy = attempt.accuracy !== null ? `${Number(attempt.accuracy).toLocaleString('en-IN', { maximumFractionDigits: 1 })}%` : '–';
+  const answered = Number(attempt.correct ?? 0) + Number(attempt.incorrect ?? 0);
+  const totalQs = answered + Number(attempt.unattempted ?? 0);
   const minutes = attempt.time_taken_sec ? `${Math.max(1, Math.round(attempt.time_taken_sec / 60))} min` : '–';
 
   // Topics with a missed question, most missed first.
@@ -212,7 +215,8 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
   const shareEl = Number(attempt.max_score ?? 0) > 0 && (
     <ShareCard score={Number(attempt.correct ?? 0)} total={Number((attempt.correct ?? 0) + (attempt.incorrect ?? 0) + (attempt.unattempted ?? 0))} streak={streak} daily={!!attempt.daily_day} />
   );
-  const goodScore = Number(attempt.accuracy ?? 0) >= 70 || !!attempt.daily_day;
+  // Judged on the whole test, not just the answered questions: 1 right out of 10 is not a good score.
+  const goodScore = (totalQs > 0 && Number(attempt.correct ?? 0) / totalQs >= 0.7) || !!attempt.daily_day;
 
   const levelOf = new Map(((levels?.data ?? []) as { id: string; difficulty: number }[]).map((x) => [x.id, x.difficulty]));
   const wrongBefore = new Map<string, number>();
@@ -323,7 +327,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
         <div className="card stat success"><div className="label">Correct</div><div className="value">{attempt.correct}</div></div>
         <div className="card stat danger"><div className="label">Incorrect</div><div className="value">{attempt.incorrect}</div></div>
         <div className="card stat warn"><div className="label">Not answered</div><div className="value">{attempt.unattempted}</div></div>
-        <div className="card stat"><div className="label">Accuracy</div><div className="value">{accuracy}</div><div className="stat-sub">of the questions you answered</div></div>
+        <div className="card stat"><div className="label">Accuracy</div><div className="value">{accuracy}</div><div className="stat-sub">{attempt.unattempted > 0 ? `of the ${answered} you answered` : 'of the questions you answered'}</div></div>
         <div className="card stat"><div className="label">Time taken</div><div className="value">{minutes}</div></div>
       </div>
 
@@ -355,7 +359,9 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           <div className="next-title">
             {attempt.incorrect > 0
               ? weakestHere ? `Fix your ${weakestHere.wrong} ${weakestHere.wrong === 1 ? 'mistake' : 'mistakes'} in ${weakestHere.name}` : `Retry the ${attempt.incorrect} you got wrong`
-              : attempt.unattempted > 0 ? 'Good accuracy. Answer the questions you skipped next time.' : 'All correct. Try a harder one.'}
+              : attempt.unattempted > 0
+                ? answered * 2 < totalQs ? `You answered only ${answered} of ${totalQs}. Answer every question next time: wrong answers cost nothing.` : 'Good accuracy. Answer the questions you skipped next time.'
+                : 'All correct. Try a harder one.'}
           </div>
           {attempt.incorrect > 0 && <div className="next-body">Wrong answers also come back by themselves in your revision, starting tomorrow.</div>}
         </div>

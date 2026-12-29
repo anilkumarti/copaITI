@@ -36,10 +36,10 @@ export default function ChallengeBanner({ items }: { items: BannerChallenge[] })
     <div className="ch-banner" role="region" aria-label="Challenge">
       <div className="container ch-banner-in">
         <span className="ch-banner-icon" aria-hidden="true">🏆</span>
-        <div className="ch-banner-text">
+        <Link href={`/challenges/${c.id}`} className="ch-banner-text">
           <b>{who} challenged you{c.target ? <> to beat <span className="ch-banner-score">{c.target.score}/{c.target.max}</span></> : ''}</b>
           <span>{c.title} · {c.questions} questions · {Math.round(c.duration_sec / 60)} min{c.target ? ' · the same questions they took' : ''}</span>
-        </div>
+        </Link>
         <div className="ch-banner-actions">
           <form action={acceptAndStart}>
             <input type="hidden" name="id" value={c.id} />

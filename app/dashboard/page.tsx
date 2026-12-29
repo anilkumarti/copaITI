@@ -36,7 +36,6 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
   ]);
   const rank = rankData as { rank: number; of: number; accuracy: number } | null;
   if (!home) return null;
-  const { data: invites } = user.guest ? { data: 0 } : await createClient().rpc('challenge_invites_count');
   const language = asLang(profile?.language);
   const focus = profile?.focus_subjects ?? [];
   const goal = profile?.daily_goal ?? 20;
@@ -101,7 +100,6 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
 
       {error && <div className="notice error" role="alert">{error}</div>}
       {home.announcements.map((a) => <div key={a.id} className="notice announce" role="status"><Icon name="megaphone" size={16} /> {a.message}</div>)}
-      {Number(invites) > 0 && <div className="notice info" role="status"><Icon name="trophy" size={16} /> {Number(invites) === 1 ? 'A friend has challenged you.' : `${invites} friends have challenged you.`} <Link href="/challenges?tab=received">Reply now</Link></div>}
       {user.guest && <div className="notice info">You are a guest. Your results stay in this browser only and are lost if you sign out. <Link href="/signup">Create a free account</Link> to keep them.</div>}
       {home.today_answered >= goal && <Celebrate id={`goal-${home.today}`} message="Daily goal reached. Great work!" />}
       {milestone && <Celebrate id={`streak-${milestone}`} message={`${milestone}-day streak!`} />}
@@ -335,7 +333,7 @@ function Goal({ done, goal, days, today, streak }: { done: number; goal: number;
         <span>{pct >= 100 ? <Icon name="check" size={24} /> : <><b>{pct}</b><small>%</small></>}</span>
       </div>
       <div className="goal-main">
-        <div className="goal-line"><b>{done} of {goal} questions</b><span className="muted">{pct >= 100 ? 'Daily goal reached' : `${goal - done} to go for your daily goal`}</span></div>
+        <div className="goal-line"><b>{done >= goal ? `${done} ${done === 1 ? 'question' : 'questions'} today` : `${done} of ${goal} questions`}</b><span className="muted">{pct >= 100 ? `Daily goal of ${goal} reached ✓` : `${goal - done} to go for your daily goal`}</span></div>
         <details className="goal-edit">
           <summary>Change goal</summary>
           <form action={setDailyGoal} style={{ display: 'flex', gap: 8, marginTop: 8 }}>

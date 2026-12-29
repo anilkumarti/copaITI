@@ -466,6 +466,8 @@ export default function TestClient(props: Props) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
           <span>{counts.answered + counts.answeredMarked}/{questions.length}</span>
         </button>
+        {/* Phones only: the question list's Submit Test is hidden behind the button above. */}
+        <button type="button" className="cbt-submit-top" disabled={busy} onClick={() => setShowSubmit(true)}>Submit</button>
         {remaining !== null ? (
           <div className={`cbt-timer ${timerClass}`} translate="no" role="timer" aria-label="Time left">
             <div className="lbl">Time left</div>

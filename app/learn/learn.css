@@ -1,5 +1,5 @@
 /* Learn page: carry-on card, study tools, then subjects grouped by paper section. */
-.ln { display: grid; gap: 26px; }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; } /* minmax: never wider than the screen, whatever a child needs */
 .ln-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
 .ln-head h1 { margin: 0; }
 .ln-head p { margin: 4px 0 0; color: var(--muted); }
@@ -52,11 +52,11 @@
 .ln-tool-text span { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Paper sections and subjects. */
-.ln-section { display: grid; gap: 12px; }
+.ln-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .ln-section-head { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; padding: 0 2px; }
 .ln-section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
 .ln-section-head span { font-size: 0.86rem; color: var(--muted); }
-.ln-subjects { display: grid; gap: 10px; }
+.ln-subjects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .ln-subj { border-radius: 18px; background: var(--surface, #fff); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); transition: box-shadow 0.2s, border-color 0.2s; }
 .ln-subj:hover { box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08); }
 .ln-subj[open] { border-color: hsl(var(--h) 55% 82%); box-shadow: 0 10px 28px hsl(var(--h) 50% 40% / 0.1); }
@@ -85,7 +85,7 @@
 
 /* Topics inside an open subject. */
 .ln-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; padding: 4px 18px 18px; }
-.ln-audio { grid-column: 1 / -1; }
+.ln-audio { grid-column: 1 / -1; min-width: 0; }
 .ln-topic { display: grid; gap: 8px; padding: 13px 14px; border-radius: 14px; text-decoration: none; color: var(--text, #0f172a);
   background: hsl(var(--h) 60% 98%); border: 1px solid hsl(var(--h) 40% 91%); transition: background 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
 .ln-topic:hover { background: #fff; border-color: hsl(var(--h) 55% 78%); transform: translateY(-1px); box-shadow: 0 8px 18px hsl(var(--h) 50% 40% / 0.1); }
