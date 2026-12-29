@@ -63,6 +63,8 @@ test('hardware notes place the hardware tools, and every tool is used somewhere'
     'computer-hardware-data-representation-logic-gates': ['numconv'], 'computer-hardware-memory': ['memory'], 'computer-hardware-input-devices': ['io'],
     'computer-hardware-output-devices': ['io'], 'computer-hardware-ports-connectors': ['portid'], 'computer-hardware-troubleshooting': ['fix'],
     'computer-hardware-pc-assembly': ['assembly'], 'computer-hardware-motherboard': ['parts'], 'os-hardware-hardware': ['boot'],
+    'computer-hardware-storage-devices': ['storage'], 'computer-hardware-power-smps-ups': ['power'], 'computer-hardware-safety-first-aid-ewaste': ['safety'],
+    'computer-hardware-tools-lab-equipment': ['tools'], 'computer-hardware-preventive-maintenance': ['maint'], 'computer-hardware-laptops-mobile': ['laptop'], 'computer-hardware-network-hardware': ['nic'],
   };
   const used = new Set();
   for (const f of readdirSync(notesDir).filter((x) => x.endsWith('.md'))) {

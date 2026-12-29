@@ -65,6 +65,10 @@ A computer hardware lab needs tools to **open, fit, test and repair** PCs and ne
 - **Bootable USB** with OS installers and recovery tools.
 - **Benchmark and monitoring**: CPU-Z, HWMonitor (temperatures and voltages).
 
+Try it: set the multimeter dial and touch the probes on different things, then name the tool for each job.
+
+{{tool:tools}}
+
 ## 7. Asked in past papers
 - No question so far has been only about tools. The anti-static strap appears under safety.
 

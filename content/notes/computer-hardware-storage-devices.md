@@ -74,6 +74,10 @@
 | **File systems** | **FAT32** (max **4 GB per file**), **NTFS** (Windows), **exFAT** (pen drives), ext4 (Linux) |
 | **Partition** | A logical part of a disk (C:, D:); MBR (up to 2 TB, 4 primary) or **GPT** (larger disks, with UEFI) |
 
+Try it: name the storage, compare the drives, and put the discs in order of capacity.
+
+{{tool:storage}}
+
 ## 6. Asked in past papers
 - **TLC** NAND flash stores **three bits** in each cell (SLC 1, MLC 2, TLC 3, QLC 4).
 

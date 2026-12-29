@@ -63,6 +63,10 @@ A COPA lab mixes **electricity, heat, heavy equipment and chemicals**. Safety pr
 - The **crossed-out wheelie bin** symbol means "do not throw in normal waste".
 - India's first e-waste clinic was set up in **Bhopal** (2019).
 
+Try it: choose the right extinguisher, put the electric-shock steps in order, and check what is safe.
+
+{{tool:safety}}
+
 ## 7. Asked in past papers
 - A technician wears an **anti-static wrist strap** **to protect parts from static**; the strap sends the charge to earth.
 

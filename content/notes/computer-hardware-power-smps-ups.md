@@ -62,6 +62,10 @@ Mains power in India is **AC (alternating current) at 230 V, 50 Hz**. Computer c
 | **Spike / surge** | Sudden very high voltage |
 | Noise | Electrical interference on the line |
 
+Try it: match the SMPS wire colours, size a UPS for a lab desk, and name each power device.
+
+{{tool:power}}
+
 ## 5. Asked in past papers
 - The **SMPS** turns **AC into DC voltages**; a **UPS** gives power during a cut.
 

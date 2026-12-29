@@ -1872,6 +1872,10 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | Generations | **4G LTE**; **5G** (launched in India on **1 October 2022**) |
 | Airplane mode | Turns off all radios |
 
+Try it: laptop or desktop, and the mobile terms.
+
+{{tool:laptop}}
+
 ## 5. Asked in past papers
 - No question so far has been only about laptops and mobiles.
 
@@ -2297,6 +2301,10 @@ Try it: read the job and tap the part that does it.
 | **Patch panel** | | Neat termination point for many cables in a rack |
 
 - **PoE** (Power over Ethernet) sends power through the LAN cable to cameras and access points.
+
+Try it: read a MAC address, put the crimping steps in order, and test yourself.
+
+{{tool:nic}}
 
 ## 6. Asked in past papers
 - No hardware-only question so far; device questions appear in the networking subject.
@@ -2876,6 +2884,10 @@ Mains power in India is **AC (alternating current) at 230 V, 50 Hz**. Computer c
 | **Spike / surge** | Sudden very high voltage |
 | Noise | Electrical interference on the line |
 
+Try it: match the SMPS wire colours, size a UPS for a lab desk, and name each power device.
+
+{{tool:power}}
+
 ## 5. Asked in past papers
 - The **SMPS** turns **AC into DC voltages**; a **UPS** gives power during a cut.
 
@@ -3020,6 +3032,10 @@ Mains power in India is **AC (alternating current) at 230 V, 50 Hz**. Computer c
 
 Keep a **maintenance log** of what was done and when.
 
+Try it: pick a backup type and a day the disk fails, and see which backups you must restore.
+
+{{tool:maint}}
+
 ## 6. Asked in past papers
 - No question so far has been only about maintenance.
 
@@ -3162,6 +3178,10 @@ A COPA lab mixes **electricity, heat, heavy equipment and chemicals**. Safety pr
 - The **3 Rs**: **Reduce, Reuse, Recycle**. Wipe data before giving away a device.
 - The **crossed-out wheelie bin** symbol means "do not throw in normal waste".
 - India's first e-waste clinic was set up in **Bhopal** (2019).
+
+Try it: choose the right extinguisher, put the electric-shock steps in order, and check what is safe.
+
+{{tool:safety}}
 
 ## 7. Asked in past papers
 - A technician wears an **anti-static wrist strap** **to protect parts from static**; the strap sends the charge to earth.
@@ -3320,6 +3340,10 @@ A COPA lab mixes **electricity, heat, heavy equipment and chemicals**. Safety pr
 | **File systems** | **FAT32** (max **4 GB per file**), **NTFS** (Windows), **exFAT** (pen drives), ext4 (Linux) |
 | **Partition** | A logical part of a disk (C:, D:); MBR (up to 2 TB, 4 primary) or **GPT** (larger disks, with UEFI) |
 
+Try it: name the storage, compare the drives, and put the discs in order of capacity.
+
+{{tool:storage}}
+
 ## 6. Asked in past papers
 - **TLC** NAND flash stores **three bits** in each cell (SLC 1, MLC 2, TLC 3, QLC 4).
 
@@ -3468,6 +3492,10 @@ A computer hardware lab needs tools to **open, fit, test and repair** PCs and ne
 - **Diagnostic tools**: Windows Memory Diagnostic, chkdsk, **Device Manager**, Event Viewer.
 - **Bootable USB** with OS installers and recovery tools.
 - **Benchmark and monitoring**: CPU-Z, HWMonitor (temperatures and voltages).
+
+Try it: set the multimeter dial and touch the probes on different things, then name the tool for each job.
+
+{{tool:tools}}
 
 ## 7. Asked in past papers
 - No question so far has been only about tools. The anti-static strap appears under safety.

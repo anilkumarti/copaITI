@@ -63,6 +63,10 @@
 
 - **PoE** (Power over Ethernet) sends power through the LAN cable to cameras and access points.
 
+Try it: read a MAC address, put the crimping steps in order, and test yourself.
+
+{{tool:nic}}
+
 ## 6. Asked in past papers
 - No hardware-only question so far; device questions appear in the networking subject.
 

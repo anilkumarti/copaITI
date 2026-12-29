@@ -63,6 +63,10 @@
 
 Keep a **maintenance log** of what was done and when.
 
+Try it: pick a backup type and a day the disk fails, and see which backups you must restore.
+
+{{tool:maint}}
+
 ## 6. Asked in past papers
 - No question so far has been only about maintenance.
 

@@ -53,6 +53,10 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | Generations | **4G LTE**; **5G** (launched in India on **1 October 2022**) |
 | Airplane mode | Turns off all radios |
 
+Try it: laptop or desktop, and the mobile terms.
+
+{{tool:laptop}}
+
 ## 5. Asked in past papers
 - No question so far has been only about laptops and mobiles.
 

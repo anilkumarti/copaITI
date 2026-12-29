@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PROTO_TASKS, SECURE_PAIRS, TCP_UDP, parseSubnet, type NoteToolName, type Walkthrough } from '@/lib/netTools';
 import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
 import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult, DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, type TopoName } from '@/lib/netLabTools';
+import { CAPACITY_ORDER, CRIMP_ORDER, DAYS, FIRE_ITEMS, LAPTOP_ITEMS, MAINT_ITEMS, METER_MODES, METER_TARGETS, NETHW_ITEMS, POWER_FACTOR, POWER_ITEMS, SAFE_ITEMS, SHOCK_ORDER, STORAGE_COMPARE, STORAGE_ITEMS, TOOL_ITEMS, UPS_LOADS, WIRE_ITEMS, backupPlan, meterRead, readMac, upsSize, type BackupType, type FactCard, type MeterMode, type MeterTarget } from '@/lib/hwLabTools';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -29,6 +30,13 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'wireless') return <Switch parts={[['Wi-Fi', <Drill key="w" title="Wi-Fi standards and bands" items={WIFI_ITEMS} shuffleOptions />], ['Short range', <Drill key="s" title="Which wireless technology is it?" items={SHORT_RANGE_ITEMS} shuffleOptions />], ['1G–5G', <Drill key="g" title="Which mobile generation?" items={MOBILE_ITEMS} />], ['Security', <Order key="o" task={WIFI_SECURITY_ORDER} />]]} />;
   if (name === 'topology') return <Switch parts={[['Topology lab', <TopologyLab key="l" />], ['Which topology?', <Drill key="d" title="Which topology is it?" items={TOPO_ITEMS} shuffleOptions />]]} />;
   if (name === 'nettypes') return <Switch parts={[['Size', <Drill key="s" title="PAN, LAN, MAN or WAN?" items={NET_SIZE_ITEMS} />], ['Model', <Drill key="m" title="Peer-to-peer or client–server?" items={NET_MODEL_ITEMS} />], ['Intranet', <Drill key="i" title="Intranet, VPN and Ethernet" items={NET_ACCESS_ITEMS} shuffleOptions />], ['Duplex', <Drill key="d" title="Simplex, half-duplex or full-duplex?" items={DUPLEX_ITEMS} />]]} />;
+  if (name === 'storage') return <Switch parts={[['Which storage?', <Drill key="d" title="Which storage is it?" items={STORAGE_ITEMS} shuffleOptions />], ['Compare', <FactCompare key="c" title="Compare storage: tap one" cards={STORAGE_COMPARE} remember="HDDs need defragmenting, SSDs need TRIM; NVMe on PCIe is fastest; M.2 is a slot, not a speed." />], ['Capacity', <Order key="o" task={CAPACITY_ORDER} />]]} />;
+  if (name === 'power') return <Switch parts={[['Wires', <Drill key="w" title="SMPS wire colours and connectors" items={WIRE_ITEMS} />], ['UPS size', <UpsSizer key="u" />], ['Which device?', <Drill key="p" title="UPS types, power devices and problems" items={POWER_ITEMS} shuffleOptions />]]} />;
+  if (name === 'safety') return <Switch parts={[['Fire', <Drill key="f" title="Which extinguisher?" items={FIRE_ITEMS} shuffleOptions />], ['Shock', <Order key="o" task={SHOCK_ORDER} />], ['Safe or not?', <Drill key="s" title="Safety, first aid and e-waste" items={SAFE_ITEMS} shuffleOptions />]]} />;
+  if (name === 'tools') return <Switch parts={[['Multimeter', <Multimeter key="m" />], ['Which tool?', <Drill key="t" title="Which tool does this job?" items={TOOL_ITEMS} shuffleOptions />]]} />;
+  if (name === 'maint') return <Switch parts={[['Backups', <BackupPlanner key="b" />], ['Care', <Drill key="c" title="How often, and how?" items={MAINT_ITEMS} shuffleOptions />]]} />;
+  if (name === 'laptop') return <Drill title="Laptops and mobiles" items={LAPTOP_ITEMS} shuffleOptions />;
+  if (name === 'nic') return <Switch parts={[['MAC reader', <MacReader key="m" />], ['Crimp steps', <Order key="o" task={CRIMP_ORDER} />], ['Quiz', <Drill key="q" title="NIC, cables and devices" items={NETHW_ITEMS} shuffleOptions />]]} />;
   if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
   return <DevicePicker />;
 }
@@ -569,6 +577,144 @@ function TopologyLab() {
       <div className="nt-row">
         <span className="nt-hint" style={{ margin: 0 }}>{t.counts}</span>
         {broken.length > 0 && <button type="button" className="btn secondary nt-small" onClick={() => { setBroken([]); setLast(undefined); }}>Mend all</button>}
+      </div>
+    </Box>
+  );
+}
+
+// ---------- Tap-to-compare cards (storage) ----------
+function FactCompare({ title, cards, remember }: { title: string; cards: FactCard[]; remember: string }) {
+  const [at, setAt] = useState(0);
+  const c = cards[at];
+  return (
+    <Box title={title}>
+      <div className="nt-chips" role="group" aria-label="Choose one">
+        {cards.map((x, i) => <button key={x.name} type="button" className={`nt-chip${i === at ? ' on' : ''}`} aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}
+      </div>
+      <dl className="nt-grid" aria-live="polite">
+        {c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p className="nt-hint"><b>Remember:</b> {remember}</p>
+    </Box>
+  );
+}
+
+// ---------- UPS sizer ----------
+function UpsSizer() {
+  const [on, setOn] = useState<string[]>(['Desktop PC', 'LED monitor']);
+  const ticked = UPS_LOADS.filter((l) => on.includes(l.name));
+  const loads = ticked.filter((l) => !l.warn);
+  const watts = loads.reduce((a, l) => a + l.watts, 0);
+  const r = upsSize(watts);
+  const warn = ticked.find((l) => l.warn);
+  return (
+    <Box title="What size UPS? Tick what you will plug in">
+      <div className="nt-checks">
+        {UPS_LOADS.map((l) => (
+          <label key={l.name} className={`nt-check${on.includes(l.name) ? ' on' : ''}`}>
+            <input type="checkbox" checked={on.includes(l.name)} onChange={(e) => setOn(e.target.checked ? [...on, l.name] : on.filter((x) => x !== l.name))} />
+            <span>{l.name}</span><span className="muted">{l.watts} W</span>
+          </label>
+        ))}
+      </div>
+      <div className="nt-steps" aria-live="polite">
+        {watts === 0 ? <p>Tick at least one device to run on the UPS.</p> : (
+          <ol>
+            <li>Total load = {loads.map((l) => l.watts).join(' + ')} = <b>{watts} W</b>.</li>
+            <li>A UPS is sold in VA. Watts = VA × power factor ({POWER_FACTOR}), so VA = {watts} ÷ {POWER_FACTOR} = <b>{r.va} VA</b>.</li>
+            <li>{r.pick ? <>Pick the next size up: a <b>{r.pick} VA</b> UPS (gives about {r.pickWatts} W).</> : <>That is more than a 3000 VA lab UPS: split the load or use a bigger online UPS.</>}</li>
+          </ol>
+        )}
+        {warn && <p className="nq-result wrong"><b>{warn.name}:</b> {warn.warn}</p>}
+      </div>
+      <p className="nt-hint"><b>Remember:</b> backup time depends on battery size and load; a lighter load runs longer.</p>
+    </Box>
+  );
+}
+
+// ---------- Multimeter ----------
+function Multimeter() {
+  const [mode, setMode] = useState<MeterMode>(METER_MODES[0]);
+  const [target, setTarget] = useState<MeterTarget>(METER_TARGETS[0]);
+  const r = meterRead(mode, target);
+  return (
+    <Box title="Multimeter: set the dial, then touch the probes">
+      <p className="nt-label">Dial</p>
+      <div className="nt-chips" role="group" aria-label="Dial setting">
+        {METER_MODES.map((m) => <button key={m} type="button" className={`nt-chip${m === mode ? ' on' : ''}`} aria-pressed={m === mode} onClick={() => setMode(m)}>{m}</button>)}
+      </div>
+      <p className="nt-label" style={{ marginTop: 10 }}>Probes on</p>
+      <div className="nt-chips" role="group" aria-label="What the probes touch">
+        {METER_TARGETS.map((x) => <button key={x} type="button" className={`nt-chip${x === target ? ' on' : ''}`} aria-pressed={x === target} onClick={() => setTarget(x)}>{x}</button>)}
+      </div>
+      <div className={`nt-meter ${r.ok === 'danger' ? 'danger' : r.ok ? 'good' : 'off'}`} aria-live="polite">
+        <span className="nt-meter-lcd">{r.ok === 'danger' ? '⚠' : r.display}</span>
+        <span className="nt-meter-says"><b>{r.ok === 'danger' ? 'Stop! ' : r.ok ? 'Good. ' : 'Wrong setting. '}</b>{r.says}</span>
+      </div>
+      <p className="nt-hint"><b>Remember:</b> black lead in COM, red in VΩ. Voltage across, current in series, resistance with the power off.</p>
+    </Box>
+  );
+}
+
+// ---------- Backup planner ----------
+const BACKUP_TYPES: BackupType[] = ['Full', 'Incremental', 'Differential'];
+const BACKUP_NOTE: Record<BackupType, string> = {
+  Full: 'Each backup is slow and large, but a restore needs only the last one.',
+  Incremental: 'Each night is fastest and smallest, but a restore needs the full plus every incremental since.',
+  Differential: 'Nights grow larger through the week, but a restore needs only the full plus the last differential.',
+};
+function BackupPlanner() {
+  const [type, setType] = useState<BackupType>('Incremental');
+  const [fail, setFail] = useState(4);
+  const plan = backupPlan(type, fail);
+  const need = plan.filter((n) => n.needed);
+  return (
+    <Box title="Backup planner: the disk fails, what do you restore?">
+      <div className="nt-seg nt-topo-tabs" role="group" aria-label="Backup type">
+        {BACKUP_TYPES.map((b) => <button key={b} type="button" className={b === type ? 'on' : ''} aria-pressed={b === type} onClick={() => setType(b)}>{b}</button>)}
+      </div>
+      <p className="nt-label">The disk fails on</p>
+      <div className="nt-chips" role="group" aria-label="Day the disk fails">
+        {DAYS.slice(1).map((d, i) => <button key={d} type="button" className={`nt-chip${i + 1 === fail ? ' on' : ''}`} aria-pressed={i + 1 === fail} onClick={() => setFail(i + 1)}>{d}</button>)}
+      </div>
+      <ol className="nt-nights" aria-live="polite">
+        {plan.map((n) => (
+          <li key={n.day} className={n.needed ? 'need' : ''}>
+            <b>{n.day} night</b> <span className="nt-tag">{n.kind}</span> <span className="muted">copies {n.copies}</span>
+            {n.needed && <span className="nt-need">restore</span>}
+          </li>
+        ))}
+      </ol>
+      <p className="nq-result right">Restore <b>{need.length}</b> {need.length === 1 ? 'backup' : 'backups'}: {need.map((n) => `${n.day} (${n.kind.toLowerCase()})`).join(' → ')}. {BACKUP_NOTE[type]}</p>
+    </Box>
+  );
+}
+
+// ---------- MAC address reader ----------
+const MAC_EXAMPLES = ['3C-52-82-1A-7F-09', 'FF-FF-FF-FF-FF-FF', '01-00-5E-00-00-16', '02-42-AC-11-00-02'];
+function MacReader() {
+  const [text, setText] = useState(MAC_EXAMPLES[0]);
+  const r = readMac(text);
+  return (
+    <Box title="MAC address reader">
+      <label className="nt-label" htmlFor="nt-mac">Type a MAC address (from ipconfig /all or getmac)</label>
+      <input id="nt-mac" className="nt-input" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+      <div className="nt-chips">
+        {MAC_EXAMPLES.map((x) => <button key={x} type="button" className={`nt-chip${x === text ? ' on' : ''}`} onClick={() => setText(x)}>{x}</button>)}
+      </div>
+      <div aria-live="polite">
+        {'error' in r ? <p className="nt-error">{r.error}</p> : (
+          <>
+            <p className="nt-mac"><span className="oui">{r.oui}</span>-<span className="nic">{r.nic}</span></p>
+            <dl className="nt-grid">
+              <div><dt>Maker part (OUI)</dt><dd>{r.oui}</dd></div>
+              <div><dt>Card’s own part</dt><dd>{r.nic}</dd></div>
+              <div><dt>Sent to</dt><dd>{r.kind === 'Broadcast' ? 'Every device on the LAN' : r.kind === 'Multicast' ? 'A group of devices' : 'One device'} ({r.kind.toLowerCase()})</dd></div>
+              <div><dt>Address set</dt><dd>{r.admin}</dd></div>
+            </dl>
+            <p className="nt-hint">48 bits = 12 hex digits. First byte {r.oui.slice(0, 2)} = <code>{r.bits}</code>: its last bit {r.bits[7]} means {r.bits[7] === '1' ? 'a group of devices' : 'one device'}{r.kind === 'Unicast' ? <>; the bit before it {r.bits[6]} means {r.bits[6] === '1' ? 'set by software' : 'burned in by the maker'}.</> : '.'}</p>
+          </>
+        )}
       </div>
     </Box>
   );
