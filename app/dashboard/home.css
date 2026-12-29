@@ -1,4 +1,5 @@
-/* Home: header with streak and rank, a glass Today card, and two-column cards below. */
+/* Home: header with streak and rank; a dark hero with the one thing to do now and three numbers; the glass Today card;
+   shortcuts; the subject being studied and the marks to win; quick facts; the full forecast folded away. */
 .dash { display: grid; gap: 20px; }
 .dash > .card, .dash .dh-grid > .card, .dash .dh-facts > .card { margin-bottom: 0; }
 .dash > .notice { margin: 0; }
@@ -67,16 +68,6 @@
 .dh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .dh-grid.one { grid-template-columns: minmax(0, 1fr); }
 .dh-grid > .card { height: 100%; }
-.dh-syl-ring { --p: 0; flex: none; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%;
-  background: conic-gradient(#4f6bff calc(var(--p) * 1%), rgba(79, 107, 255, 0.14) 0); }
-.dh-syl-ring b { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--surface, #fff); font-size: 1.05rem; font-weight: 800; }
-.dh-weak-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.dh-weak-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 0; }
-.dh-weak-list li + li { border-top: 1px solid var(--border); }
-.dh-weak-list form { margin: 0; }
-.dh-acc { display: grid; place-items: center; width: 50px; height: 34px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.dh-acc.warn { color: #92400e; background: rgba(245, 158, 11, 0.15); }
-.dh-acc.bad { color: #991b1b; background: rgba(220, 38, 38, 0.1); }
 .dh-weak-name { display: grid; gap: 2px; min-width: 0; text-decoration: none; color: var(--text, #0f172a); }
 .dh-weak-name b { font-weight: 650; }
 .dh-weak-name:hover b { color: var(--brand-600, #274c94); }
@@ -97,3 +88,100 @@
   .dh-today .todo { grid-template-columns: 1fr; }
   .dh-facts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Hero: the same dark panel as Progress and Revise. */
+.dh-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; padding: 22px; border-radius: 24px; color: #eef2ff;
+  background: radial-gradient(120% 140% at 0% 0%, #2d4fb3 0%, #1b2f72 45%, #141f4d 100%); box-shadow: 0 18px 40px rgba(20, 31, 77, 0.28); }
+.dh-hero::after { content: ''; position: absolute; right: -120px; top: -130px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(52, 211, 184, 0.32), transparent 70%); pointer-events: none; }
+.dh-now { position: relative; z-index: 1; display: grid; gap: 8px; align-content: center; }
+.dh-eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb4f5; }
+.dh-kind { padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; letter-spacing: 0.04em; color: #fff; background: rgba(255, 255, 255, 0.14); }
+.dh-kind.tone-mistakes { background: rgba(248, 113, 113, 0.3); }
+.dh-kind.tone-mock { background: rgba(167, 139, 250, 0.35); }
+.dh-kind.tone-daily { background: rgba(251, 191, 36, 0.3); }
+.dh-kind.tone-revise { background: rgba(52, 211, 184, 0.3); }
+.dh-now h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; color: #fff; }
+.dh-now p { margin: 0; color: #d3dcfa; line-height: 1.5; max-width: 52ch; }
+.dh-now-act { margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+.dh-now-act form { margin: 0; }
+.dh-go { background: #fff; color: #1b2f72; border-color: transparent; font-weight: 750; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+.dh-go:hover { background: #eef2ff; color: #1b2f72; }
+
+.dh-stats { position: relative; z-index: 1; display: grid; gap: 10px; }
+.dh-stat { display: grid; gap: 4px; padding: 12px 14px; border-radius: 16px; text-decoration: none; color: #fff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); transition: background 0.15s; }
+a.dh-stat:hover { background: rgba(255, 255, 255, 0.12); }
+.dh-stat-l { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9fb4f5; }
+.dh-stat-v { display: flex; align-items: baseline; gap: 4px; font-size: 1.7rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dh-stat-v small { font-size: 0.85rem; font-weight: 700; color: #aab8e6; }
+.dh-stat-v.sm { font-size: 1.15rem; }
+.dh-stat-v em { margin-left: 8px; font-style: normal; font-size: 0.82rem; font-weight: 750; }
+.dh-stat-v em.up { color: #6ee7b7; } .dh-stat-v em.down { color: #fca5a5; }
+.dh-stat-bar { position: relative; display: block; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.dh-stat-bar > i { display: block; height: 100%; border-radius: 6px; background: #34d3b8; }
+.dh-stat-bar.range { overflow: visible; }
+.dh-stat-bar.range b { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: rgba(129, 160, 255, 0.55); }
+.dh-stat-bar.range i { position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px; border-radius: 2px; background: #fff; }
+.dh-stat-s { font-size: 0.78rem; color: #aab8e6; }
+@media (min-width: 1001px) { .dh-stats { grid-template-columns: 1fr 1fr; } .dh-stat.score { grid-column: 1 / -1; } }
+
+/* Shortcuts. */
+.dh-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dh-q { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; text-decoration: none; color: var(--text, #0f172a);
+  background: var(--surface, #fff); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); transition: transform 0.15s, box-shadow 0.15s; }
+.dh-q:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09); }
+.dh-q .tile-icon { width: 40px; height: 40px; flex: none; border-radius: 12px; }
+.dh-q > span:last-child { display: grid; min-width: 0; }
+.dh-q b { font-weight: 750; }
+.dh-q small { font-size: 0.78rem; color: var(--muted); }
+
+/* Studying now and marks to win. */
+.dh-sub { margin: -4px 0 10px; font-size: 0.86rem; color: var(--muted); }
+.dh-sub b { color: var(--text, #0f172a); }
+.dh-sbar { display: block; height: 6px; border-radius: 6px; background: #eef2ff; overflow: hidden; margin-bottom: 8px; }
+.dh-sbar i { display: block; height: 100%; background: linear-gradient(90deg, #4f6bff, #34d3b8); }
+.dh-topics { list-style: none; margin: 0; padding: 0; display: grid; }
+.dh-topics li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 2px; }
+.dh-topics li + li { border-top: 1px solid var(--border); }
+.dh-topics i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 0.72rem; font-weight: 800; color: #fff; border: 2px solid #cbd5e1; }
+.dh-topics li.done i { background: #16a34a; border-color: #16a34a; }
+.dh-topics li.next i { border-color: #4f6bff; box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.18); }
+.dh-topics li.started i { border-color: #f59e0b; }
+.dh-topics a { min-width: 0; text-decoration: none; color: var(--text, #0f172a); font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh-topics li.done a { color: var(--muted); font-weight: 500; }
+.dh-topics li.next a { color: #2b46b8; font-weight: 750; }
+.dh-topics a:hover { text-decoration: underline; }
+.dh-tag { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 750; color: #475569; background: #f1f5f9; white-space: nowrap; }
+.dh-tag.next { color: #fff; background: #4f6bff; }
+.dh-tag.good { color: #166534; background: #dcfce7; } .dh-tag.warn { color: #92400e; background: #fef3c7; } .dh-tag.bad { color: #991b1b; background: #fee2e2; }
+.dh-more { display: inline-block; margin-top: 8px; }
+.dh-gain-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dh-gain-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; }
+.dh-gain-list li + li { border-top: 1px solid var(--border); }
+.dh-gain-list form { margin: 0; }
+.dh-gain { display: grid; place-items: center; min-width: 50px; height: 34px; padding: 0 6px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; color: #166534; background: #dcfce7; font-variant-numeric: tabular-nums; }
+
+/* The full forecast, folded. */
+.dh-fold { border-radius: 18px; background: var(--surface, #fff); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); scroll-margin-top: 90px; }
+.dh-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
+.dh-fold > summary::-webkit-details-marker { display: none; }
+.dh-fold > summary::before { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px; border-right: 2px solid #64748b; border-bottom: 2px solid #64748b; transform: rotate(-45deg); transition: transform 0.15s; }
+.dh-fold[open] > summary::before { transform: rotate(45deg); }
+.dh-fold > summary span { display: grid; gap: 2px; }
+.dh-fold > summary small { font-size: 0.82rem; color: var(--muted); }
+.dh-fold > .card { margin: 0; border: 0; box-shadow: none; padding-top: 0; }
+
+@media (max-width: 1000px) {
+  .dh-hero { grid-template-columns: 1fr; }
+  .dh-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dh-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .dh-hero { padding: 16px; border-radius: 20px; }
+  .dh-stats { grid-template-columns: 1fr 1fr; }
+  .dh-stat.score { grid-column: 1 / -1; }
+  .dh-stat-v { font-size: 1.4rem; }
+  .dh-now-act > .btn, .dh-now-act > form, .dh-now-act form .btn { width: 100%; justify-content: center; }
+  .dh-q { padding: 12px; gap: 10px; }
+  .dh-q small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dh-q, .dh-fold > summary::before { transition: none; } .dh-q:hover { transform: none; } }
