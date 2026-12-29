@@ -149,7 +149,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
         <div style={{ display: 'grid', gap: 10, maxWidth: 560 }}>
           <p className="muted" style={{ margin: 0 }}>
             Rest the mouse on a note heading, or tap the small bulb beside it on a phone, to see that section explained in
-            simple English or Hindi. Ready for Networking now; more subjects are coming.
+            simple English or Hindi. Ready for Networking and Computer Hardware; more subjects are coming.
           </p>
           <SimpleTipSwitch on={tipsOn} userId={user.id} />
         </div>

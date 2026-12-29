@@ -10,9 +10,9 @@ const root = new URL('../', import.meta.url);
 const headings = (file) => readFileSync(new URL(`content/notes/${file}.md`, root), 'utf8').split('\n')
   .filter((l) => /^#{1,2}\s/.test(l)).map((l) => tipHeading(l.replace(/^#{1,2}\s+/, '')));
 
-test('every networking note has tips, and every tip matches a heading in its note', () => {
-  const net = TIP_KEYS.filter((k) => k.startsWith('networking/'));
-  assert.equal(net.length, 10);
+test('every networking and hardware note has tips, and every tip matches a heading in its note', () => {
+  assert.equal(TIP_KEYS.filter((k) => k.startsWith('networking/')).length, 10);
+  assert.equal(TIP_KEYS.filter((k) => k.startsWith('computer-hardware/')).length, 18);
   for (const key of TIP_KEYS) {
     const [subject, topic] = key.split('/');
     const have = new Set(headings(key.replace('/', '-')));

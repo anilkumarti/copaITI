@@ -1,7 +1,7 @@
 // "In simple words": a short, everyday explanation for each main section of a note, in English and Hindi.
 // Keyed by "subject-slug/topic-slug", then by the section heading without its number ("5. Addresses" → "Addresses").
 // Written by hand and checked against the note, so they are free, instant and never contradict it.
-// Sections that are already a summary (exam insights, revision, practice questions…) have no tip.
+// Networking and Computer Hardware so far. Sections that are already a summary (exam insights, revision, practice questions…) have no tip.
 
 export type SimpleTip = { en: string; hi: string };
 type TipBook = Record<string, Record<string, SimpleTip>>;
@@ -264,6 +264,344 @@ const TIPS: TipBook = {
     'Sharing files and printers in Windows': {
       en: 'A workgroup is a few equal PCs sharing with each other; a domain has one main server that controls all logins. You share a folder from its Properties, open it with \\\\PC\\Share, and can give it a drive letter like Z:.',
       hi: 'Workgroup कुछ बराबर PC हैं जो आपस में शेयर करते हैं; domain में एक मुख्य server सभी लॉगिन नियंत्रित करता है। फ़ोल्डर उसकी Properties से शेयर होता है, \\\\PC\\Share से खुलता है, और उसे Z: जैसा drive letter दिया जा सकता है।',
+    },
+  },
+
+  'computer-hardware/fundamentals': {
+    Characteristics: {
+      en: 'A computer is very fast, very accurate, never gets tired and can store a huge amount of data. But it has no brain of its own (no IQ): it only does exactly what its program tells it. Most "computer mistakes" are really wrong data or a wrong program.',
+      hi: 'कंप्यूटर बहुत तेज़, बहुत सटीक है, कभी थकता नहीं और बहुत सारा डेटा रख सकता है। पर उसका अपना दिमाग़ नहीं है (No IQ): वह वही करता है जो प्रोग्राम कहता है। ज़्यादातर "कंप्यूटर की गलती" असल में गलत डेटा या गलत प्रोग्राम की होती है।',
+    },
+    'Types by working': {
+      en: 'An analog computer measures things that change smoothly, like a speedometer needle. A digital computer counts in steps using only 0 and 1, like your PC. A hybrid uses both, like a hospital patient monitor or a petrol pump.',
+      hi: 'Analog कंप्यूटर लगातार बदलने वाली चीज़ें नापता है, जैसे स्पीडोमीटर की सुई। Digital कंप्यूटर सिर्फ़ 0 और 1 से गिनकर काम करता है, जैसे आपका PC। Hybrid दोनों का इस्तेमाल करता है, जैसे अस्पताल का मरीज़ मॉनिटर या पेट्रोल पंप।',
+    },
+    'Types by size and power': {
+      en: 'Computers are grouped by power, from smallest to biggest: micro (your PC or phone), mini (a department), mainframe (a bank with thousands of users) and supercomputer (weather and space research). India’s first supercomputer was PARAM 8000 by C-DAC in 1991.',
+      hi: 'कंप्यूटर ताक़त के हिसाब से छोटे से बड़े बाँटे जाते हैं: micro (आपका PC या फ़ोन), mini (एक विभाग), mainframe (हज़ारों यूज़र वाला बैंक) और supercomputer (मौसम और अंतरिक्ष शोध)। भारत का पहला supercomputer PARAM 8000 था, जिसे C-DAC ने 1991 में बनाया।',
+    },
+    Generations: {
+      en: 'Each generation is named by the main part inside: 1st vacuum tubes (huge and hot), 2nd transistors, 3rd ICs (many transistors on one chip), 4th microprocessors (a whole CPU on one chip, today’s PCs), 5th artificial intelligence.',
+      hi: 'हर पीढ़ी का नाम अंदर के मुख्य हिस्से से है: पहली vacuum tube (बहुत बड़े और गर्म), दूसरी transistor, तीसरी IC (एक chip पर कई transistor), चौथी microprocessor (पूरा CPU एक chip पर, आज के PC), पाँचवीं artificial intelligence।',
+    },
+    'Hardware, software and firmware': {
+      en: 'Hardware is what you can touch (keyboard, RAM). Software is the programs (Windows, Word). Firmware is software built permanently into a chip, like the BIOS. A peripheral is an extra device outside the main box, like a printer.',
+      hi: 'Hardware वह है जिसे छू सकते हैं (कीबोर्ड, RAM)। Software प्रोग्राम हैं (Windows, Word)। Firmware वह software है जो chip में हमेशा के लिए रखा होता है, जैसे BIOS। Peripheral मुख्य डिब्बे के बाहर जुड़ा अतिरिक्त डिवाइस है, जैसे प्रिंटर।',
+    },
+  },
+
+  'computer-hardware/data-representation-logic-gates': {
+    'Data units': {
+      en: 'A bit is one 0 or 1, the smallest piece. 4 bits make a nibble and 8 bits make a byte, which holds one letter. After that each unit is 1024 times the last: KB, MB, GB, TB. Network speed is counted in bits; file size in bytes.',
+      hi: 'Bit एक 0 या 1 है, सबसे छोटा हिस्सा। 4 bit से nibble और 8 bit से byte बनता है, जिसमें एक अक्षर आता है। उसके बाद हर इकाई पिछली से 1024 गुना है: KB, MB, GB, TB। नेटवर्क की स्पीड bit में और फ़ाइल का आकार byte में गिना जाता है।',
+    },
+    Conversions: {
+      en: 'To change a decimal number to binary, keep dividing by 2 and read the remainders from bottom to top. To go back, add the place values (128, 64, 32, 16, 8, 4, 2, 1) where there is a 1. For octal group binary in 3s; for hex group it in 4s.',
+      hi: 'Decimal संख्या को binary में बदलने के लिए 2 से भाग देते रहें और शेषफल नीचे से ऊपर पढ़ें। वापस बदलने के लिए जहाँ 1 है वहाँ की place value (128, 64, 32, 16, 8, 4, 2, 1) जोड़ें। Octal के लिए binary को 3-3 के समूह में, hex के लिए 4-4 के समूह में बाँटें।',
+    },
+    'Binary arithmetic': {
+      en: 'Binary adding is like normal adding, but 1 + 1 makes 10 (write 0, carry 1). For negative numbers, computers use 2’s complement: flip every bit, then add 1.',
+      hi: 'Binary में जोड़ना सामान्य जोड़ जैसा है, बस 1 + 1 = 10 (0 लिखो, 1 हासिल)। ऋणात्मक संख्याओं के लिए कंप्यूटर 2’s complement इस्तेमाल करता है: हर bit उलट दो, फिर 1 जोड़ दो।',
+    },
+    'Character codes': {
+      en: 'A computer only knows numbers, so every letter gets a number code. ASCII gives 128 English characters (A = 65). EBCDIC is IBM’s old code. Unicode covers almost every language, including Hindi and emoji.',
+      hi: 'कंप्यूटर सिर्फ़ संख्याएँ समझता है, इसलिए हर अक्षर को एक संख्या कोड मिलता है। ASCII में 128 अंग्रेज़ी अक्षर हैं (A = 65)। EBCDIC IBM का पुराना कोड है। Unicode में लगभग हर भाषा आती है, हिंदी और emoji भी।',
+    },
+    'Logic gates': {
+      en: 'A logic gate is a tiny switch circuit that gives 1 or 0. AND gives 1 only if all inputs are 1; OR gives 1 if any input is 1; NOT flips the input. NAND and NOR are "universal": any circuit can be built from just one of them.',
+      hi: 'Logic gate एक छोटा switch सर्किट है जो 1 या 0 देता है। AND तभी 1 देता है जब सभी input 1 हों; OR तब 1 देता है जब कोई भी input 1 हो; NOT input को उलट देता है। NAND और NOR "universal" हैं: इनमें से किसी एक से ही कोई भी सर्किट बन सकता है।',
+    },
+  },
+
+  'computer-hardware/cpu': {
+    'Parts of the CPU': {
+      en: 'The CPU is the brain. The ALU is the calculator inside it (adding, comparing). The Control Unit is the manager: it reads each instruction and tells every part what to do, but does no maths itself. Registers are tiny, super-fast pockets that hold what the CPU is working on right now.',
+      hi: 'CPU कंप्यूटर का दिमाग़ है। ALU उसके अंदर का कैलकुलेटर है (जोड़ना, तुलना करना)। Control Unit मैनेजर है: हर instruction पढ़कर हर हिस्से को बताता है क्या करना है, पर खुद हिसाब नहीं करता। Register छोटी, बहुत तेज़ जेबें हैं जिनमें CPU का अभी वाला काम रहता है।',
+    },
+    'Machine cycle': {
+      en: 'The CPU repeats four steps for every instruction, like following a recipe: fetch (get the next step), decode (understand it), execute (do it), store (save the result). Then it starts again with the next instruction.',
+      hi: 'CPU हर instruction के लिए चार कदम दोहराता है, जैसे रेसिपी पढ़कर खाना बनाना: fetch (अगला कदम लाना), decode (समझना), execute (करना), store (नतीजा रखना)। फिर अगले instruction के साथ यही दोबारा।',
+    },
+    'Performance terms': {
+      en: 'Clock speed (GHz) is how many steps the CPU takes each second. Cores are separate workers inside one CPU; a quad-core has 4. Cache is the CPU’s small, very fast memory. A 64-bit CPU handles bigger chunks at once and can use more RAM.',
+      hi: 'Clock speed (GHz) बताता है कि CPU हर सेकंड कितने कदम चलता है। Core एक CPU के अंदर अलग-अलग कामगार हैं; quad-core में 4। Cache CPU की छोटी, बहुत तेज़ memory है। 64-bit CPU एक बार में बड़े हिस्से संभालता है और ज़्यादा RAM इस्तेमाल कर सकता है।',
+    },
+    'CISC and RISC; makers': {
+      en: 'CISC chips (Intel, AMD in PCs) know many complex instructions. RISC chips (ARM in phones) use a few simple instructions that run very fast and use less power. That is why almost every phone uses ARM.',
+      hi: 'CISC chip (PC में Intel, AMD) कई जटिल instruction जानते हैं। RISC chip (फ़ोन में ARM) कुछ सरल instruction इस्तेमाल करते हैं जो बहुत तेज़ चलते हैं और कम बिजली लेते हैं। इसीलिए लगभग हर फ़ोन में ARM होता है।',
+    },
+  },
+
+  'computer-hardware/memory': {
+    RAM: {
+      en: 'RAM is the computer’s work table: whatever you are using right now sits on it. It is fast but forgets everything when power goes off (volatile). DRAM is the main RAM and must be refreshed again and again; SRAM is faster, costlier and used for cache.',
+      hi: 'RAM कंप्यूटर की काम करने वाली मेज़ है: जो अभी इस्तेमाल हो रहा है, वह इस पर रहता है। यह तेज़ है पर बिजली जाते ही सब भूल जाती है (volatile)। DRAM मुख्य RAM है और इसे बार-बार refresh करना पड़ता है; SRAM ज़्यादा तेज़, महँगी है और cache में लगती है।',
+    },
+    ROM: {
+      en: 'ROM is memory that keeps its data even without power. It holds the start-up program (BIOS). Its types differ in how they can be rewritten: PROM once, EPROM after erasing with UV light, EEPROM and flash electrically.',
+      hi: 'ROM वह memory है जो बिना बिजली के भी अपना डेटा रखती है। इसमें शुरू होने वाला प्रोग्राम (BIOS) रहता है। इसके प्रकार इस बात में अलग हैं कि दोबारा कैसे लिखे जाते हैं: PROM एक बार, EPROM UV रोशनी से मिटाकर, EEPROM और flash बिजली से।',
+    },
+    'Cache and other memory terms': {
+      en: 'Cache is a small, very fast store right next to the CPU that keeps what it used recently, so it does not wait for RAM. Virtual memory borrows part of the disk as extra RAM when RAM is full, but it is much slower.',
+      hi: 'Cache CPU के ठीक पास एक छोटा, बहुत तेज़ भंडार है जो हाल में इस्तेमाल की गई चीज़ें रखता है, ताकि CPU को RAM का इंतज़ार न करना पड़े। RAM भर जाने पर virtual memory डिस्क के एक हिस्से को अतिरिक्त RAM की तरह इस्तेमाल करती है, पर यह बहुत धीमी है।',
+    },
+  },
+
+  'computer-hardware/storage-devices': {
+    'Hard disk drive (HDD)': {
+      en: 'An HDD stores data magnetically on spinning metal disks, read by a head on a moving arm, a bit like a record player. The disk is divided into circles (tracks) and slices (sectors). Faster spinning (7200 rpm) means faster reading.',
+      hi: 'HDD घूमती हुई धातु की डिस्क पर चुंबकीय रूप से डेटा रखता है, जिसे चलती बाँह पर लगा head पढ़ता है, कुछ-कुछ रिकॉर्ड प्लेयर जैसा। डिस्क गोल घेरों (track) और टुकड़ों (sector) में बँटी होती है। जितना तेज़ घूमे (7200 rpm), उतना तेज़ पढ़ना।',
+    },
+    'Solid state drive (SSD) and flash': {
+      en: 'An SSD has no moving parts: it stores data on flash chips, like a big pen drive. So it is much faster, silent and safe from shocks. NVMe SSDs in an M.2 slot are the fastest. They cost more per GB than hard disks.',
+      hi: 'SSD में कोई चलने वाला हिस्सा नहीं: यह flash chip पर डेटा रखता है, जैसे बड़ा पेन ड्राइव। इसलिए यह बहुत तेज़, बिना आवाज़ और झटकों से सुरक्षित है। M.2 slot वाले NVMe SSD सबसे तेज़ हैं। प्रति GB ये hard disk से महँगे हैं।',
+    },
+    'Optical discs': {
+      en: 'CDs, DVDs and Blu-ray discs are read by a laser. A shorter (bluer) laser makes smaller marks, so more data fits: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB. "R" means write once; "RW" means rewritable.',
+      hi: 'CD, DVD और Blu-ray डिस्क laser से पढ़ी जाती हैं। छोटी (नीली) laser छोटे निशान बनाती है, इसलिए ज़्यादा डेटा आता है: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB। "R" मतलब एक बार लिखो; "RW" मतलब बार-बार लिखो।',
+    },
+    'Other storage terms': {
+      en: 'RAID joins several disks so they act as one, for speed or safety. A partition splits one disk into parts like C: and D:. A file system is how files are arranged on a disk: FAT32 cannot hold a file over 4 GB; NTFS is Windows’ normal one.',
+      hi: 'RAID कई डिस्क को जोड़कर एक की तरह चलाता है, स्पीड या सुरक्षा के लिए। Partition एक डिस्क को C: और D: जैसे हिस्सों में बाँटता है। File system बताता है कि डिस्क पर फ़ाइलें कैसे रखी जाती हैं: FAT32 में 4 GB से बड़ी फ़ाइल नहीं आती; NTFS Windows का सामान्य file system है।',
+    },
+  },
+
+  'computer-hardware/motherboard': {
+    'Main parts': {
+      en: 'The motherboard is the main board everything plugs into, like the road network of a city. The CPU sits in its socket, RAM in its slots, the graphics card in a PCIe slot and drives on SATA or M.2. The chipset is the traffic police that moves data between them.',
+      hi: 'Motherboard वह मुख्य बोर्ड है जिसमें सब कुछ लगता है, जैसे शहर का सड़क नेटवर्क। CPU अपने socket में, RAM अपने slot में, graphics card PCIe slot में और ड्राइव SATA या M.2 पर लगती हैं। Chipset ट्रैफ़िक पुलिस है जो इनके बीच डेटा पहुँचाता है।',
+    },
+    'Form factors': {
+      en: 'Form factor is the size and shape of the board, so it fits the cabinet. ATX is the standard size, Micro-ATX is smaller with fewer slots, and Mini-ITX is the smallest. ATX also lets Windows switch the PC off by itself.',
+      hi: 'Form factor बोर्ड का आकार है, ताकि वह कैबिनेट में फ़िट हो। ATX सामान्य आकार है, Micro-ATX छोटा है और उसमें कम slot हैं, और Mini-ITX सबसे छोटा। ATX से Windows खुद PC बंद कर सकता है।',
+    },
+    'Makers and choosing a board': {
+      en: 'The CPU, its socket and the board’s chipset must match, like a plug and its socket. The board also decides which RAM you can use (DDR4 or DDR5) and how much. Common makers are ASUS, Gigabyte, MSI and ASRock.',
+      hi: 'CPU, उसका socket और बोर्ड का chipset मेल खाने चाहिए, जैसे प्लग और उसका सॉकेट। बोर्ड यह भी तय करता है कि कौन सी RAM (DDR4 या DDR5) और कितनी लग सकती है। आम कंपनियाँ ASUS, Gigabyte, MSI और ASRock हैं।',
+    },
+  },
+
+  'computer-hardware/bios-uefi-cmos-post': {
+    BIOS: {
+      en: 'The BIOS is the small program on a chip that wakes the computer up. It checks the parts, finds the disk with Windows and hands over control. You open its settings with a key like Del or F2 while the PC starts.',
+      hi: 'BIOS chip पर रखा छोटा प्रोग्राम है जो कंप्यूटर को जगाता है। यह हिस्सों को जाँचता है, Windows वाली डिस्क ढूँढता है और नियंत्रण उसे सौंप देता है। PC शुरू होते समय Del या F2 जैसी key दबाकर इसकी settings खुलती हैं।',
+    },
+    POST: {
+      en: 'POST is the computer’s self-check every time it starts, like a quick health check-up. If all is fine you hear one short beep. A different beep pattern tells you which part is faulty, for example long repeated beeps usually mean RAM.',
+      hi: 'POST हर बार शुरू होते समय कंप्यूटर की खुद की जाँच है, जैसे छोटा हेल्थ चेकअप। सब ठीक हो तो एक छोटी beep सुनाई देती है। अलग beep का पैटर्न बताता है कि कौन सा हिस्सा ख़राब है, जैसे बार-बार लंबी beep का मतलब आमतौर पर RAM।',
+    },
+    'CMOS and the battery': {
+      en: 'CMOS is a tiny memory that remembers the BIOS settings and the clock. A small coin battery (CR2032) keeps it alive when the PC is unplugged. If the date and time reset every time you start, the battery is dying.',
+      hi: 'CMOS एक छोटी memory है जो BIOS की settings और घड़ी याद रखती है। PC का प्लग निकलने पर एक छोटी सिक्का बैटरी (CR2032) इसे चालू रखती है। अगर हर बार शुरू करने पर तारीख़ और समय बदल जाए, तो बैटरी ख़त्म हो रही है।',
+    },
+    UEFI: {
+      en: 'UEFI is the modern replacement for the old BIOS. It starts faster, works with the mouse, supports very large disks (GPT) and has Secure Boot, which lets only trusted start-up programs run. Windows 11 needs it.',
+      hi: 'UEFI पुराने BIOS की आधुनिक जगह है। यह तेज़ शुरू होता है, mouse से चलता है, बहुत बड़ी डिस्क (GPT) संभालता है और इसमें Secure Boot है, जो सिर्फ़ भरोसेमंद start-up प्रोग्राम चलने देता है। Windows 11 को इसकी ज़रूरत है।',
+    },
+    'Boot order and flashing': {
+      en: 'Boot order is the list of places the PC looks for an operating system, in order. To install Windows from a pen drive, put USB first. Flashing means updating the BIOS; if power goes off during it, the board can stop working, so use a UPS.',
+      hi: 'Boot order वह सूची है जिसमें PC क्रम से operating system ढूँढता है। पेन ड्राइव से Windows डालना हो तो USB को सबसे पहले रखें। Flashing मतलब BIOS अपडेट करना; बीच में बिजली जाए तो बोर्ड बंद पड़ सकता है, इसलिए UPS इस्तेमाल करें।',
+    },
+  },
+
+  'computer-hardware/power-smps-ups': {
+    SMPS: {
+      en: 'The SMPS is the PC’s power box. It turns the wall’s AC into the low DC voltages the parts need: 12 V (yellow wire), 5 V (red), 3.3 V (orange). Never open it: its capacitors keep a dangerous charge even after unplugging.',
+      hi: 'SMPS PC का पावर बॉक्स है। यह दीवार की AC बिजली को हिस्सों के लिए कम DC वोल्टेज में बदलता है: 12 V (पीला तार), 5 V (लाल), 3.3 V (नारंगी)। इसे कभी न खोलें: प्लग निकालने के बाद भी इसके capacitor में ख़तरनाक बिजली रहती है।',
+    },
+    UPS: {
+      en: 'A UPS is a battery backup that keeps the PC running for a few minutes when the power goes, so you can save and shut down. An offline UPS switches to battery only when power fails; an online UPS always runs from the battery, so there is no break at all.',
+      hi: 'UPS एक बैटरी बैकअप है जो बिजली जाने पर PC को कुछ मिनट चलाता है, ताकि आप काम सेव करके बंद कर सकें। Offline UPS बिजली जाने पर ही बैटरी पर जाता है; online UPS हमेशा बैटरी से चलता है, इसलिए बिल्कुल रुकावट नहीं होती।',
+    },
+    'Other power devices and problems': {
+      en: 'A blackout is no power, a brownout is low voltage for a while, and a spike is a sudden jump. A spike buster stops spikes, a stabiliser keeps voltage steady, and earthing sends leaking current safely into the ground.',
+      hi: 'Blackout मतलब बिजली बिल्कुल नहीं, brownout मतलब कुछ समय कम वोल्टेज, और spike मतलब अचानक तेज़ उछाल। Spike buster उछाल रोकता है, stabiliser वोल्टेज स्थिर रखता है, और earthing रिसने वाली बिजली को सुरक्षित ज़मीन में भेजती है।',
+    },
+  },
+
+  'computer-hardware/input-devices': {
+    Keyboard: {
+      en: 'The normal keyboard is called QWERTY after the first six letters on the top letter row. It has about 104 keys: letters, F1–F12, a number pad, arrows and special keys like Ctrl and Alt. F and J have small bumps so you can find them without looking.',
+      hi: 'सामान्य कीबोर्ड को ऊपर वाली अक्षर पंक्ति के पहले छह अक्षरों के कारण QWERTY कहते हैं। इसमें लगभग 104 key होती हैं: अक्षर, F1–F12, नंबर पैड, तीर और Ctrl, Alt जैसी ख़ास key। F और J पर छोटे उभार होते हैं ताकि बिना देखे उन्हें पहचान सकें।',
+    },
+    'Pointing devices': {
+      en: 'These move the pointer on the screen. A mouse slides on the table, a touchpad is for laptops, a trackball is rolled by the thumb, and a joystick is for games. A touch screen is both input and output.',
+      hi: 'ये स्क्रीन पर pointer चलाते हैं। Mouse मेज़ पर सरकता है, touchpad लैपटॉप के लिए है, trackball अंगूठे से घुमाया जाता है, और joystick गेम के लिए है। Touch screen input और output दोनों है।',
+    },
+    'Reading machines': {
+      en: 'These machines read information straight from paper or tags. MICR reads the magnetic-ink numbers on bank cheques, OMR reads filled bubbles on exam sheets, OCR turns printed text into editable text, and barcode or QR readers read codes in shops.',
+      hi: 'ये मशीनें काग़ज़ या टैग से सीधे जानकारी पढ़ती हैं। MICR बैंक चेक पर चुंबकीय स्याही के नंबर पढ़ता है, OMR परीक्षा की शीट पर भरे गोले पढ़ता है, OCR छपे टेक्स्ट को बदलने लायक टेक्स्ट बनाता है, और barcode या QR reader दुकानों में कोड पढ़ते हैं।',
+    },
+    'Scanners, biometrics and others': {
+      en: 'A scanner turns a paper page into a picture on the computer. Biometric devices recognise you by your body, like a fingerprint or iris for Aadhaar. A webcam and a microphone bring in video and sound.',
+      hi: 'Scanner काग़ज़ के पेज को कंप्यूटर पर तस्वीर बना देता है। Biometric डिवाइस आपको शरीर से पहचानते हैं, जैसे Aadhaar के लिए उँगली का निशान या आँख की पुतली। Webcam और microphone वीडियो और आवाज़ अंदर लाते हैं।',
+    },
+  },
+
+  'computer-hardware/output-devices': {
+    'Monitors and displays': {
+      en: 'A screen is made of tiny dots called pixels. Resolution is how many pixels it has (Full HD is 1920×1080): more pixels means a sharper picture. Old CRT screens were big boxes; LCD and LED are thin; OLED pixels make their own light.',
+      hi: 'स्क्रीन pixel नाम के छोटे बिंदुओं से बनी होती है। Resolution बताता है कि उसमें कितने pixel हैं (Full HD में 1920×1080): ज़्यादा pixel मतलब साफ़ तस्वीर। पुरानी CRT स्क्रीन बड़े डिब्बे थीं; LCD और LED पतली हैं; OLED के pixel खुद रोशनी देते हैं।',
+    },
+    Printers: {
+      en: 'Impact printers hit the paper through a ribbon, like a typewriter: noisy, but can make carbon copies (dot matrix). Non-impact printers do not hit: inkjet sprays ink, laser uses toner powder and heat, thermal uses heat on special paper for bills.',
+      hi: 'Impact printer टाइपराइटर की तरह रिबन के ज़रिए काग़ज़ पर चोट करते हैं: आवाज़ करते हैं, पर carbon copy बना सकते हैं (dot matrix)। Non-impact printer चोट नहीं करते: inkjet स्याही छिड़कता है, laser toner पाउडर और गर्मी इस्तेमाल करता है, thermal बिल के लिए ख़ास काग़ज़ पर गर्मी।',
+    },
+    'Other output devices': {
+      en: 'A projector shows the screen big on a wall, and its brightness is measured in lumens. Speakers and headphones give sound through the green jack. A Braille embosser prints raised dots for blind readers.',
+      hi: 'Projector स्क्रीन को दीवार पर बड़ा दिखाता है, और उसकी चमक lumens में नापी जाती है। Speaker और headphone हरे jack से आवाज़ देते हैं। Braille embosser दृष्टिहीन पाठकों के लिए उभरे हुए बिंदु छापता है।',
+    },
+  },
+
+  'computer-hardware/ports-connectors': {
+    USB: {
+      en: 'USB is the one common plug for almost everything: pen drives, mice, phones, printers. Each new version is faster (USB 2.0 = 480 Mbps, USB 3.0 = 5 Gbps, blue inside). Type-C is the small plug that fits either way up and can also charge laptops.',
+      hi: 'USB लगभग हर चीज़ के लिए एक आम प्लग है: पेन ड्राइव, mouse, फ़ोन, प्रिंटर। हर नया संस्करण तेज़ है (USB 2.0 = 480 Mbps, USB 3.0 = 5 Gbps, अंदर से नीला)। Type-C छोटा प्लग है जो किसी भी तरफ़ से लगता है और लैपटॉप चार्ज भी कर सकता है।',
+    },
+    'Video and audio ports': {
+      en: 'VGA (blue, 15 pins) is the old port that carries only analog video. HDMI and DisplayPort carry digital picture and sound together in one cable. For sound jacks remember the colours: green for speakers, pink for the microphone.',
+      hi: 'VGA (नीला, 15 pin) पुराना port है जो सिर्फ़ analog वीडियो ले जाता है। HDMI और DisplayPort एक ही केबल में डिजिटल तस्वीर और आवाज़ दोनों ले जाते हैं। आवाज़ के jack के रंग याद रखें: हरा speaker के लिए, गुलाबी microphone के लिए।',
+    },
+    'Network, storage and old ports': {
+      en: 'RJ-45 is the network cable plug; RJ-11 is the smaller telephone plug. SATA connects disks inside the PC. Old PCs had PS/2 round ports (purple keyboard, green mouse), a 9-pin serial port and a 25-pin parallel port for printers.',
+      hi: 'RJ-45 नेटवर्क केबल का प्लग है; RJ-11 छोटा टेलीफ़ोन प्लग है। SATA PC के अंदर डिस्क जोड़ता है। पुराने PC में PS/2 गोल port (बैंगनी कीबोर्ड, हरा mouse), 9-pin serial port और प्रिंटर के लिए 25-pin parallel port होते थे।',
+    },
+    'Wireless connections': {
+      en: 'These connect without a cable. Bluetooth works up to about 10 metres (earphones), Wi-Fi joins a wireless network, NFC works only when devices almost touch (tap-to-pay), and infrared needs a clear straight line.',
+      hi: 'ये बिना केबल के जोड़ते हैं। Bluetooth लगभग 10 मीटर तक चलता है (ईयरफ़ोन), Wi-Fi वायरलेस नेटवर्क से जोड़ता है, NFC तभी चलता है जब डिवाइस लगभग छू रहे हों (tap-to-pay), और infrared को सीधी साफ़ लाइन चाहिए।',
+    },
+  },
+
+  'computer-hardware/network-hardware': {
+    'NIC and MAC address': {
+      en: 'The NIC (network card) is the part that joins a computer to a network. Each one has a MAC address fixed by the maker, like a serial number, written as 12 hex digits. The IP address can change; the MAC address does not.',
+      hi: 'NIC (network card) वह हिस्सा है जो कंप्यूटर को नेटवर्क से जोड़ता है। हर एक का MAC address कंपनी तय करती है, जैसे serial number, जो 12 hex अंकों में लिखा जाता है। IP address बदल सकता है; MAC address नहीं बदलता।',
+    },
+    Cables: {
+      en: 'The normal LAN cable has 8 copper wires twisted in pairs to stop interference, and should be at most 100 metres long. Coax is the round TV-type cable. Fibre carries light through glass: the fastest and longest-reaching cable.',
+      hi: 'आम LAN केबल में 8 तांबे के तार जोड़ों में मुड़े होते हैं ताकि interference न हो, और यह ज़्यादा से ज़्यादा 100 मीटर लंबी होनी चाहिए। Coax गोल TV जैसी केबल है। Fibre काँच में रोशनी ले जाता है: सबसे तेज़ और सबसे दूर तक जाने वाली केबल।',
+    },
+    'Crimping an RJ-45 cable': {
+      en: 'Crimping means fixing the RJ-45 plug on the cable with a crimping tool, after arranging the 8 wires in a fixed colour order (T568B or T568A). Same order at both ends makes a straight cable (PC to switch); different orders make a crossover (PC to PC).',
+      hi: 'Crimping मतलब 8 तारों को तय रंग-क्रम (T568B या T568A) में लगाकर crimping tool से केबल पर RJ-45 प्लग कसना। दोनों सिरों पर एक ही क्रम हो तो straight केबल (PC से switch); अलग क्रम हो तो crossover (PC से PC)।',
+    },
+    'Network devices (quick table)': {
+      en: 'A hub sends data to every port; a switch sends it only to the right computer; a router connects different networks, like your home to the internet. A modem changes digital signals for the phone or cable line, and an access point gives Wi-Fi.',
+      hi: 'Hub डेटा हर port पर भेजता है; switch सिर्फ़ सही कंप्यूटर को; router अलग-अलग नेटवर्क जोड़ता है, जैसे आपका घर और इंटरनेट। Modem डिजिटल सिग्नल को फ़ोन या केबल लाइन के लिए बदलता है, और access point Wi-Fi देता है।',
+    },
+  },
+
+  'computer-hardware/pc-assembly': {
+    'Assembly steps (usual order)': {
+      en: 'Build from the inside out: fit the CPU, cooler and RAM on the board first, then screw the board into the case on its spacers, add the drives and graphics card, connect the power cables and front-panel wires, and check everything in the BIOS before installing Windows.',
+      hi: 'अंदर से बाहर की ओर बनाएँ: पहले बोर्ड पर CPU, cooler और RAM लगाएँ, फिर बोर्ड को spacer पर कैबिनेट में कसें, ड्राइव और graphics card लगाएँ, पावर केबल और front-panel के तार जोड़ें, और Windows डालने से पहले BIOS में सब जाँच लें।',
+    },
+    'Key points': {
+      en: 'Thermal paste helps heat move from the CPU into its cooler. Standoffs keep the board from touching the metal case and shorting. An anti-static strap protects chips from the static in your body. Parts fit only one way, so never force them.',
+      hi: 'Thermal paste CPU की गर्मी को cooler तक पहुँचाने में मदद करता है। Standoff बोर्ड को धातु के कैबिनेट से छूने और short होने से बचाते हैं। Anti-static strap आपके शरीर की static बिजली से chip बचाता है। हिस्से सिर्फ़ एक ही तरफ़ से लगते हैं, इसलिए कभी ज़ोर न लगाएँ।',
+    },
+    'First-start problems': {
+      en: 'If nothing happens, check power and the front-panel switch wires. If fans spin but there is no picture, check the RAM, the monitor cable and the CPU power plug. Long repeated beeps usually mean the RAM is not seated properly.',
+      hi: 'कुछ भी न हो तो बिजली और front-panel switch के तार जाँचें। पंखे चलें पर तस्वीर न आए तो RAM, monitor केबल और CPU का पावर प्लग जाँचें। बार-बार लंबी beep का मतलब आमतौर पर RAM ठीक से नहीं लगी है।',
+    },
+  },
+
+  'computer-hardware/troubleshooting': {
+    'Start-up problems': {
+      en: 'Match the sign to the part. No lights at all means a power problem. Beeps mean POST found a faulty part. "No boot device" means the PC cannot find the disk with Windows. The clock resetting means the CMOS battery is weak. Sudden shutdowns often mean overheating.',
+      hi: 'लक्षण को हिस्से से मिलाएँ। कोई लाइट नहीं मतलब बिजली की समस्या। Beep मतलब POST को कोई ख़राब हिस्सा मिला। "No boot device" मतलब PC को Windows वाली डिस्क नहीं मिल रही। घड़ी बदल जाना मतलब CMOS बैटरी कमज़ोर। अचानक बंद होना अक्सर ज़्यादा गर्मी है।',
+    },
+    'Performance and device problems': {
+      en: 'A slow PC usually has too many programs starting with it, too little RAM, a full disk or a virus. A clicking hard disk is about to fail, so back up at once. A yellow ! in Device Manager means a driver problem.',
+      hi: 'धीमे PC में आमतौर पर साथ में शुरू होने वाले प्रोग्राम ज़्यादा होते हैं, RAM कम, डिस्क भरी या वायरस। क्लिक की आवाज़ करने वाली hard disk ख़राब होने वाली है, इसलिए तुरंत बैकअप लें। Device Manager में पीला ! मतलब driver की समस्या।',
+    },
+    'Network problems': {
+      en: 'Check from your own PC outwards. An address starting 169.254 means the PC got no address from the router. If sites open by number but not by name, DNS is the problem. Restarting the modem or router fixes many problems.',
+      hi: 'अपने PC से बाहर की ओर जाँचें। 169.254 से शुरू होने वाला address मतलब PC को router से address नहीं मिला। अगर साइट नंबर से खुलें पर नाम से नहीं, तो समस्या DNS में है। Modem या router को दोबारा चालू करने से कई समस्याएँ ठीक हो जाती हैं।',
+    },
+    'Windows tools': {
+      en: 'Windows has built-in repair tools. Task Manager closes frozen programs, Device Manager fixes drivers, Safe Mode starts with the bare minimum, System Restore takes settings back to an earlier day, and chkdsk fixes disk errors.',
+      hi: 'Windows में मरम्मत के अपने औज़ार हैं। Task Manager अटके प्रोग्राम बंद करता है, Device Manager driver ठीक करता है, Safe Mode सिर्फ़ ज़रूरी चीज़ों के साथ शुरू होता है, System Restore settings को पहले के दिन पर ले जाता है, और chkdsk डिस्क की गलतियाँ ठीक करता है।',
+    },
+  },
+
+  'computer-hardware/preventive-maintenance': {
+    'Hardware care': {
+      en: 'Keep the PC clean and cool. Unplug it, then blow dust out with compressed air. Wipe the screen with a soft, slightly damp microfibre cloth and never spray liquid on it. Use isopropyl alcohol, not water, on electronic parts.',
+      hi: 'PC को साफ़ और ठंडा रखें। प्लग निकालें, फिर compressed air से धूल उड़ाएँ। स्क्रीन को मुलायम, हल्के गीले microfibre कपड़े से पोंछें और उस पर कभी तरल न छिड़कें। इलेक्ट्रॉनिक हिस्सों पर पानी नहीं, isopropyl alcohol इस्तेमाल करें।',
+    },
+    'Software care': {
+      en: 'Software needs care too: keep Windows and the antivirus updated, clear junk files with Disk Cleanup, remove programs you do not use, and defragment a hard disk (never an SSD). Create restore points and keep backups.',
+      hi: 'Software की भी देखभाल चाहिए: Windows और antivirus अपडेट रखें, Disk Cleanup से फ़ालतू फ़ाइलें हटाएँ, न इस्तेमाल होने वाले प्रोग्राम हटाएँ, और hard disk को defragment करें (SSD को कभी नहीं)। Restore point बनाएँ और बैकअप रखें।',
+    },
+    Backups: {
+      en: 'A backup is a spare copy of your data. A full backup copies everything; incremental copies only what changed since the last backup; differential copies what changed since the last full one. The 3-2-1 rule: 3 copies, on 2 kinds of media, 1 kept away from the office.',
+      hi: 'Backup आपके डेटा की अतिरिक्त कॉपी है। Full backup सब कुछ कॉपी करता है; incremental सिर्फ़ पिछले बैकअप के बाद बदला हुआ; differential पिछले full बैकअप के बाद बदला हुआ। 3-2-1 नियम: 3 कॉपी, 2 तरह के माध्यम पर, 1 ऑफ़िस से दूर।',
+    },
+    'A simple maintenance schedule': {
+      en: 'Small jobs often, big jobs rarely: shut down properly every day, scan and back up every week, update and clean up every month, clean the dust inside every few months, and check the thermal paste and UPS battery every year.',
+      hi: 'छोटे काम अक्सर, बड़े काम कभी-कभी: हर दिन ठीक से बंद करें, हर हफ़्ते स्कैन और बैकअप, हर महीने अपडेट और सफ़ाई, हर कुछ महीनों में अंदर की धूल साफ़ करें, और हर साल thermal paste और UPS बैटरी जाँचें।',
+    },
+  },
+
+  'computer-hardware/tools-lab-equipment': {
+    'Hand tools': {
+      en: 'A technician’s basic kit: a Phillips (+) screwdriver for most PC screws, tweezers and a part retriever for small or dropped screws, pliers, a wire stripper and a plastic pry tool to open laptops without scratches.',
+      hi: 'तकनीशियन की बुनियादी किट: ज़्यादातर PC पेंच के लिए Phillips (+) पेचकस, छोटे या गिरे पेंच के लिए tweezers और part retriever, प्लायर, wire stripper और लैपटॉप बिना खरोंच खोलने के लिए प्लास्टिक pry tool।',
+    },
+    'Testing equipment': {
+      en: 'A multimeter measures voltage, current and resistance and beeps when a wire is unbroken. A PSU tester checks the SMPS, a POST card shows why a PC will not start, and a LAN tester checks the 8 wires of a network cable.',
+      hi: 'Multimeter वोल्टेज, करंट और resistance नापता है और तार टूटा न हो तो beep करता है। PSU tester SMPS जाँचता है, POST card बताता है कि PC क्यों शुरू नहीं हो रहा, और LAN tester नेटवर्क केबल के 8 तार जाँचता है।',
+    },
+    'Network tools': {
+      en: 'A crimping tool fixes RJ-45 plugs on cables, a punch-down tool presses wires into wall jacks and patch panels, a stripper removes the outer cover, and a cable tester checks the wiring.',
+      hi: 'Crimping tool केबल पर RJ-45 प्लग कसता है, punch-down tool तारों को wall jack और patch panel में दबाता है, stripper बाहरी कवर हटाता है, और cable tester वायरिंग जाँचता है।',
+    },
+    'Soldering and safety equipment': {
+      en: 'A soldering iron melts solder to join parts; a desoldering pump removes it. An anti-static strap and mat protect chips from static. For an electrical fire use a CO₂ extinguisher, never water.',
+      hi: 'Soldering iron solder पिघलाकर हिस्से जोड़ता है; desoldering pump उसे हटाता है। Anti-static strap और mat chip को static से बचाते हैं। बिजली की आग पर CO₂ extinguisher इस्तेमाल करें, पानी कभी नहीं।',
+    },
+    'Software tools': {
+      en: 'Some tools are programs, not hand tools: Windows Memory Diagnostic tests RAM, chkdsk checks the disk, Device Manager shows driver problems, and HWMonitor shows temperatures. A bootable USB lets you repair or reinstall Windows.',
+      hi: 'कुछ औज़ार हाथ के नहीं, प्रोग्राम हैं: Windows Memory Diagnostic RAM जाँचता है, chkdsk डिस्क जाँचता है, Device Manager driver की समस्याएँ दिखाता है, और HWMonitor तापमान दिखाता है। Bootable USB से Windows की मरम्मत या दोबारा इंस्टॉल कर सकते हैं।',
+    },
+  },
+
+  'computer-hardware/safety-first-aid-ewaste': {
+    'Electrical safety and ESD': {
+      en: 'Always switch off and unplug before opening a PC, and never open an SMPS or CRT. Static from your body can kill chips without you feeling it (ESD), so wear an anti-static wrist strap and hold boards by their edges.',
+      hi: 'PC खोलने से पहले हमेशा बंद करें और प्लग निकालें, और SMPS या CRT कभी न खोलें। आपके शरीर की static बिजली बिना महसूस हुए chip ख़राब कर सकती है (ESD), इसलिए anti-static wrist strap पहनें और बोर्ड को किनारों से पकड़ें।',
+    },
+    'Fire safety': {
+      en: 'Use the right extinguisher for the fire. Never use water or foam on an electrical fire; use CO₂ or dry powder. Remember PASS: Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side. Fire service in India is 101.',
+      hi: 'आग के हिसाब से सही extinguisher इस्तेमाल करें। बिजली की आग पर कभी पानी या foam नहीं; CO₂ या dry powder। PASS याद रखें: Pin खींचो, आग की जड़ पर Aim करो, हैंडल Squeeze करो, दाएँ-बाएँ Sweep करो। भारत में फ़ायर सेवा 101 है।',
+    },
+    'First aid': {
+      en: 'For an electric shock, do not touch the person while they touch the current: switch off the supply first, or push them away with dry wood. Cool a burn under running water for 10–20 minutes; never put ice or toothpaste on it.',
+      hi: 'बिजली का झटका लगे तो व्यक्ति को तब तक न छुएँ जब तक वह करंट से जुड़ा है: पहले बिजली बंद करें, या सूखी लकड़ी से हटाएँ। जले हिस्से को 10–20 मिनट बहते पानी के नीचे ठंडा करें; उस पर कभी बर्फ़ या टूथपेस्ट न लगाएँ।',
+    },
+    'Ergonomics (healthy computer use)': {
+      en: 'Sit so your body stays relaxed: screen at eye level about an arm’s length away, feet flat, elbows and knees at about 90°. Follow 20-20-20: every 20 minutes, look 20 feet away for 20 seconds, to rest your eyes.',
+      hi: 'ऐसे बैठें कि शरीर आराम में रहे: स्क्रीन आँखों की ऊँचाई पर, लगभग एक हाथ की दूरी पर, पैर ज़मीन पर, कोहनी और घुटने लगभग 90° पर। 20-20-20 नियम: हर 20 मिनट में 20 सेकंड के लिए 20 फ़ुट दूर देखें, ताकि आँखों को आराम मिले।',
+    },
+    'E-waste': {
+      en: 'E-waste is old electronics like PCs, phones and batteries. They contain poisons such as lead and mercury, so never burn them or throw them in normal rubbish; give them to an authorised recycler. Makers must take back and recycle their products (EPR).',
+      hi: 'E-waste पुराने इलेक्ट्रॉनिक सामान हैं, जैसे PC, फ़ोन और बैटरी। इनमें सीसा (lead) और पारा (mercury) जैसे ज़हर होते हैं, इसलिए इन्हें कभी न जलाएँ और न सामान्य कचरे में फेंकें; अधिकृत recycler को दें। कंपनियों को अपने उत्पाद वापस लेकर recycle करने होते हैं (EPR)।',
+    },
+  },
+
+  'computer-hardware/laptops-mobile': {
+    'Laptop parts': {
+      en: 'A laptop packs a whole PC into one fold-up body: screen, keyboard, touchpad, battery, webcam and a small fan. Its battery is lithium-ion; avoid heat and do not keep it at 100% on the charger all day, and replace a swollen battery at once.',
+      hi: 'लैपटॉप पूरे PC को एक मुड़ने वाले डिब्बे में रखता है: स्क्रीन, कीबोर्ड, touchpad, बैटरी, webcam और छोटा पंखा। इसकी बैटरी lithium-ion है; गर्मी से बचाएँ, पूरे दिन 100% पर चार्जर पर न रखें, और फूली हुई बैटरी तुरंत बदलें।',
+    },
+    'Mobile devices': {
+      en: 'A phone puts the CPU, graphics and modem together on one chip, called a SoC. Phones run Android or iOS. The IMEI is the phone’s own 15-digit ID (dial *#06# to see it), and sensors such as the accelerometer sense tilt and movement.',
+      hi: 'फ़ोन CPU, graphics और modem को एक ही chip पर रखता है, जिसे SoC कहते हैं। फ़ोन Android या iOS पर चलते हैं। IMEI फ़ोन की अपनी 15 अंकों की पहचान है (*#06# डायल करके देखें), और accelerometer जैसे sensor झुकाव और हलचल पहचानते हैं।',
+    },
+    'Wireless terms': {
+      en: 'Bluetooth links nearby things like earphones, Wi-Fi joins a wireless network, NFC works at a touch for payments, and a hotspot shares your phone’s data. GPS finds your location from satellites; India’s own system is NavIC.',
+      hi: 'Bluetooth पास की चीज़ें जैसे ईयरफ़ोन जोड़ता है, Wi-Fi वायरलेस नेटवर्क से जोड़ता है, NFC भुगतान के लिए छूने पर काम करता है, और hotspot आपके फ़ोन का डेटा बाँटता है। GPS उपग्रहों से आपकी जगह बताता है; भारत का अपना सिस्टम NavIC है।',
     },
   },
 };
