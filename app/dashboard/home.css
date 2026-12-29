@@ -1,0 +1,99 @@
+/* Home: header with streak and rank, a glass Today card, and two-column cards below. */
+.dash { display: grid; gap: 20px; }
+.dash > .card, .dash .dh-grid > .card, .dash .dh-facts > .card { margin-bottom: 0; }
+.dash > .notice { margin: 0; }
+
+.dh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.dh-head h1 { margin: 0; }
+.dh-head p { margin: 4px 0 0; color: var(--muted); }
+.dh-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.dh-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  color: var(--text-2, #334155); background: var(--surface, #fff); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+.dh-pill b { font-weight: 800; color: var(--text, #0f172a); }
+.dh-pill.streak .ico { color: #94a3b8; }
+.dh-pill.streak.on { color: #9a3412; background: #fff7ed; border-color: #fed7aa; }
+.dh-pill.streak.on .ico { color: #ea580c; }
+.dh-pill.streak.on b { color: #9a3412; }
+.dh-pill.rank { color: #5b21b6; background: #f5f3ff; border-color: #ddd6fe; }
+.dh-pill.rank .ico { color: #7c3aed; }
+.dh-pill.rank b { color: #4c1d95; }
+.dh-pill.rank:hover { background: #ede9fe; }
+
+/* Today: frosted glass over soft colour, like Practice, Learn and Revise. */
+.dh-today { position: relative; isolation: isolate; padding: 14px; border-radius: 24px; overflow: hidden; overflow: clip;
+  background: linear-gradient(135deg, #dbe7ff 0%, #eef2ff 45%, #e0f7f4 100%); }
+.dh-blob { position: absolute; z-index: -1; border-radius: 50%; filter: blur(38px); pointer-events: none; }
+.dh-blob.a { width: 320px; height: 320px; left: -80px; top: -160px; background: radial-gradient(circle, #6d8dff, transparent 70%); }
+.dh-blob.b { width: 300px; height: 300px; right: -60px; bottom: -170px; background: radial-gradient(circle, #34d3b8, transparent 70%); }
+.dh-today-card { padding: 20px 22px 14px; border-radius: 18px; color: #1e2b55;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 12px 30px rgba(30, 58, 138, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .dh-today-card { background: rgba(255, 255, 255, 0.9); } }
+.dh-today-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.dh-today-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+.dh-link { font-size: 0.88rem; font-weight: 650; text-decoration: none; color: #2b46b8; }
+
+.dh-goal { align-items: center; }
+.dh-goal-ring { position: relative; flex: none; width: 76px; height: 76px; }
+.dh-goal-ring svg { width: 100%; height: 100%; }
+.dh-goal-ring circle { fill: none; stroke-width: 8; }
+.dh-goal-ring .t { stroke: rgba(79, 107, 255, 0.15); }
+.dh-goal-ring .f { stroke: #4f6bff; stroke-linecap: round; transition: stroke-dasharray 0.6s ease; }
+.dh-goal-ring.done .f { stroke: #16a34a; }
+.dh-goal-ring > span { position: absolute; inset: 0; display: grid; place-content: center; grid-auto-flow: column; align-items: baseline; }
+.dh-goal-ring b { font-size: 1.35rem; font-weight: 800; }
+.dh-goal-ring small { font-size: 0.75rem; font-weight: 700; color: #5b6b94; }
+.dh-goal-ring.done > span { color: #16a34a; }
+.dh-goal .goal-main { flex: 1 1 200px; }
+.dh-goal .goal-line { display: grid; gap: 2px; justify-content: start; margin: 0; }
+.dh-goal .goal-line b { font-size: 1.1rem; }
+.dh-goal .goal-edit summary { padding-top: 4px; }
+.dh-goal .week-mini { padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9); }
+
+/* Today's tasks as tiles. */
+.dh-today .todo { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 16px 0 6px; }
+.dh-today .todo li { align-items: center; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 14px; background: rgba(255, 255, 255, 0.72); transition: box-shadow 0.15s, transform 0.15s; }
+.dh-today .todo li:hover { box-shadow: 0 8px 18px rgba(30, 58, 138, 0.1); transform: translateY(-1px); }
+.dh-today .todo li.done { background: rgba(240, 253, 244, 0.8); border-color: rgba(22, 163, 74, 0.25); }
+.dh-today .todo li > i { margin-top: 0; background: #fff; }
+.dh-today .todo li.done > i { background: var(--success); }
+.dh-today .todo-link { font-size: 0.98rem; color: #1e2b55; }
+.dh-today .todo li.done .todo-link { color: #166534; }
+.dh-today .todo-more { border-top: 1px solid rgba(30, 58, 138, 0.1); }
+.dh-today .todo-more .todo { margin-top: 8px; }
+
+/* Cards below Today. */
+.dh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dh-grid.one { grid-template-columns: minmax(0, 1fr); }
+.dh-grid > .card { height: 100%; }
+.dh-syl-ring { --p: 0; flex: none; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%;
+  background: conic-gradient(#4f6bff calc(var(--p) * 1%), rgba(79, 107, 255, 0.14) 0); }
+.dh-syl-ring b { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--surface, #fff); font-size: 1.05rem; font-weight: 800; }
+.dh-weak-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dh-weak-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 0; }
+.dh-weak-list li + li { border-top: 1px solid var(--border); }
+.dh-weak-list form { margin: 0; }
+.dh-acc { display: grid; place-items: center; width: 50px; height: 34px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.dh-acc.warn { color: #92400e; background: rgba(245, 158, 11, 0.15); }
+.dh-acc.bad { color: #991b1b; background: rgba(220, 38, 38, 0.1); }
+.dh-weak-name { display: grid; gap: 2px; min-width: 0; text-decoration: none; color: var(--text, #0f172a); }
+.dh-weak-name b { font-weight: 650; }
+.dh-weak-name:hover b { color: var(--brand-600, #274c94); }
+.dh-weak-name small { font-size: 0.8rem; color: var(--muted); }
+
+.dh-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+
+@media (prefers-reduced-motion: reduce) { .dh-goal-ring .f, .dh-today .todo li { transition: none; } .dh-today .todo li:hover { transform: none; } }
+@media (max-width: 860px) { .dh-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .dash { gap: 16px; }
+  .dh-pills { width: 100%; }
+  .dh-pill { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 0.84rem; }
+  .dh-today { padding: 8px; border-radius: 20px; }
+  .dh-today-card { padding: 16px 14px 10px; }
+  .dh-goal-ring { width: 64px; height: 64px; }
+  .dh-goal .week-mini { width: 100%; }
+  .dh-today .todo { grid-template-columns: 1fr; }
+  .dh-facts { grid-template-columns: minmax(0, 1fr); }
+}

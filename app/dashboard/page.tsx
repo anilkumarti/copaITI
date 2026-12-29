@@ -12,6 +12,7 @@ import SubmitButton from '@/components/SubmitButton';
 import { attemptTitle } from '@/lib/attempts';
 import { nowTone, TONE_LABEL } from '@/lib/doNowTone';
 import './do-now.css';
+import './home.css';
 import { topicCards } from '@/lib/cards';
 import { isOptional, shareKey, syllabusProgress, TOPIC_MARKS, weightText } from '@/lib/examWeights';
 import { forecast, mockPercent, type ForecastRow } from '@/lib/forecast';
@@ -79,10 +80,16 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
 
   return (
     <div className="dash">
-      <div className="page-head">
+      <div className="dh-head">
         <div>
           <h1>{greetingNow()}, {nameOf(user, profile)}</h1>
-          {plan && plan.daysLeft !== null && plan.daysLeft >= 0 && <div className="sub">{plan.daysLeft === 0 ? 'Last day of your plan. Good luck.' : `${plan.daysLeft} ${plan.daysLeft === 1 ? 'day' : 'days'} left in your plan`}</div>}
+          <p>{plan && plan.daysLeft !== null && plan.daysLeft >= 0 ? (plan.daysLeft === 0 ? 'Last day of your plan. Good luck.' : `${plan.daysLeft} ${plan.daysLeft === 1 ? 'day' : 'days'} left in your plan`) : 'Here is what to do today.'}</p>
+        </div>
+        <div className="dh-pills">
+          <span className={`dh-pill streak${streak > 0 ? ' on' : ''}`} title={`Best streak: ${home.streak?.best ?? streak} days`}><Icon name="flame" size={16} /> <b>{streak}</b> {streak === 1 ? 'day' : 'days'} streak</span>
+          {!user.guest && (rank
+            ? <Link href="/leaderboard" className="dh-pill rank"><Icon name="trophy" size={16} /> Rank <b>#{rank.rank}</b> of {rank.of}</Link>
+            : <Link href="/leaderboard" className="dh-pill rank"><Icon name="trophy" size={16} /> Leaderboard</Link>)}
         </div>
       </div>
 
@@ -96,15 +103,11 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
       <DoNow now={doNow(home, plan, focus, new Set(rows.filter((t) => t.n_wk !== undefined && t.n > t.n_wk).map((t) => t.topic_id)))} language={language} />
       {!user.guest && rehearsalSoon(rehearsals, Date.now()) && <RehearsalCard list={rehearsals} now={Date.now()} compact />}
 
-      <div className="card">
-        <div className="card-head"><h2>Today</h2><Link href="/plan" className="hint">{plan ? 'See your plan' : 'Make a study plan'}</Link></div>
+      <section className="dh-today" aria-labelledby="dh-today">
+        <span className="dh-blob a" aria-hidden="true" /><span className="dh-blob b" aria-hidden="true" />
+        <div className="dh-today-card">
+        <div className="dh-today-head"><h2 id="dh-today">Today</h2><Link href="/plan" className="dh-link">{plan ? 'See your plan' : 'Make a study plan'} <span aria-hidden="true">→</span></Link></div>
         <Goal done={home.today_answered} goal={goal} days={home.days} today={home.today} streak={streak} />
-        {!user.guest && (
-          <p className="dash-rank muted">
-            {rank ? <>Your rank: <b>#{rank.rank}</b> of {rank.of} · {rank.accuracy}% accuracy. </> : null}
-            <Link href="/leaderboard">{rank ? 'Leaderboard' : 'See how you compare with other students'}</Link>
-          </p>
-        )}
         {/* Always in view: revision and the daily challenge. The rest of today's plan folds away. */}
         <ul className="todo">
           <Todo done={revisionDone(home.review) && home.review.done_today > 0} title="Revise" sub={home.review.due_questions + home.review.due_cards > 0 ? `${home.review.due_questions + home.review.due_cards} due` : home.review.done_today > 0 ? 'Done for today' : 'Nothing due yet'} href="/revise" />
@@ -130,26 +133,38 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
             </ul>
           </details>
         )}
+        </div>
+      </section>
+
+      <div className={`dh-grid${!user.guest && weak.length > 0 ? '' : ' one'}`}>
+        {!user.guest && <SyllabusCard topics={home.topics} language={language} current={current} />}
+
+        {weak.length > 0 && (
+          <section className="card dh-weak" aria-labelledby="dh-weak">
+            <div className="card-head"><h2 id="dh-weak">Weak topics</h2><Link href="/progress#weak" className="hint">All weak topics</Link></div>
+            <ul className="dh-weak-list">
+              {weak.map((t) => {
+                const p = pctOf(t.correct, t.attempted);
+                return (
+                  <li key={t.topic_id}>
+                    <span className={`dh-acc ${p < 40 ? 'bad' : 'warn'}`}>{p}%</span>
+                    <Link href={`/learn/${t.topic_id}`} className="dh-weak-name"><b>{biText(t.name_en, t.name_hi, language)}</b><small>{t.attempted} answers · {weightText(t.subject_slug, t.topic_slug).toLowerCase()}</small></Link>
+                    <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic_id} /><SubmitButton className="btn secondary small" pendingText="…">Quiz</SubmitButton></form>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </div>
 
-      {!user.guest && <SyllabusCard topics={home.topics} language={language} current={current} />}
-
-      {weak.length > 0 && (
-        <div className="card">
-          <div className="card-head"><h2>Weak topics</h2><Link href="/progress#weak" className="hint">All weak topics</Link></div>
-          <div className="mini-list">
-            {weak.map((t) => (
-              <div key={t.topic_id} className="mini-row">
-                <Link href={`/learn/${t.topic_id}`}><b>{biText(t.name_en, t.name_hi, language)}</b><small>{pctOf(t.correct, t.attempted)}% right in {t.attempted} answers · {weightText(t.subject_slug, t.topic_slug).toLowerCase()}</small></Link>
-                <form action={startTopicQuiz}><input type="hidden" name="topic" value={t.topic_id} /><SubmitButton className="btn secondary" pendingText="…">Quiz</SubmitButton></form>
-              </div>
-            ))}
-          </div>
+      {factsTopic && factsTopic.cards > 0 && (
+        <div className="dh-facts">
+          <Suspense fallback={null}><QuickFacts topic={factsTopic} language={language} day={home.today} /></Suspense>
+          {earlierTopic && earlierTopic.cards > 0 && earlierTopic.topic_id !== factsTopic.topic_id && <Suspense fallback={null}><QuickFacts topic={earlierTopic} language={language} day={home.today} earlier /></Suspense>}
         </div>
       )}
-
-      {factsTopic && factsTopic.cards > 0 && <Suspense fallback={null}><QuickFacts topic={factsTopic} language={language} day={home.today} /></Suspense>}
-      {earlierTopic && earlierTopic.cards > 0 && earlierTopic.topic_id !== factsTopic?.topic_id && <Suspense fallback={null}><QuickFacts topic={earlierTopic} language={language} day={home.today} earlier /></Suspense>}
+      {!(factsTopic && factsTopic.cards > 0) && earlierTopic && earlierTopic.cards > 0 && <Suspense fallback={null}><QuickFacts topic={earlierTopic} language={language} day={home.today} earlier /></Suspense>}
 
       <ForecastCard f={fc} answered={answered} />
     </div>
@@ -211,13 +226,17 @@ function Todo({ done, title, sub, href }: { done: boolean; title: string; sub: s
 
 function Goal({ done, goal, days, today, streak }: { done: number; goal: number; days: string[]; today: string; streak: number }) {
   const pct = Math.min(100, Math.round((100 * done) / goal));
+  const C = 2 * Math.PI * 34;
   const base = Date.parse(`${today}T00:00:00Z`);
   const week = Array.from({ length: 7 }, (_, i) => new Date(base - (6 - i) * 86400000)).map((d) => ({ iso: d.toISOString().slice(0, 10), label: d.toLocaleDateString('en-IN', { weekday: 'narrow', timeZone: 'UTC' }) }));
   return (
-    <div className="goal-row">
+    <div className="goal-row dh-goal">
+      <div className={`dh-goal-ring${pct >= 100 ? ' done' : ''}`} aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" className="t" /><circle cx="40" cy="40" r="34" className="f" strokeDasharray={`${(pct / 100) * C} ${C}`} transform="rotate(-90 40 40)" /></svg>
+        <span>{pct >= 100 ? <Icon name="check" size={24} /> : <><b>{pct}</b><small>%</small></>}</span>
+      </div>
       <div className="goal-main">
-        <div className="goal-line"><b>{done} of {goal} questions</b><span className="muted">{pct >= 100 ? 'Goal reached' : `${goal - done} to go`}</span></div>
-        <span className={`bar ${pct >= 100 ? 'good' : ''}`} aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
+        <div className="goal-line"><b>{done} of {goal} questions</b><span className="muted">{pct >= 100 ? 'Daily goal reached' : `${goal - done} to go for your daily goal`}</span></div>
         <details className="goal-edit">
           <summary>Change goal</summary>
           <form action={setDailyGoal} style={{ display: 'flex', gap: 8, marginTop: 8 }}>
@@ -261,10 +280,9 @@ function SyllabusCard({ topics, language, current }: { topics: TopicRow[]; langu
     <div className="card dash-syl">
       <div className="card-head"><h2>Syllabus progress</h2><Link href="/syllabus" className="hint">Open tracker</Link></div>
       <div className="dash-syl-top">
-        <b className="dash-syl-pct">{p.pct}%</b>
+        <span className="dh-syl-ring" style={{ ['--p' as string]: p.pct }} role="progressbar" aria-label="Syllabus completed" aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}><b>{p.pct}%</b></span>
         <span className="muted">completed · {100 - p.pct}% remaining<br />{p.completed} of {p.topics} topics done · {p.topics - p.completed} to go</span>
       </div>
-      <div className={`bar ${p.pct === 100 ? 'good' : ''}`} role="progressbar" aria-label="Syllabus completed" aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${p.pct}%` }} /></div>
       {next.length > 0 && (
         <div className="mini-list">
           <small className="muted">{ownFirst ? 'Not done yet: your current subject first' : 'Not done yet, biggest first'}</small>
