@@ -1,0 +1,482 @@
+[
+ {
+  "n": 1,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 2,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 3,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 4,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 5,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 6,
+  "topic": "osi-tcpip",
+  "subtopic": "OSI layer jobs",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 7,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 8,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 9,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 10,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 11,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 12,
+  "topic": "osi-tcpip",
+  "subtopic": "Layer order",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 13,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 14,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 15,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 16,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 17,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 3,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 18,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 19,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 20,
+  "topic": "protocols-ports",
+  "subtopic": "TCP vs UDP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 21,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 22,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 23,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 24,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 25,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 26,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 27,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 28,
+  "topic": "ip-addressing",
+  "subtopic": "Address sizes",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 29,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 30,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 31,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 32,
+  "topic": "ip-addressing",
+  "subtopic": "Subnet masks",
+  "difficulty": 1,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 33,
+  "topic": "ip-addressing",
+  "subtopic": "Subnet masks",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 34,
+  "topic": "ip-addressing",
+  "subtopic": "Subnet masks",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 35,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 36,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 37,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 38,
+  "topic": "ip-addressing",
+  "subtopic": "IP classes",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 39,
+  "topic": "ip-addressing",
+  "subtopic": "Subnet masks",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 40,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 41,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 42,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 43,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 44,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 45,
+  "topic": "network-basics",
+  "subtopic": "Topologies",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 46,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 47,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 48,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 49,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 50,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 3,
+  "importance": "Low",
+  "reference": ""
+ },
+ {
+  "n": 51,
+  "topic": "osi-tcpip",
+  "subtopic": "Transmission modes",
+  "difficulty": 1,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 52,
+  "topic": "protocols-ports",
+  "subtopic": "DHCP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 53,
+  "topic": "protocols-ports",
+  "subtopic": "DHCP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 54,
+  "topic": "protocols-ports",
+  "subtopic": "DHCP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 55,
+  "topic": "protocols-ports",
+  "subtopic": "DHCP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 56,
+  "topic": "protocols-ports",
+  "subtopic": "ARP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 57,
+  "topic": "protocols-ports",
+  "subtopic": "ARP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 58,
+  "topic": "protocols-ports",
+  "subtopic": "PPP",
+  "difficulty": 2,
+  "importance": "High",
+  "reference": ""
+ },
+ {
+  "n": 59,
+  "topic": "protocols-ports",
+  "subtopic": "PPP",
+  "difficulty": 3,
+  "importance": "Medium",
+  "reference": ""
+ },
+ {
+  "n": 60,
+  "topic": "protocols-ports",
+  "subtopic": "PPP",
+  "difficulty": 2,
+  "importance": "Medium",
+  "reference": ""
+ }
+]

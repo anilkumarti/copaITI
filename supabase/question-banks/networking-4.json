@@ -1,0 +1,1687 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Networking and Internet – Practice Set 4 (60 Questions)",
+ "track": "trade",
+ "questions": [
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer turns bits into electrical, light or radio signals and defines the cables, connectors and voltages?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data link layer"
+    },
+    {
+     "key": "B",
+     "en": "Network layer"
+    },
+    {
+     "key": "C",
+     "en": "Physical layer"
+    },
+    {
+     "key": "D",
+     "en": "Transport layer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Layer 1, the Physical layer, deals with the raw bit stream: signal levels, timing, pins, cables and connectors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "A Layer 2 switch decides which port to send a frame out of by reading the frame's:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Destination IP address"
+    },
+    {
+     "key": "B",
+     "en": "Destination port number"
+    },
+    {
+     "key": "C",
+     "en": "Destination MAC address"
+    },
+    {
+     "key": "D",
+     "en": "TTL value"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A switch learns which MAC address sits on which port and keeps a MAC address table. IP addresses are read by routers at Layer 3.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "At which OSI layer does a router mainly work?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data link layer (Layer 2)"
+    },
+    {
+     "key": "B",
+     "en": "Network layer (Layer 3)"
+    },
+    {
+     "key": "C",
+     "en": "Physical layer (Layer 1)"
+    },
+    {
+     "key": "D",
+     "en": "Session layer (Layer 5)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A router reads the destination IP address and picks the best path from its routing table. Hubs work at Layer 1, switches and bridges at Layer 2.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "ICMP, the protocol that ping uses, belongs to which OSI layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Transport layer"
+    },
+    {
+     "key": "B",
+     "en": "Application layer"
+    },
+    {
+     "key": "C",
+     "en": "Data link layer"
+    },
+    {
+     "key": "D",
+     "en": "Network layer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ICMP is carried inside IP packets and reports problems with IP delivery, so it is a Network layer protocol even though it has no port numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Standard formats such as JPEG, GIF, MPEG and ASCII are linked with which OSI layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Application layer"
+    },
+    {
+     "key": "B",
+     "en": "Session layer"
+    },
+    {
+     "key": "C",
+     "en": "Presentation layer"
+    },
+    {
+     "key": "D",
+     "en": "Transport layer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Layer 6, the Presentation layer, decides how data is represented, so that both computers read the same format.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "RPC and NetBIOS, which keep a conversation open between programs on two computers, are linked with which OSI layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Session layer"
+    },
+    {
+     "key": "B",
+     "en": "Presentation layer"
+    },
+    {
+     "key": "C",
+     "en": "Network layer"
+    },
+    {
+     "key": "D",
+     "en": "Physical layer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Layer 5, the Session layer, opens, manages and closes dialogues between applications. RPC and NetBIOS sessions are the usual textbook examples.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "In the memory aid \"Please Do Not Throw Sausage Pizza Away\" for the OSI layers from Layer 1 up, what does the letter S stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Segment"
+    },
+    {
+     "key": "B",
+     "en": "Session"
+    },
+    {
+     "key": "C",
+     "en": "Switch"
+    },
+    {
+     "key": "D",
+     "en": "Security"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Physical, Data link, Network, Transport, Session, Presentation, Application: the first letters give P D N T S P A.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer lies between the Network layer and the Session layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data link layer"
+    },
+    {
+     "key": "B",
+     "en": "Presentation layer"
+    },
+    {
+     "key": "C",
+     "en": "Transport layer"
+    },
+    {
+     "key": "D",
+     "en": "Application layer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Layer 3 Network, Layer 4 Transport, Layer 5 Session.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "The Presentation layer is which layer number in the OSI model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Layer 5"
+    },
+    {
+     "key": "B",
+     "en": "Layer 7"
+    },
+    {
+     "key": "C",
+     "en": "Layer 4"
+    },
+    {
+     "key": "D",
+     "en": "Layer 6"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "From the bottom: 1 Physical, 2 Data link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "The Data link layer is which layer number in the OSI model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Layer 1"
+    },
+    {
+     "key": "B",
+     "en": "Layer 3"
+    },
+    {
+     "key": "C",
+     "en": "Layer 4"
+    },
+    {
+     "key": "D",
+     "en": "Layer 2"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Data link layer sits just above the Physical layer (1) and below the Network layer (3).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which OSI layer is directly below the Application layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Presentation layer"
+    },
+    {
+     "key": "B",
+     "en": "Session layer"
+    },
+    {
+     "key": "C",
+     "en": "Transport layer"
+    },
+    {
+     "key": "D",
+     "en": "Network layer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Application is Layer 7 and Presentation is Layer 6, just under it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "What is the order of the four TCP/IP model layers from the bottom up?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Network access, Internet, Transport, Application"
+    },
+    {
+     "key": "B",
+     "en": "Internet, Network access, Application, Transport"
+    },
+    {
+     "key": "C",
+     "en": "Physical, Network, Session, Application"
+    },
+    {
+     "key": "D",
+     "en": "Network access, Transport, Internet, Application"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Network access (Link) covers OSI 1-2, Internet matches OSI 3, Transport matches OSI 4, and Application covers OSI 5-7.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which statement about UDP is true?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It resends lost data automatically"
+    },
+    {
+     "key": "B",
+     "en": "It starts every transfer with a three-way handshake"
+    },
+    {
+     "key": "C",
+     "en": "It always delivers data in the order sent"
+    },
+    {
+     "key": "D",
+     "en": "It sends data without setting up a connection first"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "UDP is connectionless: no handshake, no acknowledgements, no resending and no ordering. TCP does all of these.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "How long is a UDP header?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8 bytes"
+    },
+    {
+     "key": "B",
+     "en": "20 bytes"
+    },
+    {
+     "key": "C",
+     "en": "40 bytes"
+    },
+    {
+     "key": "D",
+     "en": "16 bytes"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The UDP header has just four 2-byte fields: source port, destination port, length and checksum. A TCP header is at least 20 bytes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "A unit of data sent by UDP is usually called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Segment"
+    },
+    {
+     "key": "B",
+     "en": "Datagram"
+    },
+    {
+     "key": "C",
+     "en": "Frame"
+    },
+    {
+     "key": "D",
+     "en": "Cell"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "TCP data units are called segments and UDP units are called datagrams. Frames belong to the Data link layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which of these normally uses TCP, because every byte must arrive correctly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A live voice call over the internet"
+    },
+    {
+     "key": "B",
+     "en": "Position updates in an online game"
+    },
+    {
+     "key": "C",
+     "en": "Downloading a file from a web or FTP server"
+    },
+    {
+     "key": "D",
+     "en": "A live IPTV broadcast"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "File transfers and web pages need complete, error-free data, so they use TCP. Live voice, games and live TV prefer UDP's low delay.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which feature does TCP have that UDP does not?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Port numbers for each application"
+    },
+    {
+     "key": "B",
+     "en": "Acknowledgements and resending of lost data"
+    },
+    {
+     "key": "C",
+     "en": "A checksum to detect damaged data"
+    },
+    {
+     "key": "D",
+     "en": "Source and destination port fields"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Both TCP and UDP carry port numbers and a checksum. Only TCP acknowledges data and retransmits what is lost.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which of these protocols runs over UDP?",
+   "options": [
+    {
+     "key": "A",
+     "en": "HTTP"
+    },
+    {
+     "key": "B",
+     "en": "SSH"
+    },
+    {
+     "key": "C",
+     "en": "SMTP"
+    },
+    {
+     "key": "D",
+     "en": "DHCP"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DHCP uses UDP ports 67 (server) and 68 (client). HTTP, SSH and SMTP all run over TCP.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Why do video calls prefer UDP to TCP?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Low delay matters more than resending a lost packet"
+    },
+    {
+     "key": "B",
+     "en": "UDP encrypts the call"
+    },
+    {
+     "key": "C",
+     "en": "UDP guarantees every packet arrives"
+    },
+    {
+     "key": "D",
+     "en": "UDP has a larger header with more checks"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A resent voice packet would arrive too late to be useful. UDP skips the waiting, and the call simply carries on.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which transport protocol can be used for broadcast and multicast traffic?",
+   "options": [
+    {
+     "key": "A",
+     "en": "UDP"
+    },
+    {
+     "key": "B",
+     "en": "TCP"
+    },
+    {
+     "key": "C",
+     "en": "Both TCP and UDP"
+    },
+    {
+     "key": "D",
+     "en": "Neither; only ICMP can"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "TCP needs a connection between exactly two endpoints, so it cannot broadcast or multicast. UDP can send one datagram to many receivers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "How many bytes long is an IPv6 address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4 bytes"
+    },
+    {
+     "key": "B",
+     "en": "8 bytes"
+    },
+    {
+     "key": "C",
+     "en": "16 bytes"
+    },
+    {
+     "key": "D",
+     "en": "32 bytes"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An IPv6 address is 128 bits, which is 16 bytes. An IPv4 address is 32 bits (4 bytes) and a MAC address is 48 bits (6 bytes).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "In a MAC address, the first 24 bits (the OUI) identify the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Network the computer is on"
+    },
+    {
+     "key": "B",
+     "en": "Manufacturer of the network card"
+    },
+    {
+     "key": "C",
+     "en": "Country of the computer"
+    },
+    {
+     "key": "D",
+     "en": "Logged-in user"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Organizationally Unique Identifier is given to each maker by the IEEE. The last 24 bits are a serial number set by the maker.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "How many groups are there in a full IPv6 address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "16"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An IPv6 address is written as eight groups of four hexadecimal digits separated by colons.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "Each group of an IPv6 address holds how many bits?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "16"
+    },
+    {
+     "key": "C",
+     "en": "4"
+    },
+    {
+     "key": "D",
+     "en": "32"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Eight groups of 16 bits make 128 bits. Each group is four hex digits, and each hex digit is 4 bits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "About how many addresses can IPv4 provide in total?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 65,000"
+    },
+    {
+     "key": "B",
+     "en": "About 16.7 million"
+    },
+    {
+     "key": "C",
+     "en": "About 340 undecillion"
+    },
+    {
+     "key": "D",
+     "en": "About 4.3 billion"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "IPv4 has 32 bits, so 2^32 = 4,294,967,296 addresses. The huge number is IPv6's 2^128.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "What is the broadcast MAC address, used to send a frame to every device on a LAN?",
+   "options": [
+    {
+     "key": "A",
+     "en": "00:00:00:00:00:00"
+    },
+    {
+     "key": "B",
+     "en": "255.255.255.255"
+    },
+    {
+     "key": "C",
+     "en": "FF:FF:00:00:00:00"
+    },
+    {
+     "key": "D",
+     "en": "FF:FF:FF:FF:FF:FF"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "All 48 bits set to 1 make the MAC broadcast. 255.255.255.255 is the IPv4 broadcast address, not a MAC address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "What is the minimum size of an IPv4 header?",
+   "options": [
+    {
+     "key": "A",
+     "en": "20 bytes"
+    },
+    {
+     "key": "B",
+     "en": "8 bytes"
+    },
+    {
+     "key": "C",
+     "en": "40 bytes"
+    },
+    {
+     "key": "D",
+     "en": "64 bytes"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An IPv4 header without options is 20 bytes and can grow to 60. The IPv6 header is a fixed 40 bytes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "An IPv6 network with a /64 prefix leaves how many bits for the interface ID (the host part)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "32"
+    },
+    {
+     "key": "B",
+     "en": "16"
+    },
+    {
+     "key": "C",
+     "en": "96"
+    },
+    {
+     "key": "D",
+     "en": "64"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "128 bits in total minus the 64-bit prefix leaves 64 bits to identify each interface. /64 is the standard size of an IPv6 LAN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "What is the default subnet mask of a Class B network?",
+   "options": [
+    {
+     "key": "A",
+     "en": "255.0.0.0"
+    },
+    {
+     "key": "B",
+     "en": "255.255.0.0"
+    },
+    {
+     "key": "C",
+     "en": "255.255.255.0"
+    },
+    {
+     "key": "D",
+     "en": "255.255.255.255"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Class A uses 255.0.0.0 (/8), Class B uses 255.255.0.0 (/16) and Class C uses 255.255.255.0 (/24).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "The first octet of a Class C IPv4 address lies in which range?",
+   "options": [
+    {
+     "key": "A",
+     "en": "128 to 191"
+    },
+    {
+     "key": "B",
+     "en": "192 to 223"
+    },
+    {
+     "key": "C",
+     "en": "224 to 239"
+    },
+    {
+     "key": "D",
+     "en": "1 to 126"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Class A 1-126, Class B 128-191, Class C 192-223, Class D 224-239, Class E 240-255.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "How many usable Class A networks are there?",
+   "options": [
+    {
+     "key": "A",
+     "en": "128"
+    },
+    {
+     "key": "B",
+     "en": "126"
+    },
+    {
+     "key": "C",
+     "en": "127"
+    },
+    {
+     "key": "D",
+     "en": "256"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Class A first octet can be 0 to 127, but network 0 is reserved and 127 is kept for loopback, leaving 1 to 126.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "How is the subnet mask 255.255.0.0 written in CIDR notation?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/8"
+    },
+    {
+     "key": "B",
+     "en": "/24"
+    },
+    {
+     "key": "C",
+     "en": "/16"
+    },
+    {
+     "key": "D",
+     "en": "/12"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Two octets of all 1s give 8 + 8 = 16 network bits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "Which subnet mask is written /25?",
+   "options": [
+    {
+     "key": "A",
+     "en": "255.255.255.192"
+    },
+    {
+     "key": "B",
+     "en": "255.255.255.0"
+    },
+    {
+     "key": "C",
+     "en": "255.255.255.128"
+    },
+    {
+     "key": "D",
+     "en": "255.255.255.252"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "/25 means 24 bits plus one more bit in the last octet. That bit is worth 128, so the mask is 255.255.255.128.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "If a subnet has n host bits, how many usable host addresses does it have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2^n - 2"
+    },
+    {
+     "key": "B",
+     "en": "2^n"
+    },
+    {
+     "key": "C",
+     "en": "2n - 2"
+    },
+    {
+     "key": "D",
+     "en": "2^(n-2)"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "There are 2^n addresses, but the first is the network address and the last is the broadcast address, so 2 are subtracted.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "With its default mask, how many usable host addresses does one Class B network have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "254"
+    },
+    {
+     "key": "B",
+     "en": "16,777,214"
+    },
+    {
+     "key": "C",
+     "en": "65,534"
+    },
+    {
+     "key": "D",
+     "en": "65,536"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Class B leaves 16 host bits: 2^16 - 2 = 65,534. Class C gives 254 and Class A gives 16,777,214.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "Which of these is a Class C address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "126.10.5.4"
+    },
+    {
+     "key": "B",
+     "en": "191.10.5.4"
+    },
+    {
+     "key": "C",
+     "en": "201.10.5.4"
+    },
+    {
+     "key": "D",
+     "en": "224.10.5.4"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "201 lies in 192-223, so it is Class C. 126 is Class A, 191 is Class B and 224 is Class D (multicast).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "A Class C address always begins with which leading bits in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "0"
+    },
+    {
+     "key": "B",
+     "en": "110"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "1110"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Class A starts with 0, Class B with 10, Class C with 110 and Class D with 1110. That is why Class C runs from 192 (11000000) to 223.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "The private IPv4 range set aside in Class C is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "192.0.0.0 to 192.255.255.255"
+    },
+    {
+     "key": "B",
+     "en": "172.16.0.0 to 172.31.255.255"
+    },
+    {
+     "key": "C",
+     "en": "192.168.0.0 to 192.168.255.255"
+    },
+    {
+     "key": "D",
+     "en": "10.0.0.0 to 10.255.255.255"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RFC 1918 private ranges: 10.0.0.0/8 (Class A), 172.16.0.0/12 (Class B) and 192.168.0.0/16 (Class C). They are not routed on the internet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "ip-addressing",
+   "stem_en": "How many usable host addresses are in a /22 subnet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1024"
+    },
+    {
+     "key": "B",
+     "en": "1022"
+    },
+    {
+     "key": "C",
+     "en": "510"
+    },
+    {
+     "key": "D",
+     "en": "2046"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "32 - 22 = 10 host bits. 2^10 = 1024 addresses, minus the network and broadcast addresses, gives 1022.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "How many cables are needed to join 6 computers in a full mesh?",
+   "options": [
+    {
+     "key": "A",
+     "en": "15"
+    },
+    {
+     "key": "B",
+     "en": "30"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "36"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A full mesh of n devices needs n(n-1)/2 links: 6 x 5 / 2 = 15. Each device needs 5 ports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "Which topology is the most reliable, because there are many paths between devices, but costs the most in cabling?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bus"
+    },
+    {
+     "key": "B",
+     "en": "Star"
+    },
+    {
+     "key": "C",
+     "en": "Ring"
+    },
+    {
+     "key": "D",
+     "en": "Mesh"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In a mesh, data can go round a broken link by another path. The price is many cables and ports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "In a simple ring where data travels one way, what happens if one computer or link fails?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only that computer goes offline"
+    },
+    {
+     "key": "B",
+     "en": "The ring becomes twice as fast"
+    },
+    {
+     "key": "C",
+     "en": "Data is sent the other way automatically"
+    },
+    {
+     "key": "D",
+     "en": "The whole ring can stop working"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Each computer passes data on to the next, so one break cuts the loop. Dual rings such as FDDI were made to work round this.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "A tree topology, with star networks joined in levels under one root, is also called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hierarchical topology"
+    },
+    {
+     "key": "B",
+     "en": "Point-to-point topology"
+    },
+    {
+     "key": "C",
+     "en": "Daisy chain"
+    },
+    {
+     "key": "D",
+     "en": "Full mesh"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A tree arranges star networks in a hierarchy, like the branches of a tree, joined by a backbone.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "A direct link that joins exactly two devices is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Multipoint connection"
+    },
+    {
+     "key": "B",
+     "en": "Point-to-point connection"
+    },
+    {
+     "key": "C",
+     "en": "Broadcast link"
+    },
+    {
+     "key": "D",
+     "en": "Bus"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A point-to-point link has only two ends, such as two routers joined by a leased line. A multipoint link is shared by many devices.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "What does the logical topology of a network describe?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Where the cables are laid in the building"
+    },
+    {
+     "key": "B",
+     "en": "How data flows between devices"
+    },
+    {
+     "key": "C",
+     "en": "The colour code of the cables"
+    },
+    {
+     "key": "D",
+     "en": "The number of floors the network covers"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The physical topology is the cable layout. The logical topology is the path the data takes, which can differ: a star of cables to a hub behaves as a bus.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Computers connected to an old hub can work only in which mode?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Half duplex"
+    },
+    {
+     "key": "B",
+     "en": "Full duplex"
+    },
+    {
+     "key": "C",
+     "en": "Simplex"
+    },
+    {
+     "key": "D",
+     "en": "Multiplex"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A hub shares one collision domain, so a computer cannot send and receive at once. A switch gives each port its own link, so full duplex works.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Sending all 8 bits of a byte at the same time over 8 separate wires is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Serial transmission"
+    },
+    {
+     "key": "B",
+     "en": "Asynchronous transmission"
+    },
+    {
+     "key": "C",
+     "en": "Simplex transmission"
+    },
+    {
+     "key": "D",
+     "en": "Parallel transmission"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Parallel sends many bits at once over many wires; it was used by old printer cables. Serial sends one bit after another.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "USB and Ethernet send data one bit after another over a single path. This is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Parallel transmission"
+    },
+    {
+     "key": "B",
+     "en": "Broadcast transmission"
+    },
+    {
+     "key": "C",
+     "en": "Serial transmission"
+    },
+    {
+     "key": "D",
+     "en": "Analog transmission"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Serial links need fewer wires and work over longer distances, so almost all modern links are serial.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "In asynchronous transmission, each character is framed by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A shared clock signal"
+    },
+    {
+     "key": "B",
+     "en": "A start bit and a stop bit"
+    },
+    {
+     "key": "C",
+     "en": "An IP header"
+    },
+    {
+     "key": "D",
+     "en": "A MAC address"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "With no shared clock, the start bit tells the receiver a character is coming and the stop bit marks its end.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "How does synchronous transmission differ from asynchronous?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It sends one character at a time with idle gaps between characters"
+    },
+    {
+     "key": "B",
+     "en": "It can send in only one direction, like a radio broadcast"
+    },
+    {
+     "key": "C",
+     "en": "It needs no error checking because the clock prevents mistakes"
+    },
+    {
+     "key": "D",
+     "en": "Sender and receiver share timing, so blocks of data go without start and stop bits for each character"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Synchronous links keep both ends in step with a clock, so whole frames are sent at once, which wastes fewer bits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "A packet sent from one sender to exactly one receiver is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Broadcast"
+    },
+    {
+     "key": "B",
+     "en": "Multicast"
+    },
+    {
+     "key": "C",
+     "en": "Unicast"
+    },
+    {
+     "key": "D",
+     "en": "Anycast"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Unicast is one-to-one, multicast is one-to-a-group, and broadcast is one-to-all on the network.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "In which order are the four DHCP messages exchanged when a computer gets an address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Request, Offer, Discover, Acknowledge"
+    },
+    {
+     "key": "B",
+     "en": "Discover, Request, Offer, Acknowledge"
+    },
+    {
+     "key": "C",
+     "en": "Discover, Offer, Request, Acknowledge"
+    },
+    {
+     "key": "D",
+     "en": "Offer, Discover, Acknowledge, Request"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Remembered as DORA: the client broadcasts Discover, servers Offer an address, the client Requests one, and the server Acknowledges it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "A DHCP client sends and receives its messages on which UDP port?",
+   "options": [
+    {
+     "key": "A",
+     "en": "67"
+    },
+    {
+     "key": "B",
+     "en": "68"
+    },
+    {
+     "key": "C",
+     "en": "53"
+    },
+    {
+     "key": "D",
+     "en": "69"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The DHCP server listens on UDP 67 and the client uses UDP 68. Port 53 is DNS and 69 is TFTP.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "The period for which a computer may use an IP address given by DHCP, before it must renew it, is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Lease"
+    },
+    {
+     "key": "B",
+     "en": "TTL"
+    },
+    {
+     "key": "C",
+     "en": "Scope"
+    },
+    {
+     "key": "D",
+     "en": "Timeout window"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The client tries to renew at half the lease time. If the lease runs out, it must stop using the address.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "A network printer must get the same IP address from the DHCP server every time. What should the administrator set up?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A DHCP reservation for the printer's MAC address"
+    },
+    {
+     "key": "B",
+     "en": "A shorter lease time"
+    },
+    {
+     "key": "C",
+     "en": "A DHCP exclusion for the whole range"
+    },
+    {
+     "key": "D",
+     "en": "APIPA on the printer"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A reservation ties one IP address to one MAC address, so the printer always gets it while still using DHCP.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "How does a computer send an ARP request to find the MAC address for an IP address on its LAN?",
+   "options": [
+    {
+     "key": "A",
+     "en": "As a broadcast to every device on the local network"
+    },
+    {
+     "key": "B",
+     "en": "As a unicast message sent straight to the DNS server"
+    },
+    {
+     "key": "C",
+     "en": "As a request the router forwards to the internet"
+    },
+    {
+     "key": "D",
+     "en": "As a multicast to every router in the organisation"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The request goes to FF:FF:FF:FF:FF:FF. Only the device that owns the IP address answers, with a unicast ARP reply.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "IPv6 has no ARP. Which protocol does the job of finding a neighbour's MAC address in IPv6?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reverse ARP (RARP)"
+    },
+    {
+     "key": "B",
+     "en": "DHCP for IPv6 (DHCPv6)"
+    },
+    {
+     "key": "C",
+     "en": "Internet Group Management Protocol (IGMP)"
+    },
+    {
+     "key": "D",
+     "en": "Neighbor Discovery Protocol (NDP)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "NDP, part of ICMPv6, uses Neighbor Solicitation and Neighbor Advertisement messages in place of ARP request and reply.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "PPP (Point-to-Point Protocol) works at which OSI layer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Network layer"
+    },
+    {
+     "key": "B",
+     "en": "Transport layer"
+    },
+    {
+     "key": "C",
+     "en": "Data link layer"
+    },
+    {
+     "key": "D",
+     "en": "Physical layer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PPP frames data for a direct link between two nodes, the job of Layer 2. It can carry IP and other Layer 3 protocols.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "Which part of PPP sets up, tests and ends the link?",
+   "options": [
+    {
+     "key": "A",
+     "en": "NCP (Network Control Protocol)"
+    },
+    {
+     "key": "B",
+     "en": "PAP"
+    },
+    {
+     "key": "C",
+     "en": "CHAP"
+    },
+    {
+     "key": "D",
+     "en": "LCP (Link Control Protocol)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "LCP handles the link itself. NCPs, such as IPCP for IP, then set up each network protocol. PAP and CHAP check the login.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "protocols-ports",
+   "stem_en": "PPPoE, used by many broadband connections to log in to the ISP, carries PPP over:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A telephone modem only"
+    },
+    {
+     "key": "B",
+     "en": "Satellite links only"
+    },
+    {
+     "key": "C",
+     "en": "USB cables"
+    },
+    {
+     "key": "D",
+     "en": "Ethernet"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "PPP over Ethernet keeps the PPP login and per-user control of dial-up while running on Ethernet-based DSL and fibre links.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}
