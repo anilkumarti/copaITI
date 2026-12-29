@@ -98,3 +98,16 @@
 /* Note lists are indented; these lists are layout, not text. */
 .nt ol.nt-places, .nt ol.nt-says { padding: 0; margin-left: 0; margin-right: 0; }
 .nt-places li { overflow-wrap: break-word; hyphens: auto; }
+
+/* Command prompt practice */
+.nt-term-in { display: flex; gap: 8px; align-items: center; }
+.nt-term-in > span { font-family: var(--font-mono, ui-monospace, monospace); color: var(--text-2); }
+.nt-term-in .nt-input { flex: 1; min-width: 0; font-family: var(--font-mono, ui-monospace, monospace); }
+.nt-term { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: #0f172a; color: #e2e8f0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.8rem; line-height: 1.5; overflow-x: auto; }
+.nt-term-cmd { color: #facc15; margin-bottom: 4px; }
+.nt-term-line { display: block; width: 100%; white-space: pre; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0 2px; border-radius: 3px; }
+.nt-term-line.tap { cursor: pointer; text-decoration: underline dotted #64748b; text-underline-offset: 3px; }
+.nt-term-line.tap:hover, .nt-term-line.tap:focus-visible { background: #1e293b; }
+.nt-term-line.tap.on { background: #1d4ed8; color: #fff; text-decoration: none; }
+.nt-switch button { white-space: nowrap; }
+@media (max-width: 640px) { .nt-term { font-size: 0.72rem; padding: 10px 8px; } .nt-term-line { white-space: pre-wrap; overflow-wrap: break-word; word-break: keep-all; padding-left: 3ch; text-indent: -3ch; } }

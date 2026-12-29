@@ -80,6 +80,10 @@ A **piconet** is a Bluetooth network of **one master and up to 7 active slaves**
 - **VoLTE** = Voice over LTE (calls over the 4G data network).
 - **IMEI** = the 15-digit number that identifies the phone handset.
 
+Try it: sort Wi-Fi standards, short-range wireless and 1G to 5G, then put Wi-Fi security in order.
+
+{{tool:wireless}}
+
 ## 7. Exam insights
 **Wi-Fi generations to remember:**
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PROTO_TASKS, SECURE_PAIRS, TCP_UDP, parseSubnet, type NoteToolName, type Walkthrough } from '@/lib/netTools';
 import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
+import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult } from '@/lib/netLabTools';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -24,6 +25,9 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'portid') return <Drill title="Which port is this?" items={PORT_TASKS} shuffleOptions />;
   if (name === 'fix') return <Drill title="What is the likely cause?" items={FIX_TASKS} shuffleOptions />;
   if (name === 'io') return <Drill title="Input, output or both?" items={IO_ITEMS} />;
+  if (name === 'cable') return <Switch parts={[['Pick cable', <Drill key="c" title="Which cable fits the job?" items={CABLE_TASKS} shuffleOptions />], ['Compare', <CableCompare key="m" />], ['T568B', <Order key="o" task={T568B_ORDER} />]]} />;
+  if (name === 'wireless') return <Switch parts={[['Wi-Fi', <Drill key="w" title="Wi-Fi standards and bands" items={WIFI_ITEMS} shuffleOptions />], ['Short range', <Drill key="s" title="Which wireless technology is it?" items={SHORT_RANGE_ITEMS} shuffleOptions />], ['1G–5G', <Drill key="g" title="Which mobile generation?" items={MOBILE_ITEMS} />], ['Security', <Order key="o" task={WIFI_SECURITY_ORDER} />]]} />;
+  if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
   return <DevicePicker />;
 }
 
@@ -431,6 +435,72 @@ function NumConv() {
         {([[10, '73'], [2, '11001'], [16, '2F'], [8, '111'], [2, '10101111']] as [Base, string][]).map(([b, v]) => (
           <button key={`${b}${v}`} type="button" className={`nt-chip${b === base && v === shown ? ' on' : ''}`} onClick={() => { setBase(b); setText(v); }}>{v}{SUB[b]}</button>
         ))}
+      </div>
+    </Box>
+  );
+}
+
+// ---------- Cable comparison ----------
+function CableCompare() {
+  const [at, setAt] = useState(0);
+  const c = CABLE_COMPARE[at];
+  return (
+    <Box title="Compare the cables: tap one">
+      <div className="nt-chips" role="group" aria-label="Cable">
+        {CABLE_COMPARE.map((x, i) => <button key={x.name} type="button" className={`nt-chip${i === at ? ' on' : ''}`} aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}
+      </div>
+      <dl className="nt-grid" aria-live="polite">
+        <div><dt>Speed</dt><dd>{c.speed}</dd></div>
+        <div><dt>Distance</dt><dd>{c.distance}</dd></div>
+        <div><dt>Connector</dt><dd>{c.connector}</dd></div>
+        <div><dt>Interference</dt><dd>{c.noise}</dd></div>
+        <div><dt>Cost</dt><dd>{c.cost}</dd></div>
+        <div><dt>Used for</dt><dd>{c.use}</dd></div>
+      </dl>
+      <p className="nt-hint"><b>Remember:</b> twisted pair stops at 100 m; fibre is immune to interference but not to sharp bends; single-mode (laser) goes furthest.</p>
+    </Box>
+  );
+}
+
+// ---------- Practice command prompt ----------
+// Windows pads labels with long rows of dots; three are kept so each line fits a phone.
+// MAC addresses get non-breaking hyphens so a phone never splits one across two lines.
+const short = (t: string) => t.replace(/(?: ?\.){4,} ?:/, ' . . . :').replace(/\b([0-9A-Fa-f]{2})-(?=[0-9A-Fa-f]{2}\b)/g, '$1\u2011');
+
+function Terminal() {
+  const [text, setText] = useState('');
+  const [result, setResult] = useState<TermResult>(() => runCommand('ipconfig'));
+  const [ran, setRan] = useState('ipconfig');
+  const [line, setLine] = useState<number | null>(null);
+  const run = (cmd: string) => { setResult(runCommand(cmd)); setRan(cmd.trim()); setLine(null); setText(''); };
+  const lines = 'command' in result ? result.command.lines : [];
+  const picked = line !== null ? lines[line] : null;
+  return (
+    <Box title="Command prompt practice">
+      <form className="nt-term-form" onSubmit={(e) => { e.preventDefault(); run(text); }}>
+        <label className="nt-label" htmlFor="nt-cmd">Type a command and press Enter, or tap one below</label>
+        <div className="nt-term-in">
+          <span aria-hidden="true">C:\&gt;</span>
+          <input id="nt-cmd" className="nt-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="ping google.com" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+          <button type="submit" className="btn nt-small">Run</button>
+        </div>
+      </form>
+      <div className="nt-chips" aria-label="Commands">
+        {TERMINAL.map((c) => <button key={c.cmd} type="button" className={`nt-chip${c.cmd === ran ? ' on' : ''}`} onClick={() => run(c.cmd)}>{c.cmd}</button>)}
+      </div>
+      <div className="nt-term" aria-live="polite">
+        <div className="nt-term-cmd">C:\&gt; {ran}</div>
+        {'error' in result ? <div className="nt-term-line">{result.error}</div> : lines.map((l, i) => l.why ? (
+          <button key={i} type="button" className={`nt-term-line tap${i === line ? ' on' : ''}`} aria-pressed={i === line} onClick={() => setLine(i === line ? null : i)}>{short(l.text)}</button>
+        ) : <div key={i} className="nt-term-line">{short(l.text) || '\u00a0'}</div>)}
+      </div>
+      <div aria-live="polite">
+        {'command' in result && (
+          <p className="nt-walk-why">
+            {result.note && <><b>{result.note}</b> </>}
+            {picked ? <><b>This line:</b> {picked.why}</> : <>{result.command.summary} <span className="muted">Tap an underlined line to see what it means.</span></>}
+          </p>
+        )}
       </div>
     </Box>
   );

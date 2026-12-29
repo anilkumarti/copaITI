@@ -89,6 +89,10 @@ Read **10BASE-T** as **10** Mbps, **BASE**band, **T**wisted pair.
 - Tools: **crimping tool** (fixes RJ-45 plugs), **punch-down tool** (fixes wires into a patch panel or keystone jack), **cable tester**.
 - Modern switch ports have **Auto-MDIX**, so either cable type usually works.
 
+Try it: pick the right cable for each job, compare the cables side by side, and tap the T568B colours in pin order.
+
+{{tool:cable}}
+
 ## 7. Unguided (wireless) media
 
 | Medium | Range and use |

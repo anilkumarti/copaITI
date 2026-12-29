@@ -45,7 +45,7 @@ test('tool data is complete and consistent', () => {
 });
 
 test('the networking notes place each tool once, and every practice question still parses', () => {
-  const want = { 'networking-ip-addressing': ['subnet'], 'networking-osi-tcpip': ['osi', 'pick'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'pick'], 'networking-devices': ['devices'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'] };
+  const want = { 'networking-ip-addressing': ['subnet'], 'networking-osi-tcpip': ['osi', 'pick'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'pick'], 'networking-devices': ['devices'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'], 'networking-transmission-media': ['cable'], 'networking-wireless-mobile': ['wireless'], 'networking-commands-troubleshooting': ['terminal'] };
   const used = new Set();
   for (const name of ['commands-troubleshooting', 'devices', 'email-communication', 'internet', 'ip-addressing', 'network-basics', 'osi-tcpip', 'protocols-ports', 'transmission-media', 'wireless-mobile']) {
     const f = `networking-${name}`;
@@ -65,7 +65,7 @@ test('the networking notes place each tool once, and every practice question sti
       assert.equal(q.q.n, n + 1, `${f}: questions are numbered in order`);
     });
   }
-  assert.deepEqual([...used].sort(), NOTE_TOOLS.slice(0, 8).sort(), 'every network tool is used in a networking note');
+  assert.deepEqual([...used].sort(), [...NOTE_TOOLS.slice(0, 8), 'cable', 'wireless', 'terminal'].sort(), 'every network tool is used in a networking note');
 });
 
 test('protocol walkthroughs: every step is complete and agrees with the port table', async () => {

@@ -53,6 +53,10 @@ When a network does not work, a technician checks it **layer by layer**: cable a
 
 **Troubleshooting order (bottom-up):** ping 127.0.0.1 (own stack) → ping own IP → ping default gateway → ping an outside IP → ping a name (DNS).
 
+Try it: run the commands in a practice prompt and tap a line to see what it means. Then pick the next command for each problem.
+
+{{tool:terminal}}
+
 ## 5. Sharing files and printers in Windows
 
 - **Workgroup**: a **peer-to-peer** group; each PC keeps its own user accounts; no central server.

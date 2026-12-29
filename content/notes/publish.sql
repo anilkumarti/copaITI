@@ -6856,6 +6856,10 @@ When a network does not work, a technician checks it **layer by layer**: cable a
 
 **Troubleshooting order (bottom-up):** ping 127.0.0.1 (own stack) → ping own IP → ping default gateway → ping an outside IP → ping a name (DNS).
 
+Try it: run the commands in a practice prompt and tap a line to see what it means. Then pick the next command for each problem.
+
+{{tool:terminal}}
+
 ## 5. Sharing files and printers in Windows
 
 - **Workgroup**: a **peer-to-peer** group; each PC keeps its own user accounts; no central server.
@@ -8547,6 +8551,10 @@ Read **10BASE-T** as **10** Mbps, **BASE**band, **T**wisted pair.
 - Tools: **crimping tool** (fixes RJ-45 plugs), **punch-down tool** (fixes wires into a patch panel or keystone jack), **cable tester**.
 - Modern switch ports have **Auto-MDIX**, so either cable type usually works.
 
+Try it: pick the right cable for each job, compare the cables side by side, and tap the T568B colours in pin order.
+
+{{tool:cable}}
+
 ## 7. Unguided (wireless) media
 
 | Medium | Range and use |
@@ -8737,6 +8745,10 @@ A **piconet** is a Bluetooth network of **one master and up to 7 active slaves**
 - **CDMA** = Code Division Multiple Access.
 - **VoLTE** = Voice over LTE (calls over the 4G data network).
 - **IMEI** = the 15-digit number that identifies the phone handset.
+
+Try it: sort Wi-Fi standards, short-range wireless and 1G to 5G, then put Wi-Fi security in order.
+
+{{tool:wireless}}
 
 ## 7. Exam insights
 **Wi-Fi generations to remember:**
