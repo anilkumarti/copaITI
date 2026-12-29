@@ -234,3 +234,148 @@ export const FIX_NET_TASKS: LabDrillItem[] = [
   { prompt: 'Measure packet loss at each router on the way.', options: ['tracert', 'pathping', 'netstat', 'ping -t'], answer: 'pathping', why: 'pathping traces the route like tracert, then measures loss at every hop.' },
   { prompt: 'ping 127.0.0.1 fails.', options: ['The PC\u2019s TCP/IP software', 'The DNS server', 'The ISP line', 'The website'], answer: 'The PC\u2019s TCP/IP software', why: 'Loopback never leaves the PC, so the network stack on the PC itself is faulty.' },
 ];
+
+// ---------- Topology lab (network basics) ----------
+export type TopoNode = { id: string; kind: 'pc' | 'hub' | 'tap' | 'term' | 'server'; x: number; y: number; label?: string };
+export type TopoEdge = { id: string; a: string; b: string; kind: 'backbone' | 'drop' | 'cable' | 'link' };
+export type TopoName = 'Bus' | 'Star' | 'Ring' | 'Mesh' | 'Tree';
+export type Topology = { name: TopoName; nodes: TopoNode[]; edges: TopoEdge[]; core?: string; counts: string; hint: string };
+
+const pc = (id: string, x: number, y: number): TopoNode => ({ id, kind: 'pc', x, y, label: id });
+const ring = (n: number, r: number, cx = 160, cy = 100) => Array.from({ length: n }, (_, i) => {
+  const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+  return pc(`PC${i + 1}`, Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a)));
+});
+
+export function topology(name: TopoName, n = 5): Topology {
+  if (name === 'Bus') {
+    const xs = [60, 110, 160, 210, 260];
+    const nodes: TopoNode[] = [{ id: 'T1', kind: 'term', x: 18, y: 100, label: 'Terminator' }, { id: 'T2', kind: 'term', x: 302, y: 100, label: 'Terminator' },
+      ...xs.map((x, i) => ({ id: `B${i + 1}`, kind: 'tap' as const, x, y: 100 })), ...xs.map((x, i) => pc(`PC${i + 1}`, x, i % 2 ? 165 : 38))];
+    const chain = ['T1', 'B1', 'B2', 'B3', 'B4', 'B5', 'T2'];
+    const edges: TopoEdge[] = [...chain.slice(1).map((b, i) => ({ id: `bb${i}`, a: chain[i], b, kind: 'backbone' as const })),
+      ...xs.map((_, i) => ({ id: `d${i}`, a: `B${i + 1}`, b: `PC${i + 1}`, kind: 'drop' as const }))];
+    return { name, nodes, edges, counts: '1 backbone cable + 5 drop cables, with a terminator at each end.', hint: 'Tap the backbone or a drop cable to cut it.' };
+  }
+  if (name === 'Star') {
+    const pcs = ring(5, 78);
+    return { name, nodes: [{ id: 'HUB', kind: 'hub', x: 160, y: 100, label: 'Switch' }, ...pcs], edges: pcs.map((p, i) => ({ id: `c${i}`, a: 'HUB', b: p.id, kind: 'cable' })), core: 'HUB',
+      counts: '5 cables for 5 PCs (n cables), each to the central switch or hub.', hint: 'Tap a cable, or tap the switch to make it fail.' };
+  }
+  if (name === 'Ring') {
+    const pcs = ring(6, 78);
+    return { name, nodes: pcs, edges: pcs.map((p, i) => ({ id: `r${i}`, a: p.id, b: pcs[(i + 1) % 6].id, kind: 'link' })),
+      counts: '6 links for 6 PCs (n links), in one closed loop. Data goes one way, passed on with a token.', hint: 'Tap any link to break it.' };
+  }
+  if (name === 'Mesh') {
+    const k = Math.min(Math.max(n, 3), 8);
+    const pcs = ring(k, 80);
+    const edges: TopoEdge[] = [];
+    for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) edges.push({ id: `m${i}-${j}`, a: pcs[i].id, b: pcs[j].id, kind: 'link' });
+    return { name, nodes: pcs, edges, counts: `Links = n(n − 1) / 2 = ${k} × ${k - 1} / 2 = ${edges.length}. Each PC needs n − 1 = ${k - 1} ports.`, hint: 'Tap links to break them. Try to cut a PC off.' };
+  }
+  const nodes: TopoNode[] = [
+    { id: 'T1', kind: 'term', x: 14, y: 40, label: 'Terminator' }, { id: 'T2', kind: 'term', x: 306, y: 40, label: 'Terminator' },
+    { id: 'BS', kind: 'tap', x: 50, y: 40 }, { id: 'BA', kind: 'tap', x: 110, y: 40 }, { id: 'BB', kind: 'tap', x: 230, y: 40 },
+    { id: 'SRV', kind: 'server', x: 50, y: 92, label: 'Server' },
+    { id: 'HA', kind: 'hub', x: 110, y: 105, label: 'Hub A' }, { id: 'HB', kind: 'hub', x: 230, y: 105, label: 'Hub B' },
+    pc('PC1', 70, 170), pc('PC2', 110, 180), pc('PC3', 150, 170), pc('PC4', 190, 170), pc('PC5', 230, 180), pc('PC6', 270, 170),
+  ];
+  const edges: TopoEdge[] = [
+    { id: 'bb0', a: 'T1', b: 'BS', kind: 'backbone' }, { id: 'bb1', a: 'BS', b: 'BA', kind: 'backbone' }, { id: 'bb2', a: 'BA', b: 'BB', kind: 'backbone' }, { id: 'bb3', a: 'BB', b: 'T2', kind: 'backbone' },
+    { id: 'ds', a: 'BS', b: 'SRV', kind: 'drop' }, { id: 'da', a: 'BA', b: 'HA', kind: 'drop' }, { id: 'db', a: 'BB', b: 'HB', kind: 'drop' },
+    ...['PC1', 'PC2', 'PC3'].map((p, i) => ({ id: `ca${i}`, a: 'HA', b: p, kind: 'cable' as const })),
+    ...['PC4', 'PC5', 'PC6'].map((p, i) => ({ id: `cb${i}`, a: 'HB', b: p, kind: 'cable' as const })),
+  ];
+  return { name, nodes, edges, core: 'SRV', counts: 'Two star networks (Hub A, Hub B) joined to one backbone with the server.', hint: 'Tap the backbone, a hub or a PC cable.' };
+}
+
+export type TopoState = { down: string[]; says: string };
+
+// Which PCs lose the network when the given cables (edge ids) and devices (node ids) are broken, and why.
+export function topoDown(t: Topology, broken: string[], last?: string): TopoState {
+  const pcs = t.nodes.filter((x) => x.kind === 'pc').map((x) => x.id);
+  const cut = new Set(broken);
+  if (!broken.length) return { down: [], says: t.hint };
+  const lastEdge = t.edges.find((e) => e.id === last);
+  const lastNode = t.nodes.find((x) => x.id === last);
+  if (t.name === 'Bus' && t.edges.some((e) => e.kind === 'backbone' && cut.has(e.id))) {
+    return { down: pcs, says: 'The backbone is cut. The cut end has no terminator, so the signal reflects back and corrupts every frame: the whole bus stops.' };
+  }
+  if (t.name === 'Ring') {
+    return { down: pcs, says: 'A single ring is one closed loop and data goes one way, so one break stops everyone. A dual ring (FDDI) would send the data back the other way.' };
+  }
+  // Everything still joined to the core device (or, with no core, to the biggest group) keeps working.
+  const alive = (id: string) => !cut.has(id);
+  const adj = new Map<string, string[]>();
+  for (const e of t.edges) if (alive(e.id) && alive(e.a) && alive(e.b)) { adj.set(e.a, [...(adj.get(e.a) ?? []), e.b]); adj.set(e.b, [...(adj.get(e.b) ?? []), e.a]); }
+  const group = (start: string) => { const seen = new Set([start]); const todo = [start]; while (todo.length) for (const x of adj.get(todo.pop()!) ?? []) if (!seen.has(x)) { seen.add(x); todo.push(x); } return seen; };
+  let reach: Set<string>;
+  if (t.core) reach = alive(t.core) ? group(t.core) : new Set();
+  else {
+    const groups = pcs.map((p) => group(p)).map((g) => [...g].filter((x) => pcs.includes(x)));
+    const best = Math.max(...groups.map((g) => g.length));
+    reach = best > 1 ? new Set(groups.find((g) => g.length === best)) : new Set();
+  }
+  const down = pcs.filter((p) => !reach.has(p));
+  let says: string;
+  if (lastNode?.kind === 'hub' && t.name === 'Star') says = 'The switch is the centre of a star: when it fails, every PC stops.';
+  else if (lastNode?.kind === 'hub') says = `${lastNode.label} has failed, so its branch of the tree is cut off. The other branch still reaches the server.`;
+  else if (lastNode?.kind === 'server') says = 'The server is down, so no PC can use it, though the cables are fine.';
+  else if (t.name === 'Mesh') says = down.length ? `${down.join(', ')} ${down.length === 1 ? 'has' : 'have'} no working link left to the others. It took ${broken.length} breaks: that is why mesh is the most reliable.` : 'Still working: the data simply takes another path. That is why mesh is the most reliable, and the most costly.';
+  else if (t.name === 'Tree' && lastEdge?.kind === 'backbone') says = 'The backbone is cut: every branch beyond the break loses the server.';
+  else if (t.name === 'Tree' && lastEdge?.kind === 'drop') says = 'That branch\u2019s link to the backbone is cut, so its whole star loses the server.';
+  else if (t.name === 'Bus') says = 'Only that PC loses its drop cable; the backbone still works for the others.';
+  else if (t.name === 'Tree') says = 'Only that PC is cut off; the others still reach the server through their hubs.';
+  else says = 'Only that PC is cut off; the others still talk through the switch.';
+  return { down, says };
+}
+
+export const TOPO_ITEMS: LabDrillItem[] = [
+  { prompt: 'All PCs share one main cable with a terminator at each end.', options: ['Bus', 'Star', 'Ring', 'Tree'], answer: 'Bus', why: 'A bus has one backbone cable; terminators absorb the signal so it does not reflect back.' },
+  { prompt: 'Every PC has its own cable to a central switch.', options: ['Bus', 'Star', 'Mesh', 'Ring'], answer: 'Star', why: 'A star is easy to extend and one cable fault affects one PC, but the centre is a single point of failure.' },
+  { prompt: 'Data passes from one PC to the next in a closed loop, using a token.', options: ['Ring', 'Bus', 'Star', 'Mesh'], answer: 'Ring', why: 'In a token ring (IEEE 802.5) only the PC holding the token may send, so there are no collisions.' },
+  { prompt: 'Every device is joined to every other; the most reliable layout.', options: ['Mesh', 'Star', 'Tree', 'Hybrid'], answer: 'Mesh', why: 'Mesh has many paths, so one broken link changes nothing; it needs the most cable: n(n − 1) / 2 links.' },
+  { prompt: 'Several star networks joined through one main cable.', options: ['Tree', 'Hybrid', 'Bus', 'Ring'], answer: 'Tree', why: 'A tree is specifically stars on a bus backbone. Hybrid is any mix of topologies.' },
+  { prompt: 'Uses the least cable and is cheapest, but slows down as PCs are added.', options: ['Bus', 'Mesh', 'Star', 'Ring'], answer: 'Bus', why: 'Every PC shares one cable, so more PCs mean more collisions on a bus.' },
+  { prompt: 'How many links does a full mesh of 6 computers need?', options: ['6', '12', '15', '30'], answer: '15', why: 'n(n − 1) / 2 = 6 × 5 / 2 = 15. Each computer needs n − 1 = 5 ports.' },
+  { prompt: 'A hub-based network wired as a star, where every PC hears every signal.', options: ['Physical star, logical bus', 'Physical bus, logical star', 'Physical ring, logical star', 'Physical mesh, logical bus'], answer: 'Physical star, logical bus', why: 'The cables form a star, but a hub repeats every signal to every port, as on a bus.' },
+];
+
+export const NET_SIZE_ITEMS: LabDrillItem[] = [
+  { prompt: 'Phone, Bluetooth earphones and a smartwatch around one person.', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 'PAN', why: 'A Personal Area Network covers a few metres around one person.' },
+  { prompt: 'The ITI computer lab.', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 'LAN', why: 'A LAN covers one room, building or campus.' },
+  { prompt: 'A cable TV network covering one city.', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 'MAN', why: 'A Metropolitan Area Network covers one city, such as a cable TV network.' },
+  { prompt: 'The internet, the largest network of all.', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 'WAN', why: 'The internet is the largest WAN, crossing countries and continents.' },
+  { prompt: 'Bank branches in several countries joined together.', options: ['LAN', 'MAN', 'WAN', 'CAN'], answer: 'WAN', why: 'Crossing countries makes it a Wide Area Network.' },
+  { prompt: 'A network joining servers to shared disk storage.', options: ['SAN', 'CAN', 'PAN', 'WLAN'], answer: 'SAN', why: 'SAN = Storage Area Network: a fast network that joins servers to shared disks.' },
+  { prompt: 'Size order, smallest first.', options: ['PAN < LAN < MAN < WAN', 'LAN < PAN < MAN < WAN', 'PAN < MAN < LAN < WAN', 'LAN < MAN < PAN < WAN'], answer: 'PAN < LAN < MAN < WAN', why: '"Please Let Me Win": Personal, Local, Metropolitan, Wide.' },
+];
+
+export const NET_MODEL_ITEMS: LabDrillItem[] = [
+  { prompt: 'No dedicated server; every PC is both client and server.', options: ['Peer-to-peer', 'Client–server'], answer: 'Peer-to-peer', why: 'In P2P each PC shares and uses resources itself. Windows calls it a workgroup.' },
+  { prompt: 'Files kept on one central computer that serves the others.', options: ['Peer-to-peer', 'Client–server'], answer: 'Client–server', why: 'Clients request and a dedicated server serves. Windows calls it a domain.' },
+  { prompt: 'A bank wants central security, user accounts and backups.', options: ['Peer-to-peer', 'Client–server'], answer: 'Client–server', why: 'Central control, security and backup favour client–server.' },
+  { prompt: 'A home or small shop with 4 PCs and little money.', options: ['Peer-to-peer', 'Client–server'], answer: 'Peer-to-peer', why: 'P2P is cheap and fine for up to about 10 PCs.' },
+  { prompt: 'Windows "Workgroup".', options: ['Peer-to-peer', 'Client–server'], answer: 'Peer-to-peer', why: 'Workgroup = peer-to-peer; Domain = client–server.' },
+  { prompt: 'Windows "Domain".', options: ['Peer-to-peer', 'Client–server'], answer: 'Client–server', why: 'A domain is run from a server (a domain controller).' },
+];
+
+export const NET_ACCESS_ITEMS: LabDrillItem[] = [
+  { prompt: 'Only the organisation\u2019s own staff can use it, with web pages and email inside.', options: ['Internet', 'Intranet', 'Extranet', 'VPN'], answer: 'Intranet', why: 'An intranet is a private network built with internet technology, for staff only.' },
+  { prompt: 'Part of the company network opened to chosen suppliers and dealers.', options: ['Internet', 'Intranet', 'Extranet', 'VPN'], answer: 'Extranet', why: 'Extranet = intranet plus selected outsiders.' },
+  { prompt: 'A secure, encrypted tunnel over the public internet to the office LAN.', options: ['Internet', 'Intranet', 'Extranet', 'VPN'], answer: 'VPN', why: 'A Virtual Private Network lets a remote user work as if inside the office.' },
+  { prompt: 'Open to everyone in the world.', options: ['Internet', 'Intranet', 'Extranet', 'VPN'], answer: 'Internet', why: 'The internet is public: anyone in the world can use it.' },
+  { prompt: 'Wired Ethernet\u2019s way of handling collisions.', options: ['CSMA/CD', 'CSMA/CA', 'Token passing', 'Polling'], answer: 'CSMA/CD', why: 'CSMA/CD: listen, send, and on a collision stop and retry after a random wait. D = Detect.' },
+  { prompt: 'Wi-Fi\u2019s way of handling collisions.', options: ['CSMA/CD', 'CSMA/CA', 'Token passing', 'Polling'], answer: 'CSMA/CA', why: 'A radio cannot listen while it sends, so Wi-Fi avoids collisions instead. A = Avoid.' },
+  { prompt: 'The IEEE standard for Ethernet, developed at Xerox PARC.', options: ['802.3', '802.5', '802.11', '802.15'], answer: '802.3', why: 'Ethernet = IEEE 802.3 (Robert Metcalfe and David Boggs). 802.5 is token ring.' },
+];
+
+export const DUPLEX_ITEMS: LabDrillItem[] = [
+  { prompt: 'TV broadcast: the station sends, your TV only receives.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Simplex', why: 'Simplex is one way only, always.' },
+  { prompt: 'Keyboard to computer.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Simplex', why: 'Data goes only from the keyboard to the computer.' },
+  { prompt: 'Walkie-talkie: press to talk, release to listen.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Half-duplex', why: 'Half-duplex is both ways, but one way at a time.' },
+  { prompt: 'A phone call where both people can talk at once.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Full-duplex', why: 'Full-duplex is both ways at the same time.' },
+  { prompt: 'A switch port on modern Ethernet, with no collisions.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Full-duplex', why: 'Switched Ethernet sends and receives at the same time, so collisions cannot happen.' },
+  { prompt: 'An old hub, where PCs take turns on a shared line.', options: ['Simplex', 'Half-duplex', 'Full-duplex'], answer: 'Half-duplex', why: 'A hub is a shared medium: one sender at a time, using CSMA/CD.' },
+];

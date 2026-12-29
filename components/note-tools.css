@@ -111,3 +111,23 @@
 .nt-term-line.tap.on { background: #1d4ed8; color: #fff; text-decoration: none; }
 .nt-switch button { white-space: nowrap; }
 @media (max-width: 640px) { .nt-term { font-size: 0.72rem; padding: 10px 8px; } .nt-term-line { white-space: pre-wrap; overflow-wrap: break-word; word-break: keep-all; padding-left: 3ch; text-indent: -3ch; } }
+
+/* Topology lab */
+.nt-topo-tabs { margin-bottom: 8px; }
+.nt-topo-tabs button { white-space: nowrap; padding: 6px 10px; }
+.nt-topo { display: block; width: 100%; max-width: 520px; margin: 6px auto; height: auto; touch-action: manipulation; }
+.nt-topo-edge line { stroke: var(--text-2, #475569); stroke-width: 2.5; stroke-linecap: round; }
+.nt-topo-edge.backbone line { stroke-width: 5; }
+.nt-topo-edge.link line, .nt-topo-edge.cable line { stroke-width: 2.5; }
+.nt-topo-edge.cut line { stroke: #dc2626; stroke-dasharray: 5 5; }
+.nt-topo-edge line.hit { stroke: transparent; stroke-width: 16; stroke-dasharray: none; cursor: pointer; }
+.nt-topo-edge line.hit:hover, .nt-topo-edge line.hit:focus-visible { stroke: rgba(37, 99, 235, 0.18); outline: none; }
+.nt-topo-node rect { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.5; }
+.nt-topo-node text { font-size: 10px; font-weight: 700; fill: #0c4a6e; pointer-events: none; }
+.nt-topo-node.hub rect, .nt-topo-node.server rect { fill: #ede9fe; stroke: #6d28d9; cursor: pointer; }
+.nt-topo-node.hub text, .nt-topo-node.server text { fill: #4c1d95; }
+.nt-topo-node.hub:focus-visible rect, .nt-topo-node.server:focus-visible rect { stroke-width: 3; }
+.nt-topo-node.hub:focus-visible, .nt-topo-node.server:focus-visible { outline: none; }
+.nt-topo-node.down rect { fill: #fee2e2; stroke: #dc2626; }
+.nt-topo-node.down text { fill: #991b1b; }
+.nt-topo-term { fill: #111827; }

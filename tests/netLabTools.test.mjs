@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand } from '../lib/netLabTools.ts';
+import { DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand } from '../lib/netLabTools.ts';
 import { NOTE_TOOLS, isNoteTool } from '../lib/netTools.ts';
 
-const drills = { CABLE_TASKS, WIFI_ITEMS, SHORT_RANGE_ITEMS, MOBILE_ITEMS, FIX_NET_TASKS };
+const drills = { TOPO_ITEMS, NET_SIZE_ITEMS, NET_MODEL_ITEMS, NET_ACCESS_ITEMS, DUPLEX_ITEMS, CABLE_TASKS, WIFI_ITEMS, SHORT_RANGE_ITEMS, MOBILE_ITEMS, FIX_NET_TASKS };
 
 test('every drill item has its answer among distinct options and a real reason', () => {
   for (const [name, items] of Object.entries(drills)) {
@@ -52,6 +52,39 @@ test('the practice prompt runs known commands, Linux names and gives a Windows-l
   assert.match(runCommand('  ').error, /Type a command/);
 });
 
-test('the three tools are registered', () => {
-  for (const t of ['cable', 'wireless', 'terminal']) assert.ok(isNoteTool(t) && NOTE_TOOLS.includes(t));
+test('the new network tools are registered', () => {
+  for (const t of ['cable', 'wireless', 'terminal', 'topology', 'nettypes']) assert.ok(isNoteTool(t) && NOTE_TOOLS.includes(t));
+});
+
+test('the topology lab shows who loses the network', () => {
+  const pcs = (t) => t.nodes.filter((x) => x.kind === 'pc').map((x) => x.id);
+  for (const name of ['Bus', 'Star', 'Ring', 'Mesh', 'Tree']) {
+    const t = topology(name);
+    const ids = new Set(t.nodes.map((x) => x.id));
+    assert.equal(ids.size, t.nodes.length, `${name}: node ids differ`);
+    assert.ok(t.edges.every((e) => ids.has(e.a) && ids.has(e.b)), `${name}: edges join real nodes`);
+    assert.ok(t.nodes.every((x) => x.x >= 0 && x.x <= 320 && x.y >= 0 && x.y <= 200), `${name}: drawn inside the picture`);
+    assert.deepEqual(topoDown(t, []).down, [], `${name}: nothing broken, nothing down`);
+  }
+  const bus = topology('Bus');
+  assert.deepEqual(topoDown(bus, ['bb2'], 'bb2').down, pcs(bus), 'a backbone cut stops the whole bus');
+  assert.deepEqual(topoDown(bus, ['d1'], 'd1').down, ['PC2'], 'a drop cable stops one PC');
+  const star = topology('Star');
+  assert.deepEqual(topoDown(star, ['HUB'], 'HUB').down, pcs(star), 'the switch fails: all stop');
+  assert.match(topoDown(star, ['HUB'], 'HUB').says, /every PC stops/);
+  assert.deepEqual(topoDown(star, ['c0'], 'c0').down, ['PC1']);
+  const ringT = topology('Ring');
+  assert.deepEqual(topoDown(ringT, ['r3'], 'r3').down, pcs(ringT), 'one break stops a single ring');
+  const mesh = topology('Mesh', 5);
+  assert.equal(mesh.edges.length, 10, '5 PCs need 10 links');
+  assert.equal(topology('Mesh', 6).edges.length, 15);
+  assert.deepEqual(topoDown(mesh, ['m0-1'], 'm0-1').down, [], 'one broken link changes nothing');
+  const all1 = mesh.edges.filter((e) => e.a === 'PC1' || e.b === 'PC1').map((e) => e.id);
+  assert.deepEqual(topoDown(mesh, all1, all1.at(-1)).down, ['PC1'], 'cut every link of PC1 and only it is lost');
+  const tree = topology('Tree');
+  assert.deepEqual(topoDown(tree, ['HB'], 'HB').down, ['PC4', 'PC5', 'PC6'], 'a failed hub cuts off its branch');
+  assert.deepEqual(topoDown(tree, ['bb2'], 'bb2').down, ['PC4', 'PC5', 'PC6'], 'a backbone cut loses the branch beyond it');
+  assert.deepEqual(topoDown(tree, ['bb1'], 'bb1').down, pcs(tree), 'cut next to the server: both branches lose it');
+  assert.deepEqual(topoDown(tree, ['SRV'], 'SRV').down, pcs(tree));
+  assert.deepEqual(topoDown(tree, ['ca1'], 'ca1').down, ['PC2']);
 });

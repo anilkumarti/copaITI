@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PROTO_TASKS, SECURE_PAIRS, TCP_UDP, parseSubnet, type NoteToolName, type Walkthrough } from '@/lib/netTools';
 import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
-import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult } from '@/lib/netLabTools';
+import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult, DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, type TopoName } from '@/lib/netLabTools';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -27,6 +27,8 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'io') return <Drill title="Input, output or both?" items={IO_ITEMS} />;
   if (name === 'cable') return <Switch parts={[['Pick cable', <Drill key="c" title="Which cable fits the job?" items={CABLE_TASKS} shuffleOptions />], ['Compare', <CableCompare key="m" />], ['T568B', <Order key="o" task={T568B_ORDER} />]]} />;
   if (name === 'wireless') return <Switch parts={[['Wi-Fi', <Drill key="w" title="Wi-Fi standards and bands" items={WIFI_ITEMS} shuffleOptions />], ['Short range', <Drill key="s" title="Which wireless technology is it?" items={SHORT_RANGE_ITEMS} shuffleOptions />], ['1G–5G', <Drill key="g" title="Which mobile generation?" items={MOBILE_ITEMS} />], ['Security', <Order key="o" task={WIFI_SECURITY_ORDER} />]]} />;
+  if (name === 'topology') return <Switch parts={[['Topology lab', <TopologyLab key="l" />], ['Which topology?', <Drill key="d" title="Which topology is it?" items={TOPO_ITEMS} shuffleOptions />]]} />;
+  if (name === 'nettypes') return <Switch parts={[['Size', <Drill key="s" title="PAN, LAN, MAN or WAN?" items={NET_SIZE_ITEMS} />], ['Model', <Drill key="m" title="Peer-to-peer or client–server?" items={NET_MODEL_ITEMS} />], ['Intranet', <Drill key="i" title="Intranet, VPN and Ethernet" items={NET_ACCESS_ITEMS} shuffleOptions />], ['Duplex', <Drill key="d" title="Simplex, half-duplex or full-duplex?" items={DUPLEX_ITEMS} />]]} />;
   if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
   return <DevicePicker />;
 }
@@ -501,6 +503,72 @@ function Terminal() {
             {picked ? <><b>This line:</b> {picked.why}</> : <>{result.command.summary} <span className="muted">Tap an underlined line to see what it means.</span></>}
           </p>
         )}
+      </div>
+    </Box>
+  );
+}
+
+// ---------- Topology lab: break a cable or a device and see who loses the network ----------
+const TOPOS: TopoName[] = ['Bus', 'Star', 'Ring', 'Mesh', 'Tree'];
+function TopologyLab() {
+  const [name, setName] = useState<TopoName>('Star');
+  const [n, setN] = useState(5);
+  const [broken, setBroken] = useState<string[]>([]);
+  const [last, setLast] = useState<string | undefined>();
+  const t = useMemo(() => topology(name, n), [name, n]);
+  const st = topoDown(t, broken, last);
+  const down = new Set(st.down);
+  const at = new Map(t.nodes.map((x) => [x.id, x]));
+  const toggle = (id: string) => {
+    const on = broken.includes(id);
+    setBroken(on ? broken.filter((x) => x !== id) : [...broken, id]);
+    setLast(on ? undefined : id);
+  };
+  const pick = (x: TopoName) => { setName(x); setBroken([]); setLast(undefined); };
+  const pcs = t.nodes.filter((x) => x.kind === 'pc').length;
+  return (
+    <Box title="Topology lab: break something">
+      <div className="nt-seg nt-topo-tabs" role="group" aria-label="Topology">
+        {TOPOS.map((x) => <button key={x} type="button" className={x === name ? 'on' : ''} aria-pressed={x === name} onClick={() => pick(x)}>{x}</button>)}
+      </div>
+      {name === 'Mesh' && (
+        <div className="nt-chips" role="group" aria-label="Number of PCs">
+          {[3, 4, 5, 6, 7, 8].map((k) => <button key={k} type="button" className={`nt-chip${k === n ? ' on' : ''}`} aria-pressed={k === n} onClick={() => { setN(k); setBroken([]); setLast(undefined); }}>{k} PCs</button>)}
+        </div>
+      )}
+      <svg className="nt-topo" viewBox="0 0 320 200" role="group" aria-label={`${name} topology with ${pcs} PCs`}>
+        {t.edges.map((e) => {
+          const a = at.get(e.a)!, b = at.get(e.b)!, cut = broken.includes(e.id);
+          return (
+            <g key={e.id} className={`nt-topo-edge ${e.kind}${cut ? ' cut' : ''}`}>
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+              <line className="hit" x1={a.x} y1={a.y} x2={b.x} y2={b.y} role="button" tabIndex={0} aria-pressed={cut}
+                aria-label={`${cut ? 'Mend' : 'Cut'} the ${e.kind === 'backbone' ? 'backbone' : 'cable'} between ${a.label ?? 'the backbone'} and ${b.label ?? 'the backbone'}`}
+                onClick={() => toggle(e.id)} onKeyDown={(k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); toggle(e.id); } }} />
+            </g>
+          );
+        })}
+        {t.nodes.map((x) => {
+          if (x.kind === 'tap') return null;
+          if (x.kind === 'term') return <rect key={x.id} className="nt-topo-term" x={x.x - 4} y={x.y - 9} width={8} height={18} rx={2}><title>Terminator</title></rect>;
+          const box = x.kind === 'pc' ? [34, 22] : [52, 24];
+          const off = broken.includes(x.id);
+          const cls = `nt-topo-node ${x.kind}${down.has(x.id) || off ? ' down' : ''}`;
+          const clickable = x.kind === 'hub' || x.kind === 'server';
+          return (
+            <g key={x.id} className={cls} {...(clickable ? { role: 'button', tabIndex: 0, 'aria-pressed': off, 'aria-label': `${off ? 'Repair' : 'Break'} ${x.label}`, onClick: () => toggle(x.id), onKeyDown: (k: React.KeyboardEvent) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); toggle(x.id); } } } : {})}>
+              <rect x={x.x - box[0] / 2} y={x.y - box[1] / 2} width={box[0]} height={box[1]} rx={5} />
+              <text x={x.x} y={x.y + 4} textAnchor="middle">{off ? `✗ ${x.label}` : x.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className={`nq-result ${st.down.length ? 'wrong' : broken.length ? 'right' : ''}`} aria-live="polite">
+        {broken.length > 0 && <b>{st.down.length ? `${st.down.length} of ${pcs} PCs cut off. ` : `All ${pcs} PCs still work. `}</b>}{st.says}
+      </p>
+      <div className="nt-row">
+        <span className="nt-hint" style={{ margin: 0 }}>{t.counts}</span>
+        {broken.length > 0 && <button type="button" className="btn secondary nt-small" onClick={() => { setBroken([]); setLast(undefined); }}>Mend all</button>}
       </div>
     </Box>
   );

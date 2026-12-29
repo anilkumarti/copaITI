@@ -7877,6 +7877,10 @@ Others asked: **CAN** (Campus Area Network, often counted as a LAN), **SAN** (St
 
 **Token passing:** in a token ring, a small frame called the **token** goes round; only the PC holding the token can send. Standard: **IEEE 802.5**.
 
+Try it: pick a topology, then cut a cable or make the hub fail and see which PCs lose the network.
+
+{{tool:topology}}
+
 ## 5. Ethernet in brief
 
 - **Ethernet** is the standard for **wired LANs**, defined in **IEEE 802.3**.
@@ -7901,6 +7905,10 @@ Others asked: **CAN** (Campus Area Network, often counted as a LAN), **SAN** (St
 - **Bandwidth**: the most data a link can carry per second, in **bps** (bits per second). 1 Gbps = 1000 Mbps.
 - **Backbone**: the main high-speed cable or link that joins smaller networks.
 - **Network interface card (NIC)**: the card that joins a computer to the network.
+
+Try it: sort networks by size, model and who can use them, then pick the transmission mode.
+
+{{tool:nettypes}}
 
 ## 8. Exam insights
 **Counting questions on topologies** (asked often, with n devices):
