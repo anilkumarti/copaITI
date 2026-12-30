@@ -176,3 +176,11 @@ button.nt-pk-band:focus-visible { outline: 2px solid var(--brand-600); outline-o
 .nt-pk-bits code { background: none; border: 0; padding: 0; white-space: nowrap; font-size: 0.85rem; }
 .nt-pk-pdu { margin: 0 0 8px; }
 @media (prefers-reduced-motion: no-preference) { .nt-pk-band { transition: background-color 0.15s, border-color 0.15s; } }
+/* Walkthrough: Back and Next above the step on phones, below it on wider screens */
+.nt-walk-nav.top { display: none; }
+@media (max-width: 639px) {
+  .nt-walk-nav.top { display: flex; flex-wrap: nowrap; }
+  .nt-walk-nav.bottom { display: none; }
+  .nt-walk-nav .nt-dots { flex-wrap: wrap; justify-content: center; }
+  .nt-says code { font-size: 0.82rem; }
+}

@@ -249,6 +249,14 @@ function Walk({ w }: { w: Walkthrough | HwWalk }) {
     return () => clearTimeout(t);
   }, [playing, at, last]);
   const pickMode = (m: number) => { setMode(m); setAt(0); setPlaying(false); };
+  // Back and Next sit under the step on wide screens, and above it on phones, where a long step pushes them off screen.
+  const nav = (
+    <>
+      <button type="button" className="btn secondary nt-small" disabled={at === 0} onClick={() => { setPlaying(false); setAt((a) => a - 1); }}>← Back</button>
+      <div className="nt-dots" aria-hidden="true">{steps.map((s, i) => <span key={i} className={i === at ? 'on' : i < at ? 'done' : ''} />)}</div>
+      <button type="button" className="btn nt-small" disabled={last} onClick={() => { setPlaying(false); setAt((a) => a + 1); }}>Next →</button>
+    </>
+  );
   return (
     <Box title={w.title}>
       <div className="nt-row">
@@ -259,6 +267,7 @@ function Walk({ w }: { w: Walkthrough | HwWalk }) {
         ) : <span />}
         <button type="button" className="btn secondary nt-small" onClick={() => { if (last) setAt(0); setPlaying((p) => !p); }}>{playing ? 'Pause' : last ? 'Play again' : 'Play'}</button>
       </div>
+      <div className="nt-row nt-walk-nav top">{nav}</div>
       <ol className="nt-places" aria-label="Where the data goes">
         {w.places.map((p, i) => <li key={p} className={i === step.from ? 'from' : i === step.to ? 'to' : ''}>{p}</li>)}
       </ol>
@@ -275,11 +284,7 @@ function Walk({ w }: { w: Walkthrough | HwWalk }) {
         <p className="nt-walk-why">{step.why}</p>
         {step.tip && <p className="nt-hint"><b>Remember:</b> {step.tip}</p>}
       </div>
-      <div className="nt-row">
-        <button type="button" className="btn secondary nt-small" disabled={at === 0} onClick={() => { setPlaying(false); setAt((a) => a - 1); }}>← Back</button>
-        <div className="nt-dots" aria-hidden="true">{steps.map((s, i) => <span key={i} className={i === at ? 'on' : i < at ? 'done' : ''} />)}</div>
-        <button type="button" className="btn nt-small" disabled={last} onClick={() => { setPlaying(false); setAt((a) => a + 1); }}>Next →</button>
-      </div>
+      <div className="nt-row nt-walk-nav bottom">{nav}</div>
     </Box>
   );
 }
