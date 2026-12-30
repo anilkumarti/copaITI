@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Exam Pattern - Security, Networking and Internet (100 Questions)",
+ "questions": [
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A phishing e-mail made for one particular person, using their name and job details, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mass phishing"
+    },
+    {
+     "key": "B",
+     "en": "Spamming"
+    },
+    {
+     "key": "C",
+     "en": "Vishing"
+    },
+    {
+     "key": "D",
+     "en": "Spear phishing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Spear phishing is targeted and personal, which makes it more believable than mass phishing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Phishing aimed at senior officers such as a CEO or a director is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Whaling"
+    },
+    {
+     "key": "B",
+     "en": "Smishing"
+    },
+    {
+     "key": "C",
+     "en": "Baiting"
+    },
+    {
+     "key": "D",
+     "en": "Tailgating"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Whaling targets \"big fish\", often with fake legal notices or urgent payment requests.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In a botnet, each infected computer controlled by the attacker is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Host"
+    },
+    {
+     "key": "B",
+     "en": "Honeypot"
+    },
+    {
+     "key": "C",
+     "en": "Proxy"
+    },
+    {
+     "key": "D",
+     "en": "Zombie"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A botnet is a network of zombies run by a bot herder, often used for DDoS attacks and spam.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which attack sends IP fragments with overlapping offsets, so the target crashes while putting them back together?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Teardrop attack"
+    },
+    {
+     "key": "B",
+     "en": "Smurf attack"
+    },
+    {
+     "key": "C",
+     "en": "SYN flood"
+    },
+    {
+     "key": "D",
+     "en": "Phishing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Old systems could not handle overlapping fragments and crashed. Modern systems discard them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which attack floods a network with ICMP echo requests sent to a broadcast address using the victim's spoofed IP?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Smurf attack"
+    },
+    {
+     "key": "B",
+     "en": "Teardrop attack"
+    },
+    {
+     "key": "C",
+     "en": "Ping sweep"
+    },
+    {
+     "key": "D",
+     "en": "Pharming"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Every host replies to the victim, so a small request is multiplied into a flood.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A SYN flood attack works by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sending e-mails with fake links"
+    },
+    {
+     "key": "B",
+     "en": "Guessing passwords one by one"
+    },
+    {
+     "key": "C",
+     "en": "Overwriting the boot sector"
+    },
+    {
+     "key": "D",
+     "en": "Starting many TCP connections and never completing the handshake"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The server keeps waiting for the final ACK of each half-open connection until it runs out of resources.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "The man-in-the-middle attack is also known as the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Teardrop attack"
+    },
+    {
+     "key": "B",
+     "en": "Ping of death"
+    },
+    {
+     "key": "C",
+     "en": "Bucket brigade attack"
+    },
+    {
+     "key": "D",
+     "en": "Salami attack"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Like a bucket passed along a line, the attacker sits between two parties and relays (and reads) their messages.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Wireshark is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Crack Wi-Fi passwords"
+    },
+    {
+     "key": "B",
+     "en": "Remove viruses"
+    },
+    {
+     "key": "C",
+     "en": "Encrypt hard disks"
+    },
+    {
+     "key": "D",
+     "en": "Capture and analyse network packets"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Wireshark shows every packet passing through a network card, layer by layer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In computer security, the part that checks every access request against the security policy is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reference monitor"
+    },
+    {
+     "key": "B",
+     "en": "Firewall log"
+    },
+    {
+     "key": "C",
+     "en": "Kernel panic"
+    },
+    {
+     "key": "D",
+     "en": "Boot loader"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A reference monitor must always be invoked, be tamper-proof and be small enough to verify.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A threat in which a user falsely denies having performed an action, such as sending a message, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Spoofing"
+    },
+    {
+     "key": "B",
+     "en": "Tampering"
+    },
+    {
+     "key": "C",
+     "en": "Elevation of privilege"
+    },
+    {
+     "key": "D",
+     "en": "Repudiation"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Digital signatures and logs provide non-repudiation, which proves who did what.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Hacking done to promote a political or social cause is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hacktivism"
+    },
+    {
+     "key": "B",
+     "en": "Cyberstalking"
+    },
+    {
+     "key": "C",
+     "en": "Cryptojacking"
+    },
+    {
+     "key": "D",
+     "en": "Phishing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Hacktivists deface websites or leak documents to make a political point.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A hacker who breaks into systems illegally for personal gain is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Black hat hacker"
+    },
+    {
+     "key": "B",
+     "en": "White hat hacker"
+    },
+    {
+     "key": "C",
+     "en": "Grey hat hacker"
+    },
+    {
+     "key": "D",
+     "en": "Blue team member"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "White hats test systems with permission, black hats attack for profit or harm, and grey hats fall in between.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A hacker who breaks into a system without permission but then reports the weakness to the owner is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Black hat hacker"
+    },
+    {
+     "key": "B",
+     "en": "Grey hat hacker"
+    },
+    {
+     "key": "C",
+     "en": "White hat hacker"
+    },
+    {
+     "key": "D",
+     "en": "Script kiddie"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Grey hats act without permission, so it is still illegal, but they do not mean harm.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "An unskilled attacker who uses ready-made tools written by others is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hacktivist"
+    },
+    {
+     "key": "B",
+     "en": "Ethical hacker"
+    },
+    {
+     "key": "C",
+     "en": "Cracker"
+    },
+    {
+     "key": "D",
+     "en": "Script kiddie"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Script kiddies run downloaded tools without understanding how they work.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A website that offers pirated software, with copy protection removed, is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Archive site"
+    },
+    {
+     "key": "B",
+     "en": "Warez site"
+    },
+    {
+     "key": "C",
+     "en": "Mirror site"
+    },
+    {
+     "key": "D",
+     "en": "Portal"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Warez sites distribute cracked software illegally and often hide malware inside the downloads.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Malware that secretly records every key a user presses is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adware"
+    },
+    {
+     "key": "B",
+     "en": "Keylogger"
+    },
+    {
+     "key": "C",
+     "en": "Worm"
+    },
+    {
+     "key": "D",
+     "en": "Logic bomb"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Keyloggers steal passwords and card numbers. On-screen keyboards and 2FA reduce the risk.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Malware that copies itself across a network on its own, without attaching to a file, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Virus"
+    },
+    {
+     "key": "B",
+     "en": "Worm"
+    },
+    {
+     "key": "C",
+     "en": "Trojan horse"
+    },
+    {
+     "key": "D",
+     "en": "Spyware"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A virus needs a host file and a user to run it. A worm spreads by itself through network weaknesses.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A virus written in the macro language of Word or Excel documents is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Boot sector virus"
+    },
+    {
+     "key": "B",
+     "en": "Macro virus"
+    },
+    {
+     "key": "C",
+     "en": "Polymorphic virus"
+    },
+    {
+     "key": "D",
+     "en": "Rootkit"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Macro viruses run when the document is opened with macros enabled. Office now blocks macros from the internet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which virus infects the Master Boot Record and loads before the operating system?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Macro virus"
+    },
+    {
+     "key": "B",
+     "en": "Logic bomb"
+    },
+    {
+     "key": "C",
+     "en": "Adware"
+    },
+    {
+     "key": "D",
+     "en": "Boot sector virus"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Boot sector viruses spread through infected floppy disks and pen drives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A virus that changes its own code each time it infects a file, to escape antivirus signatures, is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Resident"
+    },
+    {
+     "key": "B",
+     "en": "Boot sector"
+    },
+    {
+     "key": "C",
+     "en": "Companion"
+    },
+    {
+     "key": "D",
+     "en": "Polymorphic"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Polymorphic viruses encrypt themselves with a new key each time, so each copy looks different.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A security flaw that the software maker does not yet know about or has not yet fixed is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Patch"
+    },
+    {
+     "key": "B",
+     "en": "Firewall rule"
+    },
+    {
+     "key": "C",
+     "en": "Zero-day vulnerability"
+    },
+    {
+     "key": "D",
+     "en": "Backdoor key"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Developers have had \"zero days\" to fix it, so attackers can use it freely until a patch is released.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In public-key encryption, a message sent to Ravi is encrypted with:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ravi's private key"
+    },
+    {
+     "key": "B",
+     "en": "The sender's private key"
+    },
+    {
+     "key": "C",
+     "en": "A shared password"
+    },
+    {
+     "key": "D",
+     "en": "Ravi's public key"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Anyone can encrypt with the public key, but only Ravi's private key can decrypt it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which of these is an asymmetric (public-key) encryption method?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RSA"
+    },
+    {
+     "key": "B",
+     "en": "AES"
+    },
+    {
+     "key": "C",
+     "en": "DES"
+    },
+    {
+     "key": "D",
+     "en": "Caesar cipher"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "RSA, named after Rivest, Shamir and Adleman, uses a key pair. It is used in HTTPS and digital signatures.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Hashing such as SHA-256 is different from encryption because it is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Faster to decrypt"
+    },
+    {
+     "key": "B",
+     "en": "Used only for images"
+    },
+    {
+     "key": "C",
+     "en": "One-way and cannot be reversed to get the original data"
+    },
+    {
+     "key": "D",
+     "en": "Always 8 characters long"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Passwords are stored as hashes. When you log in, your typed password is hashed and compared.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Hiding a secret message inside an ordinary image or audio file is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cryptography"
+    },
+    {
+     "key": "B",
+     "en": "Compression"
+    },
+    {
+     "key": "C",
+     "en": "Steganography"
+    },
+    {
+     "key": "D",
+     "en": "Hashing"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "In steganography the very existence of the message is hidden, not just its meaning.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "An attack that tries every possible combination until the password is found is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dictionary attack"
+    },
+    {
+     "key": "B",
+     "en": "Brute force attack"
+    },
+    {
+     "key": "C",
+     "en": "Phishing attack"
+    },
+    {
+     "key": "D",
+     "en": "Replay attack"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Long passwords with mixed characters make brute force take too long to be practical.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "An attack that tries passwords from a list of common words is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Brute force attack"
+    },
+    {
+     "key": "B",
+     "en": "Smurf attack"
+    },
+    {
+     "key": "C",
+     "en": "Dictionary attack"
+    },
+    {
+     "key": "D",
+     "en": "Teardrop attack"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Dictionary attacks are fast against passwords like \"password123\" or names.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Searching through thrown-away papers and devices to find useful information is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data mining"
+    },
+    {
+     "key": "B",
+     "en": "Dumpster diving"
+    },
+    {
+     "key": "C",
+     "en": "Shoulder surfing"
+    },
+    {
+     "key": "D",
+     "en": "Baiting"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Shred documents and wipe old disks before throwing them away.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Stealing data or installing malware through a public USB charging point is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cryptojacking"
+    },
+    {
+     "key": "B",
+     "en": "Juice jacking"
+    },
+    {
+     "key": "C",
+     "en": "Clickjacking"
+    },
+    {
+     "key": "D",
+     "en": "Bluejacking"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Use your own charger in a wall socket or a charge-only cable in public places.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Secretly using someone's computer to mine cryptocurrency is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ransomware"
+    },
+    {
+     "key": "B",
+     "en": "Cryptojacking"
+    },
+    {
+     "key": "C",
+     "en": "Juice jacking"
+    },
+    {
+     "key": "D",
+     "en": "Spamming"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Signs are a slow computer, a hot processor and a loud fan even when idle.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A web attack that tricks a logged-in user's browser into sending an unwanted request to a site is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "SQL injection"
+    },
+    {
+     "key": "B",
+     "en": "Cross-site scripting (XSS)"
+    },
+    {
+     "key": "C",
+     "en": "Cross-site request forgery (CSRF)"
+    },
+    {
+     "key": "D",
+     "en": "Buffer overflow"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Websites stop CSRF with secret tokens in each form.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "An attack that puts malicious script into a web page, which then runs in other users' browsers, is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cross-site scripting (XSS)"
+    },
+    {
+     "key": "B",
+     "en": "SQL injection"
+    },
+    {
+     "key": "C",
+     "en": "CSRF"
+    },
+    {
+     "key": "D",
+     "en": "Pharming"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Sites prevent XSS by escaping user input before showing it on a page.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Hiding a real button under a harmless-looking one so that the user clicks something they did not intend is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Clickjacking"
+    },
+    {
+     "key": "B",
+     "en": "Juice jacking"
+    },
+    {
+     "key": "C",
+     "en": "Cryptojacking"
+    },
+    {
+     "key": "D",
+     "en": "Typosquatting"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Websites block clickjacking by refusing to be shown inside frames on other sites.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Stealing tiny amounts from many accounts so that each loss goes unnoticed is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Smurf attack"
+    },
+    {
+     "key": "B",
+     "en": "Salami attack"
+    },
+    {
+     "key": "C",
+     "en": "Teardrop attack"
+    },
+    {
+     "key": "D",
+     "en": "Logic bomb"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Rounding off a few paise from thousands of transactions is a classic salami attack.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In the cyber kill chain, which stage comes first?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reconnaissance"
+    },
+    {
+     "key": "B",
+     "en": "Delivery"
+    },
+    {
+     "key": "C",
+     "en": "Exploitation"
+    },
+    {
+     "key": "D",
+     "en": "Installation"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The attacker first gathers information, then builds a weapon, delivers it, exploits, installs, takes control and acts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A security system that watches traffic and also blocks attacks automatically is an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Intrusion Detection System (IDS)"
+    },
+    {
+     "key": "B",
+     "en": "Intrusion Prevention System (IPS)"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Proxy cache"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An IDS only raises an alert. An IPS sits in the traffic path and can stop the attack.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A small network area that holds public servers, kept apart from the internal network by firewalls, is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "VLAN"
+    },
+    {
+     "key": "B",
+     "en": "DMZ (demilitarised zone)"
+    },
+    {
+     "key": "C",
+     "en": "Intranet"
+    },
+    {
+     "key": "D",
+     "en": "WAN"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Web and mail servers sit in the DMZ, so a break-in there does not reach the internal LAN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Quick Heal, a popular antivirus brand, was developed in which country?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Russia"
+    },
+    {
+     "key": "B",
+     "en": "USA"
+    },
+    {
+     "key": "C",
+     "en": "India"
+    },
+    {
+     "key": "D",
+     "en": "Israel"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Quick Heal Technologies is based in Pune. Kaspersky is Russian and Norton is American.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Running a suspicious program in an isolated environment where it cannot harm the real system is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Patching"
+    },
+    {
+     "key": "B",
+     "en": "Phishing"
+    },
+    {
+     "key": "C",
+     "en": "Sandboxing"
+    },
+    {
+     "key": "D",
+     "en": "Partitioning"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Windows Sandbox and browser sandboxes keep untrusted code away from your files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Malicious ads placed on genuine websites to spread malware are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Malvertising"
+    },
+    {
+     "key": "B",
+     "en": "Adware"
+    },
+    {
+     "key": "C",
+     "en": "Spamdexing"
+    },
+    {
+     "key": "D",
+     "en": "Pop-under"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Even trusted sites can show such ads through ad networks. Ad blockers and updates reduce the risk.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Registering a website name with a small spelling mistake of a famous brand, such as \"gooogle.com\", is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pharming"
+    },
+    {
+     "key": "B",
+     "en": "Typosquatting"
+    },
+    {
+     "key": "C",
+     "en": "Phreaking"
+    },
+    {
+     "key": "D",
+     "en": "Spoofing"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Typosquatters catch users who mistype a web address and show fake login pages or ads.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act deals with identity theft, such as using someone else's password or digital signature?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66D"
+    },
+    {
+     "key": "B",
+     "en": "Section 67"
+    },
+    {
+     "key": "C",
+     "en": "Section 43"
+    },
+    {
+     "key": "D",
+     "en": "Section 66C"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "66C punishes identity theft with up to 3 years' jail and a fine up to Rs 1 lakh.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act punishes cheating by impersonation using a computer, such as fake profiles?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66C"
+    },
+    {
+     "key": "B",
+     "en": "Section 66D"
+    },
+    {
+     "key": "C",
+     "en": "Section 66F"
+    },
+    {
+     "key": "D",
+     "en": "Section 72"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Online frauds where someone pretends to be another person are booked under 66D.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which authority licenses Certifying Authorities that issue digital signature certificates in India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CERT-In"
+    },
+    {
+     "key": "B",
+     "en": "TRAI"
+    },
+    {
+     "key": "C",
+     "en": "NIC"
+    },
+    {
+     "key": "D",
+     "en": "Controller of Certifying Authorities (CCA)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The CCA, under the IT Act, regulates the CAs that issue Digital Signature Certificates.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Section 79 of the IT Act gives \"safe harbour\" protection to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hackers who report bugs"
+    },
+    {
+     "key": "B",
+     "en": "Intermediaries such as social media sites and ISPs"
+    },
+    {
+     "key": "C",
+     "en": "Government websites only"
+    },
+    {
+     "key": "D",
+     "en": "Banks"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Intermediaries are not liable for users' content if they follow due diligence and remove unlawful content when told.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which IEEE standard defines wired Ethernet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "802.3"
+    },
+    {
+     "key": "B",
+     "en": "802.11"
+    },
+    {
+     "key": "C",
+     "en": "802.15"
+    },
+    {
+     "key": "D",
+     "en": "802.16"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "802.3 is Ethernet, 802.11 is Wi-Fi, 802.15 covers Bluetooth and 802.16 is WiMAX.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which IEEE standard family covers Bluetooth (wireless personal area networks)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "802.3"
+    },
+    {
+     "key": "B",
+     "en": "802.11"
+    },
+    {
+     "key": "C",
+     "en": "802.5"
+    },
+    {
+     "key": "D",
+     "en": "802.15"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "802.15.1 was based on Bluetooth. 802.5 was Token Ring.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which device is used to extend a wireless network to places the router's signal cannot reach?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Modem"
+    },
+    {
+     "key": "B",
+     "en": "Patch panel"
+    },
+    {
+     "key": "C",
+     "en": "Wi-Fi range extender"
+    },
+    {
+     "key": "D",
+     "en": "Hub"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A range extender receives the Wi-Fi signal and transmits it again further away.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "Which command traces the path packets take to reach a host on Linux?",
+   "options": [
+    {
+     "key": "A",
+     "en": "tracert"
+    },
+    {
+     "key": "B",
+     "en": "ping -t"
+    },
+    {
+     "key": "C",
+     "en": "arp"
+    },
+    {
+     "key": "D",
+     "en": "traceroute"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Windows uses tracert and Linux uses traceroute. Both list each router on the way.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "What is the largest TCP or UDP port number?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1023"
+    },
+    {
+     "key": "B",
+     "en": "9999"
+    },
+    {
+     "key": "C",
+     "en": "65535"
+    },
+    {
+     "key": "D",
+     "en": "255"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Port numbers are 16-bit, from 0 to 65535. Ports 0–1023 are the well-known ports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "What does ISOC stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Internet Society"
+    },
+    {
+     "key": "B",
+     "en": "International Standards Organisation for Computers"
+    },
+    {
+     "key": "C",
+     "en": "Internet Security Operations Centre"
+    },
+    {
+     "key": "D",
+     "en": "Indian Society of Computing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ISOC, founded in 1992, promotes the open development of the internet and supports the IETF.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which RFC defines the format of internet e-mail messages (headers such as From, To and Subject)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RFC 2131"
+    },
+    {
+     "key": "B",
+     "en": "RFC 791"
+    },
+    {
+     "key": "C",
+     "en": "RFC 5322"
+    },
+    {
+     "key": "D",
+     "en": "RFC 2616"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RFC 5322 replaced the older RFC 822 and RFC 2822. RFC 2131 is DHCP and RFC 791 is IPv4.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Yandex is a search engine from which country?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Russia"
+    },
+    {
+     "key": "B",
+     "en": "China"
+    },
+    {
+     "key": "C",
+     "en": "Japan"
+    },
+    {
+     "key": "D",
+     "en": "South Korea"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Yandex is the leading search engine in Russia. Baidu leads in China and Naver in South Korea.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Baidu is the most used search engine in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Russia"
+    },
+    {
+     "key": "B",
+     "en": "India"
+    },
+    {
+     "key": "C",
+     "en": "China"
+    },
+    {
+     "key": "D",
+     "en": "Japan"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Baidu, founded in 2000, is to China what Google is to most other countries.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "A Wi-Fi network that needs no password and does not encrypt traffic is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A VPN"
+    },
+    {
+     "key": "B",
+     "en": "An open (unsecured) network"
+    },
+    {
+     "key": "C",
+     "en": "A private network"
+    },
+    {
+     "key": "D",
+     "en": "An extranet"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Anyone nearby can join an open network and may be able to read unencrypted traffic.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "ARPANET, the network that grew into the internet, first went online in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "1983"
+    },
+    {
+     "key": "B",
+     "en": "1990"
+    },
+    {
+     "key": "C",
+     "en": "1975"
+    },
+    {
+     "key": "D",
+     "en": "1969"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ARPANET linked UCLA and Stanford in October 1969. It switched to TCP/IP on 1 January 1983.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Making voice calls over the internet instead of a telephone line is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "VPN"
+    },
+    {
+     "key": "B",
+     "en": "VLAN"
+    },
+    {
+     "key": "C",
+     "en": "VoIP"
+    },
+    {
+     "key": "D",
+     "en": "FTP"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Voice over IP is used by WhatsApp calls, Google Meet and office IP phones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "The rules of polite behaviour on the internet are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Netiquette"
+    },
+    {
+     "key": "B",
+     "en": "Protocol"
+    },
+    {
+     "key": "C",
+     "en": "Cyber law"
+    },
+    {
+     "key": "D",
+     "en": "Bandwidth"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Netiquette includes not typing in ALL CAPITALS and not forwarding chain messages.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "The amount of data that can pass through a connection per second is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Latency"
+    },
+    {
+     "key": "B",
+     "en": "Ping"
+    },
+    {
+     "key": "C",
+     "en": "Bandwidth"
+    },
+    {
+     "key": "D",
+     "en": "Jitter"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Bandwidth is measured in bits per second (Mbps, Gbps). Latency is the delay.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "What is the ferrule diameter of an LC fibre connector?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1.25 mm"
+    },
+    {
+     "key": "B",
+     "en": "2.5 mm"
+    },
+    {
+     "key": "C",
+     "en": "0.5 mm"
+    },
+    {
+     "key": "D",
+     "en": "3.5 mm"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "LC (Lucent Connector) uses a 1.25 mm ferrule, half the 2.5 mm of SC and ST connectors.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A panel with many ports where cables from the rooms end, so they can be connected to switches with short cables, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Switchboard"
+    },
+    {
+     "key": "B",
+     "en": "Motherboard"
+    },
+    {
+     "key": "C",
+     "en": "Breadboard"
+    },
+    {
+     "key": "D",
+     "en": "Patch panel"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Patch panels keep wiring tidy and let ports be changed without touching the wall cables.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "In the T568B wiring standard, which wire goes to pin 1?",
+   "options": [
+    {
+     "key": "A",
+     "en": "White-orange"
+    },
+    {
+     "key": "B",
+     "en": "White-green"
+    },
+    {
+     "key": "C",
+     "en": "Blue"
+    },
+    {
+     "key": "D",
+     "en": "Brown"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "T568B order: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which instrument finds the location of a break or bad joint in a fibre optic cable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Multimeter"
+    },
+    {
+     "key": "B",
+     "en": "Tone generator"
+    },
+    {
+     "key": "C",
+     "en": "Crimper"
+    },
+    {
+     "key": "D",
+     "en": "OTDR"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An Optical Time Domain Reflectometer sends light pulses and measures the reflections.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which type of switch can be configured with VLANs and monitored remotely?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Managed switch"
+    },
+    {
+     "key": "B",
+     "en": "Unmanaged switch"
+    },
+    {
+     "key": "C",
+     "en": "Hub"
+    },
+    {
+     "key": "D",
+     "en": "Repeater"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Unmanaged switches are plug-and-play with no settings. Managed switches suit offices and labs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Amazon S3 is a cloud service mainly used for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sending SMS"
+    },
+    {
+     "key": "B",
+     "en": "Storing files (object storage)"
+    },
+    {
+     "key": "C",
+     "en": "Writing code"
+    },
+    {
+     "key": "D",
+     "en": "Video calls"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "S3 stands for Simple Storage Service. EC2 gives virtual servers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Moving an organisation's data and applications from its own servers to the cloud is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cloud bursting"
+    },
+    {
+     "key": "B",
+     "en": "Load balancing"
+    },
+    {
+     "key": "C",
+     "en": "Data mining"
+    },
+    {
+     "key": "D",
+     "en": "Cloud migration"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Migration reduces hardware cost and makes scaling easier.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "The cloud's ability to add or remove resources automatically as demand rises and falls is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Latency"
+    },
+    {
+     "key": "B",
+     "en": "Elasticity"
+    },
+    {
+     "key": "C",
+     "en": "Redundancy"
+    },
+    {
+     "key": "D",
+     "en": "Encryption"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A shopping site can add servers during a sale and release them afterwards, paying only for what it uses.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Google Cloud's service that provides virtual machines is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Compute Engine"
+    },
+    {
+     "key": "B",
+     "en": "App Engine"
+    },
+    {
+     "key": "C",
+     "en": "BigQuery"
+    },
+    {
+     "key": "D",
+     "en": "Cloud Storage"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Compute Engine is IaaS. App Engine is PaaS, and BigQuery is a data warehouse.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Paying for cloud services only for the amount actually used is called the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fixed licence model"
+    },
+    {
+     "key": "B",
+     "en": "Pay-as-you-go model"
+    },
+    {
+     "key": "C",
+     "en": "Freeware model"
+    },
+    {
+     "key": "D",
+     "en": "Buy-once model"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Cloud bills are like electricity bills: you pay for hours of computing and gigabytes stored.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Stealing a user's session cookie to take over their logged-in account without the password is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Shoulder surfing"
+    },
+    {
+     "key": "B",
+     "en": "Dictionary attack"
+    },
+    {
+     "key": "C",
+     "en": "Session hijacking"
+    },
+    {
+     "key": "D",
+     "en": "Typosquatting"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "HTTPS everywhere, short session times and logging out on shared PCs protect against it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Sending packets with a forged source IP address to hide the sender or pretend to be another host is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Port scanning"
+    },
+    {
+     "key": "B",
+     "en": "IP spoofing"
+    },
+    {
+     "key": "C",
+     "en": "Packet sniffing"
+    },
+    {
+     "key": "D",
+     "en": "Load balancing"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "IP spoofing is used in DDoS and smurf attacks. Routers can filter packets with impossible source addresses.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "When an antivirus moves a suspicious file to a safe, isolated folder where it cannot run, this is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletion"
+    },
+    {
+     "key": "B",
+     "en": "Encryption"
+    },
+    {
+     "key": "C",
+     "en": "Quarantine"
+    },
+    {
+     "key": "D",
+     "en": "Compression"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A quarantined file can later be deleted or restored if it turns out to be safe.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Sending unwanted messages to nearby phones over Bluetooth is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bluejacking"
+    },
+    {
+     "key": "B",
+     "en": "Bluesnarfing"
+    },
+    {
+     "key": "C",
+     "en": "Smishing"
+    },
+    {
+     "key": "D",
+     "en": "War driving"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Bluejacking is mostly a nuisance. Bluesnarfing, stealing data over Bluetooth, is more serious.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Stealing contacts, messages or files from a phone through Bluetooth is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Bluejacking"
+    },
+    {
+     "key": "B",
+     "en": "Phishing"
+    },
+    {
+     "key": "C",
+     "en": "Cookie theft"
+    },
+    {
+     "key": "D",
+     "en": "Bluesnarfing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Keep Bluetooth off or hidden when not needed and do not accept unknown pairing requests.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Driving around with a laptop to find Wi-Fi networks that are open or weakly protected is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "War driving"
+    },
+    {
+     "key": "B",
+     "en": "Tailgating"
+    },
+    {
+     "key": "C",
+     "en": "Port forwarding"
+    },
+    {
+     "key": "D",
+     "en": "Bluejacking"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "War drivers map networks they could break into. Strong WPA2 or WPA3 passwords defeat them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A fake Wi-Fi hotspot with the same name as a genuine one, set up to steal data, is called an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Honeypot"
+    },
+    {
+     "key": "B",
+     "en": "Access point mirror"
+    },
+    {
+     "key": "C",
+     "en": "Open relay"
+    },
+    {
+     "key": "D",
+     "en": "Evil twin"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Users connect thinking it is the café or airport Wi-Fi, and the attacker sees their traffic.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Which step best reduces the risk of office data leaking out through pen drives?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Using a brighter monitor"
+    },
+    {
+     "key": "B",
+     "en": "Blocking or encrypting USB storage on office computers"
+    },
+    {
+     "key": "C",
+     "en": "Installing more RAM"
+    },
+    {
+     "key": "D",
+     "en": "Turning off the printer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Data Loss Prevention (DLP) policies control what can be copied to removable media.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act gives legal recognition to electronic records?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 4"
+    },
+    {
+     "key": "B",
+     "en": "Section 66"
+    },
+    {
+     "key": "C",
+     "en": "Section 79"
+    },
+    {
+     "key": "D",
+     "en": "Section 43"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Section 4 says that where a law needs information in writing, an electronic record is enough.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "In 2017 the Cyber Appellate Tribunal under the IT Act was merged with:",
+   "options": [
+    {
+     "key": "A",
+     "en": "TDSAT"
+    },
+    {
+     "key": "B",
+     "en": "CERT-In"
+    },
+    {
+     "key": "C",
+     "en": "The Supreme Court"
+    },
+    {
+     "key": "D",
+     "en": "NCLT"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Appeals against orders of adjudicating officers now go to the Telecom Disputes Settlement and Appellate Tribunal.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Under Section 46 of the IT Act, compensation claims up to Rs 5 crore are decided by the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Supreme Court"
+    },
+    {
+     "key": "B",
+     "en": "Lok Adalat"
+    },
+    {
+     "key": "C",
+     "en": "Adjudicating Officer"
+    },
+    {
+     "key": "D",
+     "en": "Police station"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Claims above Rs 5 crore go to a competent civil court.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "The Information Technology (Amendment) Act, 2008 came into force in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "2008"
+    },
+    {
+     "key": "B",
+     "en": "2000"
+    },
+    {
+     "key": "C",
+     "en": "2009"
+    },
+    {
+     "key": "D",
+     "en": "2015"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It came into force on 27 October 2009 and added sections such as 66A to 66F, including cyber terrorism.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which organisation developed the OSI reference model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "IEEE"
+    },
+    {
+     "key": "B",
+     "en": "IETF"
+    },
+    {
+     "key": "C",
+     "en": "ISO"
+    },
+    {
+     "key": "D",
+     "en": "W3C"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The International Organization for Standardization published the OSI model in 1984.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "osi-tcpip",
+   "stem_en": "Which of these is not a transport layer protocol?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TCP"
+    },
+    {
+     "key": "B",
+     "en": "UDP"
+    },
+    {
+     "key": "C",
+     "en": "SCTP"
+    },
+    {
+     "key": "D",
+     "en": "IP"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "IP works at the network layer. TCP, UDP and SCTP are transport layer protocols.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A server that fetches web pages for users and can store copies to speed up later requests is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "DNS server"
+    },
+    {
+     "key": "B",
+     "en": "Mail server"
+    },
+    {
+     "key": "C",
+     "en": "DHCP server"
+    },
+    {
+     "key": "D",
+     "en": "Proxy server"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Proxy servers also filter sites and hide users' IP addresses from the outside world.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A storage device connected directly to the network, so that every computer can share its files, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "SAN switch"
+    },
+    {
+     "key": "B",
+     "en": "USB hub"
+    },
+    {
+     "key": "C",
+     "en": "NAS (Network Attached Storage)"
+    },
+    {
+     "key": "D",
+     "en": "RAID card"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A NAS box has its own small operating system and shares folders over the LAN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A simple computer that depends on a central server for most of its processing and storage is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Workstation"
+    },
+    {
+     "key": "B",
+     "en": "Mainframe"
+    },
+    {
+     "key": "C",
+     "en": "Supercomputer"
+    },
+    {
+     "key": "D",
+     "en": "Thin client"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Thin clients are cheap and easy to manage, and are used in call centres and labs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "Which body maintains the official list of well-known port numbers and top-level domains?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ISOC"
+    },
+    {
+     "key": "B",
+     "en": "IANA"
+    },
+    {
+     "key": "C",
+     "en": "IEEE"
+    },
+    {
+     "key": "D",
+     "en": "ITU"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The Internet Assigned Numbers Authority now works under ICANN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "A search engine that sends your query to several other search engines and combines their results is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Web crawler"
+    },
+    {
+     "key": "B",
+     "en": "Web directory"
+    },
+    {
+     "key": "C",
+     "en": "Proxy"
+    },
+    {
+     "key": "D",
+     "en": "Metasearch engine"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Dogpile is an example. Ordinary search engines build their own index with crawlers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "internet",
+   "stem_en": "What does RSS stand for, the format used to follow new posts on websites?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rich Site Search"
+    },
+    {
+     "key": "B",
+     "en": "Really Simple Syndication"
+    },
+    {
+     "key": "C",
+     "en": "Remote Server Service"
+    },
+    {
+     "key": "D",
+     "en": "Real-time Social Sharing"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An RSS reader collects new articles from many sites in one place.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A walkie-talkie, where only one person can speak at a time, uses which communication mode?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Simplex"
+    },
+    {
+     "key": "B",
+     "en": "Full-duplex"
+    },
+    {
+     "key": "C",
+     "en": "Multiplex"
+    },
+    {
+     "key": "D",
+     "en": "Half-duplex"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "You press to talk and release to listen. Both directions are possible, but not at the same time.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Using a public cloud for extra capacity only when a private cloud runs out during peak demand is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cloud migration"
+    },
+    {
+     "key": "B",
+     "en": "Multi-tenancy"
+    },
+    {
+     "key": "C",
+     "en": "Cloud bursting"
+    },
+    {
+     "key": "D",
+     "en": "Virtualisation"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An exam results website can burst into the public cloud on result day and come back afterwards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Pegasus, the phone spyware reported in many countries, was made by which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "NSO Group"
+    },
+    {
+     "key": "B",
+     "en": "Kaspersky Lab"
+    },
+    {
+     "key": "C",
+     "en": "Quick Heal"
+    },
+    {
+     "key": "D",
+     "en": "Symantec"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "NSO Group is an Israeli firm. Pegasus could infect phones through zero-day flaws without a click.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "The Stuxnet worm, found in 2010, was designed to damage:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Industrial control systems at Iran's nuclear plants"
+    },
+    {
+     "key": "B",
+     "en": "Bank ATMs in Europe"
+    },
+    {
+     "key": "C",
+     "en": "Mobile phones in India"
+    },
+    {
+     "key": "D",
+     "en": "Online games"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Stuxnet changed the speed of uranium centrifuges through Siemens controllers while hiding the change.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "The ILOVEYOU worm of 2000 spread mainly through:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Floppy disks"
+    },
+    {
+     "key": "B",
+     "en": "Bluetooth"
+    },
+    {
+     "key": "C",
+     "en": "E-mail attachments"
+    },
+    {
+     "key": "D",
+     "en": "Fake apps"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It came as \"LOVE-LETTER-FOR-YOU.txt.vbs\" and mailed itself to everyone in the victim's address book.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Brain, one of the first viruses for IBM PCs (1986), was written in which country?",
+   "options": [
+    {
+     "key": "A",
+     "en": "USA"
+    },
+    {
+     "key": "B",
+     "en": "Russia"
+    },
+    {
+     "key": "C",
+     "en": "Pakistan"
+    },
+    {
+     "key": "D",
+     "en": "Philippines"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The Alvi brothers of Lahore wrote Brain, a boot sector virus spread on floppy disks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "The Mirai botnet of 2016 was built mainly from infected:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mainframe computers"
+    },
+    {
+     "key": "B",
+     "en": "Smartphones only"
+    },
+    {
+     "key": "C",
+     "en": "IoT devices such as cameras and routers"
+    },
+    {
+     "key": "D",
+     "en": "Printers in banks"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Mirai logged in with factory default passwords and used the devices for huge DDoS attacks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Software that keeps all your passwords in one encrypted vault, opened with one master password, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keylogger"
+    },
+    {
+     "key": "B",
+     "en": "Password manager"
+    },
+    {
+     "key": "C",
+     "en": "Firewall"
+    },
+    {
+     "key": "D",
+     "en": "Browser cache"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A password manager lets you use a long, different password for every site without remembering them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Checking what an already logged-in user is allowed to do is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Authentication"
+    },
+    {
+     "key": "B",
+     "en": "Authorisation"
+    },
+    {
+     "key": "C",
+     "en": "Encryption"
+    },
+    {
+     "key": "D",
+     "en": "Identification"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Authentication proves who you are; authorisation decides what you may access.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act punishes tampering with computer source code that must be kept by law?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66C"
+    },
+    {
+     "key": "B",
+     "en": "Section 67"
+    },
+    {
+     "key": "C",
+     "en": "Section 79"
+    },
+    {
+     "key": "D",
+     "en": "Section 65"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Concealing, destroying or altering such source code is punishable with up to 3 years' jail or a fine up to Rs 2 lakh.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "In cloud computing, many customers sharing the same physical servers while their data stays separate is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cloud bursting"
+    },
+    {
+     "key": "B",
+     "en": "Clustering"
+    },
+    {
+     "key": "C",
+     "en": "Multi-tenancy"
+    },
+    {
+     "key": "D",
+     "en": "Dual booting"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Multi-tenancy keeps costs low; each tenant sees only its own data and settings.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}

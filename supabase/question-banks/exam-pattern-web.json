@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Exam Pattern - Web, Programming, Linux and DOS (100 Questions)",
+ "questions": [
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "In JavaScript, what is the value of +\"5\" + 1, where the first + is a unary plus?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"51\""
+    },
+    {
+     "key": "B",
+     "en": "\"6\""
+    },
+    {
+     "key": "C",
+     "en": "NaN"
+    },
+    {
+     "key": "D",
+     "en": "6"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The unary plus turns the string \"5\" into the number 5, so the + that follows adds 5 + 1 = 6.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "In JavaScript, adding a string and a number as \"5\" + 1 gives:",
+   "options": [
+    {
+     "key": "A",
+     "en": "6"
+    },
+    {
+     "key": "B",
+     "en": "\"6\""
+    },
+    {
+     "key": "C",
+     "en": "NaN"
+    },
+    {
+     "key": "D",
+     "en": "\"51\""
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "When one side of + is a string, JavaScript joins the two as text.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "In JavaScript, subtracting a number from a string as \"5\" - 1 gives:",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"51\""
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "\"4\""
+    },
+    {
+     "key": "D",
+     "en": "NaN"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Minus only works on numbers, so the string \"5\" is converted to 5 and 5 − 1 = 4.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does Math.floor(-2.5) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "-3"
+    },
+    {
+     "key": "B",
+     "en": "-2"
+    },
+    {
+     "key": "C",
+     "en": "-2.5"
+    },
+    {
+     "key": "D",
+     "en": "2"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Math.floor goes down to the next lower integer, and below −2.5 is −3.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "In JavaScript, Math.cos(x) expects the angle x in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Degrees"
+    },
+    {
+     "key": "B",
+     "en": "Gradians"
+    },
+    {
+     "key": "C",
+     "en": "Percent"
+    },
+    {
+     "key": "D",
+     "en": "Radians"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Math.cos(0) is 1 and Math.cos(Math.PI) is −1. To use degrees, multiply by Math.PI/180 first.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What is printed by: console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); console.log(\"C\");",
+   "options": [
+    {
+     "key": "A",
+     "en": "A C B"
+    },
+    {
+     "key": "B",
+     "en": "A B C"
+    },
+    {
+     "key": "C",
+     "en": "B A C"
+    },
+    {
+     "key": "D",
+     "en": "C B A"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Even with 0 ms, setTimeout puts its callback in a queue that runs only after the current code finishes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Which of these is not a JavaScript framework or library?",
+   "options": [
+    {
+     "key": "A",
+     "en": "React"
+    },
+    {
+     "key": "B",
+     "en": "Angular"
+    },
+    {
+     "key": "C",
+     "en": "Vue"
+    },
+    {
+     "key": "D",
+     "en": "Django"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Django is a web framework for Python. React, Angular and Vue are all used to build JavaScript front ends.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does 5 === \"5\" return in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "true"
+    },
+    {
+     "key": "B",
+     "en": "false"
+    },
+    {
+     "key": "C",
+     "en": "undefined"
+    },
+    {
+     "key": "D",
+     "en": "NaN"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "=== checks both value and type; a number is not a string. 5 == \"5\" would return true after conversion.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does [1, 2, 3].push(4) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[1, 2, 3, 4]"
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "undefined"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "push adds the item to the array and returns the new length of the array.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does this return: function f(...args) { return typeof args; } f(1, 2)",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"object\""
+    },
+    {
+     "key": "B",
+     "en": "\"array\""
+    },
+    {
+     "key": "C",
+     "en": "\"number\""
+    },
+    {
+     "key": "D",
+     "en": "\"arguments\""
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A rest parameter collects the values into a real array, and typeof an array is \"object\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does [\"a\", \"b\", \"c\"].join(\"-\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[\"a-b-c\"]"
+    },
+    {
+     "key": "B",
+     "en": "\"a-b-c\""
+    },
+    {
+     "key": "C",
+     "en": "\"abc\""
+    },
+    {
+     "key": "D",
+     "en": "\"a,b,c\""
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "join puts the given separator between the items. Without an argument it uses a comma.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does parseFloat(\"3.5kg\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "NaN"
+    },
+    {
+     "key": "B",
+     "en": "3"
+    },
+    {
+     "key": "C",
+     "en": "\"3.5\""
+    },
+    {
+     "key": "D",
+     "en": "3.5"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "parseFloat reads digits from the start and stops at the first character that cannot be part of a number.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does Boolean(\"\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "true"
+    },
+    {
+     "key": "B",
+     "en": "undefined"
+    },
+    {
+     "key": "C",
+     "en": "false"
+    },
+    {
+     "key": "D",
+     "en": "\"\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An empty string is falsy. Any non-empty string, even \"0\" or \"false\", is truthy.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does 2 ** 3 evaluate to in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6"
+    },
+    {
+     "key": "B",
+     "en": "8"
+    },
+    {
+     "key": "C",
+     "en": "9"
+    },
+    {
+     "key": "D",
+     "en": "23"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "** is the power operator: 2 × 2 × 2 = 8.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "An HTML closing tag begins with which characters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<!"
+    },
+    {
+     "key": "B",
+     "en": "<\\"
+    },
+    {
+     "key": "C",
+     "en": "</"
+    },
+    {
+     "key": "D",
+     "en": "<#"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "For example <p> opens a paragraph and </p> closes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag creates a drop-down list in a form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<input type=\"list\">"
+    },
+    {
+     "key": "B",
+     "en": "<dropdown>"
+    },
+    {
+     "key": "C",
+     "en": "<select>"
+    },
+    {
+     "key": "D",
+     "en": "<option-list>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each choice inside <select> is written with an <option> tag.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What does <!DOCTYPE html> at the top of a page tell the browser?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The page is written in HTML5"
+    },
+    {
+     "key": "B",
+     "en": "The page has no images"
+    },
+    {
+     "key": "C",
+     "en": "The page is a PDF"
+    },
+    {
+     "key": "D",
+     "en": "The page must be printed"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Without it, browsers may fall back to old \"quirks mode\" rendering.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which HTML entity shows the < sign on a web page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "&gt;"
+    },
+    {
+     "key": "B",
+     "en": "&lt;"
+    },
+    {
+     "key": "C",
+     "en": "&amp;"
+    },
+    {
+     "key": "D",
+     "en": "&nbsp;"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "&lt; is less-than, &gt; greater-than, &amp; the ampersand and &nbsp; a non-breaking space.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag is an inline container, used to style part of a line of text?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<div>"
+    },
+    {
+     "key": "B",
+     "en": "<section>"
+    },
+    {
+     "key": "C",
+     "en": "<span>"
+    },
+    {
+     "key": "D",
+     "en": "<p>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "<div> is a block container that starts on a new line; <span> stays inside the line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "KompoZer is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Web browser"
+    },
+    {
+     "key": "B",
+     "en": "Programming language"
+    },
+    {
+     "key": "C",
+     "en": "WYSIWYG web page editor"
+    },
+    {
+     "key": "D",
+     "en": "Database server"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "WYSIWYG means What You See Is What You Get: pages are designed visually and the HTML is written for you.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag adds a video with play and pause buttons?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<movie>"
+    },
+    {
+     "key": "B",
+     "en": "<video controls>"
+    },
+    {
+     "key": "C",
+     "en": "<media play>"
+    },
+    {
+     "key": "D",
+     "en": "<embed video>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The controls attribute shows the player buttons. <audio controls> works the same way for sound.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which tag links an external CSS file to an HTML page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<link rel=\"stylesheet\" href=\"style.css\">"
+    },
+    {
+     "key": "B",
+     "en": "<style src=\"style.css\">"
+    },
+    {
+     "key": "C",
+     "en": "<css href=\"style.css\">"
+    },
+    {
+     "key": "D",
+     "en": "<script src=\"style.css\">"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The <link> tag goes in the <head>. One stylesheet can then style every page of the site.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS property decides which overlapping element appears on top?",
+   "options": [
+    {
+     "key": "A",
+     "en": "float"
+    },
+    {
+     "key": "B",
+     "en": "order"
+    },
+    {
+     "key": "C",
+     "en": "position-top"
+    },
+    {
+     "key": "D",
+     "en": "z-index"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A higher z-index sits above a lower one. It works on positioned elements.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which rule makes styles apply only on screens 600 pixels wide or less?",
+   "options": [
+    {
+     "key": "A",
+     "en": "@screen 600px { … }"
+    },
+    {
+     "key": "B",
+     "en": "@width < 600 { … }"
+    },
+    {
+     "key": "C",
+     "en": "@media (max-width: 600px) { … }"
+    },
+    {
+     "key": "D",
+     "en": "@responsive (600) { … }"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Media queries are the basis of responsive design for phones and tablets.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which type of style wins when an inline style, an id rule and a class rule all set the same property?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The class rule"
+    },
+    {
+     "key": "B",
+     "en": "The inline style"
+    },
+    {
+     "key": "C",
+     "en": "The id rule"
+    },
+    {
+     "key": "D",
+     "en": "Whichever comes first in the file"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Specificity order: inline style > id > class > element. !important can override all of these.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "What is the official pronunciation of MySQL?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"My Sequel\""
+    },
+    {
+     "key": "B",
+     "en": "\"Mice Quill\""
+    },
+    {
+     "key": "C",
+     "en": "\"My Ess Que Ell\""
+    },
+    {
+     "key": "D",
+     "en": "\"My Squeal\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The makers ask for \"My S-Q-L\", though \"My Sequel\" is widely heard.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In which year was MySQL first released?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1985"
+    },
+    {
+     "key": "B",
+     "en": "1995"
+    },
+    {
+     "key": "C",
+     "en": "2000"
+    },
+    {
+     "key": "D",
+     "en": "2008"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It was created by Michael Widenius, David Axmark and Allan Larsson in Sweden.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "The \"My\" in MySQL comes from:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The word \"mystery\""
+    },
+    {
+     "key": "B",
+     "en": "The name of co-founder Michael Widenius's daughter"
+    },
+    {
+     "key": "C",
+     "en": "Microsoft's \"My Documents\""
+    },
+    {
+     "key": "D",
+     "en": "The Malay word for database"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "His other daughters gave names to MaxDB and MariaDB.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which company owns MySQL today?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Microsoft"
+    },
+    {
+     "key": "B",
+     "en": "IBM"
+    },
+    {
+     "key": "C",
+     "en": "Oracle"
+    },
+    {
+     "key": "D",
+     "en": "Google"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Sun Microsystems bought MySQL AB in 2008, and Oracle bought Sun in 2010.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which free database was created as a fork of MySQL by its original developer?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PostgreSQL"
+    },
+    {
+     "key": "B",
+     "en": "SQLite"
+    },
+    {
+     "key": "C",
+     "en": "MongoDB"
+    },
+    {
+     "key": "D",
+     "en": "MariaDB"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Michael Widenius started MariaDB in 2009 over concerns about Oracle owning MySQL.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "How is TRUNCATE TABLE different from DELETE without WHERE?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TRUNCATE deletes the table structure too"
+    },
+    {
+     "key": "B",
+     "en": "DELETE is faster than TRUNCATE"
+    },
+    {
+     "key": "C",
+     "en": "There is no difference"
+    },
+    {
+     "key": "D",
+     "en": "TRUNCATE quickly removes all rows and resets AUTO_INCREMENT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DELETE removes rows one by one and can use WHERE. DROP TABLE removes the table itself.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which command adds a new column to an existing table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ALTER TABLE … ADD"
+    },
+    {
+     "key": "B",
+     "en": "UPDATE TABLE … ADD"
+    },
+    {
+     "key": "C",
+     "en": "INSERT COLUMN"
+    },
+    {
+     "key": "D",
+     "en": "MODIFY TABLE … NEW"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "For example ALTER TABLE students ADD phone VARCHAR(15);",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which column option makes MySQL fill in 1, 2, 3 … automatically for new rows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DEFAULT NEXT"
+    },
+    {
+     "key": "B",
+     "en": "SERIAL ON"
+    },
+    {
+     "key": "C",
+     "en": "AUTO_INCREMENT"
+    },
+    {
+     "key": "D",
+     "en": "IDENTITY KEY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is used for id columns that are also the primary key.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In MySQL, the BOOLEAN type is actually stored as:",
+   "options": [
+    {
+     "key": "A",
+     "en": "BIT(8)"
+    },
+    {
+     "key": "B",
+     "en": "CHAR(5)"
+    },
+    {
+     "key": "C",
+     "en": "VARCHAR(1)"
+    },
+    {
+     "key": "D",
+     "en": "TINYINT(1)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "TRUE is stored as 1 and FALSE as 0.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which of these is not a database management system?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Photoshop"
+    },
+    {
+     "key": "B",
+     "en": "Oracle"
+    },
+    {
+     "key": "C",
+     "en": "MySQL"
+    },
+    {
+     "key": "D",
+     "en": "PostgreSQL"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Photoshop is an image editor. The others store and manage data.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which MySQL command selects a database to work in?",
+   "options": [
+    {
+     "key": "A",
+     "en": "OPEN college;"
+    },
+    {
+     "key": "B",
+     "en": "USE college;"
+    },
+    {
+     "key": "C",
+     "en": "SELECT college;"
+    },
+    {
+     "key": "D",
+     "en": "LOAD college;"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "After USE, table names refer to tables in that database.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause shows only the first 5 rows of a result in MySQL?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TOP 5"
+    },
+    {
+     "key": "B",
+     "en": "FIRST 5"
+    },
+    {
+     "key": "C",
+     "en": "LIMIT 5"
+    },
+    {
+     "key": "D",
+     "en": "ROWS 5"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SQL Server uses TOP, but MySQL uses LIMIT at the end of the query.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which condition matches names starting with \"A\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "name = 'A*'"
+    },
+    {
+     "key": "B",
+     "en": "name LIKE 'A%'"
+    },
+    {
+     "key": "C",
+     "en": "name LIKE '%A'"
+    },
+    {
+     "key": "D",
+     "en": "name IN ('A')"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "% matches any number of characters and _ matches exactly one.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Is the BETWEEN operator inclusive, as in marks BETWEEN 40 AND 60?",
+   "options": [
+    {
+     "key": "A",
+     "en": "No, both are excluded"
+    },
+    {
+     "key": "B",
+     "en": "Only 40 is included"
+    },
+    {
+     "key": "C",
+     "en": "Yes, 40 and 60 are both included"
+    },
+    {
+     "key": "D",
+     "en": "Only 60 is included"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It is the same as marks >= 40 AND marks <= 60.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "How do you find rows where the phone column is empty (NULL)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "WHERE phone = NULL"
+    },
+    {
+     "key": "B",
+     "en": "WHERE phone == NULL"
+    },
+    {
+     "key": "C",
+     "en": "WHERE phone IS NULL"
+    },
+    {
+     "key": "D",
+     "en": "WHERE NULL(phone)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Nothing equals NULL, not even NULL, so = NULL never matches. Use IS NULL or IS NOT NULL.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "In MS Access, which query shows a summary with row and column headings, like a spreadsheet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Crosstab query"
+    },
+    {
+     "key": "B",
+     "en": "Append query"
+    },
+    {
+     "key": "C",
+     "en": "Delete query"
+    },
+    {
+     "key": "D",
+     "en": "Update query"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A crosstab query might show trades down the side, years across the top and counts in the cells.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "How is COUNT(*) different from COUNT(phone)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "They always give the same answer"
+    },
+    {
+     "key": "B",
+     "en": "COUNT(phone) adds the phone numbers"
+    },
+    {
+     "key": "C",
+     "en": "COUNT(*) skips NULL rows"
+    },
+    {
+     "key": "D",
+     "en": "COUNT(*) counts all rows; COUNT(phone) skips rows where phone is NULL"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Aggregate functions on a column ignore NULL values.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which keyword gives a column a different heading in the result, as in SELECT name ___ student_name?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AS"
+    },
+    {
+     "key": "B",
+     "en": "TO"
+    },
+    {
+     "key": "C",
+     "en": "IS"
+    },
+    {
+     "key": "D",
+     "en": "RENAME"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An alias changes only the heading shown, not the table.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which of these Java variable declarations is invalid?",
+   "options": [
+    {
+     "key": "A",
+     "en": "int marks2 = 50;"
+    },
+    {
+     "key": "B",
+     "en": "int _marks = 50;"
+    },
+    {
+     "key": "C",
+     "en": "int $marks = 50;"
+    },
+    {
+     "key": "D",
+     "en": "int 2marks = 50;"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A Java identifier cannot start with a digit. It may start with a letter, _ or $.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What is printed? List<Object> a = new ArrayList<>(); a.add(1); a.add(\"x\"); a.add(true); System.out.println(a);",
+   "options": [
+    {
+     "key": "A",
+     "en": "[1, \"x\", true]"
+    },
+    {
+     "key": "B",
+     "en": "[1, x, true]"
+    },
+    {
+     "key": "C",
+     "en": "1 x true"
+    },
+    {
+     "key": "D",
+     "en": "{1, x, true}"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "ArrayList's toString lists items in square brackets separated by \", \". Strings are printed without quotes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "When a Java file Hello.java is compiled, which file is produced?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hello.class"
+    },
+    {
+     "key": "B",
+     "en": "Hello.exe"
+    },
+    {
+     "key": "C",
+     "en": "Hello.jar"
+    },
+    {
+     "key": "D",
+     "en": "Hello.obj"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "javac produces bytecode in .class files, which the JVM then runs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does \"Hello\".length() return in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "6"
+    },
+    {
+     "key": "C",
+     "en": "\"5\""
+    },
+    {
+     "key": "D",
+     "en": "5"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "length() counts the characters in the string. For arrays it is the length field, without brackets.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Java String objects are immutable. This means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "They cannot be printed"
+    },
+    {
+     "key": "B",
+     "en": "They can hold only numbers"
+    },
+    {
+     "key": "C",
+     "en": "Their content cannot be changed after creation"
+    },
+    {
+     "key": "D",
+     "en": "They are deleted after use"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Methods like toUpperCase() return a new string and leave the original as it was.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "Why does this Python line give a syntax error? for i in range(5) print(i)",
+   "options": [
+    {
+     "key": "A",
+     "en": "range cannot take 5"
+    },
+    {
+     "key": "B",
+     "en": "The colon after range(5) is missing"
+    },
+    {
+     "key": "C",
+     "en": "print needs square brackets"
+    },
+    {
+     "key": "D",
+     "en": "i is a reserved word"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A for loop header must end with a colon, and its body is indented on the next line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does 2 ** 10 return in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "20"
+    },
+    {
+     "key": "B",
+     "en": "100"
+    },
+    {
+     "key": "C",
+     "en": "1000"
+    },
+    {
+     "key": "D",
+     "en": "1024"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "** is the power operator: 2 to the power 10 is 1024.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does [10, 20, 30, 40][1:3] return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[20, 30]"
+    },
+    {
+     "key": "B",
+     "en": "[10, 20, 30]"
+    },
+    {
+     "key": "C",
+     "en": "[20, 30, 40]"
+    },
+    {
+     "key": "D",
+     "en": "[10, 20]"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A slice starts at the first index and stops before the second: items at 1 and 2.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which Linux directory holds variable data such as log files and mail queues?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/etc"
+    },
+    {
+     "key": "B",
+     "en": "/bin"
+    },
+    {
+     "key": "C",
+     "en": "/boot"
+    },
+    {
+     "key": "D",
+     "en": "/var"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "System logs are kept in /var/log. Its contents grow and change while the system runs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What is the user ID (UID) of the root user in Linux?",
+   "options": [
+    {
+     "key": "A",
+     "en": "0"
+    },
+    {
+     "key": "B",
+     "en": "1"
+    },
+    {
+     "key": "C",
+     "en": "100"
+    },
+    {
+     "key": "D",
+     "en": "1000"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Normal users on most systems start at UID 1000.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command installs a package on Ubuntu or Debian?",
+   "options": [
+    {
+     "key": "A",
+     "en": "sudo yum get package"
+    },
+    {
+     "key": "B",
+     "en": "sudo install package"
+    },
+    {
+     "key": "C",
+     "en": "sudo rpm add package"
+    },
+    {
+     "key": "D",
+     "en": "sudo apt install package"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "apt is used on Debian-family systems; dnf (or yum) is used on Red Hat-family systems.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command creates a gzip-compressed archive named backup.tar.gz of the folder docs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "tar -czvf backup.tar.gz docs"
+    },
+    {
+     "key": "B",
+     "en": "tar -xzvf backup.tar.gz docs"
+    },
+    {
+     "key": "C",
+     "en": "zip docs backup.tar.gz"
+    },
+    {
+     "key": "D",
+     "en": "gzip -r docs backup"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "c = create, z = gzip, v = verbose, f = file name. Use -x to extract.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "LDAP, supported by Linux through OpenLDAP, is a protocol for accessing:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Directory services such as user accounts and address books"
+    },
+    {
+     "key": "B",
+     "en": "Printers only"
+    },
+    {
+     "key": "C",
+     "en": "Web pages"
+    },
+    {
+     "key": "D",
+     "en": "Sound cards"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "LDAP (Lightweight Directory Access Protocol) is also used by Microsoft Active Directory.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Ubuntu Linux is developed by which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Red Hat"
+    },
+    {
+     "key": "B",
+     "en": "SUSE"
+    },
+    {
+     "key": "C",
+     "en": "Canonical"
+    },
+    {
+     "key": "D",
+     "en": "Microsoft"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Canonical was founded by Mark Shuttleworth. Ubuntu is based on Debian.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which symbol sends the output of one command as the input of the next, as in ls | sort?",
+   "options": [
+    {
+     "key": "A",
+     "en": "> (redirect)"
+    },
+    {
+     "key": "B",
+     "en": "& (background)"
+    },
+    {
+     "key": "C",
+     "en": "; (separator)"
+    },
+    {
+     "key": "D",
+     "en": "| (pipe)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Pipes let small commands work together, for example ps aux | grep firefox.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What does >> do in the command echo \"done\" >> log.txt?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adds the text at the end of log.txt"
+    },
+    {
+     "key": "B",
+     "en": "Replaces the whole file"
+    },
+    {
+     "key": "C",
+     "en": "Deletes log.txt"
+    },
+    {
+     "key": "D",
+     "en": "Prints log.txt"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "> overwrites the file and >> appends to it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which Linux directory is meant for temporary files and is often emptied at reboot?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/var"
+    },
+    {
+     "key": "B",
+     "en": "/root"
+    },
+    {
+     "key": "C",
+     "en": "/srv"
+    },
+    {
+     "key": "D",
+     "en": "/tmp"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Every user can write to /tmp, but the sticky bit stops users deleting each other's files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command copies folders together with their sub-folders?",
+   "options": [
+    {
+     "key": "A",
+     "en": "XCOPY"
+    },
+    {
+     "key": "B",
+     "en": "COPY"
+    },
+    {
+     "key": "C",
+     "en": "MOVE"
+    },
+    {
+     "key": "D",
+     "en": "DISKCOPY"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "XCOPY /S copies sub-folders. Plain COPY copies files only.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "In DOS, what does COPY CON NOTE.TXT do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Copies NOTE.TXT to the printer"
+    },
+    {
+     "key": "B",
+     "en": "Creates NOTE.TXT from text typed at the keyboard"
+    },
+    {
+     "key": "C",
+     "en": "Deletes NOTE.TXT"
+    },
+    {
+     "key": "D",
+     "en": "Shows NOTE.TXT on screen"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "CON is the console (keyboard). Press Ctrl + Z and then Enter to save and finish.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "MS-DOS file names follow the \"8.3\" rule. What does this mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8 files in 3 folders"
+    },
+    {
+     "key": "B",
+     "en": "8 MB files on 3 disks"
+    },
+    {
+     "key": "C",
+     "en": "Up to 8 characters for the name and 3 for the extension"
+    },
+    {
+     "key": "D",
+     "en": "Names must be exactly 83 characters"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "For example LETTER01.TXT. Long file names came with Windows 95.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "In a DOS command, which wildcard stands for exactly one character?",
+   "options": [
+    {
+     "key": "A",
+     "en": "?"
+    },
+    {
+     "key": "B",
+     "en": "*"
+    },
+    {
+     "key": "C",
+     "en": "#"
+    },
+    {
+     "key": "D",
+     "en": "%"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "DIR REPORT?.TXT matches REPORT1.TXT but not REPORT10.TXT. * matches any number of characters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Selling to the government, as on the GeM portal, is which e-commerce model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "B2C"
+    },
+    {
+     "key": "B",
+     "en": "C2C"
+    },
+    {
+     "key": "C",
+     "en": "B2G (Business to Government)"
+    },
+    {
+     "key": "D",
+     "en": "C2B"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "GeM (Government e-Marketplace) is used by government offices to buy goods and services.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "A brand selling straight to buyers through its own website, without distributors or shops, follows which model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "D2C (Direct to Consumer)"
+    },
+    {
+     "key": "B",
+     "en": "B2B"
+    },
+    {
+     "key": "C",
+     "en": "C2C"
+    },
+    {
+     "key": "D",
+     "en": "B2G"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "D2C removes the middlemen, so the brand keeps more margin and gets direct feedback.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which list is produced by <ol type=\"A\">?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A bulleted list"
+    },
+    {
+     "key": "B",
+     "en": "A list numbered A, B, C …"
+    },
+    {
+     "key": "C",
+     "en": "A list numbered 1, 2, 3 …"
+    },
+    {
+     "key": "D",
+     "en": "A list numbered i, ii, iii …"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "type can be 1, A, a, I or i. start=\"5\" makes the list begin from the fifth value.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What happens when a user clicks <a href=\"mailto:office@iti.in\">Write to us</a>?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The e-mail program opens with that address filled in"
+    },
+    {
+     "key": "B",
+     "en": "The page downloads a file"
+    },
+    {
+     "key": "C",
+     "en": "The browser goes to iti.in"
+    },
+    {
+     "key": "D",
+     "en": "Nothing happens"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "mailto: links can also fill in a subject, e.g. mailto:office@iti.in?subject=Admission.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "In a form, which input type lets the user tick several choices from a group?",
+   "options": [
+    {
+     "key": "A",
+     "en": "radio"
+    },
+    {
+     "key": "B",
+     "en": "select-one"
+    },
+    {
+     "key": "C",
+     "en": "submit"
+    },
+    {
+     "key": "D",
+     "en": "checkbox"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Radio buttons with the same name allow only one choice; checkboxes allow many.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Why is method=\"post\" preferred over \"get\" for a login form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "POST sends the data in the request body, not in the address bar"
+    },
+    {
+     "key": "B",
+     "en": "POST is the only method that works"
+    },
+    {
+     "key": "C",
+     "en": "GET cannot send any data"
+    },
+    {
+     "key": "D",
+     "en": "POST encrypts the page automatically"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "With GET the values appear in the URL and browser history. HTTPS is still needed for real security.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag shows text exactly as typed, keeping spaces and line breaks?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<p>"
+    },
+    {
+     "key": "B",
+     "en": "<pre>"
+    },
+    {
+     "key": "C",
+     "en": "<code-block>"
+    },
+    {
+     "key": "D",
+     "en": "<keep>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "<pre> (preformatted) uses a fixed-width font and is handy for code and poems.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which of these is an empty (void) element that has no closing tag?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<p>"
+    },
+    {
+     "key": "B",
+     "en": "<img>"
+    },
+    {
+     "key": "C",
+     "en": "<table>"
+    },
+    {
+     "key": "D",
+     "en": "<a>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Void elements such as <img>, <br>, <hr>, <input> and <meta> cannot have content inside them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag groups related form fields inside a box, with <legend> as its heading?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<group>"
+    },
+    {
+     "key": "B",
+     "en": "<section-form>"
+    },
+    {
+     "key": "C",
+     "en": "<formbox>"
+    },
+    {
+     "key": "D",
+     "en": "<fieldset>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "For example, address fields can be grouped under the legend \"Address\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag gives a table its title, shown above the table?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<title>"
+    },
+    {
+     "key": "B",
+     "en": "<thead>"
+    },
+    {
+     "key": "C",
+     "en": "<th>"
+    },
+    {
+     "key": "D",
+     "en": "<caption>"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "<caption> must come right after the opening <table> tag.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS property turns text into capital letters without retyping it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "font-style: caps"
+    },
+    {
+     "key": "B",
+     "en": "text-case: upper"
+    },
+    {
+     "key": "C",
+     "en": "text-transform: uppercase"
+    },
+    {
+     "key": "D",
+     "en": "font-variant: big"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "text-transform can also be lowercase or capitalize (first letter of each word).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS property changes the mouse pointer to a hand over an element?",
+   "options": [
+    {
+     "key": "A",
+     "en": "mouse: hand"
+    },
+    {
+     "key": "B",
+     "en": "cursor: pointer"
+    },
+    {
+     "key": "C",
+     "en": "pointer: hand"
+    },
+    {
+     "key": "D",
+     "en": "hover: pointer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It tells users that the element can be clicked.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS rule removes the bullets from a list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "bullet: off"
+    },
+    {
+     "key": "B",
+     "en": "list-bullet: hidden"
+    },
+    {
+     "key": "C",
+     "en": "display: none"
+    },
+    {
+     "key": "D",
+     "en": "list-style-type: none"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Navigation menus are usually lists with their bullets removed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "In font-family: Arial, sans-serif; what is \"sans-serif\" for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A second font shown beside Arial"
+    },
+    {
+     "key": "B",
+     "en": "Bold Arial"
+    },
+    {
+     "key": "C",
+     "en": "A fallback used if Arial is not available"
+    },
+    {
+     "key": "D",
+     "en": "An error"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Browsers try each font in order and use the first one installed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does print(\"Hello\"[::-1]) display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hello"
+    },
+    {
+     "key": "B",
+     "en": "olleH"
+    },
+    {
+     "key": "C",
+     "en": "H"
+    },
+    {
+     "key": "D",
+     "en": "o"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A slice step of −1 reads the string backwards.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does print(10 % 4) display in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2.5"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "0"
+    },
+    {
+     "key": "D",
+     "en": "4"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "% gives the remainder: 10 = 4 × 2 + 2.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does print(int(\"7\") + 3) display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10"
+    },
+    {
+     "key": "B",
+     "en": "73"
+    },
+    {
+     "key": "C",
+     "en": "\"10\""
+    },
+    {
+     "key": "D",
+     "en": "An error"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "int(\"7\") turns the text into the number 7, so 7 + 3 = 10. Without int it would be an error.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command makes the script backup.sh executable?",
+   "options": [
+    {
+     "key": "A",
+     "en": "run backup.sh"
+    },
+    {
+     "key": "B",
+     "en": "exec backup.sh"
+    },
+    {
+     "key": "C",
+     "en": "chmod +x backup.sh"
+    },
+    {
+     "key": "D",
+     "en": "chown +x backup.sh"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "After this it can be run with ./backup.sh from its folder.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command searches the whole system for files ending in .pdf?",
+   "options": [
+    {
+     "key": "A",
+     "en": "grep / *.pdf"
+    },
+    {
+     "key": "B",
+     "en": "search pdf"
+    },
+    {
+     "key": "C",
+     "en": "find / -name \"*.pdf\""
+    },
+    {
+     "key": "D",
+     "en": "ls -pdf /"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "find walks through folders; grep searches inside files for text.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command takes you straight to the root folder of the current drive?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CD.."
+    },
+    {
+     "key": "B",
+     "en": "ROOT"
+    },
+    {
+     "key": "C",
+     "en": "CD\\"
+    },
+    {
+     "key": "D",
+     "en": "CD/"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "CD.. goes up one folder and CD\\ goes all the way to the top of the drive.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command changes the name (label) of a disk volume?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LABEL"
+    },
+    {
+     "key": "B",
+     "en": "VOL"
+    },
+    {
+     "key": "C",
+     "en": "NAME"
+    },
+    {
+     "key": "D",
+     "en": "REN"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "VOL shows the label; LABEL changes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Earning a commission by promoting another company's products through your own links is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dropshipping"
+    },
+    {
+     "key": "B",
+     "en": "Affiliate marketing"
+    },
+    {
+     "key": "C",
+     "en": "Cash on delivery"
+    },
+    {
+     "key": "D",
+     "en": "Reverse auction"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Bloggers earn when a visitor buys through their tracked link on Amazon or Flipkart.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Handling customer returns and sending goods back to the seller is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Last-mile delivery"
+    },
+    {
+     "key": "B",
+     "en": "Reverse logistics"
+    },
+    {
+     "key": "C",
+     "en": "Cross-selling"
+    },
+    {
+     "key": "D",
+     "en": "Inventory turnover"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Easy returns build trust but add cost, so sellers plan reverse logistics carefully.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does System.out.println(7 % 3); print in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2"
+    },
+    {
+     "key": "B",
+     "en": "2.33"
+    },
+    {
+     "key": "C",
+     "en": "1"
+    },
+    {
+     "key": "D",
+     "en": "0"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "% gives the remainder: 7 = 3 × 2 + 1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "If String s = \"COPA\";, what does s.charAt(1) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "'O'"
+    },
+    {
+     "key": "B",
+     "en": "'C'"
+    },
+    {
+     "key": "C",
+     "en": "'P'"
+    },
+    {
+     "key": "D",
+     "en": "\"CO\""
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Indexes start at 0, so index 1 is the second character.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? for (int i = 0; i < 3; i++) System.out.print(i);",
+   "options": [
+    {
+     "key": "A",
+     "en": "123"
+    },
+    {
+     "key": "B",
+     "en": "0123"
+    },
+    {
+     "key": "C",
+     "en": "012"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "i takes the values 0, 1 and 2; the loop stops when i becomes 3.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does \"COPA\".slice(1, 3) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"COP\""
+    },
+    {
+     "key": "B",
+     "en": "\"OPA\""
+    },
+    {
+     "key": "C",
+     "en": "\"OP\""
+    },
+    {
+     "key": "D",
+     "en": "\"CO\""
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "slice starts at index 1 and stops before index 3.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? int a = 10; a += 5; System.out.println(a);",
+   "options": [
+    {
+     "key": "A",
+     "en": "15"
+    },
+    {
+     "key": "B",
+     "en": "105"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "5"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "a += 5 is short for a = a + 5.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does System.out.println(\"A\" + 1 + 2); print?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A3"
+    },
+    {
+     "key": "B",
+     "en": "A12"
+    },
+    {
+     "key": "C",
+     "en": "3A"
+    },
+    {
+     "key": "D",
+     "en": "An error"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Once a String is on the left, each + joins text, so 1 and 2 are added as characters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? char c = 'A'; System.out.println(c + 1);",
+   "options": [
+    {
+     "key": "A",
+     "en": "B"
+    },
+    {
+     "key": "B",
+     "en": "66"
+    },
+    {
+     "key": "C",
+     "en": "A1"
+    },
+    {
+     "key": "D",
+     "en": "65"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A char used in arithmetic becomes its Unicode number: 'A' is 65, so 65 + 1 = 66. (char)(c + 1) would print B.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? int[] a = {4, 5, 6}; System.out.println(a.length);",
+   "options": [
+    {
+     "key": "A",
+     "en": "6"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "15"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "length is a field of every array (no brackets) and gives the number of elements.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? int m = (8 > 5) ? 8 : 5; System.out.println(m);",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "5"
+    },
+    {
+     "key": "C",
+     "en": "true"
+    },
+    {
+     "key": "D",
+     "en": "13"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The ternary operator gives the value before the colon when the condition is true.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? int x = 5; System.out.println(x++ + ++x);",
+   "options": [
+    {
+     "key": "A",
+     "en": "11"
+    },
+    {
+     "key": "B",
+     "en": "10"
+    },
+    {
+     "key": "C",
+     "en": "12"
+    },
+    {
+     "key": "D",
+     "en": "13"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "x++ gives 5 and then makes x 6; ++x makes x 7 and gives 7. So 5 + 7 = 12.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does this print? boolean b = 5 > 3 && 2 > 4; System.out.println(b);",
+   "options": [
+    {
+     "key": "A",
+     "en": "true"
+    },
+    {
+     "key": "B",
+     "en": "1"
+    },
+    {
+     "key": "C",
+     "en": "An error"
+    },
+    {
+     "key": "D",
+     "en": "false"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "&& needs both sides true; 2 > 4 is false, so the result is false.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Apps that deliver groceries from nearby dark stores in 10–20 minutes follow which model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Dropshipping"
+    },
+    {
+     "key": "B",
+     "en": "B2G"
+    },
+    {
+     "key": "C",
+     "en": "Cash on delivery"
+    },
+    {
+     "key": "D",
+     "en": "Quick commerce (q-commerce)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Blinkit, Zepto and Swiggy Instamart keep small local warehouses close to customers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "On a shopping site, the list where a buyer saves products to buy later is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cart"
+    },
+    {
+     "key": "B",
+     "en": "Invoice"
+    },
+    {
+     "key": "C",
+     "en": "Catalogue"
+    },
+    {
+     "key": "D",
+     "en": "Wishlist"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Items in the cart are meant for the current purchase; the wishlist keeps them for later.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  }
+ ]
+}
