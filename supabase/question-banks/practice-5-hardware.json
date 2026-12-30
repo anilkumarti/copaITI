@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Computer Hardware - Practice Set 5 (100 Questions)",
+ "questions": [
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "To check the voltage at a 230 V wall socket, the multimeter dial should be set to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "DC voltage (V⎓)"
+    },
+    {
+     "key": "B",
+     "en": "AC voltage (V~), on a range above 230 V"
+    },
+    {
+     "key": "C",
+     "en": "Resistance (Ω)"
+    },
+    {
+     "key": "D",
+     "en": "Current (A)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Mains is alternating current, so use V~ with a range higher than the expected 230 V. Current mode across a socket would short it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Before measuring the resistance of a part on a circuit board with a multimeter, you must:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Set the meter to the current range"
+    },
+    {
+     "key": "B",
+     "en": "Switch off and unplug the circuit"
+    },
+    {
+     "key": "C",
+     "en": "Keep the circuit running to get a reading"
+    },
+    {
+     "key": "D",
+     "en": "Touch both probes to the supply first"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The meter sends its own small current to measure resistance. A live circuit gives wrong readings and can damage the meter.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which instrument shows how a voltage changes over time as a waveform on a screen?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Multimeter"
+    },
+    {
+     "key": "B",
+     "en": "POST card"
+    },
+    {
+     "key": "C",
+     "en": "Cable tester"
+    },
+    {
+     "key": "D",
+     "en": "Oscilloscope"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An oscilloscope draws voltage against time, so you can see ripple, noise and the shape of a signal. A multimeter shows only a number.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "A technician must find which of 40 cables in a bundle goes to Room 12. Which tool helps most?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Crimping tool"
+    },
+    {
+     "key": "B",
+     "en": "Punch-down tool"
+    },
+    {
+     "key": "C",
+     "en": "Wire stripper"
+    },
+    {
+     "key": "D",
+     "en": "Tone generator and probe"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The tone generator is clipped to the cable in Room 12. The probe beeps loudly when held near the same cable at the other end.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "A loopback plug tests a network or serial port by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Measuring the mains voltage"
+    },
+    {
+     "key": "B",
+     "en": "Cutting the cable to length"
+    },
+    {
+     "key": "C",
+     "en": "Joining two computers together"
+    },
+    {
+     "key": "D",
+     "en": "Sending the port's own output straight back into its input"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The plug joins the transmit pins to the receive pins, so a diagnostic program can check that the port sends and receives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which tool is best for gripping and bending small wires in a tight space?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Long-nose (needle-nose) pliers"
+    },
+    {
+     "key": "B",
+     "en": "Side cutter"
+    },
+    {
+     "key": "C",
+     "en": "Hammer"
+    },
+    {
+     "key": "D",
+     "en": "Hacksaw"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Long-nose pliers have long thin jaws that reach into small spaces. A side cutter cuts wires; it does not grip them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Which tool cuts wires and component leads close to a circuit board?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Side cutter (diagonal cutter)"
+    },
+    {
+     "key": "B",
+     "en": "Long-nose pliers"
+    },
+    {
+     "key": "C",
+     "en": "Crimping tool"
+    },
+    {
+     "key": "D",
+     "en": "Tweezers"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The angled blades of a side cutter trim leads flush with the board after soldering.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "On a digital multimeter, the black probe is plugged into which socket?",
+   "options": [
+    {
+     "key": "A",
+     "en": "VΩ"
+    },
+    {
+     "key": "B",
+     "en": "COM"
+    },
+    {
+     "key": "C",
+     "en": "10A"
+    },
+    {
+     "key": "D",
+     "en": "mA"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The black lead always goes in COM (common). The red lead goes in VΩ for voltage and resistance, or in the A socket for current.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Desoldering wick (braid) removes solder by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Soaking up the melted solder into a fine copper braid"
+    },
+    {
+     "key": "B",
+     "en": "Blowing hot air on the joint"
+    },
+    {
+     "key": "C",
+     "en": "Freezing the solder"
+    },
+    {
+     "key": "D",
+     "en": "Dissolving the solder in water"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The braid is laid on the joint and heated with the iron. The melted solder is drawn into the braid, which is then cut off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "tools-lab-equipment",
+   "stem_en": "Flux is used while soldering to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cool the joint quickly"
+    },
+    {
+     "key": "B",
+     "en": "Clean the metal surfaces so the solder flows and sticks"
+    },
+    {
+     "key": "C",
+     "en": "Insulate the finished joint"
+    },
+    {
+     "key": "D",
+     "en": "Make the solder harder"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Flux removes the thin oxide layer on the metal. Without it the solder forms balls and gives weak, dull \"dry\" joints.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Intel's name for thin, light laptops with long battery life and quick wake-up is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ultrabook"
+    },
+    {
+     "key": "B",
+     "en": "Netbook"
+    },
+    {
+     "key": "C",
+     "en": "Chromebook"
+    },
+    {
+     "key": "D",
+     "en": "Workstation"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ultrabook is an Intel specification for thin laptops. Chromebooks run Google's ChromeOS, and netbooks were small low-cost laptops of around 2010.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "A 2-in-1 laptop is one that:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Has two batteries"
+    },
+    {
+     "key": "B",
+     "en": "Has two hard disks"
+    },
+    {
+     "key": "C",
+     "en": "Runs two operating systems at once"
+    },
+    {
+     "key": "D",
+     "en": "Can also be used as a tablet, by folding back or detaching its touch screen"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Convertibles fold their screen back 360°, and detachables lift off the keyboard to become a tablet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Older laptop LCD screens were lit by which backlight, which needed a separate inverter board?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LED"
+    },
+    {
+     "key": "B",
+     "en": "OLED"
+    },
+    {
+     "key": "C",
+     "en": "CCFL (cold cathode fluorescent lamp)"
+    },
+    {
+     "key": "D",
+     "en": "Plasma"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "CCFL tubes needed high-voltage AC from an inverter. Newer screens use LED backlights, which run on low DC and need no inverter.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "A laptop screen is very dark, but the picture is faintly visible when a torch is shone on it. What is the most likely fault?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The graphics chip is dead"
+    },
+    {
+     "key": "B",
+     "en": "The backlight (or its inverter) has failed"
+    },
+    {
+     "key": "C",
+     "en": "The hard disk has failed"
+    },
+    {
+     "key": "D",
+     "en": "The RAM is faulty"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The LCD is still making the picture, so graphics and RAM are working. Only the light behind it is missing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which standard do most phones use for wireless charging on a pad?",
+   "options": [
+    {
+     "key": "A",
+     "en": "NFC"
+    },
+    {
+     "key": "B",
+     "en": "Bluetooth"
+    },
+    {
+     "key": "C",
+     "en": "Qi"
+    },
+    {
+     "key": "D",
+     "en": "USB Power Delivery"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Qi (pronounced \"chee\") charges by magnetic induction between coils in the pad and the phone. NFC is for tap-to-pay, not charging.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "How many digits does a mobile phone's IMEI number have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10"
+    },
+    {
+     "key": "B",
+     "en": "15"
+    },
+    {
+     "key": "C",
+     "en": "12"
+    },
+    {
+     "key": "D",
+     "en": "16"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The IMEI identifies the handset, not the SIM. Dial *#06# to see it. A lost phone can be blocked by its IMEI.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which phone sensor measures rotation, as used in games and 360° videos?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Accelerometer"
+    },
+    {
+     "key": "B",
+     "en": "Proximity sensor"
+    },
+    {
+     "key": "C",
+     "en": "Gyroscope"
+    },
+    {
+     "key": "D",
+     "en": "Ambient light sensor"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The gyroscope senses how fast the phone turns. The accelerometer senses tilt and movement, and the light sensor adjusts brightness.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which phone sensor turns the screen off when you hold the phone to your ear during a call?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gyroscope"
+    },
+    {
+     "key": "B",
+     "en": "Fingerprint sensor"
+    },
+    {
+     "key": "C",
+     "en": "Proximity sensor"
+    },
+    {
+     "key": "D",
+     "en": "Barometer"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The proximity sensor, near the earpiece, detects that something is close. Turning the screen off stops your cheek from pressing buttons.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "The small rubber nub in the middle of some laptop keyboards, used to move the pointer, is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pointing stick (TrackPoint)"
+    },
+    {
+     "key": "B",
+     "en": "Touchpad"
+    },
+    {
+     "key": "C",
+     "en": "Trackball"
+    },
+    {
+     "key": "D",
+     "en": "Scroll wheel"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The pointing stick senses the pressure of a finger. It is found on many business laptops such as ThinkPads, between the G, H and B keys.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "laptops-mobile",
+   "stem_en": "Which feature lets one USB-C charger safely fast-charge both a phone and a laptop by agreeing on the voltage?",
+   "options": [
+    {
+     "key": "A",
+     "en": "USB On-The-Go"
+    },
+    {
+     "key": "B",
+     "en": "Thunderbolt display mode"
+    },
+    {
+     "key": "C",
+     "en": "Wake-on-LAN"
+    },
+    {
+     "key": "D",
+     "en": "USB Power Delivery (USB PD)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "With USB PD the charger and device agree on a voltage, such as 5, 9, 15 or 20 V. A laptop can draw up to 100 W, or more on newer chargers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the decimal number 100 in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1100100"
+    },
+    {
+     "key": "B",
+     "en": "1010100"
+    },
+    {
+     "key": "C",
+     "en": "1100010"
+    },
+    {
+     "key": "D",
+     "en": "1001100"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "100 = 64 + 32 + 4, so the bits for 64, 32 and 4 are 1: 1100100.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the binary number 101010 in decimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "21"
+    },
+    {
+     "key": "B",
+     "en": "84"
+    },
+    {
+     "key": "C",
+     "en": "42"
+    },
+    {
+     "key": "D",
+     "en": "40"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The 1 bits stand for 32, 8 and 2, so 101010 = 32 + 8 + 2 = 42.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the hexadecimal number 1A3 in decimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "163"
+    },
+    {
+     "key": "B",
+     "en": "403"
+    },
+    {
+     "key": "C",
+     "en": "419"
+    },
+    {
+     "key": "D",
+     "en": "273"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "1A3 = 1 × 256 + 10 × 16 + 3 = 256 + 160 + 3 = 419. A stands for 10.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the decimal number 200 in hexadecimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "C0"
+    },
+    {
+     "key": "B",
+     "en": "B8"
+    },
+    {
+     "key": "C",
+     "en": "C8"
+    },
+    {
+     "key": "D",
+     "en": "8C"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "200 ÷ 16 = 12 remainder 8. 12 is C, so 200 = C8.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the binary number 1101 0110 in hexadecimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6D"
+    },
+    {
+     "key": "B",
+     "en": "C6"
+    },
+    {
+     "key": "C",
+     "en": "D5"
+    },
+    {
+     "key": "D",
+     "en": "D6"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Split into groups of four: 1101 = D (13) and 0110 = 6, so it is D6.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the octal number 345 in decimal?",
+   "options": [
+    {
+     "key": "A",
+     "en": "345"
+    },
+    {
+     "key": "B",
+     "en": "229"
+    },
+    {
+     "key": "C",
+     "en": "237"
+    },
+    {
+     "key": "D",
+     "en": "197"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "345 in octal = 3 × 64 + 4 × 8 + 5 = 192 + 32 + 5 = 229.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is 1100 − 101 in binary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "111"
+    },
+    {
+     "key": "B",
+     "en": "101"
+    },
+    {
+     "key": "C",
+     "en": "1001"
+    },
+    {
+     "key": "D",
+     "en": "110"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In decimal this is 12 − 5 = 7, which is 111 in binary.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "What is the 1's complement of the binary number 10110?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10111"
+    },
+    {
+     "key": "B",
+     "en": "01001"
+    },
+    {
+     "key": "C",
+     "en": "01010"
+    },
+    {
+     "key": "D",
+     "en": "11001"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The 1's complement flips every bit: 1 becomes 0 and 0 becomes 1. Adding 1 to it gives the 2's complement.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "The output of an OR gate is 0 only when:",
+   "options": [
+    {
+     "key": "A",
+     "en": "All inputs are 1"
+    },
+    {
+     "key": "B",
+     "en": "The inputs are different"
+    },
+    {
+     "key": "C",
+     "en": "All inputs are 0"
+    },
+    {
+     "key": "D",
+     "en": "Any one input is 1"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An OR gate outputs 1 if any input is 1, so the only way to get 0 is for every input to be 0.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "The output of a NOR gate is 1 only when:",
+   "options": [
+    {
+     "key": "A",
+     "en": "All inputs are 1"
+    },
+    {
+     "key": "B",
+     "en": "All inputs are 0"
+    },
+    {
+     "key": "C",
+     "en": "Exactly one input is 1"
+    },
+    {
+     "key": "D",
+     "en": "The inputs are different"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "NOR is OR followed by NOT. OR gives 0 only when all inputs are 0, so NOR gives 1 only then.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "Which logic gate gives an output of 1 when both inputs are the same?",
+   "options": [
+    {
+     "key": "A",
+     "en": "XOR"
+    },
+    {
+     "key": "B",
+     "en": "XNOR"
+    },
+    {
+     "key": "C",
+     "en": "NAND"
+    },
+    {
+     "key": "D",
+     "en": "OR"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "XNOR is the opposite of XOR. It outputs 1 for 0,0 and 1,1, so it is used to test whether two bits are equal.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "data-representation-logic-gates",
+   "stem_en": "By De Morgan's theorem, NOT (A AND B) is equal to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "(NOT A) AND (NOT B)"
+    },
+    {
+     "key": "B",
+     "en": "(NOT A) OR (NOT B)"
+    },
+    {
+     "key": "C",
+     "en": "A OR B"
+    },
+    {
+     "key": "D",
+     "en": "NOT (A OR B)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "De Morgan's laws: (A·B)' = A' + B' and (A + B)' = A'·B'. This is why a NAND gate equals an OR gate with inverted inputs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "A CPU fan makes a grinding noise and sometimes stops. What should be done?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Remove the fan to stop the noise"
+    },
+    {
+     "key": "B",
+     "en": "Ignore it while the PC still starts"
+    },
+    {
+     "key": "C",
+     "en": "Put tape over the fan"
+    },
+    {
+     "key": "D",
+     "en": "Replace the fan"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A noisy fan has worn bearings and will soon stop. Without it the CPU overheats and throttles or shuts down.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Antivirus software should be updated regularly mainly to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Make the computer start faster"
+    },
+    {
+     "key": "B",
+     "en": "Free disk space"
+    },
+    {
+     "key": "C",
+     "en": "Change the desktop theme"
+    },
+    {
+     "key": "D",
+     "en": "Get the latest definitions so that new threats are detected"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "New malware appears every day. Without fresh definitions, the antivirus cannot recognise it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Why should the dust filters on a cabinet be cleaned regularly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Clean filters make the PC quieter only"
+    },
+    {
+     "key": "B",
+     "en": "Dust filters store data"
+    },
+    {
+     "key": "C",
+     "en": "It is needed for the warranty only"
+    },
+    {
+     "key": "D",
+     "en": "Blocked filters reduce airflow and make the parts run hotter"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Filters stop dust getting inside, but once clogged they choke the airflow. Rinse or brush them every few weeks in a dusty lab.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "In an incremental backup, which files are copied?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Every file on the disk"
+    },
+    {
+     "key": "B",
+     "en": "Only the files changed since the last backup of any kind"
+    },
+    {
+     "key": "C",
+     "en": "Only the files changed since the last full backup"
+    },
+    {
+     "key": "D",
+     "en": "Only system files"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Incremental backups are small and quick, but a restore needs the full backup plus every incremental after it. Copying all changes since the last full backup is a differential backup.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Which range of relative humidity is best for a computer lab?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5% to 15%"
+    },
+    {
+     "key": "B",
+     "en": "80% to 95%"
+    },
+    {
+     "key": "C",
+     "en": "About 40% to 60%"
+    },
+    {
+     "key": "D",
+     "en": "Humidity does not matter"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Very dry air builds up static electricity that can damage parts. Very damp air causes condensation and rust on contacts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Why should a monitor screen be wiped with a soft microfibre cloth rather than paper tissue?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Paper can scratch the screen's coating"
+    },
+    {
+     "key": "B",
+     "en": "Paper conducts electricity"
+    },
+    {
+     "key": "C",
+     "en": "Microfibre charges the screen"
+    },
+    {
+     "key": "D",
+     "en": "Paper removes the pixels"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Paper has wood fibres that scratch the anti-glare coating. Use a dry or slightly damp microfibre cloth, with the monitor off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "Before a major Windows update on lab computers, what is the wise first step?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Back up important data and create a restore point"
+    },
+    {
+     "key": "B",
+     "en": "Remove the antivirus permanently"
+    },
+    {
+     "key": "C",
+     "en": "Format the C: drive"
+    },
+    {
+     "key": "D",
+     "en": "Disconnect the keyboard"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "If the update fails or a driver breaks, the backup protects data and the restore point brings back the old settings.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "preventive-maintenance",
+   "stem_en": "The sealed lead-acid battery of an office UPS usually needs replacing about every:",
+   "options": [
+    {
+     "key": "A",
+     "en": "6 months"
+    },
+    {
+     "key": "B",
+     "en": "10 to 15 years"
+    },
+    {
+     "key": "C",
+     "en": "3 to 5 years"
+    },
+    {
+     "key": "D",
+     "en": "It never needs replacing"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "UPS batteries slowly lose capacity, faster in a hot room. A UPS that gives only a few seconds of backup needs a new battery.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "When building a PC, the I/O shield (back plate) is fitted:",
+   "options": [
+    {
+     "key": "A",
+     "en": "After the motherboard is screwed down"
+    },
+    {
+     "key": "B",
+     "en": "Into the cabinet before the motherboard is put in"
+    },
+    {
+     "key": "C",
+     "en": "On the front of the cabinet"
+    },
+    {
+     "key": "D",
+     "en": "Only if the PC has a graphics card"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The shield snaps into the opening at the back from inside the cabinet. Once the board is screwed down it cannot be fitted. Many new boards have it built in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "How much thermal paste is normally applied to a desktop CPU?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A whole tube spread over the motherboard"
+    },
+    {
+     "key": "B",
+     "en": "A thick layer around the socket"
+    },
+    {
+     "key": "C",
+     "en": "A small pea-sized dot in the centre"
+    },
+    {
+     "key": "D",
+     "en": "A drop on each RAM stick"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The pressure of the cooler spreads the small dot into a thin, even layer. Too much paste spills over and insulates instead of conducting heat.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "An M.2 SSD is held in place on the motherboard by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A small screw or latch at its far end"
+    },
+    {
+     "key": "B",
+     "en": "A SATA power cable"
+    },
+    {
+     "key": "C",
+     "en": "The 24-pin ATX cable"
+    },
+    {
+     "key": "D",
+     "en": "Thermal paste"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The M.2 card slides into its slot at an angle and is pressed down and fixed with a tiny screw or clip. It needs no cables.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "The headphone and microphone jacks on the front of the cabinet connect to the motherboard header labelled:",
+   "options": [
+    {
+     "key": "A",
+     "en": "HD_AUDIO (or AAFP)"
+    },
+    {
+     "key": "B",
+     "en": "CPU_FAN"
+    },
+    {
+     "key": "C",
+     "en": "USB3"
+    },
+    {
+     "key": "D",
+     "en": "PWR_SW"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "HD_AUDIO is a 9-pin header, usually near the rear audio chip at the bottom edge of the board.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "In a cabinet with the SMPS mounted at the bottom over a dust filter, the SMPS fan is usually placed:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Facing up, to draw in the hot air from the graphics card"
+    },
+    {
+     "key": "B",
+     "en": "Removed for silence"
+    },
+    {
+     "key": "C",
+     "en": "Facing down, to draw cool air in from under the cabinet"
+    },
+    {
+     "key": "D",
+     "en": "Facing the side panel"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Facing down lets the SMPS breathe cool outside air through its own filter. The cabinet needs feet so the vent is not blocked.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "How many pins does the SATA power connector have?",
+   "options": [
+    {
+     "key": "A",
+     "en": "7"
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "24"
+    },
+    {
+     "key": "D",
+     "en": "15"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "SATA power is a 15-pin connector carrying 3.3 V, 5 V and 12 V. The thinner SATA data connector has 7 pins.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "After an Intel CPU is placed in its LGA socket, it is held in place by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A screw through the CPU"
+    },
+    {
+     "key": "B",
+     "en": "Glue under the CPU"
+    },
+    {
+     "key": "C",
+     "en": "The RAM clips"
+    },
+    {
+     "key": "D",
+     "en": "The metal load plate and its lever"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Close the load plate and press the lever under its hook. The plastic socket cover pops off as you close it; keep it for warranty returns.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "A new PC with a separate graphics card shows no picture when the monitor is plugged into the motherboard's HDMI port. What is the fix?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plug the monitor into the graphics card's port instead"
+    },
+    {
+     "key": "B",
+     "en": "Replace the monitor"
+    },
+    {
+     "key": "C",
+     "en": "Remove the RAM"
+    },
+    {
+     "key": "D",
+     "en": "Reinstall Windows"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "When a graphics card is fitted, the board's own video ports are usually switched off. The monitor must go to the card.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "After the operating system is installed on a new PC, what is installed next so that the chipset, LAN and audio work properly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A second operating system"
+    },
+    {
+     "key": "B",
+     "en": "Device drivers"
+    },
+    {
+     "key": "C",
+     "en": "BIOS jumpers"
+    },
+    {
+     "key": "D",
+     "en": "Thermal paste"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Drivers let the operating system talk to each part. They come from the motherboard maker's website or Windows Update.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "pc-assembly",
+   "stem_en": "To remove a graphics card from its PCIe x16 slot, you must first remove the bracket screw and:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Release the latch at the end of the slot"
+    },
+    {
+     "key": "B",
+     "en": "Pull the 24-pin cable"
+    },
+    {
+     "key": "C",
+     "en": "Take out the CPU"
+    },
+    {
+     "key": "D",
+     "en": "Unscrew the motherboard"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The x16 slot has a clip that locks the card. Pulling without releasing it can break the slot or the card.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "In a network rack, one rack unit (1U) is a height of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "1.75 inches (44.45 mm)"
+    },
+    {
+     "key": "B",
+     "en": "1 inch (25.4 mm)"
+    },
+    {
+     "key": "C",
+     "en": "19 inches (482.6 mm)"
+    },
+    {
+     "key": "D",
+     "en": "10 cm"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Switches and servers are measured in rack units: a 1U switch is 1.75 inches high. 19 inches is the standard rack width.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A small, hot-pluggable module that adds a fibre or copper port to a switch is a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "RJ-11 jack"
+    },
+    {
+     "key": "B",
+     "en": "PoE injector"
+    },
+    {
+     "key": "C",
+     "en": "SFP transceiver"
+    },
+    {
+     "key": "D",
+     "en": "BNC terminator"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SFP (small form-factor pluggable) modules slide into a switch's SFP slot, letting the same switch use different fibre types.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A Wi-Fi access point needs power, but the switch it connects to has no PoE. Which small device solves this?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A media converter"
+    },
+    {
+     "key": "B",
+     "en": "A loopback plug"
+    },
+    {
+     "key": "C",
+     "en": "A PoE injector"
+    },
+    {
+     "key": "D",
+     "en": "A KVM switch"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A PoE injector sits between the switch and the device. It adds power to the Ethernet cable from its own adapter, so one cable carries both data and power.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Cat6 cable can carry 10 Gbps Ethernet up to about:",
+   "options": [
+    {
+     "key": "A",
+     "en": "55 metres"
+    },
+    {
+     "key": "B",
+     "en": "100 metres"
+    },
+    {
+     "key": "C",
+     "en": "10 metres"
+    },
+    {
+     "key": "D",
+     "en": "500 metres"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Cat6 carries 1 Gbps up to 100 m, but 10 Gbps only up to about 55 m. Cat6A carries 10 Gbps for the full 100 m.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which feature lets a PC be switched on over the network by a special \"magic packet\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "PoE"
+    },
+    {
+     "key": "B",
+     "en": "Wake-on-LAN"
+    },
+    {
+     "key": "C",
+     "en": "Auto-MDIX"
+    },
+    {
+     "key": "D",
+     "en": "DHCP"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The network card stays powered by the 5 V standby line and wakes the PC when it receives the magic packet. It is set in the BIOS.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A network card labelled \"10/100/1000\" can work at:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only 1000 Mbps"
+    },
+    {
+     "key": "B",
+     "en": "10, 100 or 1000 Gbps"
+    },
+    {
+     "key": "C",
+     "en": "10, 100 or 1000 metres"
+    },
+    {
+     "key": "D",
+     "en": "10 Mbps, 100 Mbps or 1 Gbps"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The card and the switch agree on the fastest speed both support (auto-negotiation). 1000 Mbps is Gigabit Ethernet.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "A desktop PC without Wi-Fi can be given wireless networking by adding:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A second SMPS"
+    },
+    {
+     "key": "B",
+     "en": "A sound card"
+    },
+    {
+     "key": "C",
+     "en": "A USB Wi-Fi adapter or a PCIe Wi-Fi card"
+    },
+    {
+     "key": "D",
+     "en": "A SATA cable"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A small USB dongle is the quickest. A PCIe card with external antennas usually gives better range.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "network-hardware",
+   "stem_en": "Which network device works at Layer 2, joining two LAN segments and passing frames between them by MAC address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hub"
+    },
+    {
+     "key": "B",
+     "en": "Repeater"
+    },
+    {
+     "key": "C",
+     "en": "Modem"
+    },
+    {
+     "key": "D",
+     "en": "Bridge"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A bridge reads MAC addresses and forwards only the frames that must cross. A switch is a bridge with many ports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The BIOS or UEFI firmware on a motherboard is stored in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A flash memory (EEPROM) chip"
+    },
+    {
+     "key": "B",
+     "en": "The CMOS battery"
+    },
+    {
+     "key": "C",
+     "en": "The hard disk"
+    },
+    {
+     "key": "D",
+     "en": "The RAM"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The firmware sits on a flash chip, so it survives power off and can be updated (\"flashed\"). The CMOS battery only keeps the settings and clock.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "On many motherboards, small debug LEDs labelled CPU, DRAM, VGA and BOOT show:",
+   "options": [
+    {
+     "key": "A",
+     "en": "How hot the CPU is"
+    },
+    {
+     "key": "B",
+     "en": "The network speed"
+    },
+    {
+     "key": "C",
+     "en": "Which stage of start-up has failed"
+    },
+    {
+     "key": "D",
+     "en": "How full the disk is"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The LED that stays lit points to the part that failed POST, for example DRAM for a badly seated RAM stick.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The BIOS Flashback (or Q-Flash Plus) button on some motherboards lets you:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Overclock the CPU instantly"
+    },
+    {
+     "key": "B",
+     "en": "Reset the Windows password"
+    },
+    {
+     "key": "C",
+     "en": "Turn on RGB lights"
+    },
+    {
+     "key": "D",
+     "en": "Update the BIOS from a USB drive even without a CPU or RAM fitted"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It is useful when an older board needs a BIOS update before it can run a newer CPU.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "The HDMI port on a motherboard's back panel gives a picture only if:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The CPU has built-in graphics"
+    },
+    {
+     "key": "B",
+     "en": "The board has four RAM slots"
+    },
+    {
+     "key": "C",
+     "en": "A sound card is fitted"
+    },
+    {
+     "key": "D",
+     "en": "The CMOS battery is new"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The board's video ports are wired to the CPU's integrated graphics. A CPU without them, such as an Intel model ending in F, needs a graphics card.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "In a PGA processor package:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The pins are in the socket"
+    },
+    {
+     "key": "B",
+     "en": "There are no pins or pads"
+    },
+    {
+     "key": "C",
+     "en": "The pins are on the processor and fit into holes in the socket"
+    },
+    {
+     "key": "D",
+     "en": "The processor is soldered to the board"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "PGA is pin grid array, used by many AMD desktop CPUs up to AM4. In LGA the pins are in the socket and the CPU has flat pads.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "Which company introduced the ATX motherboard standard in 1995?",
+   "options": [
+    {
+     "key": "A",
+     "en": "IBM"
+    },
+    {
+     "key": "B",
+     "en": "AMD"
+    },
+    {
+     "key": "C",
+     "en": "Apple"
+    },
+    {
+     "key": "D",
+     "en": "Intel"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ATX replaced the older AT design. It added the soft power switch, the rear I/O panel and better airflow.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "A graphics card is normally fitted in the PCIe x16 slot nearest the CPU because:",
+   "options": [
+    {
+     "key": "A",
+     "en": "It is the only slot that gets power"
+    },
+    {
+     "key": "B",
+     "en": "It is closest to the hard disk"
+    },
+    {
+     "key": "C",
+     "en": "That slot has all 16 lanes wired directly to the CPU"
+    },
+    {
+     "key": "D",
+     "en": "Other slots work only with sound cards"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Lower full-length slots are often wired as x4 and run through the chipset, which slows a graphics card.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "motherboard",
+   "stem_en": "When a motherboard has \"onboard\" LAN and sound, it means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "They are built into the board, so no separate card is needed"
+    },
+    {
+     "key": "B",
+     "en": "They must be bought separately"
+    },
+    {
+     "key": "C",
+     "en": "They work only in the BIOS"
+    },
+    {
+     "key": "D",
+     "en": "They are on the CPU cooler"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Most modern boards have built-in network, audio and USB. Expansion cards are added only for extra features.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which key makes every letter come out as a capital until it is pressed again?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Shift"
+    },
+    {
+     "key": "B",
+     "en": "Caps Lock"
+    },
+    {
+     "key": "C",
+     "en": "Num Lock"
+    },
+    {
+     "key": "D",
+     "en": "Scroll Lock"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Caps Lock is a toggle key with a light. Shift gives capitals only while it is held down.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "In most programs, which key opens Help?",
+   "options": [
+    {
+     "key": "A",
+     "en": "F5"
+    },
+    {
+     "key": "B",
+     "en": "F12"
+    },
+    {
+     "key": "C",
+     "en": "Esc"
+    },
+    {
+     "key": "D",
+     "en": "F1"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "F1 is the standard Help key in Windows programs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "How many function keys (F-keys) are there on a standard keyboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10"
+    },
+    {
+     "key": "B",
+     "en": "12"
+    },
+    {
+     "key": "C",
+     "en": "15"
+    },
+    {
+     "key": "D",
+     "en": "24"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A standard keyboard has F1 to F12 along the top row.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Which technology reads a tag by radio waves without needing to see it, as with FASTag at toll plazas?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RFID"
+    },
+    {
+     "key": "B",
+     "en": "OCR"
+    },
+    {
+     "key": "C",
+     "en": "OMR"
+    },
+    {
+     "key": "D",
+     "en": "MICR"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "RFID (radio frequency identification) readers detect tags from a distance, even through glass. FASTag uses an RFID sticker on the windscreen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "How is a QR code different from an ordinary barcode?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It can be read only by laser printers"
+    },
+    {
+     "key": "B",
+     "en": "It stores data only as numbers in one line of bars"
+    },
+    {
+     "key": "C",
+     "en": "It stores data in a two-dimensional pattern of squares, so it holds much more"
+    },
+    {
+     "key": "D",
+     "en": "It is printed in magnetic ink"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A barcode stores data in one direction (1D). A QR (Quick Response) code stores it in both directions, so it can hold a whole URL or UPI ID.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Speech recognition software takes input from a microphone and:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Plays music through speakers"
+    },
+    {
+     "key": "B",
+     "en": "Scans printed pages"
+    },
+    {
+     "key": "C",
+     "en": "Turns the spoken words into text or commands"
+    },
+    {
+     "key": "D",
+     "en": "Reads barcodes"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Voice typing in Google Docs and voice assistants use speech recognition. The reverse, text to speech, is an output.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Products registered in India have barcodes that usually start with which country prefix?",
+   "options": [
+    {
+     "key": "A",
+     "en": "890"
+    },
+    {
+     "key": "B",
+     "en": "91"
+    },
+    {
+     "key": "C",
+     "en": "978"
+    },
+    {
+     "key": "D",
+     "en": "000"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "GS1 India gives out barcodes starting with 890. Books use 978 or 979 (ISBN), and 91 is India's phone code.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "input-devices",
+   "stem_en": "Besides fingerprints and a photo, which biometric does Aadhaar enrolment capture?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Voice samples"
+    },
+    {
+     "key": "B",
+     "en": "Handwriting"
+    },
+    {
+     "key": "C",
+     "en": "Iris scans of both eyes"
+    },
+    {
+     "key": "D",
+     "en": "Blood group"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Aadhaar records ten fingerprints, both irises and a face photo, so a person can be identified by any of them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "On an ATX power supply, the red wire carries:",
+   "options": [
+    {
+     "key": "A",
+     "en": "+12 V"
+    },
+    {
+     "key": "B",
+     "en": "+3.3 V"
+    },
+    {
+     "key": "C",
+     "en": "−12 V"
+    },
+    {
+     "key": "D",
+     "en": "+5 V"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ATX colours: red +5 V, yellow +12 V, orange +3.3 V, black ground, purple +5 V standby and green PS_ON.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "On an ATX power supply, the black wires are:",
+   "options": [
+    {
+     "key": "A",
+     "en": "+12 V"
+    },
+    {
+     "key": "B",
+     "en": "+5 V"
+    },
+    {
+     "key": "C",
+     "en": "Power Good"
+    },
+    {
+     "key": "D",
+     "en": "Ground (0 V)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Every black wire is ground, the return path for all the voltages. A meter's black probe goes on a black wire when testing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "On a 24-pin ATX connector, which voltage does the blue wire carry?",
+   "options": [
+    {
+     "key": "A",
+     "en": "−12 V"
+    },
+    {
+     "key": "B",
+     "en": "+12 V"
+    },
+    {
+     "key": "C",
+     "en": "+3.3 V"
+    },
+    {
+     "key": "D",
+     "en": "+5 V standby"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Blue is −12 V, a small supply kept for older serial ports and cards. Today's PCs barely use it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "An SMPS that is 80% efficient and supplies 400 W to the PC draws about how much power from the wall?",
+   "options": [
+    {
+     "key": "A",
+     "en": "500 W"
+    },
+    {
+     "key": "B",
+     "en": "400 W"
+    },
+    {
+     "key": "C",
+     "en": "320 W"
+    },
+    {
+     "key": "D",
+     "en": "480 W"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Input = output ÷ efficiency = 400 ÷ 0.8 = 500 W. The extra 100 W is lost as heat.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "What does active PFC (power factor correction) in an SMPS do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Raises the output to 24 V"
+    },
+    {
+     "key": "B",
+     "en": "Charges the CMOS battery"
+    },
+    {
+     "key": "C",
+     "en": "Cools the CPU"
+    },
+    {
+     "key": "D",
+     "en": "Makes the SMPS draw current smoothly from the mains, improving its power factor"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Without PFC an SMPS draws current in short peaks, which wastes capacity in the wiring and UPS. Active PFC gives a power factor close to 1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "In a surge protector, which part absorbs sudden voltage spikes?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fuse"
+    },
+    {
+     "key": "B",
+     "en": "MOV (metal oxide varistor)"
+    },
+    {
+     "key": "C",
+     "en": "Transformer"
+    },
+    {
+     "key": "D",
+     "en": "Battery"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A MOV passes almost no current at normal voltage but conducts heavily during a spike, diverting it away from the equipment. Big surges wear it out.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "An SMPS labelled 450 W means it can:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Always draw 450 W from the wall"
+    },
+    {
+     "key": "B",
+     "en": "Deliver up to 450 W of DC power to the PC"
+    },
+    {
+     "key": "C",
+     "en": "Run for 450 minutes"
+    },
+    {
+     "key": "D",
+     "en": "Work at 450 V"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The PC draws only what its parts need, and the rating is the maximum. A good SMPS should run at about 50% to 80% of it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "power-smps-ups",
+   "stem_en": "The batteries in most small office UPS units are rated at:",
+   "options": [
+    {
+     "key": "A",
+     "en": "12 V each"
+    },
+    {
+     "key": "B",
+     "en": "1.5 V each"
+    },
+    {
+     "key": "C",
+     "en": "230 V each"
+    },
+    {
+     "key": "D",
+     "en": "3.7 V each"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Small UPS units use one or two 12 V sealed lead-acid batteries, such as 12 V 7 Ah. 3.7 V is a single lithium-ion cell.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "A clock speed of 1 GHz means the processor clock ticks:",
+   "options": [
+    {
+     "key": "A",
+     "en": "1 million times per second"
+    },
+    {
+     "key": "B",
+     "en": "1,000 times per second"
+    },
+    {
+     "key": "C",
+     "en": "1,000 million (10⁹) times per second"
+    },
+    {
+     "key": "D",
+     "en": "Once per second"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Giga means 10⁹. A 3.5 GHz CPU gets 3.5 billion clock ticks every second.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "The clock pulses that time the work of a computer are produced by a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cooling fan"
+    },
+    {
+     "key": "B",
+     "en": "Quartz crystal oscillator"
+    },
+    {
+     "key": "C",
+     "en": "Hard disk motor"
+    },
+    {
+     "key": "D",
+     "en": "CMOS battery"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A quartz crystal vibrates at a very steady frequency. The motherboard multiplies this base clock up to the CPU speed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which was the first commercial single-chip microprocessor, launched by Intel in 1971?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Intel 8086"
+    },
+    {
+     "key": "B",
+     "en": "Intel Pentium"
+    },
+    {
+     "key": "C",
+     "en": "Intel 4004"
+    },
+    {
+     "key": "D",
+     "en": "Intel 80386"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The 4004 was a 4-bit processor. The 8086 of 1978 started the x86 family used in PCs today.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "An \"octa-core\" processor has:",
+   "options": [
+    {
+     "key": "A",
+     "en": "4 cores"
+    },
+    {
+     "key": "B",
+     "en": "6 cores"
+    },
+    {
+     "key": "C",
+     "en": "16 cores"
+    },
+    {
+     "key": "D",
+     "en": "8 cores"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Octa means eight. Dual-core is 2, quad-core is 4 and hexa-core is 6.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Newer Intel desktop CPUs have P-cores and E-cores. What are E-cores for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Error correction of RAM"
+    },
+    {
+     "key": "B",
+     "en": "External graphics only"
+    },
+    {
+     "key": "C",
+     "en": "Handling light background tasks while saving power"
+    },
+    {
+     "key": "D",
+     "en": "Encrypting the hard disk"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "P-cores (performance) run heavy work fast. E-cores (efficiency) run light tasks using less power. Phone chips use the same idea.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Which CPU register holds bits such as zero, carry and overflow after an ALU operation?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Flag (status) register"
+    },
+    {
+     "key": "B",
+     "en": "Program counter"
+    },
+    {
+     "key": "C",
+     "en": "Memory address register"
+    },
+    {
+     "key": "D",
+     "en": "Instruction register"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The flags record facts about the last result. Jump instructions check them, for example \"jump if zero\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "Core i3, i5, i7 and i9 processors are made by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "AMD"
+    },
+    {
+     "key": "B",
+     "en": "Intel"
+    },
+    {
+     "key": "C",
+     "en": "Qualcomm"
+    },
+    {
+     "key": "D",
+     "en": "Samsung"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "They are Intel's Core range. AMD's matching range is Ryzen 3, 5, 7 and 9.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "cpu",
+   "stem_en": "When a processor is said to be made on a \"7 nm\" process, the figure refers to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The thickness of the CPU cooler"
+    },
+    {
+     "key": "B",
+     "en": "The manufacturing process used to make its tiny transistors"
+    },
+    {
+     "key": "C",
+     "en": "The length of the CPU pins"
+    },
+    {
+     "key": "D",
+     "en": "The size of the CPU cache"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A smaller process fits more transistors in the same area and uses less power. Today the number is a process name, not an exact measurement.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Which number is dialled for an ambulance in most Indian states?",
+   "options": [
+    {
+     "key": "A",
+     "en": "100"
+    },
+    {
+     "key": "B",
+     "en": "101"
+    },
+    {
+     "key": "C",
+     "en": "1098"
+    },
+    {
+     "key": "D",
+     "en": "108"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "108 is the emergency ambulance service in most states. 112 is the single emergency number, 101 is fire and 1098 is Childline.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "In CPR for an adult, what is the ratio of chest compressions to rescue breaths?",
+   "options": [
+    {
+     "key": "A",
+     "en": "15 to 1"
+    },
+    {
+     "key": "B",
+     "en": "5 to 1"
+    },
+    {
+     "key": "C",
+     "en": "10 to 10"
+    },
+    {
+     "key": "D",
+     "en": "30 compressions to 2 breaths"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Push hard and fast in the centre of the chest, 100 to 120 times a minute and about 5 cm deep. Keep going until help arrives.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "For a deep cut that is bleeding heavily, the first aid is to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Wash it with hot water for an hour"
+    },
+    {
+     "key": "B",
+     "en": "Leave it open to dry"
+    },
+    {
+     "key": "C",
+     "en": "Press firmly on the wound with a clean cloth"
+    },
+    {
+     "key": "D",
+     "en": "Apply thermal paste"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Firm, direct pressure stops most bleeding. Raise the injured part if possible, and get medical help.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "If battery acid splashes into someone's eye, you should:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rub the eye hard"
+    },
+    {
+     "key": "B",
+     "en": "Cover it and wait"
+    },
+    {
+     "key": "C",
+     "en": "Put oil in the eye"
+    },
+    {
+     "key": "D",
+     "en": "Rinse the eye with clean running water for at least 15 minutes"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Water dilutes and washes the chemical out. Keep the eye open while rinsing, then see a doctor.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "A person who has fainted but is breathing should be laid on their back with:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Their head raised on a high pillow"
+    },
+    {
+     "key": "B",
+     "en": "Their legs raised a little"
+    },
+    {
+     "key": "C",
+     "en": "Water poured into their mouth"
+    },
+    {
+     "key": "D",
+     "en": "Their arms tied"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Raising the legs helps blood flow back to the brain. Loosen tight clothing and give nothing by mouth until they are fully awake.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "For comfortable computer work, the top of the monitor screen should be:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Well above the head"
+    },
+    {
+     "key": "B",
+     "en": "At or slightly below eye level"
+    },
+    {
+     "key": "C",
+     "en": "At knee level"
+    },
+    {
+     "key": "D",
+     "en": "Behind the user"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "You then look slightly down at the screen, which eases neck strain. Keep it about an arm's length away.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "The 20-20-20 rule for eye strain says that every 20 minutes you should:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Close your eyes for 20 minutes"
+    },
+    {
+     "key": "B",
+     "en": "Turn the brightness up by 20%"
+    },
+    {
+     "key": "C",
+     "en": "Move 20 cm closer to the screen"
+    },
+    {
+     "key": "D",
+     "en": "Look at something 20 feet away for 20 seconds"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Looking far away relaxes the focusing muscles of the eye. Blink often too, as people blink less when staring at screens.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Which device in the wiring cuts the power quickly when current leaks to earth, protecting people from electric shock?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RCCB (or ELCB)"
+    },
+    {
+     "key": "B",
+     "en": "MCB only"
+    },
+    {
+     "key": "C",
+     "en": "Voltage stabiliser"
+    },
+    {
+     "key": "D",
+     "en": "Surge protector"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An RCCB compares the current in the phase and neutral wires. If some leaks to earth, for example through a person, it trips in a fraction of a second. An MCB protects against overload and short circuits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "Why should one extension board not be loaded with many heavy appliances such as heaters and kettles?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It makes the appliances work faster"
+    },
+    {
+     "key": "B",
+     "en": "It can overheat and start a fire"
+    },
+    {
+     "key": "C",
+     "en": "It saves electricity"
+    },
+    {
+     "key": "D",
+     "en": "It improves the earth connection"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Each board and its cable has a current rating. Too many high-wattage loads overheat the wires and sockets and can melt them and start a fire.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "computer-hardware",
+   "topic": "safety-first-aid-ewaste",
+   "stem_en": "A laptop battery has swollen and lifted the keyboard. What should be done?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Press it flat and keep using it"
+    },
+    {
+     "key": "B",
+     "en": "Make a hole to let the gas out"
+    },
+    {
+     "key": "C",
+     "en": "Throw it in the dustbin"
+    },
+    {
+     "key": "D",
+     "en": "Stop using it and send the battery for proper e-waste recycling"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A swollen lithium-ion battery can catch fire if punctured or pressed. Keep it away from heat and give it to an authorised e-waste collector.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  }
+ ]
+}

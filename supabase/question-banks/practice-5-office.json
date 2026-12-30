@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "OS and Office Tools - Practice Set 5 (100 Questions)",
+ "questions": [
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which PowerShell cmdlet starts a stopped Windows service?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run-Service"
+    },
+    {
+     "key": "B",
+     "en": "Start-Service"
+    },
+    {
+     "key": "C",
+     "en": "Begin-Service"
+    },
+    {
+     "key": "D",
+     "en": "Get-Service"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Start-Service -Name Spooler starts the print spooler. Stop-Service and Restart-Service do the opposite jobs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet lists the Windows services and whether each is running?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Get-Process"
+    },
+    {
+     "key": "B",
+     "en": "Get-Service"
+    },
+    {
+     "key": "C",
+     "en": "Show-Service"
+    },
+    {
+     "key": "D",
+     "en": "List-Service"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Get-Service shows each service's status, name and display name. Get-Process lists running programs instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet ends a running program, for example all Notepad windows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Remove-Process notepad"
+    },
+    {
+     "key": "B",
+     "en": "Kill-Item notepad"
+    },
+    {
+     "key": "C",
+     "en": "Exit-Process notepad"
+    },
+    {
+     "key": "D",
+     "en": "Stop-Process -Name notepad"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Stop-Process ends processes by name or by -Id. It works like End task in Task Manager.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet copies a file to another folder?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Move-Item"
+    },
+    {
+     "key": "B",
+     "en": "Duplicate-File"
+    },
+    {
+     "key": "C",
+     "en": "Copy-Item"
+    },
+    {
+     "key": "D",
+     "en": "Get-Item"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Copy-Item report.docx D:\\Backup copies the file. Add -Recurse to copy a whole folder.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet deletes a file or folder?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Delete-File"
+    },
+    {
+     "key": "B",
+     "en": "Clear-Host"
+    },
+    {
+     "key": "C",
+     "en": "Erase-Folder"
+    },
+    {
+     "key": "D",
+     "en": "Remove-Item"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Remove-Item old.txt deletes the file. Add -Recurse to delete a folder and everything inside it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet changes the current folder, like cd?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Get-Location"
+    },
+    {
+     "key": "B",
+     "en": "Move-Item"
+    },
+    {
+     "key": "C",
+     "en": "Set-Location"
+    },
+    {
+     "key": "D",
+     "en": "Change-Folder"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "cd is an alias of Set-Location. Get-Location shows where you are now.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet shows the text inside a file, like the type command?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Get-Content"
+    },
+    {
+     "key": "B",
+     "en": "Out-File"
+    },
+    {
+     "key": "C",
+     "en": "Get-ChildItem"
+    },
+    {
+     "key": "D",
+     "en": "Read-Host"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Get-Content log.txt prints the file line by line. -Tail 10 shows only the last ten lines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "In PowerShell, every variable name begins with which symbol?",
+   "options": [
+    {
+     "key": "A",
+     "en": "%"
+    },
+    {
+     "key": "B",
+     "en": "@"
+    },
+    {
+     "key": "C",
+     "en": "$"
+    },
+    {
+     "key": "D",
+     "en": "#"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "$name = \"Ravi\" creates a variable. Variables can hold text, numbers or whole objects.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which symbol starts a single-line comment in a PowerShell script?",
+   "options": [
+    {
+     "key": "A",
+     "en": "//"
+    },
+    {
+     "key": "B",
+     "en": "REM"
+    },
+    {
+     "key": "C",
+     "en": "#"
+    },
+    {
+     "key": "D",
+     "en": "--"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Everything after # on the line is ignored. A block comment is written between <# and #>.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which PowerShell operator means \"greater than\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": ">"
+    },
+    {
+     "key": "B",
+     "en": "-gt"
+    },
+    {
+     "key": "C",
+     "en": "-greater"
+    },
+    {
+     "key": "D",
+     "en": "=>"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "PowerShell uses -eq, -ne, -gt, -lt, -ge and -le, because > is used to send output to a file.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "In PowerShell, typing dir or ls actually runs which cmdlet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Get-Location"
+    },
+    {
+     "key": "B",
+     "en": "Get-Content"
+    },
+    {
+     "key": "C",
+     "en": "Get-Command"
+    },
+    {
+     "key": "D",
+     "en": "Get-ChildItem"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "dir and ls are aliases kept for people used to DOS and Linux. Get-Alias lists every alias.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet checks whether another computer can be reached, like ping?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Get-NetIP"
+    },
+    {
+     "key": "B",
+     "en": "Invoke-Ping"
+    },
+    {
+     "key": "C",
+     "en": "Test-Path"
+    },
+    {
+     "key": "D",
+     "en": "Test-Connection"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Test-Connection sends ping requests and returns the replies as objects. Test-Path checks whether a file or folder exists.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet shows a message on the screen from a script?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Read-Host"
+    },
+    {
+     "key": "B",
+     "en": "Out-File"
+    },
+    {
+     "key": "C",
+     "en": "Write-Host"
+    },
+    {
+     "key": "D",
+     "en": "Write-Error only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Write-Host \"Backup done\" prints a message, and can use -ForegroundColor. Read-Host asks the user to type something.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "Which cmdlet reads a CSV file into objects, one per row?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Export-Csv"
+    },
+    {
+     "key": "B",
+     "en": "Get-Csv"
+    },
+    {
+     "key": "C",
+     "en": "Import-Csv"
+    },
+    {
+     "key": "D",
+     "en": "Open-Csv"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Import-Csv students.csv gives objects whose properties are the column names, ready for Where-Object and Sort-Object.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "powershell",
+   "stem_en": "PowerShell cmdlet names follow which pattern?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Noun-Verb, such as Process-Get"
+    },
+    {
+     "key": "B",
+     "en": "A single word, such as process"
+    },
+    {
+     "key": "C",
+     "en": "Two nouns, such as File-Folder"
+    },
+    {
+     "key": "D",
+     "en": "Verb-Noun, such as Get-Process"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The verb says the action (Get, Set, New, Remove) and the noun says what it acts on. This makes cmdlets easy to guess.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In the Power Query Editor, which button sends the cleaned data back to an Excel sheet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Save As"
+    },
+    {
+     "key": "B",
+     "en": "Refresh Preview"
+    },
+    {
+     "key": "C",
+     "en": "Advanced Editor"
+    },
+    {
+     "key": "D",
+     "en": "Close & Load"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Close & Load puts the result in a table on a new sheet. Close & Load To lets you choose a PivotTable or the data model.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "A column holds \"Bhopal-462001\". Which Power Query command breaks it into a city column and a PIN column?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Split Column by Delimiter"
+    },
+    {
+     "key": "B",
+     "en": "Merge Columns"
+    },
+    {
+     "key": "C",
+     "en": "Remove Duplicates"
+    },
+    {
+     "key": "D",
+     "en": "Group By"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Split Column by Delimiter splits at the \"-\" sign into two columns. Merge Columns does the opposite.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "Why does Power Query add a \"Changed Type\" step after loading a file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "To change the file type to PDF"
+    },
+    {
+     "key": "B",
+     "en": "To set each column's data type, such as whole number, text or date"
+    },
+    {
+     "key": "C",
+     "en": "To change the font of the table"
+    },
+    {
+     "key": "D",
+     "en": "To change the table into a chart"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Correct types make sums, sorting and dates work properly. Check this step, as a wrong guess can turn PIN codes into numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "A table has one column per month (Jan, Feb, Mar) with sales below. Which command turns it into two columns, Month and Sales?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pivot Column"
+    },
+    {
+     "key": "B",
+     "en": "Unpivot Columns"
+    },
+    {
+     "key": "C",
+     "en": "Transpose"
+    },
+    {
+     "key": "D",
+     "en": "Fill Down"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Unpivot turns column headers into row values, giving long data that PivotTables and charts handle well. Pivot Column does the reverse.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "A trade name is written only in the first row of each group and the rows below are blank. Which command copies it down into the blanks?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fill Down"
+    },
+    {
+     "key": "B",
+     "en": "Fill Up"
+    },
+    {
+     "key": "C",
+     "en": "Replace Values"
+    },
+    {
+     "key": "D",
+     "en": "Remove Blank Rows"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Fill Down copies each value into the empty cells below it, until the next value. This is common with reports exported from other software.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "The column headings of an imported file came in as the first data row. Which command fixes this?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Use First Row as Headers"
+    },
+    {
+     "key": "B",
+     "en": "Remove Top Rows"
+    },
+    {
+     "key": "C",
+     "en": "Rename Query"
+    },
+    {
+     "key": "D",
+     "en": "Add Index Column"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It promotes the first row to the column names. Use Headers as First Row does the reverse.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "Which Power Query text command removes the extra spaces at the start and end of each value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Trim"
+    },
+    {
+     "key": "B",
+     "en": "Clean"
+    },
+    {
+     "key": "C",
+     "en": "Capitalize Each Word"
+    },
+    {
+     "key": "D",
+     "en": "Extract"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Trim removes leading and trailing spaces, so \"Indore \" and \"Indore\" become the same. Clean removes non-printing characters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "Which Power Query command gives the total admissions for each trade, like a summary report?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Split Column"
+    },
+    {
+     "key": "B",
+     "en": "Group By"
+    },
+    {
+     "key": "C",
+     "en": "Append Queries"
+    },
+    {
+     "key": "D",
+     "en": "Change Type"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Group By groups the rows by the trade column and adds a new column with Sum, Count, Average or another aggregate.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "The city is spelt \"Bhopaal\" in many rows. Which Power Query command corrects every one?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Remove Rows"
+    },
+    {
+     "key": "B",
+     "en": "Fill Down"
+    },
+    {
+     "key": "C",
+     "en": "Pivot Column"
+    },
+    {
+     "key": "D",
+     "en": "Replace Values"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Replace Values swaps one value for another throughout the selected column and is saved as a step, so it runs again on the next refresh.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "Which Power BI visual adds an on-page filter, such as buttons or a list to pick a year?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slicer"
+    },
+    {
+     "key": "B",
+     "en": "Card"
+    },
+    {
+     "key": "C",
+     "en": "Gauge"
+    },
+    {
+     "key": "D",
+     "en": "Matrix"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A slicer filters the other visuals on the page when the user picks a value. A card shows a single number.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "Which Power BI visual shows a single big number, such as total students?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slicer"
+    },
+    {
+     "key": "B",
+     "en": "Card"
+    },
+    {
+     "key": "C",
+     "en": "Scatter chart"
+    },
+    {
+     "key": "D",
+     "en": "Map"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Cards and multi-row cards show key figures (KPIs) at a glance, usually across the top of a report page.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "power-query",
+   "stem_en": "In the Power BI Service, what is a dashboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A Power Query step"
+    },
+    {
+     "key": "B",
+     "en": "A single page of tiles pinned from one or more reports"
+    },
+    {
+     "key": "C",
+     "en": "A type of DAX formula"
+    },
+    {
+     "key": "D",
+     "en": "An Excel add-in"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A report can have many pages and is fully interactive. A dashboard is one canvas of tiles that gives an overview and links back to the reports.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "A column holds full names such as \"Asha Verma\". Which Excel tool splits them into first and last name columns at the space?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Freeze Panes"
+    },
+    {
+     "key": "B",
+     "en": "Goal Seek"
+    },
+    {
+     "key": "C",
+     "en": "Text to Columns"
+    },
+    {
+     "key": "D",
+     "en": "Data Validation"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Data > Text to Columns splits text at a delimiter, such as a space or comma, or at fixed widths.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel feature, run with Ctrl + E, fills a column by copying the pattern you typed in the first cell or two?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AutoSum"
+    },
+    {
+     "key": "B",
+     "en": "Format Painter"
+    },
+    {
+     "key": "C",
+     "en": "AutoCorrect"
+    },
+    {
+     "key": "D",
+     "en": "Flash Fill"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Type the first name from A2 into B2, press Ctrl + E, and Excel fills the rest following the same pattern.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel tool inserts a total row after each group, such as after each trade, in a sorted list?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Consolidate"
+    },
+    {
+     "key": "B",
+     "en": "Subtotal"
+    },
+    {
+     "key": "C",
+     "en": "Remove Duplicates"
+    },
+    {
+     "key": "D",
+     "en": "Text to Columns"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Sort the list by trade first, then use Data > Subtotal. It adds outline buttons to show or hide the details.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Cells B2:B50 are given the name Marks. What does =AVERAGE(Marks) do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gives an error, as names are not allowed"
+    },
+    {
+     "key": "B",
+     "en": "Averages the whole sheet"
+    },
+    {
+     "key": "C",
+     "en": "Averages only cell B2"
+    },
+    {
+     "key": "D",
+     "en": "Finds the average of B2:B50"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Named ranges make formulas easier to read and stay the same wherever they are copied. Names are managed in the Name Manager.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "A workbook containing recorded macros must be saved in which format to keep them?",
+   "options": [
+    {
+     "key": "A",
+     "en": ".xlsm"
+    },
+    {
+     "key": "B",
+     "en": ".xlsx"
+    },
+    {
+     "key": "C",
+     "en": ".csv"
+    },
+    {
+     "key": "D",
+     "en": ".pdf"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": ".xlsx files cannot hold macros. Use .xlsm (macro-enabled workbook), and enable macros only from trusted files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel feature draws a tiny chart inside a single cell to show a trend?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slicers"
+    },
+    {
+     "key": "B",
+     "en": "SmartArt"
+    },
+    {
+     "key": "C",
+     "en": "Data bars only"
+    },
+    {
+     "key": "D",
+     "en": "Sparklines"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Insert > Sparklines adds Line, Column or Win/Loss mini charts beside each row of numbers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which shortcut turns a selected range into an Excel Table that grows when new rows are added?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + G"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + L only in Word"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + T"
+    },
+    {
+     "key": "D",
+     "en": "Alt + T"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Tables add banding, filter buttons and a Total Row. Formulas and charts that use the table include new rows automatically.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel tool filters a list using criteria typed in cells and can copy the result to another place?",
+   "options": [
+    {
+     "key": "A",
+     "en": "AutoFilter only"
+    },
+    {
+     "key": "B",
+     "en": "Flash Fill"
+    },
+    {
+     "key": "C",
+     "en": "Freeze Panes"
+    },
+    {
+     "key": "D",
+     "en": "Advanced Filter"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Data > Advanced lets you write complex AND/OR criteria in a range and choose \"Copy to another location\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Which Excel tool adds up figures from several sheets with the same layout, such as one sheet per month, into one summary?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Consolidate"
+    },
+    {
+     "key": "B",
+     "en": "Subtotal"
+    },
+    {
+     "key": "C",
+     "en": "Goal Seek"
+    },
+    {
+     "key": "D",
+     "en": "Transpose"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Data > Consolidate can Sum, Count or Average matching cells from many ranges or workbooks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "advanced",
+   "stem_en": "Data runs down a column, but it is needed across a row. Which option turns it around?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Paste Special > Transpose"
+    },
+    {
+     "key": "B",
+     "en": "Sort A to Z"
+    },
+    {
+     "key": "C",
+     "en": "Merge & Center"
+    },
+    {
+     "key": "D",
+     "en": "Wrap Text"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Copy the range, then use Paste Special and tick Transpose: rows become columns and columns become rows. The TRANSPOSE function does the same with a formula.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =AVERAGE(10, 20, 30, 40) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "100"
+    },
+    {
+     "key": "B",
+     "en": "20"
+    },
+    {
+     "key": "C",
+     "en": "25"
+    },
+    {
+     "key": "D",
+     "en": "30"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The sum is 100 and there are 4 numbers, so the average is 100 ÷ 4 = 25.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "A1 holds Asha and B1 holds Verma. Which formula gives \"Asha Verma\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "=A1+B1"
+    },
+    {
+     "key": "B",
+     "en": "=A1&\" \"&B1"
+    },
+    {
+     "key": "C",
+     "en": "=A1 B1"
+    },
+    {
+     "key": "D",
+     "en": "=SUM(A1,B1)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The & operator joins text. The \" \" in the middle adds the space. CONCAT(A1,\" \",B1) does the same.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =LEN(\"COPA ITI\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "7"
+    },
+    {
+     "key": "B",
+     "en": "8"
+    },
+    {
+     "key": "C",
+     "en": "6"
+    },
+    {
+     "key": "D",
+     "en": "9"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "LEN counts every character, including the space: C, O, P, A, space, I, T, I = 8.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =ROUNDUP(4.21, 0) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4"
+    },
+    {
+     "key": "B",
+     "en": "5"
+    },
+    {
+     "key": "C",
+     "en": "4.2"
+    },
+    {
+     "key": "D",
+     "en": "4.3"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "ROUNDUP always rounds away from zero. ROUND(4.21, 0) would give 4 and ROUNDDOWN always cuts the extra digits off.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =MID(\"COPA2026\", 5, 4) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "COPA"
+    },
+    {
+     "key": "B",
+     "en": "2026"
+    },
+    {
+     "key": "C",
+     "en": "A202"
+    },
+    {
+     "key": "D",
+     "en": "026"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "MID takes characters from the middle: start at position 5 and take 4 characters. C-O-P-A are positions 1 to 4, so it returns 2026.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "Which function counts the cells in a range that are not empty, whether they hold text or numbers?",
+   "options": [
+    {
+     "key": "A",
+     "en": "COUNTA"
+    },
+    {
+     "key": "B",
+     "en": "COUNT"
+    },
+    {
+     "key": "C",
+     "en": "COUNTBLANK"
+    },
+    {
+     "key": "D",
+     "en": "SUM"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "COUNT counts only numbers. COUNTA counts every non-empty cell. COUNTBLANK counts the empty ones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "What does =INT(7.9) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "8"
+    },
+    {
+     "key": "B",
+     "en": "7.9"
+    },
+    {
+     "key": "C",
+     "en": "7"
+    },
+    {
+     "key": "D",
+     "en": "0.9"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "INT rounds down to the whole number below. For negative numbers it still goes down: INT(-7.9) is -8.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "spreadsheets",
+   "topic": "basic-formulas",
+   "stem_en": "In the reference A$1, what stays fixed when the formula is copied to other cells?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only the column (A)"
+    },
+    {
+     "key": "B",
+     "en": "Both the column and the row"
+    },
+    {
+     "key": "C",
+     "en": "Only the row (1)"
+    },
+    {
+     "key": "D",
+     "en": "Nothing"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The $ sign locks the part after it. A$1 keeps row 1 but lets the column change; $A1 keeps column A; $A$1 keeps both. F4 cycles through them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut opens File Explorer in Windows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + D"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + E"
+    },
+    {
+     "key": "C",
+     "en": "Alt + E"
+    },
+    {
+     "key": "D",
+     "en": "Windows key + E"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Win + E opens File Explorer. Win + D shows the desktop, and Win + L locks the computer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut locks a Windows computer at once when you step away?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + L"
+    },
+    {
+     "key": "B",
+     "en": "Windows key + R"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + L"
+    },
+    {
+     "key": "D",
+     "en": "Alt + F4"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Win + L locks the PC and shows the sign-in screen, without closing any programs.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut opens the Settings app in Windows 10 and 11?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + I"
+    },
+    {
+     "key": "B",
+     "en": "Windows key + S"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + I"
+    },
+    {
+     "key": "D",
+     "en": "Alt + S"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Win + I opens Settings, where Wi-Fi, display, accounts and updates are changed. Win + S opens Search.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut opens the clipboard history in Windows 10 and 11, showing several items copied earlier?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + V"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Shift + V"
+    },
+    {
+     "key": "C",
+     "en": "Windows key + V"
+    },
+    {
+     "key": "D",
+     "en": "Windows key + C"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Clipboard history must be turned on once. Then Win + V lists recent copies, and you click one to paste it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "In File Explorer, which shortcut creates a new folder?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + Shift + N"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + N"
+    },
+    {
+     "key": "C",
+     "en": "Alt + F"
+    },
+    {
+     "key": "D",
+     "en": "Windows key + N"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + Shift + N makes a \"New folder\" ready to be named. Ctrl + N opens another File Explorer window.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut opens the Snipping Tool to capture part of the screen in Windows 10 and 11?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + P"
+    },
+    {
+     "key": "B",
+     "en": "Windows key + Shift + S"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + P"
+    },
+    {
+     "key": "D",
+     "en": "Alt + Print Screen + P"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Win + Shift + S lets you drag a box around any part of the screen and copies it to the clipboard.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which shortcut opens the Run dialog, where commands such as msconfig can be typed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Windows key + E"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + R"
+    },
+    {
+     "key": "C",
+     "en": "Alt + R"
+    },
+    {
+     "key": "D",
+     "en": "Windows key + R"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Win + R opens Run. Typing cmd, control or devmgmt.msc there opens those tools directly.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which command opens the DirectX Diagnostic Tool, showing details of the display and sound hardware?",
+   "options": [
+    {
+     "key": "A",
+     "en": "msconfig"
+    },
+    {
+     "key": "B",
+     "en": "regedit"
+    },
+    {
+     "key": "C",
+     "en": "dxdiag"
+    },
+    {
+     "key": "D",
+     "en": "chkdsk"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "dxdiag shows the graphics card, its driver and DirectX version. It can save a report for technical support.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which Windows feature lets users sign in with their face or fingerprint instead of typing a password?",
+   "options": [
+    {
+     "key": "A",
+     "en": "BitLocker"
+    },
+    {
+     "key": "B",
+     "en": "Windows Hello"
+    },
+    {
+     "key": "C",
+     "en": "Windows Defender"
+    },
+    {
+     "key": "D",
+     "en": "OneDrive"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Windows Hello uses a fingerprint reader or an infrared camera. A PIN is kept as a backup sign-in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "windows",
+   "stem_en": "Which Windows start-up option loads only the basic drivers and services, to fix problems caused by a bad driver?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Fast Startup"
+    },
+    {
+     "key": "B",
+     "en": "Sleep"
+    },
+    {
+     "key": "C",
+     "en": "Safe Mode"
+    },
+    {
+     "key": "D",
+     "en": "Airplane mode"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Safe Mode runs with a minimal set of drivers. If a problem disappears there, a driver or start-up program is the likely cause.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which Linux command lists the commands you typed earlier?",
+   "options": [
+    {
+     "key": "A",
+     "en": "history"
+    },
+    {
+     "key": "B",
+     "en": "last"
+    },
+    {
+     "key": "C",
+     "en": "log"
+    },
+    {
+     "key": "D",
+     "en": "pwd"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "history shows numbered past commands. !25 runs command number 25 again, and the Up arrow recalls recent ones.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command creates the folder a/b/c, including any parent folders that do not exist yet?",
+   "options": [
+    {
+     "key": "A",
+     "en": "mkdir a/b/c"
+    },
+    {
+     "key": "B",
+     "en": "mkdir -p a/b/c"
+    },
+    {
+     "key": "C",
+     "en": "md -all a/b/c"
+    },
+    {
+     "key": "D",
+     "en": "touch a/b/c"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The -p option creates missing parent folders and gives no error if the folder already exists.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command deletes a folder together with everything inside it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "rmdir foldername only"
+    },
+    {
+     "key": "B",
+     "en": "del foldername"
+    },
+    {
+     "key": "C",
+     "en": "rm foldername"
+    },
+    {
+     "key": "D",
+     "en": "rm -r foldername"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "rm -r removes folders recursively. rmdir works only on empty folders. Be careful: deleted files do not go to a bin.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "What permissions does chmod 755 file give?",
+   "options": [
+    {
+     "key": "A",
+     "en": "rw-rw-rw-: everyone can read and write"
+    },
+    {
+     "key": "B",
+     "en": "rwx------: only the owner"
+    },
+    {
+     "key": "C",
+     "en": "rwxr-xr-x: owner full, group and others read and execute"
+    },
+    {
+     "key": "D",
+     "en": "r--r--r--: everyone can only read"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each digit is a sum: read 4, write 2, execute 1. 7 = 4+2+1 (rwx) for the owner, and 5 = 4+1 (r-x) for group and others.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which word is put before a Linux command to run it with administrator (root) rights?",
+   "options": [
+    {
+     "key": "A",
+     "en": "su do it"
+    },
+    {
+     "key": "B",
+     "en": "admin"
+    },
+    {
+     "key": "C",
+     "en": "run"
+    },
+    {
+     "key": "D",
+     "en": "sudo"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "sudo apt update runs the command as root after asking for your password. Only users in the sudo group can use it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command forcibly stops the process whose ID is 1234?",
+   "options": [
+    {
+     "key": "A",
+     "en": "stop 1234"
+    },
+    {
+     "key": "B",
+     "en": "kill -9 1234"
+    },
+    {
+     "key": "C",
+     "en": "rm 1234"
+    },
+    {
+     "key": "D",
+     "en": "exit 1234"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "kill sends a signal to a process. Signal 9 (SIGKILL) cannot be ignored. Find the ID with ps or top.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command keeps showing new lines as they are added to a log file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "head -f /var/log/syslog"
+    },
+    {
+     "key": "B",
+     "en": "cat -n /var/log/syslog"
+    },
+    {
+     "key": "C",
+     "en": "less -r /var/log/syslog"
+    },
+    {
+     "key": "D",
+     "en": "tail -f /var/log/syslog"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "tail shows the last lines of a file and -f (follow) keeps waiting for new ones. Press Ctrl + C to stop.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command packs the folder notes into a compressed file notes.tar.gz?",
+   "options": [
+    {
+     "key": "A",
+     "en": "tar -czf notes.tar.gz notes"
+    },
+    {
+     "key": "B",
+     "en": "zip -x notes"
+    },
+    {
+     "key": "C",
+     "en": "tar -xzf notes.tar.gz notes"
+    },
+    {
+     "key": "D",
+     "en": "gzip -d notes"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In tar, c means create, z means compress with gzip and f is the file name. -x would extract the archive instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "Which command counts the number of lines in the file list.txt?",
+   "options": [
+    {
+     "key": "A",
+     "en": "count list.txt"
+    },
+    {
+     "key": "B",
+     "en": "head -l list.txt"
+    },
+    {
+     "key": "C",
+     "en": "wc -l list.txt"
+    },
+    {
+     "key": "D",
+     "en": "grep -c list.txt"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "wc (word count) shows lines, words and bytes. -l shows only the line count.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "linux",
+   "stem_en": "In a Linux path, what does the ~ symbol stand for?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The root folder /"
+    },
+    {
+     "key": "B",
+     "en": "The current user's home folder"
+    },
+    {
+     "key": "C",
+     "en": "The previous folder"
+    },
+    {
+     "key": "D",
+     "en": "A hidden file"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "cd ~ goes to the home folder, such as /home/ravi. / is the root of the whole filesystem and .. is the parent folder.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command makes the file DATA.TXT read-only?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ATTRIB -R DATA.TXT"
+    },
+    {
+     "key": "B",
+     "en": "LOCK DATA.TXT"
+    },
+    {
+     "key": "C",
+     "en": "READ DATA.TXT"
+    },
+    {
+     "key": "D",
+     "en": "ATTRIB +R DATA.TXT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ATTRIB sets file attributes: +R read-only, +H hidden, +S system, +A archive. A minus sign removes them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which command copies a folder with all its subfolders and files in DOS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "COPY /ALL"
+    },
+    {
+     "key": "B",
+     "en": "MOVE /S"
+    },
+    {
+     "key": "C",
+     "en": "XCOPY /S"
+    },
+    {
+     "key": "D",
+     "en": "DISKCOPY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "XCOPY /S copies subfolders that are not empty; /E also copies empty ones. COPY handles only files.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "What does DEL *.TMP do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletes only a file named *.TMP"
+    },
+    {
+     "key": "B",
+     "en": "Deletes every file with the .TMP extension in the current folder"
+    },
+    {
+     "key": "C",
+     "en": "Deletes the whole drive"
+    },
+    {
+     "key": "D",
+     "en": "Shows all .TMP files"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The * wildcard stands for any characters. The ? wildcard stands for exactly one character.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS command lets you type a new text file straight from the keyboard, ending with Ctrl + Z?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TYPE FILE.TXT"
+    },
+    {
+     "key": "B",
+     "en": "EDIT CON"
+    },
+    {
+     "key": "C",
+     "en": "MAKE FILE.TXT"
+    },
+    {
+     "key": "D",
+     "en": "COPY CON FILE.TXT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "COPY CON copies from the console (keyboard) into the file. Ctrl + Z (or F6) then Enter saves it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "os-hardware",
+   "topic": "dos",
+   "stem_en": "Which DOS program lets you bring back earlier commands with the arrow keys?",
+   "options": [
+    {
+     "key": "A",
+     "en": "MEM"
+    },
+    {
+     "key": "B",
+     "en": "PROMPT"
+    },
+    {
+     "key": "C",
+     "en": "MODE"
+    },
+    {
+     "key": "D",
+     "en": "DOSKEY"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DOSKEY keeps a history of commands. Press the Up arrow to recall them, or F7 to see the list.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut justifies a paragraph in Word, so that both its left and right edges are straight?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + E"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + L"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + J"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + R"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + J justifies, adding space between words. Ctrl + L aligns left, Ctrl + E centres and Ctrl + R aligns right.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut sets double line spacing for the selected paragraph in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + D"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Shift + 2"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + 2"
+    },
+    {
+     "key": "D",
+     "en": "Alt + 2"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + 1 gives single spacing, Ctrl + 5 gives 1.5 lines and Ctrl + 2 gives double spacing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut changes selected text between UPPERCASE, lowercase and Capitalise Each Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + F3"
+    },
+    {
+     "key": "B",
+     "en": "Alt + C"
+    },
+    {
+     "key": "C",
+     "en": "Shift + F3"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + Shift + C"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Each press of Shift + F3 moves to the next case. The same choices are under Home > Change Case (Aa).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which kind of break lets one page of a Word document be landscape while the other pages stay portrait?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Page break"
+    },
+    {
+     "key": "B",
+     "en": "Column break"
+    },
+    {
+     "key": "C",
+     "en": "Section break (Next Page)"
+    },
+    {
+     "key": "D",
+     "en": "Line break"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Page settings such as orientation, margins and headers can differ in each section. A plain page break keeps the same settings.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "A note that appears together with others at the end of the document, not at the foot of its page, is a/an:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Footnote"
+    },
+    {
+     "key": "B",
+     "en": "Header"
+    },
+    {
+     "key": "C",
+     "en": "Caption"
+    },
+    {
+     "key": "D",
+     "en": "Endnote"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "References > Insert Endnote adds it at the end. A footnote appears at the bottom of the same page.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut shows or hides paragraph marks (¶), spaces and tabs in Word?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + 8"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Shift + 8"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + P"
+    },
+    {
+     "key": "D",
+     "en": "Alt + Shift + P"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Showing the hidden marks helps find extra spaces, empty paragraphs and stray page breaks. The ¶ button is on the Home tab.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut makes the selected text superscript, as in x²?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + ="
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + Shift + S"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + Shift + ="
+    },
+    {
+     "key": "D",
+     "en": "Alt + 2"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Ctrl + Shift + = gives superscript (x²). Ctrl + = gives subscript, as in H₂O.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which Word feature builds a table of contents automatically from the document?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Insert > Table"
+    },
+    {
+     "key": "B",
+     "en": "Layout > Columns"
+    },
+    {
+     "key": "C",
+     "en": "View > Outline only"
+    },
+    {
+     "key": "D",
+     "en": "References > Table of Contents, using heading styles"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Word lists every paragraph styled Heading 1, Heading 2 and so on, with page numbers. Update Table refreshes it after edits.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "An indent in which the first line starts further left than the rest of the paragraph, as in a bibliography, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "First-line indent"
+    },
+    {
+     "key": "B",
+     "en": "Hanging indent"
+    },
+    {
+     "key": "C",
+     "en": "Right indent"
+    },
+    {
+     "key": "D",
+     "en": "Mirror indent"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "In a hanging indent the later lines are pushed in. Ctrl + T adds one; a first-line indent pushes only the first line in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "word",
+   "stem_en": "Which shortcut inserts a hyperlink in Word and most Office programs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Ctrl + K"
+    },
+    {
+     "key": "B",
+     "en": "Ctrl + H"
+    },
+    {
+     "key": "C",
+     "en": "Ctrl + L"
+    },
+    {
+     "key": "D",
+     "en": "Ctrl + U"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Ctrl + K opens the Insert Hyperlink box for a web address, a file or a place in the same document.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint printout puts several small slides on each page for the audience to take away?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Handouts"
+    },
+    {
+     "key": "B",
+     "en": "Notes Pages"
+    },
+    {
+     "key": "C",
+     "en": "Outline"
+    },
+    {
+     "key": "D",
+     "en": "Full Page Slides"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Handouts can hold 1 to 9 slides per page; the 3-slide layout adds lines for notes. Notes Pages print one slide with the speaker's notes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint feature changes the logo, fonts and layout on every slide at once?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Slide Master"
+    },
+    {
+     "key": "B",
+     "en": "Slide Sorter"
+    },
+    {
+     "key": "C",
+     "en": "Animation Pane"
+    },
+    {
+     "key": "D",
+     "en": "Notes Page"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "View > Slide Master holds the master slide and layouts. Anything placed there appears on every slide using it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What is the difference between a transition and an animation in PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "They are the same thing"
+    },
+    {
+     "key": "B",
+     "en": "A transition is the effect between slides; an animation moves an object on a slide"
+    },
+    {
+     "key": "C",
+     "en": "A transition moves text; an animation changes the theme"
+    },
+    {
+     "key": "D",
+     "en": "Animations work only in Slide Sorter"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Transitions are set on the Transitions tab for the change of slide. Animations are set on the Animations tab for each object.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint transition smoothly moves objects from their places on one slide to their new places on the next?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Morph"
+    },
+    {
+     "key": "B",
+     "en": "Fade"
+    },
+    {
+     "key": "C",
+     "en": "Push"
+    },
+    {
+     "key": "D",
+     "en": "Wipe"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Duplicate a slide, move or resize the objects, and apply Morph to the second slide. PowerPoint animates the change.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which animation option starts an effect only when a particular object on the slide is clicked?",
+   "options": [
+    {
+     "key": "A",
+     "en": "After Previous"
+    },
+    {
+     "key": "B",
+     "en": "Trigger"
+    },
+    {
+     "key": "C",
+     "en": "With Previous"
+    },
+    {
+     "key": "D",
+     "en": "Delay"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Animations > Trigger > On Click of lets you build quizzes where clicking an answer reveals whether it is right.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "What is the default slide size in recent versions of PowerPoint?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Widescreen (16:9)"
+    },
+    {
+     "key": "B",
+     "en": "Standard (4:3)"
+    },
+    {
+     "key": "C",
+     "en": "A4 portrait"
+    },
+    {
+     "key": "D",
+     "en": "Square (1:1)"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Since PowerPoint 2013 new slides are 16:9, matching modern screens. Design > Slide Size changes it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "How can a PowerPoint presentation be turned into a video file?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Insert > Video"
+    },
+    {
+     "key": "B",
+     "en": "File > Export > Create a Video"
+    },
+    {
+     "key": "C",
+     "en": "Save As > .pptx"
+    },
+    {
+     "key": "D",
+     "en": "Slide Show > Hide Slide"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Create a Video saves an MP4 that keeps the timings, narration and animations, so it can be shared on phones or YouTube.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint feature makes a slide skip during the show without deleting it?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Delete Slide"
+    },
+    {
+     "key": "B",
+     "en": "Section"
+    },
+    {
+     "key": "C",
+     "en": "Hide Slide"
+    },
+    {
+     "key": "D",
+     "en": "Rehearse Timings"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Hidden slides stay in the file and appear faded in the thumbnails. They can be shown again at any time.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which PowerPoint feature turns a bulleted list into a diagram such as a process or cycle?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SmartArt"
+    },
+    {
+     "key": "B",
+     "en": "WordArt"
+    },
+    {
+     "key": "C",
+     "en": "Chart"
+    },
+    {
+     "key": "D",
+     "en": "Clip Art"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Insert > SmartArt, or Convert to SmartArt on the Home tab, makes diagrams that change shape as you add text.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "word-ppt",
+   "topic": "presentations",
+   "stem_en": "Which tool copies the animation of one object so it can be applied to another?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Format Painter"
+    },
+    {
+     "key": "B",
+     "en": "Slide Master"
+    },
+    {
+     "key": "C",
+     "en": "Animation Painter"
+    },
+    {
+     "key": "D",
+     "en": "Selection Pane"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Animation Painter on the Animations tab works like Format Painter, but copies the effect, timing and order.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "A factory selling raw materials to another company through a website is which e-commerce model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "B2C (business to consumer)"
+    },
+    {
+     "key": "B",
+     "en": "C2C (consumer to consumer)"
+    },
+    {
+     "key": "C",
+     "en": "C2B (consumer to business)"
+    },
+    {
+     "key": "D",
+     "en": "B2B (business to business)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In B2B both sides are businesses, as in IndiaMART. Online shops selling to the public are B2C.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "People selling their old phones to other people on OLX is which e-commerce model?",
+   "options": [
+    {
+     "key": "A",
+     "en": "B2B (business to business)"
+    },
+    {
+     "key": "B",
+     "en": "C2C (consumer to consumer)"
+    },
+    {
+     "key": "C",
+     "en": "B2C (business to consumer)"
+    },
+    {
+     "key": "D",
+     "en": "G2B (government to business)"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "In C2C one person sells to another, and the website only connects them, often for a fee or advertising.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "A freelance designer sets a price and sells a logo to a company online. Which model is this?",
+   "options": [
+    {
+     "key": "A",
+     "en": "C2B (consumer to business)"
+    },
+    {
+     "key": "B",
+     "en": "B2C (business to consumer)"
+    },
+    {
+     "key": "C",
+     "en": "B2B (business to business)"
+    },
+    {
+     "key": "D",
+     "en": "C2C (consumer to consumer)"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "In C2B an individual sells products or services to a business, as on freelance sites or when a blogger is paid to advertise.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "GeM (Government e-Marketplace) is used by government departments to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pay income tax"
+    },
+    {
+     "key": "B",
+     "en": "Book railway tickets"
+    },
+    {
+     "key": "C",
+     "en": "File court cases"
+    },
+    {
+     "key": "D",
+     "en": "Buy goods and services online from registered sellers"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "GeM, started in 2016, makes government buying open and paperless. Small sellers, including MSMEs, can register on it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "ONDC, launched by the Government of India, aims to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Let buyers and sellers on different apps trade over one open network"
+    },
+    {
+     "key": "B",
+     "en": "Replace UPI"
+    },
+    {
+     "key": "C",
+     "en": "Run a single government shopping website"
+    },
+    {
+     "key": "D",
+     "en": "Give free internet"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "ONDC (Open Network for Digital Commerce) is an open protocol. A seller on one app can be found by a buyer on another app.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In \"Cash on Delivery\" (COD), the customer pays:",
+   "options": [
+    {
+     "key": "A",
+     "en": "When the item is delivered"
+    },
+    {
+     "key": "B",
+     "en": "Before the order is placed"
+    },
+    {
+     "key": "C",
+     "en": "Only after a year"
+    },
+    {
+     "key": "D",
+     "en": "Never, it is free"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "COD is popular with first-time online shoppers. It raises returns and costs for sellers, so some charge a small COD fee.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In the marketplace model of e-commerce, the website:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Owns all the stock it sells"
+    },
+    {
+     "key": "B",
+     "en": "Only makes its own products"
+    },
+    {
+     "key": "C",
+     "en": "Sells only to the government"
+    },
+    {
+     "key": "D",
+     "en": "Lets many independent sellers list and sell their goods, earning a commission"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In the inventory model the site owns and sells its own stock. India allows foreign investment only in the marketplace model.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In dropshipping, the online seller:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Keeps a large warehouse of stock"
+    },
+    {
+     "key": "B",
+     "en": "Delivers every item personally"
+    },
+    {
+     "key": "C",
+     "en": "Sells only digital products"
+    },
+    {
+     "key": "D",
+     "en": "Passes the order to a supplier, who ships it straight to the customer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The seller never holds the stock, so starting costs are low, but delivery time and quality depend on the supplier.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "Customers add items to the cart but leave the website without paying. This is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cart abandonment"
+    },
+    {
+     "key": "B",
+     "en": "Chargeback"
+    },
+    {
+     "key": "C",
+     "en": "Cash on delivery"
+    },
+    {
+     "key": "D",
+     "en": "Upselling"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Shops reduce it with simple checkout, clear delivery charges and reminder emails.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ecommerce",
+   "topic": "basics",
+   "stem_en": "In e-commerce, \"last-mile delivery\" means:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The first trip from the factory"
+    },
+    {
+     "key": "B",
+     "en": "Delivery by air only"
+    },
+    {
+     "key": "C",
+     "en": "The final step, from the local hub to the customer's door"
+    },
+    {
+     "key": "D",
+     "en": "Returning an item to the seller"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The last mile is often the costliest part of delivery, especially in villages and crowded cities.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}

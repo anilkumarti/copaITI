@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "Programming and Web - Practice Set 5 (100 Questions)",
+ "questions": [
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What is the default value of an int field (instance variable) in a Java class?",
+   "options": [
+    {
+     "key": "A",
+     "en": "null"
+    },
+    {
+     "key": "B",
+     "en": "0"
+    },
+    {
+     "key": "C",
+     "en": "Garbage value"
+    },
+    {
+     "key": "D",
+     "en": "1"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Fields get default values: 0 for numbers, false for boolean and null for objects. Local variables get no default and must be set before use.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What is the size of the long data type in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "4 bytes"
+    },
+    {
+     "key": "B",
+     "en": "8 bytes"
+    },
+    {
+     "key": "C",
+     "en": "2 bytes"
+    },
+    {
+     "key": "D",
+     "en": "16 bytes"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "long is a 64-bit (8-byte) integer. int is 4 bytes, short 2 bytes and byte 1 byte, on every platform.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which correctly checks whether two String variables s1 and s2 hold the same text?",
+   "options": [
+    {
+     "key": "A",
+     "en": "s1 == s2"
+    },
+    {
+     "key": "B",
+     "en": "s1 = s2"
+    },
+    {
+     "key": "C",
+     "en": "s1.equals(s2)"
+    },
+    {
+     "key": "D",
+     "en": "s1.same(s2)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "equals() compares the characters. == compares whether both names point to the same object, which can be false even when the text matches.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does System.out.println(10 / 4); print in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "2.5"
+    },
+    {
+     "key": "B",
+     "en": "2.0"
+    },
+    {
+     "key": "C",
+     "en": "2"
+    },
+    {
+     "key": "D",
+     "en": "3"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Both numbers are int, so Java does integer division and drops the fraction. 10.0 / 4 would give 2.5.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What does System.out.println(5 + 3 + \"Java\"); print?",
+   "options": [
+    {
+     "key": "A",
+     "en": "53Java"
+    },
+    {
+     "key": "B",
+     "en": "Java8"
+    },
+    {
+     "key": "C",
+     "en": "8Java"
+    },
+    {
+     "key": "D",
+     "en": "Error"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Java works left to right: 5 + 3 is 8 first, then 8 + \"Java\" joins them as text. \"Java\" + 5 + 3 would give Java53.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which Java package contains the javac compiler needed to write programs?",
+   "options": [
+    {
+     "key": "A",
+     "en": "JRE (Java Runtime Environment)"
+    },
+    {
+     "key": "B",
+     "en": "JDK (Java Development Kit)"
+    },
+    {
+     "key": "C",
+     "en": "JVM only"
+    },
+    {
+     "key": "D",
+     "en": "JAR"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The JDK has the compiler and tools. The JRE only runs programs; it includes the JVM, which runs the bytecode.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "What is the value of x after int x = (5 > 3) ? 10 : 20; ?",
+   "options": [
+    {
+     "key": "A",
+     "en": "10"
+    },
+    {
+     "key": "B",
+     "en": "20"
+    },
+    {
+     "key": "C",
+     "en": "5"
+    },
+    {
+     "key": "D",
+     "en": "true"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The ternary operator ?: returns the first value when the condition is true, otherwise the second. 5 > 3 is true, so x = 10.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which Java loop always runs its body at least once?",
+   "options": [
+    {
+     "key": "A",
+     "en": "for"
+    },
+    {
+     "key": "B",
+     "en": "do-while"
+    },
+    {
+     "key": "C",
+     "en": "while"
+    },
+    {
+     "key": "D",
+     "en": "for-each"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "do-while checks the condition after the body, so the body runs once even if the condition is false from the start.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which comment style does the javadoc tool read to make documentation?",
+   "options": [
+    {
+     "key": "A",
+     "en": "// ..."
+    },
+    {
+     "key": "B",
+     "en": "<!-- ... -->"
+    },
+    {
+     "key": "C",
+     "en": "# ..."
+    },
+    {
+     "key": "D",
+     "en": "/** ... */"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Java has // single-line comments, /* */ block comments and /** */ documentation comments, which javadoc turns into HTML pages.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which wrapper class holds an int value as an object in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Int"
+    },
+    {
+     "key": "B",
+     "en": "Integer"
+    },
+    {
+     "key": "C",
+     "en": "Number"
+    },
+    {
+     "key": "D",
+     "en": "Long"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Each primitive has a wrapper: int → Integer, char → Character, double → Double. Collections such as ArrayList store the wrappers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "Which keyword makes a Java variable a constant whose value cannot change?",
+   "options": [
+    {
+     "key": "A",
+     "en": "const"
+    },
+    {
+     "key": "B",
+     "en": "static"
+    },
+    {
+     "key": "C",
+     "en": "fixed"
+    },
+    {
+     "key": "D",
+     "en": "final"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "final double PI = 3.14; cannot be given a new value. const is reserved in Java but not used.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "basics",
+   "stem_en": "An array is created with int[] a = new int[5]; What happens when the program reads a[5]?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It returns 0"
+    },
+    {
+     "key": "B",
+     "en": "It returns the last element"
+    },
+    {
+     "key": "C",
+     "en": "The array grows to 6 elements"
+    },
+    {
+     "key": "D",
+     "en": "An ArrayIndexOutOfBoundsException is thrown"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The indexes of a 5-element array are 0 to 4. Java checks every index and throws an exception for one outside the range.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "A constructor in Java:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Has the same name as the class and no return type"
+    },
+    {
+     "key": "B",
+     "en": "Must be called main"
+    },
+    {
+     "key": "C",
+     "en": "Always returns an int"
+    },
+    {
+     "key": "D",
+     "en": "Can only be private"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A constructor runs when an object is made with new and sets up its fields. Writing a return type, even void, makes it an ordinary method.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Inside a method, the keyword this refers to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The parent class"
+    },
+    {
+     "key": "B",
+     "en": "The current object"
+    },
+    {
+     "key": "C",
+     "en": "The main method"
+    },
+    {
+     "key": "D",
+     "en": "The next object to be created"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "this.name = name; sets the object's field from a parameter of the same name.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "In a subclass constructor, super(...) is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Call the constructor of the parent class"
+    },
+    {
+     "key": "B",
+     "en": "Create a new subclass"
+    },
+    {
+     "key": "C",
+     "en": "End the program"
+    },
+    {
+     "key": "D",
+     "en": "Make a method static"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "super(...) must be the first line of the constructor. super.method() calls the parent's version of an overridden method.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which keyword does a class use to take on an interface?",
+   "options": [
+    {
+     "key": "A",
+     "en": "extends"
+    },
+    {
+     "key": "B",
+     "en": "implements"
+    },
+    {
+     "key": "C",
+     "en": "inherits"
+    },
+    {
+     "key": "D",
+     "en": "uses"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "class Dog implements Animal { } promises to write all the interface's methods. extends is used to inherit from a class.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Can a Java class implement more than one interface?",
+   "options": [
+    {
+     "key": "A",
+     "en": "No, only one interface is allowed"
+    },
+    {
+     "key": "B",
+     "en": "Only if the interfaces are empty"
+    },
+    {
+     "key": "C",
+     "en": "Only abstract classes can"
+    },
+    {
+     "key": "D",
+     "en": "Yes, for example class A implements X, Y"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Java allows only one parent class but any number of interfaces. This gives many of the benefits of multiple inheritance.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Making the fields of a class private and giving public get and set methods is an example of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Inheritance"
+    },
+    {
+     "key": "B",
+     "en": "Polymorphism"
+    },
+    {
+     "key": "C",
+     "en": "Overloading"
+    },
+    {
+     "key": "D",
+     "en": "Encapsulation"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Encapsulation hides the data inside the class. The set method can check values, for example refusing negative marks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "What happens when a class is declared final?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It cannot have objects"
+    },
+    {
+     "key": "B",
+     "en": "All its methods become static"
+    },
+    {
+     "key": "C",
+     "en": "No other class can extend it"
+    },
+    {
+     "key": "D",
+     "en": "It runs faster than other classes"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "final classes cannot be inherited. String is a final class. A final method cannot be overridden.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which keyword creates a new object in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "new"
+    },
+    {
+     "key": "B",
+     "en": "create"
+    },
+    {
+     "key": "C",
+     "en": "object"
+    },
+    {
+     "key": "D",
+     "en": "make"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Student s = new Student(); sets aside memory for the object and calls its constructor.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Can an object be created from an abstract class with new?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Yes, always"
+    },
+    {
+     "key": "B",
+     "en": "Only inside main"
+    },
+    {
+     "key": "C",
+     "en": "No, an abstract class cannot be instantiated"
+    },
+    {
+     "key": "D",
+     "en": "Only if it has no fields"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "An abstract class is meant to be extended. You create objects of a subclass that writes the abstract methods.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "If a class has no constructor written in it, Java:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Refuses to compile it"
+    },
+    {
+     "key": "B",
+     "en": "Makes every field final"
+    },
+    {
+     "key": "C",
+     "en": "Provides a default constructor with no parameters"
+    },
+    {
+     "key": "D",
+     "en": "Makes the class abstract"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The compiler adds an empty no-argument constructor. Once you write any constructor yourself, it no longer adds one.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "Which class is the parent of every class in Java?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Main"
+    },
+    {
+     "key": "B",
+     "en": "System"
+    },
+    {
+     "key": "C",
+     "en": "Object"
+    },
+    {
+     "key": "D",
+     "en": "Class"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Every class extends java.lang.Object, directly or indirectly. That is why every object has toString() and equals().",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "A member declared protected can be used by:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Classes in the same package and subclasses"
+    },
+    {
+     "key": "B",
+     "en": "Only its own class"
+    },
+    {
+     "key": "C",
+     "en": "Every class everywhere"
+    },
+    {
+     "key": "D",
+     "en": "Only the main method"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "From narrowest to widest: private, default (same package), protected (package plus subclasses), public.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "java",
+   "topic": "oop",
+   "stem_en": "A static variable of a class is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Copied into every object separately"
+    },
+    {
+     "key": "B",
+     "en": "Deleted after each method call"
+    },
+    {
+     "key": "C",
+     "en": "Visible only in main"
+    },
+    {
+     "key": "D",
+     "en": "Shared by all objects of that class"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "One copy of a static variable belongs to the class, so a counter like static int count can track how many objects were made.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "In an if statement in Python, which keyword checks another condition when the first is false?",
+   "options": [
+    {
+     "key": "A",
+     "en": "else if"
+    },
+    {
+     "key": "B",
+     "en": "elif"
+    },
+    {
+     "key": "C",
+     "en": "elseif"
+    },
+    {
+     "key": "D",
+     "en": "then"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Python uses if, elif and else. Each needs a colon and an indented block.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "With x = 5, what does print(\"big\" if x > 3 else \"small\") display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "small"
+    },
+    {
+     "key": "B",
+     "en": "True"
+    },
+    {
+     "key": "C",
+     "en": "big"
+    },
+    {
+     "key": "D",
+     "en": "Error"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A conditional expression gives the first value when the condition is true, otherwise the value after else.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "count starts at 0. An outer loop for i in range(3) has an inner loop for j in range(2) that adds 1 to count. What is count at the end?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6"
+    },
+    {
+     "key": "B",
+     "en": "5"
+    },
+    {
+     "key": "C",
+     "en": "3"
+    },
+    {
+     "key": "D",
+     "en": "2"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The inner loop runs 2 times for each of the 3 passes of the outer loop, so count goes up 3 × 2 = 6 times.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What does list(range(10, 0, -3)) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[10, 7, 4]"
+    },
+    {
+     "key": "B",
+     "en": "[10, 7, 4, 1, 0]"
+    },
+    {
+     "key": "C",
+     "en": "[10, 7, 4, 1]"
+    },
+    {
+     "key": "D",
+     "en": "[9, 6, 3]"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "It starts at 10 and steps down by 3 while the value stays above the stop value 0: 10, 7, 4, 1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What does list(enumerate([\"a\", \"b\"])) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "['a', 'b']"
+    },
+    {
+     "key": "B",
+     "en": "[(1, 'a'), (2, 'b')]"
+    },
+    {
+     "key": "C",
+     "en": "[(0, 'a'), (1, 'b')]"
+    },
+    {
+     "key": "D",
+     "en": "[0, 1]"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "enumerate gives each item with its index, starting at 0. It is used as for i, item in enumerate(items).",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Which keyword is used to throw an exception yourself in Python?",
+   "options": [
+    {
+     "key": "A",
+     "en": "throw"
+    },
+    {
+     "key": "B",
+     "en": "except"
+    },
+    {
+     "key": "C",
+     "en": "raise"
+    },
+    {
+     "key": "D",
+     "en": "error"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "raise ValueError(\"Marks cannot be negative\") stops the normal flow. Java and JavaScript use throw instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Which exception does int(\"abc\") raise?",
+   "options": [
+    {
+     "key": "A",
+     "en": "TypeError"
+    },
+    {
+     "key": "B",
+     "en": "ValueError"
+    },
+    {
+     "key": "C",
+     "en": "NameError"
+    },
+    {
+     "key": "D",
+     "en": "ZeroDivisionError"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The argument is a string, the right type, but its value cannot be turned into a number. A wrong type, such as \"a\" + 1, gives TypeError.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Inside a function, which keyword lets you change a variable that was created outside all functions?",
+   "options": [
+    {
+     "key": "A",
+     "en": "static"
+    },
+    {
+     "key": "B",
+     "en": "global"
+    },
+    {
+     "key": "C",
+     "en": "extern"
+    },
+    {
+     "key": "D",
+     "en": "outer"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Without global, assigning to the name inside the function creates a new local variable. nonlocal is for a variable of an enclosing function.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "Given def f(n): return 1 if n == 0 else n * f(n - 1), what does f(4) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "24"
+    },
+    {
+     "key": "B",
+     "en": "4"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "16"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The function calls itself (recursion) to work out a factorial: 4 × 3 × 2 × 1 × 1 = 24.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What does print(0 or 5) display?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5"
+    },
+    {
+     "key": "B",
+     "en": "0"
+    },
+    {
+     "key": "C",
+     "en": "True"
+    },
+    {
+     "key": "D",
+     "en": "False"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "or returns the first true value, or the last value if none is true. 0 is false, so it returns 5. 0 and 5 would give 0.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "In try / except / else, when does the else block run?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only when an exception was raised"
+    },
+    {
+     "key": "B",
+     "en": "Always, after finally"
+    },
+    {
+     "key": "C",
+     "en": "Never; else is not allowed there"
+    },
+    {
+     "key": "D",
+     "en": "Only when no exception was raised in the try block"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Put code that should run only on success in else. finally runs in every case.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "python",
+   "topic": "control-flow",
+   "stem_en": "What does sum(range(1, 6)) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "15"
+    },
+    {
+     "key": "B",
+     "en": "21"
+    },
+    {
+     "key": "C",
+     "en": "10"
+    },
+    {
+     "key": "D",
+     "en": "6"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "range(1, 6) gives 1, 2, 3, 4 and 5; their sum is 15. The stop value 6 is not included.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does print(10 / 2) display in Python 3?",
+   "options": [
+    {
+     "key": "A",
+     "en": "5.0"
+    },
+    {
+     "key": "B",
+     "en": "5"
+    },
+    {
+     "key": "C",
+     "en": "5.00"
+    },
+    {
+     "key": "D",
+     "en": "2"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The / operator always gives a float in Python 3. Use // for whole-number division: 10 // 2 gives 5.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What happens when Python runs \"Hi\" + 5?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It prints Hi5"
+    },
+    {
+     "key": "B",
+     "en": "It prints Hi 5"
+    },
+    {
+     "key": "C",
+     "en": "A TypeError is raised"
+    },
+    {
+     "key": "D",
+     "en": "It prints 5Hi"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Python does not join text and numbers by itself. Write \"Hi\" + str(5) to get \"Hi5\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does list(\"abc\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "['abc']"
+    },
+    {
+     "key": "B",
+     "en": "['a', 'b', 'c']"
+    },
+    {
+     "key": "C",
+     "en": "('a', 'b', 'c')"
+    },
+    {
+     "key": "D",
+     "en": "'abc'"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "list() takes any sequence and makes a list of its items, and the items of a string are its characters.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does [1, 2] * 2 give?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[2, 4]"
+    },
+    {
+     "key": "B",
+     "en": "[1, 2, 2]"
+    },
+    {
+     "key": "C",
+     "en": "An error"
+    },
+    {
+     "key": "D",
+     "en": "[1, 2, 1, 2]"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Multiplying a list by a whole number repeats it. To double each item, use [x * 2 for x in [1, 2]].",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does \"python\".find(\"th\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "1"
+    },
+    {
+     "key": "D",
+     "en": "-1"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "find returns the index where the text first appears, counting from 0: p=0, y=1, t=2. It returns -1 when the text is not found.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does \" \".join([\"Hello\", \"COPA\"]) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "'Hello COPA'"
+    },
+    {
+     "key": "B",
+     "en": "'HelloCOPA'"
+    },
+    {
+     "key": "C",
+     "en": "['Hello', 'COPA']"
+    },
+    {
+     "key": "D",
+     "en": "'Hello, COPA'"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "join puts the string before the dot between each item of the list. \"-\".join(...) would give \"Hello-COPA\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "After x, y = 1, 2 and then x, y = y, x, what is the value of x?",
+   "options": [
+    {
+     "key": "A",
+     "en": "1"
+    },
+    {
+     "key": "B",
+     "en": "(2, 1)"
+    },
+    {
+     "key": "C",
+     "en": "An error"
+    },
+    {
+     "key": "D",
+     "en": "2"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The right side (2, 1) is worked out first, then given to x and y, so the two values swap with no temporary variable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does max([3, 9, 2]) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "3"
+    },
+    {
+     "key": "B",
+     "en": "2"
+    },
+    {
+     "key": "C",
+     "en": "14"
+    },
+    {
+     "key": "D",
+     "en": "9"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "max returns the largest item. min([3, 9, 2]) would return 2 and sum would return 14.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "python",
+   "topic": "basics",
+   "stem_en": "What does \"a-b-c\".replace(\"-\", \"+\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "'a+b-c'"
+    },
+    {
+     "key": "B",
+     "en": "'a+b+c'"
+    },
+    {
+     "key": "C",
+     "en": "'abc'"
+    },
+    {
+     "key": "D",
+     "en": "'a-b-c+'"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Python's replace changes every match unless you give a count, such as replace(\"-\", \"+\", 1). Strings are immutable, so it returns a new string.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "What does document.getElementsByClassName(\"item\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "An HTMLCollection of all elements with that class"
+    },
+    {
+     "key": "B",
+     "en": "Only the first matching element"
+    },
+    {
+     "key": "C",
+     "en": "A single string"
+    },
+    {
+     "key": "D",
+     "en": "The number of matches"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It returns a live collection that updates as the page changes. Use [0] to get the first element, or querySelector(\".item\").",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which statement changes the picture shown by an <img> element img?",
+   "options": [
+    {
+     "key": "A",
+     "en": "img.src(\"logo.png\")"
+    },
+    {
+     "key": "B",
+     "en": "img.setAttribute(\"src\", \"logo.png\")"
+    },
+    {
+     "key": "C",
+     "en": "img.getAttribute(\"logo.png\")"
+    },
+    {
+     "key": "D",
+     "en": "img.style = \"logo.png\""
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "setAttribute(name, value) sets any attribute. For src you can also write img.src = \"logo.png\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which method adds a new element as the last child of a parent element?",
+   "options": [
+    {
+     "key": "A",
+     "en": "parent.removeChild(child)"
+    },
+    {
+     "key": "B",
+     "en": "document.write(child)"
+    },
+    {
+     "key": "C",
+     "en": "parent.appendChild(child)"
+    },
+    {
+     "key": "D",
+     "en": "child.remove()"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Create the element with document.createElement, then attach it with appendChild (or append) so it appears on the page.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which statement turns the text of an element el red?",
+   "options": [
+    {
+     "key": "A",
+     "en": "el.style.color = \"red\""
+    },
+    {
+     "key": "B",
+     "en": "el.color = \"red\""
+    },
+    {
+     "key": "C",
+     "en": "el.textContent = \"red\""
+    },
+    {
+     "key": "D",
+     "en": "el.class = \"red\""
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "el.style sets inline CSS. CSS names with hyphens become camelCase, so background-color is el.style.backgroundColor.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which event fires when the user picks a new option in a <select> drop-down?",
+   "options": [
+    {
+     "key": "A",
+     "en": "click"
+    },
+    {
+     "key": "B",
+     "en": "change"
+    },
+    {
+     "key": "C",
+     "en": "submit"
+    },
+    {
+     "key": "D",
+     "en": "load"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "change fires when the value of a select, checkbox or input is committed. input fires on every keystroke in a text box.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which event fires as soon as a key is pressed down on the keyboard?",
+   "options": [
+    {
+     "key": "A",
+     "en": "keyup"
+    },
+    {
+     "key": "B",
+     "en": "keydown"
+    },
+    {
+     "key": "C",
+     "en": "click"
+    },
+    {
+     "key": "D",
+     "en": "blur"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "keydown fires when the key goes down, and keyup when it is released. event.key tells which key it was, such as \"Enter\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which event of a <form> element fires when it is sent, for example by pressing its button?",
+   "options": [
+    {
+     "key": "A",
+     "en": "send"
+    },
+    {
+     "key": "B",
+     "en": "change"
+    },
+    {
+     "key": "C",
+     "en": "post"
+    },
+    {
+     "key": "D",
+     "en": "submit"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Listen for submit on the form, check the fields, and call event.preventDefault() to stop sending if something is wrong.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "How long does data saved in sessionStorage last?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Until the browser tab is closed"
+    },
+    {
+     "key": "B",
+     "en": "Forever, until cleared by the user"
+    },
+    {
+     "key": "C",
+     "en": "Only one minute"
+    },
+    {
+     "key": "D",
+     "en": "Until the computer restarts"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "sessionStorage belongs to one tab and is cleared when the tab closes. localStorage stays until it is removed.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which statement sends the browser to another page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "document.title = \"result.html\""
+    },
+    {
+     "key": "B",
+     "en": "console.log(\"result.html\")"
+    },
+    {
+     "key": "C",
+     "en": "window.location.href = \"result.html\""
+    },
+    {
+     "key": "D",
+     "en": "alert(\"result.html\")"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Setting location.href loads the new address just like clicking a link.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Which function stops a timer that was started with setInterval?",
+   "options": [
+    {
+     "key": "A",
+     "en": "stopInterval(id)"
+    },
+    {
+     "key": "B",
+     "en": "clearTimeout()"
+    },
+    {
+     "key": "C",
+     "en": "clearInterval(id)"
+    },
+    {
+     "key": "D",
+     "en": "setInterval(0)"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "setInterval returns an id; pass it to clearInterval to stop the repeating call. clearTimeout stops a setTimeout.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "For <div id=\"box\" data-roll=\"7\">, what does document.getElementById(\"box\").dataset.roll return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "7 as a number"
+    },
+    {
+     "key": "B",
+     "en": "undefined"
+    },
+    {
+     "key": "C",
+     "en": "\"data-roll\""
+    },
+    {
+     "key": "D",
+     "en": "\"7\""
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Attributes beginning with data- are read through dataset, without the data- part. Their values are always strings.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "dom",
+   "stem_en": "Inside an event handler, what does event.target refer to?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The whole document"
+    },
+    {
+     "key": "B",
+     "en": "The browser window"
+    },
+    {
+     "key": "C",
+     "en": "The element on which the event happened"
+    },
+    {
+     "key": "D",
+     "en": "The next element on the page"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "With one click handler on a list, event.target tells which list item was actually clicked.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does [1, 2, 3].filter(n => n > 1) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[1]"
+    },
+    {
+     "key": "B",
+     "en": "true"
+    },
+    {
+     "key": "C",
+     "en": "[false, true, true]"
+    },
+    {
+     "key": "D",
+     "en": "[2, 3]"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "filter keeps only the items for which the function returns true and gives back a new array.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does [1, 2, 3].reduce((a, b) => a + b, 0) return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "[1, 3, 6]"
+    },
+    {
+     "key": "B",
+     "en": "123"
+    },
+    {
+     "key": "C",
+     "en": "0"
+    },
+    {
+     "key": "D",
+     "en": "6"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "reduce carries a running total: 0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does parseInt(\"42px\") return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "42"
+    },
+    {
+     "key": "B",
+     "en": "NaN"
+    },
+    {
+     "key": "C",
+     "en": "\"42\""
+    },
+    {
+     "key": "D",
+     "en": "42px"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "parseInt reads digits from the start and stops at the first character that is not a digit. parseInt(\"px42\") gives NaN.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "What does typeof function() {} return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "\"function\""
+    },
+    {
+     "key": "B",
+     "en": "\"object\""
+    },
+    {
+     "key": "C",
+     "en": "\"undefined\""
+    },
+    {
+     "key": "D",
+     "en": "\"method\""
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Functions are objects in JavaScript, but typeof reports them specially as \"function\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "Is the string \"0\" truthy or falsy in JavaScript?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Truthy, because it is a non-empty string"
+    },
+    {
+     "key": "B",
+     "en": "Falsy, because it looks like zero"
+    },
+    {
+     "key": "C",
+     "en": "Neither"
+    },
+    {
+     "key": "D",
+     "en": "It causes an error"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Only the empty string \"\" is a falsy string. The number 0 is falsy, but the text \"0\" is truthy.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "javascript",
+   "topic": "basics",
+   "stem_en": "A template literal such as `Hello ${name}` is written between which characters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Double quotes (\" \")"
+    },
+    {
+     "key": "B",
+     "en": "Single quotes (' ')"
+    },
+    {
+     "key": "C",
+     "en": "Brackets ( )"
+    },
+    {
+     "key": "D",
+     "en": "Backticks (` `)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Only backtick strings fill in ${...} expressions and may run over several lines.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "How is a comment written in CSS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "/* comment */"
+    },
+    {
+     "key": "B",
+     "en": "// comment"
+    },
+    {
+     "key": "C",
+     "en": "<!-- comment -->"
+    },
+    {
+     "key": "D",
+     "en": "# comment"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CSS has only /* */ comments, which can span several lines. <!-- --> is for HTML.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "What does the selector div p select?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only <p> elements directly after a <div>"
+    },
+    {
+     "key": "B",
+     "en": "Every <p> inside a <div>, at any depth"
+    },
+    {
+     "key": "C",
+     "en": "Both all divs and all paragraphs"
+    },
+    {
+     "key": "D",
+     "en": "Only a <div> with class p"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A space is the descendant combinator. div > p selects only paragraphs that are direct children of a div.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which CSS selector selects every element on the page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "*"
+    },
+    {
+     "key": "B",
+     "en": "#"
+    },
+    {
+     "key": "C",
+     "en": ".all"
+    },
+    {
+     "key": "D",
+     "en": "body *only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "* is the universal selector, often used to reset margins: * { margin: 0; }.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which property centres text inside its block?",
+   "options": [
+    {
+     "key": "A",
+     "en": "text-align: center"
+    },
+    {
+     "key": "B",
+     "en": "align: middle"
+    },
+    {
+     "key": "C",
+     "en": "font-align: center"
+    },
+    {
+     "key": "D",
+     "en": "vertical-align: center"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "text-align sets the horizontal alignment of inline content such as text: left, right, center or justify.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which position value keeps an element in the same place on screen even while the page scrolls?",
+   "options": [
+    {
+     "key": "A",
+     "en": "static"
+    },
+    {
+     "key": "B",
+     "en": "relative"
+    },
+    {
+     "key": "C",
+     "en": "inherit"
+    },
+    {
+     "key": "D",
+     "en": "fixed"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "position: fixed places the element relative to the browser window, which is used for sticky menus and chat buttons.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "What does opacity: 0.5 do to an element?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Makes it half its size"
+    },
+    {
+     "key": "B",
+     "en": "Hides it completely"
+    },
+    {
+     "key": "C",
+     "en": "Makes it half transparent"
+    },
+    {
+     "key": "D",
+     "en": "Makes its text bold"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Opacity goes from 0 (invisible) to 1 (solid) and applies to the element and everything inside it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which rule removes the underline from links?",
+   "options": [
+    {
+     "key": "A",
+     "en": "a { underline: off; }"
+    },
+    {
+     "key": "B",
+     "en": "a { text-decoration: none; }"
+    },
+    {
+     "key": "C",
+     "en": "a { font-style: none; }"
+    },
+    {
+     "key": "D",
+     "en": "a { border: none; }"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "text-decoration controls underlines and strike-through lines. Links are underlined by default.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "What does !important do in a CSS declaration?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Marks it as a comment"
+    },
+    {
+     "key": "B",
+     "en": "Makes it win over other rules for the same property"
+    },
+    {
+     "key": "C",
+     "en": "Makes the page load faster"
+    },
+    {
+     "key": "D",
+     "en": "Applies it only on phones"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "color: red !important; beats even more specific selectors. Use it rarely, as it makes styles hard to change later.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "An element styled with height: 50vh is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "50 pixels high"
+    },
+    {
+     "key": "B",
+     "en": "Half the height of the browser window"
+    },
+    {
+     "key": "C",
+     "en": "Half the height of its parent"
+    },
+    {
+     "key": "D",
+     "en": "50% of the font size"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "vh means 1% of the viewport height and vw 1% of its width. 100vh fills the screen.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "What does the ::before pseudo-element do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Selects the previous sibling element"
+    },
+    {
+     "key": "B",
+     "en": "Runs a script before the page loads"
+    },
+    {
+     "key": "C",
+     "en": "Styles the element before it is clicked"
+    },
+    {
+     "key": "D",
+     "en": "Inserts generated content before the element's own content"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "It needs a content property, for example p::before { content: \"Note: \"; }. ::after inserts content at the end.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "Which property makes a change, such as a colour on hover, happen smoothly over time?",
+   "options": [
+    {
+     "key": "A",
+     "en": "animation-name only"
+    },
+    {
+     "key": "B",
+     "en": "opacity"
+    },
+    {
+     "key": "C",
+     "en": "z-index"
+    },
+    {
+     "key": "D",
+     "en": "transition"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "button { transition: background-color 0.3s; } fades the colour change over 0.3 seconds instead of switching at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "css",
+   "stem_en": "How do you apply the same rule to both h1 and h2 elements?",
+   "options": [
+    {
+     "key": "A",
+     "en": "h1 h2 { ... }"
+    },
+    {
+     "key": "B",
+     "en": "h1, h2 { ... }"
+    },
+    {
+     "key": "C",
+     "en": "h1 + h2 { ... }"
+    },
+    {
+     "key": "D",
+     "en": "h1.h2 { ... }"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A comma groups selectors. Without the comma, h1 h2 would mean an h2 inside an h1.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which link opens the user's email program with a new message to info@example.com?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<a href=\"mailto:info@example.com\">"
+    },
+    {
+     "key": "B",
+     "en": "<a href=\"email:info@example.com\">"
+    },
+    {
+     "key": "C",
+     "en": "<mail to=\"info@example.com\">"
+    },
+    {
+     "key": "D",
+     "en": "<a src=\"info@example.com\">"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The mailto: scheme opens a new email. tel: works the same way for phone numbers on mobiles.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which attribute makes a table cell stretch down over several rows?",
+   "options": [
+    {
+     "key": "A",
+     "en": "rowspan"
+    },
+    {
+     "key": "B",
+     "en": "colspan"
+    },
+    {
+     "key": "C",
+     "en": "rows"
+    },
+    {
+     "key": "D",
+     "en": "span-row"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "<td rowspan=\"2\"> covers two rows. colspan does the same across columns.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "How is a <label> linked to the input box with id=\"name\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<label id=\"name\">"
+    },
+    {
+     "key": "B",
+     "en": "<label name=\"for\">"
+    },
+    {
+     "key": "C",
+     "en": "<label href=\"name\">"
+    },
+    {
+     "key": "D",
+     "en": "<label for=\"name\">"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The for attribute matches the input's id. Clicking the label then puts the cursor in the box, and screen readers read the label aloud.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which form element gives a box for typing several lines of text, such as an address?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<input type=\"text\">"
+    },
+    {
+     "key": "B",
+     "en": "<select>"
+    },
+    {
+     "key": "C",
+     "en": "<textarea>"
+    },
+    {
+     "key": "D",
+     "en": "<option>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "<textarea rows=\"4\"> holds multi-line text. <input type=\"text\"> allows only one line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "What is the difference when a form uses method=\"post\" instead of method=\"get\"?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The data is sent by email"
+    },
+    {
+     "key": "B",
+     "en": "The form cannot be submitted"
+    },
+    {
+     "key": "C",
+     "en": "The data is sent in the request body, not shown in the URL"
+    },
+    {
+     "key": "D",
+     "en": "The data is saved in the browser only"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "GET adds the fields to the URL, such as ?name=Ravi, so it suits searches. POST suits passwords and large data.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "html-css",
+   "topic": "html",
+   "stem_en": "Which tag draws a horizontal line to separate parts of a page?",
+   "options": [
+    {
+     "key": "A",
+     "en": "<br>"
+    },
+    {
+     "key": "B",
+     "en": "<line>"
+    },
+    {
+     "key": "C",
+     "en": "<hr>"
+    },
+    {
+     "key": "D",
+     "en": "<hl>"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "<hr> is a thematic break shown as a horizontal rule. <br> only starts a new line.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which aggregate function returns the lowest value in a column?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LOW()"
+    },
+    {
+     "key": "B",
+     "en": "MIN()"
+    },
+    {
+     "key": "C",
+     "en": "SMALL()"
+    },
+    {
+     "key": "D",
+     "en": "BOTTOM()"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "SELECT MIN(marks) FROM students; gives the lowest marks. MAX, SUM, AVG and COUNT are the other common aggregates.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which condition finds students whose city is either Bhopal or Indore?",
+   "options": [
+    {
+     "key": "A",
+     "en": "WHERE city IN ('Bhopal', 'Indore')"
+    },
+    {
+     "key": "B",
+     "en": "WHERE city = 'Bhopal' AND city = 'Indore'"
+    },
+    {
+     "key": "C",
+     "en": "WHERE city BETWEEN 'Bhopal' AND 'Indore'"
+    },
+    {
+     "key": "D",
+     "en": "WHERE city LIKE 'Bhopal, Indore'"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "IN matches any value in the list, the same as city = 'Bhopal' OR city = 'Indore'. With AND, no row can match.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which pattern finds names whose second letter is a?",
+   "options": [
+    {
+     "key": "A",
+     "en": "LIKE '%a%'"
+    },
+    {
+     "key": "B",
+     "en": "LIKE 'a%'"
+    },
+    {
+     "key": "C",
+     "en": "LIKE '%a_'"
+    },
+    {
+     "key": "D",
+     "en": "LIKE '_a%'"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "In LIKE, _ stands for exactly one character and % for any number of characters, including none.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which MySQL function joins first_name, a space and last_name into one value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "JOIN(first_name, last_name)"
+    },
+    {
+     "key": "B",
+     "en": "first_name + ' ' + last_name"
+    },
+    {
+     "key": "C",
+     "en": "MERGE(first_name, last_name)"
+    },
+    {
+     "key": "D",
+     "en": "CONCAT(first_name, ' ', last_name)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "CONCAT joins any number of strings. In MySQL the + sign adds numbers; it does not join text.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which MySQL function returns the current date and time together?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CURDATE()"
+    },
+    {
+     "key": "B",
+     "en": "TODAY()"
+    },
+    {
+     "key": "C",
+     "en": "NOW()"
+    },
+    {
+     "key": "D",
+     "en": "TIME()"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "NOW() gives a value such as 2026-12-30 10:15:00. CURDATE() gives only the date.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which clause lists the highest marks first and sorts equal marks by name A to Z?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ORDER BY marks DESC, name ASC"
+    },
+    {
+     "key": "B",
+     "en": "ORDER BY name, marks DESC"
+    },
+    {
+     "key": "C",
+     "en": "SORT BY marks DESC AND name"
+    },
+    {
+     "key": "D",
+     "en": "GROUP BY marks DESC, name"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Rows are sorted by the first column, and the second column is used only to break ties. ASC is the default.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "What does SELECT ROUND(15.678, 1); return?",
+   "options": [
+    {
+     "key": "A",
+     "en": "15.6"
+    },
+    {
+     "key": "B",
+     "en": "16"
+    },
+    {
+     "key": "C",
+     "en": "15.68"
+    },
+    {
+     "key": "D",
+     "en": "15.7"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "ROUND(x, 1) keeps one decimal place and rounds the rest: 15.678 becomes 15.7. ROUND(15.678) gives 16.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "queries",
+   "stem_en": "Which operator means \"not equal to\" in a MySQL WHERE clause?",
+   "options": [
+    {
+     "key": "A",
+     "en": "=!"
+    },
+    {
+     "key": "B",
+     "en": "<>"
+    },
+    {
+     "key": "C",
+     "en": "><"
+    },
+    {
+     "key": "D",
+     "en": "=="
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Both <> and != mean not equal in MySQL. WHERE trade <> 'COPA' finds every other trade.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement shows the columns and data types of the table students?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SHOW students;"
+    },
+    {
+     "key": "B",
+     "en": "SELECT TYPE FROM students;"
+    },
+    {
+     "key": "C",
+     "en": "DESCRIBE students;"
+    },
+    {
+     "key": "D",
+     "en": "LIST students;"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "DESCRIBE (or DESC) lists each column with its type, whether it allows NULL, its key and its default value.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement lists the tables in the current database?",
+   "options": [
+    {
+     "key": "A",
+     "en": "SHOW DATABASES;"
+    },
+    {
+     "key": "B",
+     "en": "SELECT * FROM tables;"
+    },
+    {
+     "key": "C",
+     "en": "SHOW TABLES;"
+    },
+    {
+     "key": "D",
+     "en": "LIST ALL;"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "SHOW TABLES lists the tables of the database chosen with USE. SHOW DATABASES lists the databases.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement makes the database school the one that later queries work on?",
+   "options": [
+    {
+     "key": "A",
+     "en": "USE school;"
+    },
+    {
+     "key": "B",
+     "en": "OPEN school;"
+    },
+    {
+     "key": "C",
+     "en": "SELECT school;"
+    },
+    {
+     "key": "D",
+     "en": "CONNECT school;"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "After USE school; you can write SELECT * FROM students without writing school.students each time.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which constraint gives a column a value automatically when an INSERT does not supply one?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CHECK"
+    },
+    {
+     "key": "B",
+     "en": "UNIQUE"
+    },
+    {
+     "key": "C",
+     "en": "PRIMARY KEY"
+    },
+    {
+     "key": "D",
+     "en": "DEFAULT"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "city VARCHAR(30) DEFAULT 'Bhopal' stores Bhopal whenever no city is given.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which constraint stops marks below 0 from being stored?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DEFAULT 0"
+    },
+    {
+     "key": "B",
+     "en": "NOT NULL"
+    },
+    {
+     "key": "C",
+     "en": "UNIQUE (marks)"
+    },
+    {
+     "key": "D",
+     "en": "CHECK (marks >= 0)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A CHECK constraint tests each new or changed row. MySQL enforces CHECK from version 8.0.16.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which statement removes the column phone from the table students?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DELETE phone FROM students;"
+    },
+    {
+     "key": "B",
+     "en": "ALTER TABLE students DROP COLUMN phone;"
+    },
+    {
+     "key": "C",
+     "en": "DROP TABLE students.phone;"
+    },
+    {
+     "key": "D",
+     "en": "UPDATE students REMOVE phone;"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Column changes use ALTER TABLE: ADD, MODIFY or DROP COLUMN. DELETE removes rows, not columns.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "How is CHAR(10) different from VARCHAR(10)?",
+   "options": [
+    {
+     "key": "A",
+     "en": "CHAR holds numbers only"
+    },
+    {
+     "key": "B",
+     "en": "VARCHAR cannot hold spaces"
+    },
+    {
+     "key": "C",
+     "en": "There is no difference"
+    },
+    {
+     "key": "D",
+     "en": "CHAR always stores 10 characters, padding with spaces; VARCHAR stores only what is entered"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "CHAR suits fixed-length codes such as a 6-digit PIN code. VARCHAR saves space for names of different lengths.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "In which format does MySQL store a DATE value?",
+   "options": [
+    {
+     "key": "A",
+     "en": "DD-MM-YYYY"
+    },
+    {
+     "key": "B",
+     "en": "MM/DD/YYYY"
+    },
+    {
+     "key": "C",
+     "en": "YYYY-MM-DD"
+    },
+    {
+     "key": "D",
+     "en": "DD.MM.YY"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Dates are written as '2026-01-26'. DATE_FORMAT() can show them in other formats, such as 26-01-2026.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "Which data type is best for storing fees such as 12500.50 exactly?",
+   "options": [
+    {
+     "key": "A",
+     "en": "FLOAT"
+    },
+    {
+     "key": "B",
+     "en": "DECIMAL(10,2)"
+    },
+    {
+     "key": "C",
+     "en": "VARCHAR(10)"
+    },
+    {
+     "key": "D",
+     "en": "INT"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "DECIMAL stores exact values with a fixed number of decimal places. FLOAT can give tiny rounding errors, and INT drops the paise.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "mysql",
+   "topic": "ddl-dml",
+   "stem_en": "How can two rows be added to students in one statement?",
+   "options": [
+    {
+     "key": "A",
+     "en": "INSERT TWO INTO students ..."
+    },
+    {
+     "key": "B",
+     "en": "ADD ROWS students (1, 'Asha') AND (2, 'Ravi');"
+    },
+    {
+     "key": "C",
+     "en": "INSERT INTO students (roll, name) VALUES (1, 'Asha'), (2, 'Ravi');"
+    },
+    {
+     "key": "D",
+     "en": "UPDATE students ADD (1, 'Asha'), (2, 'Ravi');"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "One VALUES list can hold several bracketed rows separated by commas. It is faster than one INSERT per row.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}

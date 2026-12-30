@@ -1,0 +1,2806 @@
+{
+ "format": "copa-iti-questions/v1",
+ "title": "IT, Networking and AI - Practice Set 5 (100 Questions)",
+ "questions": [
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Who first used the term \"Artificial Intelligence\", at the Dartmouth conference in 1956?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Alan Turing"
+    },
+    {
+     "key": "B",
+     "en": "John McCarthy"
+    },
+    {
+     "key": "C",
+     "en": "Charles Babbage"
+    },
+    {
+     "key": "D",
+     "en": "Tim Berners-Lee"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "John McCarthy named the field in 1956 and later created the LISP language. Alan Turing proposed the Turing test in 1950.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Microsoft's AI assistant, built into Windows, Edge and Microsoft 365 apps, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Siri"
+    },
+    {
+     "key": "B",
+     "en": "Alexa"
+    },
+    {
+     "key": "C",
+     "en": "Bard"
+    },
+    {
+     "key": "D",
+     "en": "Copilot"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Copilot drafts text, summarises documents and answers questions inside Microsoft apps. GitHub Copilot is a related tool that suggests code.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Bhashini, launched by the Government of India, uses AI to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Translate and speak across Indian languages"
+    },
+    {
+     "key": "B",
+     "en": "Predict the weather"
+    },
+    {
+     "key": "C",
+     "en": "Run railway signals"
+    },
+    {
+     "key": "D",
+     "en": "Check income tax returns"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Bhashini (National Language Translation Mission) offers translation, speech-to-text and text-to-speech in Indian languages, so services reach people in their own language.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Claude, an AI assistant, is made by which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Anthropic"
+    },
+    {
+     "key": "B",
+     "en": "OpenAI"
+    },
+    {
+     "key": "C",
+     "en": "Google"
+    },
+    {
+     "key": "D",
+     "en": "Meta"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Claude is made by Anthropic. ChatGPT is from OpenAI and Gemini is from Google.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "The image generator DALL·E was made by which company?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adobe"
+    },
+    {
+     "key": "B",
+     "en": "Microsoft only"
+    },
+    {
+     "key": "C",
+     "en": "Canva"
+    },
+    {
+     "key": "D",
+     "en": "OpenAI"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "DALL·E makes pictures from text descriptions, like Midjourney. OpenAI also makes ChatGPT.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Which kind of chip is mainly used to train large AI models, because it does thousands of calculations in parallel?",
+   "options": [
+    {
+     "key": "A",
+     "en": "GPU (graphics processing unit)"
+    },
+    {
+     "key": "B",
+     "en": "CMOS chip"
+    },
+    {
+     "key": "C",
+     "en": "BIOS chip"
+    },
+    {
+     "key": "D",
+     "en": "Sound chip"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "GPUs were made for graphics but are ideal for the matrix maths of neural networks. Special AI chips such as TPUs do the same job.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Which neural network design, introduced by Google researchers in 2017, is the basis of most modern chatbots?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Perceptron only"
+    },
+    {
+     "key": "B",
+     "en": "Decision tree"
+    },
+    {
+     "key": "C",
+     "en": "Expert system"
+    },
+    {
+     "key": "D",
+     "en": "Transformer"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The paper \"Attention Is All You Need\" introduced the Transformer. The T in GPT stands for Transformer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "In a chatbot, the \"context window\" is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The amount of text the model can take into account at one time"
+    },
+    {
+     "key": "B",
+     "en": "The browser window where it runs"
+    },
+    {
+     "key": "C",
+     "en": "The time limit for an answer"
+    },
+    {
+     "key": "D",
+     "en": "The list of languages it knows"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It is measured in tokens. Text beyond the window, such as the start of a very long chat, is no longer seen by the model.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "What does RAG (retrieval-augmented generation) mean?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The AI answers only from memory"
+    },
+    {
+     "key": "B",
+     "en": "The AI deletes old data"
+    },
+    {
+     "key": "C",
+     "en": "The AI first looks up relevant documents and then writes its answer using them"
+    },
+    {
+     "key": "D",
+     "en": "The AI writes random answers"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "RAG lets a chatbot answer from an institute's own notes or rules and reduces made-up answers, because it quotes real sources.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Further training an existing AI model on a smaller set of examples for one task is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Overclocking"
+    },
+    {
+     "key": "B",
+     "en": "Fine-tuning"
+    },
+    {
+     "key": "C",
+     "en": "Prompting"
+    },
+    {
+     "key": "D",
+     "en": "Compiling"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Fine-tuning adapts a general model, for example to medical text or one company's style, without training it from scratch.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Giving an AI a few solved examples in the prompt before asking the real question is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Zero-shot prompting"
+    },
+    {
+     "key": "B",
+     "en": "Few-shot prompting"
+    },
+    {
+     "key": "C",
+     "en": "Fine-tuning"
+    },
+    {
+     "key": "D",
+     "en": "Overfitting"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Examples show the model the format and style wanted. Zero-shot prompting asks without any examples.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "An AI that can understand and produce text, images and sound together is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narrow AI"
+    },
+    {
+     "key": "B",
+     "en": "Rule-based AI"
+    },
+    {
+     "key": "C",
+     "en": "Offline AI"
+    },
+    {
+     "key": "D",
+     "en": "Multimodal AI"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A multimodal assistant can read a photo of a circuit and answer questions about it in text or speech.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "AI built to do one particular job, such as face recognition or a chess engine, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Narrow (weak) AI"
+    },
+    {
+     "key": "B",
+     "en": "General AI (AGI)"
+    },
+    {
+     "key": "C",
+     "en": "Super AI"
+    },
+    {
+     "key": "D",
+     "en": "Human AI"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "All AI in use today is narrow AI. Artificial general intelligence, able to do any task a human can, does not yet exist.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "An email spam filter that sorts messages into \"spam\" or \"not spam\" is doing which machine-learning task?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Regression"
+    },
+    {
+     "key": "B",
+     "en": "Clustering"
+    },
+    {
+     "key": "C",
+     "en": "Classification"
+    },
+    {
+     "key": "D",
+     "en": "Translation"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Classification puts items into fixed categories. Regression predicts a number instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Predicting the price of a house from its size and location is which machine-learning task?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Classification"
+    },
+    {
+     "key": "B",
+     "en": "Regression"
+    },
+    {
+     "key": "C",
+     "en": "Clustering"
+    },
+    {
+     "key": "D",
+     "en": "Encryption"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Regression predicts a continuous number such as a price, a temperature or marks.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "In a language model, what does a higher \"temperature\" setting do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Makes the computer run hotter"
+    },
+    {
+     "key": "B",
+     "en": "Makes answers shorter"
+    },
+    {
+     "key": "C",
+     "en": "Makes the model more accurate on facts"
+    },
+    {
+     "key": "D",
+     "en": "Makes the answers more varied and creative, but less predictable"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Low temperature gives focused, repeatable answers. High temperature picks less likely words, which suits brainstorming more than facts.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "An AI agent is different from a simple chatbot because it:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Only answers yes or no"
+    },
+    {
+     "key": "B",
+     "en": "Plans steps and uses tools, such as search or files, to complete a task"
+    },
+    {
+     "key": "C",
+     "en": "Works without any computer"
+    },
+    {
+     "key": "D",
+     "en": "Cannot use the internet at all"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An agent can, for example, search the web, fill a spreadsheet and send a summary, checking its results as it goes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Explainable AI (XAI) aims to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Make AI run faster"
+    },
+    {
+     "key": "B",
+     "en": "Hide how AI works"
+    },
+    {
+     "key": "C",
+     "en": "Replace all programmers"
+    },
+    {
+     "key": "D",
+     "en": "Make it clear to people why the AI gave a decision"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "If a loan is refused by an AI system, explainable AI shows which factors led to it, so it can be checked for errors and bias.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "The IndiaAI Mission is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A Government of India programme to build AI computing, datasets and skills"
+    },
+    {
+     "key": "B",
+     "en": "A private chatbot app"
+    },
+    {
+     "key": "C",
+     "en": "A space mission"
+    },
+    {
+     "key": "D",
+     "en": "A railway booking system"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "It funds shared GPU computing, Indian datasets, AI startups and training, so that AI is built and used in India.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "ai-tools",
+   "topic": "basics",
+   "stem_en": "Tagging thousands of photos as \"cat\" or \"dog\" before training a model is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Data deletion"
+    },
+    {
+     "key": "B",
+     "en": "Encryption"
+    },
+    {
+     "key": "C",
+     "en": "Data labelling"
+    },
+    {
+     "key": "D",
+     "en": "Formatting"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Supervised learning needs labelled examples. Labelling is slow, careful work, often done by people.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Processing data close to where it is produced, such as in a factory or a phone, instead of in a distant data centre, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mainframe computing"
+    },
+    {
+     "key": "B",
+     "en": "Batch computing"
+    },
+    {
+     "key": "C",
+     "en": "Grid printing"
+    },
+    {
+     "key": "D",
+     "en": "Edge computing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Edge computing cuts delay and saves bandwidth. Self-driving cars and CCTV analysis use it because they cannot wait for a far server.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Separate data centres inside one cloud region, with their own power and cooling, are called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Subnets"
+    },
+    {
+     "key": "B",
+     "en": "Hypervisors"
+    },
+    {
+     "key": "C",
+     "en": "Availability zones"
+    },
+    {
+     "key": "D",
+     "en": "Edge caches"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Running an app in two or more zones keeps it up if one data centre fails.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "The agreement in which a cloud provider promises a level of uptime and support is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "SRS"
+    },
+    {
+     "key": "B",
+     "en": "SLA (Service Level Agreement)"
+    },
+    {
+     "key": "C",
+     "en": "URL"
+    },
+    {
+     "key": "D",
+     "en": "API"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "An SLA might promise 99.9% uptime and give service credits if the provider falls short.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "A cloud service promises 99.9% uptime. About how much downtime does this allow in a year?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 8.8 hours"
+    },
+    {
+     "key": "B",
+     "en": "About 3.6 days"
+    },
+    {
+     "key": "C",
+     "en": "About 53 minutes"
+    },
+    {
+     "key": "D",
+     "en": "None at all"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A year has 8,760 hours and 0.1% of that is about 8.76 hours. 99.99% would allow only about 53 minutes.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Which cloud service shares incoming traffic across several servers so that no single server is overloaded?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Hypervisor"
+    },
+    {
+     "key": "B",
+     "en": "Load balancer"
+    },
+    {
+     "key": "C",
+     "en": "Firewall rule"
+    },
+    {
+     "key": "D",
+     "en": "Object storage"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A load balancer also stops sending traffic to a server that fails its health check.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "When an organisation finds it hard and costly to move from one cloud provider to another, this is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Vendor lock-in"
+    },
+    {
+     "key": "B",
+     "en": "Multi-tenancy"
+    },
+    {
+     "key": "C",
+     "en": "Elasticity"
+    },
+    {
+     "key": "D",
+     "en": "Virtualisation"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Using a provider's special services makes moving hard. Open standards and containers reduce lock-in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "MeghRaj is the name of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The Government of India's cloud computing initiative (GI Cloud)"
+    },
+    {
+     "key": "B",
+     "en": "A weather satellite"
+    },
+    {
+     "key": "C",
+     "en": "A UPI app"
+    },
+    {
+     "key": "D",
+     "en": "A supercomputer at ISRO"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "MeghRaj (megh means cloud) helps government departments use shared cloud services from empanelled providers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Moving to the cloud usually changes IT spending from capital expenditure (CapEx) to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Operating expenditure (OpEx)"
+    },
+    {
+     "key": "B",
+     "en": "No expenditure at all"
+    },
+    {
+     "key": "C",
+     "en": "Tax expenditure"
+    },
+    {
+     "key": "D",
+     "en": "One-time expenditure only"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Instead of buying servers up front, the organisation pays a monthly bill for what it uses.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Which kind of cloud storage is cheapest for old records that are rarely opened, though slow to retrieve?",
+   "options": [
+    {
+     "key": "A",
+     "en": "RAM disk"
+    },
+    {
+     "key": "B",
+     "en": "Archive (cold) storage"
+    },
+    {
+     "key": "C",
+     "en": "Cache memory"
+    },
+    {
+     "key": "D",
+     "en": "CDN storage"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Archive tiers such as Amazon S3 Glacier cost very little per GB but can take minutes or hours to bring data back.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Under the \"shared responsibility model\" of public cloud:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The provider is responsible for everything"
+    },
+    {
+     "key": "B",
+     "en": "The customer must guard the provider's buildings"
+    },
+    {
+     "key": "C",
+     "en": "Nobody is responsible for security"
+    },
+    {
+     "key": "D",
+     "en": "The provider secures the data centres and hardware; the customer secures its own data, accounts and settings"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Most cloud data leaks come from customer mistakes, such as storage left open to the public or weak passwords.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Creating cloud servers and networks from code files, such as with Terraform, instead of clicking in a console, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Software as a Service"
+    },
+    {
+     "key": "B",
+     "en": "Pair programming"
+    },
+    {
+     "key": "C",
+     "en": "Code review"
+    },
+    {
+     "key": "D",
+     "en": "Infrastructure as Code (IaC)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The same file can build identical setups again and again, and changes are tracked in version control.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "Docker packages an application with everything it needs to run into a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Virtual hard disk only"
+    },
+    {
+     "key": "B",
+     "en": "Container image"
+    },
+    {
+     "key": "C",
+     "en": "ZIP email"
+    },
+    {
+     "key": "D",
+     "en": "BIOS update"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The image runs the same way on a laptop, a server or the cloud. Running copies of an image are called containers.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "cloud",
+   "stem_en": "A point-in-time copy of a cloud virtual disk, used to roll back or make a new server, is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Template literal"
+    },
+    {
+     "key": "B",
+     "en": "Thumbnail"
+    },
+    {
+     "key": "C",
+     "en": "Snapshot"
+    },
+    {
+     "key": "D",
+     "en": "Patch"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Take a snapshot before a risky update; if it goes wrong, restore the disk to that moment.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Before starting a project, the study that checks whether it is technically, financially and practically possible is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Unit test"
+    },
+    {
+     "key": "B",
+     "en": "Code review"
+    },
+    {
+     "key": "C",
+     "en": "Feasibility study"
+    },
+    {
+     "key": "D",
+     "en": "Maintenance phase"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The feasibility study decides whether the project should go ahead at all, before money is spent on design and coding.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "In software engineering, RAD stands for:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Random Access Design"
+    },
+    {
+     "key": "B",
+     "en": "Rapid Application Development"
+    },
+    {
+     "key": "C",
+     "en": "Requirement Analysis Document"
+    },
+    {
+     "key": "D",
+     "en": "Rapid Automated Debugging"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "RAD builds prototypes quickly with reusable parts and frequent user feedback, rather than long planning.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Which model delivers the software in parts, each adding more features to what was delivered before?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Waterfall model"
+    },
+    {
+     "key": "B",
+     "en": "Big Bang model"
+    },
+    {
+     "key": "C",
+     "en": "V-model"
+    },
+    {
+     "key": "D",
+     "en": "Incremental model"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Users get a working core early, and each increment adds features, for example login first, then fees, then results.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "A board with \"To Do\", \"Doing\" and \"Done\" columns, where task cards move across, is used in:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Kanban"
+    },
+    {
+     "key": "B",
+     "en": "Waterfall"
+    },
+    {
+     "key": "C",
+     "en": "COCOMO"
+    },
+    {
+     "key": "D",
+     "en": "Black box testing"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Kanban makes work visible and limits how many tasks are in progress at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "In Scrum, the short meeting held every day where the team shares progress and problems is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sprint review"
+    },
+    {
+     "key": "B",
+     "en": "Daily Scrum (stand-up)"
+    },
+    {
+     "key": "C",
+     "en": "Release planning"
+    },
+    {
+     "key": "D",
+     "en": "Annual appraisal"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It is limited to about 15 minutes, and people often stand to keep it short.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "In Scrum, the Scrum Master's main job is to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Write all the code"
+    },
+    {
+     "key": "B",
+     "en": "Own and order the product backlog"
+    },
+    {
+     "key": "C",
+     "en": "Test the software alone"
+    },
+    {
+     "key": "D",
+     "en": "Help the team follow Scrum and remove obstacles"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The Scrum Master is a coach, not a boss. The Product Owner orders the backlog and the developers do the work.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "\"As a student, I want to see my marks online so that I do not have to visit the office.\" This is an example of a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Test case"
+    },
+    {
+     "key": "B",
+     "en": "User story"
+    },
+    {
+     "key": "C",
+     "en": "Bug report"
+    },
+    {
+     "key": "D",
+     "en": "Data flow diagram"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "User stories describe a need from the user's point of view: who, what and why. They are used in Agile.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Which testing checks that separately tested modules work correctly together?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Unit testing"
+    },
+    {
+     "key": "B",
+     "en": "Acceptance testing"
+    },
+    {
+     "key": "C",
+     "en": "Static testing"
+    },
+    {
+     "key": "D",
+     "en": "Integration testing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Unit testing checks each part alone. Integration testing then checks how they work together, for example login passing the user to the fees module.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Testing the complete, combined software against the requirements is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Unit testing"
+    },
+    {
+     "key": "B",
+     "en": "Code review"
+    },
+    {
+     "key": "C",
+     "en": "System testing"
+    },
+    {
+     "key": "D",
+     "en": "Alpha coding"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "System testing comes after integration testing and before user acceptance testing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "A quick test that a new build starts and its main functions work, before detailed testing, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Stress testing"
+    },
+    {
+     "key": "B",
+     "en": "Regression testing"
+    },
+    {
+     "key": "C",
+     "en": "Beta testing"
+    },
+    {
+     "key": "D",
+     "en": "Smoke testing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "If the smoke test fails, the build is sent back at once instead of wasting time on full testing.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "In a flowchart, which symbol is used for a decision such as \"Marks ≥ 40?\"",
+   "options": [
+    {
+     "key": "A",
+     "en": "Rectangle"
+    },
+    {
+     "key": "B",
+     "en": "Oval"
+    },
+    {
+     "key": "C",
+     "en": "Diamond"
+    },
+    {
+     "key": "D",
+     "en": "Parallelogram"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A diamond has a yes and a no exit. Ovals are start and end, rectangles are processes and parallelograms are input or output.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Which chart shows project tasks as bars along a timeline?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pie chart"
+    },
+    {
+     "key": "B",
+     "en": "Flowchart"
+    },
+    {
+     "key": "C",
+     "en": "Gantt chart"
+    },
+    {
+     "key": "D",
+     "en": "ER diagram"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "A Gantt chart shows when each task starts and ends and which tasks overlap. It is used to plan and track projects.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Which diagram shows how data moves between processes, data stores and outside entities in a system?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Gantt chart"
+    },
+    {
+     "key": "B",
+     "en": "Class diagram"
+    },
+    {
+     "key": "C",
+     "en": "Pie chart"
+    },
+    {
+     "key": "D",
+     "en": "Data Flow Diagram (DFD)"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "A DFD shows where data comes from, how it is processed and where it is stored. Level 0 is the context diagram.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Changing software so that it keeps working on a new operating system version is which type of maintenance?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Corrective maintenance"
+    },
+    {
+     "key": "B",
+     "en": "Perfective maintenance"
+    },
+    {
+     "key": "C",
+     "en": "Adaptive maintenance"
+    },
+    {
+     "key": "D",
+     "en": "Preventive maintenance"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Corrective fixes bugs, adaptive suits a changed environment, perfective adds or improves features and preventive makes future problems less likely.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "An MVP (minimum viable product) is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "The most valuable programmer"
+    },
+    {
+     "key": "B",
+     "en": "The final, complete product"
+    },
+    {
+     "key": "C",
+     "en": "A type of database"
+    },
+    {
+     "key": "D",
+     "en": "A first version with just enough features for early users to try and give feedback"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "An MVP tests whether the idea is useful before a lot of time is spent building every feature.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "The Scrum meeting at the end of a sprint, where the team discusses how to work better next time, is the:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Sprint planning"
+    },
+    {
+     "key": "B",
+     "en": "Daily Scrum"
+    },
+    {
+     "key": "C",
+     "en": "Sprint retrospective"
+    },
+    {
+     "key": "D",
+     "en": "Product backlog"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The sprint review shows the work to stakeholders; the retrospective looks at the team's own process.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "Automatically building and testing the code every time a developer pushes a change is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Waterfall testing"
+    },
+    {
+     "key": "B",
+     "en": "Manual deployment"
+    },
+    {
+     "key": "C",
+     "en": "Continuous Integration (CI)"
+    },
+    {
+     "key": "D",
+     "en": "Code freezing"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "CI finds mistakes within minutes of a change. Continuous Delivery or Deployment (CD) then releases the tested code.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cloud-sdlc",
+   "topic": "sdlc",
+   "stem_en": "On GitHub, asking for your branch's changes to be reviewed and merged into the main branch is done by opening a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Pull request"
+    },
+    {
+     "key": "B",
+     "en": "Fork bomb"
+    },
+    {
+     "key": "C",
+     "en": "Issue template"
+    },
+    {
+     "key": "D",
+     "en": "Release tag"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Team members review the pull request, comment on the code and run tests before it is merged.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act lets the Central Government block public access to websites or apps in the interest of the security of India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 66A"
+    },
+    {
+     "key": "B",
+     "en": "Section 69A"
+    },
+    {
+     "key": "C",
+     "en": "Section 43"
+    },
+    {
+     "key": "D",
+     "en": "Section 79"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Section 69A was used in 2020 to block many mobile apps. Section 69 covers interception and monitoring.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act punishes publishing or sending material containing sexually explicit acts in electronic form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 65"
+    },
+    {
+     "key": "B",
+     "en": "Section 67A"
+    },
+    {
+     "key": "C",
+     "en": "Section 66C"
+    },
+    {
+     "key": "D",
+     "en": "Section 72"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Section 67 covers obscene material, 67A sexually explicit acts and 67B such material involving children.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which section of the IT Act punishes a service provider who discloses a person's personal information in breach of a lawful contract?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Section 72A"
+    },
+    {
+     "key": "B",
+     "en": "Section 66F"
+    },
+    {
+     "key": "C",
+     "en": "Section 70"
+    },
+    {
+     "key": "D",
+     "en": "Section 65"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Section 72A was added in 2008. Section 72 covers breach of confidentiality by officials who got the data under the Act.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "The IT Act 2000 was based on which international model law?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The UNCITRAL Model Law on Electronic Commerce"
+    },
+    {
+     "key": "B",
+     "en": "The Budapest Convention"
+    },
+    {
+     "key": "C",
+     "en": "The GDPR"
+    },
+    {
+     "key": "D",
+     "en": "The Berne Convention"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The UN Commission on International Trade Law adopted the model law in 1996, and India followed it to give e-commerce a legal base.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "How many sections did the IT Act 2000 have when it was passed?",
+   "options": [
+    {
+     "key": "A",
+     "en": "66"
+    },
+    {
+     "key": "B",
+     "en": "94"
+    },
+    {
+     "key": "C",
+     "en": "120"
+    },
+    {
+     "key": "D",
+     "en": "45"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It had 94 sections in 13 chapters, with 4 schedules. The 2008 amendment added new sections such as 66A to 66F.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "The IT (Amendment) Act 2008 widened \"digital signature\" to which technology-neutral term?",
+   "options": [
+    {
+     "key": "A",
+     "en": "E-stamp"
+    },
+    {
+     "key": "B",
+     "en": "Biometric seal"
+    },
+    {
+     "key": "C",
+     "en": "Electronic signature"
+    },
+    {
+     "key": "D",
+     "en": "Cyber signature"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Electronic signatures include digital signatures and other approved methods, such as Aadhaar-based e-Sign.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Under the IT Act, who issues Digital Signature Certificates to people?",
+   "options": [
+    {
+     "key": "A",
+     "en": "A Certifying Authority licensed by the Controller of Certifying Authorities"
+    },
+    {
+     "key": "B",
+     "en": "The Reserve Bank of India"
+    },
+    {
+     "key": "C",
+     "en": "Any internet service provider"
+    },
+    {
+     "key": "D",
+     "en": "The Election Commission"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "The CCA licenses and supervises Certifying Authorities, which issue the certificates used for e-filing and tenders.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which law, passed in 2023, protects the personal data of people in India in digital form?",
+   "options": [
+    {
+     "key": "A",
+     "en": "The Right to Information Act"
+    },
+    {
+     "key": "B",
+     "en": "The Indian Telegraph Act"
+    },
+    {
+     "key": "C",
+     "en": "The Consumer Protection Act"
+    },
+    {
+     "key": "D",
+     "en": "The Digital Personal Data Protection Act"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The DPDP Act requires consent to use personal data, gives people rights over their data and sets penalties for data breaches.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Which government website is used to report cyber crime online in India?",
+   "options": [
+    {
+     "key": "A",
+     "en": "india.gov.in/complaint"
+    },
+    {
+     "key": "B",
+     "en": "cert-in.gov.in/fraud"
+    },
+    {
+     "key": "C",
+     "en": "mygov.in/police"
+    },
+    {
+     "key": "D",
+     "en": "cybercrime.gov.in"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "The National Cyber Crime Reporting Portal takes complaints online. For money just lost to fraud, also call 1930 at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "What is the maximum punishment under Section 66 (computer-related offences) of the IT Act?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Up to 3 years in jail, a fine of up to Rs 5 lakh, or both"
+    },
+    {
+     "key": "B",
+     "en": "Life imprisonment"
+    },
+    {
+     "key": "C",
+     "en": "A warning only"
+    },
+    {
+     "key": "D",
+     "en": "Up to 10 years in jail"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Section 66 applies when the acts listed in Section 43, such as damaging data or hacking, are done dishonestly or fraudulently.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "The IT Act does not apply to which of these documents?",
+   "options": [
+    {
+     "key": "A",
+     "en": "An email"
+    },
+    {
+     "key": "B",
+     "en": "An online invoice"
+    },
+    {
+     "key": "C",
+     "en": "A will"
+    },
+    {
+     "key": "D",
+     "en": "A digitally signed tender"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The First Schedule leaves out wills, trusts, powers of attorney, most negotiable instruments other than cheques, and contracts for sale of immovable property.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "it-act",
+   "stem_en": "Under CERT-In's directions of 2022, within how many hours must organisations report cyber security incidents to CERT-In?",
+   "options": [
+    {
+     "key": "A",
+     "en": "6 hours"
+    },
+    {
+     "key": "B",
+     "en": "24 hours"
+    },
+    {
+     "key": "C",
+     "en": "72 hours"
+    },
+    {
+     "key": "D",
+     "en": "7 days"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Quick reporting lets CERT-In warn others and respond. CERT-In is India's national agency for cyber incidents.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A fake computer system set up on purpose to attract and study attackers is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Honeypot"
+    },
+    {
+     "key": "B",
+     "en": "Firewall"
+    },
+    {
+     "key": "C",
+     "en": "Sandbox"
+    },
+    {
+     "key": "D",
+     "en": "Proxy"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A honeypot looks valuable but holds nothing real. Watching attackers there shows their methods without risk.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A fraud message sent by SMS, such as \"Your electricity will be cut tonight, call this number\", is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Smishing"
+    },
+    {
+     "key": "B",
+     "en": "Vishing"
+    },
+    {
+     "key": "C",
+     "en": "Spoofing"
+    },
+    {
+     "key": "D",
+     "en": "Spamming filter"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Smishing is SMS phishing. Never call numbers or open links from such messages; check with the official office.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A fraud phone call in which someone pretends to be a bank officer to get your details is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Vishing"
+    },
+    {
+     "key": "B",
+     "en": "Smishing"
+    },
+    {
+     "key": "C",
+     "en": "Hacking"
+    },
+    {
+     "key": "D",
+     "en": "Cookies"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Vishing is voice phishing. Banks never ask for an OTP, PIN or CVV over the phone.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Watching over someone's shoulder to see their ATM PIN or password is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tailgating"
+    },
+    {
+     "key": "B",
+     "en": "Phishing"
+    },
+    {
+     "key": "C",
+     "en": "Spoofing"
+    },
+    {
+     "key": "D",
+     "en": "Shoulder surfing"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Cover the keypad with your hand when typing a PIN, and use a privacy screen on laptops in public places.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Malware that hides deep in the operating system to give an attacker hidden administrator control is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Adware"
+    },
+    {
+     "key": "B",
+     "en": "Cookie"
+    },
+    {
+     "key": "C",
+     "en": "Firewall"
+    },
+    {
+     "key": "D",
+     "en": "Rootkit"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Rootkits hide their own files and processes from antivirus tools. Secure Boot and offline scans help detect them.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Malicious code hidden in a program that runs only when a condition is met, such as a certain date, is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Worm"
+    },
+    {
+     "key": "B",
+     "en": "Logic bomb"
+    },
+    {
+     "key": "C",
+     "en": "Honeypot"
+    },
+    {
+     "key": "D",
+     "en": "Patch"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A logic bomb may be planted by an insider, for example to delete files if the person's name is removed from the payroll.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Software that keeps showing unwanted advertisements, often installed with free programs, is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Firmware"
+    },
+    {
+     "key": "B",
+     "en": "Freeware"
+    },
+    {
+     "key": "C",
+     "en": "Adware"
+    },
+    {
+     "key": "D",
+     "en": "Middleware"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Adware slows the computer and may track browsing. Untick extra offers while installing free software.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A CAPTCHA, such as \"type the letters shown\" or \"tick the boxes with buses\", is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Tell humans apart from automated bots"
+    },
+    {
+     "key": "B",
+     "en": "Speed up the website"
+    },
+    {
+     "key": "C",
+     "en": "Encrypt the password"
+    },
+    {
+     "key": "D",
+     "en": "Store cookies"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "CAPTCHA stands for Completely Automated Public Turing test to tell Computers and Humans Apart.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "In a SIM swap fraud, the criminal:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Steals the phone's charger"
+    },
+    {
+     "key": "B",
+     "en": "Sends spam emails only"
+    },
+    {
+     "key": "C",
+     "en": "Gets a duplicate of the victim's SIM issued, so the OTPs come to the criminal"
+    },
+    {
+     "key": "D",
+     "en": "Cracks the Wi-Fi password"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "If your phone suddenly loses network for a long time, contact your mobile operator and bank at once.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Why is charging a phone from a public USB port at a station risky?",
+   "options": [
+    {
+     "key": "A",
+     "en": "It always overcharges the battery"
+    },
+    {
+     "key": "B",
+     "en": "A tampered port can steal data or install malware through the data lines"
+    },
+    {
+     "key": "C",
+     "en": "It changes the phone number"
+    },
+    {
+     "key": "D",
+     "en": "It deletes the SIM"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "This is called juice jacking. Use your own charger in a wall socket, or a charge-only cable.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "A fake QR code stuck over a real one, so that payments or logins go to a criminal, is called:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Spamming"
+    },
+    {
+     "key": "B",
+     "en": "Quishing (QR phishing)"
+    },
+    {
+     "key": "C",
+     "en": "Tailgating"
+    },
+    {
+     "key": "D",
+     "en": "Encryption"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Before paying, check the name shown by the UPI app. Remember that scanning a QR code to receive money is always a trick.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "cyber-security",
+   "topic": "security",
+   "stem_en": "Fraudsters on a video call pose as police officers and tell a person they are under \"digital arrest\" until they pay. What is true?",
+   "options": [
+    {
+     "key": "A",
+     "en": "There is no such thing as a digital arrest; it is a scam to be reported at 1930"
+    },
+    {
+     "key": "B",
+     "en": "Police can arrest people over video call"
+    },
+    {
+     "key": "C",
+     "en": "The person must pay to avoid jail"
+    },
+    {
+     "key": "D",
+     "en": "Only the CBI can do it"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "Real police do not arrest people or collect money over video calls. Cut the call and report it on 1930 or cybercrime.gov.in.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "Which low-power wireless standard is used by many smart-home sensors and bulbs, forming a mesh network?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Wi-Fi 6"
+    },
+    {
+     "key": "B",
+     "en": "LTE"
+    },
+    {
+     "key": "C",
+     "en": "Zigbee"
+    },
+    {
+     "key": "D",
+     "en": "Ethernet"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Zigbee is based on IEEE 802.15.4. It uses very little power, so a sensor can run for months on a coin cell.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "VoLTE lets a mobile phone:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Connect to Wi-Fi without a password"
+    },
+    {
+     "key": "B",
+     "en": "Charge without a cable"
+    },
+    {
+     "key": "C",
+     "en": "Work without a SIM in all cases"
+    },
+    {
+     "key": "D",
+     "en": "Make voice calls over the 4G LTE data network"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "VoLTE calls connect faster and sound clearer (HD voice) than older 2G and 3G calls.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "An eSIM is:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A SIM built into the phone, set up by downloading a profile from the operator"
+    },
+    {
+     "key": "B",
+     "en": "A SIM card used only for email"
+    },
+    {
+     "key": "C",
+     "en": "A larger SIM card"
+    },
+    {
+     "key": "D",
+     "en": "A SIM that needs no mobile operator"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "With an eSIM there is no plastic card to insert. The operator sends a QR code or profile to activate it.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "When a person travelling in a bus keeps talking as the phone moves from one cell tower's area to the next, the network is doing a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reboot"
+    },
+    {
+     "key": "B",
+     "en": "Factory reset"
+    },
+    {
+     "key": "C",
+     "en": "Handover (handoff)"
+    },
+    {
+     "key": "D",
+     "en": "DNS lookup"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The network passes the call to the next tower without dropping it. Bad handovers cause calls to drop while travelling.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "Starlink provides internet using:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Undersea copper cables"
+    },
+    {
+     "key": "B",
+     "en": "A large group of low Earth orbit satellites"
+    },
+    {
+     "key": "C",
+     "en": "Mobile towers only"
+    },
+    {
+     "key": "D",
+     "en": "Geostationary weather satellites only"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Low Earth orbit satellites are much closer than geostationary ones, so the delay (latency) is far lower.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "A mesh Wi-Fi system is used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Make one device faster by using two cables"
+    },
+    {
+     "key": "B",
+     "en": "Cover a large home or office with several units that work as one network"
+    },
+    {
+     "key": "C",
+     "en": "Block all wireless signals"
+    },
+    {
+     "key": "D",
+     "en": "Replace the internet connection"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "The units pass traffic among themselves, and devices move between them automatically under one network name.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "wireless-mobile",
+   "stem_en": "About how far does a common (class 2) Bluetooth device, such as earphones, reach?",
+   "options": [
+    {
+     "key": "A",
+     "en": "About 1 kilometre"
+    },
+    {
+     "key": "B",
+     "en": "About 10 centimetres"
+    },
+    {
+     "key": "C",
+     "en": "About 10 metres"
+    },
+    {
+     "key": "D",
+     "en": "About 100 kilometres"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Bluetooth is a personal area network technology. Walls and bodies shorten the range further.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "email-communication",
+   "stem_en": "Which link at the bottom of a newsletter email stops further mails from that sender?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Reply All"
+    },
+    {
+     "key": "B",
+     "en": "Forward"
+    },
+    {
+     "key": "C",
+     "en": "Unsubscribe"
+    },
+    {
+     "key": "D",
+     "en": "Bcc"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Genuine senders must give an unsubscribe option. For obvious scams, mark the mail as spam instead of clicking anything.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "email-communication",
+   "stem_en": "What does archiving an email in Gmail do?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Deletes it forever"
+    },
+    {
+     "key": "B",
+     "en": "Removes it from the inbox but keeps it in All Mail"
+    },
+    {
+     "key": "C",
+     "en": "Sends it again"
+    },
+    {
+     "key": "D",
+     "en": "Marks it as spam"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Archived mail can still be searched. Deleted mail goes to the Bin and is erased after 30 days.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "email-communication",
+   "stem_en": "Which feature sends an automatic reply such as \"I am on leave until Monday\" to everyone who writes?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Mail Merge"
+    },
+    {
+     "key": "B",
+     "en": "Blind carbon copy"
+    },
+    {
+     "key": "C",
+     "en": "Out-of-office (vacation) auto-reply"
+    },
+    {
+     "key": "D",
+     "en": "Read receipt"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Turn it on with start and end dates in the email settings, so it stops by itself.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "email-communication",
+   "stem_en": "SPF and DKIM records in DNS help email servers to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Make attachments smaller"
+    },
+    {
+     "key": "B",
+     "en": "Translate emails"
+    },
+    {
+     "key": "C",
+     "en": "Check that mail really comes from the domain it claims to come from"
+    },
+    {
+     "key": "D",
+     "en": "Store mail offline"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Without them it is easy to forge a sender address. Mail failing these checks often goes to spam.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "email-communication",
+   "stem_en": "Microsoft Outlook and Mozilla Thunderbird are examples of:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Email client programs"
+    },
+    {
+     "key": "B",
+     "en": "Web browsers"
+    },
+    {
+     "key": "C",
+     "en": "Search engines"
+    },
+    {
+     "key": "D",
+     "en": "Operating systems"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "An email client downloads and manages mail on the computer. Webmail works inside a browser instead.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A Layer 3 switch is a switch that can also:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Print documents"
+    },
+    {
+     "key": "B",
+     "en": "Route traffic between VLANs or subnets"
+    },
+    {
+     "key": "C",
+     "en": "Act as a modem for DSL"
+    },
+    {
+     "key": "D",
+     "en": "Store files like a NAS"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "It switches frames by MAC address and routes packets by IP address in hardware, so traffic between VLANs stays fast.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A device that lets everyone on a network share one printer is called a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Print server"
+    },
+    {
+     "key": "B",
+     "en": "Proxy server"
+    },
+    {
+     "key": "C",
+     "en": "DNS server"
+    },
+    {
+     "key": "D",
+     "en": "Mail server"
+    }
+   ],
+   "correct": "A",
+   "explanation_en": "A print server manages the queue of print jobs. Many printers have one built in, shown as a network port on the printer.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "In a campus with 50 Wi-Fi access points, which device manages all of them from one place?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Repeater"
+    },
+    {
+     "key": "B",
+     "en": "Modem"
+    },
+    {
+     "key": "C",
+     "en": "Wireless LAN controller"
+    },
+    {
+     "key": "D",
+     "en": "Patch panel"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "The controller pushes the same settings to all access points, manages roaming and shows which devices are connected.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "How does an IPS differ from an IDS?",
+   "options": [
+    {
+     "key": "A",
+     "en": "An IDS blocks traffic; an IPS only logs it"
+    },
+    {
+     "key": "B",
+     "en": "They are the same device"
+    },
+    {
+     "key": "C",
+     "en": "An IPS is a type of cable"
+    },
+    {
+     "key": "D",
+     "en": "An IPS can block suspicious traffic; an IDS only detects it and raises an alert"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "IDS means intrusion detection system and IPS intrusion prevention system. An IPS sits in the path of the traffic.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "devices",
+   "stem_en": "A NAS device on a network is mainly used to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Give out IP addresses"
+    },
+    {
+     "key": "B",
+     "en": "Amplify Wi-Fi signals"
+    },
+    {
+     "key": "C",
+     "en": "Store and share files for the computers on the network"
+    },
+    {
+     "key": "D",
+     "en": "Connect to the ISP"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "NAS means network attached storage: a small box with disks, often in RAID, that users reach like a shared drive.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "transmission-media",
+   "stem_en": "Which twisted-pair category supports 10 Gbps Ethernet over the full 100 metres?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Cat5e"
+    },
+    {
+     "key": "B",
+     "en": "Cat6a"
+    },
+    {
+     "key": "C",
+     "en": "Cat3"
+    },
+    {
+     "key": "D",
+     "en": "Cat5"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "Cat6a has better shielding against crosstalk than Cat6, which carries 10 Gbps only up to about 55 m.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "transmission-media",
+   "stem_en": "Plenum-rated network cable is used in air spaces above false ceilings because:",
+   "options": [
+    {
+     "key": "A",
+     "en": "It is cheaper than other cable"
+    },
+    {
+     "key": "B",
+     "en": "It carries more data"
+    },
+    {
+     "key": "C",
+     "en": "It needs no connectors"
+    },
+    {
+     "key": "D",
+     "en": "Its jacket resists fire and gives off less toxic smoke"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Air spaces spread smoke through the building, so building codes require fire-resistant plenum cable there.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 3
+  },
+  {
+   "subject": "networking",
+   "topic": "transmission-media",
+   "stem_en": "Terrestrial microwave links between two towers need:",
+   "options": [
+    {
+     "key": "A",
+     "en": "A copper cable between them"
+    },
+    {
+     "key": "B",
+     "en": "The towers to be touching"
+    },
+    {
+     "key": "C",
+     "en": "Underground pipes"
+    },
+    {
+     "key": "D",
+     "en": "A clear line of sight between the dishes"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Microwaves travel in straight lines, so towers are placed on high ground about 30 to 50 km apart.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "transmission-media",
+   "stem_en": "Radio waves, as used by FM radio, are an example of which kind of transmission?",
+   "options": [
+    {
+     "key": "A",
+     "en": "Guided transmission through cable"
+    },
+    {
+     "key": "B",
+     "en": "Line-of-sight laser transmission"
+    },
+    {
+     "key": "C",
+     "en": "Optical fibre transmission"
+    },
+    {
+     "key": "D",
+     "en": "Omnidirectional, unguided transmission"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "Radio waves spread in all directions and pass through walls, so a receiver anywhere in range can pick them up.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "commands-troubleshooting",
+   "stem_en": "Which Windows command lists the MAC addresses of the computer's network adapters?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ping"
+    },
+    {
+     "key": "B",
+     "en": "hostname"
+    },
+    {
+     "key": "C",
+     "en": "tracert"
+    },
+    {
+     "key": "D",
+     "en": "getmac"
+    }
+   ],
+   "correct": "D",
+   "explanation_en": "getmac /v also shows the adapter names. ipconfig /all shows the MAC address as \"Physical Address\".",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "commands-troubleshooting",
+   "stem_en": "Which command shows full network details, including the MAC address, DNS servers and DHCP lease?",
+   "options": [
+    {
+     "key": "A",
+     "en": "ipconfig /release"
+    },
+    {
+     "key": "B",
+     "en": "ping -t"
+    },
+    {
+     "key": "C",
+     "en": "ipconfig /all"
+    },
+    {
+     "key": "D",
+     "en": "netstat -r"
+    }
+   ],
+   "correct": "C",
+   "explanation_en": "Plain ipconfig shows only the IP address, subnet mask and default gateway.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 1
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "A network that joins the buildings of one college or university campus is a:",
+   "options": [
+    {
+     "key": "A",
+     "en": "PAN"
+    },
+    {
+     "key": "B",
+     "en": "CAN (campus area network)"
+    },
+    {
+     "key": "C",
+     "en": "WAN"
+    },
+    {
+     "key": "D",
+     "en": "SAN"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "A CAN is bigger than one LAN but smaller than a city-wide MAN. It is often linked with optical fibre.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  },
+  {
+   "subject": "networking",
+   "topic": "network-basics",
+   "stem_en": "BharatNet aims to:",
+   "options": [
+    {
+     "key": "A",
+     "en": "Run the railway ticket website"
+    },
+    {
+     "key": "B",
+     "en": "Bring broadband connectivity to every gram panchayat"
+    },
+    {
+     "key": "C",
+     "en": "Make mobile phones in India"
+    },
+    {
+     "key": "D",
+     "en": "Replace the Indian postal service"
+    }
+   ],
+   "correct": "B",
+   "explanation_en": "BharatNet lays optical fibre to village panchayats so that e-governance, education and banking reach rural areas.",
+   "marks": 1,
+   "negative_marks": 0,
+   "difficulty": 2
+  }
+ ]
+}
