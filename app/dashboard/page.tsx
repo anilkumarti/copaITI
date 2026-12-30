@@ -79,6 +79,12 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
     ...(plan && plan.mock !== 'done' && plan.stage !== 'last-week' ? [{ key: 'mock', done: false, title: 'Full mock this week', sub: '2 hours. Any day before Sunday ends', href: '/progress#mock' }] : []),
   ];
 
+  // Today's list already offers the week's full mock, so its quick tile would repeat it.
+  const mockInToday = home.mocks.week === 0;
+  const quick = mockInToday ? QUICK.filter((q) => q.title !== 'Full mock') : QUICK;
+  // A brand-new student has no score, syllabus or plan yet: one clear first step instead of three empty tiles.
+  const fresh = answered === 0 && syl.completed === 0 && !plan;
+
   return (
     <div className="dash">
       <div className="dh-head">
@@ -106,6 +112,15 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
 
       <section className="dh-hero" aria-labelledby="do-now">
         <DoNow now={nowTask} language={language} />
+        {fresh ? (
+          <div className="dh-stats one">
+            <Link href="/plan" className="dh-stat dh-first">
+              <span className="dh-stat-l">Your first step</span>
+              <span className="dh-stat-v sm">Set your exam date</span>
+              <span className="dh-stat-s">You get a short list to finish each day, with the topics that bring the most marks first. <span aria-hidden="true">→</span></span>
+            </Link>
+          </div>
+        ) : (
         <div className="dh-stats">
           <ScoreStat f={fc} answered={answered} />
           <Link href="/syllabus" className="dh-stat">
@@ -121,6 +136,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
               : <><span className="dh-stat-v sm">Not set</span><span className="dh-stat-s">Set an exam date for a day-by-day plan →</span></>}
           </Link>
         </div>
+        )}
       </section>
       {!user.guest && rehearsalSoon(rehearsals, Date.now()) && <RehearsalCard list={rehearsals} now={Date.now()} compact />}
 
@@ -132,7 +148,7 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         {/* Always in view: revision and the daily challenge. The rest of today's plan folds away. */}
         <ul className="todo">
           <Todo done={revisionDone(home.review) && home.review.done_today > 0} title="Revise" sub={home.review.due_questions + home.review.due_cards > 0 ? `${home.review.due_questions + home.review.due_cards} due` : home.review.done_today > 0 ? 'Done for today' : 'Nothing due yet'} href="/revise" />
-          {daily && (
+          {daily && nowTask.kind !== 'daily' && (
             <li className={daily.status === 'submitted' ? 'done' : ''}>
               <i aria-hidden="true">{daily.status === 'submitted' ? '✓' : ''}</i>
               <form action={startDaily}>
@@ -158,8 +174,8 @@ export default async function HomePage(props: { searchParams: Promise<{ error?: 
         </div>
       </section>
 
-      <nav className="dh-quick" aria-label="Start something">
-        {QUICK.map((q) => (
+      <nav className={`dh-quick${mockInToday ? ' no-mock' : ''}`} aria-label="Start something" style={{ ['--n' as string]: quick.length }}>
+        {quick.map((q) => (
           <Link key={q.href} href={q.href} className="dh-q">
             <span className="tile-icon" style={{ ['--h' as string]: q.hue }} aria-hidden="true"><Icon name={q.icon} size={20} /></span>
             <span><b>{q.title}</b><small>{q.sub}</small></span>

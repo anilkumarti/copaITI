@@ -56,6 +56,7 @@ export default function DailyPopup({ userId, language, wait }: { userId: string;
   const hidden = HIDE.some((p) => pathname.startsWith(p));
   const openKey = `copa:popup:${userId}`;
   const offKey = `copa:popup-off:${userId}`;
+  const firstKey = `copa:popup-first:${userId}`;
 
   const load = useCallback(async () => {
     const { data, error: failed } = await (await browserClient()).rpc('popup_question');
@@ -72,9 +73,13 @@ export default function DailyPopup({ userId, language, wait }: { userId: string;
     if (decided.current || (wait && !hidden)) return;
     decided.current = true;
     if (read('sessionStorage', openKey) || read('localStorage', offKey) === istDay()) return;
+    // A first visit is for looking around: the pop-up starts on the student's second day in this browser.
+    const first = read('localStorage', firstKey);
+    if (!first) write('localStorage', firstKey, istDay());
+    if (!first || first === istDay()) return;
     write('sessionStorage', openKey, '1');
     if (!hidden) void load();
-  }, [wait, hidden, load, openKey, offKey]);
+  }, [wait, hidden, load, openKey, offKey, firstKey]);
 
   const close = useCallback(() => {
     setQ(null);

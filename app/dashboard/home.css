@@ -139,7 +139,11 @@ a.dh-stat:hover { background: rgba(255, 255, 255, 0.12); }
 @media (min-width: 1001px) { .dh-stats { grid-template-columns: 1fr 1fr; } .dh-stat.score { grid-column: 1 / -1; } }
 
 /* Shortcuts. */
-.dh-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dh-quick { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; }
+.dh-stats.one { grid-template-columns: minmax(0, 1fr) !important; align-content: center; }
+.dh-first { gap: 6px; padding: 16px 18px; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+.dh-first .dh-stat-v.sm { font-size: 1.3rem; }
+.dh-first .dh-stat-s { font-size: 0.85rem; line-height: 1.45; }
 .dh-q { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; text-decoration: none; color: var(--text, #0f172a);
   background: var(--surface, #fff); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); transition: transform 0.15s, box-shadow 0.15s; }
 .dh-q:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09); }
@@ -202,6 +206,7 @@ a.dh-stat:hover { background: rgba(255, 255, 255, 0.12); }
 @media (max-width: 760px) {
   .dh-quick { grid-template-columns: minmax(0, 1fr); }
   .dh-quick .dh-q:not(:last-child) { display: none; }
+  .dh-quick.no-mock { display: none; }
   .dh-q small { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .dh-q, .dh-fold > summary::before { transition: none; } .dh-q:hover { transform: none; } }
