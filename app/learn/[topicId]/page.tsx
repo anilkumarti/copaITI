@@ -76,7 +76,10 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
         <div>
           <div className="crumbs"><Link href="/learn">Learn</Link> › <Link href={`/practice/${t.subject_id}`}>{biText(t.subject_en, t.subject_hi, language)}</Link></div>
           <h1>{biText(t.name_en, t.name_hi, language)}</h1>
-          <div className="sub">Expected weightage: <WeightBadge w={weightOf(t.subject_slug, t.topic_slug)} info /> <span className="muted">· subject</span> <WeightBadge w={weightOf(t.subject_slug)} info /></div>
+          <div className="tp-weight" aria-label="Expected share of the exam">
+            <span className="tp-w"><small>This topic</small><WeightBadge w={weightOf(t.subject_slug, t.topic_slug)} info /></span>
+            <span className="tp-w"><small>{biText(t.subject_en, t.subject_hi, language)}</small><WeightBadge w={weightOf(t.subject_slug)} info /></span>
+          </div>
         </div>
       </div>
       <VisualLink topic={t.name_en} banner />

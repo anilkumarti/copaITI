@@ -2419,3 +2419,9 @@ tbody tr:hover td { background: #f8fafc; }
 .note-end form { margin: 0; }
 @media (max-width: 600px) { .note-end form, .note-end .btn { width: 100%; justify-content: center; } }
 @media print { .note-end { display: none; } }
+
+/* Topic page: the topic's and subject's share of the exam, each with its own label. */
+.tp-weight { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tp-w { display: inline-grid; gap: 3px; padding: 7px 10px 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
+.tp-w > small { font-size: 0.75rem; font-weight: 650; color: var(--muted); line-height: 1.2; }
+.tp-w .wt-info > p { margin: 6px 0 0; max-width: 34ch; }

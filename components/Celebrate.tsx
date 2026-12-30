@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
+import { nextToastSlot } from '@/lib/toastQueue';
 
 const COLORS = ['#f59e0b', '#2563eb', '#16a34a', '#dc2626', '#7c3aed', '#0ea5e9'];
 
@@ -24,9 +25,12 @@ export default function Celebrate({ id, message, when = true }: { id: string; me
         c: COLORS[i % COLORS.length], r: Math.random() * 360,
       })));
     }
-    setShow(true);
-    const t = setTimeout(() => setShow(false), 4200);
-    return () => clearTimeout(t);
+    let hide: ReturnType<typeof setTimeout> | undefined;
+    const start = setTimeout(() => {
+      setShow(true);
+      hide = setTimeout(() => setShow(false), 4200);
+    }, nextToastSlot(4200));
+    return () => { clearTimeout(start); if (hide) clearTimeout(hide); };
   }, [id, when]);
 
   if (!show) return null;

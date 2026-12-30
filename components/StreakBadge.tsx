@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/lazy';
 import Icon from '@/components/Icon';
+import { nextToastSlot } from '@/lib/toastQueue';
 
 type Streak = { day: string; current: number; best: number };
 
@@ -45,8 +46,10 @@ export default function StreakBadge({ userId, hidden = false }: { userId: string
       }
       if (row.is_new_day) {
         setPop(true);
-        setToast(true);
-        window.setTimeout(() => setToast(false), 4500);
+        window.setTimeout(() => {
+          setToast(true);
+          window.setTimeout(() => setToast(false), 4500);
+        }, nextToastSlot(4500));
       }
     })();
     return () => {

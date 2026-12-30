@@ -49,7 +49,7 @@
 .ln-tool .tile-icon { width: 40px; height: 40px; flex: none; }
 .ln-tool-text { display: grid; min-width: 0; }
 .ln-tool-text b { font-size: 0.93rem; line-height: 1.25; }
-.ln-tool-text span { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-tool-text span { font-size: 0.78rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
 
 /* Paper sections and subjects. */
 .ln-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
