@@ -11,6 +11,7 @@ const EXCERPT = 700; // characters of the note's own text, enough to pin the top
 export function sectionExcerpt(lines: string[]): string {
   const text = lines
     .filter((l) => !/^\s*\|?\s*:?-{3,}/.test(l)) // table dividers
+    .filter((l, i, all) => !/^\s*\{\{tool:[a-z-]+\}\}\s*$/.test(l) && !(/^Try it:/.test(l) && all.slice(i + 1).find((x) => x.trim())?.trim().startsWith('{{tool:'))) // interactive tools and their "Try it" line
     .map((l) => l.replace(/^\s*(#{1,6}|[-*•>]|\d+[.)])\s+/, '').replace(/\*\*|`/g, '').replace(/\|/g, ' '))
     .join(' ')
     .replace(/\s+/g, ' ')

@@ -30,3 +30,8 @@ test('a prompt for a long Hindi section still fits in a ChatGPT link', () => {
   const hindi = sectionExcerpt(['ईथरनेट केबल और कनेक्टर '.repeat(80)]);
   assert.ok(chatGptUrl(explorePrompt('ईथरनेट', { topic: 'संचरण माध्यम', subject: 'नेटवर्किंग' }, hindi)));
 });
+
+test('a section excerpt leaves out interactive tools and their "Try it" line', () => {
+  const ex = sectionExcerpt(['Battery care matters.', '', 'Try it: laptop or desktop, and the mobile terms.', '', '{{tool:laptop}}', '', 'Try it: this line has no tool after it.']);
+  assert.equal(ex, 'Battery care matters. Try it: this line has no tool after it.');
+});
