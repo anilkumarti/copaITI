@@ -45,7 +45,7 @@ test('tool data is complete and consistent', () => {
 });
 
 test('the networking notes place each tool once, and every practice question still parses', () => {
-  const want = { 'networking-ip-addressing': ['subnet'], 'networking-osi-tcpip': ['osi', 'pick'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'pick'], 'networking-devices': ['devices'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'], 'networking-transmission-media': ['cable'], 'networking-wireless-mobile': ['wireless'], 'networking-commands-troubleshooting': ['terminal'], 'networking-network-basics': ['topology', 'nettypes'] };
+  const want = { 'networking-ip-addressing': ['subnet'], 'networking-osi-tcpip': ['packet', 'osi', 'pick'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'pick'], 'networking-devices': ['devices'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'], 'networking-transmission-media': ['cable'], 'networking-wireless-mobile': ['wireless'], 'networking-commands-troubleshooting': ['terminal'], 'networking-network-basics': ['topology', 'nettypes'] };
   const used = new Set();
   for (const name of ['commands-troubleshooting', 'devices', 'email-communication', 'internet', 'ip-addressing', 'network-basics', 'osi-tcpip', 'protocols-ports', 'transmission-media', 'wireless-mobile']) {
     const f = `networking-${name}`;
@@ -65,7 +65,7 @@ test('the networking notes place each tool once, and every practice question sti
       assert.equal(q.q.n, n + 1, `${f}: questions are numbered in order`);
     });
   }
-  assert.deepEqual([...used].sort(), [...NOTE_TOOLS.slice(0, 8), 'cable', 'wireless', 'terminal', 'topology', 'nettypes'].sort(), 'every network tool is used in a networking note');
+  assert.deepEqual([...used].sort(), [...NOTE_TOOLS.slice(0, 8), 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'packet'].sort(), 'every network tool is used in a networking note');
 });
 
 test('protocol walkthroughs: every step is complete and agrees with the port table', async () => {
@@ -100,7 +100,7 @@ test('protocol drills have one right answer among distinct options', async () =>
   assert.ok(TCP_UDP.filter((t) => t.answer === 'TCP').length >= 4 && TCP_UDP.filter((t) => t.answer === 'UDP').length >= 4);
   assert.equal(new Set(SECURE_PAIRS.map((p) => p.secure)).size, SECURE_PAIRS.length);
   for (const t of ['journey', 'email', 'pick', 'tcpudp']) assert.ok(NOTE_TOOLS.includes(t));
-  for (const [f, tools] of [['networking-protocols-ports', ['journey', 'tcpudp', 'ports', 'pick']], ['networking-email-communication', ['email']], ['networking-internet', ['journey']], ['networking-osi-tcpip', ['osi', 'pick']]]) {
+  for (const [f, tools] of [['networking-protocols-ports', ['journey', 'tcpudp', 'ports', 'pick']], ['networking-email-communication', ['email']], ['networking-internet', ['journey']], ['networking-osi-tcpip', ['packet', 'osi', 'pick']]]) {
     const body = readFileSync(new URL(`../content/notes/${f}.md`, import.meta.url), 'utf8');
     assert.deepEqual([...body.matchAll(/^\{\{tool:([a-z]+)\}\}$/gm)].map((m) => m[1]), tools, f);
   }

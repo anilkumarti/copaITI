@@ -21,6 +21,10 @@ Moving a message needs many jobs: making signals, finding the right computer, ch
 
 Going down at the sender, each layer adds its own header (**encapsulation**). Going up at the receiver, the headers are removed (**decapsulation**). The data at each layer is a **PDU** (protocol data unit).
 
+Try it: build a packet layer by layer, decode each header, then unwrap it at the server. Change the app to see which parts change.
+
+{{tool:packet}}
+
 ## 2. The seven OSI layers
 | No. | Layer | Main job | Protocols and devices | PDU |
 | --- | --- | --- | --- | --- |

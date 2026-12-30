@@ -5,6 +5,7 @@ import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PRO
 import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
 import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult, DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, type TopoName } from '@/lib/netLabTools';
 import { CAPACITY_ORDER, CRIMP_ORDER, DAYS, FIRE_ITEMS, LAPTOP_ITEMS, MAINT_ITEMS, METER_MODES, METER_TARGETS, NETHW_ITEMS, POWER_FACTOR, POWER_ITEMS, SAFE_ITEMS, SHOCK_ORDER, STORAGE_COMPARE, STORAGE_ITEMS, TOOL_ITEMS, UPS_LOADS, WIRE_ITEMS, backupPlan, meterRead, readMac, upsSize, type BackupType, type FactCard, type MeterMode, type MeterTarget } from '@/lib/hwLabTools';
+import { PACKET_APPS, PACKET_QUIZ, buildHint, buildSteps, packetFor, unwrapSteps, type Band, type BuildStep, type PacketApp } from '@/lib/packetTools';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -38,6 +39,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'laptop') return <Drill title="Laptops and mobiles" items={LAPTOP_ITEMS} shuffleOptions />;
   if (name === 'nic') return <Switch parts={[['MAC reader', <MacReader key="m" />], ['Crimp steps', <Order key="o" task={CRIMP_ORDER} />], ['Quiz', <Drill key="q" title="NIC, cables and devices" items={NETHW_ITEMS} shuffleOptions />]]} />;
   if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
+  if (name === 'packet') return <PacketLab />;
   return <DevicePicker />;
 }
 
@@ -716,6 +718,152 @@ function MacReader() {
           </>
         )}
       </div>
+    </Box>
+  );
+}
+
+// ---------- Packet builder: encapsulation, decoding and decapsulation ----------
+const WIRE_ORDER: Band['id'][] = ['eth', 'ip', 'l4', 'data', 'fcs'];
+const BITS = '10101010 10101011 00000000 00011010 00101011 00111100 01001101 …';
+
+function PacketRow({ bands, show, pick, onPick, label }: { bands: Band[]; show: Band['id'][]; pick?: Band['id'] | null; onPick?: (id: Band['id']) => void; label: string }) {
+  const list = WIRE_ORDER.filter((id) => show.includes(id)).map((id) => bands.find((b) => b.id === id)!);
+  return (
+    <div className="nt-pk" role="group" aria-label={label}>
+      {list.map((b) => {
+        const body = <><span className="nt-pk-name">{b.name}</span><span className="nt-pk-sub">{b.id === 'data' ? b.fields[0][1] : b.fields.slice(0, 2).map((f) => f[1].split(' (')[0]).join(' → ')}</span></>;
+        return onPick
+          ? <button key={b.id} type="button" className={`nt-pk-band l${b.layer} ${b.id}${pick === b.id ? ' on' : ''}`} aria-pressed={pick === b.id} onClick={() => onPick(b.id)}>{body}</button>
+          : <div key={b.id} className={`nt-pk-band l${b.layer} ${b.id}`}>{body}</div>;
+      })}
+    </div>
+  );
+}
+
+function PacketLab() {
+  const [appId, setAppId] = useState(PACKET_APPS[0].id);
+  const { app, bands } = useMemo(() => packetFor(appId), [appId]);
+  return (
+    <div>
+      <div className="nt-pk-apps">
+        <span className="nt-label">Pick what the PC is doing; the packet changes to match.</span>
+        <div className="nt-chips">
+          {PACKET_APPS.map((a) => <button key={a.id} type="button" className={`nt-chip${a.id === appId ? ' on' : ''}`} aria-pressed={a.id === appId} onClick={() => setAppId(a.id)}>{a.label}</button>)}
+        </div>
+      </div>
+      <Switch parts={[
+        ['Build', <PacketBuild key={`b-${app.id}`} app={app} bands={bands} />],
+        ['Decode', <PacketDecode key={`d-${app.id}`} app={app} bands={bands} />],
+        ['Unwrap', <PacketUnwrap key={`u-${app.id}`} app={app} bands={bands} />],
+        ['Quiz', <Drill key="q" title="Encapsulation, PDUs and headers" items={PACKET_QUIZ} shuffleOptions />],
+      ]} />
+    </div>
+  );
+}
+
+function PacketBuild({ app, bands }: { app: PacketApp; bands: Band[] }) {
+  const steps = useMemo(() => buildSteps(app), [app]);
+  const [pool, setPool] = useState<BuildStep['id'][]>(() => steps.map((s) => s.id).reverse()); // fixed first order, so server and browser match
+  const [done, setDone] = useState(0);
+  const [wrong, setWrong] = useState<string | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  useEffect(() => { setPool(shuffle(steps.map((s) => s.id))); }, [steps]);
+  const show: Band['id'][] = ['data', ...(done >= 1 ? ['l4' as const] : []), ...(done >= 2 ? ['ip' as const] : []), ...(done >= 3 ? ['eth' as const, 'fcs' as const] : [])];
+  const pdu = done === 0 ? 'Data' : steps[done - 1].pdu;
+  const tap = (id: BuildStep['id']) => {
+    if (id === steps[done].id) { setDone((d) => d + 1); setPool((p) => p.filter((x) => x !== id)); setWrong(null); }
+    else { setWrong(buildHint(steps[done].id, id)); setMistakes((m) => m + 1); }
+  };
+  const restart = () => { setPool(shuffle(steps.map((s) => s.id))); setDone(0); setWrong(null); setMistakes(0); };
+  return (
+    <Box title={`Build the packet: ${app.proto} from the PC to the ${app.server}`}>
+      <p className="nt-hint">The application made the message. Wrap it, layer by layer, going down the stack.</p>
+      <PacketRow bands={bands} show={show} label="The data so far" />
+      {done === 4 && <div className="nt-pk-bits" aria-label="Bits on the cable"><code>{BITS}</code></div>}
+      <p className="nt-pk-pdu">Now it is called: <b>{pdu}</b></p>
+      <ol className="nt-order">
+        {steps.slice(0, done).map((s) => <li key={s.id}><b>{s.layer}</b> <span className="muted">{s.done}</span></li>)}
+      </ol>
+      {done < 4 ? (
+        <>
+          <div className="nt-pool">
+            {pool.map((id) => <button key={id} type="button" className="nq-opt" onClick={() => tap(id)}>{steps.find((s) => s.id === id)!.label}</button>)}
+          </div>
+          <p className="nt-hint" aria-live="polite">{wrong ? <><b>Not yet.</b> {wrong}</> : `Step ${done + 1} of 4: what does the next layer down add?`}</p>
+        </>
+      ) : (
+        <div className="nt-done" aria-live="polite">
+          <b>{mistakes === 0 ? 'Perfect! Data → segment → packet → frame → bits.' : `Built, with ${mistakes} wrong ${mistakes === 1 ? 'tap' : 'taps'}. Data → segment → packet → frame → bits.`}</b>
+          <button type="button" className="btn secondary nt-small" onClick={restart}>Build it again</button>
+        </div>
+      )}
+    </Box>
+  );
+}
+
+const LAYER_CHOICES: [number, string][] = [[7, 'Application (7)'], [4, 'Transport (4)'], [3, 'Network (3)'], [2, 'Data Link (2)']];
+
+function PacketDecode({ app, bands }: { app: PacketApp; bands: Band[] }) {
+  const [pick, setPick] = useState<Band['id'] | null>(null);
+  const [answers, setAnswers] = useState<Partial<Record<Band['id'], number>>>({});
+  const band = bands.find((b) => b.id === pick);
+  const answered = band ? answers[band.id] : undefined;
+  const named = Object.entries(answers).filter(([id, n]) => bands.find((b) => b.id === id)!.layer === n).length;
+  const count = Object.keys(answers).length;
+  return (
+    <Box title={`Decode the frame the PC sends (${app.proto})`}>
+      <p className="nt-hint">Tap each part of the frame, then name the layer that added it.</p>
+      <PacketRow bands={bands} show={WIRE_ORDER} pick={pick} onPick={setPick} label="The frame, first byte on the left" />
+      <div aria-live="polite">
+        {!band && <p className="nt-hint">Start with the left-most part: it goes onto the cable first.</p>}
+        {band && answered === undefined && (
+          <div className="nt-detail">
+            <h4>{band.name}</h4>
+            <p className="nt-job">Which layer added this part?</p>
+            <div className="nt-devices two">
+              {LAYER_CHOICES.map(([n, l]) => <button key={n} type="button" className="nq-opt" onClick={() => setAnswers((a) => ({ ...a, [band.id]: n }))}>{l}</button>)}
+            </div>
+          </div>
+        )}
+        {band && answered !== undefined && (
+          <div className="nt-detail">
+            <h4>{band.name}</h4>
+            <p className={`nq-result ${answered === band.layer ? 'right' : 'wrong'}`}><b>{answered === band.layer ? 'Correct:' : 'It is'} {band.layerName} ({band.layer}).</b> The data unit here is a {band.pdu.toLowerCase()}.</p>
+            <dl className="nt-grid one">
+              {band.fields.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              <div><dt>Who reads it</dt><dd>{band.readBy}</dd></div>
+            </dl>
+            <p className="nt-hint">{band.why}</p>
+          </div>
+        )}
+      </div>
+      {count > 0 && <p className="nt-hint"><b>{named} of {count}</b> named right{count === bands.length ? ' — all five parts done.' : `; ${bands.length - count} to go.`}</p>}
+    </Box>
+  );
+}
+
+function PacketUnwrap({ app, bands }: { app: PacketApp; bands: Band[] }) {
+  const steps = useMemo(() => unwrapSteps(app), [app]);
+  const [at, setAt] = useState(0);
+  const show: Band['id'][] = at < 2 ? WIRE_ORDER : at === 2 ? ['ip', 'l4', 'data'] : at === 3 ? ['l4', 'data'] : ['data'];
+  return (
+    <Box title={`Unwrap it at the ${app.server}`}>
+      <p className="nt-hint">Going up the stack, each layer checks its own header, removes it and passes the rest up.</p>
+      {at === 0 ? <div className="nt-pk-bits" aria-label="Bits arriving"><code>{BITS}</code></div> : <PacketRow bands={bands} show={show} label="What is left" />}
+      <ol className="nt-order">
+        {steps.slice(0, at).map((s) => <li key={s.layer}><b>{s.layer}:</b> {s.removes}. <span className="muted">{s.check}</span></li>)}
+      </ol>
+      <div aria-live="polite">
+        {at < steps.length ? (
+          <button type="button" className="btn nt-small" onClick={() => setAt((n) => n + 1)}>{at === 0 ? 'Bits arrive: start' : 'Next layer up'}</button>
+        ) : (
+          <div className="nt-done">
+            <b>Unwrapped: bits → frame → packet → {app.transport === 'TCP' ? 'segment' : 'datagram'} → data.</b>
+            <button type="button" className="btn secondary nt-small" onClick={() => setAt(0)}>Start again</button>
+          </div>
+        )}
+      </div>
+      {at === steps.length && <p className="nt-hint">On the way, every router removes the frame, reads the IP header and builds a new frame with new MAC addresses. The IP addresses and ports do not change.</p>}
     </Box>
   );
 }

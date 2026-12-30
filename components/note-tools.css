@@ -156,3 +156,23 @@
 .nt-mac .oui { color: #6d28d9; }
 .nt-mac .nic { color: #0369a1; }
 .nt-nights .muted { font-size: 0.85rem; }
+/* Packet builder */
+.nt-pk-apps { margin: 16px 0 0; }
+.nt-pk { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.nt-pk-band { display: flex; flex-direction: column; gap: 2px; flex: 1 1 120px; min-width: 0; min-height: 52px; padding: 6px 8px; font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-top-width: 5px; border-radius: var(--radius-sm); }
+.nt-pk-band.data { flex-grow: 2; }
+.nt-pk-band.fcs { flex: 0 1 90px; }
+.nt-pk-band.l7 { border-top-color: var(--purple); background: var(--purple-bg); }
+.nt-pk-band.l4 { border-top-color: var(--brand-600); background: var(--brand-50); }
+.nt-pk-band.l3 { border-top-color: var(--success); background: var(--success-bg); }
+.nt-pk-band.l2 { border-top-color: var(--warning); background: var(--warning-bg); }
+button.nt-pk-band { cursor: pointer; }
+button.nt-pk-band:hover { border-color: var(--brand-600); }
+button.nt-pk-band.on { outline: 2px solid var(--brand-600); outline-offset: 1px; font-weight: 600; }
+button.nt-pk-band:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.nt-pk-name { font-size: 0.85rem; font-weight: 700; }
+.nt-pk-sub { font-size: 0.75rem; color: var(--text-2); overflow-wrap: anywhere; font-weight: 400; }
+.nt-pk-bits { margin: 10px 0; padding: 8px 10px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); overflow-x: auto; }
+.nt-pk-bits code { background: none; border: 0; padding: 0; white-space: nowrap; font-size: 0.85rem; }
+.nt-pk-pdu { margin: 0 0 8px; }
+@media (prefers-reduced-motion: no-preference) { .nt-pk-band { transition: background-color 0.15s, border-color 0.15s; } }
