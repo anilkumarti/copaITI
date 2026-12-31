@@ -322,7 +322,7 @@ export default async function ResultPage(props: { params: Promise<{ attemptId: s
           )}
       </div>
 
-      <div className="grid">
+      <div className="grid res-stats">
         <div className="card stat"><div className="label">Score</div><div className="value">{attempt.score} <span className="muted" style={{ fontSize: '1rem' }}>/ {attempt.max_score}</span></div></div>
         <div className="card stat success"><div className="label">Correct</div><div className="value">{attempt.correct}</div></div>
         <div className="card stat danger"><div className="label">Incorrect</div><div className="value">{attempt.incorrect}</div></div>

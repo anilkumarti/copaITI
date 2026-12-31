@@ -46,6 +46,17 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
         </div>
       </div>
 
+      <nav className="pf-jump" aria-label="Profile sections">
+        <a href="#edit">Profile</a>
+        <a href="#focus">Studying</a>
+        <a href="#quick-sets">Quick sets</a>
+        <a href="#tips">Tips</a>
+        {!isGuest && <a href="#notifications">Notifications</a>}
+        <a href="#reminder">Reminder</a>
+        {!isGuest && <a href="#password">Password</a>}
+        <a href="#account">Account</a>
+      </nav>
+
       {searchParams.ok && <div className="notice ok">{searchParams.ok}</div>}
       {searchParams.error && <div className="notice error">{searchParams.error}</div>}
 
@@ -56,7 +67,7 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
         </div>
       )}
 
-      <div className="card">
+      <div className="card" id="edit">
         <div className="card-head"><h2>Edit profile</h2></div>
         <form action={updateProfile} style={{ display: 'grid', gap: 12, maxWidth: 460 }}>
           <label className="field">
@@ -160,9 +171,9 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
       <ReminderSettings />
 
       {!isGuest && (
-        <div className="card">
-          <div className="card-head"><h2>Change password</h2></div>
-          <form action={changePassword} style={{ display: 'grid', gap: 12, maxWidth: 460 }}>
+        <details className="card pf-fold" id="password">
+          <summary className="card-head"><h2>Change password</h2><span className="hint pf-show" aria-hidden="true">Show ▾</span></summary>
+          <form action={changePassword} style={{ display: 'grid', gap: 12, maxWidth: 460, marginTop: 14 }}>
             <label className="field">
               Current password
               <PasswordInput name="current" required autoComplete="current-password" />
@@ -177,10 +188,10 @@ export default async function ProfilePage(props: { searchParams: Promise<{ error
             </label>
             <div><SubmitButton className="btn secondary" pendingText="Saving…">Change password</SubmitButton></div>
           </form>
-        </div>
+        </details>
       )}
 
-      <div className="card">
+      <div className="card" id="account">
         <div className="card-head"><h2>Account</h2></div>
         {!isGuest && (
           <form action={signOut} style={{ marginBottom: 18 }}>
