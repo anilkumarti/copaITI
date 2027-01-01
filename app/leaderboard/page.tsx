@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { requireUser } from '@/lib/session';
 import { createClient } from '@/lib/supabase/server';
+import CompareChart, { type DailyRow } from './CompareChart';
 
 type Row = {
   rank: number; name: string; answered: number; correct: number; accuracy: number; tests: number; best_pct: number | null; streak: number;
@@ -60,7 +61,11 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
       </>
     );
   }
-  const { data: rows } = await supabase.rpc('leaderboard_public', { p_period: period });
+  const [{ data: rows }, { data: daily }] = await Promise.all([
+    supabase.rpc('leaderboard_public', { p_period: period }),
+    supabase.rpc('leaderboard_daily', { p_days: 90 }),
+  ]);
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const list = (rows ?? []) as Row[];
   const min = period === 'week' ? 10 : 20;
   const meRow = list.find((r) => r.is_me);
@@ -170,6 +175,8 @@ export default async function LeaderboardPage(props: { searchParams: Promise<{ p
           </>
         )}
       </div>
+
+      {list.length > 0 && <CompareChart rows={(daily ?? []) as DailyRow[]} today={today} />}
     </>
   );
 }
