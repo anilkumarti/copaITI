@@ -10,6 +10,7 @@ import { PACKET_APPS, PACKET_QUIZ, buildHint, buildSteps, packetFor, unwrapSteps
 import PortPics from './PortPics';
 import { BackPanel, BoardMap, Bench, HwScreens, Pyramid } from './HwPics';
 import HwIcon from './HwIcon';
+import CableLab from './CableLab';
 import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
@@ -47,6 +48,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'packet') return <PacketLab />;
   if (name === 'portlab') return <PortLab />;
   if (name === 'portpics') return <PortPics />;
+  if (name === 'cablelab') return <CableLab />;
   if (name === 'board') return <BoardMap />;
   if (name === 'backpanel') return <BackPanel />;
   if (name === 'hwscreens') return <HwScreens />;

@@ -363,3 +363,51 @@ button.nt-pk-band:focus-visible { outline: 2px solid var(--brand-600); outline-o
 .pp-screen.post .pp-part-value { background: transparent; border: 0; color: #e5e7eb; }
 .pp-screen.bios .pp-part.right, .pp-screen.post .pp-part.right { border-color: #22c55e; box-shadow: 0 0 0 2px #22c55e; }
 .pp-screen.bios .pp-part.wrong, .pp-screen.post .pp-part.wrong { border-color: #ef4444; box-shadow: 0 0 0 2px #ef4444; }
+
+/* ---------- Cable lab ---------- */
+.cl-cables { margin-top: 8px; }
+.cl-switch { flex-wrap: wrap; }
+.cl-switch button { padding: 6px 9px; }
+.cl-cutwrap { display: grid; gap: 10px; margin-top: 8px; }
+@media (min-width: 640px) { .cl-cutwrap { grid-template-columns: 220px 1fr; align-items: start; } }
+.cl-cut { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cl-layer { cursor: pointer; outline: none; transition: filter 0.15s; }
+.cl-layer:hover, .cl-layer:focus-visible { filter: brightness(1.15); }
+circle.cl-layer.open { stroke: #f59e0b; stroke-width: 4; }
+g.cl-layer.open .cl-hit { fill: #f59e0b; fill-opacity: 0.35; }
+.cl-light { pointer-events: none; }
+.cl-ends { display: grid; gap: 8px; margin: 8px 0; }
+.cl-ends .nt-seg button { font-size: 0.8rem; }
+.cl-build { width: 100%; max-width: 440px; height: auto; display: block; margin: 4px auto; }
+.cl-plug { fill: #e2e8f0; fill-opacity: 0.6; stroke: #94a3b8; }
+.cl-pin { fill: var(--muted, #6b7280); font: 600 9px system-ui, sans-serif; }
+.cl-pin.end { text-anchor: end; }
+.cl-plugname { fill: var(--text, #111827); font: 700 10px system-ui, sans-serif; text-anchor: middle; }
+.cl-made { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.cl-made.on { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.cl-join { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0; }
+.cl-devbox { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 88px; font-size: 0.8rem; font-weight: 600; text-align: center; }
+.cl-dev { width: 52px; height: 52px; color: var(--brand-600, #2563eb); }
+.cl-link { flex: 1; max-width: 150px; height: 20px; }
+.cl-link path { fill: none; stroke: #2563eb; stroke-width: 4; stroke-linecap: round; }
+.cl-link.right path { stroke: #16a34a; }
+.cl-link.wrong path { stroke: #dc2626; }
+.cl-ladder { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px auto; }
+.cl-step { cursor: pointer; outline: none; }
+.cl-step rect { stroke: #fff; stroke-width: 2; }
+.cl-step.s0 rect { fill: #94a3b8; } .cl-step.s1 rect { fill: #60a5fa; } .cl-step.s2 rect { fill: #3b82f6; } .cl-step.s3 rect { fill: #2563eb; }
+.cl-step.s4 rect { fill: #4f46e5; } .cl-step.s5 rect { fill: #7c3aed; } .cl-step.s6 rect { fill: #9333ea; }
+.cl-step:hover rect, .cl-step:focus-visible rect { stroke: #fde047; stroke-width: 3; }
+.cl-step.open rect { stroke: #f59e0b; stroke-width: 4; }
+.cl-step.right rect { fill: #16a34a; }
+.cl-step.wrong rect { fill: #dc2626; }
+.cl-stepname { fill: #fff; font: 800 12px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.cl-stepspeed { fill: #fff; font: 700 8.5px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.cl-axis { fill: var(--muted, #6b7280); font: 600 9px system-ui, sans-serif; }
+.cl-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.cl-names .nq-opt { flex: 0 0 auto; min-height: 36px; padding: 4px 10px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.85rem; }
+.cl-names .nq-opt.picked { border-color: var(--brand-600); background: var(--brand-50, #eff6ff); }
+.cl-decode { display: grid; grid-template-columns: auto auto 1fr; gap: 4px; margin: 8px 0; }
+.cl-part { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 6px; color: #fff; font-size: 0.78rem; line-height: 1.25; }
+.cl-part b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 1.15rem; }
+.cl-part.speed { background: #2563eb; } .cl-part.base { background: #475569; max-width: 110px; } .cl-part.code { background: #16a34a; }

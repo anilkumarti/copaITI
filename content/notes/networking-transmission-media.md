@@ -93,6 +93,10 @@ Try it: pick the right cable for each job, compare the cables side by side, and 
 
 {{tool:cable}}
 
+See the cables as pictures: look inside each cut end, wire both plugs to make a straight-through, crossover or rollover cable, pick the cable that joins two devices, climb the Cat ladder and decode names like 10BASE-T.
+
+{{tool:cablelab}}
+
 ## 7. Unguided (wireless) media
 
 | Medium | Range and use |
