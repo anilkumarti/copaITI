@@ -15,12 +15,15 @@ import { tipHeading, type SimpleTip as Tip } from './simpleTips';
 export type NoteTips = { map: Record<string, Tip>; hindiFirst?: boolean };
 
 // A small, safe renderer for note text. It builds React elements from a few Markdown forms
-// (headings, bullets, numbered lists, bold, tables) and never inserts raw HTML.
+// (headings, bullets, numbered lists, bold, tables, <small> side notes) and never inserts raw HTML.
 
 // peek: the concepts already made tappable in this section (networking notes only); plain text elsewhere.
 type Peek = { seen: Set<string>; set: PeekSet };
 function inline(text: string, key: string, peek?: Peek): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).flatMap((part, i): ReactNode | ReactNode[] => {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`|<small>[^<]+<\/small>)/g).filter(Boolean).flatMap((part, i): ReactNode | ReactNode[] => {
+    // <small>…</small> is the one tag notes may use: a quiet second line, such as a full form under a name in a table.
+    // Only its text is kept, never the tag itself.
+    if (part.startsWith('<small>') && part.endsWith('</small>')) return <small key={`${key}-${i}`} className="note-sub">{inline(part.slice(7, -8), `${key}-${i}`, peek)}</small>;
     // Bold text can hold `code` (for example **`<a>`**), so format the inside too.
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek)}</strong>;
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
@@ -58,7 +61,7 @@ function repairCollapsedTables(lines: string[]): string[] {
 const unescape = (t: string) => t.replace(/\\([|*_`#>\[\]()"'~-])/g, '$1').replace(/[ \t]*\\$/gm, '');
 
 // A column name as plain text, for the label a phone shows above each table value.
-const label = (t: string) => t.replace(/\*\*|`/g, '').trim();
+const label = (t: string) => t.replace(/\*\*|`|<\/?small>/g, '').trim();
 
 // Pipes inside `code` belong to the code, not to the table, so hide them while splitting.
 const hidePipes = (t: string) => t.replace(/`[^`]*`/g, (m) => m.replace(/\|/g, '\u0001'));

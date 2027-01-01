@@ -8057,6 +8057,10 @@ Moving a message needs many jobs: making signals, finding the right computer, ch
 
 Going down at the sender, each layer adds its own header (**encapsulation**). Going up at the receiver, the headers are removed (**decapsulation**). The data at each layer is a **PDU** (protocol data unit).
 
+Try it: build a packet layer by layer, decode each header, then unwrap it at the server. Change the app to see which parts change.
+
+{{tool:packet}}
+
 ## 2. The seven OSI layers
 | No. | Layer | Main job | Protocols and devices | PDU |
 | --- | --- | --- | --- | --- |
@@ -8126,20 +8130,20 @@ Try it: tap a layer to see its data unit, devices, protocols and a common exam q
 ## 6. Important protocols and port numbers
 | Protocol | Job | Port |
 | --- | --- | --- |
-| **HTTP** | Web pages | **80** |
-| **HTTPS** | Secure web (TLS) | **443** |
-| **FTP** | File transfer | **20** (data), **21** (control) |
-| **SSH** | Secure remote login | **22** |
-| **Telnet** | Remote login (not encrypted) | **23** |
-| **SMTP** | **Sending** email | **25** |
-| **DNS** | Names to IP addresses | **53** |
-| **DHCP** | **Gives IP addresses automatically** | 67/68 |
-| TFTP | Simple file transfer over UDP | 69 |
-| **POP3** | **Receiving** email (downloads) | **110** |
-| NTP | Time synchronisation | 123 |
-| **IMAP** | Receiving email (kept on server) | **143** |
-| SNMP | Network management | 161 |
-| RDP | Windows Remote Desktop | 3389 |
+| **HTTP**<small>HyperText Transfer Protocol</small> | Web pages | **80** |
+| **HTTPS**<small>HyperText Transfer Protocol Secure</small> | Secure web (TLS) | **443** |
+| **FTP**<small>File Transfer Protocol</small> | File transfer | **20** (data), **21** (control) |
+| **SSH**<small>Secure Shell</small> | Secure remote login | **22** |
+| **Telnet**<small>Teletype Network</small> | Remote login (not encrypted) | **23** |
+| **SMTP**<small>Simple Mail Transfer Protocol</small> | **Sending** email | **25** |
+| **DNS**<small>Domain Name System</small> | Names to IP addresses | **53** |
+| **DHCP**<small>Dynamic Host Configuration Protocol</small> | **Gives IP addresses automatically** | 67/68 |
+| TFTP<small>Trivial File Transfer Protocol</small> | Simple file transfer over UDP | 69 |
+| **POP3**<small>Post Office Protocol version 3</small> | **Receiving** email (downloads) | **110** |
+| NTP<small>Network Time Protocol</small> | Time synchronisation | 123 |
+| **IMAP**<small>Internet Message Access Protocol</small> | Receiving email (kept on server) | **143** |
+| SNMP<small>Simple Network Management Protocol</small> | Network management | 161 |
+| RDP<small>Remote Desktop Protocol</small> | Windows Remote Desktop | 3389 |
 
 - **ARP** (Address Resolution Protocol) finds the **MAC address for a known IP address**; RARP does the reverse.
 - **ICMP** carries error and test messages; **ping** uses ICMP echo to test whether another computer answers; **tracert/traceroute** shows the route.

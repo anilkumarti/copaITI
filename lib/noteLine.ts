@@ -8,7 +8,7 @@ export function findNoteLine(note: string, quote: string): string | null {
   if (q.length < 6) return null;
   for (const line of note.split('\n')) {
     if (!words(line).includes(q) || /^\s*[-|:\s]+$/.test(line)) continue;
-    return line.replace(/^\s*(?:[-*•#]+|\d+[.)])\s+/, '').replace(/^\||\|$/g, '').replace(/\*\*|`/g, '').replace(/\s*\|\s*/g, ' · ').trim();
+    return line.replace(/^\s*(?:[-*•#]+|\d+[.)])\s+/, '').replace(/^\||\|$/g, '').replace(/\*\*|`/g, '').replace(/<small>/g, ' (').replace(/<\/small>/g, ')').replace(/\s*\|\s*/g, ' · ').trim();
   }
   return null;
 }
