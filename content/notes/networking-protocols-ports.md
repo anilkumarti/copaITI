@@ -63,6 +63,10 @@ Try it: flip the cards until you know every port both ways (port → protocol an
 
 {{tool:ports}}
 
+See the ports as pictures: walk round a building with one door per protocol, tap the right part of everyday screens, and label the arrows on network diagrams.
+
+{{tool:portpics}}
+
 Practise ports five ways: guard a server as its firewall, split the look-alike twins, learn a story hook for each number, name a server from a port scan, and race the 60-second sprint.
 
 {{tool:portlab}}

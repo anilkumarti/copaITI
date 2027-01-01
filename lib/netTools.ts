@@ -1,7 +1,7 @@
 // Data and maths behind the interactive tools in the networking notes ({{tool:…}} lines in a note).
 
 // Network tools first, then the hardware ones (data in hwTools.ts), then three more network ones (data in netLabTools.ts).
-export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp', 'boot', 'cycle', 'numconv', 'memory', 'assembly', 'parts', 'portid', 'fix', 'io', 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'storage', 'power', 'safety', 'tools', 'maint', 'laptop', 'nic', 'packet', 'portlab'] as const;
+export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp', 'boot', 'cycle', 'numconv', 'memory', 'assembly', 'parts', 'portid', 'fix', 'io', 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'storage', 'power', 'safety', 'tools', 'maint', 'laptop', 'nic', 'packet', 'portlab', 'portpics'] as const;
 export type NoteToolName = (typeof NOTE_TOOLS)[number];
 export const isNoteTool = (s: string): s is NoteToolName => (NOTE_TOOLS as readonly string[]).includes(s);
 
@@ -447,3 +447,103 @@ export function sprintQuestion(missed: Record<string, number>, rnd: Rnd = Math.r
   }
   return { prompt: `${card.name} uses port…`, options: shuffled([card.port, ...others.map((c) => c.port)], rnd), answer: card.port, name: card.name };
 }
+
+// ==================== Ports in pictures ({{tool:portpics}}) ====================
+// 1. Port building: one door per protocol, with a picture that matches its job.
+export type Door = { name: string; port: string; picture: string; story: string };
+export const DOORS: Door[] = [
+  { name: 'FTP', port: '21', picture: 'A door with a box of files', story: 'Door 21 is the loading bay: files go in and out. The goods come through the side door, 20.' },
+  { name: 'SSH', port: '22', picture: 'A steel door with a key and a screen', story: 'Door 22 is steel and locked: an encrypted remote login.' },
+  { name: 'Telnet', port: '23', picture: 'The same screen, behind an old wooden door left open', story: 'Door 23 is the old wooden one next to SSH. It never locks: everything is plain text.' },
+  { name: 'SMTP', port: '25', picture: 'A postbox slot', story: 'Door 25 is the postbox: outgoing mail is dropped here and sent on.' },
+  { name: 'DNS', port: '53', picture: 'A phone book', story: 'Door 53 is the enquiry desk with the phone book: names in, IP addresses out.' },
+  { name: 'DHCP', port: '67, 68', picture: 'A ticket counter handing out IP tags', story: 'Door 67 is the ticket counter: every new PC gets an IP address tag. The PC waits at 68.' },
+  { name: 'HTTP', port: '80', picture: 'A glass door with a globe', story: 'Door 80 is the glass shop front of the web: anyone can see through it.' },
+  { name: 'POP3', port: '110', picture: 'A mailbox being emptied', story: 'Door 110 is a mailbox you empty: mail goes home to one device and leaves the server.' },
+  { name: 'NTP', port: '123', picture: 'A big wall clock', story: 'Door 123 has the clock: 1, 2, 3, every computer sets its time here.' },
+  { name: 'IMAP', port: '143', picture: 'A mailbox that stays full and syncs', story: 'Door 143 is a mailbox that stays full: every device looks in and sees the same mail.' },
+  { name: 'SNMP', port: '161, 162', picture: 'A meter board watching every device', story: 'Door 161 is the control room watching the meters of every switch and router. Alarms ring at 162.' },
+  { name: 'HTTPS', port: '443', picture: 'The globe door with a padlock', story: 'Door 443 is the web door with a padlock: the same shop, but nobody can read the conversation.' },
+  { name: 'SMB', port: '445', picture: 'A shared folder', story: 'Door 445 is the shared cupboard of a Windows office: files and printers.' },
+  { name: 'RDP', port: '3389', picture: 'A window showing a whole desktop', story: 'Door 3389 is a window: look through it and use a far-away Windows desktop.' },
+];
+
+// 2. Spot it on screen: drawn screens of everyday software, with one part to tap.
+export type ScreenPart = { id: string; label?: string; value: string; kind?: 'text' | 'radio' | 'on' | 'button' | 'lock' };
+export type ScreenRow = ScreenPart[];
+export type Screen = { id: string; title: string; rows: ScreenRow[]; asks: { q: string; answer: string; why: string }[] };
+export const SCREENS: Screen[] = [
+  { id: 'browser', title: 'Web browser', rows: [[{ id: 'lock', value: '🔒', kind: 'lock' }, { id: 'scheme', value: 'https://' }, { id: 'host', value: 'www.example.com' }, { id: 'path', value: '/login' }]],
+    asks: [
+      { q: 'Tap the part that shows this page is encrypted.', answer: 'lock', why: 'The padlock means the connection uses TLS. It appears because the page is HTTPS.' },
+      { q: 'Tap the part that makes the browser use port 443.', answer: 'scheme', why: 'https:// means HTTPS, which uses port 443. http:// would use port 80.' },
+      { q: 'Tap the part that DNS must turn into an IP address.', answer: 'host', why: 'The host name www.example.com is looked up by DNS (port 53) before the page is asked for.' },
+    ] },
+  { id: 'ftp', title: 'File transfer program', rows: [
+    [{ id: 'host', label: 'Host', value: 'ftp.example.com' }, { id: 'user', label: 'Username', value: 'student' }],
+    [{ id: 'pass', label: 'Password', value: '••••••' }, { id: 'port', label: 'Port', value: '21' }],
+    [{ id: 'go', value: 'Connect', kind: 'button' }]],
+    asks: [
+      { q: 'Tap the box that says which door of the server to knock on.', answer: 'port', why: 'Port 21 is FTP\'s control connection. The files themselves move over port 20.' },
+      { q: 'Plain FTP sends this in plain text, readable on the way. Tap the riskiest box.', answer: 'pass', why: 'FTP has no encryption: the password crosses the network as plain text. SFTP (over SSH, port 22) fixes that.' },
+    ] },
+  { id: 'remote', title: 'Remote login program', rows: [
+    [{ id: 'host', label: 'Host name', value: '192.168.1.20' }, { id: 'port', label: 'Port', value: '22' }],
+    [{ id: 'ssh', label: 'Connection type', value: 'SSH', kind: 'radio' }, { id: 'telnet', value: 'Telnet', kind: 'radio' }, { id: 'raw', value: 'Raw', kind: 'radio' }],
+    [{ id: 'open', value: 'Open', kind: 'button' }]],
+    asks: [
+      { q: 'Tap the choice that makes the login encrypted.', answer: 'ssh', why: 'SSH (port 22) encrypts everything. Telnet (port 23) sends every key, even the password, as plain text.' },
+      { q: 'If you switch to Telnet, which box changes to 23?', answer: 'port', why: 'Telnet uses port 23; picking it in the program changes the port box from 22 to 23.' },
+    ] },
+  { id: 'mail', title: 'Email account setup', rows: [
+    [{ id: 'intype', label: 'Incoming mail type', value: 'IMAP' }, { id: 'inport', label: 'Port', value: '993' }],
+    [{ id: 'inserver', label: 'Incoming server', value: 'imap.example.com' }, { id: 'tls', label: 'Security', value: 'SSL/TLS' }],
+    [{ id: 'outserver', label: 'Outgoing (SMTP) server', value: 'smtp.example.com' }, { id: 'outport', label: 'Port', value: '25' }]],
+    asks: [
+      { q: 'Tap the setting that keeps mail on the server so the phone and laptop match.', answer: 'intype', why: 'IMAP keeps mail on the server and syncs every device. POP3 would download it to one device.' },
+      { q: 'Tap the port that means "IMAP over TLS".', answer: 'inport', why: '993 is IMAPS. Plain IMAP is 143; POP3S is 995.' },
+      { q: 'Tap the server that sends your mail out.', answer: 'outserver', why: 'SMTP sends mail, on port 25. IMAP and POP3 only fetch it.' },
+    ] },
+  { id: 'rdp', title: 'Remote Desktop Connection', rows: [
+    [{ id: 'ip', label: 'Computer', value: '192.168.1.50' }, { id: 'port', value: ':3389' }],
+    [{ id: 'user', label: 'User name', value: 'OFFICE\\anil' }],
+    [{ id: 'go', value: 'Connect', kind: 'button' }]],
+    asks: [
+      { q: 'Tap the port number.', answer: 'port', why: 'RDP listens on port 3389; you can type it after the address, as 192.168.1.50:3389.' },
+    ] },
+  { id: 'dhcp', title: 'Home router: LAN settings', rows: [
+    [{ id: 'dhcp', label: 'DHCP server', value: 'Enabled', kind: 'on' }],
+    [{ id: 'start', label: 'Start IP', value: '192.168.1.100' }, { id: 'end', label: 'End IP', value: '192.168.1.199' }],
+    [{ id: 'gw', label: 'Default gateway', value: '192.168.1.1' }, { id: 'dns', label: 'DNS server', value: '8.8.8.8' }]],
+    asks: [
+      { q: 'Tap the setting that gives every PC an IP address automatically.', answer: 'dhcp', why: 'The DHCP server (ports 67 and 68) hands out the addresses from 100 to 199.' },
+      { q: 'Tap the address PCs will ask to turn names into IP addresses.', answer: 'dns', why: '8.8.8.8 is a DNS server; PCs send it name look-ups on port 53.' },
+      { q: 'Tap the address PCs send traffic to when it leaves the home network.', answer: 'gw', why: 'The default gateway, the router itself at 192.168.1.1, carries traffic out to the internet.' },
+    ] },
+];
+
+// 3. Label the diagram: put the right protocol on each arrow.
+export type LabelStep = { from: string; to: string; note: string; answer: string };
+export type LabelDiagram = { id: string; title: string; steps: LabelStep[]; extra: string[] };
+export const LABEL_DIAGRAMS: LabelDiagram[] = [
+  { id: 'email', title: 'Ravi emails Priya', extra: ['POP3', 'HTTP'], steps: [
+    { from: 'Ravi\'s PC', to: 'Ravi\'s mail server', note: 'Ravi presses Send', answer: 'SMTP' },
+    { from: 'Ravi\'s mail server', to: 'Priya\'s mail server', note: 'Server to server', answer: 'SMTP' },
+    { from: 'Priya\'s mail server', to: 'Priya\'s phone', note: 'Mail stays on the server, in step on every device', answer: 'IMAP' },
+  ] },
+  { id: 'web', title: 'Opening a secure website', extra: ['HTTP', 'FTP'], steps: [
+    { from: 'New PC', to: 'Home router', note: 'Get an IP address', answer: 'DHCP' },
+    { from: 'PC', to: 'DNS server', note: 'What is the IP of www.example.com?', answer: 'DNS' },
+    { from: 'PC', to: 'Web server', note: 'Fetch the page, encrypted', answer: 'HTTPS' },
+  ] },
+  { id: 'office', title: 'A day in the office network', extra: ['Telnet', 'TFTP'], steps: [
+    { from: 'Staff PC', to: 'File server', note: 'Open a shared Windows folder', answer: 'SMB' },
+    { from: 'Admin', to: 'Linux server', note: 'Encrypted text login', answer: 'SSH' },
+    { from: 'Admin', to: 'Windows server', note: 'See and use its whole desktop', answer: 'RDP' },
+    { from: 'Every PC', to: 'Time server', note: 'Set the clock', answer: 'NTP' },
+    { from: 'Monitoring PC', to: 'Switches and routers', note: 'Read their status and alarms', answer: 'SNMP' },
+  ] },
+];
+
+/** The chips for a diagram: each answer once per use, plus the distractors. */
+export const labelBank = (d: LabelDiagram): string[] => [...d.steps.map((s) => s.answer), ...d.extra];

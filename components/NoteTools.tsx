@@ -7,6 +7,8 @@ import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORD
 import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult, DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, type TopoName } from '@/lib/netLabTools';
 import { CAPACITY_ORDER, CRIMP_ORDER, DAYS, FIRE_ITEMS, LAPTOP_ITEMS, MAINT_ITEMS, METER_MODES, METER_TARGETS, NETHW_ITEMS, POWER_FACTOR, POWER_ITEMS, SAFE_ITEMS, SHOCK_ORDER, STORAGE_COMPARE, STORAGE_ITEMS, TOOL_ITEMS, UPS_LOADS, WIRE_ITEMS, backupPlan, meterRead, readMac, upsSize, type BackupType, type FactCard, type MeterMode, type MeterTarget } from '@/lib/hwLabTools';
 import { PACKET_APPS, PACKET_QUIZ, buildHint, buildSteps, packetFor, unwrapSteps, type Band, type BuildStep, type PacketApp } from '@/lib/packetTools';
+import PortPics from './PortPics';
+import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
 // Small interactive tools that a note places with a {{tool:name}} line. All work on this device; nothing is saved.
@@ -42,6 +44,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
   if (name === 'packet') return <PacketLab />;
   if (name === 'portlab') return <PortLab />;
+  if (name === 'portpics') return <PortPics />;
   return <DevicePicker />;
 }
 
@@ -166,9 +169,9 @@ function PortCards() {
         <>
           <button type="button" className={`nt-card${flipped ? ' flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-live="polite">
             {!flipped ? (
-              <><span className="nt-card-big">{byPort ? `Port ${card.port}` : card.name}</span><span className="nt-card-sub">{byPort ? 'Which protocol?' : 'Which port?'} Tap to turn over.</span></>
+              <>{!byPort && <ProtoIcon name={card.name} size={40} />}<span className="nt-card-big">{byPort ? `Port ${card.port}` : card.name}</span><span className="nt-card-sub">{byPort ? 'Which protocol?' : 'Which port?'} Tap to turn over.</span></>
             ) : (
-              <><span className="nt-card-big">{byPort ? card.name : `Port ${card.port}`}</span><span className="nt-card-sub">{card.full} · {card.transport} · {card.use}</span></>
+              <><ProtoIcon name={card.name} size={40} /><span className="nt-card-big">{byPort ? card.name : `Port ${card.port}`}</span><span className="nt-card-sub">{card.full} · {card.transport} · {card.use}</span></>
             )}
           </button>
           <div className="nt-row">
@@ -920,7 +923,7 @@ function FirewallGame() {
           <div aria-live="polite">
             {choice !== null && (
               <p className={`nq-result ${choice === v.allow ? 'right' : 'wrong'}`}>
-                <b>{choice === v.allow ? 'Correct.' : v.allow ? 'That one was needed.' : 'That one should be blocked.'}</b> {v.why}{' '}
+                <ProtoIcon name={v.card.name} size={20} className="nt-inline-icon" /><b>{choice === v.allow ? 'Correct.' : v.allow ? 'That one was needed.' : 'That one should be blocked.'}</b> {v.why}{' '}
                 <button type="button" className="btn nt-small" onClick={() => { setPos((p) => p + 1); setChoice(null); }}>Next packet</button>
               </p>
             )}
@@ -957,7 +960,7 @@ function PortTwins() {
         <div className="nt-twins">
           {sides.map((c) => c && (
             <div key={c.name} className="nt-twin">
-              <b>{c.name}</b><span className="nt-twin-port">{c.port}</span><span className="muted">{c.transport} · {c.full}</span><span>{c.use}</span>
+              <b className="nt-icon-row"><ProtoIcon name={c.name} size={26} />{c.name}</b><span className="nt-twin-port">{c.port}</span><span className="muted">{c.transport} · {c.full}</span><span>{c.use}</span>
             </div>
           ))}
         </div>
@@ -977,7 +980,7 @@ function PortHooks() {
       <Box title="Port story hooks">
         <div className="nt-hook" aria-live="polite">
           <span className="muted">{at + 1} of {PORT_HOOKS.length}</span>
-          <div className="nt-hook-head"><b>{h.name}</b><span className="nt-twin-port">{h.port}</span></div>
+          <div className="nt-hook-head"><ProtoIcon name={h.name} size={30} /><b>{h.name}</b><span className="nt-twin-port">{h.port}</span></div>
           <p>{h.hook}</p>
         </div>
         <div className="nt-row">
@@ -1080,7 +1083,7 @@ function PortSprint() {
           <div className="nt-row"><b className={`nt-sprint-score ${flash ?? ''}`}>Score {score}</b><span className={`nt-sprint-time${left <= 10 ? ' low' : ''}`}>{left}s</span></div>
           <p className="nt-job nt-sprint-q">{q.prompt}</p>
           <div className="nt-devices">
-            {q.options.map((o) => <button key={`${q.prompt}-${o}`} type="button" className="nq-opt" onClick={() => answer(o)}>{o}</button>)}
+            {q.options.map((o) => <button key={`${q.prompt}-${o}`} type="button" className="nq-opt" onClick={() => answer(o)}><ProtoIcon name={o} size={20} className="nt-inline-icon" />{o}</button>)}
           </div>
         </>
       ) : (
