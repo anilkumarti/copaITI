@@ -35,7 +35,7 @@ Network devices join computers and carry data between them. The easiest way to r
 | Wireless router | 1–3 | Router + switch + access point in one box (home Wi-Fi) |
 | **Firewall** | 3–7 | Allows or blocks traffic by rules |
 | Proxy server | 7 | Makes requests on behalf of clients; can cache pages and filter sites |
-| ONT / ONU | 1 | Fibre box at home that converts light to Ethernet (FTTH) |
+| ONT / ONU<small>Optical Network Terminal / Optical Network Unit</small> | 1 | Fibre box at home that converts light to Ethernet (FTTH) |
 | Patch panel | 1 | Ends fixed building cables in a rack, so short patch cords can link them to a switch |
 
 > **Trap:** A **hub** sends data to **all** ports; a **switch** sends it **only** to the right port. A **router** connects **different networks**; a **switch** connects devices **inside one network**.

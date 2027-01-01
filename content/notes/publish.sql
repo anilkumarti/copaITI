@@ -220,16 +220,16 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | Bit | 0 or 1, the smallest unit |
 | **Nibble** | 4 bits |
 | **Byte** | 8 bits (one character) |
-| KB | 1,024 bytes |
-| MB | 1,024 KB |
-| GB | 1,024 MB (about a billion bytes) |
-| TB | 1,024 GB |
-| PB | 1,024 TB |
+| KB<small>Kilobyte</small> | 1,024 bytes |
+| MB<small>Megabyte</small> | 1,024 KB |
+| GB<small>Gigabyte</small> | 1,024 MB (about a billion bytes) |
+| TB<small>Terabyte</small> | 1,024 GB |
+| PB<small>Petabyte</small> | 1,024 TB |
 
 | Memory | What it does |
 | --- | --- |
-| **RAM** | Main working memory; **volatile** (cleared when power goes off) |
-| **ROM** | Holds start-up instructions; **non-volatile** |
+| **RAM**<small>Random Access Memory</small> | Main working memory; **volatile** (cleared when power goes off) |
+| **ROM**<small>Read Only Memory</small> | Holds start-up instructions; **non-volatile** |
 | Cache | Very fast memory between CPU and RAM |
 | Registers | Fastest memory, inside the CPU |
 | Secondary storage | Hard disk, SSD, pen drive, CD/DVD: keeps data permanently |
@@ -261,7 +261,7 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | MS PowerPoint | Presentation |
 | MS Access, MySQL | Database |
 | Adobe Acrobat Reader | Opening PDF files |
-| VLC | Playing audio and video |
+| VLC<small>VideoLAN Client</small> | Playing audio and video |
 | Chrome, Firefox, Edge | Web browsers |
 | Notepad | Plain text editor |
 
@@ -493,10 +493,10 @@ A **computer network** is two or more devices connected so they can **share** da
 | **Website** | A group of related web pages |
 | **Web page** | One page of a website |
 | **Home page** | The first page of a website |
-| **URL** | Address of a page, e.g. https://www.mp.gov.in/about |
+| **URL**<small>Uniform Resource Locator</small> | Address of a page, e.g. https://www.mp.gov.in/about |
 | **Domain name** | The name part, e.g. mp.gov.in |
-| **IP address** | Number of a device on a network, e.g. 192.168.1.1 |
-| **DNS** | Turns a domain name into an IP address |
+| **IP address**<small>Internet Protocol address</small> | Number of a device on a network, e.g. 192.168.1.1 |
+| **DNS**<small>Domain Name System</small> | Turns a domain name into an IP address |
 | **Hyperlink** | Clickable text or picture that opens another page |
 | **Browser** | Software that opens web pages: **Chrome, Firefox, Edge, Safari** |
 | **Search engine** | Website that finds pages: **Google, Bing, Yahoo, DuckDuckGo** |
@@ -524,12 +524,12 @@ A **computer network** is two or more devices connected so they can **share** da
 ## 6. Protocols in one line
 | Protocol | Job |
 | --- | --- |
-| **TCP/IP** | Basic rules of the internet |
-| **HTTP / HTTPS** | Opening web pages; **HTTPS is secure** (padlock in the address bar) |
-| FTP | Transferring files |
-| **SMTP** | **Sending** email |
-| POP3 / IMAP | Receiving email |
-| VoIP | Voice calls over the internet (WhatsApp calls) |
+| **TCP/IP**<small>Transmission Control Protocol / Internet Protocol</small> | Basic rules of the internet |
+| **HTTP / HTTPS**<small>HyperText Transfer Protocol / HyperText Transfer Protocol Secure</small> | Opening web pages; **HTTPS is secure** (padlock in the address bar) |
+| FTP<small>File Transfer Protocol</small> | Transferring files |
+| **SMTP**<small>Simple Mail Transfer Protocol</small> | **Sending** email |
+| POP3 / IMAP<small>Post Office Protocol version 3 / Internet Message Access Protocol</small> | Receiving email |
+| VoIP<small>Voice over Internet Protocol</small> | Voice calls over the internet (WhatsApp calls) |
 
 ## 7. Email
 | Part | Meaning |
@@ -554,12 +554,12 @@ A **computer network** is two or more devices connected so they can **share** da
 ## 9. Online services in India
 | Service | What it does |
 | --- | --- |
-| **UPI** | Instant bank payments by phone (by NPCI) |
+| **UPI**<small>Unified Payments Interface</small> | Instant bank payments by phone (by NPCI) |
 | **DigiLocker** | Keeps official documents online (mark sheets, driving licence) |
-| **UMANG** | One app for many government services |
-| **IRCTC** | Railway tickets online |
+| **UMANG**<small>Unified Mobile Application for New-age Governance</small> | One app for many government services |
+| **IRCTC**<small>Indian Railway Catering and Tourism Corporation</small> | Railway tickets online |
 | e-Hospital, CoWIN | Hospital and vaccination services |
-| BHIM | UPI payment app of NPCI |
+| BHIM<small>Bharat Interface for Money</small> | UPI payment app of NPCI |
 | Aadhaar (UIDAI) | 12-digit identity number |
 
 ## 10. Staying safe online
@@ -762,7 +762,7 @@ A **computer network** is two or more devices connected so they can **share** da
 | --- | --- |
 | **HDFS** (Hadoop Distributed File System) | **Stores** data split into blocks across many machines, with copies |
 | **MapReduce** | **Processes** data in parallel: Map splits the work, Reduce combines the results |
-| **YARN** | Manages resources and schedules jobs |
+| **YARN**<small>Yet Another Resource Negotiator</small> | Manages resources and schedules jobs |
 | Hive, Pig, HBase | SQL-like queries, scripting, a NoSQL database on Hadoop |
 
 - **Apache Spark** is a faster engine that processes data **in memory**.
@@ -1203,7 +1203,7 @@ Try it: step through one full machine cycle.
 | **Cache L1, L2, L3** | L1 is smallest and fastest (in each core); L3 is largest and shared |
 | **Word size** | 32-bit or **64-bit**: bits handled at once; a 64-bit CPU can use far more RAM |
 | **MIPS** | Million instructions per second |
-| **TDP** | Heat the cooler must remove, in watts |
+| **TDP**<small>Thermal Design Power</small> | Heat the cooler must remove, in watts |
 | Overclocking | Running above the rated speed (more heat) |
 
 **Buses** carry signals: **data bus** (data, two-way), **address bus** (addresses, one-way from the CPU), **control bus** (control signals).
@@ -1218,7 +1218,7 @@ Try it: step through one full machine cycle.
 | Maker | Processors |
 | --- | --- |
 | **Intel** | Core i3, i5, i7, i9; Core Ultra; Celeron, Pentium; Xeon (servers) |
-| **AMD** | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
+| **AMD**<small>Advanced Micro Devices</small> | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
 | ARM-based | Qualcomm Snapdragon, MediaTek, Apple M series |
 
 - **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.
@@ -1330,10 +1330,10 @@ A computer stores everything as **bits**: **0 and 1** (off and on). Number syste
 | **Nibble** | **4 bits** |
 | **Byte** | **8 bits** = **2 nibbles** (one character) |
 | Word | Bits the CPU handles at once (32 or 64) |
-| **KB** | 1024 bytes (about a thousand) |
-| **MB** | 1024 KB (about a **million** bytes) |
-| **GB** | 1024 MB (about a **billion** bytes) |
-| **TB** | 1024 GB (about a **trillion** bytes) |
+| **KB**<small>Kilobyte</small> | 1024 bytes (about a thousand) |
+| **MB**<small>Megabyte</small> | 1024 KB (about a **million** bytes) |
+| **GB**<small>Gigabyte</small> | 1024 MB (about a **billion** bytes) |
+| **TB**<small>Terabyte</small> | 1024 GB (about a **trillion** bytes) |
 | PB, EB, ZB, YB | Each 1024 times the one before |
 
 - Order: **bit < nibble < byte < KB < MB < GB < TB < PB < EB < ZB < YB**.
@@ -1852,11 +1852,11 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | Term | Meaning |
 | --- | --- |
 | **SoC** | **System on a Chip**: CPU, GPU, modem and more on one chip (Snapdragon, MediaTek Dimensity, Apple A series) |
-| **ARM** | The RISC design used in almost all phone processors |
+| **ARM**<small>Advanced RISC Machines</small> | The RISC design used in almost all phone processors |
 | **Mobile OS** | **Android** (Google, Linux kernel, 2008) and **iOS** (Apple, iPhone 2007); **iPadOS** for iPads |
 | App stores | Google Play Store; Apple App Store |
-| **IMEI** | **15-digit** number that identifies a phone; dial `*#06#` to see it |
-| SIM / eSIM | Card or built-in chip that identifies you to the mobile network |
+| **IMEI**<small>International Mobile Equipment Identity</small> | **15-digit** number that identifies a phone; dial `*#06#` to see it |
+| SIM / eSIM<small>Subscriber Identity Module / Embedded SIM</small> | Card or built-in chip that identifies you to the mobile network |
 | Storage | Internal flash (UFS), microSD card |
 | Screen | Capacitive touch; AMOLED or LCD |
 | Sensors | **Accelerometer** (tilt), **gyroscope** (rotation), proximity (turns screen off in calls), ambient light, GPS, fingerprint |
@@ -1868,7 +1868,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | **Wi-Fi** | Wireless LAN (802.11); Wi-Fi 6 / 6E / 7 |
 | **NFC** | Near Field Communication: a few cm; tap-to-pay, card reading |
 | **Hotspot / tethering** | Sharing a phone's mobile data with other devices |
-| **GPS** | Location from satellites; India's own system is **NavIC** (IRNSS) |
+| **GPS**<small>Global Positioning System</small> | Location from satellites; India's own system is **NavIC** (IRNSS) |
 | Generations | **4G LTE**; **5G** (launched in India on **1 October 2022**) |
 | Airplane mode | Turns off all radios |
 
@@ -1990,13 +1990,13 @@ Try it: laptop or desktop, and the mobile terms.
 **SDRAM and DDR**
 | Type | Fact |
 | --- | --- |
-| SDRAM | Synchronous DRAM: works in step with the system clock |
+| SDRAM<small>Synchronous Dynamic RAM</small> | Synchronous DRAM: works in step with the system clock |
 | **DDR** | **Double Data Rate**: transfers data **twice per clock cycle** (on the rising and falling edges) |
 | DDR2, DDR3, DDR4, **DDR5** | Each generation is faster and uses less voltage; slots are keyed so they do not mix |
-| SO-DIMM | Smaller memory module for **laptops** |
-| DIMM | Memory module for **desktops** (older: SIMM) |
-| GDDR | Graphics memory on graphics cards |
-| LPDDR | Low-power DDR for phones and laptops |
+| SO-DIMM<small>Small Outline Dual In-line Memory Module</small> | Smaller memory module for **laptops** |
+| DIMM<small>Dual In-line Memory Module</small> | Memory module for **desktops** (older: SIMM) |
+| GDDR<small>Graphics Double Data Rate</small> | Graphics memory on graphics cards |
+| LPDDR<small>Low Power Double Data Rate</small> | Low-power DDR for phones and laptops |
 
 ## 3. ROM
 **ROM** = **Read Only Memory**: **non-volatile**; holds **firmware** such as the **BIOS/UEFI** start-up program.
@@ -2119,15 +2119,15 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 ## 2. Main parts
 | Part | Job |
 | --- | --- |
-| **CPU socket** | Holds the processor: **LGA** (pins on the board, Intel and newer AMD AM5) or **PGA** (pins on the CPU, older AMD AM4) |
+| **CPU socket**<small>Central Processing Unit socket</small> | Holds the processor: **LGA** (pins on the board, Intel and newer AMD AM5) or **PGA** (pins on the CPU, older AMD AM4) |
 | **RAM slots (DIMM)** | Hold memory; fill **matching colours** for **dual channel** |
 | **Chipset** | Controls data between CPU, memory and devices; once **northbridge** (fast: RAM, graphics) and **southbridge** (slow: USB, SATA); today mostly a single **PCH** (Platform Controller Hub) |
 | **VRM** | Voltage regulator module: steady power for the CPU |
-| **BIOS/UEFI chip** | Flash ROM holding firmware |
-| **CMOS battery** | CR2032 coin cell for settings and clock |
-| **PCIe slots** | Graphics cards (x16), network and sound cards (x1) |
+| **BIOS/UEFI chip**<small>Basic Input/Output System / Unified Extensible Firmware Interface chip</small> | Flash ROM holding firmware |
+| **CMOS battery**<small>Complementary Metal-Oxide-Semiconductor battery</small> | CR2032 coin cell for settings and clock |
+| **PCIe slots**<small>Peripheral Component Interconnect Express slots</small> | Graphics cards (x16), network and sound cards (x1) |
 | **M.2 slots** | NVMe SSDs |
-| **SATA ports** | Hard disks, SSDs, DVD drives |
+| **SATA ports**<small>Serial Advanced Technology Attachment ports</small> | Hard disks, SSDs, DVD drives |
 | **24-pin and 8-pin power** | From the SMPS to the board and CPU |
 | **Back panel I/O** | USB, HDMI, LAN (RJ-45), audio jacks |
 | **Front panel header** | Power switch, reset switch, power LED, HDD LED |
@@ -2140,11 +2140,11 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 ## 3. Form factors
 | Form factor | Size | Use |
 | --- | --- | --- |
-| **ATX** | 12 × 9.6 inches (305 × 244 mm) | Standard desktops; up to 7 slots |
+| **ATX**<small>Advanced Technology eXtended</small> | 12 × 9.6 inches (305 × 244 mm) | Standard desktops; up to 7 slots |
 | **Micro-ATX (mATX)** | 9.6 × 9.6 inches | Smaller desktops; up to 4 slots |
-| **Mini-ITX** | 6.7 × 6.7 inches | Very small PCs; 1 slot |
-| E-ATX | Larger than ATX | Workstations |
-| AT | Old | Replaced by ATX (Intel, **1995**) |
+| **Mini-ITX**<small>Mini Information Technology eXtended</small> | 6.7 × 6.7 inches | Very small PCs; 1 slot |
+| E-ATX<small>Extended ATX</small> | Larger than ATX | Workstations |
+| AT<small>Advanced Technology</small> | Old | Replaced by ATX (Intel, **1995**) |
 
 - **ATX** = **Advanced Technology eXtended**. It brought **soft power-off** (the OS can switch off the PC) and the back I/O panel.
 
@@ -2294,7 +2294,7 @@ Try it: read the job and tap the part that does it.
 | **Bridge** | 2 | Joins two LAN segments |
 | **Router** | 3 (network) | Joins **different networks**, uses **IP addresses** |
 | **Modem** | | Modulates and demodulates: digital ↔ analog (phone/cable lines) |
-| **ONT / ONU** | | Fibre modem for FTTH broadband |
+| **ONT / ONU**<small>Optical Network Terminal / Optical Network Unit</small> | | Fibre modem for FTTH broadband |
 | **Access point** | 2 | Gives Wi-Fi to a wired network |
 | **Gateway** | Up to 7 | Joins networks with **different protocols** |
 | **Firewall** | | Allows or blocks traffic by rules |
@@ -2702,21 +2702,21 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 ## 3. Video and audio ports
 | Port | Carries | Note |
 | --- | --- | --- |
-| **VGA** | **Analog video** | Blue, **15-pin** D-sub (3 rows); older monitors and projectors |
-| **DVI** | Digital (and sometimes analog) video | White; no audio |
-| **HDMI** | **Digital video + audio** | TVs, monitors, projectors |
+| **VGA**<small>Video Graphics Array</small> | **Analog video** | Blue, **15-pin** D-sub (3 rows); older monitors and projectors |
+| **DVI**<small>Digital Visual Interface</small> | Digital (and sometimes analog) video | White; no audio |
+| **HDMI**<small>High-Definition Multimedia Interface</small> | **Digital video + audio** | TVs, monitors, projectors |
 | **DisplayPort** | Digital video + audio | Monitors; high refresh rates |
 | **Audio 3.5 mm jacks** | Sound | **Green = speakers/headphones out**, **pink = microphone**, **blue = line in** |
-| S/PDIF | Digital audio | Optical (Toslink) or coaxial |
+| S/PDIF<small>Sony/Philips Digital Interface</small> | Digital audio | Optical (Toslink) or coaxial |
 
 ## 4. Network, storage and old ports
 | Port | Connects | Note |
 | --- | --- | --- |
-| **RJ-45** | **Ethernet network cable** | 8 pins; LAN |
-| **RJ-11** | **Telephone line**, DSL modem | 4 or 6 pins; smaller than RJ-45 |
-| **SATA** | Hard disks, SSDs, DVD drives | 7-pin data; 15-pin power |
+| **RJ-45**<small>Registered Jack 45</small> | **Ethernet network cable** | 8 pins; LAN |
+| **RJ-11**<small>Registered Jack 11</small> | **Telephone line**, DSL modem | 4 or 6 pins; smaller than RJ-45 |
+| **SATA**<small>Serial Advanced Technology Attachment</small> | Hard disks, SSDs, DVD drives | 7-pin data; 15-pin power |
 | eSATA | External SATA drives | |
-| **PS/2** | Old keyboard (**purple**) and mouse (**green**) | 6-pin round |
+| **PS/2**<small>Personal System/2</small> | Old keyboard (**purple**) and mouse (**green**) | 6-pin round |
 | **Serial (COM)** | Old modems, devices | 9-pin male **DB-9** |
 | **Parallel (LPT)** | Old printers | 25-pin female **DB-25** |
 | Firewire (IEEE 1394) | Old video cameras | Apple |
@@ -2732,7 +2732,7 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 | --- | --- |
 | **Bluetooth** | About 10 m; earphones, mice; a **PAN** |
 | **Wi-Fi** | Wireless LAN (IEEE 802.11) |
-| **NFC** | A few cm; tap-to-pay |
+| **NFC**<small>Near Field Communication</small> | A few cm; tap-to-pay |
 | **IrDA** (infrared) | Line of sight; old remotes and phones |
 
 Try it: read the description and tap the port.
@@ -2984,7 +2984,7 @@ Try it: match the SMPS wire colours, size a UPS for a lab desk, and name each po
 | Part | How to clean or care |
 | --- | --- |
 | Inside the cabinet | **Compressed air** or a blower; hold fans still while blowing; do it with power **unplugged** |
-| CPU cooler | Clean dust from fins; replace **thermal paste** every few years or if temperatures rise |
+| CPU cooler<small>Central Processing Unit cooler</small> | Clean dust from fins; replace **thermal paste** every few years or if temperatures rise |
 | Keyboard | Turn over and tap; compressed air; wipe keys with **isopropyl alcohol (IPA)** |
 | Mouse | Wipe the sensor and feet |
 | **Monitor screen** | **Lint-free (microfibre) cloth**, slightly damp; **never spray liquid directly** on the screen; no ammonia cleaners |
@@ -3302,8 +3302,8 @@ Try it: choose the right extinguisher, put the electric-shock steps in order, an
 ## 3. Solid state drive (SSD) and flash
 | Type | Fact |
 | --- | --- |
-| **SATA SSD** | 2.5-inch, up to about **600 MB/s** |
-| **NVMe SSD** | Uses **PCIe** lanes; several **GB/s** |
+| **SATA SSD**<small>Serial ATA Solid State Drive</small> | 2.5-inch, up to about **600 MB/s** |
+| **NVMe SSD**<small>Non-Volatile Memory Express Solid State Drive</small> | Uses **PCIe** lanes; several **GB/s** |
 | **M.2** | A small **form factor** (slot); can be SATA or NVMe |
 | Pen drive | USB flash drive |
 | SD, microSD card | Cameras, phones |
@@ -3311,10 +3311,10 @@ Try it: choose the right extinguisher, put the electric-shock steps in order, an
 **NAND flash cells**
 | Cell | Bits per cell | Speed and life |
 | --- | --- | --- |
-| **SLC** | **1** | Fastest, longest life, costliest |
-| **MLC** | **2** | |
-| **TLC** | **3** | Common in consumer SSDs |
-| **QLC** | **4** | Cheapest, slowest, shortest life |
+| **SLC**<small>Single-Level Cell</small> | **1** | Fastest, longest life, costliest |
+| **MLC**<small>Multi-Level Cell</small> | **2** | |
+| **TLC**<small>Triple-Level Cell</small> | **3** | Common in consumer SSDs |
+| **QLC**<small>Quad-Level Cell</small> | **4** | Cheapest, slowest, shortest life |
 
 - **TRIM** tells the SSD which blocks are free; **wear levelling** spreads writes evenly.
 - SSD advantages: fast start-up, silent, shock-proof, less power. Drawbacks: costlier per GB, limited write cycles.
@@ -3322,8 +3322,8 @@ Try it: choose the right extinguisher, put the electric-shock steps in order, an
 ## 4. Optical discs
 | Disc | Capacity | Laser |
 | --- | --- | --- |
-| **CD** | **700 MB** (80 minutes audio) | Infrared, 780 nm |
-| **DVD** | **4.7 GB** single layer; 8.5 GB dual layer | Red, 650 nm |
+| **CD**<small>Compact Disc</small> | **700 MB** (80 minutes audio) | Infrared, 780 nm |
+| **DVD**<small>Digital Versatile Disc</small> | **4.7 GB** single layer; 8.5 GB dual layer | Red, 650 nm |
 | **Blu-ray** | **25 GB** single layer; 50 GB dual layer | **Blue-violet, 405 nm** |
 
 - **ROM** = read only; **-R** = write once; **-RW** / RE = rewritable.
@@ -3332,7 +3332,7 @@ Try it: choose the right extinguisher, put the electric-shock steps in order, an
 ## 5. Other storage terms
 | Term | Meaning |
 | --- | --- |
-| **RAID** | Several disks working as one: RAID 0 (striping, speed), RAID 1 (mirroring, safety), RAID 5 (striping with parity) |
+| **RAID**<small>Redundant Array of Independent Disks</small> | Several disks working as one: RAID 0 (striping, speed), RAID 1 (mirroring, safety), RAID 5 (striping with parity) |
 | **NAS** | Network Attached Storage: a file server on the network |
 | **SAN** | Storage Area Network for data centres |
 | Cloud storage | Google Drive, OneDrive, DigiLocker |
@@ -3451,10 +3451,10 @@ A computer hardware lab needs tools to **open, fit, test and repair** PCs and ne
 | Tool | Job |
 | --- | --- |
 | **Multimeter** (digital: DMM) | Measures **voltage (V)**, **current (A)** and **resistance (Ω)**; checks **continuity** (beeps when a wire is unbroken) |
-| **PSU tester** | Checks the SMPS output voltages quickly |
+| **PSU tester**<small>Power Supply Unit tester</small> | Checks the SMPS output voltages quickly |
 | **POST card** (diagnostic card) | Shows POST codes when a PC will not start |
 | **Loopback plug** | Tests a port by sending its output back to its input (network, serial) |
-| **LAN cable tester** | Checks the 8 wires of a network cable (lights 1-8) |
+| **LAN cable tester**<small>Local Area Network cable tester</small> | Checks the 8 wires of a network cable (lights 1-8) |
 | **Tone generator and probe** (fox and hound) | Traces a cable through walls or a bundle |
 | Wi-Fi analyser | Finds signal strength and crowded channels |
 | Thermal camera / temperature probe | Finds hot spots |
@@ -3774,7 +3774,7 @@ The **Information Technology Act, 2000** (**IT Act** or **ITA-2000**) is India's
 | --- | --- |
 | **CERT-In** (Indian Computer Emergency Response Team, set up 2004) | Handles **cyber security incidents**; incidents must be reported within **6 hours** (2022 directions) |
 | **CCA** (Controller of Certifying Authorities) | Licenses the **Certifying Authorities** that issue Digital Signature Certificates |
-| NCIIPC | Protects critical information infrastructure (power, banking) |
+| NCIIPC<small>National Critical Information Infrastructure Protection Centre</small> | Protects critical information infrastructure (power, banking) |
 | Adjudicating Officer | Decides compensation claims under Section 43 |
 | Cyber Appellate Tribunal | Hears appeals; merged with **TDSAT** in 2017 |
 
@@ -3949,7 +3949,7 @@ Signs of infection: a slow computer, pop-ups, programs that open by themselves, 
 | **Sniffing** | Capturing data packets on a network to read them |
 | **Brute force** | Trying every possible password |
 | **Dictionary attack** | Trying common words as passwords |
-| **SQL injection** | Typing database commands into a website form to read or change its data |
+| **SQL injection**<small>Structured Query Language injection</small> | Typing database commands into a website form to read or change its data |
 | **Cross-site scripting (XSS)** | Injecting a harmful script into a web page that other users open |
 | **Teardrop attack** | Sending **overlapping or broken IP fragments** so the target cannot rebuild them and crashes |
 | **Ping of death** | Sending an oversized ping packet to crash a system |
@@ -4193,8 +4193,8 @@ Signs of infection: a slow computer, pop-ups, programs that open by themselves, 
 | --- | --- |
 | **ONDC** (Open Network for Digital Commerce) | Government-backed **open network** so any buyer app can buy from any seller app (2022) |
 | **GeM** (Government e-Marketplace) | Online buying by **government departments** (2016) |
-| GST portal | Tax returns and invoices |
-| **IRCTC** | Railway tickets (one of India's biggest e-commerce sites) |
+| GST portal<small>Goods and Services Tax portal</small> | Tax returns and invoices |
+| **IRCTC**<small>Indian Railway Catering and Tourism Corporation</small> | Railway tickets (one of India's biggest e-commerce sites) |
 
 ## 5. Security and law
 - **HTTPS** and the **padlock** show an encrypted connection (**SSL/TLS** certificate).
@@ -4445,9 +4445,9 @@ Read one group a day, then test yourself with the practice questions at the end.
 | --- | --- |
 | Reserve Bank of India | Set up **1 April 1935**; nationalised 1949; headquarters Mumbai; runs **monetary policy** |
 | Planning Commission → NITI Aayog | NITI Aayog replaced it on **1 January 2015** |
-| GST | Started **1 July 2017** (101st Amendment) |
+| GST<small>Goods and Services Tax</small> | Started **1 July 2017** (101st Amendment) |
 | Demonetisation of ₹500 and ₹1000 notes | 8 November 2016 |
-| UPI | Launched 2016 by NPCI |
+| UPI<small>Unified Payments Interface</small> | Launched 2016 by NPCI |
 
 | Scheme | Purpose |
 | --- | --- |
@@ -6225,7 +6225,7 @@ Science questions in this exam are short facts, mostly from NCERT Class 9 and 10
 | Gas | Use or fact |
 | --- | --- |
 | **Acetylene** (C₂H₂) | Burnt with oxygen in **gas welding**; the flame reaches about 3,200 °C |
-| LPG | Mainly butane and propane; a smell (ethyl mercaptan) is added to detect leaks |
+| LPG<small>Liquefied Petroleum Gas</small> | Mainly butane and propane; a smell (ethyl mercaptan) is added to detect leaks |
 | CNG, biogas | Mainly **methane** |
 | Nitrogen | About **78%** of air; used to fill chip packets |
 | Oxygen | About **21%** of air |
@@ -7035,7 +7035,7 @@ Network devices join computers and carry data between them. The easiest way to r
 | Wireless router | 1–3 | Router + switch + access point in one box (home Wi-Fi) |
 | **Firewall** | 3–7 | Allows or blocks traffic by rules |
 | Proxy server | 7 | Makes requests on behalf of clients; can cache pages and filter sites |
-| ONT / ONU | 1 | Fibre box at home that converts light to Ethernet (FTTH) |
+| ONT / ONU<small>Optical Network Terminal / Optical Network Unit</small> | 1 | Fibre box at home that converts light to Ethernet (FTTH) |
 | Patch panel | 1 | Ends fixed building cables in a rack, so short patch cords can link them to a switch |
 
 > **Trap:** A **hub** sends data to **all** ports; a **switch** sends it **only** to the right port. A **router** connects **different networks**; a **switch** connects devices **inside one network**.
@@ -7299,10 +7299,10 @@ Ethernet uses **CSMA/CD** (Carrier Sense Multiple Access with Collision Detectio
 
 | Protocol | Job | Port |
 | --- | --- | --- |
-| **SMTP** | **Sends** mail from the client to the server and between servers | 25 (587 for clients) |
-| **POP3** | **Downloads** mail to one device; usually **deletes it from the server** | 110 (995 secure) |
-| **IMAP** | **Keeps mail on the server** and **syncs folders and read status on every device** | 143 (993 secure) |
-| **MIME** | Lets email carry **attachments, pictures and non-English text** (such as Hindi) | n/a |
+| **SMTP**<small>Simple Mail Transfer Protocol</small> | **Sends** mail from the client to the server and between servers | 25 (587 for clients) |
+| **POP3**<small>Post Office Protocol version 3</small> | **Downloads** mail to one device; usually **deletes it from the server** | 110 (995 secure) |
+| **IMAP**<small>Internet Message Access Protocol</small> | **Keeps mail on the server** and **syncs folders and read status on every device** | 143 (993 secure) |
+| **MIME**<small>Multipurpose Internet Mail Extensions</small> | Lets email carry **attachments, pictures and non-English text** (such as Hindi) | n/a |
 
 A **DNS MX record** names the **mail server** for a domain.
 
@@ -8762,7 +8762,7 @@ Other router settings:
 | **NFC** | Near Field Communication, about 4 cm | Tap-to-pay, phone pairing |
 | **Zigbee** | IEEE 802.15.4, low power | Smart home sensors |
 | **Li-Fi** | Uses **visible light from LED lamps** | Fast, cannot pass walls |
-| **RFID** | Radio tags | Library books, FASTag toll |
+| **RFID**<small>Radio Frequency Identification</small> | Radio tags | Library books, FASTag toll |
 
 A **piconet** is a Bluetooth network of **one master and up to 7 active slaves**. Several piconets joined form a **scatternet**. Bluetooth was named after the Danish king **Harald Bluetooth**.
 
@@ -9070,11 +9070,11 @@ The **operating system** is the layer that lets programs use the hardware. It se
 
 | File system | Used by | Note |
 | --- | --- | --- |
-| FAT32 | Old Windows, pen drives | Max **4 GB per file** |
-| **NTFS** | **Windows** | Large files, permissions, encryption, compression |
+| FAT32<small>File Allocation Table, 32-bit</small> | Old Windows, pen drives | Max **4 GB per file** |
+| **NTFS**<small>New Technology File System</small> | **Windows** | Large files, permissions, encryption, compression |
 | exFAT | Pen drives, SD cards | Large files, works on Windows and Mac |
 | ext4 | Linux | |
-| APFS | macOS | |
+| APFS<small>Apple File System</small> | macOS | |
 
 - **Quick format** only clears the file table; **full format** also checks for bad sectors.
 - **Cluster** (allocation unit): the smallest space a file can use.
@@ -9092,11 +9092,11 @@ The **operating system** is the layer that lets programs use the hardware. It se
 ## 5. Hardware basics the OS uses
 | Part | OS view |
 | --- | --- |
-| CPU | Schedules processes on cores and threads |
-| RAM | Memory management; **virtual memory** (page file) when RAM is full |
+| CPU<small>Central Processing Unit</small> | Schedules processes on cores and threads |
+| RAM<small>Random Access Memory</small> | Memory management; **virtual memory** (page file) when RAM is full |
 | Storage | Partitions, file systems, drive letters |
 | Input and output devices | Drivers; settings in Control Panel or Settings |
-| BIOS / UEFI | Starts the hardware, then hands over to the OS boot loader |
+| BIOS / UEFI<small>Basic Input/Output System / Unified Extensible Firmware Interface</small> | Starts the hardware, then hands over to the OS boot loader |
 
 - Speed order: **registers > cache > RAM > SSD > hard disk**.
 - **32-bit** Windows can use only about **4 GB** of RAM; **64-bit** Windows can use far more.
@@ -9597,12 +9597,12 @@ An **operating system (OS)** is system software that manages the hardware and le
 ## 5. File systems
 | File system | Key facts |
 | --- | --- |
-| **NTFS** | Default for Windows system drives; file permissions, encryption, compression, very large files |
-| **FAT32** | Works on almost every device; **a single file must be under 4 GB**; volume up to 2 TB in theory (Windows formats up to 32 GB) |
+| **NTFS**<small>New Technology File System</small> | Default for Windows system drives; file permissions, encryption, compression, very large files |
+| **FAT32**<small>File Allocation Table, 32-bit</small> | Works on almost every device; **a single file must be under 4 GB**; volume up to 2 TB in theory (Windows formats up to 32 GB) |
 | **exFAT** | For pen drives and SD cards; no 4 GB file limit |
-| FAT16 | Old; small partitions |
+| FAT16<small>File Allocation Table, 16-bit</small> | Old; small partitions |
 | ext4 | Linux |
-| APFS / HFS+ | macOS |
+| APFS / HFS+<small>Apple File System / Hierarchical File System Plus</small> | macOS |
 
 ## 6. Windows tools and where they are
 | Tool | Job | Open with |

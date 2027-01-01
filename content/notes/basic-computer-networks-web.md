@@ -56,10 +56,10 @@ A **computer network** is two or more devices connected so they can **share** da
 | **Website** | A group of related web pages |
 | **Web page** | One page of a website |
 | **Home page** | The first page of a website |
-| **URL** | Address of a page, e.g. https://www.mp.gov.in/about |
+| **URL**<small>Uniform Resource Locator</small> | Address of a page, e.g. https://www.mp.gov.in/about |
 | **Domain name** | The name part, e.g. mp.gov.in |
-| **IP address** | Number of a device on a network, e.g. 192.168.1.1 |
-| **DNS** | Turns a domain name into an IP address |
+| **IP address**<small>Internet Protocol address</small> | Number of a device on a network, e.g. 192.168.1.1 |
+| **DNS**<small>Domain Name System</small> | Turns a domain name into an IP address |
 | **Hyperlink** | Clickable text or picture that opens another page |
 | **Browser** | Software that opens web pages: **Chrome, Firefox, Edge, Safari** |
 | **Search engine** | Website that finds pages: **Google, Bing, Yahoo, DuckDuckGo** |
@@ -87,12 +87,12 @@ A **computer network** is two or more devices connected so they can **share** da
 ## 6. Protocols in one line
 | Protocol | Job |
 | --- | --- |
-| **TCP/IP** | Basic rules of the internet |
-| **HTTP / HTTPS** | Opening web pages; **HTTPS is secure** (padlock in the address bar) |
-| FTP | Transferring files |
-| **SMTP** | **Sending** email |
-| POP3 / IMAP | Receiving email |
-| VoIP | Voice calls over the internet (WhatsApp calls) |
+| **TCP/IP**<small>Transmission Control Protocol / Internet Protocol</small> | Basic rules of the internet |
+| **HTTP / HTTPS**<small>HyperText Transfer Protocol / HyperText Transfer Protocol Secure</small> | Opening web pages; **HTTPS is secure** (padlock in the address bar) |
+| FTP<small>File Transfer Protocol</small> | Transferring files |
+| **SMTP**<small>Simple Mail Transfer Protocol</small> | **Sending** email |
+| POP3 / IMAP<small>Post Office Protocol version 3 / Internet Message Access Protocol</small> | Receiving email |
+| VoIP<small>Voice over Internet Protocol</small> | Voice calls over the internet (WhatsApp calls) |
 
 ## 7. Email
 | Part | Meaning |
@@ -117,12 +117,12 @@ A **computer network** is two or more devices connected so they can **share** da
 ## 9. Online services in India
 | Service | What it does |
 | --- | --- |
-| **UPI** | Instant bank payments by phone (by NPCI) |
+| **UPI**<small>Unified Payments Interface</small> | Instant bank payments by phone (by NPCI) |
 | **DigiLocker** | Keeps official documents online (mark sheets, driving licence) |
-| **UMANG** | One app for many government services |
-| **IRCTC** | Railway tickets online |
+| **UMANG**<small>Unified Mobile Application for New-age Governance</small> | One app for many government services |
+| **IRCTC**<small>Indian Railway Catering and Tourism Corporation</small> | Railway tickets online |
 | e-Hospital, CoWIN | Hospital and vaccination services |
-| BHIM | UPI payment app of NPCI |
+| BHIM<small>Bharat Interface for Money</small> | UPI payment app of NPCI |
 | Aadhaar (UIDAI) | 12-digit identity number |
 
 ## 10. Staying safe online

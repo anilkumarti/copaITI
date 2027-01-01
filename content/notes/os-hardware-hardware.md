@@ -29,11 +29,11 @@ The **operating system** is the layer that lets programs use the hardware. It se
 
 | File system | Used by | Note |
 | --- | --- | --- |
-| FAT32 | Old Windows, pen drives | Max **4 GB per file** |
-| **NTFS** | **Windows** | Large files, permissions, encryption, compression |
+| FAT32<small>File Allocation Table, 32-bit</small> | Old Windows, pen drives | Max **4 GB per file** |
+| **NTFS**<small>New Technology File System</small> | **Windows** | Large files, permissions, encryption, compression |
 | exFAT | Pen drives, SD cards | Large files, works on Windows and Mac |
 | ext4 | Linux | |
-| APFS | macOS | |
+| APFS<small>Apple File System</small> | macOS | |
 
 - **Quick format** only clears the file table; **full format** also checks for bad sectors.
 - **Cluster** (allocation unit): the smallest space a file can use.
@@ -51,11 +51,11 @@ The **operating system** is the layer that lets programs use the hardware. It se
 ## 5. Hardware basics the OS uses
 | Part | OS view |
 | --- | --- |
-| CPU | Schedules processes on cores and threads |
-| RAM | Memory management; **virtual memory** (page file) when RAM is full |
+| CPU<small>Central Processing Unit</small> | Schedules processes on cores and threads |
+| RAM<small>Random Access Memory</small> | Memory management; **virtual memory** (page file) when RAM is full |
 | Storage | Partitions, file systems, drive letters |
 | Input and output devices | Drivers; settings in Control Panel or Settings |
-| BIOS / UEFI | Starts the hardware, then hands over to the OS boot loader |
+| BIOS / UEFI<small>Basic Input/Output System / Unified Extensible Firmware Interface</small> | Starts the hardware, then hands over to the OS boot loader |
 
 - Speed order: **registers > cache > RAM > SSD > hard disk**.
 - **32-bit** Windows can use only about **4 GB** of RAM; **64-bit** Windows can use far more.

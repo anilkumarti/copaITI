@@ -23,10 +23,10 @@ A computer hardware lab needs tools to **open, fit, test and repair** PCs and ne
 | Tool | Job |
 | --- | --- |
 | **Multimeter** (digital: DMM) | Measures **voltage (V)**, **current (A)** and **resistance (Ω)**; checks **continuity** (beeps when a wire is unbroken) |
-| **PSU tester** | Checks the SMPS output voltages quickly |
+| **PSU tester**<small>Power Supply Unit tester</small> | Checks the SMPS output voltages quickly |
 | **POST card** (diagnostic card) | Shows POST codes when a PC will not start |
 | **Loopback plug** | Tests a port by sending its output back to its input (network, serial) |
-| **LAN cable tester** | Checks the 8 wires of a network cable (lights 1-8) |
+| **LAN cable tester**<small>Local Area Network cable tester</small> | Checks the 8 wires of a network cable (lights 1-8) |
 | **Tone generator and probe** (fox and hound) | Traces a cable through walls or a bundle |
 | Wi-Fi analyser | Finds signal strength and crowded channels |
 | Thermal camera / temperature probe | Finds hot spots |

@@ -158,9 +158,9 @@ Read one group a day, then test yourself with the practice questions at the end.
 | --- | --- |
 | Reserve Bank of India | Set up **1 April 1935**; nationalised 1949; headquarters Mumbai; runs **monetary policy** |
 | Planning Commission → NITI Aayog | NITI Aayog replaced it on **1 January 2015** |
-| GST | Started **1 July 2017** (101st Amendment) |
+| GST<small>Goods and Services Tax</small> | Started **1 July 2017** (101st Amendment) |
 | Demonetisation of ₹500 and ₹1000 notes | 8 November 2016 |
-| UPI | Launched 2016 by NPCI |
+| UPI<small>Unified Payments Interface</small> | Launched 2016 by NPCI |
 
 | Scheme | Purpose |
 | --- | --- |

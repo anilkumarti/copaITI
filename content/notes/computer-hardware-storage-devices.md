@@ -36,8 +36,8 @@
 ## 3. Solid state drive (SSD) and flash
 | Type | Fact |
 | --- | --- |
-| **SATA SSD** | 2.5-inch, up to about **600 MB/s** |
-| **NVMe SSD** | Uses **PCIe** lanes; several **GB/s** |
+| **SATA SSD**<small>Serial ATA Solid State Drive</small> | 2.5-inch, up to about **600 MB/s** |
+| **NVMe SSD**<small>Non-Volatile Memory Express Solid State Drive</small> | Uses **PCIe** lanes; several **GB/s** |
 | **M.2** | A small **form factor** (slot); can be SATA or NVMe |
 | Pen drive | USB flash drive |
 | SD, microSD card | Cameras, phones |
@@ -45,10 +45,10 @@
 **NAND flash cells**
 | Cell | Bits per cell | Speed and life |
 | --- | --- | --- |
-| **SLC** | **1** | Fastest, longest life, costliest |
-| **MLC** | **2** | |
-| **TLC** | **3** | Common in consumer SSDs |
-| **QLC** | **4** | Cheapest, slowest, shortest life |
+| **SLC**<small>Single-Level Cell</small> | **1** | Fastest, longest life, costliest |
+| **MLC**<small>Multi-Level Cell</small> | **2** | |
+| **TLC**<small>Triple-Level Cell</small> | **3** | Common in consumer SSDs |
+| **QLC**<small>Quad-Level Cell</small> | **4** | Cheapest, slowest, shortest life |
 
 - **TRIM** tells the SSD which blocks are free; **wear levelling** spreads writes evenly.
 - SSD advantages: fast start-up, silent, shock-proof, less power. Drawbacks: costlier per GB, limited write cycles.
@@ -56,8 +56,8 @@
 ## 4. Optical discs
 | Disc | Capacity | Laser |
 | --- | --- | --- |
-| **CD** | **700 MB** (80 minutes audio) | Infrared, 780 nm |
-| **DVD** | **4.7 GB** single layer; 8.5 GB dual layer | Red, 650 nm |
+| **CD**<small>Compact Disc</small> | **700 MB** (80 minutes audio) | Infrared, 780 nm |
+| **DVD**<small>Digital Versatile Disc</small> | **4.7 GB** single layer; 8.5 GB dual layer | Red, 650 nm |
 | **Blu-ray** | **25 GB** single layer; 50 GB dual layer | **Blue-violet, 405 nm** |
 
 - **ROM** = read only; **-R** = write once; **-RW** / RE = rewritable.
@@ -66,7 +66,7 @@
 ## 5. Other storage terms
 | Term | Meaning |
 | --- | --- |
-| **RAID** | Several disks working as one: RAID 0 (striping, speed), RAID 1 (mirroring, safety), RAID 5 (striping with parity) |
+| **RAID**<small>Redundant Array of Independent Disks</small> | Several disks working as one: RAID 0 (striping, speed), RAID 1 (mirroring, safety), RAID 5 (striping with parity) |
 | **NAS** | Network Attached Storage: a file server on the network |
 | **SAN** | Storage Area Network for data centres |
 | Cloud storage | Google Drive, OneDrive, DigiLocker |

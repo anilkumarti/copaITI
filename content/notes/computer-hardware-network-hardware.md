@@ -55,7 +55,7 @@
 | **Bridge** | 2 | Joins two LAN segments |
 | **Router** | 3 (network) | Joins **different networks**, uses **IP addresses** |
 | **Modem** | | Modulates and demodulates: digital ↔ analog (phone/cable lines) |
-| **ONT / ONU** | | Fibre modem for FTTH broadband |
+| **ONT / ONU**<small>Optical Network Terminal / Optical Network Unit</small> | | Fibre modem for FTTH broadband |
 | **Access point** | 2 | Gives Wi-Fi to a wired network |
 | **Gateway** | Up to 7 | Joins networks with **different protocols** |
 | **Firewall** | | Allows or blocks traffic by rules |

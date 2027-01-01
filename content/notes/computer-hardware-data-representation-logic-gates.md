@@ -17,10 +17,10 @@ A computer stores everything as **bits**: **0 and 1** (off and on). Number syste
 | **Nibble** | **4 bits** |
 | **Byte** | **8 bits** = **2 nibbles** (one character) |
 | Word | Bits the CPU handles at once (32 or 64) |
-| **KB** | 1024 bytes (about a thousand) |
-| **MB** | 1024 KB (about a **million** bytes) |
-| **GB** | 1024 MB (about a **billion** bytes) |
-| **TB** | 1024 GB (about a **trillion** bytes) |
+| **KB**<small>Kilobyte</small> | 1024 bytes (about a thousand) |
+| **MB**<small>Megabyte</small> | 1024 KB (about a **million** bytes) |
+| **GB**<small>Gigabyte</small> | 1024 MB (about a **billion** bytes) |
+| **TB**<small>Terabyte</small> | 1024 GB (about a **trillion** bytes) |
 | PB, EB, ZB, YB | Each 1024 times the one before |
 
 - Order: **bit < nibble < byte < KB < MB < GB < TB < PB < EB < ZB < YB**.

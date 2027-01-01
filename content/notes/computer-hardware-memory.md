@@ -33,13 +33,13 @@
 **SDRAM and DDR**
 | Type | Fact |
 | --- | --- |
-| SDRAM | Synchronous DRAM: works in step with the system clock |
+| SDRAM<small>Synchronous Dynamic RAM</small> | Synchronous DRAM: works in step with the system clock |
 | **DDR** | **Double Data Rate**: transfers data **twice per clock cycle** (on the rising and falling edges) |
 | DDR2, DDR3, DDR4, **DDR5** | Each generation is faster and uses less voltage; slots are keyed so they do not mix |
-| SO-DIMM | Smaller memory module for **laptops** |
-| DIMM | Memory module for **desktops** (older: SIMM) |
-| GDDR | Graphics memory on graphics cards |
-| LPDDR | Low-power DDR for phones and laptops |
+| SO-DIMM<small>Small Outline Dual In-line Memory Module</small> | Smaller memory module for **laptops** |
+| DIMM<small>Dual In-line Memory Module</small> | Memory module for **desktops** (older: SIMM) |
+| GDDR<small>Graphics Double Data Rate</small> | Graphics memory on graphics cards |
+| LPDDR<small>Low Power Double Data Rate</small> | Low-power DDR for phones and laptops |
 
 ## 3. ROM
 **ROM** = **Read Only Memory**: **non-volatile**; holds **firmware** such as the **BIOS/UEFI** start-up program.

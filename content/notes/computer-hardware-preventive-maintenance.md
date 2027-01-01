@@ -15,7 +15,7 @@
 | Part | How to clean or care |
 | --- | --- |
 | Inside the cabinet | **Compressed air** or a blower; hold fans still while blowing; do it with power **unplugged** |
-| CPU cooler | Clean dust from fins; replace **thermal paste** every few years or if temperatures rise |
+| CPU cooler<small>Central Processing Unit cooler</small> | Clean dust from fins; replace **thermal paste** every few years or if temperatures rise |
 | Keyboard | Turn over and tap; compressed air; wipe keys with **isopropyl alcohol (IPA)** |
 | Mouse | Wipe the sensor and feet |
 | **Monitor screen** | **Lint-free (microfibre) cloth**, slightly damp; **never spray liquid directly** on the screen; no ammonia cleaners |

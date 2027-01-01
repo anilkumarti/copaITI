@@ -86,7 +86,7 @@
 | --- | --- |
 | **HDFS** (Hadoop Distributed File System) | **Stores** data split into blocks across many machines, with copies |
 | **MapReduce** | **Processes** data in parallel: Map splits the work, Reduce combines the results |
-| **YARN** | Manages resources and schedules jobs |
+| **YARN**<small>Yet Another Resource Negotiator</small> | Manages resources and schedules jobs |
 | Hive, Pig, HBase | SQL-like queries, scripting, a NoSQL database on Hadoop |
 
 - **Apache Spark** is a faster engine that processes data **in memory**.

@@ -64,16 +64,16 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | Bit | 0 or 1, the smallest unit |
 | **Nibble** | 4 bits |
 | **Byte** | 8 bits (one character) |
-| KB | 1,024 bytes |
-| MB | 1,024 KB |
-| GB | 1,024 MB (about a billion bytes) |
-| TB | 1,024 GB |
-| PB | 1,024 TB |
+| KB<small>Kilobyte</small> | 1,024 bytes |
+| MB<small>Megabyte</small> | 1,024 KB |
+| GB<small>Gigabyte</small> | 1,024 MB (about a billion bytes) |
+| TB<small>Terabyte</small> | 1,024 GB |
+| PB<small>Petabyte</small> | 1,024 TB |
 
 | Memory | What it does |
 | --- | --- |
-| **RAM** | Main working memory; **volatile** (cleared when power goes off) |
-| **ROM** | Holds start-up instructions; **non-volatile** |
+| **RAM**<small>Random Access Memory</small> | Main working memory; **volatile** (cleared when power goes off) |
+| **ROM**<small>Read Only Memory</small> | Holds start-up instructions; **non-volatile** |
 | Cache | Very fast memory between CPU and RAM |
 | Registers | Fastest memory, inside the CPU |
 | Secondary storage | Hard disk, SSD, pen drive, CD/DVD: keeps data permanently |
@@ -105,7 +105,7 @@ A **computer** is an electronic machine that takes **input**, **processes** it b
 | MS PowerPoint | Presentation |
 | MS Access, MySQL | Database |
 | Adobe Acrobat Reader | Opening PDF files |
-| VLC | Playing audio and video |
+| VLC<small>VideoLAN Client</small> | Playing audio and video |
 | Chrome, Firefox, Edge | Web browsers |
 | Notepad | Plain text editor |
 

@@ -46,10 +46,10 @@
 
 | Protocol | Job | Port |
 | --- | --- | --- |
-| **SMTP** | **Sends** mail from the client to the server and between servers | 25 (587 for clients) |
-| **POP3** | **Downloads** mail to one device; usually **deletes it from the server** | 110 (995 secure) |
-| **IMAP** | **Keeps mail on the server** and **syncs folders and read status on every device** | 143 (993 secure) |
-| **MIME** | Lets email carry **attachments, pictures and non-English text** (such as Hindi) | n/a |
+| **SMTP**<small>Simple Mail Transfer Protocol</small> | **Sends** mail from the client to the server and between servers | 25 (587 for clients) |
+| **POP3**<small>Post Office Protocol version 3</small> | **Downloads** mail to one device; usually **deletes it from the server** | 110 (995 secure) |
+| **IMAP**<small>Internet Message Access Protocol</small> | **Keeps mail on the server** and **syncs folders and read status on every device** | 143 (993 secure) |
+| **MIME**<small>Multipurpose Internet Mail Extensions</small> | Lets email carry **attachments, pictures and non-English text** (such as Hindi) | n/a |
 
 A **DNS MX record** names the **mail server** for a domain.
 

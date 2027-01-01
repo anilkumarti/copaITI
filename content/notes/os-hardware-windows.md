@@ -56,12 +56,12 @@ An **operating system (OS)** is system software that manages the hardware and le
 ## 5. File systems
 | File system | Key facts |
 | --- | --- |
-| **NTFS** | Default for Windows system drives; file permissions, encryption, compression, very large files |
-| **FAT32** | Works on almost every device; **a single file must be under 4 GB**; volume up to 2 TB in theory (Windows formats up to 32 GB) |
+| **NTFS**<small>New Technology File System</small> | Default for Windows system drives; file permissions, encryption, compression, very large files |
+| **FAT32**<small>File Allocation Table, 32-bit</small> | Works on almost every device; **a single file must be under 4 GB**; volume up to 2 TB in theory (Windows formats up to 32 GB) |
 | **exFAT** | For pen drives and SD cards; no 4 GB file limit |
-| FAT16 | Old; small partitions |
+| FAT16<small>File Allocation Table, 16-bit</small> | Old; small partitions |
 | ext4 | Linux |
-| APFS / HFS+ | macOS |
+| APFS / HFS+<small>Apple File System / Hierarchical File System Plus</small> | macOS |
 
 ## 6. Windows tools and where they are
 | Tool | Job | Open with |

@@ -68,8 +68,8 @@
 | --- | --- |
 | **ONDC** (Open Network for Digital Commerce) | Government-backed **open network** so any buyer app can buy from any seller app (2022) |
 | **GeM** (Government e-Marketplace) | Online buying by **government departments** (2016) |
-| GST portal | Tax returns and invoices |
-| **IRCTC** | Railway tickets (one of India's biggest e-commerce sites) |
+| GST portal<small>Goods and Services Tax portal</small> | Tax returns and invoices |
+| **IRCTC**<small>Indian Railway Catering and Tourism Corporation</small> | Railway tickets (one of India's biggest e-commerce sites) |
 
 ## 5. Security and law
 - **HTTPS** and the **padlock** show an encrypted connection (**SSL/TLS** certificate).

@@ -56,7 +56,7 @@ Try it: step through one full machine cycle.
 | **Cache L1, L2, L3** | L1 is smallest and fastest (in each core); L3 is largest and shared |
 | **Word size** | 32-bit or **64-bit**: bits handled at once; a 64-bit CPU can use far more RAM |
 | **MIPS** | Million instructions per second |
-| **TDP** | Heat the cooler must remove, in watts |
+| **TDP**<small>Thermal Design Power</small> | Heat the cooler must remove, in watts |
 | Overclocking | Running above the rated speed (more heat) |
 
 **Buses** carry signals: **data bus** (data, two-way), **address bus** (addresses, one-way from the CPU), **control bus** (control signals).
@@ -71,7 +71,7 @@ Try it: step through one full machine cycle.
 | Maker | Processors |
 | --- | --- |
 | **Intel** | Core i3, i5, i7, i9; Core Ultra; Celeron, Pentium; Xeon (servers) |
-| **AMD** | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
+| **AMD**<small>Advanced Micro Devices</small> | Ryzen 3, 5, 7, 9; Threadripper; EPYC (servers) |
 | ARM-based | Qualcomm Snapdragon, MediaTek, Apple M series |
 
 - **Intel 4004** (1971) was the first microprocessor; 8086 (1978) began the **x86** family.

@@ -50,7 +50,7 @@ The **Information Technology Act, 2000** (**IT Act** or **ITA-2000**) is India's
 | --- | --- |
 | **CERT-In** (Indian Computer Emergency Response Team, set up 2004) | Handles **cyber security incidents**; incidents must be reported within **6 hours** (2022 directions) |
 | **CCA** (Controller of Certifying Authorities) | Licenses the **Certifying Authorities** that issue Digital Signature Certificates |
-| NCIIPC | Protects critical information infrastructure (power, banking) |
+| NCIIPC<small>National Critical Information Infrastructure Protection Centre</small> | Protects critical information infrastructure (power, banking) |
 | Adjudicating Officer | Decides compensation claims under Section 43 |
 | Cyber Appellate Tribunal | Hears appeals; merged with **TDSAT** in 2017 |
 

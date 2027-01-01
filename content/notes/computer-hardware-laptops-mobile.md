@@ -33,11 +33,11 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | Term | Meaning |
 | --- | --- |
 | **SoC** | **System on a Chip**: CPU, GPU, modem and more on one chip (Snapdragon, MediaTek Dimensity, Apple A series) |
-| **ARM** | The RISC design used in almost all phone processors |
+| **ARM**<small>Advanced RISC Machines</small> | The RISC design used in almost all phone processors |
 | **Mobile OS** | **Android** (Google, Linux kernel, 2008) and **iOS** (Apple, iPhone 2007); **iPadOS** for iPads |
 | App stores | Google Play Store; Apple App Store |
-| **IMEI** | **15-digit** number that identifies a phone; dial `*#06#` to see it |
-| SIM / eSIM | Card or built-in chip that identifies you to the mobile network |
+| **IMEI**<small>International Mobile Equipment Identity</small> | **15-digit** number that identifies a phone; dial `*#06#` to see it |
+| SIM / eSIM<small>Subscriber Identity Module / Embedded SIM</small> | Card or built-in chip that identifies you to the mobile network |
 | Storage | Internal flash (UFS), microSD card |
 | Screen | Capacitive touch; AMOLED or LCD |
 | Sensors | **Accelerometer** (tilt), **gyroscope** (rotation), proximity (turns screen off in calls), ambient light, GPS, fingerprint |
@@ -49,7 +49,7 @@ A **laptop** (notebook) packs the screen, keyboard, touchpad, battery and mother
 | **Wi-Fi** | Wireless LAN (802.11); Wi-Fi 6 / 6E / 7 |
 | **NFC** | Near Field Communication: a few cm; tap-to-pay, card reading |
 | **Hotspot / tethering** | Sharing a phone's mobile data with other devices |
-| **GPS** | Location from satellites; India's own system is **NavIC** (IRNSS) |
+| **GPS**<small>Global Positioning System</small> | Location from satellites; India's own system is **NavIC** (IRNSS) |
 | Generations | **4G LTE**; **5G** (launched in India on **1 October 2022**) |
 | Airplane mode | Turns off all radios |
 

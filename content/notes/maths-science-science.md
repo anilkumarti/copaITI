@@ -85,7 +85,7 @@ Science questions in this exam are short facts, mostly from NCERT Class 9 and 10
 | Gas | Use or fact |
 | --- | --- |
 | **Acetylene** (C₂H₂) | Burnt with oxygen in **gas welding**; the flame reaches about 3,200 °C |
-| LPG | Mainly butane and propane; a smell (ethyl mercaptan) is added to detect leaks |
+| LPG<small>Liquefied Petroleum Gas</small> | Mainly butane and propane; a smell (ethyl mercaptan) is added to detect leaks |
 | CNG, biogas | Mainly **methane** |
 | Nitrogen | About **78%** of air; used to fill chip packets |
 | Oxygen | About **21%** of air |

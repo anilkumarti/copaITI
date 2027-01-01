@@ -15,15 +15,15 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 ## 2. Main parts
 | Part | Job |
 | --- | --- |
-| **CPU socket** | Holds the processor: **LGA** (pins on the board, Intel and newer AMD AM5) or **PGA** (pins on the CPU, older AMD AM4) |
+| **CPU socket**<small>Central Processing Unit socket</small> | Holds the processor: **LGA** (pins on the board, Intel and newer AMD AM5) or **PGA** (pins on the CPU, older AMD AM4) |
 | **RAM slots (DIMM)** | Hold memory; fill **matching colours** for **dual channel** |
 | **Chipset** | Controls data between CPU, memory and devices; once **northbridge** (fast: RAM, graphics) and **southbridge** (slow: USB, SATA); today mostly a single **PCH** (Platform Controller Hub) |
 | **VRM** | Voltage regulator module: steady power for the CPU |
-| **BIOS/UEFI chip** | Flash ROM holding firmware |
-| **CMOS battery** | CR2032 coin cell for settings and clock |
-| **PCIe slots** | Graphics cards (x16), network and sound cards (x1) |
+| **BIOS/UEFI chip**<small>Basic Input/Output System / Unified Extensible Firmware Interface chip</small> | Flash ROM holding firmware |
+| **CMOS battery**<small>Complementary Metal-Oxide-Semiconductor battery</small> | CR2032 coin cell for settings and clock |
+| **PCIe slots**<small>Peripheral Component Interconnect Express slots</small> | Graphics cards (x16), network and sound cards (x1) |
 | **M.2 slots** | NVMe SSDs |
-| **SATA ports** | Hard disks, SSDs, DVD drives |
+| **SATA ports**<small>Serial Advanced Technology Attachment ports</small> | Hard disks, SSDs, DVD drives |
 | **24-pin and 8-pin power** | From the SMPS to the board and CPU |
 | **Back panel I/O** | USB, HDMI, LAN (RJ-45), audio jacks |
 | **Front panel header** | Power switch, reset switch, power LED, HDD LED |
@@ -36,11 +36,11 @@ The **motherboard** (**mainboard**, **system board**) is the main **printed circ
 ## 3. Form factors
 | Form factor | Size | Use |
 | --- | --- | --- |
-| **ATX** | 12 × 9.6 inches (305 × 244 mm) | Standard desktops; up to 7 slots |
+| **ATX**<small>Advanced Technology eXtended</small> | 12 × 9.6 inches (305 × 244 mm) | Standard desktops; up to 7 slots |
 | **Micro-ATX (mATX)** | 9.6 × 9.6 inches | Smaller desktops; up to 4 slots |
-| **Mini-ITX** | 6.7 × 6.7 inches | Very small PCs; 1 slot |
-| E-ATX | Larger than ATX | Workstations |
-| AT | Old | Replaced by ATX (Intel, **1995**) |
+| **Mini-ITX**<small>Mini Information Technology eXtended</small> | 6.7 × 6.7 inches | Very small PCs; 1 slot |
+| E-ATX<small>Extended ATX</small> | Larger than ATX | Workstations |
+| AT<small>Advanced Technology</small> | Old | Replaced by ATX (Intel, **1995**) |
 
 - **ATX** = **Advanced Technology eXtended**. It brought **soft power-off** (the OS can switch off the PC) and the back I/O panel.
 

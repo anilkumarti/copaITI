@@ -31,21 +31,21 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 ## 3. Video and audio ports
 | Port | Carries | Note |
 | --- | --- | --- |
-| **VGA** | **Analog video** | Blue, **15-pin** D-sub (3 rows); older monitors and projectors |
-| **DVI** | Digital (and sometimes analog) video | White; no audio |
-| **HDMI** | **Digital video + audio** | TVs, monitors, projectors |
+| **VGA**<small>Video Graphics Array</small> | **Analog video** | Blue, **15-pin** D-sub (3 rows); older monitors and projectors |
+| **DVI**<small>Digital Visual Interface</small> | Digital (and sometimes analog) video | White; no audio |
+| **HDMI**<small>High-Definition Multimedia Interface</small> | **Digital video + audio** | TVs, monitors, projectors |
 | **DisplayPort** | Digital video + audio | Monitors; high refresh rates |
 | **Audio 3.5 mm jacks** | Sound | **Green = speakers/headphones out**, **pink = microphone**, **blue = line in** |
-| S/PDIF | Digital audio | Optical (Toslink) or coaxial |
+| S/PDIF<small>Sony/Philips Digital Interface</small> | Digital audio | Optical (Toslink) or coaxial |
 
 ## 4. Network, storage and old ports
 | Port | Connects | Note |
 | --- | --- | --- |
-| **RJ-45** | **Ethernet network cable** | 8 pins; LAN |
-| **RJ-11** | **Telephone line**, DSL modem | 4 or 6 pins; smaller than RJ-45 |
-| **SATA** | Hard disks, SSDs, DVD drives | 7-pin data; 15-pin power |
+| **RJ-45**<small>Registered Jack 45</small> | **Ethernet network cable** | 8 pins; LAN |
+| **RJ-11**<small>Registered Jack 11</small> | **Telephone line**, DSL modem | 4 or 6 pins; smaller than RJ-45 |
+| **SATA**<small>Serial Advanced Technology Attachment</small> | Hard disks, SSDs, DVD drives | 7-pin data; 15-pin power |
 | eSATA | External SATA drives | |
-| **PS/2** | Old keyboard (**purple**) and mouse (**green**) | 6-pin round |
+| **PS/2**<small>Personal System/2</small> | Old keyboard (**purple**) and mouse (**green**) | 6-pin round |
 | **Serial (COM)** | Old modems, devices | 9-pin male **DB-9** |
 | **Parallel (LPT)** | Old printers | 25-pin female **DB-25** |
 | Firewire (IEEE 1394) | Old video cameras | Apple |
@@ -61,7 +61,7 @@ A **port** is a socket on the computer where a device's cable plugs in. A **conn
 | --- | --- |
 | **Bluetooth** | About 10 m; earphones, mice; a **PAN** |
 | **Wi-Fi** | Wireless LAN (IEEE 802.11) |
-| **NFC** | A few cm; tap-to-pay |
+| **NFC**<small>Near Field Communication</small> | A few cm; tap-to-pay |
 | **IrDA** (infrared) | Line of sight; old remotes and phones |
 
 Try it: read the description and tap the port.

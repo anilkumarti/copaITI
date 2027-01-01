@@ -65,7 +65,7 @@ Signs of infection: a slow computer, pop-ups, programs that open by themselves, 
 | **Sniffing** | Capturing data packets on a network to read them |
 | **Brute force** | Trying every possible password |
 | **Dictionary attack** | Trying common words as passwords |
-| **SQL injection** | Typing database commands into a website form to read or change its data |
+| **SQL injection**<small>Structured Query Language injection</small> | Typing database commands into a website form to read or change its data |
 | **Cross-site scripting (XSS)** | Injecting a harmful script into a web page that other users open |
 | **Teardrop attack** | Sending **overlapping or broken IP fragments** so the target cannot rebuild them and crashes |
 | **Ping of death** | Sending an oversized ping packet to crash a system |

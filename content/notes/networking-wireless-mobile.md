@@ -56,7 +56,7 @@ Other router settings:
 | **NFC** | Near Field Communication, about 4 cm | Tap-to-pay, phone pairing |
 | **Zigbee** | IEEE 802.15.4, low power | Smart home sensors |
 | **Li-Fi** | Uses **visible light from LED lamps** | Fast, cannot pass walls |
-| **RFID** | Radio tags | Library books, FASTag toll |
+| **RFID**<small>Radio Frequency Identification</small> | Radio tags | Library books, FASTag toll |
 
 A **piconet** is a Bluetooth network of **one master and up to 7 active slaves**. Several piconets joined form a **scatternet**. Bluetooth was named after the Danish king **Harald Bluetooth**.
 
