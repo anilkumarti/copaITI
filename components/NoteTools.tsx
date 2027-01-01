@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { FIREWALL_ROUNDS, PORT_HOOKS, SCANS, TWINS, cardNamedSafe, firewallVerdict, hookItems, scanLines, sprintQuestion, type SprintQ } from '@/lib/netTools';
 import { DEVICES, DEVICE_TASKS, EMAIL_PATH, JOURNEY, OSI_LAYERS, PORT_CARDS, PROTO_TASKS, SECURE_PAIRS, TCP_UDP, parseSubnet, type NoteToolName, type Walkthrough } from '@/lib/netTools';
 import { ASSEMBLY_ORDER, BASES, BOOT, CPU_CYCLE, FIX_TASKS, IO_ITEMS, MEMORY_ORDER, PART_TASKS, PORT_TASKS, VOLATILE_ITEMS, binaryGroups, divisionSteps, parseBase, placeValues, type Base, type HwStep, type HwWalk, type OrderTask } from '@/lib/hwTools';
 import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_ITEMS, T568B_ORDER, TERMINAL, WIFI_ITEMS, WIFI_SECURITY_ORDER, runCommand, type TermResult, DUPLEX_ITEMS, NET_ACCESS_ITEMS, NET_MODEL_ITEMS, NET_SIZE_ITEMS, TOPO_ITEMS, topoDown, topology, type TopoName } from '@/lib/netLabTools';
@@ -40,6 +41,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'nic') return <Switch parts={[['MAC reader', <MacReader key="m" />], ['Crimp steps', <Order key="o" task={CRIMP_ORDER} />], ['Quiz', <Drill key="q" title="NIC, cables and devices" items={NETHW_ITEMS} shuffleOptions />]]} />;
   if (name === 'terminal') return <Switch parts={[['Prompt', <Terminal key="t" />], ['Which command?', <Drill key="f" title="Which command do you run next?" items={FIX_NET_TASKS} shuffleOptions />]]} />;
   if (name === 'packet') return <PacketLab />;
+  if (name === 'portlab') return <PortLab />;
   return <DevicePicker />;
 }
 
@@ -869,6 +871,230 @@ function PacketUnwrap({ app, bands }: { app: PacketApp; bands: Band[] }) {
         )}
       </div>
       {at === steps.length && <p className="nt-hint">On the way, every router removes the frame, reads the IP header and builds a new frame with new MAC addresses. The IP addresses and ports do not change.</p>}
+    </Box>
+  );
+}
+
+// ---------- Port lab: five ways to practise port numbers ----------
+function PortLab() {
+  return <Switch parts={[
+    ['Firewall', <FirewallGame key="f" />],
+    ['Twins', <PortTwins key="t" />],
+    ['Hooks', <PortHooks key="h" />],
+    ['Scan', <ServerScan key="s" />],
+    ['Sprint', <PortSprint key="p" />],
+  ]} />;
+}
+
+const srcIp = (i: number, p: number) => `${[45, 103, 185, 91][i % 4]}.${(p * 7 + i) % 250}.${(i * 37) % 250}.${(p + i * 11) % 250}`;
+
+function FirewallGame() {
+  const [r, setR] = useState(0);
+  const [pos, setPos] = useState(0);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const [missed, setMissed] = useState<number[]>([]);
+  const round = FIREWALL_ROUNDS[r];
+  const done = pos >= round.packets.length;
+  const port = done ? 0 : round.packets[pos];
+  const v = done ? null : firewallVerdict(round, port);
+  const pickRound = (i: number) => { setR(i); setPos(0); setChoice(null); setMissed([]); };
+  const decide = (allow: boolean) => { if (choice !== null || !v) return; setChoice(allow); if (allow !== v.allow) setMissed((m) => [...m, pos]); };
+  return (
+    <Box title={`Firewall: you guard the ${round.server}`}>
+      <div className="nt-chips" aria-label="Server">
+        {FIREWALL_ROUNDS.map((x, i) => <button key={x.id} type="button" className={`nt-chip${i === r ? ' on' : ''}`} aria-pressed={i === r} onClick={() => pickRound(i)}>{x.server.replace(/ \(.*\)/, '')}</button>)}
+      </div>
+      <p className="nt-fw-rule"><b>Rule:</b> {round.rule}</p>
+      {!done && v ? (
+        <>
+          <div className="nt-fw-packet" aria-live="polite">
+            <span className="muted">Packet {pos + 1} of {round.packets.length}</span>
+            <span>from <code>{srcIp(pos, port)}</code> to port <b className="nt-fw-port">{port}</b></span>
+          </div>
+          <div className="nt-devices two">
+            {[true, false].map((allow) => {
+              const state = choice === null ? '' : allow === v.allow ? 'right' : allow === choice ? 'wrong' : 'dim';
+              return <button key={String(allow)} type="button" className={`nq-opt ${state}`} disabled={choice !== null} onClick={() => decide(allow)}>{state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : ''}{allow ? 'Allow' : 'Block'}</button>;
+            })}
+          </div>
+          <div aria-live="polite">
+            {choice !== null && (
+              <p className={`nq-result ${choice === v.allow ? 'right' : 'wrong'}`}>
+                <b>{choice === v.allow ? 'Correct.' : v.allow ? 'That one was needed.' : 'That one should be blocked.'}</b> {v.why}{' '}
+                <button type="button" className="btn nt-small" onClick={() => { setPos((p) => p + 1); setChoice(null); }}>Next packet</button>
+              </p>
+            )}
+          </div>
+        </>
+      ) : (
+        <div aria-live="polite">
+          <div className="nt-done">
+            <b>{missed.length === 0 ? `Perfect: the ${round.server} is safe.` : `${round.packets.length - missed.length} of ${round.packets.length} right.`}</b>
+            <span className="nt-row gap">
+              <button type="button" className="btn secondary nt-small" onClick={() => pickRound(r)}>Play again</button>
+              {r < FIREWALL_ROUNDS.length - 1 && <button type="button" className="btn nt-small" onClick={() => pickRound(r + 1)}>Next server</button>}
+            </span>
+          </div>
+          {missed.length > 0 && <ul className="nt-missed">{missed.map((i) => { const x = firewallVerdict(round, round.packets[i]); return <li key={i}>Port {round.packets[i]} ({x.card.name}): <b>{x.allow ? 'allow' : 'block'}</b></li>; })}</ul>}
+          <p className="nt-hint">Allowed here: {round.allow.map((p) => `${p} (${firewallVerdict(round, p).card.name})`).join(', ')}. Everything else stays shut.</p>
+        </div>
+      )}
+    </Box>
+  );
+}
+
+const TWIN_ITEMS: DrillItem[] = TWINS.flatMap((t) => t.items);
+function PortTwins() {
+  const [at, setAt] = useState(0);
+  const t = TWINS[at];
+  const sides = [cardNamedSafe(t.a), cardNamedSafe(t.b)];
+  return (
+    <>
+      <Box title="Port twins: the pairs that get mixed up">
+        <div className="nt-chips" aria-label="Pair">
+          {TWINS.map((x, i) => <button key={`${x.a}-${x.b}`} type="button" className={`nt-chip${i === at ? ' on' : ''}`} aria-pressed={i === at} onClick={() => setAt(i)}>{x.a} / {x.b}</button>)}
+        </div>
+        <div className="nt-twins">
+          {sides.map((c) => c && (
+            <div key={c.name} className="nt-twin">
+              <b>{c.name}</b><span className="nt-twin-port">{c.port}</span><span className="muted">{c.transport} · {c.full}</span><span>{c.use}</span>
+            </div>
+          ))}
+        </div>
+        <p className="nt-hint"><b>Tell them apart:</b> {t.tell}</p>
+      </Box>
+      <Drill title="Which twin is it?" items={TWIN_ITEMS} />
+    </>
+  );
+}
+
+const HOOK_ITEMS: DrillItem[] = hookItems();
+function PortHooks() {
+  const [at, setAt] = useState(0);
+  const h = PORT_HOOKS[at];
+  return (
+    <>
+      <Box title="Port story hooks">
+        <div className="nt-hook" aria-live="polite">
+          <span className="muted">{at + 1} of {PORT_HOOKS.length}</span>
+          <div className="nt-hook-head"><b>{h.name}</b><span className="nt-twin-port">{h.port}</span></div>
+          <p>{h.hook}</p>
+        </div>
+        <div className="nt-row">
+          <button type="button" className="btn secondary nt-small" disabled={at === 0} onClick={() => setAt((a) => a - 1)}>← Back</button>
+          <button type="button" className="btn nt-small" disabled={at === PORT_HOOKS.length - 1} onClick={() => setAt((a) => a + 1)}>Next →</button>
+        </div>
+      </Box>
+      <Drill title="Test me: the number is hidden" items={HOOK_ITEMS} shuffleOptions />
+    </>
+  );
+}
+
+function ServerScan() {
+  const [pos, setPos] = useState(0);
+  const [pick, setPick] = useState<string | null>(null);
+  const [right, setRight] = useState(0);
+  const done = pos >= SCANS.length;
+  const scan = done ? null : SCANS[pos];
+  return (
+    <Box title="Server scan: what is this server?">
+      {scan ? (
+        <>
+          <p className="nt-job"><span className="muted">{pos + 1} / {SCANS.length}</span> A scan found these open ports. What kind of server is it?</p>
+          <div className="nt-term" aria-live="polite">
+            <div className="nt-term-cmd">$ scan 10.0.0.{20 + pos}</div>
+            {scanLines(scan, pick !== null).map((l, i) => <div key={i} className="nt-term-line">{l}</div>)}
+          </div>
+          <div className="nt-devices">
+            {scan.options.map((o) => {
+              const state = !pick ? '' : o === scan.answer ? 'right' : o === pick ? 'wrong' : 'dim';
+              return <button key={o} type="button" className={`nq-opt ${state}`} disabled={!!pick} onClick={() => { setPick(o); if (o === scan.answer) setRight((n) => n + 1); }}>{state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : ''}{o}</button>;
+            })}
+          </div>
+          <div aria-live="polite">
+            {pick && (
+              <p className={`nq-result ${pick === scan.answer ? 'right' : 'wrong'}`}>
+                <b>{pick === scan.answer ? 'Correct.' : `It is: ${scan.answer}.`}</b> {scan.why}{' '}
+                <button type="button" className="btn nt-small" onClick={() => { setPos((p) => p + 1); setPick(null); }}>Next scan</button>
+              </p>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="nt-done" aria-live="polite">
+          <b>You named {right} of {SCANS.length} servers from their ports.</b>
+          <button type="button" className="btn secondary nt-small" onClick={() => { setPos(0); setRight(0); setPick(null); }}>Scan again</button>
+        </div>
+      )}
+    </Box>
+  );
+}
+
+const SPRINT_KEY = 'copa-port-sprint';
+type SprintSave = { best: number; missed: Record<string, number> };
+function PortSprint() {
+  const [save, setSave] = useState<SprintSave>({ best: 0, missed: {} });
+  const [left, setLeft] = useState(0);
+  const [q, setQ] = useState<SprintQ | null>(null);
+  const [score, setScore] = useState(0);
+  const [wrongs, setWrongs] = useState<string[]>([]);
+  const [flash, setFlash] = useState<'right' | 'wrong' | null>(null);
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    try { const s = JSON.parse(window.localStorage.getItem(SPRINT_KEY) ?? 'null'); if (s && typeof s.best === 'number') setSave({ best: s.best, missed: s.missed ?? {} }); } catch { /* a bad save is ignored */ }
+  }, []);
+  const running = left > 0;
+  useEffect(() => {
+    if (!running) return;
+    const t = setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [running, left]);
+  useEffect(() => {
+    if (left !== 0 || !q) return;
+    // Time is up: keep the best score and how often each protocol was missed (right answers wear a miss down).
+    setFinished(true);
+    setQ(null);
+    setSave((s) => {
+      const next = { best: Math.max(s.best, score), missed: { ...s.missed } };
+      for (const n of wrongs) next.missed[n] = (next.missed[n] ?? 0) + 1;
+      try { window.localStorage.setItem(SPRINT_KEY, JSON.stringify(next)); } catch { /* storage may be off */ }
+      return next;
+    });
+  }, [left, q, score, wrongs]);
+  const start = () => { setScore(0); setWrongs([]); setFinished(false); setFlash(null); setQ(sprintQuestion(save.missed)); setLeft(60); };
+  const answer = (o: string) => {
+    if (!q || !running) return;
+    const ok = o === q.answer;
+    setFlash(ok ? 'right' : 'wrong');
+    if (ok) {
+      setScore((n) => n + 1);
+      if (save.missed[q.name]) setSave((s) => ({ ...s, missed: { ...s.missed, [q.name]: Math.max(0, (s.missed[q.name] ?? 0) - 1) } }));
+    } else setWrongs((w) => [...w, q.name]);
+    setQ(sprintQuestion(save.missed, Math.random, q.name));
+  };
+  const weak = Object.entries(save.missed).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n]) => n);
+  return (
+    <Box title="60-second port sprint">
+      {q && running ? (
+        <>
+          <div className="nt-row"><b className={`nt-sprint-score ${flash ?? ''}`}>Score {score}</b><span className={`nt-sprint-time${left <= 10 ? ' low' : ''}`}>{left}s</span></div>
+          <p className="nt-job nt-sprint-q">{q.prompt}</p>
+          <div className="nt-devices">
+            {q.options.map((o) => <button key={`${q.prompt}-${o}`} type="button" className="nq-opt" onClick={() => answer(o)}>{o}</button>)}
+          </div>
+        </>
+      ) : (
+        <div aria-live="polite">
+          {finished && (
+            <p className="nt-job">{score} right in 60 seconds{score > 0 && score >= save.best ? ': a new best!' : '.'} {wrongs.length > 0 && <span className="muted">Missed: {[...new Set(wrongs)].join(', ')}.</span>}</p>
+          )}
+          {!finished && <p className="nt-hint">Answer as many port questions as you can in 60 seconds. The ones you miss come back more often next time.</p>}
+          <div className="nt-done">
+            <span>Best: <b>{save.best}</b>{weak.length > 0 && <span className="muted"> · Practise most: {weak.join(', ')}</span>}</span>
+            <button type="button" className="btn nt-small" onClick={start}>{finished ? 'Go again' : 'Start'}</button>
+          </div>
+        </div>
+      )}
     </Box>
   );
 }

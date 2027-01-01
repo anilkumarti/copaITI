@@ -1,7 +1,7 @@
 // Data and maths behind the interactive tools in the networking notes ({{tool:…}} lines in a note).
 
 // Network tools first, then the hardware ones (data in hwTools.ts), then three more network ones (data in netLabTools.ts).
-export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp', 'boot', 'cycle', 'numconv', 'memory', 'assembly', 'parts', 'portid', 'fix', 'io', 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'storage', 'power', 'safety', 'tools', 'maint', 'laptop', 'nic', 'packet'] as const;
+export const NOTE_TOOLS = ['subnet', 'osi', 'ports', 'devices', 'journey', 'email', 'pick', 'tcpudp', 'boot', 'cycle', 'numconv', 'memory', 'assembly', 'parts', 'portid', 'fix', 'io', 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'storage', 'power', 'safety', 'tools', 'maint', 'laptop', 'nic', 'packet', 'portlab'] as const;
 export type NoteToolName = (typeof NOTE_TOOLS)[number];
 export const isNoteTool = (s: string): s is NoteToolName => (NOTE_TOOLS as readonly string[]).includes(s);
 
@@ -261,3 +261,189 @@ export const SECURE_PAIRS: SecurePair[] = [
   { plain: 'IMAP', plainPort: '143', secure: 'IMAPS', securePort: '993', note: 'IMAP over TLS.' },
   { plain: 'SMTP', plainPort: '25', secure: 'SMTP with TLS', securePort: '587 (or 465)', note: 'Email apps send on 587 with STARTTLS.' },
 ];
+
+// ==================== Port lab ({{tool:portlab}}) ====================
+// Five ways to practise port numbers. Every port comes from PORT_CARDS above, so the facts cannot drift apart.
+export type LabItem = { prompt: string; options: string[]; answer: string; why: string };
+
+// Port number → its card. "20, 21" and "161, 162" give one entry per number.
+export const PORT_OF: Map<number, PortCard> = new Map(
+  PORT_CARDS.flatMap((c) => c.port.split(/,\s*/).map((p) => [Number(p), c] as [number, PortCard])),
+);
+export const cardFor = (port: number): PortCard => {
+  const c = PORT_OF.get(port);
+  if (!c) throw new Error(`no port card for ${port}`);
+  return c;
+};
+export const cardNamedSafe = (name: string): PortCard | undefined => PORT_CARDS.find((x) => x.name === name);
+const cardNamed = (name: string): PortCard => {
+  const c = PORT_CARDS.find((x) => x.name === name);
+  if (!c) throw new Error(`no port card named ${name}`);
+  return c;
+};
+
+// ---------- 1. Firewall game ----------
+// Plain-text protocols: letting them in from outside exposes passwords and data.
+const PLAIN: Record<number, string> = {
+  21: 'FTP sends the login and the files as plain text.',
+  23: 'Telnet sends every key you type, even the password, as plain text.',
+  69: 'TFTP has no login at all: anyone could read or replace files.',
+  80: 'Plain HTTP is not encrypted; a web server should send visitors to HTTPS.',
+  110: 'Plain POP3 sends the mail password unencrypted; use POP3S (995).',
+  143: 'Plain IMAP sends the mail password unencrypted; use IMAPS (993).',
+  161: 'SNMP lets anyone who guesses the community name read or change device settings.',
+  3389: 'Remote Desktop open to the internet is a favourite target of password-guessing attacks.',
+  3306: 'A database should never be reachable straight from the internet.',
+  445: 'SMB open to the internet is how the WannaCry worm spread in 2017.',
+};
+
+export type FirewallRound = { id: string; server: string; rule: string; allow: number[]; packets: number[] };
+export const FIREWALL_ROUNDS: FirewallRound[] = [
+  { id: 'web', server: 'web server', rule: 'Visitors use secure web pages only. You log in with secure remote login.', allow: [443, 22], packets: [443, 80, 22, 23, 3389, 443, 21, 3306] },
+  { id: 'mail', server: 'mail server', rule: 'Receive mail from other servers, and let staff read mail over the secure versions only.', allow: [25, 993, 995], packets: [25, 993, 143, 995, 110, 23, 80, 25] },
+  { id: 'office', server: 'office file server (on the LAN)', rule: 'Staff share Windows files, and the admin logs in securely. Nothing in plain text.', allow: [445, 22], packets: [445, 21, 69, 22, 23, 445, 161, 3389] },
+  { id: 'net', server: 'network services box', rule: 'It gives PCs their IP addresses, answers name look-ups and keeps clocks in step.', allow: [67, 53, 123], packets: [53, 67, 123, 23, 80, 53, 161, 69] },
+];
+
+export type FirewallVerdict = { allow: boolean; card: PortCard; why: string };
+export function firewallVerdict(round: FirewallRound, port: number): FirewallVerdict {
+  const card = cardFor(port);
+  const allow = round.allow.includes(port);
+  const what = `Port ${port} is ${card.name} (${card.full}): ${card.use.charAt(0).toLowerCase()}${card.use.slice(1)}.`;
+  const why = allow
+    ? `${what} The rule needs it, so it is allowed.`
+    : `${what} ${PLAIN[port] ?? `The ${round.server} does not need it, and every open port is one more way in.`} Block it.`;
+  return { allow, card, why };
+}
+
+// ---------- 2. Port twins ----------
+export type Twin = { a: string; b: string; tell: string; items: LabItem[] };
+const twin = (a: string, b: string, tell: string, qs: [string, string, string][]): Twin => ({
+  a, b, tell,
+  items: qs.map(([prompt, answer, why]) => ({ prompt, options: [a, b], answer, why })),
+});
+export const TWINS: Twin[] = [
+  twin('POP3', 'IMAP', 'POP3 (110) downloads mail to one device; IMAP (143) keeps it on the server and syncs every device.', [
+    ['Which uses port 143?', 'IMAP', 'IMAP is 143; POP3 is 110. Hook: the newer protocol has the bigger number.'],
+    ['You read mail on your phone and laptop and both show the same folders. Which protocol?', 'IMAP', 'IMAP keeps mail on the server, so every device sees the same thing.'],
+  ]),
+  twin('SMTP', 'SNMP', 'SMTP (25, TCP) sends email; SNMP (161, UDP) monitors network devices. One letter apart.', [
+    ['Which protocol sends email?', 'SMTP', 'Simple Mail Transfer Protocol, port 25. SNMP is Simple Network Management Protocol.'],
+    ['Which uses port 161?', 'SNMP', 'SNMP uses 161 (and 162 for traps), over UDP.'],
+  ]),
+  twin('FTP', 'TFTP', 'FTP (20, 21) uses TCP and a login; TFTP (69) uses UDP and has no login at all.', [
+    ['Which file transfer protocol uses UDP and has no login?', 'TFTP', 'Trivial FTP, port 69: used to load settings into routers and IP phones.'],
+    ['Which uses port 21 for control?', 'FTP', 'FTP: 21 for commands, 20 for data.'],
+  ]),
+  twin('HTTP', 'HTTPS', 'HTTP (80) is plain text; HTTPS (443) is HTTP wrapped in TLS encryption.', [
+    ['Which uses port 443?', 'HTTPS', 'HTTPS = HTTP + Secure, port 443. Plain HTTP is 80.'],
+    ['The browser shows a padlock. Which protocol is the page using?', 'HTTPS', 'The padlock means the connection is encrypted with TLS, which is HTTPS.'],
+  ]),
+  twin('Telnet', 'SSH', 'Both give remote login. Telnet (23) is plain text; SSH (22) is encrypted and replaced it.', [
+    ['Which remote login is encrypted?', 'SSH', 'Secure Shell, port 22. Telnet sends even the password as plain text.'],
+    ['Which uses port 23?', 'Telnet', 'Telnet is 23; SSH, its secure replacement, is 22.'],
+  ]),
+  twin('POP3', 'POP3S', 'Same protocol; POP3 is 110 in plain text, POP3S is 995 over TLS.', [
+    ['Which uses port 995?', 'POP3S', 'POP3 over TLS is 995. The secure mail ports are in the 990s: IMAPS 993, POP3S 995.'],
+    ['Which sends the mail password unencrypted?', 'POP3', 'Plain POP3 on port 110 is not encrypted.'],
+  ]),
+  twin('IMAP', 'IMAPS', 'Same protocol; IMAP is 143 in plain text, IMAPS is 993 over TLS.', [
+    ['Which uses port 993?', 'IMAPS', 'IMAP over TLS is 993; plain IMAP is 143.'],
+    ['Which of the two sends the mail password unencrypted?', 'IMAP', 'Plain IMAP on port 143 is not encrypted; IMAPS on 993 is.'],
+  ]),
+  twin('SSH', 'RDP', 'Both are remote access. SSH (22) gives a text shell, mostly on Linux; RDP (3389) shows the whole Windows desktop.', [
+    ['You need to see and click the whole Windows desktop of a far-away PC. Which protocol?', 'RDP', 'Remote Desktop Protocol, port 3389, sends the screen, keyboard and mouse.'],
+    ['Which uses port 22?', 'SSH', 'SSH is 22 and gives a text shell; RDP is 3389 and shows the desktop.'],
+  ]),
+];
+
+// ---------- 3. Port story hooks ----------
+export type PortHook = { name: string; port: number; hook: string };
+export const PORT_HOOKS: PortHook[] = [
+  { name: 'FTP', port: 21, hook: 'FTP is 21: files come of age at 21. Its data door is one below, at 20.' },
+  { name: 'SSH', port: 22, hook: 'SSH and Telnet are next-door neighbours, 22 and 23. The Secure one comes first: S before T.' },
+  { name: 'Telnet', port: 23, hook: 'Telnet is 23, the old neighbour after SSH. Old and insecure, so it lives at the back.' },
+  { name: 'SMTP', port: 25, hook: 'SMTP sends mail; a postcard once cost 25 paise. Send mail = 25.' },
+  { name: 'DNS', port: 53, hook: 'DNS turns names into numbers: 5 letters in "names", 3 letters in "DNS". Names = 53.' },
+  { name: 'DHCP', port: 67, hook: 'DHCP hands out addresses: the server at 67 gives, the client at 68 takes (one more).' },
+  { name: 'TFTP', port: 69, hook: 'TFTP is 69, right after DHCP 67/68: routers and IP phones use both when they boot.' },
+  { name: 'HTTP', port: 80, hook: 'HTTP is 80: the web is eighty percent of what people do online.' },
+  { name: 'POP3', port: 110, hook: 'POP3 is 110: the mail POPs down to your one device at 110 and is gone from the server.' },
+  { name: 'NTP', port: 123, hook: 'NTP keeps time: count 1, 2, 3 like a clock ticking. Port 123.' },
+  { name: 'IMAP', port: 143, hook: 'IMAP is 143, bigger than POP3 110: the newer mail protocol got the bigger number.' },
+  { name: 'SNMP', port: 161, hook: 'SNMP manages devices at 161, and their alarms (traps) arrive one door up at 162.' },
+  { name: 'HTTPS', port: 443, hook: 'HTTPS is 443: "four-four-three, padlock for me". Plain HTTP stays at 80.' },
+  { name: 'SMB', port: 445, hook: 'SMB Windows sharing is 445, two doors past HTTPS 443.' },
+  { name: 'IMAPS', port: 993, hook: 'The secure mail ports live in the 990s: IMAPS 993 comes first, because I comes before P.' },
+  { name: 'POP3S', port: 995, hook: 'POP3S is 995, two after IMAPS 993: secure mail in the 990s, I before P.' },
+  { name: 'MySQL', port: 3306, hook: 'MySQL is 3306: databases live high up in the 3300s, and MySQL is the first, at 06.' },
+  { name: 'RDP', port: 3389, hook: 'RDP is 3389: in the 3300s with MySQL, but near the end of the block, at 89. See the whole desktop = 3389.' },
+];
+
+// The hook with its port blanked out, for the test mode.
+export function blankHook(h: PortHook): string {
+  const card = cardNamed(h.name);
+  const nums = card.port.split(/,\s*/);
+  let s = h.hook;
+  for (const n of nums) s = s.replace(new RegExp(`\\b${n}\\b`, 'g'), '__');
+  return s;
+}
+export function hookItems(): LabItem[] {
+  return PORT_HOOKS.map((h, i) => {
+    const near = [...PORT_HOOKS.slice(i + 1), ...PORT_HOOKS.slice(0, i)].slice(0, 3).map((x) => String(x.port));
+    return { prompt: blankHook(h), options: [String(h.port), ...near], answer: String(h.port), why: h.hook };
+  });
+}
+
+// ---------- 4. Server scan ----------
+export type Scan = { open: { port: number; udp?: boolean }[]; options: string[]; answer: string; why: string };
+export const SCANS: Scan[] = [
+  { open: [{ port: 22 }, { port: 25 }, { port: 993 }, { port: 995 }], options: ['Mail server', 'Web server', 'Database server', 'DNS server'], answer: 'Mail server',
+    why: '25 receives mail (SMTP); 993 and 995 let staff read it securely (IMAPS, POP3S); 22 is the admin\'s SSH login.' },
+  { open: [{ port: 22 }, { port: 80 }, { port: 443 }], options: ['Web server', 'Mail server', 'File server', 'Time server'], answer: 'Web server',
+    why: '80 and 443 serve web pages (HTTP, HTTPS); 22 is SSH for the admin. Port 80 usually just redirects visitors to 443.' },
+  { open: [{ port: 53, udp: true }, { port: 53 }], options: ['DNS server', 'DHCP server', 'Web server', 'Mail server'], answer: 'DNS server',
+    why: 'Port 53 on both UDP and TCP is DNS: UDP for normal look-ups, TCP for big answers and zone transfers.' },
+  { open: [{ port: 445 }, { port: 3389 }], options: ['Windows file server', 'Linux web server', 'Mail server', 'Router'], answer: 'Windows file server',
+    why: '445 is SMB (Windows file and printer sharing) and 3389 is RDP (Remote Desktop): both point to Windows.' },
+  { open: [{ port: 20 }, { port: 21 }, { port: 22 }], options: ['File transfer server', 'Web server', 'DNS server', 'Time server'], answer: 'File transfer server',
+    why: '20 and 21 are FTP (data and control); 22 is SSH, which also carries SFTP, the secure way to transfer files.' },
+  { open: [{ port: 22 }, { port: 3306 }], options: ['Database server', 'Mail server', 'Web server', 'Print server'], answer: 'Database server',
+    why: '3306 is MySQL. It should only be reachable from the web server inside the network, never from the internet.' },
+  { open: [{ port: 53, udp: true }, { port: 67, udp: true }, { port: 123, udp: true }], options: ['Network services box (DHCP, DNS, NTP)', 'Mail server', 'Web server', 'File server'], answer: 'Network services box (DHCP, DNS, NTP)',
+    why: '67 gives out IP addresses (DHCP), 53 answers names (DNS) and 123 keeps time (NTP). All three use UDP.' },
+  { open: [{ port: 23 }, { port: 80 }, { port: 161, udp: true }], options: ['An old managed switch', 'A modern web server', 'A mail server', 'A database server'], answer: 'An old managed switch',
+    why: 'Telnet (23), a plain web page (80) and SNMP (161) are how old network devices are managed. All three are plain text: a security risk.' },
+];
+
+export function scanLines(scan: Scan, reveal: boolean): string[] {
+  return [
+    'PORT       STATE  SERVICE',
+    ...scan.open.map(({ port, udp }) => `${`${port}/${udp ? 'udp' : 'tcp'}`.padEnd(11)}open   ${reveal ? cardFor(port).name : '?'}`),
+  ];
+}
+
+// ---------- 5. 60-second sprint ----------
+export type SprintQ = { prompt: string; options: string[]; answer: string; name: string };
+type Rnd = () => number;
+const pick = <T,>(list: T[], rnd: Rnd): T => list[Math.floor(rnd() * list.length)];
+function shuffled<T>(list: T[], rnd: Rnd): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/** A protocol is picked more often the more times it was missed before (weight 1 + 2 × misses). */
+export function sprintQuestion(missed: Record<string, number>, rnd: Rnd = Math.random, not?: string): SprintQ {
+  const pool = PORT_CARDS.filter((c) => c.name !== not);
+  const weights = pool.map((c) => 1 + 2 * Math.min(missed[c.name] ?? 0, 5));
+  let r = rnd() * weights.reduce((s, w) => s + w, 0);
+  let card = pool[pool.length - 1];
+  for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r < 0) { card = pool[i]; break; } }
+  const others = shuffled(PORT_CARDS.filter((c) => c.name !== card.name), rnd).slice(0, 3);
+  if (rnd() < 0.5) {
+    const port = pick(card.port.split(/,\s*/), rnd);
+    return { prompt: `Port ${port} is…`, options: shuffled([card.name, ...others.map((c) => c.name)], rnd), answer: card.name, name: card.name };
+  }
+  return { prompt: `${card.name} uses port…`, options: shuffled([card.port, ...others.map((c) => c.port)], rnd), answer: card.port, name: card.name };
+}

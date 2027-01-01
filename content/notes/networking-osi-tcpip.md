@@ -121,6 +121,10 @@ Try it: read the job and tap the protocol that does it.
 
 {{tool:pick}}
 
+Practise ports five ways: guard a server as its firewall, split the look-alike twins, learn a story hook for each number, name a server from a port scan, and race the 60-second sprint.
+
+{{tool:portlab}}
+
 ## 7. Topologies
 | Topology | Layout | Good | Bad |
 | --- | --- | --- | --- |

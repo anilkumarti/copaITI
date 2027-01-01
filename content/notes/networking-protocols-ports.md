@@ -63,6 +63,10 @@ Try it: flip the cards until you know every port both ways (port → protocol an
 
 {{tool:ports}}
 
+Practise ports five ways: guard a server as its firewall, split the look-alike twins, learn a story hook for each number, name a server from a port scan, and race the 60-second sprint.
+
+{{tool:portlab}}
+
 ## 4. Older and other protocols asked
 
 - **SLIP** (Serial Line Internet Protocol): an early way to send IP packets over a **serial line** (dial-up modem). No error checking, no login.

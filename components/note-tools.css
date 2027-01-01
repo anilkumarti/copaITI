@@ -184,3 +184,20 @@ button.nt-pk-band:focus-visible { outline: 2px solid var(--brand-600); outline-o
   .nt-walk-nav .nt-dots { flex-wrap: wrap; justify-content: center; }
   .nt-says code { font-size: 0.82rem; }
 }
+/* Port lab */
+.nt-fw-rule { margin: 10px 0; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand-600); border-radius: var(--radius-sm); }
+.nt-fw-packet { display: flex; flex-direction: column; gap: 2px; margin: 0 0 10px; padding: 10px 12px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); }
+.nt-fw-packet code { background: none; border: 0; padding: 0; }
+.nt-fw-port { font-size: 1.3rem; font-variant-numeric: tabular-nums; color: var(--brand-700); }
+.nt-twins { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; }
+.nt-twin { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 0.88rem; overflow-wrap: anywhere; }
+.nt-twin .muted { font-size: 0.78rem; }
+.nt-twin-port { font-size: 1.4rem; font-weight: 800; color: var(--brand-700); font-variant-numeric: tabular-nums; }
+.nt-hook { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.nt-hook-head { display: flex; align-items: baseline; gap: 10px; }
+.nt-hook p { margin: 6px 0 0; }
+.nt-sprint-q { font-size: 1.15rem; }
+.nt-sprint-time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.nt-sprint-time.low { color: var(--danger); }
+.nt-sprint-score.right { color: var(--success); }
+.nt-sprint-score.wrong { color: var(--danger); }
