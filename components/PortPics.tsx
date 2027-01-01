@@ -3,7 +3,7 @@
 // Ports in pictures ({{tool:portpics}}): a building with a door per port, everyday screens to tap,
 // and diagrams to label. The protocol icons come from ProtoIcon, the facts from lib/netTools.ts.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DOORS, LABEL_DIAGRAMS, PORT_CARDS, SCREENS, labelBank, type Door, type ScreenPart } from '@/lib/netTools';
+import { DOORS, LABEL_DIAGRAMS, PORT_CARDS, SCREENS, labelBank, type Door } from '@/lib/netTools';
 import ProtoIcon from './ProtoIcon';
 
 const cardOf = (name: string) => PORT_CARDS.find((c) => c.name === name);
@@ -13,7 +13,7 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-function Box({ title, children }: { title: string; children: React.ReactNode }) {
+export function Box({ title, children }: { title: string; children: React.ReactNode }) {
   return <section className="nt" aria-label={title}><div className="nt-title">{title}</div>{children}</section>;
 }
 
@@ -132,37 +132,43 @@ function PortBuilding() {
 }
 
 // ---------- 2. Spot it on screen ----------
-const ASKS = SCREENS.flatMap((s) => s.asks.map((a) => ({ screen: s, ...a })));
+// Shared with the hardware tools: drawn screens where one part answers each question.
+export type QuizPart = { id: string; label?: string; value: string; kind?: string };
+export type QuizScreen = { id: string; title: string; rows: QuizPart[][]; asks: { q: string; answer: string; why: string }[] };
 
-function Part({ p, state, onTap }: { p: ScreenPart; state: string; onTap: () => void }) {
+function Part({ p, state, onTap }: { p: QuizPart; state: string; onTap: () => void }) {
   const kind = p.kind ?? 'text';
+  const pct = kind === 'meter' ? Math.min(100, Math.max(0, parseInt(p.value, 10) || 0)) : 0;
   return (
     <button type="button" className={`pp-part ${kind} ${state}`} onClick={onTap}>
       {p.label && <span className="pp-part-label">{p.label}</span>}
       <span className="pp-part-value">
         {kind === 'radio' && <span className={`pp-radio${p.id === 'ssh' ? ' on' : ''}`} aria-hidden="true" />}
         {kind === 'on' && <span className="pp-toggle" aria-hidden="true" />}
+        {kind === 'warn' && <svg width="16" height="15" viewBox="0 0 16 15" aria-label="Warning"><path d="M8 1l7 13H1z" fill="#facc15" stroke="#a16207" /><path d="M8 5.5v4M8 11.5v.5" stroke="#000" strokeWidth="1.6" strokeLinecap="round" /></svg>}
+        {kind === 'meter' && <span className="pp-meter" aria-hidden="true"><i style={{ width: `${pct}%` }} className={pct >= 90 ? 'high' : ''} /></span>}
         {kind === 'lock' ? <svg width="16" height="18" viewBox="0 0 16 18" aria-label="Padlock"><rect x="2" y="8" width="12" height="9" rx="2" fill="#15803d" /><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#15803d" strokeWidth="2" /></svg> : p.value}
       </span>
     </button>
   );
 }
 
-function SpotIt() {
+export function ScreenQuiz({ title, screens, note }: { title: string; screens: QuizScreen[]; note: string }) {
+  const asks = useMemo(() => screens.flatMap((s) => s.asks.map((a) => ({ screen: s, ...a }))), [screens]);
   const [pos, setPos] = useState(0);
   const [pick, setPick] = useState<string | null>(null);
   const [right, setRight] = useState(0);
-  const done = pos >= ASKS.length;
-  const a = done ? null : ASKS[pos];
+  const done = pos >= asks.length;
+  const a = done ? null : asks[pos];
   const tap = (id: string) => { if (pick || !a) return; setPick(id); if (id === a.answer) setRight((n) => n + 1); };
   return (
-    <Box title="Spot it on screen">
+    <Box title={title}>
       {a ? (
         <>
-          <p className="nt-job"><span className="muted">{pos + 1} / {ASKS.length}</span> {a.q}</p>
+          <p className="nt-job"><span className="muted">{pos + 1} / {asks.length}</span> {a.q}</p>
           <div className="pp-window">
             <div className="pp-titlebar"><span className="pp-dots" aria-hidden="true"><i /><i /><i /></span>{a.screen.title}</div>
-            <div className={`pp-screen ${a.screen.id}`}>
+            <div className={`pp-screen ${a.screen.id} ${a.screen.id.split('-')[0]}`}>
               {a.screen.rows.map((row, r) => (
                 <div key={r} className="pp-row">
                   {row.map((p) => {
@@ -184,13 +190,17 @@ function SpotIt() {
         </>
       ) : (
         <div className="nt-done" aria-live="polite">
-          <b>You spotted {right} of {ASKS.length}.</b>
+          <b>You spotted {right} of {asks.length}.</b>
           <button type="button" className="btn secondary nt-small" onClick={() => { setPos(0); setPick(null); setRight(0); }}>Start again</button>
         </div>
       )}
-      <p className="nt-hint">These are drawings of the kind of screens you will meet, not any one product.</p>
+      <p className="nt-hint">{note}</p>
     </Box>
   );
+}
+
+function SpotIt() {
+  return <ScreenQuiz title="Spot it on screen" screens={SCREENS} note="These are drawings of the kind of screens you will meet, not any one product." />;
 }
 
 // ---------- 3. Label the diagram ----------

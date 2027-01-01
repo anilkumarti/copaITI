@@ -54,6 +54,10 @@ Try it: read the job and tap the part that does it.
 
 {{tool:parts}}
 
+See the board as a picture: walk round a drawn motherboard and tap each part, then test yourself on where things go.
+
+{{tool:board}}
+
 ## 5. Asked in past papers
 - No question so far has been only about the motherboard. Questions about its parts (BIOS chip, CMOS battery, slots, ports) come up under those topics.
 

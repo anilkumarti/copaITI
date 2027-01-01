@@ -65,6 +65,10 @@ Try it: read the symptom and tap the likely cause.
 
 {{tool:fix}}
 
+Spot the clue on screen: BIOS and POST messages, Device Manager, Task Manager and Disk Management.
+
+{{tool:hwscreens}}
+
 ## 6. Asked in past papers
 - Repeating the same steps until the fault is gone makes troubleshooting **iterative**.
 

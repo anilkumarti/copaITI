@@ -68,6 +68,10 @@ Try it: read the description and tap the port.
 
 {{tool:portid}}
 
+Plug it in: tap the socket on the back of a PC where each device goes. The colours are asked in the exam.
+
+{{tool:backpanel}}
+
 ## 6. Asked in past papers
 - A pen drive goes into the **USB** port. (VGA is for a monitor; RJ-45 is for a network cable.)
 

@@ -64,6 +64,10 @@ Try it: sort memory into volatile and non-volatile, then put it in order of spee
 
 {{tool:memory}}
 
+The memory pyramid: fastest and smallest at the top, biggest and cheapest at the bottom.
+
+{{tool:pyramid}}
+
 ## 5. Asked in past papers
 - **DDR** stands for **Double Data Rate**.
 - RAM is volatile; ROM keeps its contents without power.

@@ -59,10 +59,10 @@ test('drills have one right answer among distinct options', () => {
 
 test('hardware notes place the hardware tools, and every tool is used somewhere', () => {
   const want = {
-    'computer-hardware-bios-uefi-cmos-post': ['boot'], 'computer-hardware-cpu': ['cycle', 'parts'], 'computer-hardware-fundamentals': ['cycle'],
-    'computer-hardware-data-representation-logic-gates': ['numconv'], 'computer-hardware-memory': ['memory'], 'computer-hardware-input-devices': ['io'],
-    'computer-hardware-output-devices': ['io'], 'computer-hardware-ports-connectors': ['portid'], 'computer-hardware-troubleshooting': ['fix'],
-    'computer-hardware-pc-assembly': ['assembly'], 'computer-hardware-motherboard': ['parts'], 'os-hardware-hardware': ['boot'],
+    'computer-hardware-bios-uefi-cmos-post': ['boot', 'hwscreens'], 'computer-hardware-cpu': ['cycle', 'parts'], 'computer-hardware-fundamentals': ['cycle'],
+    'computer-hardware-data-representation-logic-gates': ['numconv'], 'computer-hardware-memory': ['memory', 'pyramid'], 'computer-hardware-input-devices': ['io'],
+    'computer-hardware-output-devices': ['io'], 'computer-hardware-ports-connectors': ['portid', 'backpanel'], 'computer-hardware-troubleshooting': ['fix', 'hwscreens'],
+    'computer-hardware-pc-assembly': ['assembly', 'bench'], 'computer-hardware-motherboard': ['parts', 'board'], 'os-hardware-hardware': ['boot'],
     'computer-hardware-storage-devices': ['storage'], 'computer-hardware-power-smps-ups': ['power'], 'computer-hardware-safety-first-aid-ewaste': ['safety'],
     'computer-hardware-tools-lab-equipment': ['tools'], 'computer-hardware-preventive-maintenance': ['maint'], 'computer-hardware-laptops-mobile': ['laptop'], 'computer-hardware-network-hardware': ['nic'],
   };

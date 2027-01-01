@@ -57,6 +57,10 @@ Try it: follow the computer from the power button to the login screen. Compare U
 
 {{tool:boot}}
 
+Spot it on screen: tap the right setting or message on drawn BIOS, POST and Windows screens.
+
+{{tool:hwscreens}}
+
 ## 7. Asked in past papers
 - The BIOS is stored in **flash ROM** on a modern motherboard.
 - The **BIOS** checks the hardware (through **POST**) before the operating system starts.

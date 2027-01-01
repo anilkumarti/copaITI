@@ -8,6 +8,8 @@ import { CABLE_COMPARE, CABLE_TASKS, FIX_NET_TASKS, MOBILE_ITEMS, SHORT_RANGE_IT
 import { CAPACITY_ORDER, CRIMP_ORDER, DAYS, FIRE_ITEMS, LAPTOP_ITEMS, MAINT_ITEMS, METER_MODES, METER_TARGETS, NETHW_ITEMS, POWER_FACTOR, POWER_ITEMS, SAFE_ITEMS, SHOCK_ORDER, STORAGE_COMPARE, STORAGE_ITEMS, TOOL_ITEMS, UPS_LOADS, WIRE_ITEMS, backupPlan, meterRead, readMac, upsSize, type BackupType, type FactCard, type MeterMode, type MeterTarget } from '@/lib/hwLabTools';
 import { PACKET_APPS, PACKET_QUIZ, buildHint, buildSteps, packetFor, unwrapSteps, type Band, type BuildStep, type PacketApp } from '@/lib/packetTools';
 import PortPics from './PortPics';
+import { BackPanel, BoardMap, Bench, HwScreens, Pyramid } from './HwPics';
+import HwIcon from './HwIcon';
 import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
@@ -45,6 +47,11 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'packet') return <PacketLab />;
   if (name === 'portlab') return <PortLab />;
   if (name === 'portpics') return <PortPics />;
+  if (name === 'board') return <BoardMap />;
+  if (name === 'backpanel') return <BackPanel />;
+  if (name === 'hwscreens') return <HwScreens />;
+  if (name === 'bench') return <Bench />;
+  if (name === 'pyramid') return <Pyramid />;
   return <DevicePicker />;
 }
 
@@ -320,7 +327,7 @@ function Drill({ title, items, shuffleOptions = false }: { title: string; items:
           <div className={`nt-devices${options.length === 2 ? ' two' : ''}`}>
             {options.map((o) => {
               const state = !pick ? '' : o === item.answer ? 'right' : o === pick ? 'wrong' : 'dim';
-              return <button key={o} type="button" className={`nq-opt ${state}`} disabled={!!pick} onClick={() => choose(o)}>{state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : ''}{o}</button>;
+              return <button key={o} type="button" className={`nq-opt ${state}`} disabled={!!pick} onClick={() => choose(o)}>{state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : ''}<HwIcon name={o} size={20} className="nt-inline-icon" />{o}</button>;
             })}
           </div>
           <div aria-live="polite">
@@ -392,13 +399,13 @@ function Order({ task }: { task: OrderTask }) {
   return (
     <Box title={task.title}>
       <ol className="nt-order">
-        {placed.map((i) => <li key={i}><b>{task.steps[i].label}</b> <span className="muted">{task.steps[i].note}</span></li>)}
+        {placed.map((i) => <li key={i}><HwIcon name={task.steps[i].label} size={18} className="nt-inline-icon" /><b>{task.steps[i].label}</b> <span className="muted">{task.steps[i].note}</span></li>)}
       </ol>
       {!done && (
         <>
           <p className="nt-hint">Tap step {placed.length + 1} of {n}. {task.hint}</p>
           <div className="nt-pool">
-            {pool.map((i) => <button key={i} type="button" className={`nq-opt${wrong === i ? ' wrong' : ''}`} onClick={() => tap(i)}>{wrong === i ? '✗ ' : ''}{task.steps[i].label}</button>)}
+            {pool.map((i) => <button key={i} type="button" className={`nq-opt${wrong === i ? ' wrong' : ''}`} onClick={() => tap(i)}>{wrong === i ? '✗ ' : ''}<HwIcon name={task.steps[i].label} size={20} className="nt-inline-icon" />{task.steps[i].label}</button>)}
           </div>
           <p className="nt-hint" aria-live="polite">{wrong !== null ? `Not yet: “${task.steps[wrong].label}” comes later.` : ''}</p>
         </>

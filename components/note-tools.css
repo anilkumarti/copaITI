@@ -265,3 +265,101 @@ button.nt-pk-band:focus-visible { outline: 2px solid var(--brand-600); outline-o
 .pp-arrow { font-size: 1.2rem; line-height: 1; color: var(--brand-600); }
 .pp-note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--text-2); text-align: center; }
 @media (prefers-reduced-motion: no-preference) { .pp-door, .pp-part, .pp-chip, .pp-slot { transition: background-color 0.15s, border-color 0.15s; } }
+
+/* ---------- Hardware in pictures ---------- */
+
+.hb-wrap { display: grid; gap: 10px; margin-top: 8px; }
+@media (min-width: 640px) { .hb-wrap { grid-template-columns: minmax(0, 340px) 1fr; align-items: start; } }
+.hb-board { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+.hb-pcb { fill: #14532d; stroke: #052e16; stroke-width: 2; }
+.hb-trace { fill: none; stroke: #4ade80; stroke-opacity: 0.35; stroke-width: 1.2; }
+.hb-hole { fill: #0b3b1d; stroke: #a3a3a3; stroke-width: 1.4; }
+.hb-metal { fill: #cbd5e1; stroke: #64748b; }
+.hb-chip { fill: #1f2937; stroke: #4b5563; }
+.hb-chip.inner { fill: #374151; }
+.hb-gold { fill: #eab308; }
+.hb-slot { fill: #1e293b; stroke: #94a3b8; }
+.hb-slot.alt { fill: #334155; }
+.hb-sata { fill: #1d4ed8; stroke: #1e3a8a; }
+.hb-port { fill: #475569; }
+.hb-power { fill: #f8fafc; stroke: #94a3b8; }
+.hb-pin { fill: #94a3b8; }
+.hb-pinr { fill: #eab308; }
+.hb-m2 { fill: #0f172a; stroke: #eab308; }
+.hb-small { fill: #334155; font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+.hb-tag { fill: #fff; font: 700 9px system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #052e16; stroke-width: 2.5px; pointer-events: none; }
+.hb-part { cursor: pointer; outline: none; }
+.hb-hit { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.hb-part:hover .hb-hit, .hb-part:focus-visible .hb-hit { stroke: #fde047; }
+.hb-part.open .hb-hit { fill: rgba(253, 224, 71, 0.25); stroke: #fde047; }
+.hb-part.right .hb-hit { fill: rgba(34, 197, 94, 0.45); stroke: #22c55e; stroke-width: 3; }
+.hb-part.wrong .hb-hit { fill: rgba(239, 68, 68, 0.45); stroke: #ef4444; stroke-width: 3; }
+.hb-part.dim { opacity: 0.55; }
+
+.bp-panel { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 10px; background: linear-gradient(#e5e7eb, #cbd5e1); border: 2px solid #94a3b8; border-radius: 6px; }
+.bp-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.bp-socket { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 46px; min-width: 50px; padding: 4px; background: #f1f5f9; border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.bp-socket:hover, .bp-socket:focus-visible { border-color: var(--brand-600); }
+.bp-socket.right { border-color: #16a34a; background: #dcfce7; }
+.bp-socket.wrong { border-color: #dc2626; background: #fee2e2; }
+.bp-art { height: 26px; width: auto; display: block; }
+.bp-name { font-size: 0.68rem; line-height: 1.1; color: #1f2937; text-align: center; max-width: 92px; }
+
+.bn-svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 4px auto; }
+.bn-case { fill: #1f2937; stroke: #6b7280; stroke-width: 2; }
+.bn-mat { fill: #ec4899; fill-opacity: 0.18; stroke: #db2777; stroke-dasharray: 4 3; }
+.bn-cap { fill: var(--muted, #6b7280); font: 600 9px system-ui, sans-serif; text-anchor: middle; }
+.bn-case + .bn-cap { fill: #d1d5db; }
+.bn-psu { fill: #374151; stroke: #9ca3af; }
+.bn-fan { fill: #111827; stroke: #9ca3af; stroke-dasharray: 3 2; }
+.bn-gold { fill: #eab308; }
+.bn-shield { fill: #cbd5e1; }
+.bn-board { fill: #166534; stroke: #052e16; }
+.bn-io { fill: #94a3b8; }
+.bn-socket { fill: #d1d5db; stroke: #6b7280; }
+.bn-cpu { fill: #9ca3af; stroke: #eab308; stroke-width: 1.5; }
+.bn-cooler { fill: #6b7280; stroke: #d1d5db; }
+.bn-ram { fill: #0ea5e9; stroke: #0369a1; }
+.bn-slotempty { fill: #0f172a; }
+.bn-gpu { fill: #111827; stroke: #ef4444; stroke-width: 1.5; }
+.bn-drive { fill: #64748b; stroke: #cbd5e1; }
+.bn-cable { fill: none; stroke: #f59e0b; stroke-width: 3; stroke-linecap: round; }
+.bn-cable.thin { stroke: #e5e7eb; stroke-width: 1.5; stroke-dasharray: 3 2; }
+.bn-closed { fill: #0f172a; fill-opacity: 0.55; stroke: #22c55e; stroke-width: 2; }
+.bn-screen { fill: #020617; stroke: #22c55e; }
+.bn-ok { fill: #4ade80; font: 700 12px system-ui, sans-serif; text-anchor: middle; }
+.bn-good { color: #15803d; }
+.bn-bad { color: #b91c1c; }
+
+.py-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px auto; }
+.py-layer { cursor: pointer; outline: none; }
+.py-layer polygon { stroke: #fff; stroke-width: 2; }
+.py-layer.l0 polygon { fill: #7c3aed; } .py-layer.l1 polygon { fill: #6366f1; } .py-layer.l2 polygon { fill: #2563eb; }
+.py-layer.l3 polygon { fill: #0891b2; } .py-layer.l4 polygon { fill: #0d9488; } .py-layer.l5 polygon { fill: #65a30d; }
+.py-layer:hover polygon, .py-layer:focus-visible polygon { stroke: #fde047; stroke-width: 3; }
+.py-layer.open polygon { stroke: #f59e0b; stroke-width: 4; }
+.py-layer.right polygon { stroke: #16a34a; stroke-width: 3; }
+.py-layer.wrong polygon { fill: #dc2626; }
+.py-label { fill: #fff; font: 700 11px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.py-arrow { stroke: var(--muted, #6b7280); stroke-width: 1.5; }
+.py-arrowhead { fill: var(--muted, #6b7280); }
+.py-side { fill: var(--muted, #6b7280); font: 600 8.5px system-ui, sans-serif; }
+.py-side.end { text-anchor: end; }
+.py-badge { margin-left: auto; padding: 2px 8px; font-size: 0.72rem; border-radius: 999px; background: #dcfce7; color: #166534; }
+.py-badge.vol { background: #fef9c3; color: #854d0e; }
+
+/* Hardware screens: warning, meter and plain text lines */
+.pp-part.line, .pp-part.warn, .pp-part.meter { flex: 1 1 100%; }
+.pp-part.warn .pp-part-value { display: inline-flex; gap: 6px; align-items: center; }
+.pp-meter { display: inline-block; width: 90px; height: 10px; margin-right: 8px; background: #e5e7eb; border-radius: 5px; overflow: hidden; vertical-align: middle; }
+.pp-meter i { display: block; height: 100%; background: #3b82f6; }
+.pp-meter i.high { background: #dc2626; }
+.pp-screen.bios { background: #1e3a8a; }
+.pp-screen.bios .pp-part { background: #1e40af; border-color: #93c5fd; color: #fff; }
+.pp-screen.bios .pp-part-label { color: #bfdbfe; }
+.pp-screen.bios .pp-part-value { background: transparent; border: 0; color: #fde047; }
+.pp-screen.post { background: #000; }
+.pp-screen.post .pp-part { background: #000; border-color: #333; color: #e5e7eb; font-family: ui-monospace, monospace; }
+.pp-screen.post .pp-part-value { background: transparent; border: 0; color: #e5e7eb; }
+.pp-screen.bios .pp-part.right, .pp-screen.post .pp-part.right { border-color: #22c55e; box-shadow: 0 0 0 2px #22c55e; }
+.pp-screen.bios .pp-part.wrong, .pp-screen.post .pp-part.wrong { border-color: #ef4444; box-shadow: 0 0 0 2px #ef4444; }

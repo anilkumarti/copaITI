@@ -32,6 +32,10 @@ Try it: put the steps in the usual order.
 
 {{tool:assembly}}
 
+Now build it: tap each step in order and watch the PC come together on the bench.
+
+{{tool:bench}}
+
 ## 3. Key points
 | Point | Why |
 | --- | --- |
