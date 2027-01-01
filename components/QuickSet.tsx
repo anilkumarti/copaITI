@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { afterLoad } from '@/lib/afterLoad';
 import Modal from '@/components/Modal';
 import Icon from '@/components/Icon';
 import { approvedHindi, Bi, biText, type Lang } from '@/lib/lang';
@@ -169,7 +170,7 @@ export default function QuickSet({ userId, language, auto, every = 'visit' }: { 
       if (!dueToOpen(every, store.getItem(key), Date.now())) return;
       store.setItem(key, String(Date.now()));
     } catch { /* storage may be blocked: open anyway */ }
-    show();
+    afterLoad(show, 300); // after the page itself has appeared
   }, [auto, every, hidden, userId, show]);
 
   const close = () => {
@@ -457,9 +458,9 @@ export function QuickSetButton() {
       const d = data as { fix?: number; check?: number } | null;
       if (alive && d && typeof d.fix === 'number') { setCount(d.fix); setCheck(d.check ?? 0); }
     };
-    void refresh();
+    const stop = afterLoad(() => void refresh());
     window.addEventListener(QUICK_SET_CHANGED, refresh);
-    return () => { alive = false; window.removeEventListener(QUICK_SET_CHANGED, refresh); };
+    return () => { alive = false; stop(); window.removeEventListener(QUICK_SET_CHANGED, refresh); };
   }, []);
   const parts = [count ? `${count} ${count === 1 ? 'mistake' : 'mistakes'} to fix` : '', check ? `${check} to check again today` : ''].filter(Boolean);
   const label = parts.length ? `Quick set: ${parts.join(' · ')}` : 'Quick set of questions';

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { preconnect } from 'react-dom';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import PwaRegister from '@/components/PwaRegister';
@@ -43,6 +44,9 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const user = await getSessionUser();
+  // Signed-in pages call the database straight from the browser (badge counts, the quick set): open that
+  // connection while the page is still loading, instead of after it.
+  if (user && process.env.NEXT_PUBLIC_SUPABASE_URL) preconnect(process.env.NEXT_PUBLIC_SUPABASE_URL, { crossOrigin: 'anonymous' });
   // Profile and the challenge banner are fetched side by side: this layout runs before every full page load.
   const [profile, bannerRes] = await Promise.all([
     getProfile(),

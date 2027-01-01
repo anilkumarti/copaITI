@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/TapLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import SubmitButton from '@/components/SubmitButton';

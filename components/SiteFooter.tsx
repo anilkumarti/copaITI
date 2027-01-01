@@ -1,8 +1,9 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/TapLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { afterLoad } from '@/lib/afterLoad';
 import { browserClient } from '@/lib/supabase/lazy';
 import BrandMark from '@/components/BrandMark';
 
@@ -21,7 +22,8 @@ export default function SiteFooter({ signedIn = false, hasNav = false, userId = 
     if (hidden || !userId) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
-    (async () => {
+    // The "online now" count opens a live connection: start it only once the page is up and quiet.
+    const stop = afterLoad(() => void (async () => {
       const supabase = await browserClient();
       if (cancelled) return;
       const channel = supabase.channel('online', { config: { presence: { key: crypto.randomUUID() } } });
@@ -36,9 +38,10 @@ export default function SiteFooter({ signedIn = false, hasNav = false, userId = 
       const { data } = await supabase.rpc('site_stats');
       const row = Array.isArray(data) ? data[0] : data;
       if (!cancelled && row) setVisitors(row.total_visitors as number);
-    })();
+    })(), 1500);
     return () => {
       cancelled = true;
+      stop();
       cleanup?.();
     };
   }, [hidden, userId]);

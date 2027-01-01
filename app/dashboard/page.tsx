@@ -1,5 +1,5 @@
 import QuickFactsList from '@/components/QuickFactsList';
-import Link from 'next/link';
+import Link from '@/components/TapLink';
 import { Suspense, type ReactNode } from 'react';
 import { setDailyGoal, startDaily, startFullMock, startTopicQuiz } from '@/app/actions';
 import VIChallengeTodo from '@/app/learn/vinotes/VIChallengeTodo';

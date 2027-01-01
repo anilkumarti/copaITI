@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { afterLoad } from '@/lib/afterLoad';
 import Modal from '@/components/Modal';
 import { istDay } from '@/lib/focus';
 import { approvedHindi, Bi, biText, type Lang } from '@/lib/lang';
@@ -78,7 +79,7 @@ export default function DailyPopup({ userId, language, wait }: { userId: string;
     if (!first) write('localStorage', firstKey, istDay());
     if (!first || first === istDay()) return;
     write('sessionStorage', openKey, '1');
-    if (!hidden) void load();
+    if (!hidden) afterLoad(() => void load(), 300); // after the page itself has appeared
   }, [wait, hidden, load, openKey, offKey, firstKey]);
 
   const close = useCallback(() => {

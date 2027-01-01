@@ -1,7 +1,7 @@
 'use client';
 
 import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/TapLink';
 import { usePathname, useRouter } from 'next/navigation';
 
 // The same six places on every screen size. `also` lists pages that belong under an item.
