@@ -84,6 +84,10 @@ Try it: sort Wi-Fi standards, short-range wireless and 1G to 5G, then put Wi-Fi 
 
 {{tool:wireless}}
 
+See wireless as pictures: how far each technology reaches, the Wi-Fi timeline, the three 2.4 GHz channels that do not overlap, a router's settings page, 1G to 5G as steps, and a Bluetooth piconet of 1 + 7.
+
+{{tool:wirelesslab}}
+
 ## 7. Exam insights
 **Wi-Fi generations to remember:**
 

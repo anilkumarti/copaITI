@@ -133,7 +133,7 @@ function PortBuilding() {
 
 // ---------- 2. Spot it on screen ----------
 // Shared with the hardware tools: drawn screens where one part answers each question.
-export type QuizPart = { id: string; label?: string; value: string; kind?: string };
+export type QuizPart = { id: string; label?: string; value: string; kind?: string; on?: boolean };
 export type QuizScreen = { id: string; title: string; rows: QuizPart[][]; asks: { q: string; answer: string; why: string }[] };
 
 function Part({ p, state, onTap }: { p: QuizPart; state: string; onTap: () => void }) {
@@ -143,8 +143,8 @@ function Part({ p, state, onTap }: { p: QuizPart; state: string; onTap: () => vo
     <button type="button" className={`pp-part ${kind} ${state}`} onClick={onTap}>
       {p.label && <span className="pp-part-label">{p.label}</span>}
       <span className="pp-part-value">
-        {kind === 'radio' && <span className={`pp-radio${p.id === 'ssh' ? ' on' : ''}`} aria-hidden="true" />}
-        {kind === 'on' && <span className="pp-toggle" aria-hidden="true" />}
+        {kind === 'radio' && <span className={`pp-radio${p.on || p.id === 'ssh' ? ' on' : ''}`} aria-hidden="true" />}
+        {kind === 'on' && <span className={`pp-toggle${p.on === false ? ' off' : ''}`} aria-hidden="true" />}
         {kind === 'warn' && <svg width="16" height="15" viewBox="0 0 16 15" aria-label="Warning"><path d="M8 1l7 13H1z" fill="#facc15" stroke="#a16207" /><path d="M8 5.5v4M8 11.5v.5" stroke="#000" strokeWidth="1.6" strokeLinecap="round" /></svg>}
         {kind === 'meter' && <span className="pp-meter" aria-hidden="true"><i style={{ width: `${pct}%` }} className={pct >= 90 ? 'high' : ''} /></span>}
         {kind === 'lock' ? <svg width="16" height="18" viewBox="0 0 16 18" aria-label="Padlock"><rect x="2" y="8" width="12" height="9" rx="2" fill="#15803d" /><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#15803d" strokeWidth="2" /></svg> : p.value}
