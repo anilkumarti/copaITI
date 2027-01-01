@@ -5,7 +5,7 @@ import './lbchart.css';
 
 export type DailyRow = { rank: number; name: string; is_me: boolean; day: string | null; answered: number; correct: number };
 type Student = { key: string; rank: number; name: string; isMe: boolean; base: { n: number; c: number }; days: Map<string, { n: number; c: number }> };
-type Metric = 'daily' | 'overall' | 'attempted';
+type Metric = 'daily' | 'overall' | 'perday' | 'attempted';
 
 // Series colours, in a fixed order. "You" always gets the first; others take the first free one when picked,
 // and keep it while they stay picked, so a colour never jumps to another student.
@@ -15,7 +15,8 @@ const RANGES = [7, 30, 90] as const;
 const METRICS: { id: Metric; label: string }[] = [
   { id: 'daily', label: 'Daily accuracy' },
   { id: 'overall', label: 'Overall accuracy' },
-  { id: 'attempted', label: 'Questions attempted' },
+  { id: 'perday', label: 'Questions per day' },
+  { id: 'attempted', label: 'Total attempted' },
   // Attempted is a running total: a per-day line drops to 0 on every day off and turns into a saw.
 ];
 
@@ -78,6 +79,7 @@ export default function CompareChart({ rows, today }: { rows: DailyRow[]; today:
   const span = 90;
   const allDays = useMemo(() => Array.from({ length: span }, (_, i) => addDays(today, i - span + 1)), [today]);
   const days = allDays.slice(span - range);
+  const dayName = (d: string) => (d === today ? 'Today' : d === addDays(today, -1) ? 'Yesterday' : label(d));
 
   const shown = students.filter((s) => picked[s.key]);
   const series = shown.map((s) => {
@@ -92,16 +94,18 @@ export default function CompareChart({ rows, today }: { rows: DailyRow[]; today:
       dn.push(v?.n ?? 0);
     }
     const cut = <T,>(a: T[]) => a.slice(span - range);
-    const vals = metric === 'daily' ? cut(daily) : metric === 'overall' ? cut(overall) : cut(total);
+    const vals: (number | null)[] = metric === 'daily' ? cut(daily) : metric === 'overall' ? cut(overall) : metric === 'perday' ? cut(dn) : cut(total);
     return { s, color: picked[s.key], vals, n: cut(dn), daily: cut(daily), overall: cut(overall) };
   });
 
-  const isPct = metric !== 'attempted';
+  const isPct = metric === 'daily' || metric === 'overall';
+  const bars = metric === 'perday';
   const maxY = isPct ? 100 : niceMax(Math.max(1, ...series.flatMap((x) => x.vals.map((v) => v ?? 0))));
   const narrow = W < 520;
-  const direct = series.length <= 4;
+  const direct = series.length <= 4 && !bars;
   const H = narrow ? 240 : 280, left = 42, right = direct ? (narrow ? 78 : 104) : 14, top = 14, bottom = 28;
-  const x = (i: number) => (days.length === 1 ? (left + W - right) / 2 : left + 6 + (i * (W - left - right - 12)) / (days.length - 1));
+  const slot = (W - left - right) / days.length;
+  const x = (i: number) => bars ? left + slot * (i + 0.5) : (days.length === 1 ? (left + W - right) / 2 : left + 6 + (i * (W - left - right - 12)) / (days.length - 1));
   const y = (v: number) => top + ((maxY - v) / maxY) * (H - top - bottom);
   const grid = isPct ? [0, 25, 50, 75, 100] : [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * maxY));
   const fmt = (v: number | null) => (v === null ? '–' : isPct ? `${v}%` : `${v}`);
@@ -175,9 +179,26 @@ export default function CompareChart({ rows, today }: { rows: DailyRow[]; today:
                 <text x={left - 8} y={y(g) + 4} fontSize="11" fill="var(--muted)" textAnchor="end">{isPct ? `${g}%` : g}</text>
               </g>
             ))}
-            {ticks.map((i) => <text key={i} x={x(i)} y={H - 8} fontSize="11" fill="var(--muted)" textAnchor="middle">{label(days[i])}</text>)}
-            {hot !== null && <line x1={x(hot)} x2={x(hot)} y1={top} y2={H - bottom} stroke="var(--muted)" strokeOpacity="0.5" strokeWidth="1" />}
-            {series.map((sr) => {
+            {ticks.map((i) => <text key={i} x={x(i)} y={H - 8} fontSize="11" fill="var(--muted)" textAnchor="middle">{dayName(days[i])}</text>)}
+            {hot !== null && bars && <rect x={x(hot) - slot / 2} y={top} width={slot} height={H - top - bottom} fill="var(--muted)" fillOpacity="0.1" />}
+            {bars && (() => {
+              // One bar per student per day, side by side, with a 1px gap; a count on top when there is room.
+              const group = slot * (range === 90 ? 0.9 : 0.72);
+              const bw = Math.max(1, group / series.length - (series.length > 1 ? 1 : 0));
+              return series.map((sr, k) => sr.vals.map((v, i) => {
+                if (!v) return null;
+                const bx = x(i) - group / 2 + k * (group / series.length);
+                const by = y(v), base = y(0), r = Math.min(3, bw / 2, base - by);
+                return (
+                  <g key={`${sr.s.key}-${i}`}>
+                    <path d={`M${bx},${base} V${by + r} Q${bx},${by} ${bx + r},${by} H${bx + bw - r} Q${bx + bw},${by} ${bx + bw},${by + r} V${base} Z`} fill={sr.color} fillOpacity={hot === null || hot === i ? 1 : 0.55} />
+                    {bw >= 18 && <text x={bx + bw / 2} y={by - 4} fontSize="10.5" fill="var(--text)" textAnchor="middle">{v}</text>}
+                  </g>
+                );
+              }));
+            })()}
+            {hot !== null && !bars && <line x1={x(hot)} x2={x(hot)} y1={top} y2={H - bottom} stroke="var(--muted)" strokeOpacity="0.5" strokeWidth="1" />}
+            {!bars && series.map((sr) => {
               const pts = sr.vals.map((v, i) => (v === null ? null : `${x(i)},${y(v)}`)).filter(Boolean).join(' ');
               return (
                 <g key={sr.s.key}>
@@ -200,13 +221,13 @@ export default function CompareChart({ rows, today }: { rows: DailyRow[]; today:
           {emptyWindow && <div className="lbc-none">No answers from these students in the last {range} days.</div>}
           {hot !== null && (
             <div className={`lbc-tip${narrow ? ' below' : ''}`} style={narrow ? undefined : { left: `${tipLeft}%` }} role="status">
-              <b>{label(days[hot])}</b>
+              <b>{dayName(days[hot])}</b>
               {[...series].sort((a, b) => (b.vals[hot] ?? -1) - (a.vals[hot] ?? -1)).map((sr) => (
                 <span key={sr.s.key} className="lbc-tip-row">
                   <i style={{ background: sr.color }} />
                   <span className="lbc-tip-name">{sr.s.isMe ? 'You' : sr.s.name}</span>
                   <b>{fmt(sr.vals[hot])}</b>
-                  <small className="muted">{metric === 'daily' ? (sr.n[hot] ? `of ${sr.n[hot]}` : 'no answers') : metric === 'attempted' ? (sr.n[hot] ? `+${sr.n[hot]} that day` : 'none that day') : sr.n[hot] ? `that day ${fmt(sr.daily[hot])}` : 'no answers'}</small>
+                  <small className="muted">{metric === 'daily' ? (sr.n[hot] ? `of ${sr.n[hot]}` : 'no answers') : metric === 'perday' ? (sr.n[hot] ? `${sr.daily[hot]}% right` : 'no answers') : metric === 'attempted' ? (sr.n[hot] ? `+${sr.n[hot]} that day` : 'none that day') : sr.n[hot] ? `that day ${fmt(sr.daily[hot])}` : 'no answers'}</small>
                 </span>
               ))}
             </div>
@@ -216,6 +237,7 @@ export default function CompareChart({ rows, today }: { rows: DailyRow[]; today:
       <p className="muted lbc-note">
         {metric === 'daily' && 'Accuracy of the answers given that day (India time). Hollow dots are days with under 10 answers, so one question moves them a lot. Days with no answers are skipped.'}
         {metric === 'overall' && 'Lifetime accuracy up to each day: every answer ever given, right or wrong, the same way the ranking counts it.'}
+        {metric === 'perday' && 'Questions answered on each day (India time), one bar per student. Hover or tap a day to see the counts and how many were right.'}
         {metric === 'attempted' && 'Total questions answered so far, in submitted tests and practice sets. A steeper line means more questions that day; hover to see the day\'s count.'}
       </p>
     </div>
