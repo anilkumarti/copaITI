@@ -268,20 +268,27 @@ export const optionText = (m: PerfMistake, key: string | null) => (key ? (m.opti
 // ---- AI improvement prompts ---------------------------------------------------------------------
 
 const INSTRUCTIONS = (subject: string) => `You are an expert instructor preparing students for the MP ITI Training Officer (COPA) 2027 examination.
-Analyse my actual ${subject} performance data below.
-My objective is to improve my understanding and accuracy in ${subject}.
-Identify the concepts I repeatedly get wrong, explain why I am making these mistakes, and prepare comprehensive but easy-to-understand revision notes.
-For every weak topic:
-1. Explain the fundamental concepts.
-2. Explain the concepts behind my incorrect answers.
-3. Highlight commonly confused components and technical differences.
-4. Provide real-world examples and practical identification wherever relevant.
-5. Identify important exam facts.
-6. Give memory tricks where useful.
-7. Prepare new MCQs based on my weak areas.
-8. Prioritise topics according to MP ITI Training Officer COPA examination relevance.
-Do not waste time explaining concepts I have already mastered unless they are necessary for understanding a weak topic.
-Focus on improving my actual examination performance rather than providing generic notes.`;
+Below is my real ${subject} performance data from my exam-prep app. My goal: higher accuracy in ${subject} in the exam.
+Find the concepts I keep getting wrong, explain why I make these mistakes, and teach each weak topic so I stop making them.
+
+For every weak topic, cover:
+1. The core concept, from the basics, in simple words.
+2. The concept behind each of my wrong answers in it: why my answer was wrong and why the correct one is right.
+3. Look-alikes I confuse, as "X vs Y: the one deciding difference".
+4. A real-world example, or how to identify the thing in practice, where that helps.
+5. The exam facts to remember: numbers, full forms, shortcuts, commands, ports.
+6. A memory trick where one genuinely helps.
+7. How the exam tends to ask it, and the trap in the wrong options.
+8. Its priority, by how many exam questions it carries.
+
+How to answer:
+- Start straight away: no introduction, no praise, no closing offer.
+- Questions I was sure of but got wrong are real misconceptions: fix those first. Treat lucky guesses as not yet known.
+- Skip topics I have already mastered, except where a weak topic needs them.
+- The correct answers below are the app's answer key. Teach them. If you are sure one is wrong, say so in one line with the reason.
+- State only facts you are sure of. Where a fact depends on the version (Windows, MS Office) or the source, say which.
+- Do not invent data or exam weightage beyond what is given.
+- Use headings, short bullets and small tables. Aim at my actual exam performance, not generic notes.`;
 
 const STATUS_TEXT: Record<Status, string> = { strong: 'Strong', average: 'Average', weak: 'Weak', new: 'Too few answers' };
 const qs = (n: number) => `${n} ${n === 1 ? 'question' : 'questions'}`;

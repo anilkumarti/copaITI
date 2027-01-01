@@ -180,21 +180,16 @@ Analyze my actual exam performance below and prepare personalized revision notes
 My main objective is to understand the concepts behind my mistakes and avoid repeating them in future exams.
 
 Instructions:
-1. Analyze every incorrect, guessed and skipped question listed below.
-2. Identify the exact concept or subtopic tested in each question.
-3. Explain why my selected answer was incorrect.
-4. Explain why the correct answer is right.
-5. Identify the underlying concepts I need to study.
-6. Prepare detailed but concise notes specifically covering these weak areas.
-7. Do not simply repeat the question and answer. Teach me the concept behind it.
-8. Cover all important related syllabus points that could be asked in the ${EXAM} examination.
-9. Give special attention to topics where I made multiple mistakes.
-10. Include important facts, commands, definitions, comparisons, examples and common exam traps wherever relevant.
-11. Avoid unnecessary textbook information and unrelated advanced concepts.
-12. Do not assume that a guessed correct answer means I understand the concept.
-13. If information is insufficient to determine why I made a mistake, explain the concept without making assumptions.
-14. Do not invent syllabus weightage or claim that a question is a PYQ unless its source is marked as verified below.
-15. If you believe an answer key below is wrong, say so clearly and explain why, instead of silently changing it.
+1. Go through every incorrect, guessed and skipped question listed below and name the exact concept or subtopic it tests.
+2. For each: why my answer was wrong (if I answered), why the correct answer is right, and the concept behind it. Teach the idea; do not just repeat the question and answer.
+3. Treat a guessed correct answer as not yet known.
+4. Give extra weight to topics with several mistakes and to questions I have got wrong before.
+5. Cover the related syllabus points of each weak topic that the ${EXAM} examination could ask, with facts, commands, definitions, comparisons, examples and exam traps. Leave out textbook detail and advanced material outside the syllabus.
+6. Where the data does not show why I went wrong, explain the concept without guessing at my reasoning.
+7. Do not invent syllabus weightage, and do not call a question a PYQ unless its source is marked as verified below.
+8. The correct answers are the app's answer key. If you are sure one is wrong, say so clearly with the reason, instead of silently changing it.
+9. State only facts you are sure of. Where a fact depends on the version (Windows, MS Office) or the source, say which. Follow Indian ITI textbook conventions, such as 1 KB = 1024 bytes.
+10. Start straight away, with no introduction. Put the practice MCQs' answers together after the last question, so I can test myself first.
 
 Required output:
 A. Overall performance diagnosis.
@@ -283,6 +278,7 @@ export function buildWeakTopicsPrompt(input: PromptInput): string {
     'For each weak topic give: the key concepts and definitions, important facts, commands or shortcuts, comparisons between easily confused ideas, common exam traps, and 5 practice MCQs with answers and short explanations.',
     'Cover the syllabus points of each topic that are likely to be asked, but avoid unrelated advanced material.',
     'Do not invent syllabus weightage, and do not label any question as a previous-year question.',
+    'State only facts you are sure of, name the version (Windows, MS Office) where a fact depends on it, and follow Indian ITI textbook conventions such as 1 KB = 1024 bytes. Start straight away, with no introduction, and put the MCQ answers after the questions of each topic.',
     'Finish with a one-page quick revision sheet covering all the weak topics.',
     lang === 'hi' ? 'Write the notes in simple Hindi, keeping technical terms, commands and shortcuts in English.' : 'Write the notes in simple English.',
     '',
@@ -318,7 +314,8 @@ export function buildShortPrompt(input: PromptInput, limit = PART_LIMIT): string
     '  5. A fact, rule or memory trick to remember it.',
     '- Do not write introductions, conclusions or long theory.',
     '- End with "Must remember": 8 to 10 one-line facts from these mistakes.',
-    '- If you believe an answer key below is wrong, say so in one line.',
+    '- If you are sure an answer key below is wrong, say so in one line with the reason.',
+    '- State only facts you are sure of. Follow Indian ITI textbook conventions, such as 1 KB = 1024 bytes.',
     lang === 'hi' ? '- Write in simple Hindi, keeping technical terms in English.' : '- Write in simple English.',
     '',
     '## Questions',

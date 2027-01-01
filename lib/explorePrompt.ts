@@ -40,7 +40,7 @@ export function explorePrompt(heading: string, ctx: ExploreContext, excerpt = ''
 4. Use tables, diagrams, flowcharts and other visuals wherever they make it easier to understand.
 5. Show relevant real images (search the web if you can) wherever they genuinely help: the actual hardware, connectors, ports, screens or setups this topic is about.
 6. Highlight the important points, common misconceptions, and the facts most likely to be asked in the exam.
-7. End with 5 exam-style MCQs on this topic, with the correct answers and a short explanation for each.`);
-  parts.push(`Keep it detailed enough to build real understanding, but not textbook-long: focus on clarity and understanding, not on covering more. Stay within the COPA syllabus, adapt your examples and visuals to this specific topic, and do not bring in unrelated topics. Use simple English.`);
+7. End with 5 exam-style MCQs on this topic (four options each, a mix of easy and tough). Put all the answers, each with a one-line explanation, after the last question, so I can test myself first.`);
+  parts.push(`Keep it detailed enough to build real understanding, but not textbook-long: focus on clarity and understanding, not on covering more. Stay within the COPA syllabus, adapt your examples and visuals to this specific topic, and do not bring in unrelated topics. Start straight away, with no introduction. State only facts you are sure of; where a fact depends on the version (Windows, MS Office) or the source, say which. Follow Indian ITI textbook conventions, such as 1 KB = 1024 bytes. Use simple English.`);
   return parts.join('\n\n');
 }

@@ -59,7 +59,7 @@ Up to 5 short mnemonics or patterns for the hardest-to-remember items.
 ${weakTask}
 
 ## 6. Likely exam questions
-Write 10 multiple-choice questions in the style of the exam: 3 easy, 4 moderate, 3 tough. Give four options (A to D), then the correct answer and a one-line reason. Spread the correct answers across A, B, C and D.
+Write 10 multiple-choice questions in the style of the exam: 3 easy, 4 moderate, 3 tough. Give four options (A to D) for each, with plausible wrong options. Then, under "**Answers**" after the last question, give each correct answer with a one-line reason, so I can test myself first. Spread the correct answers across A, B, C and D.
 
 ## 7. Last-minute checklist
 5 bullets I should re-read on the morning of the exam.
@@ -67,6 +67,7 @@ Write 10 multiple-choice questions in the style of the exam: 3 easy, 4 moderate,
 ## Rules
 - Be brief and exact. No introduction, no conclusion, no filler, and no content outside this topic.
 - Use bullets, not paragraphs and not tables. Keep every bullet to one line where you can.
+- Follow Indian ITI textbook conventions, such as 1 KB = 1024 bytes, and name the version (Windows, MS Office) where a fact depends on it.
 - Only state facts you are confident are correct. If something varies by version or source, say so in a few words, and put "(verify)" after anything you are unsure of. Never invent numbers, section numbers or dates.
 - Use simple language. Keep English technical terms as they are.${i.language === 'hi' ? '\n- After each section heading, add a Hindi line summarising that section in one sentence.' : ''}
 - Format as Markdown that can be pasted straight into a notes editor: "##" headings, "-" bullets and **bold** only. Do not use tables, images, HTML or code fences, because they do not survive copy and paste.

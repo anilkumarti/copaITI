@@ -1,6 +1,15 @@
 // "Improve with AI": a revision prompt built from one finished set, for ChatGPT.
 // Pure functions, so they can be tested and used on the server or in the browser.
 
+// The answering rules shared by the two prompts below.
+const RULES = `How to answer:
+- Start straight away: no introduction, no praise, no closing offer.
+- The correct answers above are the app's answer key. Teach them. If you are sure one is wrong, say so in one line with the reason, instead of silently teaching another answer.
+- State only facts you are sure of. Where a fact depends on the version (Windows, MS Office) or the source, say which. Follow Indian ITI textbook conventions, such as 1 KB = 1024 bytes.
+- Do not invent questions, answers, performance data or exam weightage. Work with the data given, without guessing at what is missing.
+- Use headings, short bullets and small tables where they help. Detailed enough to fix each weak concept, but no textbook-length theory and nothing outside my weak areas.
+- Put the practice MCQs' answers together after the last question, so I can test myself first.`;
+
 export type AiQuestion = {
   topic: string;
   stem: string;
@@ -90,23 +99,14 @@ export function buildImprovePrompt(set: AiSet): string {
   const sureRight = right.filter((q) => !lowSure.includes(q));
   if (sureRight.length) parts.push(`Questions I answered correctly (for context only, no need to explain):\n${sureRight.map((q) => `- [${q.topic}] ${q.stem}`).join('\n')}`);
 
-  parts.push(`Your Task:
-1. Identify the concepts and subtopics where I need improvement based on my mistakes.
-2. Explain the underlying concepts in simple, exam-oriented language. Focus on understanding rather than memorising answers.
-3. For each incorrect answer, briefly explain why my answer was wrong and why the correct answer is right.
-4. Highlight important facts, technical differences, definitions and common exam traps that I should remember.
-5. Identify whether my mistakes indicate a conceptual gap, confusion between similar concepts, or a careless error.
-6. Give me 5 new practice MCQs based on my weakest areas, with answers and brief explanations at the end.`);
-  parts.push(`Important Instructions:
-- Focus on my actual weaknesses, not the entire syllabus.
-- Do not repeat information I already understand unless it is necessary for clarification.
-- Keep explanations clear, practical and relevant to the MP ITI Training Officer (COPA) examination.
-- Use headings, bullet points and tables wherever they improve readability.
-- Maintain a balanced level of detail: not too short that concepts remain unclear, and not so long that revision becomes boring.
-- Prioritise high-value exam concepts.
-- Do not invent questions, answers or performance data.
-- If information is unavailable, work with the available data rather than making assumptions.`);
-  parts.push('My objective is to understand my mistakes, strengthen weak concepts and avoid repeating the same mistakes in future tests.');
+  parts.push(`Your task, in this order:
+1. Diagnosis (3 to 5 lines): my main weak concepts, and for each whether the mistake looks like a concept gap, confusion between two similar ideas, or a careless slip.
+2. For each incorrect answer: the concept it tests, why my answer was wrong and why the correct answer is right, in 3 to 5 lines. Group the questions by topic.
+3. For each skipped or guessed question: the fact or rule that answers it, in 2 or 3 lines. Treat guessed answers as not yet known.
+4. Key points to remember: the facts, differences, definitions and exam traps behind these mistakes, one line each.
+5. 5 new practice MCQs on my weakest concepts, each testing the idea behind a mistake rather than repeating the same question.`);
+  parts.push(RULES);
+  parts.push('My goal: understand these mistakes, strengthen the weak concepts and not repeat them in my next test.');
   return parts.join('\n\n');
 }
 
@@ -150,21 +150,12 @@ export function buildWeakPointsPrompt(topics: AiWeakTopic[], all: { questions: n
     'Below are my weak points from my exam preparation app. Help me understand them and stop repeating these mistakes.',
     `My Weak Points:\n${stats}`,
     `My Incorrect Answers (the questions I keep getting wrong, with the right answer; my chosen wrong option was not recorded):\n\n${sections.join('\n\n')}`,
-    `Your Task:
-1. Identify the concepts and subtopics where I need improvement, based on these questions.
-2. Explain the underlying concepts in simple, exam-oriented language. Focus on understanding rather than memorising answers.
-3. For each question, briefly explain why the correct answer is right and which wrong options students usually confuse it with.
-4. Highlight important facts, technical differences, definitions and common exam traps that I should remember.
-5. Point out where these mistakes suggest a conceptual gap or confusion between similar concepts. Questions I got wrong more than once matter most.
-6. Give me 5 new practice MCQs based on my weakest areas, with answers and brief explanations at the end.`,
-    `Important Instructions:
-- Focus on my actual weaknesses, not the entire syllabus.
-- Keep explanations clear, practical and relevant to the MP ITI Training Officer (COPA) examination.
-- Use headings, bullet points and tables wherever they improve readability.
-- Maintain a balanced level of detail: not too short that concepts remain unclear, and not so long that revision becomes boring.
-- Prioritise high-value exam concepts.
-- Do not invent questions, answers or performance data.
-- If information is unavailable, work with the available data rather than making assumptions.`,
-    'My objective is to understand my mistakes, strengthen weak concepts and avoid repeating the same mistakes in future tests.',
+    `Your task, in this order:
+1. Diagnosis (3 to 5 lines): the concepts behind these mistakes, the questions I got wrong more than once first.
+2. For each topic, then each question in it: the concept it tests, why the correct answer is right, and the wrong idea students usually confuse it with, in 3 to 5 lines.
+3. Key points to remember: the facts, differences, definitions and exam traps behind these questions, one line each.
+4. 5 new practice MCQs on my weakest concepts, each testing the idea behind a mistake rather than repeating the same question.`,
+    RULES,
+    'My goal: understand these mistakes, strengthen the weak concepts and stop repeating them.',
   ].join('\n\n');
 }
