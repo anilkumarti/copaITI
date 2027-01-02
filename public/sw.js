@@ -2,7 +2,7 @@
    Caches the app shell (scripts, styles, icons), an offline page, and test pages the student has opened,
    so a test can be reopened without a connection. Other pages are always fetched fresh.
    Test pages are cleared when the student signs out (the login page tells us). */
-const STATIC = 'copa-static-v2'; // v2: offline page that retries
+const STATIC = 'copa-static-v3'; // v3: red CI COPA app icons (v2: offline page that retries)
 const PAGES = 'copa-pages-v1';
 
 self.addEventListener('install', (e) => {
