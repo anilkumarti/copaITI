@@ -220,3 +220,14 @@
   .pr-zone { padding: 8px 10px; }
   .pr-zone small:not(.pr-zone-list) { display: none; }
 }
+
+/* Zone groups: subjects as small tags; an empty group shrinks to one line. */
+.pr-zone-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pr-ztag { font-size: 0.76rem; line-height: 1.2; padding: 3px 8px; border-radius: 999px; background: var(--surface, #fff); border: 1px solid var(--border); color: var(--text-2); }
+.pr-zone.pr-zone-none { background: transparent; border-left-width: 3px; padding-top: 6px; padding-bottom: 6px; align-self: start; }
+.pr-zone.pr-zone-none b { color: var(--muted); font-weight: 600; }
+.pr-zone.pr-zone-none b span { font-weight: 500; }
+.pr-zone.pr-zone-none small { display: none; }
+@media (max-width: 640px) {
+  .pr-zones { grid-template-columns: 1fr; gap: 6px; }
+}

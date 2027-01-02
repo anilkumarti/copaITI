@@ -102,7 +102,7 @@ export default async function TopicPage(props: { params: Promise<{ topicId: stri
           {past > 0 && <form action={startPastQuestions}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn secondary" pendingText="Starting…">Past-paper questions ({past})</SubmitButton></form>}
           {mistakes > 0 && <form action={startMistakesAttempt}><input type="hidden" name="topic" value={topicId} /><SubmitButton className="btn secondary" pendingText="Starting…">Fix {mistakes} {mistakes === 1 ? 'mistake' : 'mistakes'}</SubmitButton></form>}
         </div>
-        {t.available > 0 && <p className="muted" style={{ margin: 0 }}>The quiz gets harder as you improve. 80% right moves you up a level.</p>}
+        {t.available > 0 && <p className="muted topic-hint" style={{ margin: 0 }}>The quiz gets harder as you improve. 80% right moves you up a level.</p>}
       </div>
 
       {note ? (

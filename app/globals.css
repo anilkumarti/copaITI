@@ -1284,11 +1284,12 @@ main:focus { outline: none; }
 .ra-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border, #dbe2ef); background: var(--surface, #fff); color: var(--text, #14213d); cursor: pointer; }
 .ra-icon:disabled { opacity: .4; cursor: default; }
 .ra-status { flex: 1 1 140px; min-width: 0; font-size: .84rem; color: var(--muted, #5b6577); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ra-speed select, .ra-more select { min-height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border, #dbe2ef); background: var(--surface, #fff); font-size: .85rem; max-width: 100%; }
+.ra-speed select, .ra-more select { min-height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border, #dbe2ef); background-color: var(--surface, #fff); font-size: .85rem; max-width: 100%; }
 .ra-more summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--brand-600, #2f55a4); list-style: none; padding: 8px 4px; }
 .ra-more summary::-webkit-details-marker { display: none; }
 .ra-more[open] { flex-basis: 100%; }
 .ra-more[open] select { width: 100%; }
+.ra-speed select { padding: 0 26px 0 10px; background-position: right 8px center; background-size: 12px; }
 .ra-off { font-size: .85rem; margin-bottom: 10px; }
 .note-body.reader .ra-block { position: relative; padding-left: 30px; border-radius: 10px; transition: background .2s; }
 .ra-para { position: absolute; left: 0; top: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border, #dbe2ef); background: var(--surface, #fff); color: var(--muted, #5b6577); cursor: pointer; padding: 0; }
@@ -1456,6 +1457,10 @@ main:focus { outline: none; }
   .learn-list .subj > summary { grid-template-columns: auto 1fr; }
   .learn-list .subj-stats { grid-column: 2; text-align: left; }
   .topic-actions form, .topic-actions .btn { flex: 1 1 100%; width: 100%; }
+  /* Secondary actions share a row, so the note starts sooner. */
+  .topic-actions > :not(:first-child), .topic-actions > form:not(:first-child) .btn { flex: 1 1 40%; width: auto; }
+  .topic-actions > form:not(:first-child) { display: flex; }
+  .topic-actions > :not(:first-child) .btn, .topic-actions > .btn:not(:first-child) { padding-left: 8px; padding-right: 8px; font-size: 0.86rem; }
   .row-card form, .row-card .btn { width: 100%; }
   .week-mini { width: 100%; justify-content: space-between; }
 }
@@ -2333,3 +2338,39 @@ details.pf-fold > summary::before { content: none; }
 
 /* Notes: a quiet second line inside a cell, such as a protocol's full form under its name (<small> in the note). */
 .note-sub { display: block; font-size: 0.78em; font-weight: 400; color: var(--muted); line-height: 1.3; margin-top: 2px; letter-spacing: 0; }
+
+/* Topic page on phones: the note starts within about one screen. */
+@media (max-width: 640px) {
+  .tp-weight { gap: 6px; margin-top: 6px; }
+  .tp-w { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 8px; border-radius: 999px; }
+  .tp-w > small { font-size: 0.72rem; }
+  .vz-banner small { display: none; }
+  .topic-card { gap: 10px; }
+  .topic-hint { display: none; }
+  .ra-status.idle { display: none; }
+  .ra-bar { padding: 6px; margin-bottom: 10px; }
+  .ra-main { min-height: 36px; }
+  .tp-w > small { white-space: nowrap; }
+  .note-toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin: 0 0 10px;
+    mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .note-toc::-webkit-scrollbar { display: none; }
+  .note-toc a, .note-toc > span { white-space: nowrap; flex: none; }
+}
+
+/* AI prompt menus (result and subject performance): one main action, the copy prompts in a small menu. */
+.ai-prompt-lead { margin: 0 0 12px; }
+.ai-more { position: relative; }
+.ai-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ai-more > summary::-webkit-details-marker { display: none; }
+.ai-more > summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ai-more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.ai-more-list { display: grid; gap: 6px; margin-top: 8px; padding: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1); min-width: min(360px, calc(100vw - 48px)); }
+.ai-more-item { display: grid; gap: 2px; text-align: left; font: inherit; color: var(--text); background: transparent; border: 0; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.ai-more-item:hover, .ai-more-item:focus-visible { background: var(--surface-2, #f1f5f9); outline: none; }
+.ai-more-item b { font-size: 0.92rem; }
+.ai-more-item small { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+@media (max-width: 640px) {
+  .ai-prompt-actions, .pf-ai-buttons { display: grid !important; grid-template-columns: 1fr; }
+  .ai-more > summary, .pf-ai-buttons .ai-more > summary.btn { width: 100%; justify-content: center; }
+  .ai-more-list { min-width: 0; }
+}

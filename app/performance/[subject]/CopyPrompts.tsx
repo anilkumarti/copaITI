@@ -57,13 +57,16 @@ export default function CopyPrompts({ full, weak, subject, lead }: { full: strin
         {url
           ? <a className="btn pf-gpt" href={url} target="_blank" rel="noopener noreferrer">Open in ChatGPT ↗</a>
           : <button type="button" className="btn pf-gpt" onClick={openChatGpt}>Open in ChatGPT ↗</button>}
-        <button type="button" className="btn secondary" onClick={() => copy('full')}>Copy AI Improvement Prompt</button>
-        <button type="button" className="btn secondary" onClick={() => copy('weak')}>Copy Weak Topics Only</button>
-        <button type="button" className="pf-link" onClick={() => setShown(shown ? null : 'full')} aria-expanded={shown !== null}>{shown ? 'Hide preview' : 'Preview'}</button>
+        <details className="ai-more">
+          <summary className="btn secondary">Copy prompt</summary>
+          <div className="ai-more-list">
+            <button type="button" className="ai-more-item" onClick={() => copy('full')}><b>Full improvement prompt</b><small>All your {subject} answers and mistakes, about {Math.round(full.length / 1000)}k characters.</small></button>
+            <button type="button" className="ai-more-item" onClick={() => copy('weak')}><b>Weak topics only</b><small>Shorter: just your weakest topics and the questions you keep missing.</small></button>
+            <button type="button" className="ai-more-item" onClick={() => setShown(shown ? null : 'full')} aria-expanded={shown !== null}><b>{shown ? 'Hide preview' : 'Preview the prompt'}</b><small>See exactly what is sent.</small></button>
+          </div>
+        </details>
       </div>
-      <p className="muted pf-small">
-        Open in ChatGPT, or copy the prompt for ChatGPT, Claude or Gemini. It is built from all your {subject} answers (about {Math.round(full.length / 1000)}k characters).
-      </p>
+      <p className="muted pf-small">Works with ChatGPT, Claude or Gemini.</p>
       <div aria-live="polite">{msg && <p className={`pf-toast${msg.ok ? '' : ' bad'}`}>{msg.ok ? '✓ ' : ''}{msg.text}</p>}</div>
       {shown && (
         <>

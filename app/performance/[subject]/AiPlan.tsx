@@ -46,7 +46,7 @@ export default function AiPlan({ slug, subject, expected, guest, prompts }: { sl
     <div className="pf-plan">
       <CopyPrompts full={prompts.full} weak={prompts.weak} subject={subject} lead={makeBtn} />
       {saved && <p className="muted pf-small pf-plan-made">Your plan, made {new Date(saved.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} by the AI from your own {subject} results. Up to 3 new plans a day.</p>}
-      {!p && !pending && <p className="muted pf-small">&ldquo;Make my study plan here&rdquo; has the AI read your own {subject} results and write a short plan: what to fix first, your misconceptions and what to do today. Up to 3 a day.</p>}
+      {!p && !pending && <p className="muted pf-small">The AI reads your own {subject} results and writes a short plan: what to fix first, your misconceptions and what to do today. Up to 3 a day.</p>}
       <div aria-live="polite">{error && <p className="pf-toast bad">{error}</p>}</div>
       {p && (
         <div className={`pf-plan-body${open ? '' : ' short'}`} id={`pf-plan-${slug}`}>

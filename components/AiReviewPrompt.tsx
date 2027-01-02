@@ -67,32 +67,37 @@ export default function AiReviewPrompt({ parts, weak, short, compact = false, at
         </div>
       )}
       {!compact && (
-        <p className="muted">
-          Copies your real result with every wrong, guessed and skipped question in full: the question, all options, your answer, the right answer and the explanation.
-          The AI then writes notes on the concepts behind your mistakes and new practice questions.
-          {short && <> <b>Copy Short Answer Prompt</b> asks the AI for a medium-length answer: 4 to 6 lines per mistake, with the right answer, why, a related fact and a tip to remember it.</>}
-          {attemptId && <> Or tap <b>Quick AI fix list</b> for a short list of exactly what to fix, right here.</>}
+        <p className="muted ai-prompt-lead">
+          {attemptId ? 'Get a short fix list right here, or copy a prompt with your real mistakes.' : 'Copy a prompt with your real mistakes, questions and answers in full.'}
         </p>
       )}
       <div className="ai-prompt-actions">
-        {parts.map((p, i) => (
-          <button key={i} type="button" className={`btn ${i === 0 ? '' : 'secondary'}`} onClick={() => go(`p${i}`, p.text)}>
-            {done === `p${i}` ? 'Copied ✓' : many ? `Copy AI Review Prompt · part ${i + 1} of ${parts.length}` : 'Copy AI Review Prompt'}
-          </button>
-        ))}
-        <button type="button" className="btn secondary" onClick={() => go('weak', weak)}>
-          {done === 'weak' ? 'Copied ✓' : 'Copy Weak Topics Prompt'}
-        </button>
-        {short && (
-          <button type="button" className="btn secondary" onClick={() => go('short', short)}>
-            {done === 'short' ? 'Copied ✓' : 'Copy Short Answer Prompt'}
-          </button>
-        )}
         {attemptId && !fix && (
           <button type="button" className="btn ai-fix-btn" onClick={() => void getFix()} disabled={fixBusy} aria-busy={fixBusy}>
             {fixBusy ? 'Reading your mistakes…' : '✨ Quick AI fix list'}
           </button>
         )}
+        <details className="ai-more" open={!attemptId || undefined}>
+          <summary className="btn secondary">Copy a prompt for ChatGPT</summary>
+          <div className="ai-more-list">
+            {parts.map((p, i) => (
+              <button key={i} type="button" className="ai-more-item" onClick={() => go(`p${i}`, p.text)}>
+                <b>{done === `p${i}` ? 'Copied ✓' : many ? `Full review · part ${i + 1} of ${parts.length}` : 'Full review'}</b>
+                <small>Every wrong, guessed and skipped question in full. The AI writes notes and new practice questions.</small>
+              </button>
+            ))}
+            {short && (
+              <button type="button" className="ai-more-item" onClick={() => go('short', short)}>
+                <b>{done === 'short' ? 'Copied ✓' : 'Short answers'}</b>
+                <small>4 to 6 lines per mistake: the answer, why, a related fact and a tip.</small>
+              </button>
+            )}
+            <button type="button" className="ai-more-item" onClick={() => go('weak', weak)}>
+              <b>{done === 'weak' ? 'Copied ✓' : 'Weak topics'}</b>
+              <small>Broader notes on the topics where you went wrong.</small>
+            </button>
+          </div>
+        </details>
       </div>
       {fixError && <p className="notice error" role="alert" style={{ marginTop: 10 }}>{fixError}</p>}
       {fix && (

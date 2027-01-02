@@ -232,7 +232,7 @@ export default function ReadAloud({ segments, labels, containerId, title = 'List
         </>
       )}
       {!active && resumeAt > 0 && segStart.has(resumeAt) && <button type="button" className="star-btn" onClick={() => startAt(readable[0])}>From the start</button>}
-      <span className="ra-status" role="status" aria-live="polite" translate="no">{text}</span>
+      <span className={`ra-status${!active && text === 'Read this aloud' ? ' idle' : ''}`} role="status" aria-live="polite" translate="no">{text}</span>
       <label className="ra-speed">
         <span className="sr-only">Speed</span>
         <select value={rate} onChange={(e) => changeRate(Number(e.target.value))} aria-label="Reading speed">

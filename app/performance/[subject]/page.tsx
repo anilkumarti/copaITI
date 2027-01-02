@@ -96,7 +96,7 @@ export default async function PerformancePage(props: { params: Promise<{ subject
 
       <nav className="chips pf-ranges" aria-label="Time period">
         {RANGES.map((x) => (
-          <Link key={x.key} href={x.key === 'all' ? `/performance/${slug}` : `/performance/${slug}?range=${x.key}`} className={`chip${x.key === range ? ' on' : ''}`} aria-current={x.key === range ? 'page' : undefined} scroll={false}>{x.label}</Link>
+          <Link key={x.key} href={x.key === 'all' ? `/performance/${slug}` : `/performance/${slug}?range=${x.key}`} className={`chip${x.key === range ? ' on' : ''}`} aria-current={x.key === range ? 'page' : undefined} scroll={false}><span className="pf-r-long">{x.label}</span><span className="pf-r-short" aria-hidden="true">{x.label.replace(/^Last /, '')}</span></Link>
         ))}
       </nav>
 

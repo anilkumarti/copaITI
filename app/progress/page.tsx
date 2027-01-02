@@ -195,10 +195,10 @@ async function Body() {
               <SubjectMap list={practised} />
               <ul className="pr-zones">
                 {(['fix', 'build', 'wider', 'keep'] as Zone[]).map((z) => (
-                  <li key={z} className={`pr-zone ${z}`}>
-                    <b>{ZONES[z].label} <span>{byZone.get(z)?.length ?? 0}</span></b>
+                  <li key={z} className={`pr-zone ${z}${(byZone.get(z) ?? []).length ? '' : ' pr-zone-none'}`}>
+                    <b>{ZONES[z].label} <span>{byZone.get(z)?.length || 'none'}</span></b>
                     <small>{ZONES[z].hint}</small>
-                    {(byZone.get(z) ?? []).length > 0 && <small className="pr-zone-list">{(byZone.get(z) ?? []).map((s) => s.name.replace(/\s*\(.*\)/, '')).join(', ')}</small>}
+                    {(byZone.get(z) ?? []).length > 0 && <span className="pr-zone-tags">{(byZone.get(z) ?? []).map((s) => <span key={s.id} className="pr-ztag">{s.name.replace(/\s*\(.*\)/, '')}</span>)}</span>}
                   </li>
                 ))}
               </ul>
