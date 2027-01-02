@@ -15,6 +15,7 @@ import WirelessLab from './WirelessLab';
 import DeviceLab from './DeviceLab';
 import IpLab from './IpLab';
 import IpPlay from './IpPlay';
+import OsiLab from './OsiLab';
 import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
@@ -57,6 +58,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'devicelab') return <DeviceLab />;
   if (name === 'iplab') return <IpLab />;
   if (name === 'ipplay') return <IpPlay />;
+  if (name === 'osilab') return <OsiLab />;
   if (name === 'board') return <BoardMap />;
   if (name === 'backpanel') return <BackPanel />;
   if (name === 'hwscreens') return <HwScreens />;

@@ -54,6 +54,10 @@ Try it: tap a layer to see its data unit, devices, protocols and a common exam q
 | **Internet** | Network | IP, ICMP, ARP |
 | **Network Access** (Link) | Data Link + Physical | Ethernet, Wi-Fi |
 
+See the layers as pictures: fit OSI into TCP/IP, watch the TCP handshake against UDP, follow one packet's addresses across two routers, find which layer a fault is in, and race the 60-second layer sprint.
+
+{{tool:osilab}}
+
 ## 4. TCP and UDP
 | TCP | UDP |
 | --- | --- |
