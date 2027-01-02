@@ -41,3 +41,10 @@ h3 .pk-term, h4 .pk-term { border-bottom-width: 2px; }
 .pr-facts dt { font-size: 0.74rem; font-weight: 700; color: var(--brand-700); text-transform: uppercase; letter-spacing: 0.02em; }
 .pr-facts dd { margin: 2px 0 0; font-weight: 600; }
 .pr-h { margin: 14px 0 4px; font-size: 0.95rem; }
+.pr-cmd { font-size: 1.15rem; padding: 2px 8px; }
+.pr-facts dd code { font-size: 0.85rem; font-weight: 500; white-space: normal; word-break: break-word; }
+.pr-opts { display: grid; gap: 6px; margin: 0 0 8px; }
+.pr-opts > div { display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 10px; align-items: baseline; }
+.pr-opts dt code { font-weight: 600; white-space: nowrap; }
+.pr-opts dd { margin: 0; }
+.pr-term code { cursor: pointer; }

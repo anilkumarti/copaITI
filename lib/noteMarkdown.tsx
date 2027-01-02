@@ -7,7 +7,8 @@ import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
-import ProtocolTerm from '@/components/ProtocolTerm';
+import ProtocolTerm, { CommandTerm } from '@/components/ProtocolTerm';
+import { commandCell, commandFor, commandSplit } from './commands';
 import { protocolFor, protocolSplit } from './protocols';
 import { peekSplit, type PeekSet } from './visulator/peek';
 import SimpleTip from '@/components/SimpleTip';
@@ -29,9 +30,16 @@ function inline(text: string, key: string, peek?: Peek, proto?: Set<string>): Re
     if (part.startsWith('<small>') && part.endsWith('</small>')) return <small key={`${key}-${i}`} className="note-sub">{inline(part.slice(7, -8), `${key}-${i}`)}</small>;
     // Bold text can hold `code` (for example **`<a>`**), so format the inside too.
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek, proto)}</strong>;
-    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      // A command in code ("ipconfig /all") opens its card, once per section.
+      const c = proto ? commandFor(part) : undefined;
+      if (c && !proto!.has(`cmd:${c.name}`)) { proto!.add(`cmd:${c.name}`); return <CommandTerm key={`${key}-${i}`} c={c}><code>{part.slice(1, -1)}</code></CommandTerm>; }
+      return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
+    }
     const withProtocols = (t: string, at: string): ReactNode[] => (proto
-      ? protocolSplit(t, proto).map((q, n) => (typeof q === 'string' ? q : <ProtocolTerm key={`${at}-pr${n}`} p={q.p}>{q.text}</ProtocolTerm>))
+      ? protocolSplit(t, proto).flatMap((q, n) => (typeof q === 'string'
+        ? commandSplit(q, proto).map((x, j) => (typeof x === 'string' ? x : <CommandTerm key={`${at}-cm${n}-${j}`} c={x.c}>{x.text}</CommandTerm>))
+        : <ProtocolTerm key={`${at}-pr${n}`} p={q.p}>{q.text}</ProtocolTerm>))
       : [t]);
     if (!peek) return withProtocols(part, `${key}-${i}`);
     return peekSplit(part, peek.seen, peek.set).flatMap((p, n) => (typeof p === 'string' ? withProtocols(p, `${key}-${i}-${n}`) : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
@@ -199,7 +207,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
             <thead><tr>{head.map((c, n) => <th key={n}>{ink(c, `th${n}`)}</th>)}</tr></thead>
             {/* data-label: on phones each row shows as a card, with the column name above each value. */}
             {/* A protocol's name (HTTP, DNS…) opens its details when tapped. */}
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); return <td key={m} data-label={label(head[m] ?? '')}>{pr ? <>{void proto.add(pr.name)}<ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); const cm = pr ? undefined : commandCell(c); return <td key={m} data-label={label(head[m] ?? '')}>{cm ? <>{void proto.add(`cmd:${cm.name}`)}<CommandTerm c={cm}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</CommandTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : pr ? <>{void proto.add(pr.name)}<ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),

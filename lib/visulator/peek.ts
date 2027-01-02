@@ -114,6 +114,8 @@ export function peekSplit(text: string, seen: Set<string>, set: PeekSet = 'netwo
 /** Which word list a note uses, from its subject and topic slugs; none for other subjects. */
 export function peekSetFor(subject?: string | null, topic?: string | null): PeekSet | undefined {
   if (subject === 'networking') return 'networking';
+  // Notes outside Networking that are about networks and network security use the same pictures.
+  if ((subject === 'basic-computer' && topic === 'networks-web') || (subject === 'cyber-security' && topic === 'security')) return 'networking';
   if (subject === 'computer-hardware' || (subject === 'os-hardware' && topic === 'hardware')) return 'hardware';
   return undefined;
 }
