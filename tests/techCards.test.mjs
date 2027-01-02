@@ -28,3 +28,20 @@ test('"port 443" opens the protocol that uses it', () => {
 test('every fact card is filled in', () => {
   for (const t of TECH) assert.ok(t.what && t.facts.length && t.exam.length, t.name);
 });
+
+test('file systems, partition tables and RAID', () => {
+  assert.equal(techCell('**NTFS**<small>New Technology File System</small>')?.name, 'NTFS');
+  assert.equal(techCell('APFS / HFS+<small>Apple File System / Hierarchical File System Plus</small>')?.name, 'APFS');
+  assert.equal(techCell('**MBR** (Master Boot Record)')?.name, 'MBR');
+  assert.equal(techCell('**GPT** (GUID Partition Table)')?.name, 'GPT');
+  assert.equal(techCell('**RAID**<small>Redundant Array of Independent Disks</small>')?.name, 'RAID');
+  assert.equal(techCell('**RAID 0 vs RAID 1**'), undefined);
+  assert.equal(techCell('**FAT32** (max **4 GB per file**), **NTFS** (Windows), **exFAT** (pen drives), ext4 (Linux)'), undefined);
+  assert.deepEqual(picked(techSplit('FAT32 (max 4 GB per file), NTFS (Windows), exFAT (pen drives), ext4 (Linux), HFS+ and RAID 1.', new Set())),
+    ['FAT32', 'NTFS', 'exFAT', 'ext4', 'HFS+', 'RAID 1']);
+  // Not inside other words, and SAN/NAS only in capitals.
+  assert.deepEqual(picked(techSplit('ChatGPT and GPT-4, exFAT32x, San Francisco, a nasal spray.', new Set())), []);
+  // The CPU's Memory Buffer Register is not the Master Boot Record.
+  assert.deepEqual(picked(techSplit('MDR / MBR', new Set())), []);
+  assert.deepEqual(picked(techSplit('The MBR is the first sector.', new Set())), ['MBR']);
+});
