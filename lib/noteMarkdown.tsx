@@ -8,7 +8,7 @@ import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
 import ProtocolTerm from '@/components/ProtocolTerm';
-import { protocolFor } from './protocols';
+import { protocolFor, protocolSplit } from './protocols';
 import { peekSplit, type PeekSet } from './visulator/peek';
 import SimpleTip from '@/components/SimpleTip';
 import { tipHeading, type SimpleTip as Tip } from './simpleTips';
@@ -21,16 +21,20 @@ export type NoteTips = { map: Record<string, Tip>; hindiFirst?: boolean };
 
 // peek: the concepts already made tappable in this section (networking notes only); plain text elsewhere.
 type Peek = { seen: Set<string>; set: PeekSet };
-function inline(text: string, key: string, peek?: Peek): ReactNode[] {
+// proto: protocols already made tappable in this section (every note).
+function inline(text: string, key: string, peek?: Peek, proto?: Set<string>): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`|<small>[^<]+<\/small>)/g).filter(Boolean).flatMap((part, i): ReactNode | ReactNode[] => {
     // <small>…</small> is the one tag notes may use: a quiet second line, such as a full form under a name in a table.
     // Only its text is kept, never the tag itself, and it gets no tap-to-see terms: those stay on the main text.
     if (part.startsWith('<small>') && part.endsWith('</small>')) return <small key={`${key}-${i}`} className="note-sub">{inline(part.slice(7, -8), `${key}-${i}`)}</small>;
     // Bold text can hold `code` (for example **`<a>`**), so format the inside too.
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek)}</strong>;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={`${key}-${i}`}>{inline(part.slice(2, -2), `${key}-${i}`, peek, proto)}</strong>;
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
-    if (!peek) return part;
-    return peekSplit(part, peek.seen, peek.set).map((p, n) => (typeof p === 'string' ? p : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
+    const withProtocols = (t: string, at: string): ReactNode[] => (proto
+      ? protocolSplit(t, proto).map((q, n) => (typeof q === 'string' ? q : <ProtocolTerm key={`${at}-pr${n}`} p={q.p}>{q.text}</ProtocolTerm>))
+      : [t]);
+    if (!peek) return withProtocols(part, `${key}-${i}`);
+    return peekSplit(part, peek.seen, peek.set).flatMap((p, n) => (typeof p === 'string' ? withProtocols(p, `${key}-${i}-${n}`) : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
   });
 }
 
@@ -105,7 +109,9 @@ function textKey(text: string): string {
 // peek: make the first mention of each cable, device or tool in a section open its picture (networking notes).
 function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, peek?: PeekSet, tips?: NoteTips): { out: ReactNode[]; speech: string[] } {
   const pk = peek ? { seen: new Set<string>(), set: peek } : undefined;
-  const ink = (t: string, key: string) => inline(t, key, pk);
+  const proto = new Set<string>();
+  const ink = (t: string, key: string) => inline(t, key, pk, proto);
+  const inkHead = (t: string, key: string) => inline(t, key, pk);
   // Fenced code and ASCII diagrams are set aside first, so the clean-up below never changes them.
   const fences: string[] = [];
   const bare = text.replace(/\r/g, '').replace(/^```[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm, (_m, code: string) => `\u0002${fences.push(code) - 1}`);
@@ -157,10 +163,10 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
         while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end++;
         gpt = <ExploreGpt heading={h[2]} ctx={explore} excerpt={sectionExcerpt(lines.slice(i + 1, end))} />;
       }
-      if (level <= 2) pk?.seen.clear();
+      if (level <= 2) { pk?.seen.clear(); proto.clear(); }
       const tip = level <= 2 ? tips?.map[tipHeading(h[2])] : undefined;
-      const title = (n: number) => { const words = ink(h[2], `h${n}`); return tip ? <SimpleTip tip={tip} hindiFirst={tips?.hindiFirst}>{words}</SimpleTip> : words; };
-      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{title(k)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{ink(h[2], `h${k}`)}</h4>, `${h[2]}.`);
+      const title = (n: number) => { const words = inkHead(h[2], `h${n}`); return tip ? <SimpleTip tip={tip} hindiFirst={tips?.hindiFirst}>{words}</SimpleTip> : words; };
+      add(level <= 2 ? <h3 key={k++} className={`nb-h${gpt ? ' has-gpt' : ''}`} id={level === 2 ? slug(h[2]) : undefined}><span className="nb-h-text">{title(k)}</span>{gpt}</h3> : <h4 key={k++} className="nb-h">{inkHead(h[2], `h${k}`)}</h4>, `${h[2]}.`);
       i++; continue;
     }
 
@@ -193,7 +199,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
             <thead><tr>{head.map((c, n) => <th key={n}>{ink(c, `th${n}`)}</th>)}</tr></thead>
             {/* data-label: on phones each row shows as a card, with the column name above each value. */}
             {/* A protocol's name (HTTP, DNS…) opens its details when tapped. */}
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); return <td key={m} data-label={label(head[m] ?? '')}>{pr ? <><ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); return <td key={m} data-label={label(head[m] ?? '')}>{pr ? <>{void proto.add(pr.name)}<ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),

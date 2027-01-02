@@ -172,3 +172,24 @@ export function protocolFor(cell: string): Protocol | undefined {
   const main = cell.replace(/<small>[^<]*<\/small>/g, '').replace(/\*\*|`/g, '').replace(/\s*\(.*\)\s*$/, '').trim().toLowerCase();
   return main.length <= 8 ? BY_NAME.get(main) : undefined;
 }
+
+// In note text, the first mention of each protocol in a section opens its card. "IP" is left out here
+// (it is on nearly every line); "TCP/IP" is the model's name, not TCP.
+const INLINE = PROTOCOLS.filter((p) => p.name !== 'IP').map((p) => p.name).sort((a, b) => b.length - a.length);
+const INLINE_RE = new RegExp(`(?<![\\w.-])(${INLINE.join('|')})(?![\\w]|-\\w|/IP\\b)`, 'g');
+
+export type ProtocolPart = string | { text: string; p: Protocol };
+export function protocolSplit(text: string, seen: Set<string>): ProtocolPart[] {
+  const out: ProtocolPart[] = [];
+  let last = 0;
+  for (const m of text.matchAll(INLINE_RE)) {
+    const p = BY_NAME.get(m[0].toLowerCase());
+    if (!p || seen.has(p.name)) continue;
+    seen.add(p.name);
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push({ text: m[0], p });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
