@@ -12,7 +12,7 @@ const PEEK: [subject: PeekRef['subject'], id: string, terms: string[]][] = [
   ['networking', 'cable-cats', ['Cat 3', 'Cat3', 'Cat 5', 'Cat5', 'Cat 5e', 'Cat5e', 'Cat 6', 'Cat6', 'Cat 6a', 'Cat6a', 'Cat 7', 'Cat7', 'Cat 8', 'Cat8', 'cable categories', 'cable category']],
   ['networking', 'utp', ['UTP', 'unshielded twisted pair', 'unshielded twisted-pair', 'twisted pair', 'twisted-pair']],
   ['networking', 'stp', ['STP', 'shielded twisted pair', 'shielded twisted-pair']],
-  ['networking', 'coax', ['coaxial', 'coax', 'BNC', 'RG-58', 'RG-59', 'RG-6', 'RG-11', '10BASE2', '10BASE5', 'thinnet', 'thicknet']],
+  ['networking', 'coax', ['coaxial', 'coax', 'BNC', 'RG-58', 'RG-59', 'RG-6', 'RG-8', 'RG-11', '10BASE2', '10BASE5', 'thinnet', 'thicknet']],
   ['networking', 'fibre', ['optical fibre', 'optical fiber', 'fibre optic', 'fiber optic', 'fibre-optic', 'fiber-optic', 'single-mode', 'multimode', 'multi-mode', 'OFC']],
   ['networking', 'fibre-connectors', ['LC/SC/ST', 'SC connector', 'LC connector', 'ST connector', 'fibre connectors', 'fiber connectors']],
   ['networking', 'rj45', ['RJ-45', 'RJ45', '8P8C']],
@@ -52,7 +52,10 @@ const PEEK: [subject: PeekRef['subject'], id: string, terms: string[]][] = [
 // Hardware notes use the Hardware Visulator's "See it" words, minus a few that name an idea rather than a thing
 // to look at (electrical resistance, a capacitor's capacitance) or that are too common in running text.
 const HW_SKIP = new Set(['resistance', 'capacitance', 'fuse', 'cyan', 'magenta', 'TRS', 'first generation', 'second generation', 'third generation', 'fourth generation', '4th generation']);
-const HARDWARE: typeof PEEK = HW_TERMS.map(([id, , terms]) => ['hardware', id, terms.filter((t) => !HW_SKIP.has(t))]);
+const HW_EXTRA: typeof PEEK = [['hardware', 'serial', ['Serial (COM)']], ['hardware', 'usb-c', ['USB4']]];
+// The networking pictures come too (Cat 6a, crossover, bridge, firewall…), so network hardware in these notes can be tapped.
+// Where both lists have a word, the hardware picture wins.
+const HARDWARE: typeof PEEK = [...PEEK, ...HW_TERMS.map(([id, , terms]): typeof PEEK[number] => ['hardware', id, terms.filter((t) => !HW_SKIP.has(t))]), ...HW_EXTRA];
 
 // Phrases where a listed word means something else (the chipset's "Platform Controller Hub" is not a network hub,
 // a camera's "CMOS" sensor is not the CMOS battery). Words inside them stay plain.
@@ -60,7 +63,8 @@ const NOT_HERE = ['Platform Controller Hub', 'CCD or CMOS', 'CMOS sensor', 'CMOS
 
 export const PEEK_REFS: Record<PeekSet, PeekRef[]> = {
   networking: PEEK.map(([subject, id]) => ({ subject, id })),
-  hardware: HARDWARE.map(([subject, id]) => ({ subject, id })),
+  // Each card once, though a few are reached from both lists.
+  hardware: [...new Map(HARDWARE.map(([subject, id]) => [`${subject}/${id}`, { subject, id }])).values()],
 };
 
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');

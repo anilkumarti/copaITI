@@ -193,3 +193,21 @@ export function protocolSplit(text: string, seen: Set<string>): ProtocolPart[] {
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+
+// "port 443" in text opens the card of the protocol that uses that port (once per protocol per section).
+const BY_PORT = new Map(PROTOCOLS.flatMap((p) => (p.port?.match(/\d+/g) ?? []).map((n) => [n, p] as const)));
+const PORT_RE = /(?<![\w-])[Pp]ort (\d{2,5})(?![\w-])/g;
+export function portSplit(text: string, seen: Set<string>): ProtocolPart[] {
+  const out: ProtocolPart[] = [];
+  let last = 0;
+  for (const m of text.matchAll(PORT_RE)) {
+    const p = BY_PORT.get(m[1]);
+    if (!p || seen.has(`port:${p.name}`)) continue;
+    seen.add(`port:${p.name}`);
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push({ text: m[0], p });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}

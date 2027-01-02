@@ -7,9 +7,10 @@ import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
-import ProtocolTerm, { CommandTerm } from '@/components/ProtocolTerm';
+import ProtocolTerm, { CommandTerm, TechTerm } from '@/components/ProtocolTerm';
+import { techCell, techSplit } from './techCards';
 import { commandCell, commandFor, commandSplit } from './commands';
-import { protocolFor, protocolSplit } from './protocols';
+import { portSplit, protocolFor, protocolSplit } from './protocols';
 import { peekSplit, type PeekSet } from './visulator/peek';
 import SimpleTip from '@/components/SimpleTip';
 import { tipHeading, type SimpleTip as Tip } from './simpleTips';
@@ -36,11 +37,17 @@ function inline(text: string, key: string, peek?: Peek, proto?: Set<string>): Re
       if (c && !proto!.has(`cmd:${c.name}`)) { proto!.add(`cmd:${c.name}`); return <CommandTerm key={`${key}-${i}`} c={c}><code>{part.slice(1, -1)}</code></CommandTerm>; }
       return <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>;
     }
-    const withProtocols = (t: string, at: string): ReactNode[] => (proto
-      ? protocolSplit(t, proto).flatMap((q, n) => (typeof q === 'string'
-        ? commandSplit(q, proto).map((x, j) => (typeof x === 'string' ? x : <CommandTerm key={`${at}-cm${n}-${j}`} c={x.c}>{x.text}</CommandTerm>))
-        : <ProtocolTerm key={`${at}-pr${n}`} p={q.p}>{q.text}</ProtocolTerm>))
-      : [t]);
+    // Protocols, then "port 443", then commands, then cable standards and ports; each only in the plain text the last one left.
+    const withProtocols = (t: string, at: string): ReactNode[] => {
+      if (!proto) return [t];
+      const steps: ((x: string, k: string) => ReactNode[])[] = [
+        (x, k) => protocolSplit(x, proto).map((q, n) => (typeof q === 'string' ? q : <ProtocolTerm key={`${k}-pr${n}`} p={q.p}>{q.text}</ProtocolTerm>)),
+        (x, k) => portSplit(x, proto).map((q, n) => (typeof q === 'string' ? q : <ProtocolTerm key={`${k}-po${n}`} p={q.p}>{q.text}</ProtocolTerm>)),
+        (x, k) => commandSplit(x, proto).map((q, n) => (typeof q === 'string' ? q : <CommandTerm key={`${k}-cm${n}`} c={q.c}>{q.text}</CommandTerm>)),
+        (x, k) => techSplit(x, proto).map((q, n) => (typeof q === 'string' ? q : <TechTerm key={`${k}-te${n}`} t={q.t}>{q.text}</TechTerm>)),
+      ];
+      return steps.reduce<ReactNode[]>((parts, step, si) => parts.flatMap((p, pi) => (typeof p === 'string' ? step(p, `${at}-${si}-${pi}`) : [p])), [t]);
+    };
     if (!peek) return withProtocols(part, `${key}-${i}`);
     return peekSplit(part, peek.seen, peek.set).flatMap((p, n) => (typeof p === 'string' ? withProtocols(p, `${key}-${i}-${n}`) : <PeekTerm key={`${key}-${i}-pk${n}`} subject={p.ref.subject} id={p.ref.id}>{p.text}</PeekTerm>));
   });
@@ -207,7 +214,7 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
             <thead><tr>{head.map((c, n) => <th key={n}>{ink(c, `th${n}`)}</th>)}</tr></thead>
             {/* data-label: on phones each row shows as a card, with the column name above each value. */}
             {/* A protocol's name (HTTP, DNS…) opens its details when tapped. */}
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); const cm = pr ? undefined : commandCell(c); return <td key={m} data-label={label(head[m] ?? '')}>{cm ? <>{void proto.add(`cmd:${cm.name}`)}<CommandTerm c={cm}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</CommandTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : pr ? <>{void proto.add(pr.name)}<ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); const cm = pr ? undefined : commandCell(c); const te = pr || cm ? undefined : techCell(c); return <td key={m} data-label={label(head[m] ?? '')}>{te ? <>{void proto.add(`tech:${te.name}`)}<TechTerm t={te}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</TechTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : cm ? <>{void proto.add(`cmd:${cm.name}`)}<CommandTerm c={cm}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</CommandTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : pr ? <>{void proto.add(pr.name)}<ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),

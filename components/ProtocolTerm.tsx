@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { Protocol } from '@/lib/protocols';
 import type { Command } from '@/lib/commands';
+import type { Tech } from '@/lib/techCards';
 import './peek.css';
 
 // A protocol or command in a note: tapping it opens its details in a pop-up.
@@ -28,6 +29,10 @@ export default function ProtocolTerm({ p, children }: { p: Protocol; children: R
 
 export function CommandTerm({ c, children }: { c: Command; children: ReactNode }) {
   return <InfoTerm card={() => <CommandCard c={c} />}>{children}</InfoTerm>;
+}
+
+export function TechTerm({ t, children }: { t: Tech; children: ReactNode }) {
+  return <InfoTerm card={() => <TechCard t={t} />}>{children}</InfoTerm>;
 }
 
 function InfoModal({ onClose, children }: { onClose: () => void; children: ReactNode }) {
@@ -91,6 +96,19 @@ function CommandCard({ c }: { c: Command }) {
       )}
       <List title="For the exam" items={c.exam} />
       {c.confuse && <p className="pk-remember"><b>Don&rsquo;t mix up:</b> {c.confuse}</p>}
+    </>
+  );
+}
+
+function TechCard({ t }: { t: Tech }) {
+  return (
+    <>
+      <h2 className="pk-title" id="pr-title">{t.name}</h2>
+      {t.full && <p className="pr-full">{t.full}</p>}
+      <p className="pr-what">{t.what}</p>
+      <dl className="pr-facts">{t.facts.map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+      <List title="For the exam" items={t.exam} />
+      {t.confuse && <p className="pk-remember"><b>Don&rsquo;t mix up:</b> {t.confuse}</p>}
     </>
   );
 }
