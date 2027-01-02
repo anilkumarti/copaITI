@@ -75,6 +75,10 @@ Try it: type any address with a prefix, such as `192.168.5.70/26`, and check you
 
 {{tool:subnet}}
 
+See it as pictures: flip the 8 bit switches of an octet, find a class on the first-octet strip, watch the mask split network bits from host bits, pick the subnet block an address falls in, read what an address means, and squeeze an IPv6 address.
+
+{{tool:iplab}}
+
 ## 7. IPv6
 
 - **128 bits**, written as **8 groups of 4 hexadecimal digits separated by colons**: `2001:0db8:0000:0000:0000:0000:0000:0001`.

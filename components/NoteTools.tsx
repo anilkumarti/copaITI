@@ -13,6 +13,7 @@ import HwIcon from './HwIcon';
 import CableLab from './CableLab';
 import WirelessLab from './WirelessLab';
 import DeviceLab from './DeviceLab';
+import IpLab from './IpLab';
 import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
@@ -53,6 +54,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'cablelab') return <CableLab />;
   if (name === 'wirelesslab') return <WirelessLab />;
   if (name === 'devicelab') return <DeviceLab />;
+  if (name === 'iplab') return <IpLab />;
   if (name === 'board') return <BoardMap />;
   if (name === 'backpanel') return <BackPanel />;
   if (name === 'hwscreens') return <HwScreens />;
