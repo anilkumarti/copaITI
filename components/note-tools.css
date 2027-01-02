@@ -591,3 +591,54 @@ g.cl-layer.open .cl-hit { fill: #f59e0b; fill-opacity: 0.35; }
 .ip-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
 .ip-steps .nq-opt { min-height: 38px; justify-content: center; font-size: 0.85rem; }
 .ip-short { font-size: 1.05rem; overflow-wrap: anywhere; }
+
+/* ---------- Subnet workshop ---------- */
+.ipp-pair, .ipp-nat { display: block; width: 100%; max-width: 420px; margin: 6px 0; }
+.ipp-wire { fill: none; stroke: #cbd5e1; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ipp-wire.on { stroke: #2563eb; }
+.ipp-wire.on.pub { stroke: #16a34a; }
+.ipp-pair.direct .ipp-wire.d, .ipp-pair.routed .ipp-wire.r { stroke: #16a34a; stroke-width: 4; stroke-dasharray: 8 5; animation: ipp-flow 0.8s linear infinite; }
+.ipp-pair.direct .ipp-wire.r, .ipp-pair.routed .ipp-wire.d { opacity: .35; }
+@keyframes ipp-flow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .ipp-pair .ipp-wire { animation: none !important; } }
+.ipp-two { grid-template-columns: 1fr 1fr !important; }
+.ipp-and { display: grid; gap: 2px; margin: 6px 0; font-size: 0.8rem; }
+.ipp-androw { display: grid; grid-template-columns: 44px 1fr; gap: 0 6px; padding: 4px 6px; background: #fff; border-radius: 6px; }
+.ipp-androw > span:nth-child(3) { grid-column: 2; }
+.ipp-androw > span:nth-child(4) { grid-column: 2; }
+@media (min-width: 640px) { .ipp-androw { grid-template-columns: 50px auto auto auto; justify-content: start; gap: 8px; } .ipp-androw > span:nth-child(3), .ipp-androw > span:nth-child(4) { grid-column: auto; } }
+.ipp-win { max-width: 420px; margin: 8px 0; overflow: hidden; background: #f8fafc; border: 1px solid #94a3b8; border-radius: 8px; }
+.ipp-winbar { padding: 5px 8px; font-size: 0.72rem; font-weight: 600; color: #fff; background: #1e40af; }
+.ipp-field { display: grid; grid-template-columns: 1fr; gap: 2px; width: 100%; padding: 7px 10px; font: inherit; text-align: left; color: var(--text); background: none; border: 0; border-top: 1px solid #e2e8f0; cursor: pointer; }
+.ipp-field span { font-size: 0.76rem; color: var(--muted, #6b7280); }
+.ipp-field b { padding: 3px 6px; font-size: 0.9rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; }
+.ipp-field:hover:not(:disabled) b, .ipp-field:focus-visible b { border-color: #f59e0b; box-shadow: 0 0 0 2px #fde68a; }
+.ipp-field:disabled { cursor: default; }
+.ipp-field.right b { border-color: #16a34a; background: #dcfce7; }
+.ipp-field.wrong b { border-color: #dc2626; background: #fee2e2; }
+@media (min-width: 480px) { .ipp-field { grid-template-columns: 150px 1fr; align-items: center; } }
+.ipp-ladder { display: grid; gap: 4px; margin: 8px 0; max-width: 420px; }
+.ipp-rung { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 8px; min-height: 38px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--surface, #f9fafb); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.ipp-rung:hover:not(:disabled) { border-color: var(--brand-600); }
+.ipp-rung:disabled { cursor: default; }
+.ipp-rung.right { border-color: #16a34a; background: #dcfce7; }
+.ipp-rung.wrong { border-color: #dc2626; background: #fee2e2; }
+.ipp-rung.dim { opacity: .55; }
+.ipp-bar { position: relative; height: 14px; background: #eef2ff; border-radius: 7px; overflow: hidden; }
+.ipp-bar span, .ipp-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; }
+.ipp-bar span { background: #93c5fd; }
+.ipp-bar i { background: #1d4ed8; }
+.ipp-cap { text-align: right; font-weight: 700; font-size: 0.85rem; }
+.ipp-hot { stroke: #2563eb !important; stroke-width: 3 !important; fill: #dbeafe !important; }
+.ipp-rewrite { margin: 6px 0; font-size: 0.85rem; overflow-wrap: anywhere; }
+.ipp-rewrite .old { padding: 1px 4px; color: #1e3a8a; background: #dbeafe; border-radius: 4px; }
+.ipp-rewrite .new { padding: 1px 4px; color: #166534; background: #dcfce7; border-radius: 4px; }
+.ipp-table .dl-row { grid-template-columns: 1fr 90px; }
+.ipp-table .dl-row.ipp-now > span { background: #fef9c3; }
+.ipp-gap { margin-top: 6px; }
+.ipp-hud { display: flex; gap: 14px; align-items: baseline; font-size: 0.9rem; }
+.ipp-clock { font: 800 1.4rem var(--font-mono, ui-monospace, monospace); color: var(--brand-600, #2563eb); }
+.ipp-clock.low { color: #dc2626; }
+.ipp-time { height: 6px; margin: 4px 0 8px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.ipp-time span { display: block; height: 100%; background: #2563eb; transition: width 1s linear; }
+.ipp-q { font-size: 1.05rem; }

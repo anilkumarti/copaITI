@@ -45,7 +45,7 @@ test('tool data is complete and consistent', () => {
 });
 
 test('the networking notes place each tool once, and every practice question still parses', () => {
-  const want = { 'networking-ip-addressing': ['subnet', 'iplab'], 'networking-osi-tcpip': ['packet', 'osi', 'pick', 'portpics', 'portlab'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'portpics', 'portlab', 'pick'], 'networking-devices': ['devices', 'devicelab'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'], 'networking-transmission-media': ['cable', 'cablelab'], 'networking-wireless-mobile': ['wireless', 'wirelesslab'], 'networking-commands-troubleshooting': ['terminal'], 'networking-network-basics': ['topology', 'nettypes'] };
+  const want = { 'networking-ip-addressing': ['subnet', 'iplab', 'ipplay'], 'networking-osi-tcpip': ['packet', 'osi', 'pick', 'portpics', 'portlab'], 'networking-protocols-ports': ['journey', 'tcpudp', 'ports', 'portpics', 'portlab', 'pick'], 'networking-devices': ['devices', 'devicelab'], 'networking-email-communication': ['email'], 'networking-internet': ['journey'], 'networking-transmission-media': ['cable', 'cablelab'], 'networking-wireless-mobile': ['wireless', 'wirelesslab'], 'networking-commands-troubleshooting': ['terminal'], 'networking-network-basics': ['topology', 'nettypes'] };
   const used = new Set();
   for (const name of ['commands-troubleshooting', 'devices', 'email-communication', 'internet', 'ip-addressing', 'network-basics', 'osi-tcpip', 'protocols-ports', 'transmission-media', 'wireless-mobile']) {
     const f = `networking-${name}`;
@@ -65,7 +65,7 @@ test('the networking notes place each tool once, and every practice question sti
       assert.equal(q.q.n, n + 1, `${f}: questions are numbered in order`);
     });
   }
-  assert.deepEqual([...used].sort(), [...NOTE_TOOLS.slice(0, 8), 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'packet', 'portlab', 'portpics', 'cablelab', 'wirelesslab', 'devicelab', 'iplab'].sort(), 'every network tool is used in a networking note');
+  assert.deepEqual([...used].sort(), [...NOTE_TOOLS.slice(0, 8), 'cable', 'wireless', 'terminal', 'topology', 'nettypes', 'packet', 'portlab', 'portpics', 'cablelab', 'wirelesslab', 'devicelab', 'iplab', 'ipplay'].sort(), 'every network tool is used in a networking note');
 });
 
 test('protocol walkthroughs: every step is complete and agrees with the port table', async () => {

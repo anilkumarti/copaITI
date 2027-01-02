@@ -107,6 +107,10 @@ See it as pictures: flip the 8 bit switches of an octet, find a class on the fir
 | "How many subnets from a /24 using /27" | 2^(27 − 24) = **8** |
 | "Which is a valid host address" | Not the network, not the broadcast, inside the range |
 
+Practise it in a workshop: decide if two PCs are on the same network by ANDing with the mask, find the wrong setting on a PC that cannot connect, pick the smallest subnet for a number of hosts, watch NAT share one public address, and race a 60-second subnet sprint.
+
+{{tool:ipplay}}
+
 > **Trap:** Class is decided **only by the first octet**. 172.32.1.1 is Class B but **public**; only 172.16–172.31 is private.
 
 > **Remember:** A PC with 169.254.x.x is not "on the internet with a strange IP": it **failed to get an address from DHCP**. Check the cable or the DHCP server first.
