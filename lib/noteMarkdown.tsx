@@ -7,6 +7,8 @@ import { sectionExcerpt, type ExploreContext } from './explorePrompt';
 import NoteTool from '@/components/NoteTools';
 import { isNoteTool } from './netTools';
 import PeekTerm from '@/components/Peek';
+import ProtocolTerm from '@/components/ProtocolTerm';
+import { protocolFor } from './protocols';
 import { peekSplit, type PeekSet } from './visulator/peek';
 import SimpleTip from '@/components/SimpleTip';
 import { tipHeading, type SimpleTip as Tip } from './simpleTips';
@@ -190,7 +192,8 @@ function parse(text: string, quizKey = textKey(text), explore?: ExploreContext, 
           <table>
             <thead><tr>{head.map((c, n) => <th key={n}>{ink(c, `th${n}`)}</th>)}</tr></thead>
             {/* data-label: on phones each row shows as a card, with the column name above each value. */}
-            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => <td key={m} data-label={label(head[m] ?? '')}>{ink(c, `td${n}${m}`)}</td>)}</tr>)}</tbody>
+            {/* A protocol's name (HTTP, DNS…) opens its details when tapped. */}
+            <tbody>{rows.map((r, n) => <tr key={n}>{r.map((c, m) => { const pr = protocolFor(c); return <td key={m} data-label={label(head[m] ?? '')}>{pr ? <><ProtocolTerm p={pr}>{inline(c.replace(/<small>[^<]*<\/small>/g, '').trim(), `td${n}${m}`)}</ProtocolTerm>{inline((c.match(/<small>[^<]*<\/small>/g) ?? []).join(''), `ts${n}${m}`)}</> : ink(c, `td${n}${m}`)}</td>; })}</tr>)}</tbody>
           </table>
         </div>,
         rows.map((r) => head.map((c, n) => `${c}: ${r[n] ?? ''}`).join(', ')).join('. '),
