@@ -44,6 +44,10 @@ Try it: read the job and tap the device that does it.
 
 {{tool:devices}}
 
+See the devices as pictures: walk round an office network, send a frame through a hub and a switch, put each device on its OSI layer, count collision and broadcast domains, and pick the device that fills the gap.
+
+{{tool:devicelab}}
+
 ## 3. Twisted-pair cables
 Twisted pairs reduce interference (crosstalk). **UTP** (unshielded) is the most common LAN cable; **STP** (shielded) has foil for noisy places.
 

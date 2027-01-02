@@ -463,3 +463,54 @@ g.cl-layer.open .cl-hit { fill: #f59e0b; fill-opacity: 0.35; }
 .wl-switch button:nth-child(3n) { border-right: 0; }
 .wl-switch button:nth-child(n+4) { border-bottom: 0; }
 @media (min-width: 640px) { .wl-switch { display: inline-flex; } .wl-switch button { border-bottom: 0; } .wl-switch button:nth-child(3n) { border-right: 1px solid var(--border-strong); } .wl-switch button:last-child { border-right: 0; } }
+
+/* ---------- Device lab ---------- */
+.dl-map { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px auto; }
+.dl-star, .dl-dom { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px auto; }
+.dl-gap { width: 100%; max-width: 440px; height: auto; display: block; margin: 6px auto; }
+.dl-wire { stroke: #94a3b8; stroke-width: 2.5; }
+.dl-wire.wifi { stroke-dasharray: 4 4; }
+.dl-wire.lit { stroke-width: 4; }
+.dl-wire.from { stroke: #2563eb; } .dl-wire.to { stroke: #16a34a; } .dl-wire.extra { stroke: #f97316; }
+.dl-card { fill: var(--surface, #fff); stroke: #93c5fd; stroke-width: 1.5; }
+.dl-art { color: #1d4ed8; }
+.dl-node { cursor: pointer; outline: none; }
+.dl-node:hover .dl-card, .dl-node:focus-visible .dl-card { stroke: #f59e0b; }
+.dl-node.open .dl-card { stroke: #f59e0b; stroke-width: 3; fill: #fffbeb; }
+.dl-node.right .dl-card, .dl-node.to .dl-card { stroke: #16a34a; stroke-width: 3; fill: #dcfce7; }
+.dl-node.wrong .dl-card { stroke: #dc2626; stroke-width: 3; fill: #fee2e2; }
+.dl-node.from .dl-card { stroke: #2563eb; stroke-width: 3; fill: #dbeafe; }
+.dl-node.extra .dl-card { stroke: #f97316; stroke-width: 3; fill: #ffedd5; }
+.dl-label { fill: var(--text, #111827); font: 600 8.5px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.dl-label.small { font-size: 7.5px; font-weight: 500; fill: var(--muted, #6b7280); }
+.dl-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; font-size: 0.85rem; }
+.dl-pick .nt-seg button { padding: 6px 10px; }
+.dl-tabletitle { margin: 8px 0 4px; font-weight: 700; font-size: 0.85rem; }
+.dl-table { max-width: 320px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-size: 0.82rem; }
+.dl-row { display: grid; grid-template-columns: 1fr 60px; }
+.dl-row > span { padding: 5px 8px; border-top: 1px solid var(--border); }
+.dl-row > span + span { border-left: 1px solid var(--border); }
+.dl-row.head > span { border-top: 0; font-weight: 700; background: var(--surface); }
+.dl-row > span:only-child { grid-column: 1 / -1; }
+.dl-tower { display: flex; flex-direction: column; gap: 3px; margin: 8px 0; }
+.dl-layer { display: grid; grid-template-columns: 26px 96px 1fr; align-items: center; gap: 6px; min-height: 38px; padding: 4px 8px; font: inherit; text-align: left; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.dl-layer:hover, .dl-layer:focus-visible { outline: 3px solid #fde047; }
+.dl-layer.l7 { background: #7c3aed; } .dl-layer.l6 { background: #6d28d9; } .dl-layer.l5 { background: #4f46e5; } .dl-layer.l4 { background: #2563eb; }
+.dl-layer.l3 { background: #0891b2; } .dl-layer.l2 { background: #0d9488; } .dl-layer.l1 { background: #65a30d; }
+.dl-lnum { font-weight: 800; font-size: 1.05rem; text-align: center; }
+.dl-lname { font-weight: 600; font-size: 0.82rem; }
+.dl-here { display: flex; flex-wrap: wrap; gap: 4px; }
+.dl-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; font-size: 0.72rem; font-weight: 600; color: #1e3a8a; background: #fff; border-radius: 999px; }
+.dl-chip svg { color: #1d4ed8; }
+.dl-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+.dl-tray .nq-opt, .dl-gap + .nt-devices .nq-opt { gap: 6px; }
+.dl-tray .nq-opt svg, .nt-devices .nq-opt svg { color: #1d4ed8; flex: none; }
+.dl-tray .nq-opt.picked { border-color: var(--brand-600); background: var(--brand-50, #eff6ff); box-shadow: 0 0 0 2px var(--brand-600); }
+.dl-count { display: grid; gap: 4px; margin: 6px 0; font-size: 0.85rem; font-weight: 600; }
+.dl-nums { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.dl-nums .nq-opt { min-height: 36px; padding: 2px; justify-content: center; }
+.dl-slot rect { fill: #fef9c3; stroke: #ca8a04; stroke-width: 2; stroke-dasharray: 5 3; }
+.dl-slot.right rect { fill: #dcfce7; stroke: #16a34a; stroke-dasharray: none; }
+.dl-slot.wrong rect { fill: #fee2e2; stroke: #dc2626; }
+.dl-slot .dl-art { color: #166534; }
+.dl-q { fill: #a16207; font: 800 20px system-ui, sans-serif; text-anchor: middle; }

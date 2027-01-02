@@ -12,6 +12,7 @@ import { BackPanel, BoardMap, Bench, HwScreens, Pyramid } from './HwPics';
 import HwIcon from './HwIcon';
 import CableLab from './CableLab';
 import WirelessLab from './WirelessLab';
+import DeviceLab from './DeviceLab';
 import ProtoIcon from './ProtoIcon';
 import './note-tools.css';
 
@@ -51,6 +52,7 @@ export default function NoteTool({ name }: { name: NoteToolName }) {
   if (name === 'portpics') return <PortPics />;
   if (name === 'cablelab') return <CableLab />;
   if (name === 'wirelesslab') return <WirelessLab />;
+  if (name === 'devicelab') return <DeviceLab />;
   if (name === 'board') return <BoardMap />;
   if (name === 'backpanel') return <BackPanel />;
   if (name === 'hwscreens') return <HwScreens />;
